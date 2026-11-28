@@ -27,7 +27,6 @@ load_dotenv(ROOT / "backend" / ".env")
 
 from .accounts.api import router as accounts_router, SessionSecurityMiddleware
 from .accounts.security import AccountError, require_kid_context, assert_kid_context, get_security, require_session
-from .gap.api import router as learning_router
 from .gap.uploads import router as homework_router
 from .games.api import router as games_router
 from .gap.homework import persist_ingest, resume_upload
@@ -96,7 +95,6 @@ class BoundedBodyMiddleware:
 
 app = FastAPI(title="Sidekick", version="0.2.0", docs_url=None, redoc_url=None, openapi_url=None)
 app.include_router(accounts_router)
-app.include_router(learning_router)
 app.include_router(homework_router)
 app.include_router(games_router)
 app.add_middleware(BoundedBodyMiddleware)

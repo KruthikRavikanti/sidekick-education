@@ -210,7 +210,6 @@ def test_parent_ownership_checks_cover_dashboard_transcripts_and_crud(parent_cli
     unlock(other)
     foreign = child(other)
     assert_error(parent_client.get(f"/api/parent/dashboard/{foreign['id']}"), 404)
-    assert_error(parent_client.get(f"/api/parent/conversations/{foreign['id']}/sample-1"), 404)
     assert_error(mutate(parent_client, "PATCH", f"/api/parent/profiles/{foreign['id']}", json={"firstName": "Stolen", "grade": "2", "avatarKey": "fox"}), 404)
     assert_error(mutate(parent_client, "DELETE", f"/api/parent/profiles/{foreign['id']}"), 404)
 
@@ -265,10 +264,9 @@ def test_parent_mutation_rechecks_authorization_inside_its_transaction(
         assert connection.execute("SELECT COUNT(*) FROM kid_profiles").fetchone()[0] == 0
 
 
-@pytest.mark.parametrize("view", ["dashboard", "conversation"])
 @pytest.mark.parametrize("transition,expected_status", [("switch", 403), ("expire", 403), ("revoke", 401)])
 def test_parent_learning_reads_cannot_return_data_after_authorization_changes(
-    parent_client, security_context, clock, monkeypatch, view, transition, expected_status,
+    parent_client, security_context, clock, monkeypatch, transition, expected_status,
 ):
     from backend.accounts import api
 
@@ -288,10 +286,9 @@ def test_parent_learning_reads_cannot_return_data_after_authorization_changes(
         return active
 
     monkeypatch.setattr(api, "require_parent", transition_after_initial_authorization)
-    path = f"/api/parent/dashboard/{profile['id']}" if view == "dashboard" else f"/api/parent/conversations/{profile['id']}/{profile['id']}-sample-1"
-    response = parent_client.get(path)
+    response = parent_client.get(f"/api/parent/dashboard/{profile['id']}")
     assert_error(response, expected_status)
-    assert all(field not in response.json() for field in ("skills", "analytics", "conversations", "messages", "profile"))
+    assert all(field not in response.json() for field in ("skills", "analytics", "profile"))
 
 
 def test_kid_profile_read_rechecks_selected_child_before_returning_sibling_information(
@@ -477,27 +474,25 @@ def test_session_and_pin_lockout_survive_security_context_restart(parent_client,
     assert unlock(parent_client).status_code == 200
 
 
-def test_real_data_starts_unassessed_with_both_subjects_and_owned_transcript(parent_client, security_context):
+def test_real_data_starts_unassessed_with_both_subjects(parent_client, security_context):
     from backend.gap.catalog import seed_catalog
     seed_catalog(security_context.db, now=security_context.clock.now())
     profile = child(parent_client)
     response = parent_client.get(f"/api/parent/dashboard/{profile['id']}")
     assert response.status_code == 200
     data = response.json()
-    assert data["sample"] is False
     assert data["profile"]["id"] == profile["id"]
     assert data["skills"] and data["analytics"]
-    assert data["conversations"] == []
     assert {skill["subject"] for skill in data["skills"]} == {"math", "ela"}
     assert {skill["status"] for skill in data["skills"]} == {"unassessed"}
     assert all(skill["name"] and skill["commonCoreCode"] for skill in data["skills"])
-    assert set(data["analytics"]) == {"sessionsThisWeek", "timeSpentMinutes", "problemsAttempted", "problemsCorrect", "problemsUngraded"}
+    assert set(data) == {"profile", "skills", "analytics"}
+    assert set(data["analytics"]) == {"problemsAttempted", "problemsCorrect", "problemsUngraded"}
     assert all(value == 0 for value in data["analytics"].values())
     assert "password" not in response.text.lower() and "hash" not in response.text.lower()
-    transcript = parent_client.get(f"/api/parent/conversations/{profile['id']}/{profile['id']}-sample-1")
-    assert transcript.status_code == 200
-    assert transcript.json()["sample"] is True
-    assert transcript.headers["cache-control"] == "no-store"
+    assert response.headers["cache-control"] == "no-store"
+    # The sample transcripts are gone, and so is their route.
+    assert parent_client.get(f"/api/parent/conversations/{profile['id']}/{profile['id']}-sample-1").status_code == 404
 
 
 def test_password_and_pin_hashes_use_argon2id_unique_salts_and_sessions_store_only_digests(parent_client, client_factory, database_path):

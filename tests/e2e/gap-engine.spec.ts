@@ -63,9 +63,9 @@ test("one incorrect student work response suggests support without assigning a d
   await expect(
     page.getByLabel("Skill picture").locator("dd").first(),
   ).toHaveText("1");
-  await expect(page.locator(".skill-dots .skill-dot-needs_support")).toHaveCount(
-    1,
-  );
+  await expect(
+    page.locator(".skill-dots .skill-dot-needs_support"),
+  ).toHaveCount(1);
   const area = page.locator(".skill-area-needs");
   await expect(area).toHaveCount(1);
   await expect(area).toHaveAttribute("aria-pressed", "true");
@@ -86,37 +86,13 @@ test("one incorrect student work response suggests support without assigning a d
     0,
   );
   const dashboard = await (
-    await context.request.get(`/api/learning/parent/${family.kid.id}/dashboard`)
+    await context.request.get(`/api/parent/dashboard/${family.kid.id}`)
   ).json();
-  expect(dashboard.sample).toBe(false);
   expect(
     dashboard.skills.find(
       (skill: { id: string }) => skill.id === fixture.subskillId,
     ).status,
   ).toBe("needs_support");
-  expect(
-    (
-      await mutate(
-        context.request,
-        `/api/learning/parent/${family.kid.id}/extra-practice`,
-        { subskillId: fixture.subskillId },
-      )
-    ).status(),
-  ).toBe(410);
-  expect(
-    (
-      await context.request.get(`/api/learning/parent/${family.kid.id}/adult`)
-    ).status(),
-  ).toBe(410);
-  expect(
-    (
-      await mutate(
-        context.request,
-        `/api/learning/parent/${family.kid.id}/adult/submit`,
-        {},
-      )
-    ).status(),
-  ).toBe(410);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -124,7 +100,7 @@ test("one incorrect student work response suggests support without assigning a d
   ).toBe(true);
 });
 
-test("child uploads remain available while the old practice URL and APIs cannot start questions", async ({
+test("child uploads remain available and nothing offers the old practice questions", async ({
   page,
   context,
 }) => {
@@ -135,9 +111,7 @@ test("child uploads remain available while the old practice URL and APIs cannot 
       legacyRequests.push(request.url());
   });
   await page.goto("/kid");
-  await expect(
-    page.getByRole("link", { name: /Upload work/ }),
-  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /Upload work/ })).toBeVisible();
   await expect(
     page.getByText("Add a worksheet, quiz, test, or other Math or ELA work.", {
       exact: true,
@@ -147,22 +121,9 @@ test("child uploads remain available while the old practice URL and APIs cannot 
   await expect(
     page.getByRole("heading", { name: "Practice my skills", exact: true }),
   ).toHaveCount(0);
-  await page.goto("/kid/practice");
-  await expect(page).toHaveURL(/\/kid$/);
-  await expect(
-    page.getByRole("link", { name: /Upload work/ }),
-  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /Upload work/ })).toBeVisible();
   await expect(page.locator(".learning-item")).toHaveCount(0);
   expect(legacyRequests).toEqual([]);
-  for (const endpoint of [
-    "/api/learning/kid/next",
-    "/api/learning/kid/submit",
-    "/api/learning/kid/session/retired/activity",
-  ]) {
-    const response = await mutate(context.request, endpoint);
-    expect(response.status()).toBe(410);
-    expect((await response.json()).error.code).toBe("feature_removed");
-  }
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
