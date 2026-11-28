@@ -6,7 +6,7 @@ import uuid
 
 from backend.accounts.security import AccountError, kid_view
 from .config import CONFIG
-from .reducer import initial_state, reduce_state
+from .reducer import initial_state, reduce_state, strong_play
 from .areas import area_for
 
 
@@ -49,19 +49,41 @@ def _save_state(conn, kid_id, subskill_id, state, now):
                  (kid_id, subskill_id, state['status'], encode(state), now))
 
 
-def _homework_state(conn, kid_id, subskill_id):
-    events = [dict(row) | {'seq': row['id']} for row in conn.execute(
-        "SELECT * FROM learning_evidence WHERE kid_id=? AND subskill_id=? AND source='homework' ORDER BY id",
+def _strong_plays(conn, kid_id, subskill_id=None):
+    """Finished games that were done well without hints, oldest first, by skill."""
+    found = {}
+    for row in conn.execute(
+            "SELECT subskill_id, completed_at, result_json FROM game_runs WHERE kid_id=? AND status='completed'"
+            + (' AND subskill_id=?' if subskill_id else '') + ' ORDER BY completed_at',
+            (kid_id, subskill_id) if subskill_id else (kid_id,)):
+        if row['completed_at'] and strong_play(decode(row['result_json'], None)):
+            found.setdefault(row['subskill_id'], []).append(dict(at=row['completed_at'], day=CONFIG.date(row['completed_at'])))
+    return found
+
+
+def _homework_state(conn, kid_id, subskill_id, plays=None):
+    """One skill's status from retained uploaded work, grouped by upload, and from play done well."""
+    events = [dict(row) | {'seq': row['id'], 'group': row['upload_id']} for row in conn.execute(
+        """SELECT e.*, p.upload_id AS upload_id FROM learning_evidence e
+           LEFT JOIN homework_problems p ON p.id=e.source_ref AND p.kid_id=e.kid_id
+           WHERE e.kid_id=? AND e.subskill_id=? AND e.source='homework' ORDER BY e.id""",
         (kid_id, subskill_id))]
-    return reduce_state(None, events, config=CONFIG)[0]
+    if plays is None:
+        plays = _strong_plays(conn, kid_id, subskill_id).get(subskill_id, [])
+    return reduce_state(None, events, config=CONFIG, plays=plays)[0]
 
 
 def _recompute(conn, kid_id, subskill_id, now):
-    # Replay only retained homework. Removed quizzes cannot claim mastery or
+    # Replay only retained homework and finished games. Removed quizzes cannot claim mastery or
     # initiate new work through an old persisted state or historical attempt.
     state = _homework_state(conn, kid_id, subskill_id)
     _save_state(conn, kid_id, subskill_id, state, now)
     return state, []
+
+
+def refresh_after_play(conn, kid_id, subskill_id, now):
+    """Called in the caller's transaction when a game is finished, so the stored status keeps up."""
+    return _recompute(conn, kid_id, subskill_id, now)[0]
 
 
 def record_homework_evidence(security, kid_id, problem_id, subskill_id, correctness, eligible, confidence, signature=None,
@@ -146,9 +168,10 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
         # states, and never prepare assignments or invoke a model while reading.
         rows = conn.execute("SELECT s.* FROM catalog_subskills s WHERE (s.active=1 AND s.grade=?) OR EXISTS(SELECT 1 FROM learning_evidence e WHERE e.kid_id=? AND e.subskill_id=s.id AND e.source='homework') ORDER BY s.subject,s.skill_id,s.subskill_order", (profile.grade, kid_id)).fetchall()
         skills = []
+        plays = _strong_plays(conn, kid_id)
         for row in rows:
             raw = decode(row['raw_json'], {})
-            state = _homework_state(conn, kid_id, row['id'])
+            state = _homework_state(conn, kid_id, row['id'], plays.get(row['id'], []))
             evidence, pattern = [], None
             for event in conn.execute("SELECT * FROM learning_evidence WHERE kid_id=? AND subskill_id=? AND source='homework' ORDER BY id DESC LIMIT 10", (kid_id, row['id'])):
                 signature = decode(event['signature_json'])
@@ -157,6 +180,7 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
                 evidence.append(dict(id=str(event['id']), problemId=event['source_ref'], question=event['question'], correctness=event['correctness'], eligible=bool(event['eligible']), createdAt=event['created_at']))
             skills.append(dict(id=row['id'], subskillId=row['id'], name=raw.get('subskill') or row['name'], subject='math' if row['subject'] == 'Math' else 'ela', commonCoreCode=raw.get('ccss_substandard') or row['skill_id'], status=state['status'],
                                area=area_for(raw, row['id'], row['subject']),
+                               basis=state.get('basis'), closedGap=bool(state.get('closed_gap')), strongPlays=int(state.get('strong_plays') or 0),
                                parentExplanation=raw.get('parent_explain'), observedPattern=pattern, homeTip=raw.get('home_tip'), evidence=evidence,
                                traceback=[], stopReason=None, currentPracticeTarget=None, teacherSuggestion=None))
         priority = {'needs_support': 0, 'on_track': 1, 'unassessed': 2}

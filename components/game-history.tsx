@@ -10,11 +10,16 @@ function day(value: number) {
   const date = new Date(value * 1000);
   return Number.isNaN(date.getTime())
     ? ""
-    : date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    : date.toLocaleDateString(undefined, {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
 }
 
 export function outcome(item: GameHistoryItem) {
-  if (item.status !== "completed" || !item.solo) return "Started, not finished yet";
+  if (item.status !== "completed" || !item.solo)
+    return "Started, not finished yet";
   if (item.solo.firstTry) return "Got the last round on the first try";
   if (item.solo.solved)
     return `Got the last round after ${item.solo.attempts} ${item.solo.attempts === 1 ? "try" : "tries"}`;
@@ -50,9 +55,12 @@ export function ParentGameHistory({
       .catch(() => {
         if (!request.signal.aborted) setRuns([]);
       });
-    void api<{ reviewer: boolean; waiting?: number; playground?: boolean }>("/api/games/review/me", {
-      signal: request.signal,
-    })
+    void api<{ reviewer: boolean; waiting?: number; playground?: boolean }>(
+      "/api/games/review/me",
+      {
+        signal: request.signal,
+      },
+    )
       .then((result) => {
         if (!request.signal.aborted) setReview(result);
       })
@@ -81,12 +89,15 @@ export function ParentGameHistory({
         <section className="portal-hero portal-hero-sun">
           <div>
             <p className="portal-eyebrow">
-              {profile.firstName} · {profile.grade === "K" ? "Kindergarten" : `Grade ${profile.grade}`}
+              {profile.firstName} ·{" "}
+              {profile.grade === "K"
+                ? "Kindergarten"
+                : `Grade ${profile.grade}`}
             </p>
             <h1>{profile.firstName}’s games.</h1>
             <p>
-              Games are practice. They show how play went and do not change the skill
-              picture, which still comes from uploaded work.
+              Games are practice. Finishing the last round on the first try,
+              with no hints, on two different days moves that skill to on track.
             </p>
           </div>
           <dl className="portal-stats" aria-label="Games so far">
@@ -107,8 +118,9 @@ export function ParentGameHistory({
             <h2>Games played.</h2>
             {!profile && (
               <p>
-                Games are practice. They show how play went and do not change the skill
-                picture, which still comes from uploaded work.
+                Games are practice. Finishing the last round on the first try,
+                with no hints, on two different days moves that skill to on
+                track.
               </p>
             )}
           </div>
@@ -124,7 +136,11 @@ export function ParentGameHistory({
             </Link>
           ) : null}
           {review?.reviewer ? (
-            <Link className="button secondary" href="/parent/games" prefetch={false}>
+            <Link
+              className="button secondary"
+              href="/parent/games"
+              prefetch={false}
+            >
               Review games{review.waiting ? ` (${review.waiting})` : ""}
             </Link>
           ) : null}
@@ -143,7 +159,9 @@ export function ParentGameHistory({
                   <span>{item.targetSkill?.name}</span>
                   <span>
                     {outcome(item)}
-                    {item.hints ? ` · ${item.hints} ${item.hints === 1 ? "hint" : "hints"}` : ""}
+                    {item.hints
+                      ? ` · ${item.hints} ${item.hints === 1 ? "hint" : "hints"}`
+                      : ""}
                     {item.solo?.mistakes.length
                       ? ` · tried: ${item.solo.mistakes.map((tag) => tag.replaceAll("_", " ")).join(", ")}`
                       : ""}

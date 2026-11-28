@@ -486,7 +486,7 @@ def test_play_frame_finish_and_parent_history(family, security_context, games_on
     changed = {**result, 'solo': {'solved': False, 'firstTry': False, 'attempts': 9, 'mistakes': []}}
     assert mutate(client, 'POST', path, json={'token': run['messageToken'], 'result': changed}).json()['result']['solo']['firstTry'] is True
 
-    # Play is practice: it records a result for the parent and leaves skill states and evidence alone.
+    # Play adds no evidence of its own, and one game done well is not enough to move a skill (test_skill_progress.py).
     with security_context.db.transaction() as conn:
         assert conn.execute("SELECT COUNT(*) FROM learning_evidence WHERE source!='homework'").fetchone()[0] == 0
     assert client.get(f"/api/games/parent/{child['id']}/history").status_code == 403

@@ -216,6 +216,9 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
 .skill-story-block p { margin: 0; font-size: 15px; line-height: 1.45; }
 .skill-story-try { background: var(--sun); }
 .skill-story-played { background: var(--lime); }
+.skill-story-why { background: var(--forest); }
+.skill-story-why h5, .skill-story-why p { color: var(--on-forest); }
+.skill-story-why p { font-weight: 700; }
 .skill-story-try p, .skill-story-played p { font-weight: 700; }
 .skill-about { margin: 0; font-size: 14px; line-height: 1.5; }
 .skill-story .gap-details { margin-top: 0; font-size: 14px; }

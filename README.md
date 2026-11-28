@@ -2,7 +2,7 @@
 
 Sidekick is a local K–5 family prototype built with Next.js/TypeScript, FastAPI/Pydantic, and SQLite. Parents create profiles, unlock a PIN-protected dashboard, and review uploaded student work. Children upload a photo or PDF of a worksheet, quiz, test, or other Math/ELA work and review the verbatim extraction. When Sidekick reliably identifies the catalog skill a question is about, it offers a **game** for that skill. Every skill in the skill map ships with a game, new games can be written by a model against the Sidekick game kit, and no child sees a game until a person has approved it. The former standalone Practice section, diagnostic quizzes, and the earlier fixed-control activity system are retired. The [Sidekick design kit](https://preview--sidekick-colorway-studio.lovable.app/?__lovable_receipt=mat_6nx4bc71428r69zqdx974t1cnk), colors, components, and locally hosted fonts are retained.
 
-The flow, end to end: **upload work → Sidekick reads it and finds the skill → a game for that skill → the parent sees how play went.** Skill observations come only from uploaded work. Games are practice and never change the skill picture.
+The flow, end to end: **upload work → Sidekick reads it and finds the skill → a game for that skill → the parent sees how play went.** A skill's status follows the latest uploaded work, and games done well without hints count too (see [How a skill's status moves](#how-a-skills-status-moves)).
 
 ## Local setup
 
@@ -87,15 +87,24 @@ The parent portal is built around a **skill map**: one dot for every skill in th
 
 The map draws a dot in one of four ways: needs support, on track, seen in uploaded work but not enough to say yet, and not seen yet. The first three come from the statuses below; the last two are both `unassessed`, told apart by whether any uploaded question pointed at the skill.
 
-The skill map summarizes eligible student work evidence:
+### How a skill's status moves
 
 | Status | Meaning |
 | --- | --- |
 | `unassessed` | There is not enough reliable student work evidence to summarize the skill. |
-| `on_track` | At least one eligible correct response supports progress, with no eligible incorrect responses. |
-| `needs_support` | One confidently graded, eligible incorrect response shows where support may help. This is a student work observation, not a confirmed diagnostic result. |
+| `on_track` | The latest uploaded work on the skill is right, or games on it were done well without hints. |
+| `needs_support` | The latest uploaded work on the skill has a confidently graded, eligible incorrect response. This is a student work observation, not a confirmed diagnostic result. |
 
-`backend/gap/config.json` contains the application timezone, mapping confidence threshold, and number of distinct incorrect student work responses needed for a support observation.
+The rules live in [`backend/gap/reducer.py`](backend/gap/reducer.py) and walk one timeline, oldest first:
+
+- **Uploaded work, one upload at a time. The latest wins.** An upload with an incorrect response marks the skill `needs_support`. A later upload with at least two correct responses and none incorrect closes that gap. Correct answers on the same page as the incorrect one do not close it, and neither does one correct answer in each of two later uploads. With no gap open, one correct response is enough for `on_track`.
+- **Games done well without hints.** A finished game counts when its last, unaided round was solved on the first try with no hint in any unaided round (hints in the guided rounds are the game coaching and do not count against it). Done well on two different days after the latest incorrect work, the skill moves to `on_track`. Play never marks `needs_support`, and adds no evidence rows of its own.
+- **Newer incorrect work reopens a gap**, including one that play closed, and play from before it stops counting.
+- The same question counts once, the first time it is seen, so sending the same page again changes nothing.
+
+The parent's skill card says why a skill is on track when that is not plain from the uploaded evidence (a gap that newer work closed, or play). Game results come from the child's browser. Requiring the unaided round, two different days, and letting newer uploaded work win is what keeps one lucky or tampered result from deciding a status.
+
+`backend/gap/config.json` contains the application timezone, the mapping confidence threshold, the number of incorrect responses in an upload needed for a support observation (`homework_errors_for_support`), the correct responses a later upload needs to close a gap (`correct_to_close_gap`), and the number of different days of strong play needed (`strong_plays_for_on_track`).
 
 A repeated upload of the same question does not create a second observation. Ungraded or unmapped outcomes remain available for review without affecting skill states. The dashboard includes the source student work and any observed error pattern, parent explanation, and home tip. It does not initiate diagnostic checks, prerequisite quizzes, practice sessions, or scheduled rechecks. Student work alone does not award mastery.
 
@@ -142,7 +151,7 @@ Games are the one way Sidekick turns a skill into something to do. A game is a s
 
 Games are never generated while a child waits. A build is a background job (one per skill, not retried for a day after a failure) or a CLI run. A child whose homework points at a skill with an approved game sees the game card. Until a game for that skill is approved, the child sees that one is on the way and nothing else to play. The card looks again every few seconds while the page is open, so it changes to the game by itself once the game is ready. If a build for the child's skill did not pass its checks, the card says there is no game this time instead of showing nothing.
 
-Game results are recorded for the parent's Games tab. They come from the child's browser and are practice, so they do not change skill states and are not evidence.
+Game results are recorded for the parent's Games tab. They are not stored as evidence, but a game done well without hints counts toward the skill's status as described under [How a skill's status moves](#how-a-skills-status-moves).
 
 ```bash
 npm run db:migrate                      # adds the game tables (migration 008)

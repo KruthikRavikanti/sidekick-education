@@ -10,7 +10,7 @@ import secrets
 from backend.accounts.security import AccountError
 from backend.gap import targets
 from backend.gap.catalog import get_subskill
-from backend.gap.service import authorize
+from backend.gap.service import authorize, refresh_after_play
 
 from . import library
 from .config import GameSettings
@@ -164,6 +164,8 @@ def finish(security, kid_id, run_id, body, active):
             conn.execute("UPDATE game_runs SET status='completed',result_json=?,completed_at=? WHERE id=? AND status='in_progress'",
                          (library.encode(body.result.model_dump()), security.clock.now(), run_id))
             run = conn.execute('SELECT * FROM game_runs WHERE id=?', (run_id,)).fetchone()
+            # A game done well without hints counts toward the skill's status, so bring it up to date.
+            refresh_after_play(conn, kid_id, run['subskill_id'], security.clock.now())
         return _run_view(conn, run)
 
 
