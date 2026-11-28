@@ -255,7 +255,7 @@ test("a waiting game stays hidden until a parent approves it, then the child pla
   expect((await context.request.get(`/api/games/parent/${family.kid.id}/history`)).status()).toBe(403);
   expect((await context.request.get("/api/games/review")).status()).toBe(403);
 
-  // The parent sees what was played. Playing never changes the skill picture, which comes from uploaded work.
+  // The parent sees what was played. One game, even done well, does not move a skill: that takes two different days.
   await enterParent(page, context);
   await page.getByRole("button", { name: "Games", exact: true }).click();
   const history = page.locator(".game-history");
@@ -274,7 +274,7 @@ test("a waiting game stays hidden until a parent approves it, then the child pla
   await expect(skill.getByRole("heading", { name: "Know a/b is a copies of 1/b", exact: true })).toBeVisible();
   await expect(skill.getByText("Needs support", { exact: true })).toBeVisible();
   await expect(skill.locator(".skill-story-played")).toHaveText(/Froggy's Bridge\. Got the last round on the first try\./);
-  // Playing well did not move the skill: the picture still comes from the uploaded page.
+  // One game done well did not move the skill yet. It takes two different days, or newer uploaded work.
   await expect(page.getByLabel("Skill picture").locator("dd")).toHaveText(["1", "0", /^\d+$/]);
   expect(pageErrors).toEqual([]);
 });

@@ -1,7 +1,7 @@
 """Which skills a piece of uploaded work reliably points at.
 
 Read-only. Games use this to choose what a child plays after their work is read.
-It never changes a skill state and never promotes an observation into evidence.
+It is read-only: it never changes a skill state and never promotes an observation into evidence.
 """
 from backend.accounts.security import AccountError
 

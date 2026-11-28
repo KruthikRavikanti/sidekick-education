@@ -8,6 +8,11 @@ export interface LearningSkill {
   subskillId?: string;
   // The part of the grade this skill sits in, in a parent's words ("Fractions").
   area?: string;
+  // Where the status comes from: uploaded work, or games done well without hints.
+  basis?: "work" | "play" | null;
+  // Earlier work showed a gap and newer work or play has closed it.
+  closedGap?: boolean;
+  strongPlays?: number;
   parentExplanation?: string;
   observedPattern?: string;
   homeTip?: string;

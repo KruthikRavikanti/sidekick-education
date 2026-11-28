@@ -17,6 +17,12 @@ class ParentSkill(Input):
     status: Literal['unassessed', 'on_track', 'needs_support']
     # The part of the grade this skill sits in, in a parent's words ("Fractions").
     area: str = ''
+    # Where the status comes from: 'work' (uploaded work) or 'play' (games done well without hints).
+    basis: Literal['work', 'play'] | None = None
+    # True when earlier work showed a gap and newer work or play has closed it.
+    closedGap: bool = False
+    # Days with a game on this skill done well without hints, since the latest incorrect work.
+    strongPlays: int = 0
     parentExplanation: str | None = None
     observedPattern: str | None = None
     homeTip: str | None = None

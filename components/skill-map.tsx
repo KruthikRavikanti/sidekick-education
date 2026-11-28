@@ -109,6 +109,21 @@ function areaNote(area: Area) {
   return parts.join(" · ");
 }
 
+// Why a skill counts as on track when that is not plain from the uploaded evidence alone.
+function reason(skill: LearningSkill) {
+  if (skill.status !== "on_track") return null;
+  if (skill.basis === "play") {
+    const days = skill.strongPlays ?? 0;
+    const play = `the last round was right on the first try, with no hints, in games on ${days} different days`;
+    return skill.closedGap
+      ? `Earlier work showed a gap. Since then, ${play}.`
+      : `In play, ${play}.`;
+  }
+  return skill.closedGap
+    ? "Earlier work showed a gap. Newer uploaded work shows it right."
+    : null;
+}
+
 function SkillCard({
   skill,
   games,
@@ -121,6 +136,7 @@ function SkillCard({
     (game) => game.targetSkill?.id === (skill.subskillId || skill.id),
   );
   const open = shown !== "unseen";
+  const why = reason(skill);
   return (
     <article className={`skill-card skill-card-${skill.status}`}>
       <span className={`skill-status skill-${skill.status}`}>
@@ -130,9 +146,19 @@ function SkillCard({
       <code>{skill.commonCoreCode}</code>
       {open && (
         <div className="skill-story">
+          {why && (
+            <div className="skill-story-block skill-story-why">
+              <h5>Why it is on track</h5>
+              <p>{why}</p>
+            </div>
+          )}
           {skill.observedPattern && (
             <div className="skill-story-block skill-story-noticed">
-              <h5>What we noticed</h5>
+              <h5>
+                {skill.status === "on_track"
+                  ? "What we noticed earlier"
+                  : "What we noticed"}
+              </h5>
               <p>{skill.observedPattern}</p>
             </div>
           )}
