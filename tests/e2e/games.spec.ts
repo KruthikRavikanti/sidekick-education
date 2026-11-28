@@ -303,7 +303,7 @@ test("a reading and words page leads to its own game", async ({ page, context })
   await expect
     .poll(async () => (await (await context.request.get(`/api/games/kid/runs/${runId}`)).json()).status)
     .toBe("completed");
-  // "All done" takes the child home.
+  // "All done" offers the next step: play again, or done for today.
   const frame = page.frames().find((item) => item.url().includes("/frame"))!;
   const done = await frame.evaluate(() => {
     const node = document.querySelector('[data-sk-id="sk-done"]')!;
@@ -313,7 +313,27 @@ test("a reading and words page leads to its own game", async ({ page, context })
   });
   const box = (await page.locator("iframe.game-frame").boundingBox())!;
   await page.mouse.click(box.x + done.x, box.y + done.y);
-  await expect(page).toHaveURL(/\/kid$/);
+  const next = page.locator(".game-next");
+  await expect(next.getByRole("heading", { name: "Nice playing! What next?" })).toBeVisible();
+  // This child's work has pointed at one skill so far, so there is no other game to offer.
+  await expect(next.getByRole("button", { name: /^Next game:/ })).toHaveCount(0);
+  await expect(next.getByRole("link", { name: "Done for today", exact: true })).toHaveAttribute("href", "/kid");
+  await next.getByRole("button", { name: "Play again", exact: true }).click();
+  await expect.poll(() => page.url().split("/").pop()).not.toBe(runId);
+  await expect(page).toHaveURL(/\/kid\/games\/[0-9a-f]+$/);
+  const secondRun = page.url().split("/").pop()!;
+  await expect(page.locator("iframe.game-frame")).toBeVisible();
+
+  // Home now offers the game straight away, with no new upload, and says nothing about how the skill is going.
+  await page.goto("/kid");
+  const practice = page.getByRole("region", { name: "Keep practicing", exact: true });
+  await expect(practice).toBeVisible();
+  await expect(practice.getByRole("button")).toHaveCount(1);
+  await expect(practice).not.toContainText(/needs support|on track|not enough/i);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  // The game left half played is picked up again.
+  await practice.getByRole("button", { name: new RegExp(loaded.title) }).click();
+  await expect(page).toHaveURL(new RegExp(`/kid/games/${secondRun}$`));
 });
 
 test("work with no reliably matched skill shows the reading and no game card", async ({ page, context }) => {

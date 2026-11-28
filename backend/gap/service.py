@@ -81,6 +81,11 @@ def _recompute(conn, kid_id, subskill_id, now):
     return state, []
 
 
+def skill_state(conn, kid_id, subskill_id):
+    """One skill's current state, read-only, for callers that have already authorized the child."""
+    return _homework_state(conn, kid_id, subskill_id)
+
+
 def refresh_after_play(conn, kid_id, subskill_id, now):
     """Called in the caller's transaction when a game is finished, so the stored status keeps up."""
     return _recompute(conn, kid_id, subskill_id, now)[0]

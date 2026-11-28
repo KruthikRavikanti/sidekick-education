@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BookOpen, ChevronLeft, MessageCircle, Users } from "lucide-react";
 import { AccountShell, Avatar } from "./account-ui";
 import { RequireMode, useAccountSession } from "./account-session";
+import { KeepPracticing } from "./keep-practicing";
 import { WorksheetReader } from "./worksheet-reader";
 
 function KidContent() {
@@ -17,6 +18,7 @@ function KidContent() {
         <h1>Hey, {child.firstName}!</h1>
         <p>Let’s take a look at your work.</p>
       </section>
+      <KeepPracticing />
       <div className="kid-actions">
         <Link
           className="kid-action-card homework-action"

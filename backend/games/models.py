@@ -1,7 +1,7 @@
 """Strict shapes for model output and for what the browser may send back."""
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class Strict(BaseModel):
@@ -47,8 +47,16 @@ class UploadRef(Strict):
 
 
 class StartRequest(Strict):
-    uploadId: str = Field(min_length=1, max_length=64)
+    """A game starts from an upload (the skill is picked from it) or straight from a skill on the child's practice list."""
+    uploadId: str | None = Field(default=None, min_length=1, max_length=64)
+    subskillId: str | None = Field(default=None, min_length=1, max_length=64)
     idempotencyKey: str = Field(min_length=8, max_length=64, pattern=r'^[A-Za-z0-9_-]+$')
+
+    @model_validator(mode='after')
+    def one_source(self):
+        if (self.uploadId is None) == (self.subskillId is None):
+            raise ValueError('Give an upload or a skill, not both.')
+        return self
 
 
 class RoundResult(Strict):

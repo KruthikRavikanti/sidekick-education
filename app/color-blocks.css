@@ -70,6 +70,24 @@ h1, h2, h3 { font-family: Fredoka, Nunito, sans-serif; }
 .kid-welcome h1 { font-size: clamp(56px, 8vw, 104px); line-height: 0.95; letter-spacing: -1.5px; margin: 8px 0 12px; }
 .kid-welcome p:not(.account-eyebrow) { font-size: 24px; font-weight: 700; color: var(--forest); margin: 0; }
 .kid-actions { grid-column: 1; grid-row: 2 / span 2; max-width: none; margin: 0; }
+/* Keep practicing: games from earlier uploads, right under the welcome panel. It is only on the page when there is something to play. */
+.kid-practice { grid-column: 1 / -1; background: var(--sand); border-radius: var(--block-radius); padding: 28px 32px; }
+.kid-practice-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 16px; }
+.kid-practice-heading h2 { font-size: 28px; margin: 0; }
+.kid-practice-heading p { margin: 0; font-weight: 700; color: var(--forest); }
+.kid-practice-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.kid-practice-card { width: 100%; height: 100%; min-height: 88px; display: flex; align-items: center; gap: 14px; text-align: left; border: 0; border-radius: 26px; padding: 16px 18px; background: var(--cream); color: var(--forest); font: inherit; cursor: pointer; transition: transform 0.15s ease; }
+.kid-practice-card:hover:not(:disabled) { transform: translateY(-3px); }
+.kid-practice-card:disabled { cursor: default; opacity: 0.7; }
+.kid-practice-emoji { flex: 0 0 56px; height: 56px; display: grid; place-items: center; font-size: 30px; background: var(--sun); border-radius: 18px; }
+.kid-practice-words { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.kid-practice-words strong { font: 600 20px/1.15 Fredoka, Nunito, sans-serif; }
+.kid-practice-words span { font-size: 15px; line-height: 1.35; }
+.kid-practice-go { flex: 0 0 auto; background: var(--forest); color: var(--cream); font-weight: 800; padding: 10px 18px; border-radius: 999px; }
+@media (min-width: 761px) {
+  .shell-kid .account-main:has(> .kid-practice) { grid-template-rows: auto auto auto 1fr; }
+  .shell-kid .account-main:has(> .kid-practice) .kid-actions { grid-row: 3 / span 2; }
+}
 .kid-action-card { height: 100%; min-height: 320px; display: flex; flex-direction: column; gap: 12px; padding: 40px 44px; background: var(--orange); border: 0; box-shadow: none; border-radius: var(--block-radius); color: var(--forest); }
 .kid-action-card:hover { transform: translateY(-4px); box-shadow: none; }
 .kid-action-card h2 { font-size: clamp(40px, 4.6vw, 56px); line-height: 1; margin: 6px 0 0; }
@@ -195,6 +213,9 @@ body:has(.auth-layout, .picker-intro, .pin-card, .narrow-card, .kid-welcome, .ma
   body:has(.auth-layout, .picker-intro, .pin-card, .narrow-card, .kid-welcome, .main-upload, .main-results) :is(.account-shell, .app-shell) { padding-bottom: 144px; }
   .shell-kid .account-main:has(> .kid-welcome) { grid-template-columns: minmax(0, 1fr); }
   .kid-actions, .kid-chat-placeholder, .kid-steps { grid-column: 1; grid-row: auto; }
+  .kid-practice { padding: 22px 20px; }
+  .kid-practice-card { flex-wrap: wrap; }
+  .kid-practice-go { flex: 1 1 100%; text-align: center; }
   .kid-welcome { padding: 32px 28px; min-height: 0; }
   .kid-welcome::after { display: none; }
   .kid-action-card { min-height: 0; padding: 30px 28px; }

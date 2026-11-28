@@ -121,6 +121,32 @@
   width: auto;
 }
 
+/* After a game: play again, the next game, or done for today. */
+.game-next {
+  text-align: center;
+  padding: 40px 24px;
+  border-radius: var(--block-radius, 36px);
+  background: var(--sun);
+}
+.game-next > span {
+  font-size: 54px;
+  line-height: 1;
+}
+.game-next h2 {
+  margin: 10px 0 20px;
+  font-size: clamp(28px, 4vw, 40px);
+}
+.game-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+  justify-content: center;
+}
+.game-next-actions .button {
+  width: auto;
+}
+
 .game-history-note {
   margin: 0 0 24px;
   font-size: 13px;

@@ -22,6 +22,12 @@ def suggestion(uploadId: str, request: Request):
     return service.suggestion(security, kid_id, uploadId, active)
 
 
+@router.get('/kid/practice')
+def practice(request: Request):
+    security, kid_id, active = kid_context(request)
+    return service.practice(security, kid_id, active)
+
+
 @router.post('/kid/request')
 def request_build(body: UploadRef, request: Request, background: BackgroundTasks):
     security, kid_id, active = kid_context(request)

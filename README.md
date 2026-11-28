@@ -123,6 +123,17 @@ After **Read my work**, the results page asks the server what this child can pla
 
 The child sees a card with the game for that skill and taps **Play**. If the skill's game has not been approved yet, the card says a game is on the way. If nothing on the page was reliably matched, there is no card and the reading is shown as usual. The child does not answer setup questions or select a grade.
 
+### Keep practicing
+
+A child does not need a new upload to play again.
+
+- **On the home screen**, a **Keep practicing** row offers up to three games (`GET /api/games/kid/practice`). They come from the skills the child's earlier uploads reliably pointed at, by the same rules as above. Skills that need support come first, the least practiced first, then the most recent work. A skill that is on track drops off the row. Only games a child may be offered appear, so the approval rule still holds.
+- **After a game**, "All done" leads to a next step: **Play again**, **Next game** (the first game on the row for a different skill, when there is one), or **Done for today**.
+- A game starts from a skill with `POST /api/games/kid/start` and `subskillId` in place of `uploadId`. The skill has to come from that child's own uploads. A game left half played is picked up again instead of starting a second one.
+- The child is shown the game and never a status. "Needs support" is a parent's word.
+
+These plays count toward the skill's status like any other (see [How a skill's status moves](#how-a-skills-status-moves)).
+
 Parents open **Games** for a selected child to see what was played, the skill, how the last round went, hints used, and the known slips the child tried. Reviewers also get the link to the review page there.
 
 To try it locally with a configured provider, select a grade-3 child and upload the included [fraction page](public/samples/game-math-work.png) or [plural page](public/samples/game-ela-work.png). Load and approve the games for those skills first (`npm run games:seed -- --only froggys-bridge` and `--only twin-ray-zoo`, then approve them at `/parent/games`).

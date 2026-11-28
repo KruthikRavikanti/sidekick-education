@@ -20,6 +20,11 @@ export type GameSuggestionData = {
   // True when a person still has to approve a new game before it appears.
   approval?: boolean;
 };
+// Games to keep practicing, from earlier uploads. The child is shown the game, never a status.
+export type GamePractice = {
+  enabled: boolean;
+  items: { targetSkill: GameSkill; game: GameCard }[];
+};
 export type GameSolo = {
   solved: boolean;
   firstTry: boolean;
@@ -87,7 +92,9 @@ export type GameReviewDetail = GameReviewItem & {
   decisionNote: string | null;
   robotChecks: { name: string; ok: boolean; detail: string }[];
   // The six answers are the model reviewer's opinion. `issues` are its notes for the person who reviews.
-  modelReview: (Record<string, boolean> & { issues?: string[]; blockers?: string[] }) | null;
+  modelReview:
+    | (Record<string, boolean> & { issues?: string[]; blockers?: string[] })
+    | null;
   rounds: {
     id: string;
     phase: "guided" | "solo";
@@ -110,13 +117,23 @@ export type GameReviewList = {
   offset: number;
   limit: number;
   counts: { verified: number; approved: number; retired: number };
-  grades: { subject: "math" | "ela"; grade: string; waiting: number; total: number }[];
+  grades: {
+    subject: "math" | "ela";
+    grade: string;
+    waiting: number;
+    total: number;
+  }[];
   jobs: {
     id: string;
     status: "queued" | "running" | "failed";
     skill: { id: string; name: string };
     updatedAt: number;
     // Why the build stopped: what turned the game down last, after how many tries, and what it said.
-    failure: { code: string; stoppedBy: string | null; tries: number; problems: string[] } | null;
+    failure: {
+      code: string;
+      stoppedBy: string | null;
+      tries: number;
+      problems: string[];
+    } | null;
   }[];
 };

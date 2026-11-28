@@ -10,7 +10,7 @@ import secrets
 from backend.accounts.security import AccountError
 from backend.gap import targets
 from backend.gap.catalog import get_subskill
-from backend.gap.service import authorize, refresh_after_play
+from backend.gap.service import authorize, refresh_after_play, skill_state
 
 from . import library
 from .config import GameSettings
@@ -51,6 +51,47 @@ def _pick(conn, security, kid_id, upload_id, active, settings):
         ranked.append((0 if version else 1, priority, target, version))
     _, _, target, version = min(ranked, key=lambda item: item[:2])
     return target, version, None, since
+
+
+# How many games the child's home screen offers at once. A short row, not a to-do list.
+PRACTICE_LIMIT = 3
+
+
+def _pool(conn, security, kid_id, active):
+    """Every skill the child's own uploads reliably point at, newest upload first, as {skill id: skill}.
+
+    This is what a child may start a game for without a new upload. It uses the same rules as the
+    game offered after an upload, so nothing can be played that their work did not lead to.
+    """
+    authorize(security, conn, kid_id, active, 'kid')
+    found = {}
+    for upload in conn.execute("SELECT id FROM homework_uploads WHERE kid_id=? AND state='completed' ORDER BY created_at DESC, id", (kid_id,)).fetchall():
+        candidates, _ = targets.candidates(conn, security, kid_id, upload['id'], active, grade_of=library.grade_number)
+        for _, target, _ in sorted(candidates, key=lambda item: item[0]):
+            found.setdefault(target['subskill_id'], target)
+    return found
+
+
+def practice(security, kid_id, active):
+    """Up to three games to keep practicing, from earlier uploads, with no new upload needed.
+
+    Skills that need support come first, the least practiced first, then the most recent work.
+    A skill that is on track drops off the list. The child is told the game, never the status.
+    """
+    settings = GameSettings.from_env()
+    if not settings.enabled:
+        return dict(enabled=False, items=[])
+    with security.db.transaction() as conn:
+        ranked = []
+        for order, target in enumerate(_pool(conn, security, kid_id, active).values()):
+            state = skill_state(conn, kid_id, target['subskill_id'])
+            if state['status'] == 'on_track':
+                continue
+            version = library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade)
+            if version:
+                ranked.append((0 if state['status'] == 'needs_support' else 1, int(state.get('strong_plays') or 0), order, target, version))
+        ranked.sort(key=lambda item: item[:3])
+        return dict(enabled=True, items=[dict(targetSkill=skill_view(target), game=game_view(version)) for *_, target, version in ranked[:PRACTICE_LIMIT]])
 
 
 def suggestion(security, kid_id, upload_id, active):
@@ -128,7 +169,20 @@ def start(security, kid_id, body, active):
         earlier = conn.execute('SELECT run_id FROM game_start_requests WHERE kid_id=? AND request_key=?', (kid_id, body.idempotencyKey)).fetchone()
         if earlier:
             return _run_view(conn, conn.execute('SELECT * FROM game_runs WHERE id=?', (earlier['run_id'],)).fetchone())
-        target, version, _, _ = _pick(conn, security, kid_id, body.uploadId, active, settings)
+        if body.subskillId:
+            # Straight from the practice list or "play again": the skill must come from this child's own uploads.
+            target = _pool(conn, security, kid_id, active).get(body.subskillId)
+            if not target:
+                raise AccountError('not_found', 'That game was not found.', 404)
+            version = library.playable(conn, body.subskillId, settings.require_approval, settings.premade)
+            # A game left half played is picked up again instead of starting a second one.
+            unfinished = conn.execute("SELECT * FROM game_runs WHERE kid_id=? AND subskill_id=? AND game_version_id=? AND status='in_progress' ORDER BY started_at DESC LIMIT 1",
+                                      (kid_id, body.subskillId, version['id'])).fetchone() if version else None
+            if unfinished:
+                conn.execute('INSERT INTO game_start_requests VALUES (?,?,?,?)', (kid_id, body.idempotencyKey, unfinished['id'], security.clock.now()))
+                return _run_view(conn, unfinished)
+        else:
+            target, version, _, _ = _pick(conn, security, kid_id, body.uploadId, active, settings)
         if not target or not version:
             raise AccountError('no_game_ready', 'No game is ready for this skill yet.', 409)
         now, run_id = security.clock.now(), library.uid()
