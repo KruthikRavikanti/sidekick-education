@@ -210,11 +210,7 @@ test("kid parent URLs go to PIN gate before loading parent data; siblings and fo
   });
   const parentDataRequests: string[] = [];
   page.on("request", (request) => {
-    if (
-      /\/api\/parent\/(dashboard|settings|profiles|conversations)/.test(
-        request.url(),
-      )
-    )
+    if (/\/api\/parent\/(dashboard|settings|profiles)/.test(request.url()))
       parentDataRequests.push(request.url());
   });
   await page.goto("/parent/dashboard");

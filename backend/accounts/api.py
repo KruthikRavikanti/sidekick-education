@@ -5,11 +5,10 @@ from fastapi import APIRouter, Request, Response
 from fastapi.responses import JSONResponse
 
 from .models import (
-    ChangePin, ChooseKid, ConversationView, Credentials, CsrfView, DashboardView,
+    ChangePin, ChooseKid, Credentials, CsrfView,
     GateView, KidInput, KidView, OkView, PasswordChange, PickerKid, PickerView,
     Pin, ProfilesView, SessionView, SettingsView, SetupPin,
 )
-from .samples import get_conversation, get_dashboard
 from backend.gap.models import ParentDashboardView
 from backend.gap.service import parent_dashboard
 from .security import AccountError, digest, get_security, kid_view, require_kid, require_parent, require_session
@@ -371,13 +370,6 @@ def dashboard(profile_id: str, request: Request):
     security = get_security(request)
     active = require_parent(request)
     return parent_dashboard(security, active.account_id, profile_id, expected_session=active)
-
-
-@router.get('/parent/conversations/{profile_id}/{conversation_id}', response_model=ConversationView)
-def conversation(profile_id: str, conversation_id: str, request: Request):
-    security = get_security(request)
-    active = require_parent(request)
-    return get_conversation(security, active.account_id, profile_id, conversation_id, expected_session=active)
 
 
 @router.get('/kid/profile/{profile_id}', response_model=KidView)

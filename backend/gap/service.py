@@ -155,7 +155,7 @@ def _homework_metrics(conn, kid_id):
         grade = (decode(row['grading_json'], {}) or {}).get('correctness')
         if questions[identity] == 'ungraded' and grade in ('correct', 'incorrect'):
             questions[identity] = grade
-    return dict(sessionsThisWeek=0, timeSpentMinutes=0, problemsAttempted=len(questions),
+    return dict(problemsAttempted=len(questions),
                 problemsCorrect=list(questions.values()).count('correct'),
                 problemsUngraded=list(questions.values()).count('ungraded'))
 
@@ -181,9 +181,8 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
             skills.append(dict(id=row['id'], subskillId=row['id'], name=raw.get('subskill') or row['name'], subject='math' if row['subject'] == 'Math' else 'ela', commonCoreCode=raw.get('ccss_substandard') or row['skill_id'], status=state['status'],
                                area=area_for(raw, row['id'], row['subject']),
                                basis=state.get('basis'), closedGap=bool(state.get('closed_gap')), strongPlays=int(state.get('strong_plays') or 0),
-                               parentExplanation=raw.get('parent_explain'), observedPattern=pattern, homeTip=raw.get('home_tip'), evidence=evidence,
-                               traceback=[], stopReason=None, currentPracticeTarget=None, teacherSuggestion=None))
+                               parentExplanation=raw.get('parent_explain'), observedPattern=pattern, homeTip=raw.get('home_tip'), evidence=evidence))
         priority = {'needs_support': 0, 'on_track': 1, 'unassessed': 2}
         skills.sort(key=lambda skill: priority[skill['status']])
         analytics = _homework_metrics(conn, kid_id)
-    return dict(profile=profile.model_dump(), sample=False, skills=skills, analytics=analytics, conversations=[])
+    return dict(profile=profile.model_dump(), skills=skills, analytics=analytics)

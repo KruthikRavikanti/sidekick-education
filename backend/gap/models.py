@@ -27,15 +27,9 @@ class ParentSkill(Input):
     observedPattern: str | None = None
     homeTip: str | None = None
     evidence: list[dict[str, Any]] = Field(default_factory=list)
-    traceback: list[dict[str, Any]] = Field(default_factory=list)
-    stopReason: str | None = None
-    currentPracticeTarget: str | None = None
-    teacherSuggestion: str | None = None
 
 
 class ParentAnalytics(Input):
-    sessionsThisWeek: int
-    timeSpentMinutes: int
     problemsAttempted: int
     problemsCorrect: int
     problemsUngraded: int
@@ -43,7 +37,5 @@ class ParentAnalytics(Input):
 
 class ParentDashboardView(Input):
     profile: KidView
-    sample: bool = False
     skills: list[ParentSkill]
     analytics: ParentAnalytics
-    conversations: list[dict[str, Any]] = Field(default_factory=list)

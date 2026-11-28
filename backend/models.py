@@ -86,12 +86,3 @@ class Extraction(StrictModel):
 
 class ExtractionResponse(Extraction):
     source: Literal["live", "fixture"]
-
-
-class ErrorDetail(StrictModel):
-    code: str
-    message: str
-
-
-class ErrorResponse(StrictModel):
-    error: ErrorDetail

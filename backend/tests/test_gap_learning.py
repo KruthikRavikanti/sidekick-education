@@ -124,9 +124,9 @@ def test_parent_dashboard_is_read_only_and_homework_only(security_context, famil
     by_id = {skill['id']: skill for skill in data['skills']}
     assert by_id[SUBSKILL]['status'] == 'needs_support'
     assert by_id['3.OA.A.2-1']['status'] == 'unassessed'
-    assert all(skill['traceback'] == [] and skill['currentPracticeTarget'] is None for skill in data['skills'])
+    assert all('traceback' not in skill and 'currentPracticeTarget' not in skill for skill in data['skills'])
     assert set(skill['status'] for skill in data['skills']) <= {'unassessed', 'on_track', 'needs_support'}
-    assert data['analytics']['sessionsThisWeek'] == data['analytics']['timeSpentMinutes'] == 0
+    assert set(data['analytics']) == {'problemsAttempted', 'problemsCorrect', 'problemsUngraded'}
 
 
 def test_homework_analytics_use_first_usable_grade_per_question_even_when_unmapped(security_context, family):
@@ -137,34 +137,19 @@ def test_homework_analytics_use_first_usable_grade_per_question_even_when_unmapp
         for index, (fingerprint, grade) in enumerate([('one', None), ('one', 'correct'), ('one', 'incorrect'), ('two', 'ungraded'), ('three', 'incorrect'), ('four', 'correct')]):
             conn.execute("INSERT INTO homework_problems(id,upload_id,kid_id,page_number,problem_order,printed_id,extraction_json,context_json,fingerprint,teacher_marks_json,grading_json,created_at) VALUES(?,'upload',?,1,?,'label','{}','[]',?,'[]',?,?)", (f'problem-{index}', child['id'], index, fingerprint, json.dumps({'correctness': grade}) if grade else None, now))
         metrics = service._homework_metrics(conn, child['id'])
-    assert metrics == dict(sessionsThisWeek=0, timeSpentMinutes=0, problemsAttempted=4, problemsCorrect=2, problemsUngraded=1)
+    assert metrics == dict(problemsAttempted=4, problemsCorrect=2, problemsUngraded=1)
 
 
-@pytest.mark.parametrize('path', ['/api/learning/kid/next', '/api/learning/kid/submit', '/api/learning/kid/session/old/activity'])
-def test_retired_kid_routes_refuse_all_work_without_mutating(parent_client, security_context, family, path):
+@pytest.mark.parametrize('method,path', [('POST', '/api/learning/kid/next'), ('POST', '/api/learning/kid/submit'), ('POST', '/api/learning/parent/{kid}/extra-practice'),
+                                         ('GET', '/api/learning/parent/{kid}/adult'), ('GET', '/api/learning/parent/{kid}/dashboard')])
+def test_routes_of_the_removed_check_and_practice_workflow_are_gone(parent_client, security_context, family, method, path):
     child, _ = family
-    select_child(parent_client, child['id'])
-    response = mutate(parent_client, 'POST', path, json={})
-    assert response.status_code == 410 and response.json()['error']['code'] == 'feature_removed'
+    path = path.format(kid=child['id'])
+    response = parent_client.get(path) if method == 'GET' else mutate(parent_client, method, path, json={})
+    assert response.status_code in (404, 405)
     with security_context.db.transaction() as conn:
         assert not conn.execute('SELECT 1 FROM practice_attempts').fetchone()
-        assert not conn.execute('SELECT 1 FROM practice_assignments').fetchone()
         assert not conn.execute('SELECT 1 FROM learning_sessions').fetchone()
-    assert parent_client.post(path, json={}, headers={'Origin': 'http://testserver'}).status_code == 403
-
-
-@pytest.mark.parametrize('suffix,method', [('adult', 'GET'), ('adult/submit', 'POST'), ('extra-practice', 'POST')])
-def test_retired_parent_routes_retain_mode_and_ownership_isolation(parent_client, family, suffix, method):
-    child, _ = family
-    path = f"/api/learning/parent/{child['id']}/{suffix}"
-    response = parent_client.get(path) if method == 'GET' else mutate(parent_client, method, path, json={})
-    assert response.status_code == 410 and response.json()['error']['code'] == 'feature_removed'
-    foreign = f'/api/learning/parent/foreign/{suffix}'
-    response = parent_client.get(foreign) if method == 'GET' else mutate(parent_client, method, foreign, json={})
-    assert response.status_code == 404
-    select_child(parent_client, child['id'])
-    response = parent_client.get(path) if method == 'GET' else mutate(parent_client, method, path, json={})
-    assert response.status_code == 403
 
 
 def test_dashboard_and_evidence_cannot_cross_child_or_switched_context(security_context, family, parent_client):
