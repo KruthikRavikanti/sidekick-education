@@ -1,0 +1,199 @@
+# Sidekick staging and production
+
+This package prepares a persistent, single-host pilot deployment. It does not move
+DNS, purchase hosting, or replace the existing Vercel site. `www.sidekickedu.com`
+and the apex domain currently point to an existing Vercel application; keep that
+site in place until a backend host and a tested release are selected.
+
+| Environment | Branch | Public origin | Compose project |
+| --- | --- | --- | --- |
+| Staging | `staging` | `https://staging.sidekickedu.com` | `sidekick-staging` |
+| Production | `main` | `https://www.sidekickedu.com` | `sidekick-production` |
+
+Each project has its own database/uploads, backups, TLS state, credentials and
+worker. Staging uses synthetic family data. Never copy production databases,
+uploads, Google client secrets, SMTP accounts or model keys into staging.
+
+## What is already prepared
+
+- Next.js standalone production image; no development server in the release.
+- FastAPI image with pinned Python dependencies and private persistent storage.
+- Separate durable worker using the same environment's SQLite database.
+- Caddy TLS proxy that keeps API traffic on the application's origin. The API and
+  worker have no published host ports. Caddy handles public `/api/*` traffic
+  directly, preserving the client IP used by authentication throttles.
+- Fixed staging/production templates and a launch validator that rejects mixed
+  domains, insecure cookies, disabled approval, missing credentials and unbounded
+  hosted-use limits. Password signup starts disabled; Google signup is available
+  when its environment's OAuth client is configured.
+- Consistent database/private-file backups and restore verification using
+  `backend.maintenance`. Existing data is never overwritten by restore commands.
+- GitHub CI for application/browser tests, production builds, configuration
+  validation, and Linux container/worker smoke tests. Base images and action
+  versions are pinned; dependency upgrades should be reviewed deliberately.
+- A manual release-bundle workflow requiring successful CI for the exact commit
+  and the appropriate environment branch. It packages tracked source only and
+  does not deploy or switch public traffic.
+
+## Owner decisions before external users
+
+1. Choose a persistent Linux host, region, storage capacity, and spending limit.
+   The supplied edge configuration assumes separate staging and production hosts
+   with ports 80/443 available. A single host requires a shared TLS ingress that
+   routes the two hostnames to their isolated projects; starting both supplied
+   edge services on the same default ports will conflict.
+2. The requested production address is `www.sidekickedu.com`. Keep its current
+   Vercel site serving until the replacement release is tested, then perform a
+   deliberate cutover. If retaining a Vercel frontend, provision the durable
+   API/worker/storage separately and validate the complete trusted-proxy chain;
+   the current local SQLite/filesystem backend must not run on ephemeral storage.
+3. Create distinct Sidekick Google projects/clients for staging and production,
+   complete their branding and public-audience configuration, and register:
+   - `https://staging.sidekickedu.com/api/auth/google/callback`
+   - `https://www.sidekickedu.com/api/auth/google/callback`
+   The existing local client is registered for localhost and uses its project's
+   Touchgrass branding. A different client in that same project still shares its
+   project branding. Do not copy that client into the production template.
+4. Choose and configure outbound email. Existing password users must verify their
+   email in production, and password recovery needs delivery even while new
+   password signup is disabled. Set `PASSWORD_SIGNUP_ENABLED=true` only after
+   SMTP delivery, verification and recovery have passed a real staging check.
+5. Approve child-data consent, privacy notices, provider terms, retention periods,
+   deletion/export policy, and backup retention/off-site encryption. A Google
+   login or parent PIN does not by itself implement parental consent. This
+   runbook supplies no legal claims or fictional privacy policy.
+6. Choose verified staff reviewers and approve the actual games offered to the
+   pilot. Keep automatic generation off initially. Per-family processing counts
+   are not provider dollar budgets; configure provider spending alerts/caps too.
+
+## Prepare a host
+
+Install a current Docker Engine with the Compose v2 plugin, Git, and Python 3.
+Use a persistent disk with capacity monitoring. Restrict host access, keep system
+updates current, and allow only the required administration and HTTPS ports.
+The backend and worker run as UID/GID `10001`; new named volumes inherit their
+private directory permissions from the image. If substituting bind mounts,
+create and chown the private directories explicitly before launch.
+
+Check out the exact commit whose CI run passed. On the staging host:
+
+```sh
+git checkout staging
+cp deploy/staging.env.example deploy/staging.env
+chmod 600 deploy/staging.env
+# Fill in the host's own Google, model, TLS contact, and optional SMTP settings.
+bash deploy/manage.sh staging validate
+bash deploy/manage.sh staging build
+bash deploy/manage.sh staging init
+bash deploy/manage.sh staging up
+bash deploy/manage.sh staging status
+```
+
+On the production host use the tested `main` commit and replace `staging` with
+`production`. Both templates apply production security rules. `init` explicitly
+runs migrations and the curriculum import; it never seeds the demo account.
+The supplied Google/AI credential fields are intentionally blank. No secret is
+baked into either image, and the frontend receives only its internal backend URL.
+
+`SIDEKICK_ENV_FILE=/absolute/path/to/file.env` can select a host-managed env file.
+The wrapper fixes the Compose project name independently of that file. Use the
+wrapper for all operations to avoid accidentally selecting another stack's data.
+Never run `docker compose down --volumes` against an environment you intend to keep.
+
+The Next build serializes its rewrite destination as `http://api:8000`, and both
+isolated stacks use that private service alias. `lib/server-account.ts` reads the
+same URL at runtime. A deployment with a different backend topology needs its
+own build/configuration and an end-to-end cookie/proxy check.
+
+## DNS and TLS cutover
+
+The authoritative DNS provider is external to this repository (currently
+Namecheap). After the selected host is running and tested, add the exact records
+returned by that host/provider. Do not replace the zone or unrelated MX/TXT
+records. No DNS targets are guessed here because the backend host is undecided.
+
+For a full-stack host, point each approved hostname to that environment's host;
+Caddy obtains and renews its certificate once public DNS and ports 80/443 reach
+it. The Caddy configuration only serves its selected hostname. Decide separately
+how the apex `sidekickedu.com` should redirect to `www.sidekickedu.com`; preserve
+the current live apex route until the cutover is approved.
+
+Before opening registration, verify real Google sign-in on staging and
+production, including cancellation, existing-family linking, PIN setup/reset,
+logout, cross-tab profile changes, and browser history. Test real verification
+and recovery email delivery without sending mail to unrelated users.
+
+## Game library and worker
+
+The normal API/worker image has no Chromium. Approved stored games still play
+inside the locked iframe. Use the separate robot tool image to seed a small
+review queue; only reviewer approval makes seeded games available to children:
+
+```sh
+bash deploy/manage.sh staging games seed --subject math --grades 3
+```
+
+The tool image includes the matching Node/Playwright dependencies and Chromium.
+It can be large. For later automatic game generation, set
+`BACKEND_IMAGE_TARGET=robot` and deliberately enable
+`SIDEKICK_GAMES_AUTOGENERATE=true`, rebuild the API/worker, and set provider
+budgets first. Keep `SIDEKICK_GAMES_REQUIRE_APPROVAL=true` in every hosted stack.
+
+Only one worker is recommended for this SQLite pilot. The worker's heartbeat is
+checked by its container health check and `/api/ready`; `/api/health` is liveness.
+Use `bash deploy/manage.sh staging logs worker` for redacted worker diagnostics.
+A multi-host or autoscaling release needs a shared database/storage migration
+and an independently sized worker topology before increasing replica counts.
+
+## Backups and restore drills
+
+```sh
+bash deploy/manage.sh staging backup
+```
+
+The wrapper stops the environment's API/worker while taking a consistent
+snapshot, then restarts only the services that were previously running. The
+application's backup engine checks referenced private files and computes a hash
+manifest; the wrapper immediately exercises its restore/integrity path.
+Snapshots are private directories on the environment's separate `backup-data`
+volume, each containing `database.sqlite3`, `uploads/`, and `manifest.json`.
+
+Copy snapshots to the selected encrypted off-site store and schedule regular
+backups only after retention and encryption settings are agreed. A second
+volume on the same host is not disaster recovery. Monitor backup completion and
+free space; no automatic deletion policy is silently chosen here.
+
+Restore into a NEW data directory or volume using the same tested image:
+
+```sh
+# Run inside the environment's maintenance container with snapshot/target mounts.
+python -m deploy.backup verify /var/backups/sidekick/SNAPSHOT_DIRECTORY
+python -m deploy.backup restore /var/backups/sidekick/SNAPSHOT_DIRECTORY --destination /new-data
+```
+
+The deployment wrapper names the restored database `sidekick.db`, matching the
+Compose template. Check the restored environment's migration/worker readiness
+and authorized original-file retrieval before switching a live volume. Restore
+refuses an existing destination; the runbook does not provide a destructive
+overwrite command. For rollback, prefer the previous tested image. If a schema
+change is not backwards compatible, restore the complete corresponding backup
+to a new isolated volume and test it before switching traffic.
+
+## Release gates and monitoring
+
+Open feature PRs into `staging`, test there, then promote a reviewed PR into
+`main`. Require the `Application checks` and `Container smoke` CI jobs. Configure
+GitHub's `production` environment to require review and restrict its deployment
+branch to `main`; restrict `staging` to its matching branch. The release workflow
+checks the exact commit's successful CI conclusion before packaging it.
+
+Add external uptime monitoring for `/api/ready`, worker health, disk capacity,
+failed/stuck jobs, error rates, and SMTP/model failures. Caddy request access logs
+and Uvicorn access logs are disabled to avoid persisting OAuth codes/query
+strings and private work in general-purpose logs. Add redacted monitoring with
+the selected service rather than turning on raw request/body logging.
+
+Source bundles, images, deployment templates, a GitHub branch, and a successful CI
+run do not establish that a staging website has been deployed. Record the exact
+host, commit, image IDs, migration versions, tested HTTPS URL and backup snapshot
+in the release record when a real environment is brought online.

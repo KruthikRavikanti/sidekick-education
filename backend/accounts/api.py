@@ -1,7 +1,7 @@
 """FastAPI routes for account-owned profiles and session-scoped parent access."""
 import sqlite3
 import uuid
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Request, Response
 from fastapi.responses import JSONResponse
 
 from .models import (
@@ -12,9 +12,15 @@ from .models import (
 from backend.gap.models import ParentDashboardView
 from backend.gap.service import parent_dashboard
 from .security import AccountError, digest, get_security, kid_view, require_kid, require_parent, require_session
+from .email_api import router as email_router, issue_token
+from . import mail
 
 router = APIRouter(prefix='/api')
-PUBLIC = {'/api/health', '/api/auth/csrf', '/api/auth/signup', '/api/auth/login', '/api/auth/recovery'}
+router.include_router(email_router)
+PUBLIC = {'/api/health', '/api/ready', '/api/auth/csrf', '/api/auth/signup', '/api/auth/login', '/api/auth/recovery',
+          '/api/auth/providers', '/api/auth/google/start', '/api/auth/google/callback',
+          '/api/auth/password/reset', '/api/auth/email/verify', '/api/auth/capabilities'}
+UNVERIFIED_ALLOWED = {'/api/auth/session', '/api/auth/logout', '/api/auth/email/status', '/api/auth/email/resend'}
 
 
 class SessionSecurityMiddleware:
@@ -35,7 +41,9 @@ class SessionSecurityMiddleware:
             elif scope['path'] == '/api/auth/csrf' and request.headers.get('origin') and request.headers['origin'] not in security.settings.trusted_origins:
                 raise AccountError('csrf_failed', 'This request could not be verified. Refresh the page and try again.', 403)
             if scope['path'] not in PUBLIC and scope['method'] != 'OPTIONS':
-                require_session(request)
+                active = require_session(request)
+                if scope['path'] not in UNVERIFIED_ALLOWED:
+                    security.require_verified_email(active)
             # Bound JSON/auth input separately from the existing multipart image cap.
             if scope['method'] in {'POST', 'PUT', 'PATCH', 'DELETE'} and scope['path'] not in {'/api/extract', '/api/images/preview'} and not scope['path'].endswith('/uploads'):
                 body = bytearray()
@@ -75,8 +83,7 @@ def csrf(request: Request, response: Response):
 
 @router.get('/auth/recovery')
 def recovery():
-    # TODO: email delivery and verified password recovery before pilot.
-    return {'message': 'Email password recovery is coming soon. Contact the parent who owns this account.'}
+    return {'message': 'Enter your account email to request a password reset link. Google-only accounts can sign in with Google.'}
 
 
 def revoke_current(connection, request, security):
@@ -86,20 +93,30 @@ def revoke_current(connection, request, security):
 
 
 @router.post('/auth/signup', response_model=SessionView, status_code=201)
-def signup(body: Credentials, request: Request, response: Response):
+def signup(body: Credentials, request: Request, response: Response, background_tasks: BackgroundTasks):
     security = get_security(request)
+    # Persist the limit before Argon2 work and independently of signup's later
+    # transaction: duplicate-email failures cannot roll the attempt counter back.
+    with security.db.transaction() as connection:
+        security.rate_limit(connection, 'signup', request.client.host if request.client else 'local', 20)
+    if not security.settings.password_signups_enabled:
+        raise AccountError('password_signup_disabled', 'Create your account with Google. Password sign-in is still available for existing accounts.', 503)
     email = security.normalize_email(body.email)
     security.validate_password(body.password)
+    sender = mail.sender_for(request, security) if security.settings.email_verification_required else None
     password_hash = security.hash_secret(body.password)
     try:
         with security.db.transaction() as connection:
-            security.rate_limit(connection, 'signup', request.client.host if request.client else 'local', 20)
             account_id = uuid.uuid4().hex
             connection.execute('INSERT INTO accounts(id,email,password_hash,created_at) VALUES (?,?,?,?)', (account_id, email, password_hash, security.clock.now()))
+            account = connection.execute('SELECT * FROM accounts WHERE id=?', (account_id,)).fetchone()
+            verification = issue_token(connection, security, account, 'verify') if sender else None
             revoke_current(connection, request, security)
             token = security.new_session(connection, account_id)
     except sqlite3.IntegrityError:
         raise AccountError('email_exists', 'An account with this email already exists.', 409) from None
+    if verification:
+        mail.queue_action(request, security, background_tasks, sender, email, 'verify', verification)
     return security.install_session(request, response, token)
 
 
@@ -115,7 +132,8 @@ def login(body: Credentials, request: Request, response: Response):
         security.rate_limit(connection, 'login-email', email, 10)
         security.rate_limit(connection, 'login-ip', request.client.host if request.client else 'local', 40)
         account = connection.execute('SELECT * FROM accounts WHERE email=?', (email,)).fetchone()
-        valid = security.verify_secret(account['password_hash'] if account else None, body.password)
+        valid = security.verify_secret(account['password_hash'] if account and account['password_auth_enabled'] else None, body.password)
+        valid = valid and bool(account and account['password_auth_enabled'])
         if account and valid:
             if security.hasher.check_needs_rehash(account['password_hash']):
                 connection.execute('UPDATE accounts SET password_hash=? WHERE id=?', (security.hash_secret(body.password), account['id']))
@@ -189,7 +207,7 @@ def select_kid(body: ChooseKid, request: Request):
     with security.db.transaction() as connection:
         security.assert_active(connection, active)
         security.owned_kid(connection, active.account_id, body.profileId)
-        connection.execute("UPDATE sessions SET mode='kid',active_kid_profile_id=?,parent_last_activity_at=NULL,parent_expires_at=NULL,version=version+1 WHERE token_digest=?", (body.profileId, active.token_digest))
+        connection.execute("UPDATE sessions SET mode='kid',active_kid_profile_id=?,parent_last_activity_at=NULL,parent_expires_at=NULL,google_verified_at=NULL,version=version+1 WHERE token_digest=?", (body.profileId, active.token_digest))
     return security.session_view(require_session(request))
 
 
@@ -199,9 +217,15 @@ def parent_gate(request: Request):
     active = require_session(request)
     with security.db.transaction() as connection:
         security.assert_active(connection, active)
-        account = connection.execute('SELECT parent_pin_hash,pin_locked_until FROM accounts WHERE id=?', (active.account_id,)).fetchone()
+        account = connection.execute('SELECT * FROM accounts WHERE id=?', (active.account_id,)).fetchone()
+        google = connection.execute('SELECT 1 FROM account_google_identities WHERE account_id=?', (active.account_id,)).fetchone()
+        verified = connection.execute('SELECT google_verified_at FROM sessions WHERE token_digest=?', (active.token_digest,)).fetchone()[0]
     locked = account['pin_locked_until']
-    return GateView(pinSetupRequired=account['parent_pin_hash'] is None, lockedUntil=locked if locked and locked > security.clock.now() else None)
+    from .google import GOOGLE_PROOF_SECONDS
+    fresh = active.mode != 'kid' and verified is not None and 0 <= security.clock.now() - verified < GOOGLE_PROOF_SECONDS
+    return GateView(pinSetupRequired=account['parent_pin_hash'] is None,
+                    lockedUntil=locked if locked and locked > security.clock.now() else None,
+                    hasPassword=bool(account['password_auth_enabled']), googleConnected=bool(google), googleReauthRequired=not fresh)
 
 
 def check_pin_confirmation(body):
@@ -215,10 +239,18 @@ def replace_pin(body: SetupPin, request: Request, initial: bool):
     check_pin_confirmation(body)
     already_set = False
     with security.db.transaction() as connection:
-        security.assert_active(connection, active)
+        session_row = security.assert_active(connection, active)
         account = connection.execute('SELECT * FROM accounts WHERE id=?', (active.account_id,)).fetchone()
         already_set = initial and account['parent_pin_hash'] is not None
-        valid = security.account_password(connection, active.account_id, body.password)
+        if account['password_auth_enabled']:
+            valid = security.account_password(connection, active.account_id, body.password or '')
+        else:
+            from .google import GOOGLE_PROOF_SECONDS
+            verified = session_row['google_verified_at']
+            if (active.mode == 'kid' or verified is None
+                    or not 0 <= security.clock.now() - verified < GOOGLE_PROOF_SECONDS):
+                raise AccountError('google_reauth_required', 'Verify your Google account before saving a parent PIN.', 401)
+            valid = True
         if valid and not already_set:
             connection.execute('UPDATE accounts SET parent_pin_hash=?,failed_pin_attempts=0,pin_locked_until=NULL WHERE id=?', (security.hash_secret(body.pin), active.account_id))
             security.invalidate_parent_unlocks(connection, active.account_id)
@@ -307,8 +339,11 @@ def parent_settings(request: Request):
     active = require_parent(request)
     with security.db.transaction() as connection:
         security.assert_active(connection, active, 'parent')
-        account = connection.execute('SELECT email FROM accounts WHERE id=?', (active.account_id,)).fetchone()
-    return SettingsView(email=account['email'])
+        account = connection.execute('SELECT email,password_auth_enabled,email_verified_at FROM accounts WHERE id=?', (active.account_id,)).fetchone()
+        google = connection.execute('SELECT 1 FROM account_google_identities WHERE account_id=?', (active.account_id,)).fetchone()
+    from .google import configured
+    return SettingsView(email=account['email'], hasPassword=bool(account['password_auth_enabled']),
+                        googleConnected=bool(google), googleAvailable=configured(security), emailVerified=account['email_verified_at'] is not None)
 
 
 @router.get('/parent/profiles', response_model=ProfilesView)

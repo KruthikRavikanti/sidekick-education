@@ -5,6 +5,7 @@ from starlette.datastructures import UploadFile
 
 from backend.accounts.security import AccountError, get_security, require_kid, require_parent, require_session
 from backend.provider import ExtractionError, extract_with_vision
+from backend.processing import enqueue_upload, processing_mode
 from .homework import authorized_file, delete_upload, list_uploads, persist_ingest, resume_upload, upload_view
 from .storage import max_upload_bytes, setting_int
 
@@ -50,8 +51,11 @@ async def upload(request,kid_id=None,background=None):
         def extractor(_png):
             return extract_fixture(data)
     adapter = getattr(request.app.state,"gap_adapter",None)
-    result = await persist_ingest(security,kid_id,data,file.content_type,extractor=extractor,expected_session=session,adapter=adapter,source=source,idempotency_key=request.headers.get("Idempotency-Key"),defer_processing=background is not None)
-    if background is not None and result["state"] != "completed":
+    durable = processing_mode(security) == 'worker'
+    result = await persist_ingest(security,kid_id,data,file.content_type,extractor=extractor,expected_session=session,adapter=adapter,source=source,idempotency_key=request.headers.get("Idempotency-Key"),defer_processing=durable or background is not None)
+    if durable and result["state"] != "completed":
+        enqueue_upload(security, kid_id, result['id'], expected_session=session)
+    elif background is not None and result["state"] != "completed":
         background.add_task(background_resume,security,kid_id,result["id"],extractor=extractor,expected_session=session,adapter=adapter)
     if session.mode != "parent":
         result.pop("problems",None)
@@ -127,6 +131,9 @@ async def retry(request,upload_id,kid_id=None,background=None):
         from .homework import _owned_upload
         stored=_owned_upload(security,connection,kid_id,upload_id,session)
         source=stored["source"]
+    if processing_mode(security) == 'worker':
+        enqueue_upload(security, kid_id, upload_id, expected_session=session, retry=True)
+        return upload_view(security, kid_id, upload_id, expected_session=session, include_analysis=session.mode == 'parent')
     extractor=extract_with_vision
     if source == "fixture":
         from backend.main import extract_fixture

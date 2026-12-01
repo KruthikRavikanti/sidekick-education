@@ -17,6 +17,7 @@ import type {
   DashboardData,
   Grade,
   KidProfile,
+  ParentSettingsView,
   SessionView,
 } from "@/lib/account-types";
 import type { GameHistoryItem } from "@/lib/game-types";
@@ -24,6 +25,7 @@ import { RequireMode, useAccountSession } from "./account-session";
 import { HomeworkUploads } from "./homework-uploads";
 import { ParentGameHistory } from "./game-history";
 import { SkillMap } from "./skill-map";
+import { GoogleAuthButton } from "./google-auth";
 import {
   AccountShell,
   AVATARS,
@@ -265,7 +267,7 @@ function ProfileManagement({
 
 function ParentSettings() {
   const { accept } = useAccountSession();
-  const [email, setEmail] = useState("");
+  const [settings, setSettings] = useState<ParentSettingsView | null>(null);
   const [currentPin, setCurrentPin] = useState("");
   const [pin, setPin] = useState("");
   const [confirmPin, setConfirmPin] = useState("");
@@ -275,10 +277,12 @@ function ParentSettings() {
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     const controller = new AbortController();
-    api<{ email: string }>("/api/parent/settings", {
+    api<ParentSettingsView>("/api/parent/settings", {
       signal: controller.signal,
     })
-      .then((data) => setEmail(data.email))
+      .then((data) => {
+        if (!controller.signal.aborted) setSettings(data);
+      })
       .catch((caught) => {
         if (!controller.signal.aborted) setError(errorMessage(caught));
       });
@@ -330,11 +334,38 @@ function ParentSettings() {
       <div className="section-heading">
         <div>
           <h2>Parent settings</h2>
-          <p>{email}</p>
+          <p>{settings?.email}</p>
         </div>
         <LogoutButton />
       </div>
       <FormError message={error} />
+      {settings && (
+        <div className="settings-form google-account-settings">
+          <h3>Google sign-in</h3>
+          {settings.googleConnected ? (
+            <p>
+              Google is connected. You can use it to sign in to this family’s
+              account.
+              {!settings.hasPassword &&
+                " Your parent PIN still protects parent mode."}
+            </p>
+          ) : settings.googleAvailable ? (
+            <>
+              <p>Connect Google to sign in to this same account next time.</p>
+              <GoogleAuthButton
+                intent="link"
+                disabled={busy}
+                onError={setError}
+                onBusyChange={setBusy}
+              >
+                Connect Google
+              </GoogleAuthButton>
+            </>
+          ) : (
+            <p>Google sign-in is not configured for this Sidekick installation.</p>
+          )}
+        </div>
+      )}
       <div className="settings-grid">
         <form className="settings-form" onSubmit={changePin}>
           <h3>
@@ -385,36 +416,38 @@ function ParentSettings() {
             Change PIN
           </button>
         </form>
-        <form className="settings-form" onSubmit={changePassword}>
-          <h3>
-            <ShieldCheck size={19} aria-hidden="true" />
-            Change your password
-          </h3>
-          <p>This signs out other sessions and returns you to the picker.</p>
-          <label htmlFor="current-password">Current password</label>
-          <input
-            id="current-password"
-            type="password"
-            autoComplete="current-password"
-            required
-            maxLength={128}
-            value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
-          />
-          <label htmlFor="new-password">New password</label>
-          <input
-            id="new-password"
-            type="password"
-            autoComplete="new-password"
-            required
-            maxLength={128}
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-          />
-          <button className="button primary" disabled={busy}>
-            Change password
-          </button>
-        </form>
+        {settings?.hasPassword && (
+          <form className="settings-form" onSubmit={changePassword}>
+            <h3>
+              <ShieldCheck size={19} aria-hidden="true" />
+              Change your password
+            </h3>
+            <p>This signs out other sessions and returns you to the picker.</p>
+            <label htmlFor="current-password">Current password</label>
+            <input
+              id="current-password"
+              type="password"
+              autoComplete="current-password"
+              required
+              maxLength={128}
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+            />
+            <label htmlFor="new-password">New password</label>
+            <input
+              id="new-password"
+              type="password"
+              autoComplete="new-password"
+              required
+              maxLength={128}
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+            />
+            <button className="button primary" disabled={busy}>
+              Change password
+            </button>
+          </form>
+        )}
       </div>
     </section>
   );
