@@ -1,0 +1,28 @@
+{
+    email {$TLS_CONTACT_EMAIL}
+    admin off
+}
+
+{$SITE_DOMAIN} {
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        -Server
+    }
+    request_body {
+        max_size 32MB
+    }
+    # Keep client API calls on the same origin and preserve the real client IP.
+    # Caddy replaces incoming forwarded headers; the API is not published.
+    handle /api/* {
+        reverse_proxy api:8000
+    }
+    handle {
+        reverse_proxy web:3000
+    }
+    # Request access logs are deliberately disabled: OAuth callback query strings
+    # and uploaded work must not be copied into a general access-log stream.
+}

@@ -36,8 +36,14 @@ interface SessionContextValue {
 const SessionContext = createContext<SessionContextValue | null>(null);
 const fingerprint = (session: SessionView | null) =>
   session
-    ? `${session.mode}:${session.activeKidProfileId}:${session.version}`
+    ? `${session.mode}:${session.activeKidProfileId}:${session.version}:${session.verificationRequired}`
     : "signed-out";
+function sessionDestination(session: SessionView | null) {
+  if (!session) return "/login";
+  if (session.verificationRequired) return "/verify-email";
+  if (session.mode === "parent") return "/parent/dashboard";
+  return session.mode === "kid" ? "/kid" : "/profiles";
+}
 const storageKey = "sidekick-session-change";
 function pausePrivateUI() {
   document.documentElement.setAttribute("data-session-paused", "true");
@@ -69,16 +75,7 @@ export function AccountSessionProvider({
       setSession(next);
       setChecking(false);
       setConnectionError(false);
-      setDestination(
-        target ||
-          (!next
-            ? "/login"
-            : next.mode === "parent"
-              ? "/parent/dashboard"
-              : next.mode === "kid"
-                ? "/kid"
-                : "/profiles"),
-      );
+      setDestination(target || sessionDestination(next));
       // Only a nonce leaves this tab. Account, profile and learning data stay in memory.
       channel.current?.postMessage("changed");
       try {
@@ -101,7 +98,8 @@ export function AccountSessionProvider({
         let next = await api<SessionView>("/api/auth/session");
         // A superseded check must never mutate the session after its caller left.
         if (ticket !== generation.current) return;
-        const lockedParent = mustLockParent && next.mode === "parent";
+        const lockedParent =
+          mustLockParent && next.mode === "parent" && !next.verificationRequired;
         if (lockedParent)
           next = await api<SessionView>("/api/session/picker", {
             method: "POST",
@@ -111,16 +109,14 @@ export function AccountSessionProvider({
         if (fingerprint(sessionRef.current) !== fingerprint(next)) {
           clearPrivateRequests();
           setDestination(
-            lockedParent ||
-              (!external &&
-                sessionRef.current?.mode === "parent" &&
-                next.mode === "picker")
-              ? "/parent/unlock"
-              : next.mode === "parent"
-                ? "/parent/dashboard"
-                : next.mode === "kid"
-                  ? "/kid"
-                  : "/profiles",
+            next.verificationRequired
+              ? "/verify-email"
+              : lockedParent ||
+                  (!external &&
+                    sessionRef.current?.mode === "parent" &&
+                    next.mode === "picker")
+                ? "/parent/unlock"
+                : sessionDestination(next),
           );
         }
         sessionRef.current = next;
@@ -337,15 +333,9 @@ export function RequireMode({
   useEffect(() => {
     if (checking || connectionError) return;
     if (!session) router.replace("/login");
+    else if (session.verificationRequired) router.replace("/verify-email");
     else if (mode && session.mode !== mode)
-      router.replace(
-        destination ||
-          (session.mode === "parent"
-            ? "/parent/dashboard"
-            : session.mode === "kid"
-              ? "/kid"
-              : "/profiles"),
-      );
+      router.replace(destination || sessionDestination(session));
   }, [checking, connectionError, session, mode, router, destination]);
   if (connectionError)
     return (
@@ -356,7 +346,10 @@ export function RequireMode({
         </button>
       </div>
     );
-  if (checking || !session || (mode && session.mode !== mode))
+  if (
+    checking || !session || session.verificationRequired ||
+    (mode && session.mode !== mode)
+  )
     return <SessionLoading />;
   return <>{children}</>;
 }

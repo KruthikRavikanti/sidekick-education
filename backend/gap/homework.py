@@ -12,6 +12,7 @@ from starlette.concurrency import run_in_threadpool
 from backend.accounts.security import AccountError
 from backend.models import Extraction, ExtractionResponse
 from backend.provider import ExtractionError
+from backend.usage import check_upload, metered_upload
 from .grading import grade_homework, language_task_supported, ungraded
 from .homework_models import GradeDecision, MappingDecision, SignatureDecision
 from .storage import cleanup_references, content_hash, mask_header, prepare_pages, read_bytes, save_bytes
@@ -125,7 +126,7 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
         raise AccountError("invalid_idempotency_key", "Use a shorter worksheet request key.", 400)
     digest = content_hash(data)
     with security.db.transaction() as connection:
-        assert_scope(security, connection, kid_id, expected_session)
+        profile = assert_scope(security, connection, kid_id, expected_session)
         existing = _existing_upload(connection,kid_id,digest,idempotency_key)
         if existing and existing["content_hash"] != digest:
             raise AccountError("idempotency_conflict", "That request key already belongs to another worksheet.", 409)
@@ -134,6 +135,8 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
         existing_id = existing["id"] if existing else None
         if existing_id:
             _note_request(connection,kid_id,existing_id,digest,idempotency_key,security.clock.now())
+        else:
+            check_upload(connection, security, profile['account_id'])
     if existing_id:
         if defer_processing:
             return upload_view(security,kid_id,existing_id,expected_session=expected_session)
@@ -147,14 +150,17 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
         upload_id = secrets.token_hex(16)
         now = security.clock.now()
         with security.db.transaction() as connection:
-            assert_scope(security, connection, kid_id, expected_session)
+            profile = assert_scope(security, connection, kid_id, expected_session)
             existing = _existing_upload(connection,kid_id,digest,idempotency_key)
             if existing:
                 if existing["content_hash"] != digest:
                     raise AccountError("idempotency_conflict", "That request key already belongs to another worksheet.", 409)
                 upload_id = existing["id"]
             else:
+                stored_bytes = len(data) + sum(len(page) for page in pages)
+                check_upload(connection, security, profile['account_id'], stored_bytes, reserve=True)
                 connection.execute("INSERT INTO homework_uploads(id,kid_id,content_hash,idempotency_key,file_ref,mime,pages_json,source,state,stage,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", (upload_id,kid_id,digest,idempotency_key,references[0],mime,_json(references[1:]),source,"pending","extraction",now,now))
+                connection.execute('UPDATE homework_uploads SET stored_bytes=? WHERE id=?', (stored_bytes, upload_id))
             _note_request(connection,kid_id,upload_id,digest,idempotency_key,now)
         if existing:
             cleanup_references(security, references)
@@ -178,6 +184,7 @@ async def _extract(extractor, png):
     return Extraction.model_validate(value).model_dump()
 
 
+@metered_upload
 async def resume_upload(security, kid_id, upload_id, *, extractor, expected_session=None, adapter=None, raise_extraction_errors=False):
     lease = secrets.token_hex(16)
     with security.db.transaction() as connection:

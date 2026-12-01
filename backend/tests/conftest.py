@@ -58,6 +58,8 @@ def game_settings_from_code_only(monkeypatch):
     for name in ('SIDEKICK_GAMES_ENABLED', 'SIDEKICK_GAMES_REQUIRE_APPROVAL', 'SIDEKICK_GAMES_AUTOGENERATE', 'SIDEKICK_GAMES_PREMADE', 'SIDEKICK_GAMES_NEW_EVERY_UPLOAD',
                  'SIDEKICK_GAMES_PLAYGROUND', 'SIDEKICK_GAME_REVIEWERS', 'GAMES_MODEL', 'GAMES_TIMEOUT_SECONDS'):
         monkeypatch.delenv(name, raising=False)
+    for name in ('GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_REDIRECT_URI'):
+        monkeypatch.delenv(name, raising=False)
 
 
 @pytest.fixture

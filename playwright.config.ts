@@ -32,6 +32,9 @@ export default defineConfig({
         APP_ENV: "test",
         // A developer's own backend/.env must not steer these tests or let them call a real model.
         VISION_API_KEY: "",
+        GOOGLE_CLIENT_ID: "sidekick-e2e.apps.googleusercontent.com",
+        GOOGLE_CLIENT_SECRET: "test-only-secret",
+        GOOGLE_REDIRECT_URI: "http://localhost:3000/api/auth/google/callback",
         SIDEKICK_GAMES_ENABLED: "true",
         SIDEKICK_GAMES_REQUIRE_APPROVAL: "true",
         SIDEKICK_GAMES_AUTOGENERATE: "false",

@@ -3,6 +3,7 @@ from fastapi import APIRouter, BackgroundTasks, Request
 from fastapi.responses import Response
 
 from backend.accounts.security import AccountError, get_security, require_parent, require_session
+from backend.processing import processing_mode, synchronize_games
 from . import jobs, service
 from .models import DecisionRequest, FinishRequest, StartRequest, UploadRef
 
@@ -33,8 +34,11 @@ def request_build(body: UploadRef, request: Request, background: BackgroundTasks
     security, kid_id, active = kid_context(request)
     result = service.request_build(security, kid_id, body.uploadId, active)
     if result['queued']:
-        # Runs after the response. The child never waits on a model.
-        background.add_task(jobs.drain, security.db, security.clock, getattr(request.app.state, 'game_adapter', None), getattr(request.app.state, 'game_robot', None))
+        if processing_mode(security) == 'worker':
+            synchronize_games(security)
+        else:
+            # Development/test convenience; production uses the durable worker.
+            background.add_task(jobs.drain, security.db, security.clock, getattr(request.app.state, 'game_adapter', None), getattr(request.app.state, 'game_robot', None))
     return result
 
 

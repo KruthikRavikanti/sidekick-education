@@ -22,6 +22,7 @@ export async function serverSession(): Promise<SessionView | null> {
 export async function requireAccount(mode?: SessionView["mode"]) {
   const session = await serverSession();
   if (!session) redirect("/login");
+  if (session.verificationRequired) redirect("/verify-email");
   if (mode === "parent" && session.mode !== "parent")
     redirect("/parent/unlock");
   if (mode === "kid" && (session.mode !== "kid" || !session.activeKid))

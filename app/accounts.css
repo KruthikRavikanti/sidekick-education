@@ -222,6 +222,64 @@ html[data-session-paused="true"] body {
   max-width: 450px;
   width: 100%;
 }
+.auth-google-option {
+  margin-top: 22px;
+}
+.google-auth-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 1px solid #747775;
+  border-radius: 12px;
+  background: white;
+  color: #1f1f1f;
+  font: 700 14px Nunito, sans-serif;
+  cursor: pointer;
+}
+.google-auth-button svg {
+  flex-shrink: 0;
+}
+.google-auth-button:hover:not(:disabled) {
+  background: #f2f2f2;
+}
+.google-auth-button:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+.google-auth-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  font-size: 12px;
+  color: var(--on-forest);
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+.google-pin-verification,
+.google-account-settings {
+  margin-top: 22px;
+}
+.google-pin-verification > p,
+.google-account-settings > p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 18px;
+}
 .auth-switch {
   font-size: 12px !important;
   margin-top: 25px !important;
@@ -613,6 +671,12 @@ html[data-session-paused="true"] body {
   font-size: 12px;
   line-height: 1.8;
   margin: 12px 0 20px;
+}
+.settings-form.google-account-settings {
+  margin-bottom: 24px !important;
+}
+.google-account-settings .google-auth-button {
+  max-width: 320px;
 }
 .kid-welcome {
   text-align: center;

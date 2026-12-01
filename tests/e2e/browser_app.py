@@ -15,6 +15,20 @@ if Path(os.getenv('SIDEKICK_PRIVATE_UPLOAD_DIR','')).resolve() != Path(str(datab
     raise RuntimeError('Browser artifacts require storage beside the isolated test database.')
 
 from backend.main import app
+from backend.accounts import google
+from backend.accounts.security import AccountError
+
+
+async def synthetic_google_identity(settings, code, verifier, nonce):
+    # Browser tests intercept Google's authorization page and return these codes.
+    # Keep the production callback, state/PKCE, sessions and PIN checks intact.
+    if (settings.client_id != 'sidekick-e2e.apps.googleusercontent.com'
+            or code not in {'google-e2e-new', 'google-e2e-existing'}):
+        raise AccountError('google_failed', 'This test Google account is unavailable.', 502)
+    return {'sub': code, 'email': code + '@example.com'}
+
+
+google.exchange_identity = synthetic_google_identity
 
 
 @app.middleware('http')

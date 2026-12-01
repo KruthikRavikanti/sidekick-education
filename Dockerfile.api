@@ -1,0 +1,44 @@
+# syntax=docker/dockerfile:1
+FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libheif1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 sidekick \
+    && useradd --uid 10001 --gid sidekick --create-home sidekick \
+    && mkdir -p /var/lib/sidekick /var/backups/sidekick \
+    && chown sidekick:sidekick /var/lib/sidekick /var/backups/sidekick \
+    && chmod 700 /var/lib/sidekick /var/backups/sidekick
+COPY backend/requirements.txt backend/requirements.lock ./backend/
+RUN python -m pip install -r backend/requirements.lock
+COPY backend ./backend
+COPY data ./data
+COPY public/fonts ./public/fonts
+COPY public/sidekick-mascot.svg ./public/sidekick-mascot.svg
+COPY deploy/container-entrypoint.sh /usr/local/bin/sidekick-entrypoint
+COPY deploy/backup.py ./deploy/backup.py
+RUN chmod 755 /usr/local/bin/sidekick-entrypoint
+USER sidekick
+EXPOSE 8000
+ENTRYPOINT ["sidekick-entrypoint"]
+# Only Caddy/the frontend can reach this private Docker network port. Trust their
+# forwarded headers here; never publish this port directly on an internet host.
+CMD ["python", "-m", "uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*", "--no-access-log"]
+
+# Optional tool image for seeding/verifying games or enabling the game writer.
+# The normal pilot runtime above intentionally has no browser or Node dependency.
+FROM node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS robot-deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+
+FROM runtime AS robot
+USER root
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/playwright
+COPY --from=robot-deps /usr/local/bin/node /usr/local/bin/node
+COPY --from=robot-deps /app/node_modules ./node_modules
+COPY scripts/game-robot.mjs ./scripts/game-robot.mjs
+RUN node node_modules/playwright/cli.js install --with-deps chromium \
+    && chmod -R a+rX /opt/playwright \
+    && rm -rf /var/lib/apt/lists/*
+USER sidekick
