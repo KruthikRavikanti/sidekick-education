@@ -55,13 +55,23 @@ def _question_candidates(text: str) -> list[str]:
     return list(dict.fromkeys(candidates))
 
 
-def extract_math_answer(question: str) -> Fraction | None:
-    """Use the same explicit safe grammar as practice-item content verification."""
+def _solved_from(question: str) -> tuple[Fraction, str] | None:
+    """The exact answer and the printed text it was worked out from."""
     for candidate in _question_candidates(question):
         answer = _solve_question(_mixed_as_sums(candidate))
         if answer is not None:
-            return answer
+            return answer, candidate
     return None
+
+
+def extract_math_answer(question: str) -> Fraction | None:
+    """Use the same explicit safe grammar as practice-item content verification."""
+    solved = _solved_from(question)
+    return solved[0] if solved else None
+
+
+# One number with nothing to work out, such as "3/4 = ___" or "1 3/4 =": the task is to write it another way.
+LONE_NUMBER = re.compile(r"\s*(?:\d+[.)]\s+)?(?:(?:What is|Calculate|Compute|Evaluate|Solve)\s+)?-?\d+(?:\.\d+)?(?:\s*/\s*\d+|\s+\d+\s*/\s*\d+)?\s*(?:=\s*(?:\?|_+|□|\[\s*\])?)?\s*[?.]?\s*", re.I)
 
 
 def _solve_question(question: str) -> Fraction | None:
@@ -127,6 +137,10 @@ def representation_valid(value: str, representation: str) -> bool:
         if len(parts) == 2:
             return Fraction(int(parts[0]), int(parts[1])).numerator == int(parts[0])
         return True
+    if representation == "mixed":
+        # "As a mixed number": a whole number and a proper fraction, or a whole number alone.
+        mixed = re.fullmatch(r"-?\d+\s+(\d+)\s*/\s*(\d+)", raw)
+        return bool(re.fullmatch(r"-?\d+", raw) or (mixed and int(mixed.group(1)) < int(mixed.group(2))))
     if representation == "decimal":
         return bool(re.fullmatch(r"-?\d+(?:\.\d+)?", raw))
     if representation == "integer":
@@ -276,16 +290,17 @@ def grade_homework(problem: dict, context: list[dict] | None = None) -> GradeDec
     order = ordering_task(field_text(question), "" if unsure else instructions)
     if order:
         return grade_order(order, value or "")
-    expected = extract_math_answer(field_text(question))
-    if expected is None:
+    solved = _solved_from(field_text(question))
+    if solved is None:
         return ungraded("This question needs a supported rubric or adult review.")
+    expected, printed = solved
     if unsure:
         return ungraded("The worksheet directions are uncertain.")
     source=field_text(question)+" "+instructions
     requirements=set()
     if re.search(r"\b(?:as (?:a )?decimals?|decimal (?:form|notation)|answers? (?:in|as) decimals?)\b",source,re.I):
         requirements.add("decimal")
-    if re.search(r"\b(?:as (?:a )?fractions?|fraction (?:form|notation)|answers? (?:in|as) fractions?)\b",source,re.I):
+    if re.search(r"\b(?:as (?:an? )?(?:improper )?fractions?|fraction (?:form|notation)|answers? (?:in|as) fractions?)\b",source,re.I):
         requirements.add("fraction")
     if re.search(r"\b(?:simplest(?: fraction)?(?: form)?|lowest terms|reduced fractions?)\b",source,re.I):
         requirements.discard("fraction")
@@ -294,12 +309,19 @@ def grade_homework(problem: dict, context: list[dict] | None = None) -> GradeDec
         requirements.add("simplest_or_mixed")
     if re.search(r"\b(?:as (?:an? )?integers?|integer (?:form|answers?))\b",source,re.I):
         requirements.add("integer")
-    if re.search(r"\bmixed numbers?\b",source,re.I) and requirements & {"fraction","simplest_fraction"}:
+    either = re.search(r"\bfractions?\s+or\s+(?:an?\s+)?mixed numbers?\b|\bmixed numbers?\s+or\s+(?:an?\s+)?(?:improper\s+)?fractions?\b",source,re.I)
+    if either and requirements & {"fraction","simplest_fraction"}:
         # "As a fraction or mixed number": either form is right, 11/10 or 1 1/10.
         requirements = {"simplest_or_mixed" if "simplest_fraction" in requirements else "fraction_or_mixed"}
+    elif re.search(r"\b(?:as|into)\s+(?:an?\s+)?mixed numbers?\b",source,re.I):
+        requirements.add("mixed")
     # Directions can sit in the question itself ("Round to the nearest tenth. 2.35 + 1.12 ="), not only on the page.
     if len(requirements)>1 or re.search(r"\b(?:round|rounding|nearest|estimate|truncate|remainder)\b",source,re.I):
         return ungraded("These combined or rounding directions need a supported rubric.")
+    if not requirements and LONE_NUMBER.fullmatch(printed):
+        # Rewriting one number ("3/4 = ___") is checked only against a named form: otherwise copying it
+        # would look right, and an equivalent fraction task has many right answers.
+        return ungraded("Writing a number another way needs the form named in the directions.")
     return grade_spec({"kind":"number","exactFraction":str(expected),"representation":next(iter(requirements),"equivalent")},value)
 
 

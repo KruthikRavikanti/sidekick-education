@@ -117,3 +117,20 @@ def test_incomplete_lists_explanations_and_rounding_are_left_to_a_person(questio
 ])
 def test_simplify_asks_for_lowest_terms_and_whole_numbers_count(question, answer, correctness):
     assert grade_homework(problem(question=question, answer=answer)).correctness == correctness
+
+
+@pytest.mark.parametrize('question,answer,correctness', [
+    ('Write 1 3/4 as an improper fraction.\n1 3/4 =', '7/4', 'correct'),
+    ('Write 1 3/4 as an improper fraction.\n1 3/4 =', '1 3/4', 'incorrect'),
+    ('Write each mixed number as an improper fraction.\n2 1/3 =', '2 1/3', 'incorrect'),
+    ('Write 7/4 as a mixed number.\n7/4 =', '1 3/4', 'correct'),
+    ('Write 7/4 as a mixed number.\n7/4 =', '7/4', 'incorrect'),
+    ('Write 0.75 as a fraction.\n0.75 =', '3/4', 'correct'),
+    ('Write 0.75 as a fraction.\n0.75 =', '0.75', 'incorrect'),
+    # With no form named, copying the number would look right, and equivalent fractions have many answers.
+    ('Write an equivalent fraction.\n3/4 = ___', '6/8', 'ungraded'),
+    ('Write an equivalent fraction.\n3/4 = ___', '3/4', 'ungraded'),
+    ('3/4 = ___', '3/4', 'ungraded'),
+])
+def test_rewriting_one_number_is_checked_only_against_a_named_form(question, answer, correctness):
+    assert grade_homework(problem(question=question, answer=answer)).correctness == correctness
