@@ -9,7 +9,7 @@ from backend.gap.targets import subject_for
 from .config import PROMPT_VERSION
 from .frame import KIT_VERSION
 from . import prompts
-from .robot import failures, run_robot
+from .robot import RobotUnavailable, failures, run_robot
 
 FAILED_RETRY_SECONDS = 24 * 3600   # after the checks turned a game down
 UNAVAILABLE_RETRY_SECONDS = 10 * 60   # after the model or the robot could not be reached at all
@@ -124,7 +124,17 @@ def seed_examples(db, now, *, robot=run_robot, approve=False, workers=1, only=No
         elif limit is None or len(todo) < limit:
             todo.append((item, subskill))
 
+    def play(item):
+        # One browser that fails to start (on a small server, usually out of memory) skips that game, not the whole run.
+        # Nothing is stored for it, so the next run tries it again.
+        try:
+            return item, robot(item['code'], item['css'])
+        except RobotUnavailable as error:
+            return item, {'passed': False, 'unavailable': str(error)[-300:]}
+
     def save(item, subskill, report):
+        if report.get('unavailable'):
+            return {'slug': item['slug'], 'result': 'robot_unavailable', 'problems': [report['unavailable']]}
         if not report.get('passed'):
             return {'slug': item['slug'], 'result': 'robot_failed', 'problems': failures(report)}
         with db.transaction() as conn:
@@ -135,12 +145,12 @@ def seed_examples(db, now, *, robot=run_robot, approve=False, workers=1, only=No
 
     if workers <= 1 or len(todo) <= 1:
         for item, subskill in todo:
-            done(save(item, subskill, robot(item['code'], item['css'])))
+            done(save(item, subskill, play(item)[1]))
     else:
         from concurrent.futures import ThreadPoolExecutor
         # The robot (a browser) runs in the pool. Every database write stays on this thread.
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            for (item, subskill), report in zip(todo, pool.map(lambda pair: robot(pair[0]['code'], pair[0]['css']), todo)):
+            for (item, subskill), (_, report) in zip(todo, pool.map(lambda pair: play(pair[0]), todo)):
                 done(save(item, subskill, report))
     return out
 
@@ -208,12 +218,16 @@ def recently_failed(conn, subskill_id, now, since=None):
     return now - row['updated_at'] < (FAILED_RETRY_SECONDS if turned_down else UNAVAILABLE_RETRY_SECONDS)
 
 
-def enqueue(conn, subskill_id, now, since=None):
-    """Queue one build for a skill. Returns the job id, or None when one is open or one just failed."""
+def enqueue(conn, subskill_id, now, since=None, homework=None):
+    """Queue one build for a skill. Returns the job id, or None when one is open or one just failed.
+
+    `homework` is the question wording the game should build toward (see service.homework_examples), or None.
+    """
     if open_job(conn, subskill_id, now) or recently_failed(conn, subskill_id, now, since):
         return None
     job_id = uid()
-    conn.execute('INSERT INTO game_jobs VALUES (?,?,?,?,?,?,?,?)', (job_id, subskill_id, 'queued', None, None, None, now, now))
+    conn.execute('INSERT INTO game_jobs(id,subskill_id,status,game_version_id,failure_json,lease_until,created_at,updated_at,homework_json) VALUES (?,?,?,?,?,?,?,?,?)',
+                 (job_id, subskill_id, 'queued', None, None, None, now, now, encode(homework) if homework else None))
     return job_id
 
 

@@ -269,9 +269,11 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
         with security.db.transaction() as connection:
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             problems=[dict(item) for item in connection.execute("SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order",(upload_id,kid_id))]
+        topics = await decide_topics(security,kid_id,upload_id,lease,extraction,[page["worksheet"]["subject"] for page in pages],adapter,private_values,expected_session)
         for problem in problems:
             page = pages[problem["page_number"]-1]
-            await _analyze_problem(security,kid_id,upload_id,lease,problem,page["worksheet"]["subject"],grade,adapter,private_values,expected_session)
+            subject = page["worksheet"]["subject"]
+            await _analyze_problem(security,kid_id,upload_id,lease,problem,subject,grade,adapter,private_values,expected_session,topic=topics.get(subject))
         with security.db.transaction() as connection:
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             connection.execute("UPDATE homework_uploads SET state='completed',stage='completed',lease_token=NULL,lease_until=NULL,error_code=NULL,updated_at=? WHERE id=?", (security.clock.now(),upload_id))
@@ -306,9 +308,54 @@ def _save_decision(security,kid_id,upload_id,lease,problem_id,column,value,expec
         connection.execute(f"UPDATE homework_problems SET {column}=? WHERE id=? AND kid_id=?", (_json(value.model_dump()),problem_id,kid_id))
 
 
-def retrieve_candidates(security,subject,grade,problem):
-    from .catalog import search_candidates
-    return search_candidates(security,subject,grade,problem.get("question",{}).get("text") or "",limit=10) if subject in {"math","ela"} else []
+def retrieve_candidates(security,subject,grade,problem,topic=None):
+    """Up to ten subskills to choose from: those under the page's skills first, then keyword matches."""
+    from .catalog import search_candidates, subskills_of
+    if subject not in {"math","ela"}:
+        return []
+    topical=subskills_of(security,subject,list(topic or ()),limit=TOPIC_CANDIDATES)
+    seen={item["id"] for item in topical}
+    keyword=[item for item in search_candidates(security,subject,grade,problem.get("question",{}).get("text") or "",limit=10) if item["id"] not in seen]
+    return (topical+keyword)[:10]
+
+
+TOPIC_CANDIDATES = 8
+
+
+def topic_payload(extraction,private_values):
+    """What the page-level skill step sees: title, directions and question text only, with private values removed."""
+    worksheet=extraction.get("worksheet",{})
+    page={"title":(worksheet.get("title") or {}).get("text"),"directions":[item.get("text") for item in worksheet.get("directions",[]) if item.get("text")]}
+    questions=[str(problem.get("question",{}).get("text") or "")[:300] for problem in extraction.get("problems",[]) if problem.get("question",{}).get("text")]
+    return redact(page,private_values),redact(questions,private_values)
+
+
+async def decide_topics(security,kid_id,upload_id,lease,extraction,subjects,adapter,private_values,expected_session):
+    """Once per upload: the skills each subject on the page practices. Saved so a resumed upload does not ask again."""
+    from .catalog import skill_menu
+    with security.db.transaction() as connection:
+        _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
+        saved=connection.execute("SELECT topic_json FROM homework_uploads WHERE id=?",(upload_id,)).fetchone()[0]
+    if saved is not None:
+        return json.loads(saved)
+    topics={}
+    if hasattr(adapter,"identify_skills"):
+        page,questions=topic_payload(extraction,private_values)
+        for subject in sorted(set(subjects) & {"math","ela"}):
+            menu=skill_menu(security,subject)
+            if not menu or not questions:
+                continue
+            try:
+                decision=await adapter.identify_skills(page,questions,menu)
+            except ExtractionError:
+                # The page step only sharpens matching. Without it each problem still gets keyword candidates.
+                return {}
+            topics[subject]=list(decision.skill_ids)
+            _audit(security,"homework_topic",upload_id,",".join(decision.skill_ids) or "none",model=getattr(adapter,"model",""),kid_id=kid_id)
+    with security.db.transaction() as connection:
+        _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
+        connection.execute("UPDATE homework_uploads SET topic_json=? WHERE id=?",(_json(topics),upload_id))
+    return topics
 
 
 def readable_response(problem,context):
@@ -364,7 +411,7 @@ async def analyze_content(security,problem,subject,grade,context,adapter):
     return {"grading":grading.model_dump(),"mapping":mapping.model_dump(),"signature":signature.model_dump()}
 
 
-async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,adapter,private_values,expected_session):
+async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,adapter,private_values,expected_session,topic=None):
     from .service import record_homework_evidence
     problem = json.loads(stored["extraction_json"])
     context = json.loads(stored["context_json"])
@@ -375,7 +422,7 @@ async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,
         grading = await grade_content(safe_problem,safe_context,subject,adapter)
         _save_decision(security,kid_id,upload_id,lease,stored["id"],"grading_json",grading,expected_session)
         _audit(security,"homework_grade",stored["id"],grading.correctness,confidence=grading.confidence,model=getattr(adapter,"model","") if grading.source == "model" else "deterministic",kid_id=kid_id)
-    candidates = retrieve_candidates(security,subject,grade,problem)
+    candidates = retrieve_candidates(security,subject,grade,problem,topic)
     revision = candidates[0].get("revision","") if candidates else ""
     if stored["mapping_json"]:
         mapping = MappingDecision.model_validate_json(stored["mapping_json"])

@@ -205,13 +205,20 @@ A Railway project can run the same images without Caddy: Railway terminates TLS.
 - `api` service: `Dockerfile.api`, a volume mounted at `/var/lib/sidekick`,
   `RAILWAY_RUN_UID=0` (Railway volumes are root-owned), no public domain. Volumes
   are not mounted during pre-deploy commands, so migrations run in the start command:
-  `sh -c "umask 077 && python -m backend.accounts migrate && python -m backend.gap seed-catalog && exec python -m uvicorn backend.main:app --host '' --port 8000 --proxy-headers --forwarded-allow-ips '*' --no-access-log"`.
+  `tini -- sh -c "umask 077 && python -m backend.accounts migrate && python -m backend.gap seed-catalog && exec python -m uvicorn backend.main:app --host '' --port 8000 --proxy-headers --forwarded-allow-ips '*' --no-access-log"`.
+  A Railway start command replaces the image's entrypoint, so `tini --` must lead it: without an init process nothing
+  reaps the game robot's finished browser processes. On Dec 6 they piled up to 943 zombies against the container's
+  1,000-process limit, and new browsers could no longer start.
   `--host ''` listens on IPv4 and IPv6: Railway's private network uses IPv6 and its
   health check uses IPv4 (`--host ::` would be IPv6-only). Health check path: `/api/ready`.
 - `web` service: `Dockerfile.web`, public domain on port 3000, and
   `BACKEND_URL=http://api.railway.internal:8000` (used at build and at runtime).
 - One API replica only (SQLite). Set `SIDEKICK_PROCESSING_MODE=inline` so the API
   processes uploads itself; a separate worker cannot share the API's volume.
+- Railway builds the last Dockerfile stage (`robot`), so the api image has Chromium for game builds and seeding.
+  Load the shipped games from the api service's console with
+  `nohup python -m backend.games seed --workers 1 > /var/lib/sidekick/seed.log 2>&1 &`. On a 1 GB plan, two workers
+  ran out of memory (Chromium tabs were killed). A browser that cannot start skips that game and a rerun retries it.
 - Use the staging template's values with the Railway web domain in `APP_PUBLIC_URL`,
   `FRONTEND_ORIGIN`, `TRUSTED_ORIGINS` and `GOOGLE_REDIRECT_URI`. Keep
   `SIDEKICK_GAMES_REQUIRE_APPROVAL=true` and use synthetic family data only.

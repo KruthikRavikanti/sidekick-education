@@ -5,7 +5,7 @@ from fractions import Fraction
 
 import pytest
 
-from backend.gap.catalog import DEFAULT_CATALOG, GRADE_ORDER, get_roots, get_subskill, search_candidates, seed_catalog, trace_roots, validate_catalog
+from backend.gap.catalog import DEFAULT_CATALOG, GRADE_ORDER, KEYWORD_GRADES_AHEAD, get_roots, get_subskill, search_candidates, seed_catalog, trace_roots, validate_catalog
 from backend.gap.catalog_models import CompiledItem
 from backend.gap.items import compile_item, compile_practice_item, exact_fraction, grade_response, item_record, numeric_values, public_item, ready_items, save_generated_item, solve_numeric_question
 
@@ -102,10 +102,11 @@ def test_validation_missing_cycles_direction_and_confidence():
 
 
 def test_retrieval_is_subject_grade_bounded(security_context, tmp_path):
-    rows = [draft_row(), draft_row("2.TEST.1-1", grade="2"), draft_row("3.TEST.1-1", grade="3"), draft_row("A.TEST.1-1", grade="Algebra 1"), draft_row("RL.1.TEST-1", subject="Reading/ELA")]
+    # Homework often runs ahead of the profile, so keyword search looks two grades up, never into high-school courses.
+    rows = [draft_row(), draft_row("2.TEST.1-1", grade="2"), draft_row("3.TEST.1-1", grade="3"), draft_row("4.TEST.1-1", grade="4"), draft_row("A.TEST.1-1", grade="Algebra 1"), draft_row("RL.1.TEST-1", subject="Reading/ELA")]
     seed_catalog(security_context.db, write_catalog(tmp_path, rows))
     candidates = search_candidates(security_context, "math", "1", "Add two numbers 8 + 3", limit=10)
-    assert {row["id"] for row in candidates} == {"1.TEST.1-1", "2.TEST.1-1"}
+    assert {row["id"] for row in candidates} == {"1.TEST.1-1", "2.TEST.1-1", "3.TEST.1-1"}
     assert all(len(row["revision"]) == 64 and len(row["content_hash"]) == 64 for row in candidates)
     assert not search_candidates(security_context, "math", "Algebra 1", "Add")
 
@@ -217,7 +218,7 @@ def test_retrieval_preserves_exact_fraction_and_addition_questions(security_cont
         candidates = search_candidates(security_context, "math", grade, question)
         assert candidates[0]["id"] == expected
         assert len(candidates) <= 10
-        assert all(row["subject"] == "Math" and GRADE_ORDER[row["grade"]] <= GRADE_ORDER[grade] + 1 for row in candidates)
+        assert all(row["subject"] == "Math" and GRADE_ORDER[row["grade"]] <= GRADE_ORDER[grade] + KEYWORD_GRADES_AHEAD for row in candidates)
 
 
 def test_evaluation_expected_candidate_recall(security_context):

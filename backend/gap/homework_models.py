@@ -20,6 +20,12 @@ class MappingDecision(Decision):
     explanation: str = Field(max_length=800)
 
 
+class TopicDecision(Decision):
+    """The skills a whole worksheet practices, most central first. Ids come only from the supplied menu."""
+    skill_ids: list[str]
+    explanation: str = Field(max_length=800)
+
+
 class SignatureDecision(Decision):
     status: Literal["matched", "possible_slip", "other", "uncertain"]
     confidence: float = Field(ge=0, le=1)

@@ -117,7 +117,7 @@ def _seed(args, database):
     if args.json:
         print(json.dumps(results, indent=2, ensure_ascii=False))
     print(json.dumps({'games': len(results), **dict(sorted(counts.items())), 'seconds': round(time.time() - started)}, indent=2))
-    return 1 if counts.get('robot_failed') else 0
+    return 1 if counts.get('robot_failed') or counts.get('robot_unavailable') else 0
 
 
 def _coverage(args):
@@ -208,7 +208,7 @@ async def _guarded(database, clock, subskill_id, build_one, gate):
             row = library.open_job(conn, subskill_id, clock.now())
             job_id = row['id'] if row else library.uid()
             if not row:
-                conn.execute('INSERT INTO game_jobs VALUES (?,?,?,?,?,?,?,?)', (job_id, subskill_id, 'running', None, None, clock.now() + library.JOB_LEASE_SECONDS, clock.now(), clock.now()))
+                conn.execute('INSERT INTO game_jobs(id,subskill_id,status,game_version_id,failure_json,lease_until,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)', (job_id, subskill_id, 'running', None, None, clock.now() + library.JOB_LEASE_SECONDS, clock.now(), clock.now()))
             else:
                 conn.execute("UPDATE game_jobs SET status='running',lease_until=? WHERE id=?", (clock.now() + library.JOB_LEASE_SECONDS, job_id))
         version_id, failure = await build_one(database, clock, {'id': job_id, 'subskill_id': subskill_id})

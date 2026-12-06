@@ -39,15 +39,15 @@ class ModelGameAdapter:
                 raise
         return await structured_call(response_model, task=task, system=system, user=user, settings=self.settings)
 
-    async def draft(self, subskill, examples, context=None):
-        return await self._call(GameDraft, 'write_game', prompts.draft_system(examples), prompts.draft_user(subskill, context))
+    async def draft(self, subskill, examples, context=None, homework=None):
+        return await self._call(GameDraft, 'write_game', prompts.draft_system(examples), prompts.draft_user(subskill, context, homework))
 
-    async def repair(self, subskill, examples, draft, problems, stage='robot'):
+    async def repair(self, subskill, examples, draft, problems, stage='robot', homework=None):
         how = prompts.REWRITE if stage == 'review' else prompts.REPAIR
-        return await self._call(GameDraft, 'repair_game', prompts.draft_system(examples) + '\n' + how, prompts.repair_user(subskill, draft, problems))
+        return await self._call(GameDraft, 'repair_game', prompts.draft_system(examples) + '\n' + how, prompts.repair_user(subskill, draft, problems, homework))
 
-    async def review(self, subskill, draft, manifest, earlier=None):
-        return await self._call(GameReview, 'review_game', prompts.REVIEW + '\n# The kit\n' + prompts.kit_reference(), prompts.review_user(subskill, draft, manifest, earlier))
+    async def review(self, subskill, draft, manifest, earlier=None, homework=None):
+        return await self._call(GameReview, 'review_game', prompts.REVIEW + '\n# The kit\n' + prompts.kit_reference(), prompts.review_user(subskill, draft, manifest, earlier, homework))
 
 
 @dataclass
@@ -64,11 +64,16 @@ class BuildResult:
         return self.history[-1]['problems'] if self.history and not self.ok else []
 
 
-async def build_game(subskill, adapter, *, examples=None, context=None, robot=run_robot, max_repairs=MAX_REPAIRS, max_rewrites=MAX_REWRITES):
-    """Returns a BuildResult. `ok` means static checks and the robot passed and the model reviewer found no defect."""
+async def build_game(subskill, adapter, *, examples=None, context=None, homework=None, robot=run_robot, max_repairs=MAX_REPAIRS, max_rewrites=MAX_REWRITES):
+    """Returns a BuildResult. `ok` means static checks and the robot passed and the model reviewer found no defect.
+
+    `homework` is question wording from the child's page (no answers or private values). When given, the writer is
+    asked to lead up to that kind of problem, and the repair and review steps see it too.
+    """
     examples = prompts.pick_examples(subskill, examples if examples is not None else prompts.load_examples())
     result = BuildResult(ok=False)
-    draft = await adapter.draft(subskill, examples, context)
+    extra = {'homework': homework} if homework else {}
+    draft = await adapter.draft(subskill, examples, context, **extra)
     result.model_calls += 1
     repairs = rewrites = 0
     raised = []   # defects the reviewer has asked for, so the next review checks them instead of starting over
@@ -84,7 +89,7 @@ async def build_game(subskill, adapter, *, examples=None, context=None, robot=ru
             result.robot_runs += 1
             stage, problems = 'robot', failures(report)
             if report.get('passed') and not problems:
-                review = await adapter.review(subskill, draft, report.get('manifest'), raised)
+                review = await adapter.review(subskill, draft, report.get('manifest'), raised, **extra)
                 result.model_calls += 1
                 if review.passed():
                     result.ok, result.draft, result.report, result.review = True, draft, report, review
@@ -99,7 +104,7 @@ async def build_game(subskill, adapter, *, examples=None, context=None, robot=ru
             return result
         rewrites += stage == 'review'
         repairs += stage != 'review'
-        draft = await adapter.repair(subskill, examples, draft, told, stage)
+        draft = await adapter.repair(subskill, examples, draft, told, stage, **extra)
         result.model_calls += 1
 
 
