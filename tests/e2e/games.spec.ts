@@ -8,7 +8,7 @@ const execute = promisify(execFile);
 
 type Loaded = { skill: string; title: string; slug: string; statuses: string[] };
 
-// Finish reading the uploaded sample page (the skill decision is synthetic) and load the game for its skill.
+// Finish reading the uploaded test page (the skill decision is synthetic) and load the game for its skill.
 async function readAndLoadGame(kidId: string, uploadId: string, status: "waiting" | "approved") {
   const database = process.env.SIDEKICK_E2E_DATABASE_URL;
   expect(database, "Playwright must provide its isolated database URL").toBeTruthy();
@@ -22,11 +22,11 @@ async function readAndLoadGame(kidId: string, uploadId: string, status: "waiting
   return JSON.parse(stdout) as Loaded;
 }
 
-async function uploadWork(page: Page, sample: string) {
+async function uploadWork(page: Page, pageName: string) {
   await page.goto("/kid/homework");
   await page
     .getByLabel("Choose work image", { exact: true })
-    .setInputFiles(path.join(process.cwd(), "public/samples", sample));
+    .setInputFiles(path.join(process.cwd(), "fixtures/pages", pageName));
   const extracted = page.waitForResponse(
     (response) => response.url().endsWith("/api/extract") && response.request().method() === "POST",
   );

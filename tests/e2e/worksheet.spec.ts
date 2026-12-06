@@ -18,7 +18,7 @@ async function heicPhoto() {
     [
       "-c",
       "import io,sys; from PIL import Image; from pillow_heif import register_heif_opener; register_heif_opener(); image=Image.open(sys.argv[1]).convert('RGB'); image.thumbnail((640,640)); output=io.BytesIO(); image.save(output,format='HEIF',quality=70); sys.stdout.buffer.write(output.getvalue())",
-      path.join(root, "public/samples/math-worksheet.png"),
+      path.join(root, "fixtures/pages/math-worksheet.png"),
     ],
     { encoding: "buffer", maxBuffer: 2 * 1024 * 1024 },
   );
@@ -30,7 +30,7 @@ test.beforeEach(async ({ page, context }) => {
   page.on("pageerror", (error) => browserErrors.push(error.message));
   await createFamily(context);
   await page.goto("/kid/homework");
-  await expect(page.getByText("Sample mode", { exact: true })).toBeVisible();
+  await expect(page.getByText("Sample mode", { exact: true })).toHaveCount(0);
 });
 
 test.afterEach(() => {
@@ -55,6 +55,26 @@ async function downloadExtraction(page: Page) {
   return JSON.parse(await readFile(saved!, "utf8"));
 }
 
+test("demo mode keeps test-page controls and files out of the public app", async ({
+  page,
+}) => {
+  const health = await page.request.get("/api/health");
+  expect(health.ok()).toBe(true);
+  expect((await health.json()).mode).toBe("fixture");
+  await expect(page.getByText("Sample mode", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Just taking a look? Try a sample.", { exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Fractions", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Reading", exact: true })).toHaveCount(0);
+  await expect(page.getByText("Stored privately. A parent can delete uploads.", { exact: true })).toBeVisible();
+  // The old public routes and the internal file locations must both be absent
+  // from the frontend. Test pages enter the reader only through normal uploads.
+  for (const name of ["math-worksheet.png", "ela-worksheet.png", "game-math-work.png", "game-ela-work.png"]) {
+    const formerPublicRoute = ["", "samples", name].join("/");
+    expect((await page.request.get(formerPublicRoute)).status()).toBe(404);
+    expect((await page.request.get(`/fixtures/pages/${name}`)).status()).toBe(404);
+  }
+});
+
 test("fractions flow preserves mistakes, step order, blanks, uncertainty, and JSON", async ({
   page,
 }) => {
@@ -64,7 +84,9 @@ test("fractions flow preserves mistakes, step order, blanks, uncertainty, and JS
     path: `${screenshots}/mobile-upload.png`,
     fullPage: true,
   });
-  await page.getByRole("button", { name: "Fractions", exact: true }).click();
+  await page.getByLabel("Choose work image", { exact: true }).setInputFiles(
+    path.join(root, "fixtures/pages/math-worksheet.png"),
+  );
   await expect(
     page.getByRole("img", { name: "Preview of your selected work" }),
   ).toBeVisible();
@@ -119,7 +141,7 @@ test("fractions flow preserves mistakes, step order, blanks, uncertainty, and JS
   ).toBeVisible();
   await expect(
     page.getByText(
-      "Sample results · This is a pre-written extraction of the sample page.",
+      "Demo mode: these results were written ahead of time for this test page.",
       { exact: true },
     ),
   ).toBeVisible();
@@ -194,7 +216,7 @@ test("camera input reads ELA with passage, partial question, and selected answer
   const camera = page.getByLabel("Take work photo", { exact: true });
   await expect(camera).toHaveAttribute("capture", "environment");
   await camera.setInputFiles(
-    path.join(root, "public/samples/ela-worksheet.png"),
+    path.join(root, "fixtures/pages/ela-worksheet.png"),
   );
   await expect(
     page.getByRole("img", { name: "Preview of your selected work" }),
@@ -268,7 +290,7 @@ test("native image chooser preserves the selected photo after a focus session ch
   const choosing = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "Choose an image", exact: true }).click();
   const chooser = await choosing;
-  await chooser.setFiles(path.join(root, "public/samples/math-worksheet.png"));
+  await chooser.setFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
 
   const preview = page.getByRole("img", { name: "Preview of your selected work" });
   await expect(preview).toBeVisible();
@@ -296,7 +318,7 @@ for (const mimeType of ["image/heic", "application/octet-stream"]) {
   }) => {
     const original = await heicPhoto();
     const fixture = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
-    // Fixture mode intentionally recognizes exact sample bytes only. Keep the
+    // Fixture mode intentionally recognizes exact test-page bytes only. Keep the
     // real HEIC preview request and stub only the later model extraction.
     await page.route("**/api/extract", (route) => route.fulfill({
       status: 200,
@@ -350,7 +372,7 @@ test("an unreadable HEIC photo shows an error and allows choosing a different im
   await expect(page.getByRole("region", { name: "Upload work" }).getByRole("alert"))
     .toContainText(/couldn’t|couldn't|Choose|could not/);
   await expect(page.getByText("Preparing your photo…", { exact: true })).toHaveCount(0);
-  await input.setInputFiles(path.join(root, "public/samples/math-worksheet.png"));
+  await input.setInputFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
   await expect(page.getByRole("img", { name: "Preview of your selected work" })).toBeVisible();
   await page.getByRole("button", { name: "Read my work", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Here’s your work." })).toBeVisible();
@@ -384,7 +406,7 @@ test("a delayed HEIC preview cannot replace a newer image selection", async ({
   await expect(page.getByRole("button", { name: "Read my work", exact: true })).toBeDisabled();
   const choosing = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "Change image", exact: true }).click();
-  await (await choosing).setFiles(path.join(root, "public/samples/math-worksheet.png"));
+  await (await choosing).setFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
   const preview = page.getByRole("img", { name: "Preview of your selected work" });
   await expect(preview).toBeVisible();
   const newerPreview = await preview.getAttribute("src");
@@ -419,7 +441,7 @@ test("CSRF rejection keeps the photo and retries with a fresh token against the 
     await route.continue();
   });
   await page.getByLabel("Choose work image", { exact: true }).setInputFiles(
-    path.join(root, "public/samples/math-worksheet.png"),
+    path.join(root, "fixtures/pages/math-worksheet.png"),
   );
   await page.getByRole("button", { name: "Read my work", exact: true }).click();
 
@@ -505,13 +527,18 @@ test("provider failure keeps the photo and retry reaches the real backend", asyn
       });
     } else {
       const response = await route.fetch();
+      expect(response.ok(), `Retried extraction returned HTTP ${response.status()}`).toBeTruthy();
       const data = await response.json();
       // A title can be unreadable while its passage and linked problems remain useful.
       data.worksheet.shared_context[0].title = { text: null, uncertain: true };
       await route.fulfill({ response, json: data });
     }
   });
-  await page.getByRole("button", { name: "Reading", exact: true }).click();
+  await page.getByLabel("Choose work image", { exact: true }).setInputFiles({
+    name: "ela-worksheet.png",
+    mimeType: "image/png",
+    buffer: await readFile(path.join(root, "fixtures/pages/ela-worksheet.png")),
+  });
   await page
     .getByRole("button", { name: "Read my work", exact: true })
     .click();
@@ -559,7 +586,7 @@ test("a slow reader response survives the external API proxy beyond thirty secon
     });
   });
   await page.getByLabel("Choose work image", { exact: true }).setInputFiles(
-    path.join(root, "public/samples/math-worksheet.png"),
+    path.join(root, "fixtures/pages/math-worksheet.png"),
   );
   const extracted = page.waitForResponse(
     (response) => response.url().endsWith("/api/extract") && response.request().method() === "POST",
@@ -592,7 +619,7 @@ for (const status of [500, 502]) {
       }
     });
     await page.getByLabel("Choose work image", { exact: true }).setInputFiles(
-      path.join(root, "public/samples/math-worksheet.png"),
+      path.join(root, "fixtures/pages/math-worksheet.png"),
     );
     const preview = page.getByRole("img", { name: "Preview of your selected work" });
     const selectedSource = await preview.getAttribute("src");
@@ -648,7 +675,9 @@ test("cancelled extraction cannot replace a later upload", async ({
     oldResponseFinished();
   });
 
-  await page.getByRole("button", { name: "Fractions", exact: true }).click();
+  await page.getByLabel("Choose work image", { exact: true }).setInputFiles(
+    path.join(root, "fixtures/pages/math-worksheet.png"),
+  );
   await page
     .getByRole("button", { name: "Read my work", exact: true })
     .click();
@@ -668,7 +697,9 @@ test("cancelled extraction cannot replace a later upload", async ({
     page.getByRole("region", { name: "Upload work" }).getByRole("alert"),
   ).toHaveCount(0);
   await page.getByRole("button", { name: "Start over", exact: true }).click();
-  await page.getByRole("button", { name: "Reading", exact: true }).click();
+  await page.getByLabel("Choose work image", { exact: true }).setInputFiles(
+    path.join(root, "fixtures/pages/ela-worksheet.png"),
+  );
   await page
     .getByRole("button", { name: "Read my work", exact: true })
     .click();

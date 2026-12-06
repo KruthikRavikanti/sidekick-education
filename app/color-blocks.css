@@ -146,13 +146,12 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
    quiet surfaces and notes are sand, "picked" and small accents are sun,
    and "done, correct, on track" is solid lime. */
 .demo-notice, .empty-family, .dashboard-empty,
-.worksheet-preview, .pdf-preview, .status-blank, .sample-button, .account-shell input:disabled { background: var(--sand); }
-.demo-notice, .sample-button, .account-success { border: 0; }
+.worksheet-preview, .pdf-preview, .status-blank, .account-shell input:disabled { background: var(--sand); }
+.demo-notice, .account-success { border: 0; }
 .dashboard-empty, .child-editor, .problem-number, .learning-filter input, .account-shell input, .account-shell select { border-color: var(--line); }
 .student-work { border-top-color: var(--line); }
 .card-topline { border-bottom-color: var(--line); }
 .text-button:hover { background: var(--sand); }
-.sample-button:hover { background: var(--sand-deep); }
 .account-shell input:focus, .account-shell select:focus { outline-color: var(--sun); }
 
 .subject-tag, .grade-tag { background: #fff; }
