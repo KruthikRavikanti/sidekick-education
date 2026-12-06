@@ -117,7 +117,7 @@ def _seed(args, database):
     if args.json:
         print(json.dumps(results, indent=2, ensure_ascii=False))
     print(json.dumps({'games': len(results), **dict(sorted(counts.items())), 'seconds': round(time.time() - started)}, indent=2))
-    return 1 if counts.get('robot_failed') else 0
+    return 1 if counts.get('robot_failed') or counts.get('robot_unavailable') else 0
 
 
 def _coverage(args):

@@ -286,6 +286,25 @@ def test_seeding_can_be_narrowed_run_in_parallel_and_resumed(family, security_co
         assert conn.execute('SELECT COUNT(*) FROM game_versions').fetchone()[0] == len(k_math) + 5
 
 
+def test_a_browser_that_cannot_start_skips_one_game_and_a_rerun_tries_it_again(family, security_context):
+    """On a small server a browser can be killed for memory. That game is skipped, the run goes on, and nothing is stored for it."""
+    slugs = sorted(item['slug'] for item in library.prompts.load_library() if item['subskillId'].startswith('K.CC'))[:4]
+    crashed = slugs[1]
+
+    def flaky(code, css):
+        if code == SHIPPED[crashed]['code']:
+            raise RobotUnavailable('Warning: Detected unsettled top-level await')
+        return PASSING
+    for workers in (1, 3):
+        with security_context.db.transaction() as conn:
+            conn.execute('DELETE FROM game_versions')
+        results = {item['slug']: item for item in library.seed_examples(security_context.db, 5.0, robot=flaky, only=slugs, workers=workers)}
+        assert results[crashed]['result'] == 'robot_unavailable' and 'unsettled' in results[crashed]['problems'][0]
+        assert all(results[slug]['result'] == 'added' for slug in slugs if slug != crashed)
+    again = {item['slug']: item['result'] for item in library.seed_examples(security_context.db, 6.0, robot=lambda code, css: PASSING, only=slugs)}
+    assert again[crashed] == 'added' and all(again[slug] == 'unchanged' for slug in slugs if slug != crashed)
+
+
 def test_high_school_games_are_stored_and_offered(family, security_context, games_on):
     child, client = family
     game = next(item for item in SHIPPED.values() if item['subskillId'] == 'A-APR.B.2-1')
