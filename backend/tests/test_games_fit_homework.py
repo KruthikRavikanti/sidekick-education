@@ -148,7 +148,7 @@ def test_the_matcher_is_told_which_candidates_came_from_the_whole_page(monkeypat
     asyncio.run(adapter.map_problem(problem, '5', [{key: value for key, value in item.items() if key != 'page_skill'} for item in page], []))
     assert 'page_skill' not in seen[1]['system'] and 'page_skill' not in json.dumps(seen[1]['user'])
     # With or without the page step, a fraction bar is never read as a division sign.
-    assert all(vision.FRACTION_EQUATIONS in call['system'] and 'never for a division fact' in call['system'] for call in seen)
+    assert all(vision.FRACTION_EQUATIONS in call['system'] and 'never a division fact' in call['system'] for call in seen)
 
 
 class TopicAdapter(HomeworkAdapter):
