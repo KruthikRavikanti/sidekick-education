@@ -79,7 +79,7 @@ async function waitUntilReady(url) {
 
 async function main() {
   if (args.includes("--help")) {
-    console.log("Start both servers: npm run dev:demo (sample worksheets) or npm run dev:all (configured vision provider). Ctrl+C stops both.");
+    console.log("Start both servers: npm run dev:demo (bundled test pages) or npm run dev:all (configured vision provider). Ctrl+C stops both.");
     return;
   }
   if (args.some(arg => arg !== "--fixtures")) throw new Error("Unknown option. Use npm run dev:demo or npm run dev:all.");
@@ -107,7 +107,7 @@ except Exception as error:
 
   process.once("SIGINT", () => shutdown());
   process.once("SIGTERM", () => shutdown());
-  console.log(`Starting Sidekick in ${fixtureMode ? "sample mode (bundled worksheets only)" : "live mode (using backend/.env)"}. Keep this terminal open; Ctrl+C stops both servers.`);
+  console.log(`Starting Sidekick in ${fixtureMode ? "demo mode (bundled test pages only)" : "live mode (using backend/.env)"}. Keep this terminal open; Ctrl+C stops both servers.`);
   start("FastAPI", python, ["-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1", "--port", "8000", "--no-access-log"], {
     ...process.env,
     SIDEKICK_FIXTURE_MODE: fixtureMode ? "true" : "false",

@@ -147,7 +147,7 @@ test("parent uploads show saved processing progress, authorize the private origi
   await page
     .getByLabel("Upload work", { exact: true })
     .setInputFiles(
-      path.join(process.cwd(), "public/samples/math-worksheet.png"),
+      path.join(process.cwd(), "fixtures/pages/math-worksheet.png"),
     );
   const savedResponse = await saved;
   expect(savedResponse.status()).toBe(200);

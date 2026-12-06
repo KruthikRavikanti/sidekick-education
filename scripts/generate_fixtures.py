@@ -14,8 +14,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-SAMPLES = ROOT / "public" / "samples"
 FIXTURES = ROOT / "fixtures"
+TEST_PAGES = FIXTURES / "pages"
 INK = "#242C36"
 PENCIL = "#325999"
 RULE = "#D9DCE1"
@@ -180,14 +180,14 @@ def make_ela():
 
 
 def main():
-    SAMPLES.mkdir(parents=True, exist_ok=True)
+    TEST_PAGES.mkdir(parents=True, exist_ok=True)
     FIXTURES.mkdir(parents=True, exist_ok=True)
     manifest_path = FIXTURES / 'manifest.json'
     manifest = {key: value for key, value in json.loads(manifest_path.read_text()).items()
                 if value not in {'math', 'ela'}} if manifest_path.exists() else {}
     for name, build in (("math", make_math), ("ela", make_ela)):
         image, result = build()
-        image_path = SAMPLES / f"{name}-worksheet.png"
+        image_path = TEST_PAGES / f"{name}-worksheet.png"
         image.save(image_path, format="PNG", optimize=True)
         (FIXTURES / f"{name}.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
         manifest[hashlib.sha256(image_path.read_bytes()).hexdigest()] = name

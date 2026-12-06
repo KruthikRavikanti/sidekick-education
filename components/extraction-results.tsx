@@ -214,7 +214,7 @@ export function ExtractionResults({
       {next}
       {result.source === "fixture" && (
         <p className="demo-notice">
-          Sample results · This is a pre-written extraction of the sample page.
+          Demo mode: these results were written ahead of time for this test page.
         </p>
       )}
       <section className="worksheet-summary" aria-label="Work details">

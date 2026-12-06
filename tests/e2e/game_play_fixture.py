@@ -1,4 +1,4 @@
-"""Finish reading a sample page and load its game, inside Playwright's private test database only.
+"""Finish reading a test page and load its game, inside Playwright's private test database only.
 
 The browser performs the real upload, authentication and session requests. This replaces only
 the model decisions (which skill the question is about) and the slow robot run, with no test
@@ -20,7 +20,7 @@ from backend.games import library, prompts
 from backend.gap.homework import resume_upload
 from backend.gap.homework_models import GradeDecision, MappingDecision, SignatureDecision
 
-# The one question on each sample page, and the skill it is about.
+# The one question on each test page, and the skill it is about.
 TARGETS = {'How many 1/4 pieces make 3/4?': '3.NF.A.1-2', 'One mouse, two ___.': 'L.3.1-2'}
 REPORT = {'passed': True, 'kit': 'kit-1', 'stats': {}, 'checks': [{'name': 'stand_in_for_browser_test', 'ok': True, 'detail': ''}],
           'manifest': {'rounds': [{'id': 'your-turn', 'phase': 'solo', 'say': 'Try it by yourself.', 'mistakes': [{'tag': 'mix_up'}]}]}}
