@@ -10,12 +10,16 @@ COPY lib ./lib
 COPY public ./public
 COPY next.config.ts tsconfig.json ./
 # Next serializes rewrites at build time. Both isolated Compose stacks use this alias.
-ENV BACKEND_URL=http://api:8000
+# A host with a different private network (Railway: http://api.railway.internal:8000)
+# passes its own address as a build argument.
+ARG BACKEND_URL=http://api:8000
+ENV BACKEND_URL=${BACKEND_URL}
 RUN npm run build
 
 FROM node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS runtime
 WORKDIR /app
-ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 BACKEND_URL=http://api:8000
+ARG BACKEND_URL=http://api:8000
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 BACKEND_URL=${BACKEND_URL}
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
