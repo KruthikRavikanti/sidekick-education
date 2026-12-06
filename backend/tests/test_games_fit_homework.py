@@ -43,13 +43,16 @@ def family(parent_client, security_context):
     return child, parent_client
 
 
-def page(security, child, problems, directions='Solve each proportion. Round the answers to the nearest tenth as needed.'):
-    """A completed upload whose problems are already mapped: (subskill, question, answer) for each."""
+def page(security, child, problems, directions='Solve each proportion. Round the answers to the nearest tenth as needed.', topics=None):
+    """A completed upload whose problems are already mapped: (subskill, question, answer) for each.
+
+    `topics` is what the page step decided, such as {'math': ['6.RP.A.3-1']}, or None for an upload without one.
+    """
     upload_id, now = key(), security.clock.now()
     context = [{'id': 'sidekick:worksheet-directions', 'type': 'other', 'title': field('Worksheet directions'), 'content': field(directions)}]
     with security.db.transaction() as conn:
-        conn.execute("INSERT INTO homework_uploads(id,kid_id,content_hash,file_ref,mime,pages_json,source,state,stage,created_at,updated_at) VALUES(?,?,?,'opaque','image/png','[]','live','completed','completed',?,?)",
-                     (upload_id, child['id'], key(), now, now))
+        conn.execute("INSERT INTO homework_uploads(id,kid_id,content_hash,file_ref,mime,pages_json,source,state,stage,created_at,updated_at,topic_json) VALUES(?,?,?,'opaque','image/png','[]','live','completed','completed',?,?,?)",
+                     (upload_id, child['id'], key(), now, now, None if topics is None else json.dumps(topics)))
         for order, (subskill, question, answer) in enumerate(problems):
             extracted = {'question': field(question), 'student_work': {'final_answer': field(answer), 'status': 'answered'}}
             mapping = {'subskill_id': subskill, 'confidence': .95, 'explanation': 'test'}
@@ -80,14 +83,23 @@ class Writer:
 
 # ------------------------------------------------------------------ matching the page to skills
 
-def test_skill_menu_lists_each_k8_skill_once_and_subskills_follow_the_given_order(security_context):
+def test_skill_menu_lists_each_k8_skill_once_with_its_subskills(security_context):
     seed_catalog(security_context.db)
     menu = skill_menu(security_context, 'math')
     ids = [item['skill_id'] for item in menu]
     assert len(ids) == len(set(ids)) and {'6.RP.A.3', '7.RP.A.2', 'K.CC.A.1'} <= set(ids)
     assert all(item['grade'] in {'K', *map(str, range(1, 9))} for item in menu)   # high-school courses stay out
-    found = subskills_of(security_context, 'math', ['7.RP.A.2', '6.RP.A.3'], limit=10)
-    assert found[0]['id'].startswith('7.RP.A.2-') and any(item['id'].startswith('6.RP.A.3-') for item in found)
+    ratio = next(item for item in menu if item['skill_id'] == '6.RP.A.3')
+    assert ratio['subskills'][0] == {'id': '6.RP.A.3-1', 'name': 'Make tables of equivalent ratios and find missing values'}
+    # The page step sees the menu as one line per skill; it must stay small enough to send once per upload.
+    assert sum(len(item['skill']) + sum(len(sub['id']) + len(sub['name']) + 2 for sub in item['subskills']) for item in menu) < 60_000
+
+
+def test_subskills_follow_the_given_order_and_skill_ids_expand(security_context):
+    seed_catalog(security_context.db)
+    found = subskills_of(security_context, 'math', ['6.RP.A.3-3', '6.RP.A.3-1', '7.RP.A.2'], limit=10)
+    assert [item['id'] for item in found[:2]] == ['6.RP.A.3-3', '6.RP.A.3-1']
+    assert [item['id'] for item in found[2:6]] == ['7.RP.A.2-1', '7.RP.A.2-2', '7.RP.A.2-3', '7.RP.A.2-4']   # a topic saved as a whole skill
 
 
 def test_the_page_skills_come_first_even_when_no_word_matches(security_context):
@@ -95,25 +107,48 @@ def test_the_page_skills_come_first_even_when_no_word_matches(security_context):
     question = {'question': field(PROPORTION)}
     plain = retrieve_candidates(security_context, 'math', '5', question)
     assert not any(item['id'].startswith(('6.RP', '7.RP')) for item in plain)   # keywords alone never reach proportions
-    topical = retrieve_candidates(security_context, 'math', '5', question, ['6.RP.A.3', '7.RP.A.2'])
-    assert topical[0]['id'].startswith('6.RP.A.3-') and len(topical) <= 10
-    assert any(item['id'].startswith('7.RP.A.2-') for item in topical)
+    topical = retrieve_candidates(security_context, 'math', '5', question, ['6.RP.A.3-1', '6.RP.A.3-3'])
+    assert [item['id'] for item in topical[:2]] == ['6.RP.A.3-1', '6.RP.A.3-3'] and len(topical) <= 10
+    assert [item.get('page_skill') for item in topical[:2]] == [True, True] and not any(item.get('page_skill') for item in topical[2:])
     assert len({item['id'] for item in topical}) == len(topical)
 
 
-def test_identify_skills_keeps_only_menu_ids_in_order_and_at_most_four(monkeypatch):
+def test_identify_skills_keeps_only_menu_ids_in_order_and_at_most_six(monkeypatch):
     seen = {}
 
     async def fake_call(response_model, **kwargs):
         seen.update(kwargs)
-        return TopicDecision(skill_ids=['7.RP.A.2', 'MADE.UP', '7.RP.A.2', '6.RP.A.3', '6.EE.C.9', '5.NBT.B.7', '4.NF.A.1'], explanation='Proportions with decimals.')
+        return TopicDecision(subskill_ids=['6.RP.A.3-1', 'MADE.UP-1', '6.RP.A.3-1', '6.RP.A.3-3', '7.RP.A.2', '5.NBT.B.7-3', '4.NF.A.1-1', '6.EE.C.9-2', '3.OA.A.4-2'],
+                             explanation='Proportions with decimals.')
 
     monkeypatch.setattr(vision, 'structured_call', fake_call)
-    menu = [{'skill_id': s, 'grade': s[0], 'skill': s} for s in ('4.NF.A.1', '5.NBT.B.7', '6.EE.C.9', '6.RP.A.3', '7.RP.A.2')]
+    menu = [{'skill_id': skill, 'grade': skill[0], 'skill': f'Skill {skill}', 'subskills': [{'id': f'{skill}-{n}', 'name': f'Part {n}'} for n in (1, 2, 3)]}
+            for skill in ('3.OA.A.4', '4.NF.A.1', '5.NBT.B.7', '6.EE.C.9', '6.RP.A.3', '7.RP.A.2')]
     adapter = vision.VisionAdapter(private_values=['Mia'])
     result = asyncio.run(adapter.identify_skills({'title': 'Mia proportions', 'directions': []}, [PROPORTION], menu))
-    assert result.skill_ids == ['7.RP.A.2', '6.RP.A.3', '6.EE.C.9', '5.NBT.B.7']
+    assert result.subskill_ids == ['6.RP.A.3-1', '6.RP.A.3-3', '7.RP.A.2', '5.NBT.B.7-3', '4.NF.A.1-1', '6.EE.C.9-2']
     assert 'Mia' not in str(seen['user']) and 'proportion' in seen['system'].lower()
+    assert '6.RP.A.3 [grade 6] Skill 6.RP.A.3: 6.RP.A.3-1 Part 1; 6.RP.A.3-2 Part 2; 6.RP.A.3-3 Part 3' in str(seen['user'])
+
+
+def test_the_matcher_is_told_which_candidates_came_from_the_whole_page(monkeypatch):
+    seen = []
+
+    async def fake_call(response_model, **kwargs):
+        seen.append(kwargs)
+        return MappingDecision(subskill_id='6.RP.A.3-1', confidence=.9, explanation='Missing value in equal ratios.')
+
+    monkeypatch.setattr(vision, 'structured_call', fake_call)
+    adapter = vision.VisionAdapter()
+    problem = {'id': '1', 'label': field('1'), 'question': field(PROPORTION), 'answer_choices': [], 'context_refs': [], 'student_work': {'final_answer': field('217.1'), 'status': 'answered'}}
+    page = [{'subskill_id': '6.RP.A.3-1', 'skill': 'Ratios', 'subskill': 'Missing values', 'grade': '6', 'page_skill': True}, {'subskill_id': '3.OA.A.4-2', 'skill': 'Unknowns', 'subskill': '? / 3 = 5', 'grade': '3'}]
+    asyncio.run(adapter.map_problem(problem, '5', page, []))
+    assert 'page_skill true' in seen[0]['system'] and '"page_skill": true' in json.dumps(seen[0]['user'])
+    assert '217.1' not in json.dumps(seen[0]['user'])
+    asyncio.run(adapter.map_problem(problem, '5', [{key: value for key, value in item.items() if key != 'page_skill'} for item in page], []))
+    assert 'page_skill' not in seen[1]['system'] and 'page_skill' not in json.dumps(seen[1]['user'])
+    # With or without the page step, a fraction bar is never read as a division sign.
+    assert all(vision.FRACTION_EQUATIONS in call['system'] and 'never a division fact' in call['system'] for call in seen)
 
 
 class TopicAdapter(HomeworkAdapter):
@@ -125,7 +160,7 @@ class TopicAdapter(HomeworkAdapter):
 
     async def identify_skills(self, worksheet, problems, menu):
         self.call('topic', {'worksheet': worksheet, 'problems': problems, 'menu': menu})
-        return TopicDecision(skill_ids=self.skills, explanation='Proportions.')
+        return TopicDecision(subskill_ids=self.skills, explanation='Proportions.')
 
 
 def proportion_page():
@@ -139,7 +174,7 @@ def proportion_page():
 
 def test_an_upload_names_its_skills_once_and_maps_problems_to_them(homework_context):
     security, kid_id, active = homework_context
-    adapter = TopicAdapter(['6.RP.A.3', '7.RP.A.2'])
+    adapter = TopicAdapter(['6.RP.A.3-1', '6.RP.A.3-3'])
 
     async def extractor(_):
         return proportion_page()
@@ -152,7 +187,9 @@ def test_an_upload_names_its_skills_once_and_maps_problems_to_them(homework_cont
     with security.db.transaction() as conn:
         saved = json.loads(conn.execute('SELECT topic_json FROM homework_uploads WHERE id=?', (result['id'],)).fetchone()[0])
         mapped = [json.loads(row['mapping_json'])['subskill_id'] for row in conn.execute('SELECT mapping_json FROM homework_problems WHERE upload_id=? ORDER BY problem_order', (result['id'],))]
-    assert saved == {'math': ['6.RP.A.3', '7.RP.A.2']} and all(item.startswith('6.RP.A.3-') for item in mapped)
+    assert saved == {'math': ['6.RP.A.3-1', '6.RP.A.3-3']} and mapped == ['6.RP.A.3-1', '6.RP.A.3-1']
+    first_map = next(item for item in adapter.payloads if 'candidates' in item)
+    assert [item['id'] for item in first_map['candidates'][:2]] == ['6.RP.A.3-1', '6.RP.A.3-3'] and first_map['candidates'][0]['page_skill'] is True
 
 
 def test_an_adapter_without_the_page_step_still_maps_by_keywords(homework_context):
@@ -188,6 +225,113 @@ def test_a_wrong_answer_still_outranks_how_many_problems_share_a_skill(family, s
         problem_id = conn.execute("SELECT id FROM homework_problems WHERE upload_id=? AND problem_order=2", (upload_id,)).fetchone()[0]
     record_homework_evidence(security_context, child['id'], problem_id, '5.NBT.B.7-3', 'incorrect', True, .99, question='20.93 / 4 = ?', fingerprint=key())
     assert client.get('/api/games/kid/suggestion', params={'uploadId': upload_id}).json()['targetSkill']['id'] == '5.NBT.B.7-3'
+
+
+def suggestion(client, upload_id):
+    return client.get('/api/games/kid/suggestion', params={'uploadId': upload_id}).json()
+
+
+def request(client, upload_id):
+    return mutate(client, 'POST', '/api/games/kid/request', json={'uploadId': upload_id}).json()
+
+
+def start(client, upload_id):
+    return mutate(client, 'POST', '/api/games/kid/start', json={'uploadId': upload_id, 'idempotencyKey': key()}).json()
+
+
+def mark_wrong(security, child, upload_id, *orders):
+    """Record the problems at these positions as reliably graded wrong."""
+    from backend.gap.service import record_homework_evidence
+    with security.db.transaction() as conn:
+        rows = conn.execute('SELECT id,problem_order,mapping_json FROM homework_problems WHERE upload_id=?', (upload_id,)).fetchall()
+    for row in rows:
+        if row['problem_order'] in orders:
+            record_homework_evidence(security, child['id'], row['id'], json.loads(row['mapping_json'])['subskill_id'], 'incorrect', True, .99, question='x', fingerprint=key())
+
+
+def test_a_skill_the_whole_page_practices_outranks_wrong_answers_matched_elsewhere(family, security_context, writer_on):
+    child, client = family
+    # Two proportions matched to a division fact and graded wrong, one matched to proportions: a page like the one that got a division game.
+    problems = [('3.OA.A.4-2', '7.2/x = 4/5', '9'), ('3.OA.A.4-2', '3/y = 6/14', '7'), ('6.RP.A.3-1', PROPORTION, '217.1')]
+    for topics, expected in ((None, '3.OA.A.4-2'),                       # no page step: the wrong answers decide, as before
+                             ({'math': ['6.RP.A.3-1']}, '6.RP.A.3-1'),    # the page step's skill comes first
+                             ({'math': ['6.RP.A.3']}, '6.RP.A.3-1')):     # a topic saved as a whole skill by an older upload counts too
+        upload_id = page(security_context, child, problems, topics=topics)
+        mark_wrong(security_context, child, upload_id, 0, 1)
+        assert suggestion(client, upload_id)['targetSkill']['id'] == expected
+    # Among the page's own skills, the one with a wrong answer still comes first.
+    upload_id = page(security_context, child, [('6.RP.A.3-1', PROPORTION, ''), ('6.RP.A.3-1', '29/9 = y/60', ''), ('6.RP.A.3-3', '6 pens cost 4.50 dollars. What do 10 cost?', '8')],
+                     topics={'math': ['6.RP.A.3-1', '6.RP.A.3-3']})
+    mark_wrong(security_context, child, upload_id, 2)
+    assert suggestion(client, upload_id)['targetSkill']['id'] == '6.RP.A.3-3'
+
+
+# ------------------------------------------------------------------ a game written for each upload
+
+@pytest.fixture
+def homework_games(writer_on, monkeypatch):
+    monkeypatch.setenv('SIDEKICK_GAMES_NEW_EVERY_UPLOAD', 'true')
+
+
+def test_each_upload_gets_a_game_written_from_its_questions_even_when_the_skill_has_one(family, security_context, homework_games, monkeypatch):
+    child, client = family
+    shipped = store(security_context, status='approved', subskill='6.RP.A.3-1', code=FROG + '\n// shipped')   # unlike any draft
+    security_context.clock.advance(60)
+    upload_id = page(security_context, child, [('6.RP.A.3-1', PROPORTION, '217.1'), ('6.RP.A.3-1', '29/9 = y/60', '193.3')], topics={'math': ['6.RP.A.3-1']})
+    # A game shipped with the app that was loaded after the upload came in was not written for it.
+    security_context.clock.advance(5)
+    store(security_context, status='approved', subskill='6.RP.A.3-1', code=FROG + '\n// loaded later')
+    view = suggestion(client, upload_id)
+    assert view['state'] == 'none' and view['game'] is None and view['canRequest'] is True and view['forHomework'] is True
+    writer = Writer()
+    monkeypatch.setitem(main.app.state._state, 'game_adapter', writer)
+    monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: PASSING)
+    assert request(client, upload_id) == {'queued': True, 'state': 'building'}
+    assert writer.told[0]['homework']['questions'] == [PROPORTION, '29/9 = y/60']
+    view = suggestion(client, upload_id)
+    assert view['state'] == 'ready' and view['forHomework'] is True and view['game']['id'] != shipped
+    assert start(client, upload_id)['game']['id'] == view['game']['id']
+
+
+def test_when_no_game_can_be_written_for_an_upload_the_skills_usual_game_is_offered(family, security_context, homework_games, monkeypatch):
+    from backend.tests.test_games import failing
+    monkeypatch.setenv('SIDEKICK_GAME_BUILDS_PER_DAY', '2')
+    child, client = family
+    shipped = store(security_context, status='approved', subskill='6.RP.A.3-1', code=FROG + '\n// shipped')   # unlike any draft
+    problems = [('6.RP.A.3-1', PROPORTION, '217.1')]
+    monkeypatch.setitem(main.app.state._state, 'game_adapter', Writer())
+    # The build for this upload is turned down. The card offers the skill's usual game, not "no game this time".
+    security_context.clock.advance(60)
+    first = page(security_context, child, problems)
+    monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: failing('fits_phone'))
+    assert request(client, first)['queued'] is True
+    view = suggestion(client, first)
+    assert view['state'] == 'ready' and view['game']['id'] == shipped and view['forHomework'] is False and view['reason'] is None
+    assert start(client, first)['game']['id'] == shipped
+    # The next upload's build passes: it gets its own game. That was the family's second build today.
+    security_context.clock.advance(60)
+    second = page(security_context, child, problems)
+    monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: PASSING)
+    assert request(client, second)['queued'] is True
+    assert suggestion(client, second)['forHomework'] is True
+    # With today's builds used up, nothing is asked for and nothing fails: the usual game is offered.
+    security_context.clock.advance(60)
+    third = page(security_context, child, problems)
+    view = suggestion(client, third)
+    assert view['state'] == 'ready' and view['game']['id'] == shipped and view['canRequest'] is False and view['forHomework'] is False
+    assert request(client, third) == {'queued': False, 'state': 'ready'}
+
+
+def test_with_builds_used_up_a_skill_without_any_game_is_not_asked_for(family, security_context, writer_on, monkeypatch):
+    monkeypatch.setenv('SIDEKICK_GAME_BUILDS_PER_DAY', '1')
+    child, client = family
+    monkeypatch.setitem(main.app.state._state, 'game_adapter', Writer())
+    monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: PASSING)
+    assert request(client, page(security_context, child, [('6.RP.A.3-1', PROPORTION, '217.1')]))['queued'] is True
+    other = page(security_context, child, [('6.RP.A.3-3', '6 pens cost 4.50 dollars. What do 10 cost?', '7.5')])
+    view = suggestion(client, other)
+    assert view['state'] == 'none' and view['canRequest'] is False
+    assert request(client, other) == {'queued': False, 'state': 'none'}   # not a 429 the card cannot show
 
 
 # ------------------------------------------------------------------ building toward the page

@@ -21,8 +21,8 @@ class MappingDecision(Decision):
 
 
 class TopicDecision(Decision):
-    """The skills a whole worksheet practices, most central first. Ids come only from the supplied menu."""
-    skill_ids: list[str]
+    """The subskills a whole worksheet practices, most central first. Ids come only from the supplied menu."""
+    subskill_ids: list[str]
     explanation: str = Field(max_length=800)
 
 

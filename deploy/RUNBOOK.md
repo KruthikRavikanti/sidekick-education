@@ -219,6 +219,9 @@ A Railway project can run the same images without Caddy: Railway terminates TLS.
   Load the shipped games from the api service's console with
   `nohup python -m backend.games seed --workers 1 > /var/lib/sidekick/seed.log 2>&1 &`. On a 1 GB plan, two workers
   ran out of memory (Chromium tabs were killed). A browser that cannot start skips that game and a rerun retries it.
+- Homework games: with `SIDEKICK_GAMES_AUTOGENERATE=true`, a model, and `SIDEKICK_GAMES_NEW_EVERY_UPLOAD=true`, every
+  upload gets a game written from its own questions. Each uses one of the family's `SIDEKICK_GAME_BUILDS_PER_DAY`
+  (5 in production unless set); after that, and when a build is turned down, the skill's usual game is offered.
 - Use the staging template's values with the Railway web domain in `APP_PUBLIC_URL`,
   `FRONTEND_ORIGIN`, `TRUSTED_ORIGINS` and `GOOGLE_REDIRECT_URI`. Keep
   `SIDEKICK_GAMES_REQUIRE_APPROVAL=true` and use synthetic family data only.

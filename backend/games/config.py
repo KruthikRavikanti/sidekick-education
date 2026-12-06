@@ -41,8 +41,10 @@ class GameSettings:
             # The games that ship with the app. Off means they are ignored everywhere, as if never loaded,
             # so every game a child gets was written by the model. They stay stored, so on brings them straight back.
             premade=_flag('SIDEKICK_GAMES_PREMADE', True),
-            # For testing the writer: every upload gets its own newly written game, even when a game for its skill
-            # already exists. It only means something while AUTOGENERATE is on and a model is configured.
+            # Homework games: every upload gets a game written from its own questions, climbing to that kind of problem,
+            # even when a game for its skill already exists. If none can be written for it (the build is turned down or
+            # the family's builds for today are used up), the skill's usual game is offered. Off reuses the game a skill
+            # already has. It only means something while AUTOGENERATE is on and a model is configured.
             new_every_upload=_flag('SIDEKICK_GAMES_NEW_EVERY_UPLOAD', False),
             # Temporary: shows reviewers a page for trying any stored game. It adds no access of its own.
             playground=_flag('SIDEKICK_GAMES_PLAYGROUND', False),

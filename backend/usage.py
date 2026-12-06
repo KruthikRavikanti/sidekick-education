@@ -43,6 +43,15 @@ def _day(security):
     return CONFIG.date(security.clock.now())
 
 
+def allows(connection, security, account_id, kind, limit):
+    """Whether one more of `kind` fits in today's allowance, without using any of it."""
+    if not limit:
+        return True
+    row = connection.execute('SELECT amount FROM family_daily_usage WHERE account_id=? AND day=? AND kind=?',
+                             (account_id, _day(security), kind)).fetchone()
+    return not row or row[0] < limit
+
+
 def consume(connection, security, account_id, kind, limit):
     if not limit:
         return
