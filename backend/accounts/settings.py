@@ -14,6 +14,8 @@ class Settings:
     session_seconds: int = 30 * 24 * 60 * 60
     parent_idle_seconds: int = 30 * 60
     pin_lock_seconds: int = 5 * 60
+    require_email_verification: bool | None = None
+    password_signup_enabled: bool | None = None
 
     def __post_init__(self):
         if self.password_policy not in {"dev", "strict"}:
@@ -22,6 +24,8 @@ class Settings:
             raise ValueError("Development passwords require APP_ENV=development or test")
         if not self.cookie_secure and self.app_env not in {"development", "test"}:
             raise ValueError("Insecure cookies are only allowed in development/test")
+        if self.require_email_verification is False and self.app_env not in {"development", "test"}:
+            raise ValueError("Production accounts must verify email ownership")
         for origin in self.trusted_origins:
             parsed = urlparse(origin)
             if not parsed.hostname or parsed.path or parsed.query or parsed.fragment or parsed.username:
@@ -39,7 +43,21 @@ class Settings:
             password_policy=os.getenv("PASSWORD_POLICY", "strict"),
             cookie_secure=os.getenv("COOKIE_SECURE", "false" if local else "true").lower() == "true",
             trusted_origins=tuple(x.strip().rstrip("/") for x in os.getenv("TRUSTED_ORIGINS", "http://localhost:3000" if local else "https://localhost").split(",") if x.strip()),
+            require_email_verification=(os.getenv('REQUIRE_EMAIL_VERIFICATION', 'false' if local else 'true').strip().lower() == 'true'),
+            password_signup_enabled=(os.getenv('PASSWORD_SIGNUP_ENABLED', 'true' if local else 'false').strip().lower() == 'true'),
         )
+
+    @property
+    def email_verification_required(self):
+        if self.require_email_verification is None:
+            return self.app_env not in {'development', 'test'}
+        return self.require_email_verification
+
+    @property
+    def password_signups_enabled(self):
+        if self.password_signup_enabled is None:
+            return self.app_env in {'development', 'test'}
+        return self.password_signup_enabled
 
     @property
     def session_cookie(self):

@@ -1,0 +1,63 @@
+name: Prepare release bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment whose reviewed source should be packaged
+        type: choice
+        options: [staging, production]
+        default: staging
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  package:
+    name: Package reviewed source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: ${{ inputs.environment }}
+    env:
+      RELEASE_ENVIRONMENT: ${{ inputs.environment }}
+    steps:
+      - name: Enforce the environment branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RELEASE_ENVIRONMENT" == production ]]; then expected_branch=refs/heads/main; else expected_branch=refs/heads/staging; fi
+          [[ "$GITHUB_REF" == "$expected_branch" ]] || { echo 'Choose the branch assigned to this environment.' >&2; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Require successful CI for this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          conclusion=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$GITHUB_SHA" --limit 20 --json conclusion,event --jq '[.[] | select(.event == "push" or .event == "workflow_dispatch")][0].conclusion // "missing"')
+          [[ "$conclusion" == success ]] || { echo 'This commit needs a successful CI run before packaging.' >&2; exit 1; }
+      - name: Validate environment template
+        run: python3 deploy/check_config.py --environment "$RELEASE_ENVIRONMENT" --env-file "deploy/$RELEASE_ENVIRONMENT.env.example" --allow-unconfigured-secrets
+      - name: Package tracked source only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir release
+          git archive --format=tar.gz --output="release/sidekick-$GITHUB_SHA.tar.gz" HEAD
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          environment = os.environ['RELEASE_ENVIRONMENT']
+          manifest = {'commit': os.environ['GITHUB_SHA'], 'environment': environment,
+                      'domain': 'www.sidekickedu.com' if environment == 'production' else 'staging.sidekickedu.com',
+                      'deployed': False, 'requiresPassingCI': True}
+          Path('release/manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sidekick-${{ inputs.environment }}-${{ github.sha }}
+          path: release/
+          retention-days: 7

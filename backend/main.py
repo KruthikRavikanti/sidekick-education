@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / "backend" / ".env")
 
 from .accounts.api import router as accounts_router, SessionSecurityMiddleware
+from .accounts.google import router as google_router
 from .accounts.security import AccountError, require_kid_context, assert_kid_context, get_security, require_session
 from .gap.uploads import router as homework_router
 from .games.api import router as games_router
@@ -95,6 +96,7 @@ class BoundedBodyMiddleware:
 
 app = FastAPI(title="Sidekick", version="0.2.0", docs_url=None, redoc_url=None, openapi_url=None)
 app.include_router(accounts_router)
+app.include_router(google_router)
 app.include_router(homework_router)
 app.include_router(games_router)
 app.add_middleware(BoundedBodyMiddleware)
@@ -182,6 +184,16 @@ async def health():
                         headers={"Cache-Control": "no-store"})
 
 
+@app.get('/api/ready')
+def readiness(request: Request):
+    from .processing import processing_mode, status
+    security = get_security(request)
+    security.db.assert_migrated()
+    ready = processing_mode(security) != 'worker' or status(security)['workerReady']
+    return JSONResponse({'status': 'ready' if ready else 'not_ready'}, status_code=200 if ready else 503,
+                        headers={'Cache-Control': 'no-store'})
+
+
 @app.post("/api/images/preview")
 async def image_preview(request: Request):
     """Decode only in memory; selecting a photo never stores it or calls a model."""
@@ -244,5 +256,10 @@ async def extract(request: Request, background_tasks: BackgroundTasks):
                     # The pipeline records a redacted failure checkpoint. Parent/child
                     # retries resume it; no worksheet or provider payload enters logs.
                     pass
-            background_tasks.add_task(finish_analysis)
+            from .processing import processing_mode, enqueue_upload
+            security = get_security(request)
+            if processing_mode(security) == 'worker':
+                enqueue_upload(security, kid_id, stored['id'], expected_session=active, retry=True)
+            else:
+                background_tasks.add_task(finish_analysis)
         return JSONResponse(response.model_dump(), headers={"Cache-Control": "no-store", "X-Sidekick-Upload-Id": stored["id"]})

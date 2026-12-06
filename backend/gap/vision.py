@@ -56,6 +56,8 @@ async def structured_call(response_model: type[T], *, task: str, system: str, us
     # Lazy import permits provider.extract_with_vision to use this transport too.
     from backend.provider import ExtractionError, VisionSettings
     settings = settings or VisionSettings.from_env()
+    from backend.usage import charge_model_call
+    charge_model_call()
     user_content = user if isinstance(user, str) else json.dumps(user, ensure_ascii=False, separators=(",", ":"))
     if images:
         content = [{"type": "text", "text": user_content}] + [{"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(data).decode("ascii"), "detail": "high"}} for data in images]

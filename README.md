@@ -42,6 +42,56 @@ The optional seed creates `parent@example.com` / `password`, Alex (grade 3), and
 
 Demo mode accepts the exact bundled worksheet fixtures under `public/samples/` and labels extraction `source: "fixture"`. It creates no fabricated learning evidence. Automated tests inject explicit model stubs for student-work analysis. Demo mode alone does not fabricate the reliable grading and skill mapping needed to offer a game.
 
+## Google sign-in setup
+
+Google sign-in is optional; email/password login continues to work. New Google users get a family account without a Sidekick password, then create the same parent PIN used by other families. Signing in with Google never unlocks parent mode automatically. Existing email/password users must first log in, unlock parent mode, and choose **Family and settings → Connect Google**. Use the Google account with the same email as the Sidekick account. Matching email addresses alone never merge accounts or grant access to an existing family.
+
+After pulling this change:
+
+```sh
+backend/.venv/bin/python -m pip install -r backend/requirements.txt
+npm run db:migrate
+```
+
+Then complete these steps in [Google Cloud Console](https://console.cloud.google.com/auth/overview):
+
+1. Select or create a project. Open **Google Auth Platform**, set the app name to **Sidekick**, and supply the support/developer contact emails under **Branding**.
+2. Under **Audience**, choose **External** for personal Google accounts. While the app is in **Testing**, add the Google accounts you will use under **Test users**. An **Internal** audience only works for members of the selected Workspace organization.
+3. Under **Clients**, create an OAuth client with application type **Web application**. Add this exact **Authorized redirect URI** for local development: `http://localhost:3000/api/auth/google/callback`. The callback runs through Next's `/api` proxy; do not use port 8000. This server redirect flow does not require an authorized JavaScript origin or a browser Google SDK.
+4. Put the client ID and client secret in your existing, ignored `backend/.env` without replacing its other settings:
+
+   ```dotenv
+   GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+   GOOGLE_CLIENT_SECRET=your-client-secret
+   GOOGLE_REDIRECT_URI=http://localhost:3000/api/auth/google/callback
+   ```
+
+5. Restart both servers with `npm run dev:all` and open `http://localhost:3000/login`. **Continue with Google** appears only when all three settings form a valid configuration. After signing in, choose **Parent**, create a PIN, enter it, then add your children.
+
+Use `localhost` consistently, including in the browser address bar. A different host, port, or trailing slash is a different redirect URI. If Google reports `redirect_uri_mismatch`, compare the Console URI with `GOOGLE_REDIRECT_URI` exactly. If it reports access denied while in Testing, check the Audience test-user list. Cancelled or expired sign-ins return to Sidekick with a retry message.
+
+For a hosted app, register `https://YOUR_DOMAIN/api/auth/google/callback` in Google, set that same value as `GOOGLE_REDIRECT_URI`, and include `https://YOUR_DOMAIN` in `TRUSTED_ORIGINS` (plus `FRONTEND_ORIGIN` for the backend's CORS configuration). Use `APP_ENV=production`, `COOKIE_SECURE=true`, and the existing strict password policy. Publish the Google app's audience when ready for people beyond the test-user list and complete any Console-required branding/domain checks. Client secrets stay on the backend; never put them in `NEXT_PUBLIC_*` variables or commit them. No Drive, Gmail, Classroom, access-token storage, or offline access is requested.
+
+Google-only accounts verify their Google account again to reset a forgotten parent PIN. That proof expires after five minutes, is consumed when saving the PIN, and is cleared when choosing a child. Existing password accounts continue to verify their Sidekick password for PIN setup/reset, even after connecting Google. Google identities are keyed by Google's stable subject ID, so a later Google email change does not attach a different family's data.
+
+The automated Google tests use explicit local provider fixtures. A real Google round trip still needs the client credentials above and a Google test user; no live Google account is configured by this repository.
+
+Migration `009` adds the Google identity and single-use OAuth flow tables, retains existing accounts and passwords, and adds the session's short-lived Google verification timestamp.
+
+## Staging and production
+
+`staging` is the integration branch for `https://staging.sidekickedu.com`; `main` is the production release branch for `https://www.sidekickedu.com`. GitHub has separate environments with matching branch restrictions, and production release packaging requires the repository owner's approval. CI checks the application, browser journeys, production build, and Linux containers; release bundles require passing CI for their exact commit. A branch or GitHub environment does not by itself create a hosted deployment.
+
+The [deployment runbook](deploy/RUNBOOK.md) includes isolated Docker Compose stacks, HTTPS ingress, private persistent data, migrations, worker startup, configuration validation, backup/restore, smoke checks, and rollback steps. The existing live Vercel site and DNS stay in place until a persistent backend host and a tested release are selected. Staging and production need their own Google clients, provider keys, databases, uploads, and backups.
+
+Hosted defaults require verified email ownership and disable new password signup until SMTP is configured; verified Google signup remains available. Email verification and password recovery use expiring, hashed, single-use tokens and TLS SMTP. Configure `APP_PUBLIC_URL` and the `SMTP_*` settings before enabling `PASSWORD_SIGNUP_ENABLED`; local/test defaults preserve the existing walkthrough. A verified email is also required for production game-review permissions.
+
+Hosted processing runs in a separate `python -m backend.worker` process. Accepted uploads and game jobs use database-backed queues, lease fencing, bounded retries, and worker heartbeats. The image reader's immediate transcription response remains compatible; subsequent analysis is queued in worker mode. `/api/health` is liveness; `/api/ready` also checks migrations and worker freshness. Local/test processing stays inline unless explicitly changed.
+
+Hosted per-family defaults are 20 new uploads/day, 300 worksheet model requests/day, five game-build requests/day, 250 MiB retained upload storage, and three pending uploads. Recognized duplicates do not consume another upload allowance; model attempts including failed attempts count conservatively. Game generation has its separate build allowance. These are processing limits rather than dollar budgets; configure provider spending alerts/caps separately. Every limit is configurable through the deployment templates.
+
+Before inviting real families, the owner still needs to approve child-data consent/notices, retention/deletion/export policy, model-provider terms, off-site backup storage/encryption, staffing for game review, and hosting capacity/budget. This repository does not claim that Google login or a parent PIN fulfills parental-consent requirements.
+
 ## Migrations and catalog seeding
 
 Run these after pulling migrations or catalog/compiler changes:
@@ -281,9 +331,9 @@ Stop servers on ports 3000/8000 before Playwright; its configuration starts isol
 
 `data/evaluation_homework.json` contains 27 synthetic Math/ELA examples with expected mapping or abstention, correctness, and signature labels, including mistakes/slips, equivalent fractions, blanks, unreadable responses, shared context, missing context, and ambiguous multi-skill work. The offline command validates cases and catalog IDs; it does **not** measure model accuracy. The live command creates a temporary database/catalog and reports mapping coverage, accuracy among accepted mappings, grading accuracy, eligible incorrect signature accuracy, and provider failures. Missing credentials exit with setup instructions. No real student data is used.
 
-Verification on the current tree, run on a clean copy: **290 backend tests** (plus 1,528 per-game robot tests behind `SIDEKICK_GAMES_VERIFY_LIBRARY=1`), **all 31 browser cases**, TypeScript, and the production build. The browser cases cover accounts and the PIN gate, the worksheet reader (including the slow-reader proxy, retry and HEIC cases), student-work observations, the parent's skill map, the top bar staying put between a child and a parent, the review page at library size, and three game journeys: a waiting game stays hidden until a parent approves it in the review page and is then played to the end with real taps and drags inside the locked frame; a reading page leads to its own game and a second visit resumes the same run; and a page with no reliable skill match shows the reading and no card. Browser model decisions are explicitly controlled fixtures in isolated databases/private folders; production APIs/auth remain intact. Headless tests cannot exercise the native macOS Photos dialog itself.
+Verification on this revision covers **385 backend tests**, including Google authentication, email ownership/recovery, worker leases, quotas, and backup restoration (plus 1,528 per-game robot tests behind `SIDEKICK_GAMES_VERIFY_LIBRARY=1`), **all 37 browser cases** (34 core journeys and three email verification/recovery journeys), TypeScript, and the production build. Google tests exercise real OAuth token parsing and signed ID-token verification with synthetic keys and mocked HTTP; browser journeys cover new Google signup/PIN setup and reset, explicit linking that preserves an existing family, and cancellation. The other browser cases cover accounts and the PIN gate, the worksheet reader (including the slow-reader proxy, retry and HEIC cases), student-work observations, the parent's skill map, the top bar staying put between a child and a parent, the review page at library size, and three game journeys: a waiting game stays hidden until a parent approves it in the review page and is then played to the end with real taps and drags inside the locked frame; a reading page leads to its own game and a second visit resumes the same run; and a page with no reliable skill match shows the reading and no card. Provider decisions are explicitly controlled fixtures in isolated databases/private folders; production APIs/auth remain intact. Headless tests cannot exercise the native macOS Photos dialog itself, and real Google sign-in still needs the OAuth configuration above.
 
-The whole library was last replayed by the robot on a fresh database with 1,533 of 1,533 games passing; the game files, the kit and the robot have not changed since. No game has been written by a live provider, none is approved by a person, and none of this establishes real-child learning or broad model reliability.
+The whole library was last replayed by the robot on a fresh database with 1,533 of 1,533 games passing; the game files, the kit and the robot have not changed since. Robot verification does not constitute human game approval or establish real-child learning or broad model reliability; live-generation smoke observations are described in the Games section.
 
 The earlier activity system (fixed controls composed per request, its library, coverage map and live verification reports) was removed in favor of games. Its last version is in the git history at commit `d6f84a4`.
 
@@ -291,4 +341,4 @@ The earlier [structured-decision evaluation](data/evaluation_report.json) record
 
 This is an initial smoke evaluation: the 27 answer/status variants use only 12 unique question texts, with seven positive stems largely taken from the catalog. It measures decisions after transcription, not OCR accuracy or general classroom performance, and does not calibrate confidence scores. The historical [separate live smoke report](data/live_smoke_report.json) covers synthetic Math/ELA photos and the now-retired practice-item generation workflow: three addition items passed deterministic checking, independent solving, and alignment; three fraction items were aligned but correctly retained for adult adjudication. A follow-up Math photo retained the incorrect fraction after an initial exact-string comparison did not match; transcription can vary. Both subjects distinguished blank and unreadable responses. The generation results are retained as historical validation, not an active product feature. Broader transcription accuracy remains unmeasured. Missing contexts, unsupported interactions, unsafe source links, and lexical retrieval remain draft-data limitations.
 
-Automatic progress or mastery rules, tutoring chat, payments, email delivery/recovery, and expanded grade profiles remain separate milestones.
+Formal mastery judgments, tutoring chat, payments, expanded grade profiles, and the approved parental-consent/privacy program remain separate milestones. Account email flows are implemented; live delivery still requires SMTP setup and staging verification.

@@ -14,10 +14,21 @@ export interface SessionView {
   activeKid: KidProfile | null;
   parentExpiresAt: number | null;
   version: number;
+  verificationRequired: boolean;
 }
 export interface PinGate {
   pinSetupRequired: boolean;
   lockedUntil: number | null;
+  hasPassword: boolean;
+  googleConnected: boolean;
+  googleReauthRequired: boolean;
+}
+export interface ParentSettingsView {
+  email: string;
+  hasPassword: boolean;
+  googleConnected: boolean;
+  googleAvailable: boolean;
+  emailVerified: boolean;
 }
 export interface DashboardData {
   profile: KidProfile;

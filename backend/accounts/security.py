@@ -118,12 +118,23 @@ class SecurityContext:
         active = None
         with self.db.transaction() as connection:
             self.assert_active(connection, session, session.mode)
+            account = connection.execute('SELECT email_verified_at FROM accounts WHERE id=?', (session.account_id,)).fetchone()
             if session.mode == 'kid' and session.active_kid_profile_id:
                 kid = connection.execute('SELECT * FROM kid_profiles WHERE id=? AND account_id=?', (session.active_kid_profile_id, session.account_id)).fetchone()
                 if not kid:
                     raise AccountError('kid_required', 'Choose a child profile to continue.', 403)
                 active = kid_view(kid)
-        return SessionView(mode=session.mode, activeKidProfileId=session.active_kid_profile_id, activeKid=active, parentExpiresAt=session.parent_expires_at, version=session.version)
+        return SessionView(mode=session.mode, activeKidProfileId=session.active_kid_profile_id, activeKid=active, parentExpiresAt=session.parent_expires_at, version=session.version,
+                           verificationRequired=self.settings.email_verification_required and account['email_verified_at'] is None)
+
+    def require_verified_email(self, session: SessionRecord):
+        if not self.settings.email_verification_required:
+            return
+        with self.db.transaction() as connection:
+            self.assert_active(connection, session)
+            account = connection.execute('SELECT email_verified_at FROM accounts WHERE id=?', (session.account_id,)).fetchone()
+            if not account or account['email_verified_at'] is None:
+                raise AccountError('email_verification_required', 'Verify your email address before continuing.', 403)
 
     def _cookie(self, response: Response, name: str, value: str, max_age: int):
         response.set_cookie(name, value, max_age=max_age, httponly=True, secure=self.settings.cookie_secure, samesite='lax', path='/')
@@ -205,9 +216,12 @@ class SecurityContext:
         # Count password verification attempts across sessions and all password-gated actions.
         self.rate_limit(connection, 'password', account_id, 5)
         account = connection.execute('SELECT * FROM accounts WHERE id=?', (account_id,)).fetchone()
-        return bool(account and self.verify_secret(account['password_hash'], password))
+        valid = self.verify_secret(account['password_hash'] if account and account['password_auth_enabled'] else None, password)
+        return bool(account and account['password_auth_enabled'] and valid)
 
     def invalidate_parent_unlocks(self, connection, account_id: str):
+        # Every PIN change consumes pending Google proofs, including in another browser.
+        connection.execute('UPDATE sessions SET google_verified_at=NULL WHERE account_id=?', (account_id,))
         connection.execute("UPDATE sessions SET mode='picker',active_kid_profile_id=NULL,parent_last_activity_at=NULL,parent_expires_at=NULL,version=version+1 WHERE account_id=? AND mode='parent' AND revoked_at IS NULL", (account_id,))
 
 

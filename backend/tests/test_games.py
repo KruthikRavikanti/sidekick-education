@@ -435,6 +435,9 @@ def test_production_review_needs_a_listed_reviewer(family, security_context, gam
     # Settings are frozen; flip the environment in place and let monkeypatch put it back.
     monkeypatch.setattr(type(security_context.settings), '__setattr__', object.__setattr__)
     monkeypatch.setattr(security_context.settings, 'app_env', 'production')
+    assert client.get('/api/games/review').json()['error']['code'] == 'email_verification_required'
+    with security_context.db.transaction() as conn:
+        conn.execute('UPDATE accounts SET email_verified_at=?', (security_context.clock.now(),))
     assert client.get('/api/games/review').status_code == 403
     assert client.get('/api/games/review/me').json() == {'reviewer': False, 'enabled': True}
     assert mutate(client, 'POST', f'/api/games/review/{version_id}/decision', json={'decision': 'approve'}).status_code == 403

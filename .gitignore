@@ -1,5 +1,6 @@
 node_modules/
 .next/
+.next-email/
 out/
 .venv/
 backend/.venv/
@@ -11,6 +12,7 @@ __pycache__/
 backend/.env
 playwright-report/
 test-results/
+test-results-email/
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
@@ -20,3 +22,7 @@ backend/data/
 *.db
 *.db-shm
 *.db-wal
+deploy/*.env
+deploy/backups/
+*.backup/
+client_secret_*.json

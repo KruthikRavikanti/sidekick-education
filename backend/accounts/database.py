@@ -55,6 +55,7 @@ class Database:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         connection = self.connect()
         try:
+            self.path.chmod(0o600)
             connection.execute("PRAGMA journal_mode=WAL")
             connection.execute("CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY)")
         finally:

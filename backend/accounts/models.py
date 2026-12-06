@@ -54,6 +54,7 @@ class SessionView(Model):
     activeKid: KidView | None
     parentExpiresAt: float | None
     version: int
+    verificationRequired: bool = False
 
 
 class ChooseKid(Model):
@@ -76,7 +77,7 @@ class NewPin(Pin):
 
 
 class SetupPin(NewPin):
-    password: str = Field(min_length=1, max_length=128)
+    password: str | None = Field(default=None, min_length=1, max_length=128)
 
 
 class ChangePin(NewPin):
@@ -91,6 +92,9 @@ class PasswordChange(Model):
 class GateView(Model):
     pinSetupRequired: bool
     lockedUntil: float | None
+    hasPassword: bool = True
+    googleConnected: bool = False
+    googleReauthRequired: bool = True
 
 
 class CsrfView(Model):
@@ -103,3 +107,7 @@ class OkView(Model):
 
 class SettingsView(Model):
     email: str
+    hasPassword: bool = True
+    googleConnected: bool = False
+    googleAvailable: bool = False
+    emailVerified: bool = False

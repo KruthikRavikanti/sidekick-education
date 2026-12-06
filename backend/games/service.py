@@ -1,7 +1,7 @@
 """Owned game play, parent history and the review gate.
 
-A game run records what happened for the parent. It never changes skill states or
-counts as evidence: games are practice, and the result comes from the child's browser.
+A game run records what happened for the parent. Strong unaided play can move a
+skill's status under the reducer's rules; it creates no student-work evidence rows.
 """
 import hmac
 import os
@@ -141,6 +141,9 @@ def request_build(security, kid_id, upload_id, active):
             return dict(queued=False, state='in_review')
         # The job names a skill only. Nothing about the child or the upload reaches the model.
         job_id = library.enqueue(conn, target['subskill_id'], security.clock.now(), since)
+        if job_id:
+            from backend.usage import Limits, consume
+            consume(conn, security, active.account_id, 'game_builds', Limits.from_env(security).game_builds)
         building = bool(job_id or library.open_job(conn, target['subskill_id'], security.clock.now()))
         return dict(queued=bool(job_id), state='building' if building else 'none')
 
@@ -244,9 +247,10 @@ def history(security, kid_id, active):
 
 def _reviewer(security, conn, active):
     security.assert_active(conn, active, 'parent')
-    account = conn.execute('SELECT email FROM accounts WHERE id=?', (active.account_id,)).fetchone()
+    account = conn.execute('SELECT email,email_verified_at FROM accounts WHERE id=?', (active.account_id,)).fetchone()
     settings = GameSettings.from_env()
-    listed = bool(account) and account['email'].casefold() in settings.reviewers
+    verified = security.settings.app_env in {'development', 'test'} or (account and account['email_verified_at'] is not None)
+    listed = bool(account) and verified and account['email'].casefold() in settings.reviewers
     # With no reviewer list, local development and tests let any parent review. Production never does.
     local = not settings.reviewers and security.settings.app_env in {'development', 'test'}
     if not (listed or local):
