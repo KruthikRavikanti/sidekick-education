@@ -274,7 +274,7 @@ test("a waiting game stays hidden until a parent approves it, then the child pla
   await expect(skill.getByRole("heading", { name: "Know a/b is a copies of 1/b", exact: true })).toBeVisible();
   await expect(skill.getByText("Needs support", { exact: true })).toBeVisible();
   await expect(skill.locator(".skill-story-played")).toHaveText(/Froggy's Bridge\. Got the last round on the first try\./);
-  // One game done well did not move the skill yet. It takes two different days, or newer uploaded work.
+  // One game done well did not move the skill yet. It has to be shown on two different days, in games or newer work.
   await expect(page.getByLabel("Skill picture").locator("dd")).toHaveText(["1", "0", /^\d+$/]);
   expect(pageErrors).toEqual([]);
 });

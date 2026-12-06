@@ -150,7 +150,10 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
    quiet surfaces and notes are sand, "picked" and small accents are sun,
    and "done, correct, on track" is solid lime. */
 .demo-notice, .empty-family, .dashboard-empty,
-.worksheet-preview, .pdf-preview, .status-blank, .account-shell input:disabled { background: var(--sand); }
+.worksheet-preview, .pdf-preview, .status-blank, .status-unchecked, .status-checking, .account-shell input:disabled { background: var(--sand); }
+/* A wrong answer is orange, never red: clear for a child without alarm. */
+.status-incorrect { background: var(--orange); color: var(--night); }
+.status-unchecked, .status-checking { color: var(--forest); }
 .demo-notice, .account-success { border: 0; }
 .dashboard-empty, .child-editor, .problem-number, .learning-filter input, .account-shell input, .account-shell select { border-color: var(--line); }
 .student-work { border-top-color: var(--line); }
@@ -159,7 +162,7 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
 .account-shell input:focus, .account-shell select:focus { outline-color: var(--sun); }
 
 .subject-tag, .grade-tag { background: #fff; }
-.status-answered, .skill-status.skill-on_track, .game-status-approved, .account-success { background: var(--lime); color: var(--forest); }
+.status-correct, .skill-status.skill-on_track, .game-status-approved, .account-success { background: var(--lime); color: var(--forest); }
 .avatar-lime { background: var(--lime); }
 
 .avatar-options button[aria-checked="true"] { background: var(--sun); }

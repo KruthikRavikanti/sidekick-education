@@ -122,7 +122,8 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
 }
 .portal-main > .dashboard-section .section-heading { flex-wrap: wrap; }
 .portal-main > .dashboard-section .section-heading p { font-size: 14px; line-height: 1.5; margin-top: 6px; }
-.portal-main .homework-history > article,
+.portal-main .homework-entry > article,
+.portal-main .homework-details,
 .portal-main .game-history-list > li,
 .portal-main .managed-profile,
 .portal-main .settings-form,

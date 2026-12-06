@@ -97,7 +97,9 @@ export function ParentGameHistory({
             <h1>{profile.firstName}’s games.</h1>
             <p>
               Games are practice. Finishing the last round on the first try,
-              with no hints, on two different days moves that skill to on track.
+              with no hints, counts toward a skill. A skill that needs support
+              is back on track only after it is shown right on two different
+              days, in games like these or in newer work.
             </p>
           </div>
           <dl className="portal-stats" aria-label="Games so far">
@@ -119,8 +121,9 @@ export function ParentGameHistory({
             {!profile && (
               <p>
                 Games are practice. Finishing the last round on the first try,
-                with no hints, on two different days moves that skill to on
-                track.
+                with no hints, counts toward a skill. A skill that needs support
+                is back on track only after it is shown right on two different
+                days, in games like these or in newer work.
               </p>
             )}
           </div>

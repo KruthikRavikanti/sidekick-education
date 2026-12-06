@@ -3,5 +3,6 @@
   "homework_errors_for_support": 1,
   "correct_to_close_gap": 2,
   "strong_plays_for_on_track": 2,
+  "success_days_to_close_gap": 2,
   "mapping_confidence": 0.6
 }

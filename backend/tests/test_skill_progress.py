@@ -37,21 +37,31 @@ def test_right_answers_on_the_same_page_as_a_wrong_one_do_not_close_the_gap():
     assert (state['incorrect_count'], state['correct_count']) == (1, 2)
 
 
-def test_a_later_upload_needs_two_right_and_none_wrong_to_close_the_gap():
+def test_a_gap_closes_only_after_clean_pages_on_two_different_days():
     one_right = WRONG_PAGE + [work(4, 'u2', 'correct', T0 + DAY)]
     assert status(one_right)['status'] == 'needs_support'
+    # One clean page with two right answers is one day of mastery, not repeated mastery.
     two_right = one_right + [work(5, 'u2', 'correct', T0 + DAY)]
     state = status(two_right)
-    assert state['status'] == 'on_track' and state['basis'] == 'work' and state['closed_gap'] is True
+    assert state['status'] == 'needs_support' and state['shown_days'] == 1
+    # Another clean page the same day is still the same day.
+    same_day = two_right + [work(6, 'u3', 'correct', T0 + DAY + 3600), work(7, 'u3', 'correct', T0 + DAY + 3600)]
+    assert status(same_day)['status'] == 'needs_support' and status(same_day)['shown_days'] == 1
+    # A second clean page on another day closes it.
+    closed = two_right + [work(6, 'u3', 'correct', T0 + 2 * DAY), work(7, 'u3', 'correct', T0 + 2 * DAY)]
+    state = status(closed)
+    assert state['status'] == 'on_track' and state['basis'] == 'work' and state['closed_gap'] is True and state['shown_days'] == 2
     # One right answer in each of two later uploads is not the same as two in one.
     spread = WRONG_PAGE + [work(4, 'u2', 'correct', T0 + DAY), work(5, 'u3', 'correct', T0 + 2 * DAY)]
-    assert status(spread)['status'] == 'needs_support'
+    assert status(spread)['status'] == 'needs_support' and status(spread)['shown_days'] == 0
 
 
 def test_a_later_upload_with_a_wrong_answer_keeps_or_reopens_the_gap():
     mixed = WRONG_PAGE + [work(4, 'u2', 'correct', T0 + DAY), work(5, 'u2', 'correct', T0 + DAY), work(6, 'u2', 'incorrect', T0 + DAY)]
     assert status(mixed)['status'] == 'needs_support'
-    closed = WRONG_PAGE + [work(4, 'u2', 'correct', T0 + DAY), work(5, 'u2', 'correct', T0 + DAY)]
+    closed = WRONG_PAGE + [work(4, 'u2', 'correct', T0 + DAY), work(5, 'u2', 'correct', T0 + DAY),
+                           work(8, 'u4', 'correct', T0 + 1.5 * DAY), work(9, 'u4', 'correct', T0 + 1.5 * DAY)]
+    assert status(closed)['status'] == 'on_track'
     reopened = closed + [work(6, 'u3', 'incorrect', T0 + 2 * DAY)]
     state = status(reopened)
     assert state['status'] == 'needs_support' and state['closed_gap'] is False
@@ -82,6 +92,23 @@ def test_what_counts_as_a_game_done_well_without_hints():
     hinted = {**GOOD_RESULT, 'rounds': [GOOD_RESULT['rounds'][0], {**GOOD_RESULT['rounds'][1], 'hints': 1}]}
     assert strong_play(hinted) is False
     assert strong_play(None) is False and strong_play({}) is False and strong_play('x') is False
+
+
+def test_one_game_done_well_never_closes_a_gap():
+    # The case that started this: wrong answers, then one game done perfectly. Still needs support.
+    state = status(WRONG_PAGE, [play(T0 + 3600)])
+    assert state['status'] == 'needs_support' and state['shown_days'] == 1 and state['closed_gap'] is False
+    # Nor does a game played well many times in one sitting.
+    assert status(WRONG_PAGE, [play(T0 + 3600 + minute * 60) for minute in range(5)])['status'] == 'needs_support'
+
+
+def test_a_game_one_day_and_a_clean_page_another_day_close_a_gap():
+    events = WRONG_PAGE + [work(4, 'u2', 'correct', T0 + 2 * DAY), work(5, 'u2', 'correct', T0 + 2 * DAY)]
+    state = status(events, [play(T0 + DAY)])
+    assert state['status'] == 'on_track' and state['basis'] == 'mixed' and state['closed_gap'] is True and state['shown_days'] == 2
+    # The page and the game on the same day are one day.
+    same_day = WRONG_PAGE + [work(4, 'u2', 'correct', T0 + DAY + 60), work(5, 'u2', 'correct', T0 + DAY + 60)]
+    assert status(same_day, [play(T0 + DAY)])['status'] == 'needs_support'
 
 
 def test_two_games_done_well_on_different_days_close_a_gap():
@@ -160,8 +187,12 @@ def test_later_uploaded_work_closes_and_reopens_a_gap_in_the_parent_portal(famil
     assert skill(client, child)['status'] == 'needs_support'
     security_context.clock.advance(DAY)
     add_upload(security_context, child, ['correct', 'correct'])
+    halfway = skill(client, child)
+    assert halfway['status'] == 'needs_support' and halfway['shownDays'] == 1 and halfway['shownDaysNeeded'] == 2
+    security_context.clock.advance(DAY)
+    add_upload(security_context, child, ['correct', 'correct'])
     closed = skill(client, child)
-    assert closed['status'] == 'on_track' and closed['basis'] == 'work' and closed['closedGap'] is True
+    assert closed['status'] == 'on_track' and closed['basis'] == 'work' and closed['closedGap'] is True and closed['shownDays'] == 2
     assert stored(security_context, child) == 'on_track'
 
     security_context.clock.advance(DAY)

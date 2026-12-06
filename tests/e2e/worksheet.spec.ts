@@ -81,7 +81,8 @@ test("the upload page has one clear heading and keeps its photo and PDF guidance
   await expect(page.getByText("PHOTO OR PDF", { exact: true })).toHaveCount(0);
   await expect(page.locator(".step-dot")).toHaveText("1");
   await expect(page.locator(".card-topline > span").nth(1)).toHaveText("Start with your work");
-  await expect(page.getByText("Stored privately. A parent can delete uploads.", { exact: true })).toBeVisible();
+  // Nothing sits under the upload card while a photo is chosen or read.
+  await expect(page.getByText("Stored privately. A parent can delete uploads.", { exact: true })).toHaveCount(0);
   await assertNoHorizontalOverflow(page);
 });
 
@@ -135,7 +136,7 @@ test("demo mode keeps test-page controls and files out of the public app", async
   await expect(page.getByText("Just taking a look? Try a sample.", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Fractions", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Reading", exact: true })).toHaveCount(0);
-  await expect(page.getByText("Stored privately. A parent can delete uploads.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Stored privately. A parent can delete uploads.", { exact: true })).toHaveCount(0);
   // The old public routes and the internal file locations must both be absent
   // from the frontend. Test pages enter the reader only through normal uploads.
   for (const name of ["math-worksheet.png", "ela-worksheet.png", "game-math-work.png", "game-ela-work.png"]) {
@@ -230,6 +231,9 @@ test("fractions flow preserves mistakes, step order, blanks, uncertainty, and JS
       .getByRole("listitem"),
   ).toHaveText(["1 + 1 = 2", "2 + 3 = 5", "1/2 + 1/3 = 2/5"]);
   await expect(cards.nth(0).getByText("2/5", { exact: true })).toBeVisible();
+  // Demo pages are never checked, so a written answer says so instead of looking right.
+  await expect(cards.nth(0).getByText("Not checked", { exact: true })).toBeVisible();
+  await expect(page.getByText("Answered", { exact: true })).toHaveCount(0);
   await expect(
     cards.nth(1).getByText("Blank response", { exact: true }),
   ).toBeVisible();

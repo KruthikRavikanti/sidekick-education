@@ -8,11 +8,14 @@ export interface LearningSkill {
   subskillId?: string;
   // The part of the grade this skill sits in, in a parent's words ("Fractions").
   area?: string;
-  // Where the status comes from: uploaded work, or games done well without hints.
-  basis?: "work" | "play" | null;
+  // Where the status comes from: uploaded work, games done well without hints, or both.
+  basis?: "work" | "play" | "mixed" | null;
   // Earlier work showed a gap and newer work or play has closed it.
   closedGap?: boolean;
   strongPlays?: number;
+  // Since the latest wrong answer: different days that showed the skill, and how many a gap needs to close.
+  shownDays?: number;
+  shownDaysNeeded?: number;
   parentExplanation?: string;
   observedPattern?: string;
   homeTip?: string;
@@ -27,6 +30,8 @@ export interface UploadRecord {
   problemCount?: number;
   error?: string | { code: string; message: string } | null;
   extraction?: import("./extraction").Extraction | null;
+  // Whether each answer was right, in page order: null while the check is still running.
+  answers?: ("correct" | "incorrect" | "ungraded" | null)[];
   problems?: {
     id: string;
     page?: number;

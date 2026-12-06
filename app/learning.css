@@ -59,7 +59,13 @@
   gap: 14px;
   margin: 20px 0;
 }
-.homework-history > article {
+/* One upload: its row, then its delete question and its work when open. */
+.homework-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.homework-entry > article {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -69,32 +75,41 @@
   padding: 18px;
   flex-wrap: wrap;
 }
-.homework-history > article > div {
+.homework-entry > article > div {
   flex: 1;
   min-width: 170px;
 }
-.homework-history p {
+.homework-entry > article p {
   font-size: 12px;
   color: var(--muted);
   margin-top: 6px;
 }
 .homework-details {
-  margin-top: 30px;
-}
-.homework-details > .results {
-  margin-top: 24px;
-}
-.homework-observation {
   background: white;
   border: 1px solid var(--border);
-  padding: 14px;
-  border-radius: 12px;
-  margin: 12px 0;
-  font-size: 13px;
+  border-radius: 16px;
+  padding: 20px;
 }
-.homework-observation p {
-  line-height: 1.7;
-  margin-top: 7px;
+.homework-details > p {
+  margin: 6px 0;
+}
+.homework-details > .results {
+  margin-top: 18px;
+}
+.homework-details .delete-confirmation {
+  margin-top: 0;
+}
+.homework-check-summary {
+  font-weight: 800;
+}
+.homework-more {
+  margin: -6px 0 10px;
+}
+.check-note {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 10px;
 }
 .pdf-preview {
   min-height: 240px;
@@ -117,7 +132,8 @@
   margin-top: 12px;
 }
 @media (max-width: 700px) {
-  .homework-history > article {
+  .homework-entry > article,
+  .homework-details {
     padding: 14px;
   }
   .homework-history .text-button {

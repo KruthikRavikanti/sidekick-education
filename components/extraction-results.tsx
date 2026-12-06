@@ -3,8 +3,11 @@ import {
   ArrowDownToLine,
   Check,
   ChevronDown,
+  ChevronUp,
   FileText,
+  LoaderCircle,
   RotateCcw,
+  X,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import type {
@@ -57,21 +60,49 @@ function ContextCard({ context }: { context: SharedContext }) {
   );
 }
 
+// Sidekick's check of one answer. correctness is null while the check is still running.
+export interface AnswerCheck {
+  correctness: "correct" | "incorrect" | "ungraded" | null;
+  // For a parent: why an answer could not be checked automatically.
+  note?: string;
+  teacherConflict?: boolean;
+}
+
+function answerStatus(check: AnswerCheck | undefined, checking: boolean) {
+  if (check?.correctness === "correct")
+    return { key: "correct", label: "Correct", icon: <Check size={13} aria-hidden="true" /> };
+  if (check?.correctness === "incorrect")
+    return { key: "incorrect", label: "Not correct", icon: <X size={13} aria-hidden="true" /> };
+  if (!check?.correctness && checking)
+    return {
+      key: "checking",
+      label: "Checking…",
+      icon: <LoaderCircle className="spinner" size={13} aria-hidden="true" />,
+    };
+  return { key: "unchecked", label: "Not checked", icon: null };
+}
+
 function ProblemCard({
   problem,
   index,
   contexts,
+  check,
+  checking,
 }: {
   problem: Problem;
   index: number;
   contexts: SharedContext[];
+  check?: AnswerCheck;
+  checking: boolean;
 }) {
   const work = problem.student_work;
-  const statusLabel = {
-    answered: "Answered",
-    blank: "Blank response",
-    unclear: "Unclear response",
-  }[work.status];
+  // Only a written answer gets a verdict; blank and unreadable work say so instead.
+  const status =
+    work.status === "answered"
+      ? answerStatus(check, checking)
+      : work.status === "blank"
+        ? { key: "blank", label: "Blank response", icon: null }
+        : { key: "unclear", label: "Unclear response", icon: null };
   return (
     <article
       className="problem-card"
@@ -85,9 +116,9 @@ function ProblemCard({
             fallback={`${index + 1} · label unreadable`}
           />
         </h3>
-        <span className={`status status-${work.status}`}>
-          {work.status === "answered" && <Check size={13} aria-hidden="true" />}
-          {statusLabel}
+        <span className={`status status-${status.key}`}>
+          {status.icon}
+          {status.label}
         </span>
       </div>
       <div className="problem-question">
@@ -166,6 +197,15 @@ function ProblemCard({
               )}
           </>
         )}
+        {work.status === "answered" &&
+          check?.correctness === "ungraded" &&
+          check.note && <p className="check-note">{check.note}</p>}
+        {check?.teacherConflict && (
+          <p className="teacher-suggestion">
+            A visible teacher mark disagrees with the automatic check. Please
+            review this problem; it is excluded from assessment evidence.
+          </p>
+        )}
       </div>
     </article>
   );
@@ -186,12 +226,26 @@ export function ExtractionResults({
   result,
   onReset,
   next,
+  checks,
+  checking = false,
+  compact = false,
+  resetLabel = "Read more work",
 }: {
   result: Extraction;
   onReset: () => void;
   // What the child can do next with this work: the game card.
   next?: ReactNode;
+  // Sidekick's check of each answer, in page order.
+  checks?: AnswerCheck[];
+  // True while checks are still coming in.
+  checking?: boolean;
+  // Leave out the large greeting, for a parent looking back at saved work.
+  compact?: boolean;
+  resetLabel?: string;
 }) {
+  // Checks that do not line up one to one with the problems are never shown.
+  const verdicts =
+    checks && checks.length === result.problems.length ? checks : undefined;
   const worksheet = result.worksheet;
   const subject = { math: "Math", ela: "ELA", unknown: "Subject unknown" }[
     worksheet.subject
@@ -200,17 +254,19 @@ export function ExtractionResults({
     (p) => p.student_work.status === "unclear",
   ).length;
   return (
-    <div className="results">
-      <div className="results-intro">
-        <div className="success-icon">
-          <Check size={24} aria-hidden="true" />
+    <div className={compact ? "results results-compact" : "results"}>
+      {!compact && (
+        <div className="results-intro">
+          <div className="success-icon">
+            <Check size={24} aria-hidden="true" />
+          </div>
+          <p className="eyebrow">ONE PAGE, A LITTLE CLEARER</p>
+          <h1 tabIndex={-1} id="results-title">
+            Here’s your work.
+          </h1>
+          <p>Questions and your work, just as they appear on the page.</p>
         </div>
-        <p className="eyebrow">ONE PAGE, A LITTLE CLEARER</p>
-        <h1 tabIndex={-1} id="results-title">
-          Here’s your work.
-        </h1>
-        <p>Questions and your work, just as they appear on the page.</p>
-      </div>
+      )}
       {next}
       {result.source === "fixture" && (
         <p className="demo-notice">
@@ -265,17 +321,23 @@ export function ExtractionResults({
             problem={problem}
             index={i}
             contexts={worksheet.shared_context}
+            check={verdicts?.[i]}
+            checking={checking}
           />
         ))}
       </div>
       <p className="results-footnote">
-        Sidekick transcribes your work. Answers haven’t been checked or
-        corrected.
+        Sidekick checks the answers it can work out on its own. A grown-up can
+        look at any answer marked Not checked.
       </p>
       <div className="results-actions">
         <button className="button primary" onClick={onReset}>
-          <RotateCcw size={18} aria-hidden="true" />
-          Read more work
+          {compact ? (
+            <ChevronUp size={18} aria-hidden="true" />
+          ) : (
+            <RotateCcw size={18} aria-hidden="true" />
+          )}
+          {resetLabel}
         </button>
         <button className="text-button" onClick={() => downloadJSON(result)}>
           <ArrowDownToLine size={17} aria-hidden="true" />

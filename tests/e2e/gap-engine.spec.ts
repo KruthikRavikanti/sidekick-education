@@ -156,9 +156,15 @@ test("parent uploads show saved processing progress, authorize the private origi
   await expect(
     page.getByRole("heading", { name: "Work processing", exact: true }),
   ).toBeVisible();
+  // The work opens right under its own row, without the child's greeting, and folds away again.
+  const entry = page.locator(".homework-entry").first();
+  await expect(entry.locator(".homework-details .problem-card").first()).toBeVisible();
+  await expect(
+    entry.getByRole("button", { name: "Hide work", exact: true }).first(),
+  ).toHaveAttribute("aria-expanded", "true");
   await expect(
     page.getByRole("heading", { name: "Here’s your work.", exact: true }),
-  ).toBeVisible();
+  ).toHaveCount(0);
   const privateFile = `${base}/${upload.id}/file`;
   await expect(
     page.getByRole("link", { name: "Open private original", exact: true }),

@@ -203,8 +203,10 @@ def test_next_and_start_request_keys_cannot_bypass_upload_derived_pool(family, s
     store_for(security_context, FRACTIONS)
     other_key = key()
     started = mutate(client, 'POST', '/api/games/kid/start', json={'subskillId': FRACTIONS, 'idempotencyKey': other_key}).json()
-    security_context.clock.advance(DAY)
-    add_upload(security_context, child, ['correct', 'correct'], skill=FRACTIONS)
+    # Clean work on two different days closes the gap: one clean page alone never does.
+    for _ in range(2):
+        security_context.clock.advance(DAY)
+        add_upload(security_context, child, ['correct', 'correct'], skill=FRACTIONS)
     selected = picked(client, other_key)
     assert selected['id'] != started['id'] and selected['targetSkill']['id'] == MATH[0]
 

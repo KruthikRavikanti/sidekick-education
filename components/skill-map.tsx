@@ -109,19 +109,28 @@ function areaNote(area: Area) {
   return parts.join(" · ");
 }
 
-// Why a skill counts as on track when that is not plain from the uploaded evidence alone.
+// Why a skill has its status when that is not plain from the uploaded evidence alone. A gap closes only
+// after the skill is shown on two different days, so a skill that needs support says how far along it is.
 function reason(skill: LearningSkill) {
+  const needed = skill.shownDaysNeeded ?? 2;
+  if (skill.status === "needs_support") {
+    const shown = skill.shownDays ?? 0;
+    return shown > 0
+      ? `Since the wrong answer, shown right on ${shown} of the ${needed} different days it takes to be back on track.`
+      : null;
+  }
   if (skill.status !== "on_track") return null;
+  const days = skill.closedGap ? (skill.shownDays ?? needed) : (skill.strongPlays ?? 0);
   if (skill.basis === "play") {
-    const days = skill.strongPlays ?? 0;
     const play = `the last round was right on the first try, with no hints, in games on ${days} different days`;
     return skill.closedGap
       ? `Earlier work showed a gap. Since then, ${play}.`
       : `In play, ${play}.`;
   }
-  return skill.closedGap
-    ? "Earlier work showed a gap. Newer uploaded work shows it right."
-    : null;
+  if (!skill.closedGap) return null;
+  return skill.basis === "mixed"
+    ? `Earlier work showed a gap. Since then, it was shown right on ${days} different days, in newer work and in games done well without hints.`
+    : `Earlier work showed a gap. Newer uploaded work showed it right on ${days} different days.`;
 }
 
 function SkillCard({
@@ -148,7 +157,11 @@ function SkillCard({
         <div className="skill-story">
           {why && (
             <div className="skill-story-block skill-story-why">
-              <h5>Why it is on track</h5>
+              <h5>
+                {skill.status === "on_track"
+                  ? "Why it is on track"
+                  : "On the way back"}
+              </h5>
               <p>{why}</p>
             </div>
           )}
