@@ -256,11 +256,56 @@ def _search_terms(text: str) -> Counter:
     return terms
 
 
+KEYWORD_GRADES_AHEAD = 2
+
+
+def _candidate(row, data):
+    return {**data, "id": row["id"], "subskill_order": row["subskill_order"], "revision": row["revision"], "content_hash": row["content_hash"]}
+
+
+def skill_menu(security, subject: str) -> list[dict]:
+    """Every K-8 skill for a subject, one line each: what a whole worksheet is matched against.
+
+    Small enough to send once per upload (about 230 lines for math), so a page is judged by what
+    its problems ask for rather than by the words they happen to share with a skill.
+    """
+    subject = normalize_subject(subject)
+    if not subject:
+        return []
+    conn = security.db.connect()
+    try:
+        rows = conn.execute(f"SELECT skill_id,grade,raw_json FROM catalog_subskills WHERE active=1 AND subject=? AND grade IN ({','.join('?' for _ in GRADE_ORDER)}) ORDER BY id",
+                            (subject, *GRADE_ORDER)).fetchall()
+    finally:
+        conn.close()
+    menu = {}
+    for row in rows:
+        menu.setdefault(row["skill_id"], {"skill_id": row["skill_id"], "grade": row["grade"], "skill": str(json.loads(row["raw_json"]).get("skill") or "")[:120]})
+    return sorted(menu.values(), key=lambda item: (GRADE_ORDER[item["grade"]], item["skill_id"]))
+
+
+def subskills_of(security, subject: str, skill_ids: list[str], limit: int = 10) -> list[dict]:
+    """The subskills under the given skills, in the order the skills were given."""
+    subject = normalize_subject(subject)
+    if not subject or not skill_ids:
+        return []
+    conn = security.db.connect()
+    try:
+        rows = conn.execute(f"SELECT id,skill_id,raw_json,subskill_order,revision,content_hash FROM catalog_subskills WHERE active=1 AND subject=? AND skill_id IN ({','.join('?' for _ in skill_ids)})",
+                            (subject, *skill_ids)).fetchall()
+    finally:
+        conn.close()
+    rank = {skill_id: index for index, skill_id in enumerate(skill_ids)}
+    rows = sorted(rows, key=lambda row: (rank[row["skill_id"]], row["subskill_order"], row["id"]))
+    return [_candidate(row, json.loads(row["raw_json"])) for row in rows[:max(0, limit)]]
+
+
 def search_candidates(security, subject: str, grade: str, text: str, limit: int = 10) -> list[dict]:
     subject = normalize_subject(subject)
     if not subject or grade not in GRADE_ORDER:
         return []
-    grades = [label for label, rank in GRADE_ORDER.items() if rank <= GRADE_ORDER[grade] + 1]
+    # Homework often runs ahead of the profile's grade, so look two grades up.
+    grades = [label for label, rank in GRADE_ORDER.items() if rank <= GRADE_ORDER[grade] + KEYWORD_GRADES_AHEAD]
     query = _search_text(text)
     tokens = _search_terms(text)
     if not tokens:
@@ -293,7 +338,7 @@ def search_candidates(security, subject: str, grade: str, text: str, limit: int 
             inverse_frequency = math.log(1 + len(documents) / (1 + document_frequency[token]))
             score += weight * inverse_frequency * (1 + math.log(min(words[token], 3)))
         score += .1 / (1 + abs(GRADE_ORDER[data["grade"]] - GRADE_ORDER[grade]))
-        ranked.append((score, row["id"], {**data, "id": row["id"], "subskill_order": row["subskill_order"], "revision": row["revision"], "content_hash": row["content_hash"]}))
+        ranked.append((score, row["id"], _candidate(row, data)))
     ranked.sort(key=lambda value: (-value[0], value[1]))
     return [value[2] for value in ranked[:max(0, min(limit, 10))]]
 

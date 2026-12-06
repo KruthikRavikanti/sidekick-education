@@ -22,6 +22,10 @@ async def build_one(db, clock, job, adapter=None, robot=None):
             raise ValueError('skill_retired')
         adapter = adapter or ModelGameAdapter()
         kwargs = {'robot': robot} if robot else {}
+        # The page's question wording (private values already removed when queued), so the game leads to that kind of problem.
+        homework = library.decode(job['homework_json'], None) if 'homework_json' in job.keys() else None
+        if homework:
+            kwargs['homework'] = homework
         result = await build_game(subskill, adapter, context=made or None, **kwargs)
         if result.ok:
             with db.transaction() as conn:

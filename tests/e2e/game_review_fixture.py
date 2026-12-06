@@ -41,7 +41,7 @@ def model_game(database):
                                              idea='The ordered pair is the flight plan.', code=source['code'] + '\n// model-written stand-in for the browser test', css=source['css'],
                                              report=REPORT, review=MODEL_REVIEW, origin='model_generated', model='explicit-synthetic-game-test')
         if not conn.execute('SELECT 1 FROM game_jobs WHERE subskill_id=?', (STOPPED_SKILL,)).fetchone():
-            conn.execute('INSERT INTO game_jobs VALUES (?,?,?,?,?,?,?,?)', (library.uid(), STOPPED_SKILL, 'failed', None, library.encode(STOPPED), None, now, now))
+            conn.execute('INSERT INTO game_jobs(id,subskill_id,status,game_version_id,failure_json,lease_until,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)', (library.uid(), STOPPED_SKILL, 'failed', None, library.encode(STOPPED), None, now, now))
     print(json.dumps({'id': version_id, 'title': 'Beacon Courier', 'skill': MODEL_SKILL, 'stoppedSkill': STOPPED_SKILL}))
 
 

@@ -13,6 +13,8 @@ from backend.gap import targets
 from backend.gap.catalog import DEFAULT_CATALOG, get_subskill
 from backend.gap.service import authorize, refresh_after_play, skill_state
 
+from backend.gap.vision import redact
+
 from . import library
 from .config import GameSettings
 from .frame import build_document, frame_headers
@@ -36,22 +38,59 @@ def _new_every_upload(settings):
 
 
 def _pick(conn, security, kid_id, upload_id, active, settings):
-    """The skill on this upload to play, preferring one that already has a game.
+    """The skill this upload is mostly about, and its game if one is playable.
 
-    Returns (skill, game, reason, since). `since` is None except in new-every-upload mode, where it is the
-    time the upload was sent in: only a game written from then on counts for it.
+    Returns (skill, game, reason, since). Skills are ranked by what the work shows: a skill with a
+    wrong answer first, then the skill the most problems on the page practice. Whether a game already
+    exists only decides when nothing can write one, so a page about proportions is never answered with
+    a game for some other skill that happened to be ready. `since` is None except in new-every-upload
+    mode, where it is the time the upload was sent in: only a game written from then on counts for it.
     """
     # Games exist for every grade in the skill map, high school included.
     candidates, reason = targets.candidates(conn, security, kid_id, upload_id, active, grade_of=library.grade_number)
     if not candidates:
         return None, None, reason or 'no_supported_skill', None
     since = library.submitted_at(conn, kid_id, upload_id) if _new_every_upload(settings) else None
-    ranked = []
+    skills = {}
     for priority, target, _ in candidates:
-        version = library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade, since)
-        ranked.append((0 if version else 1, priority, target, version))
-    _, _, target, version = min(ranked, key=lambda item: item[:2])
-    return target, version, None, since
+        entry = skills.setdefault(target['subskill_id'], {'priority': priority, 'count': 0, 'order': len(skills), 'target': target})
+        entry['priority'] = min(entry['priority'], priority)
+        entry['count'] += 1
+    ranked = sorted(skills.values(), key=lambda entry: (entry['priority'], -entry['count'], entry['order']))
+    for entry in ranked:
+        entry['version'] = library.playable(conn, entry['target']['subskill_id'], settings.require_approval, settings.premade, since)
+    main = ranked[0]
+    if not main['version'] and not (settings.autogenerate and model_configured()):
+        # Nothing can write the main skill's game, so offer the most central skill that has one.
+        main = next((entry for entry in ranked if entry['version']), main)
+    return main['target'], main['version'], None, since
+
+
+def homework_examples(conn, kid_id, upload_id, subskill_id, limit=4):
+    """The questions on this upload that practice the skill, for the game writer to build toward.
+
+    Question text and worksheet directions only: no answers, no student work, and the child's
+    name, the family email and any other email address are removed.
+    """
+    profile = conn.execute('SELECT k.first_name,a.email FROM kid_profiles k JOIN accounts a ON a.id=k.account_id WHERE k.id=?', (kid_id,)).fetchone()
+    private = [profile['first_name'], profile['email']] if profile else []
+    questions, directions = [], []
+    for row in conn.execute('SELECT extraction_json,context_json,mapping_json FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order,id', (upload_id, kid_id)).fetchall():
+        mapping = library.decode(row['mapping_json'], None) or {}
+        if mapping.get('subskill_id') != subskill_id:
+            continue
+        question = (library.decode(row['extraction_json'], {}) or {}).get('question', {})
+        text = str(question.get('text') or '').strip()
+        if text and not question.get('uncertain') and text not in questions:
+            questions.append(text[:300])
+        for context in library.decode(row['context_json'], []) or []:
+            if context.get('id') == 'sidekick:worksheet-directions':
+                note = str((context.get('content') or {}).get('text') or '').strip()[:300]
+                if note and note not in directions:
+                    directions.append(note)
+    if not questions:
+        return None
+    return redact({'directions': directions[:2], 'questions': questions[:limit]}, private)
 
 
 # How many games the child's home screen offers at once. A short row, not a to-do list.
@@ -145,8 +184,10 @@ def request_build(security, kid_id, upload_id, active):
             return dict(queued=False, state='ready')
         if library.waiting_for_review(conn, target['subskill_id'], settings.premade, since):
             return dict(queued=False, state='in_review')
-        # The job names a skill only. Nothing about the child or the upload reaches the model.
-        job_id = library.enqueue(conn, target['subskill_id'], security.clock.now(), since)
+        # The job names the skill and carries the page's question wording (no answers, names or emails), so the
+        # game builds toward the kind of problem the child actually brought. Nothing else about the child goes to the model.
+        job_id = library.enqueue(conn, target['subskill_id'], security.clock.now(), since,
+                                 homework=homework_examples(conn, kid_id, upload_id, target['subskill_id']))
         if job_id:
             from backend.usage import Limits, consume
             consume(conn, security, active.account_id, 'game_builds', Limits.from_env(security).game_builds)

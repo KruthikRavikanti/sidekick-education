@@ -208,12 +208,16 @@ def recently_failed(conn, subskill_id, now, since=None):
     return now - row['updated_at'] < (FAILED_RETRY_SECONDS if turned_down else UNAVAILABLE_RETRY_SECONDS)
 
 
-def enqueue(conn, subskill_id, now, since=None):
-    """Queue one build for a skill. Returns the job id, or None when one is open or one just failed."""
+def enqueue(conn, subskill_id, now, since=None, homework=None):
+    """Queue one build for a skill. Returns the job id, or None when one is open or one just failed.
+
+    `homework` is the question wording the game should build toward (see service.homework_examples), or None.
+    """
     if open_job(conn, subskill_id, now) or recently_failed(conn, subskill_id, now, since):
         return None
     job_id = uid()
-    conn.execute('INSERT INTO game_jobs VALUES (?,?,?,?,?,?,?,?)', (job_id, subskill_id, 'queued', None, None, None, now, now))
+    conn.execute('INSERT INTO game_jobs(id,subskill_id,status,game_version_id,failure_json,lease_until,created_at,updated_at,homework_json) VALUES (?,?,?,?,?,?,?,?,?)',
+                 (job_id, subskill_id, 'queued', None, None, None, now, now, encode(homework) if homework else None))
     return job_id
 
 
