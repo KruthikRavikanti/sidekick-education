@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import path from "node:path";
 import { createFamily, mutate, PASSWORD, PIN, ORIGIN, csrf } from "./helpers";
 
 async function enterParent(page: Page, pin = PIN) {
@@ -476,7 +477,9 @@ test("switching children in another tab clears the old photo and delayed results
     await route.fulfill({ response }).catch(() => {});
     finished();
   });
-  await page.getByRole("button", { name: "Fractions", exact: true }).click();
+  await page.getByLabel("Choose work image", { exact: true }).setInputFiles(
+    path.join(process.cwd(), "fixtures/pages/math-worksheet.png"),
+  );
   await page.getByRole("button", { name: "Read my work", exact: true }).click();
   await responseReady;
   await expect(

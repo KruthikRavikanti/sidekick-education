@@ -1,22 +1,67 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, ChevronLeft, MessageCircle, Users } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { BookOpen, ChevronLeft, MessageCircle, Play, Users } from "lucide-react";
 import { AccountShell, Avatar } from "./account-ui";
 import { RequireMode, useAccountSession } from "./account-session";
-import { KeepPracticing } from "./keep-practicing";
+import { KeepPracticing, startNextGame } from "./keep-practicing";
 import { WorksheetReader } from "./worksheet-reader";
 
 function KidContent() {
   const { session } = useAccountSession();
   const child = session!.activeKid!;
+  const router = useRouter();
+  const [finding, setFinding] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const controller = useRef<AbortController | null>(null);
+  const inFlight = useRef(false);
+
+  useEffect(() => {
+    const request = new AbortController();
+    controller.current = request;
+    return () => { request.abort(); controller.current = null; };
+  }, []);
+
+  async function playNext() {
+    const signal = controller.current?.signal;
+    if (inFlight.current || !signal || signal.aborted) return;
+    inFlight.current = true;
+    setFinding(true);
+    setMessage(null);
+    let navigating = false;
+    try {
+      const runId = await startNextGame(signal);
+      if (signal.aborted) return;
+      if (runId) {
+        navigating = true;
+        router.push(`/kid/games/${encodeURIComponent(runId)}`);
+      } else {
+        setMessage("No new game yet. Snap a page and we'll make one!");
+      }
+    } catch {
+      if (!signal.aborted)
+        setMessage("Something went wrong. Try again in a moment.");
+    } finally {
+      if (!signal.aborted && !navigating) {
+        inFlight.current = false;
+        setFinding(false);
+      }
+    }
+  }
+
   return (
     <AccountShell kind="kid">
       <section className="kid-welcome">
         <Avatar avatar={child.avatarKey} size="large" />
-        <p className="account-eyebrow">YOUR NEXT LITTLE STEP</p>
         <h1>Hey, {child.firstName}!</h1>
-        <p>Let’s take a look at your work.</p>
+        <p>What do you want to do today?</p>
+        <button className="kid-next" type="button" disabled={finding} onClick={() => void playNext()}>
+          <Play size={26} aria-hidden="true" fill="currentColor" />
+          {finding ? "Finding your game…" : "Play my next game"}
+        </button>
+        {message ? <p className="kid-next-status" role="status">{message}</p> : null}
       </section>
       <KeepPracticing />
       <div className="kid-actions">
@@ -29,7 +74,7 @@ function KidContent() {
             <BookOpen size={29} aria-hidden="true" />
           </span>
           <h2>Upload work</h2>
-          <p>Add a worksheet, quiz, test, or other Math or ELA work.</p>
+          <p>Snap a photo of your math or reading homework.</p>
           <span className="kid-action-arrow" aria-hidden="true">
             ↗
           </span>
@@ -59,9 +104,10 @@ function KidContent() {
   );
 }
 export function KidHome() {
+  const { session } = useAccountSession();
   return (
     <RequireMode mode="kid">
-      <KidContent />
+      <KidContent key={`${session?.activeKidProfileId}:${session?.version}`} />
     </RequireMode>
   );
 }

@@ -8,7 +8,7 @@ const execute = promisify(execFile);
 
 type Loaded = { skill: string; title: string; slug: string; statuses: string[] };
 
-// Finish reading the uploaded sample page (the skill decision is synthetic) and load the game for its skill.
+// Finish reading the uploaded test page (the skill decision is synthetic) and load the game for its skill.
 async function readAndLoadGame(kidId: string, uploadId: string, status: "waiting" | "approved") {
   const database = process.env.SIDEKICK_E2E_DATABASE_URL;
   expect(database, "Playwright must provide its isolated database URL").toBeTruthy();
@@ -22,11 +22,11 @@ async function readAndLoadGame(kidId: string, uploadId: string, status: "waiting
   return JSON.parse(stdout) as Loaded;
 }
 
-async function uploadWork(page: Page, sample: string) {
+async function uploadWork(page: Page, pageName: string) {
   await page.goto("/kid/homework");
   await page
     .getByLabel("Choose work image", { exact: true })
-    .setInputFiles(path.join(process.cwd(), "public/samples", sample));
+    .setInputFiles(path.join(process.cwd(), "fixtures/pages", pageName));
   const extracted = page.waitForResponse(
     (response) => response.url().endsWith("/api/extract") && response.request().method() === "POST",
   );
@@ -361,4 +361,98 @@ test("work with no reliably matched skill shows the reading and no game card", a
   await expect(page.locator(".game-suggestion")).toHaveCount(0);
   // Nothing from the removed activity flow is requested or shown.
   await expect(page.getByRole("region", { name: "Suggested learning activity" })).toHaveCount(0);
+});
+
+test("the next game button shows loading, ignores a second tap, and opens the child's game", async ({ page, context }) => {
+  const family = await createFamily(context);
+  const uploadId = await uploadWork(page, "game-math-work.png");
+  const loaded = await readAndLoadGame(family.kid.id, uploadId, "approved");
+  let requests = 0;
+  let release!: () => void;
+  const ready = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/api/games/kid/next", async (route) => {
+    requests += 1;
+    // Keep the real server's response, but hold delivery so the loading state can be checked.
+    const response = await route.fetch();
+    await ready;
+    await route.fulfill({ response });
+  });
+  await page.goto("/kid");
+  const welcome = page.locator(".kid-welcome");
+  await expect(welcome.getByText("What do you want to do today?", { exact: true })).toBeVisible();
+  await expect(welcome.locator(".account-eyebrow")).toHaveCount(0);
+  const button = welcome.getByRole("button", { name: "Play my next game", exact: true });
+  const bounds = (await button.boundingBox())!;
+  try {
+    await button.click();
+    await expect(welcome.getByRole("button", { name: "Finding your game…", exact: true })).toBeDisabled();
+    await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+    await expect.poll(() => requests).toBe(1);
+  } finally {
+    release();
+  }
+  await expect(page).toHaveURL(/\/kid\/games\/[0-9a-f]+$/);
+  await expect(page.getByRole("heading", { name: loaded.title, level: 1 })).toBeVisible();
+  await expect(page.locator("iframe.game-frame")).toBeVisible();
+  const runId = page.url().split("/").pop()!;
+  const run = await (await context.request.get(`/api/games/kid/runs/${runId}`)).json();
+  expect(run.targetSkill.id).toBe(loaded.skill);
+  expect(requests).toBe(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole("link", { name: "Back", exact: true }).click();
+  await expect(page).toHaveURL(/\/kid$/);
+  await expect(button).toBeEnabled();
+  await button.click();
+  await expect(page).toHaveURL(new RegExp(`/kid/games/${runId}$`));
+  await expect(page.locator("iframe.game-frame")).toBeVisible();
+  expect(requests).toBe(2);
+});
+
+test("the next game button explains when nothing is ready and lets the child try again", async ({ page, context }) => {
+  await createFamily(context);
+  await page.route("**/api/games/kid/next", (route) => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ ready: false }),
+  }));
+  await page.goto("/kid");
+  const welcome = page.locator(".kid-welcome");
+  const button = welcome.getByRole("button", { name: "Play my next game", exact: true });
+  await button.click();
+  await expect(welcome.getByRole("status")).toHaveText("No new game yet. Snap a page and we'll make one!");
+  await expect(button).toBeEnabled();
+  await expect(page).toHaveURL(/\/kid$/);
+  await expect(welcome).not.toContainText(/needs support|on track|not enough/i);
+  const status = await welcome.getByRole("status").evaluate(node => {
+    const style = getComputedStyle(node);
+    return { size: style.fontSize, weight: style.fontWeight };
+  });
+  expect(status).toEqual({ size: "18px", weight: "700" });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("the next game button gives a kind error and can retry", async ({ page, context }) => {
+  await createFamily(context);
+  let requests = 0;
+  await page.route("**/api/games/kid/next", (route) => {
+    requests += 1;
+    return route.fulfill({
+      status: requests === 1 ? 503 : 200,
+      contentType: "application/json",
+      body: JSON.stringify(requests === 1
+        ? { error: { code: "synthetic_failure", message: "Needs support" } }
+        : { ready: false }),
+    });
+  });
+  await page.goto("/kid");
+  const welcome = page.locator(".kid-welcome");
+  const button = welcome.getByRole("button", { name: "Play my next game", exact: true });
+  await button.click();
+  await expect(welcome.getByRole("status")).toHaveText("Something went wrong. Try again in a moment.");
+  await expect(button).toBeEnabled();
+  await expect(welcome).not.toContainText(/needs support|on track/i);
+  await button.click();
+  await expect(welcome.getByRole("status")).toHaveText("No new game yet. Snap a page and we'll make one!");
+  await expect(button).toBeEnabled();
+  expect(requests).toBe(2);
 });

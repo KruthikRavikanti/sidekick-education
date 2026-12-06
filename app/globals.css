@@ -117,77 +117,15 @@ img {
   font-weight: 700;
   color: var(--muted);
 }
-.demo-tag {
-  font-size: 11px;
-  background: #eeeadf;
-  color: var(--muted);
-  padding: 4px 9px;
-  border-radius: 20px;
-  font-weight: 800;
-}
 .main-upload {
   width: 100%;
   max-width: 1092px;
   padding: 74px 32px 24px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1.08fr;
-  gap: 0 72px;
-  align-items: start;
-  flex: 1;
-}
-.upload-intro {
-  padding-top: 42px;
-}
-.little-label {
-  font-size: 11px;
-  letter-spacing: 1.6px;
-  font-weight: 900;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 21px;
-}
-.tiny-spark {
-  font-size: 24px;
-  color: var(--orange);
-  line-height: 1;
-}
-.upload-intro h1 {
-  font-size: 58px;
-  letter-spacing: -1.5px;
-  line-height: 1.06;
-}
-.upload-intro h1 span {
-  position: relative;
-  white-space: nowrap;
-}
-.upload-intro h1 span:after {
-  content: "";
-  display: block;
-  height: 9px;
-  background: var(--lime);
-  border-radius: 50%;
-  position: absolute;
-  bottom: -9px;
-  left: 2px;
-  right: 4px;
-  transform: rotate(-2deg);
-  opacity: 0.7;
-}
-.upload-intro > p {
-  font-size: 17px;
-  line-height: 1.7;
-  margin-top: 32px;
-  color: var(--muted);
-  max-width: 355px;
-}
-.intro-mascot {
-  width: 144px;
-  height: 144px;
-  object-fit: contain;
-  margin: 35px 0 0 10px;
-  transform: rotate(-8deg);
+  flex: 1;
 }
 .upload-card {
   background: #fff;
@@ -216,12 +154,6 @@ img {
   background: var(--lime);
   font-size: 12px;
   font-weight: 900;
-}
-.page-label {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 1.2px;
 }
 .upload-dropzone {
   text-align: center;
@@ -371,7 +303,6 @@ img {
   margin-top: 4px;
 }
 .below-card {
-  grid-column: 2;
   text-align: center;
 }
 .privacy-note {
@@ -382,39 +313,6 @@ img {
   gap: 6px;
   color: var(--muted);
   margin-top: 21px;
-}
-.sample-section {
-  border-top: 1px solid var(--border);
-  margin-top: 28px;
-  padding-top: 22px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.sample-section > div {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 11px;
-}
-.sample-button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  background: transparent;
-  border: 1px solid #cdd3b8;
-  padding: 7px 13px;
-  min-height: 36px;
-  border-radius: 24px;
-  color: var(--forest);
-  font-size: 12px;
-  font-weight: 800;
-}
-.sample-button:hover {
-  background: #e9efda;
-}
-.sample-mode-note {
-  font-size: 10px;
-  margin-top: 12px;
 }
 .visually-hidden {
   position: absolute;
@@ -921,24 +819,10 @@ img {
   .main-upload {
     padding-top: 88px;
   }
-  .upload-intro {
-    padding-top: 52px;
-  }
 }
 @media (max-width: 900px) {
   .main-upload {
-    gap: 0 36px;
     padding: 56px 30px 24px;
-  }
-  .upload-intro h1 {
-    font-size: 47px;
-  }
-  .upload-intro > p {
-    font-size: 15px;
-  }
-  .little-label {
-    font-size: 10px;
-    letter-spacing: 1px;
   }
   .site-header {
     width: calc(100% - 60px);
@@ -966,13 +850,6 @@ img {
   .header-note > svg {
     width: 12px;
   }
-  .demo-tag {
-    font-size: 9px;
-    margin-left: auto;
-  }
-  .site-header:has(.demo-tag) .header-note {
-    display: none;
-  }
   .main-upload {
     display: flex;
     flex-direction: column;
@@ -980,39 +857,6 @@ img {
     padding: 34px 20px 14px;
     max-width: 520px;
     gap: 0;
-  }
-  .upload-intro {
-    padding: 0;
-    text-align: center;
-    margin-bottom: 30px;
-    width: 100%;
-  }
-  .little-label {
-    justify-content: center;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    margin-bottom: 17px;
-  }
-  .tiny-spark {
-    font-size: 20px;
-  }
-  .upload-intro h1 {
-    font-size: 43px;
-    line-height: 1.08;
-    letter-spacing: -0.8px;
-  }
-  .upload-intro h1 span:after {
-    height: 6px;
-    bottom: -7px;
-  }
-  .upload-intro > p {
-    font-size: 14px;
-    line-height: 1.65;
-    max-width: 340px;
-    margin: 22px auto 0;
-  }
-  .intro-mascot {
-    display: none;
   }
   .upload-card {
     border-radius: 23px;
@@ -1025,9 +869,6 @@ img {
   .step-dot {
     width: 23px;
     height: 23px;
-  }
-  .page-label {
-    font-size: 8px;
   }
   .upload-dropzone {
     padding: 17px 20px 17px;
@@ -1068,11 +909,6 @@ img {
     font-size: 10px;
     gap: 5px;
     margin-top: 21px;
-  }
-  .sample-section {
-    margin-top: 23px;
-    padding-top: 20px;
-    font-size: 11px;
   }
   .preview-area {
     padding: 13px 18px 15px;

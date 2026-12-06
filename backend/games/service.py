@@ -4,12 +4,13 @@ A game run records what happened for the parent. Strong unaided play can move a
 skill's status under the reducer's rules; it creates no student-work evidence rows.
 """
 import hmac
+import json
 import os
 import secrets
 
 from backend.accounts.security import AccountError
 from backend.gap import targets
-from backend.gap.catalog import get_subskill
+from backend.gap.catalog import DEFAULT_CATALOG, get_subskill
 from backend.gap.service import authorize, refresh_after_play, skill_state
 
 from . import library
@@ -82,16 +83,21 @@ def practice(security, kid_id, active):
     if not settings.enabled:
         return dict(enabled=False, items=[])
     with security.db.transaction() as conn:
-        ranked = []
-        for order, target in enumerate(_pool(conn, security, kid_id, active).values()):
-            state = skill_state(conn, kid_id, target['subskill_id'])
-            if state['status'] == 'on_track':
-                continue
-            version = library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade)
-            if version:
-                ranked.append((0 if state['status'] == 'needs_support' else 1, int(state.get('strong_plays') or 0), order, target, version))
-        ranked.sort(key=lambda item: item[:3])
-        return dict(enabled=True, items=[dict(targetSkill=skill_view(target), game=game_view(version)) for *_, target, version in ranked[:PRACTICE_LIMIT]])
+        return dict(enabled=True, items=_practice_items(conn, security, kid_id, active, settings))
+
+
+def _practice_items(conn, security, kid_id, active, settings):
+    """Share the existing ranking within a caller's authorized transaction."""
+    ranked = []
+    for order, target in enumerate(_pool(conn, security, kid_id, active).values()):
+        state = skill_state(conn, kid_id, target['subskill_id'])
+        if state['status'] == 'on_track':
+            continue
+        version = library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade)
+        if version:
+            ranked.append((0 if state['status'] == 'needs_support' else 1, int(state.get('strong_plays') or 0), order, target, version))
+    ranked.sort(key=lambda item: item[:3])
+    return [dict(targetSkill=skill_view(target), game=game_view(version)) for *_, target, version in ranked[:PRACTICE_LIMIT]]
 
 
 def suggestion(security, kid_id, upload_id, active):
@@ -163,6 +169,21 @@ def _owned_run(conn, security, kid_id, run_id, active):
     return run
 
 
+def _start_selected(conn, security, kid_id, target, version, request_key, *, upload_id=None, resume=False):
+    """Persist a selected, playable game using the shared run and history flow."""
+    unfinished = conn.execute("SELECT * FROM game_runs WHERE kid_id=? AND subskill_id=? AND game_version_id=? AND status='in_progress' ORDER BY started_at DESC LIMIT 1",
+                              (kid_id, target['subskill_id'], version['id'])).fetchone() if resume else None
+    now = security.clock.now()
+    if unfinished:
+        run_id = unfinished['id']
+    else:
+        run_id = library.uid()
+        conn.execute('INSERT INTO game_runs VALUES (?,?,?,?,?,?,?,?,?,?,?)', (run_id, kid_id, upload_id, version['id'], target['subskill_id'],
+                     secrets.randbelow(2_000_000_000) + 1, secrets.token_urlsafe(24), 'in_progress', None, now, None))
+    conn.execute('INSERT INTO game_start_requests VALUES (?,?,?,?)', (kid_id, request_key, run_id, now))
+    return _run_view(conn, conn.execute('SELECT * FROM game_runs WHERE id=?', (run_id,)).fetchone())
+
+
 def start(security, kid_id, body, active):
     settings = GameSettings.from_env()
     if not settings.enabled:
@@ -178,21 +199,58 @@ def start(security, kid_id, body, active):
             if not target:
                 raise AccountError('not_found', 'That game was not found.', 404)
             version = library.playable(conn, body.subskillId, settings.require_approval, settings.premade)
-            # A game left half played is picked up again instead of starting a second one.
-            unfinished = conn.execute("SELECT * FROM game_runs WHERE kid_id=? AND subskill_id=? AND game_version_id=? AND status='in_progress' ORDER BY started_at DESC LIMIT 1",
-                                      (kid_id, body.subskillId, version['id'])).fetchone() if version else None
-            if unfinished:
-                conn.execute('INSERT INTO game_start_requests VALUES (?,?,?,?)', (kid_id, body.idempotencyKey, unfinished['id'], security.clock.now()))
-                return _run_view(conn, unfinished)
         else:
             target, version, _, _ = _pick(conn, security, kid_id, body.uploadId, active, settings)
         if not target or not version:
             raise AccountError('no_game_ready', 'No game is ready for this skill yet.', 409)
-        now, run_id = security.clock.now(), library.uid()
-        conn.execute('INSERT INTO game_runs VALUES (?,?,?,?,?,?,?,?,?,?,?)', (run_id, kid_id, body.uploadId, version['id'], target['subskill_id'],
-                     secrets.randbelow(2_000_000_000) + 1, secrets.token_urlsafe(24), 'in_progress', None, now, None))
-        conn.execute('INSERT INTO game_start_requests VALUES (?,?,?,?)', (kid_id, body.idempotencyKey, run_id, now))
-        return _run_view(conn, conn.execute('SELECT * FROM game_runs WHERE id=?', (run_id,)).fetchone())
+        return _start_selected(conn, security, kid_id, target, version, body.idempotencyKey,
+                               upload_id=body.uploadId, resume=body.subskillId is not None)
+
+
+def next_game(security, kid_id, body, active):
+    """Use the child's practice ranking, then their grade's catalog order."""
+    settings = GameSettings.from_env()
+    if not settings.enabled:
+        raise AccountError('not_found', 'Games are not turned on.', 404)
+    # A colon is forbidden in public request keys. An idempotent /next request
+    # can therefore never bypass /start's upload-derived skill restriction.
+    request_key = 'next:' + body.idempotencyKey
+    with security.db.transaction() as conn:
+        authorize(security, conn, kid_id, active, 'kid')
+        earlier = conn.execute('SELECT r.* FROM game_start_requests q JOIN game_runs r ON r.id=q.run_id WHERE q.kid_id=? AND q.request_key=? AND r.kid_id=?',
+                               (kid_id, request_key, kid_id)).fetchone()
+        if earlier:
+            version = conn.execute('SELECT * FROM game_versions WHERE id=?', (earlier['game_version_id'],)).fetchone()
+            # A retry cannot offer a game retired or excluded since its start.
+            allowed = version and version['status'] in (('approved',) if settings.require_approval else ('approved', 'verified'))
+            if allowed and (settings.premade or version['origin'] != library.PREMADE_ORIGIN):
+                return _run_view(conn, earlier)
+            return dict(ready=False)
+
+        items = _practice_items(conn, security, kid_id, active, settings)
+        if items:
+            target = get_subskill(conn, items[0]['targetSkill']['id'])
+            version = library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade)
+            return _start_selected(conn, security, kid_id, target, version, request_key, resume=True)
+
+        profile = security.owned_kid(conn, active.account_id, kid_id)
+        grade = library.grade_number({'grade': profile['grade']})
+        if grade is not None:
+            # SQL ordering by ids would change the authored curriculum order.
+            rows = json.loads(DEFAULT_CATALOG.read_text())
+            for subject in ('Math', 'Reading/ELA'):
+                for row in rows:
+                    if row['subject'] != subject or library.grade_number(row) != grade:
+                        continue
+                    target = get_subskill(conn, row['subskill_id'])
+                    if not target or not target['active'] or target['subject'] != subject or library.grade_number(target) != grade:
+                        continue
+                    if skill_state(conn, kid_id, target['subskill_id'])['status'] == 'on_track':
+                        continue
+                    version = library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade)
+                    if version:
+                        return _start_selected(conn, security, kid_id, target, version, request_key, resume=True)
+        return dict(ready=False)
 
 
 def run_view(security, kid_id, run_id, active):

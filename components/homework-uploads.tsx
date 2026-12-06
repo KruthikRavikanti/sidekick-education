@@ -47,12 +47,12 @@ export function HomeworkUploads({
     changed.current = onChange;
   });
   const selectedId = selected?.id;
-  const sampleAnalysis =
+  const demoAnalysis =
     selected?.stage === "analysis_pending" &&
     selected?.extraction?.source === "fixture";
   const processing =
     (selected?.state === "pending" || selected?.state === "processing") &&
-    !sampleAnalysis;
+    !demoAnalysis;
   const load = useCallback(
     async (signal?: AbortSignal) => {
       const result = await api<{ uploads: UploadRecord[] } | UploadRecord[]>(
@@ -253,7 +253,7 @@ export function HomeworkUploads({
           >
             Open private original
           </a>
-          {selected.state !== "completed" && !sampleAnalysis && (
+          {selected.state !== "completed" && !demoAnalysis && (
             <button
               className="text-button"
               disabled={busy}

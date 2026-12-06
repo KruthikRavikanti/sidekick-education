@@ -113,7 +113,7 @@ test("child uploads remain available and nothing offers the old practice questio
   await page.goto("/kid");
   await expect(page.getByRole("link", { name: /Upload work/ })).toBeVisible();
   await expect(
-    page.getByText("Add a worksheet, quiz, test, or other Math or ELA work.", {
+    page.getByText("Snap a photo of your math or reading homework.", {
       exact: true,
     }),
   ).toBeVisible();
@@ -147,7 +147,7 @@ test("parent uploads show saved processing progress, authorize the private origi
   await page
     .getByLabel("Upload work", { exact: true })
     .setInputFiles(
-      path.join(process.cwd(), "public/samples/math-worksheet.png"),
+      path.join(process.cwd(), "fixtures/pages/math-worksheet.png"),
     );
   const savedResponse = await saved;
   expect(savedResponse.status()).toBe(200);

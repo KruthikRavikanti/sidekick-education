@@ -270,7 +270,7 @@ def test_fixture_jobs_never_use_the_live_model(kid_client, security_context, mon
     from pathlib import Path
     from backend.main import extract_fixture
     active = session(security_context)
-    source = Path(__file__).resolve().parents[2] / 'public' / 'samples' / 'math-worksheet.png'
+    source = Path(__file__).resolve().parents[2] / 'fixtures' / 'pages' / 'math-worksheet.png'
     data = source.read_bytes()
     upload = asyncio.run(persist_ingest(security_context, active.active_kid_profile_id, data, 'image/png',
                                       extractor=lambda _: extract_fixture(data), source='fixture',

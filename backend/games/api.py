@@ -5,7 +5,7 @@ from fastapi.responses import Response
 from backend.accounts.security import AccountError, get_security, require_parent, require_session
 from backend.processing import processing_mode, synchronize_games
 from . import jobs, service
-from .models import DecisionRequest, FinishRequest, StartRequest, UploadRef
+from .models import DecisionRequest, FinishRequest, NextRequest, NextResponse, StartRequest, UploadRef
 
 router = APIRouter(prefix='/api/games')
 
@@ -46,6 +46,12 @@ def request_build(body: UploadRef, request: Request, background: BackgroundTasks
 def start(body: StartRequest, request: Request):
     security, kid_id, active = kid_context(request)
     return service.start(security, kid_id, body, active)
+
+
+@router.post('/kid/next', response_model=NextResponse)
+def next_game(body: NextRequest, request: Request):
+    security, kid_id, active = kid_context(request)
+    return service.next_game(security, kid_id, body, active)
 
 
 @router.get('/kid/runs/{run_id}')

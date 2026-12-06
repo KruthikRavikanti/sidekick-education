@@ -49,7 +49,7 @@ def upload(client, data, name="worksheet.png", mime="image/png"):
 ])
 def test_complete_fixture_upload_preserves_work_and_uncertainty(client, monkeypatch, name, subject, incorrect):
     monkeypatch.setenv("SIDEKICK_FIXTURE_MODE", "true")
-    data = (ROOT / f"public/samples/{name}-worksheet.png").read_bytes()
+    data = (ROOT / f"fixtures/pages/{name}-worksheet.png").read_bytes()
     response = upload(client, data)
     assert response.status_code == 200
     result = response.json()
@@ -71,7 +71,7 @@ def test_complete_fixture_upload_preserves_work_and_uncertainty(client, monkeypa
 
 def test_math_equations_transcribed_exactly(client, monkeypatch):
     monkeypatch.setenv("SIDEKICK_FIXTURE_MODE", "true")
-    response = upload(client, (ROOT / "public/samples/math-worksheet.png").read_bytes())
+    response = upload(client, (ROOT / "fixtures/pages/math-worksheet.png").read_bytes())
     assert [step["text"] for step in response.json()["problems"][0]["student_work"]["steps"]] == [
         "1 + 1 = 2", "2 + 3 = 5", "1/2 + 1/3 = 2/5",
     ]
@@ -82,10 +82,13 @@ def test_fixture_mode_rejects_unrecognized_images(client, monkeypatch, image_byt
     response = upload(client, image_bytes)
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "fixture_only"
+    assert response.json()["error"]["message"] == (
+        "Demo mode can only read the bundled test pages. Connect the reader to use your own photo."
+    )
 
 
 def test_missing_credentials_never_silently_returns_fixture(client):
-    response = upload(client, (ROOT / "public/samples/math-worksheet.png").read_bytes())
+    response = upload(client, (ROOT / "fixtures/pages/math-worksheet.png").read_bytes())
     assert response.status_code == 503
     assert response.json()["error"]["code"] == "provider_not_configured"
 

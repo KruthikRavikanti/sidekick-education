@@ -54,6 +54,7 @@ export type GameRun = {
   kitVersion: string;
   result: GameResult | null;
 };
+export type NextGame = GameRun | { ready: false };
 export type GameHistoryItem = {
   id: string;
   title: string;

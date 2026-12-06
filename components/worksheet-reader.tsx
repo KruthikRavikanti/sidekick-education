@@ -6,7 +6,6 @@ import {
   Camera,
   Check,
   ChevronLeft,
-  FileImage,
   ImagePlus,
   LoaderCircle,
   ScanLine,
@@ -41,8 +40,6 @@ export function WorksheetReader() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Extraction | null>(null);
   const [uploadId, setUploadId] = useState<string | null>(null);
-  const [fixtureMode, setFixtureMode] = useState(false);
-  const [sampleLoading, setSampleLoading] = useState(false);
   const [limits, setLimits] = useState({ maxBytes: MAX_BYTES, maxPages: 6 });
   const uploadRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
@@ -54,10 +51,6 @@ export function WorksheetReader() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/health", { signal: controller.signal, cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => setFixtureMode(data?.mode === "fixture"))
-      .catch(() => {});
     apiFetch("/api/learning/upload-limits", { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
@@ -210,24 +203,6 @@ export function WorksheetReader() {
     setTimeout(() => headingRef.current?.focus(), 0);
   }
 
-  async function loadSample(subject: "math" | "ela") {
-    setSampleLoading(true);
-    setError(null);
-    try {
-      const response = await fetch(`/samples/${subject}-worksheet.png`);
-      if (!response.ok) throw new Error();
-      await selectFile(
-        new File([await response.blob()], `${subject}-worksheet.png`, {
-          type: "image/png",
-        }),
-      );
-    } catch {
-      setError("The sample couldn’t be loaded. Please try again.");
-    } finally {
-      setSampleLoading(false);
-    }
-  }
-
   async function readWorksheet() {
     if (!file || preparing || !previewBlob || phase === "reading") return;
     const controller = new AbortController();
@@ -362,7 +337,6 @@ export function WorksheetReader() {
           <Sparkles size={15} aria-hidden="true" />
           Your learning sidekick
         </span>
-        {fixtureMode && <span className="demo-tag">Sample mode</span>}
       </header>
       <main className={phase === "results" ? "main-results" : "main-upload"}>
         {phase === "results" && result ? (
@@ -385,28 +359,9 @@ export function WorksheetReader() {
           </div>
         ) : (
           <>
-            <div className="upload-intro">
-              <div className="little-label">
-                <span className="tiny-spark">✳</span>LET’S MAKE SENSE OF IT
-              </div>
-              <h1 ref={headingRef} tabIndex={-1}>
-                Big page.
-                <br />
-                <span>Little first step.</span>
-              </h1>
-              <p>
-                Upload your Math or ELA work—a worksheet, quiz, or test.
-                <br />
-                We’ll read the questions and the work you’ve done.
-              </p>
-              <img
-                className="intro-mascot"
-                src="/sidekick-mascot.svg"
-                width="154"
-                height="154"
-                alt=""
-              />
-            </div>
+            <h1 className="upload-heading" ref={headingRef} tabIndex={-1}>
+              Upload any of your homework
+            </h1>
             <section
               className={`upload-card ${file ? "has-photo" : ""}`}
               aria-label="Upload work"
@@ -420,7 +375,6 @@ export function WorksheetReader() {
                       ? "Looking good?"
                       : "Start with your work"}
                 </span>
-                <span className="page-label">PHOTO OR PDF</span>
               </div>
               {phase === "reading" ? (
                 <div className="reading-state" role="status" aria-live="polite">
@@ -534,8 +488,7 @@ export function WorksheetReader() {
                       onDragOver={(event) => event.preventDefault()}
                       onDrop={(event) => {
                         event.preventDefault();
-                        if (!sampleLoading)
-                          void selectFile(event.dataTransfer.files[0]);
+                        void selectFile(event.dataTransfer.files[0]);
                       }}
                     >
                       <div
@@ -553,12 +506,7 @@ export function WorksheetReader() {
                         </div>
                         <span className="illustration-spark">✳</span>
                       </div>
-                      <h2>A photo is all it takes.</h2>
-                      <p>
-                        Keep the whole page in view
-                        <br />
-                        and your writing nice and clear.
-                      </p>
+                      <h2>Snap the whole page.</h2>
                       <span className="drop-hint">
                         You can drop an image here, too.
                       </span>
@@ -580,7 +528,7 @@ export function WorksheetReader() {
                           ref={readRef}
                           className="button primary"
                           onClick={readWorksheet}
-                          disabled={sampleLoading || preparing || !preview}
+                          disabled={preparing || !preview}
                         >
                           Read my work
                           <ArrowRight size={20} aria-hidden="true" />
@@ -588,14 +536,20 @@ export function WorksheetReader() {
                         <div className="secondary-actions">
                           <button
                             className="text-button"
-                            onClick={() => cameraRef.current?.click()}
+                            onClick={() => {
+                              headingRef.current?.focus();
+                              cameraRef.current?.click();
+                            }}
                           >
                             <Camera size={17} aria-hidden="true" />
                             Retake photo
                           </button>
                           <button
                             className="text-button"
-                            onClick={() => uploadRef.current?.click()}
+                            onClick={() => {
+                              headingRef.current?.focus();
+                              uploadRef.current?.click();
+                            }}
                           >
                             <ImagePlus size={17} aria-hidden="true" />
                             Change image
@@ -607,7 +561,6 @@ export function WorksheetReader() {
                         <button
                           className="button primary"
                           onClick={() => uploadRef.current?.click()}
-                          disabled={sampleLoading}
                         >
                           <ImagePlus size={20} aria-hidden="true" />
                           Choose an image
@@ -616,7 +569,6 @@ export function WorksheetReader() {
                         <button
                           className="text-button camera-action"
                           onClick={() => cameraRef.current?.click()}
-                          disabled={sampleLoading}
                         >
                           <Camera size={18} aria-hidden="true" />
                           Take a photo
@@ -636,7 +588,7 @@ export function WorksheetReader() {
                 type="file"
                 accept={WORK_ACCEPT}
                 tabIndex={-1}
-                disabled={phase === "reading" || sampleLoading}
+                disabled={phase === "reading"}
                 aria-label="Choose work image"
                 onChange={(event) => {
                   void selectFile(event.target.files?.[0]);
@@ -650,7 +602,7 @@ export function WorksheetReader() {
                 accept={PHOTO_ACCEPT}
                 capture="environment"
                 tabIndex={-1}
-                disabled={phase === "reading" || sampleLoading}
+                disabled={phase === "reading"}
                 aria-label="Take work photo"
                 onChange={(event) => {
                   void selectFile(event.target.files?.[0]);
@@ -663,36 +615,6 @@ export function WorksheetReader() {
                 <ShieldCheck size={16} aria-hidden="true" />
                 Stored privately. A parent can delete uploads.
               </p>
-              {phase !== "reading" && !file && (
-                <div className="sample-section">
-                  <span>Just taking a look? Try a sample.</span>
-                  <div>
-                    <button
-                      onClick={() => loadSample("math")}
-                      disabled={sampleLoading}
-                      className="sample-button"
-                    >
-                      <FileImage size={15} aria-hidden="true" />
-                      Fractions
-                      <ArrowRight size={14} aria-hidden="true" />
-                    </button>
-                    <button
-                      onClick={() => loadSample("ela")}
-                      disabled={sampleLoading}
-                      className="sample-button"
-                    >
-                      <FileImage size={15} aria-hidden="true" />
-                      Reading
-                      <ArrowRight size={14} aria-hidden="true" />
-                    </button>
-                  </div>
-                  {fixtureMode && (
-                    <p className="sample-mode-note">
-                      Sample mode uses pre-written results for these two images.
-                    </p>
-                  )}
-                </div>
-              )}
               {file && phase !== "reading" && (
                 <button className="text-button back-button" onClick={reset}>
                   <ChevronLeft size={16} aria-hidden="true" />

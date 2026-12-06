@@ -41,7 +41,7 @@ MIME_FORMATS = {"image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WEBP",
                 "image/heic": "HEIF", "image/heif": "HEIF",
                 "image/heic-sequence": "HEIF", "image/heif-sequence": "HEIF"}
 IMAGE_UPLOAD_PATHS = {"/api/extract", "/api/images/preview"}
-# Sample pages that demo mode can read: two full worksheets and two one-question pages that lead to a game.
+# Test pages that demo mode can read: two full worksheets and two one-question pages that lead to a game.
 FIXTURES = {"math", "ela", "game-math", "game-ela"}
 
 
@@ -172,10 +172,10 @@ def extract_fixture(data: bytes) -> Extraction:
         manifest = json.loads((ROOT / "fixtures" / "manifest.json").read_text())
         name = manifest.get(hashlib.sha256(data).hexdigest())
         if name not in FIXTURES:
-            raise ExtractionError("fixture_only", "Demo mode reads the bundled sample pages. Try a sample, or connect the reader to use your own photo.", 422)
+            raise ExtractionError("fixture_only", "Demo mode can only read the bundled test pages. Connect the reader to use your own photo.", 422)
         return Extraction.model_validate_json((ROOT / "fixtures" / f"{name}.json").read_text())
     except (OSError, ValueError, ValidationError):
-        raise ExtractionError("fixture_unavailable", "The sample reading is unavailable. Please try again later.", 503) from None
+        raise ExtractionError("fixture_unavailable", "The demo reading is unavailable. Please try again later.", 503) from None
 
 
 @app.get("/api/health")

@@ -17,6 +17,8 @@ PAGES = [
 def main():
     manifest_path = ROOT / 'fixtures/manifest.json'
     manifest = json.loads(manifest_path.read_text())
+    test_pages = ROOT / 'fixtures/pages'
+    test_pages.mkdir(parents=True, exist_ok=True)
     for subject, title, question, answer in PAGES:
         name = f'game-{subject}'
         image = Image.new('RGB', (1000, 1200), 'white')
@@ -28,7 +30,7 @@ def main():
         draw.text((65, 420), '1. ' + question, fill='#242C36', font=font(30))
         draw.text((100, 535), answer, fill='#325999', font=font(38, handwriting=True))
         draw.text((65, 1080), 'Synthetic response. No real student information.', fill='#69717D', font=font(20))
-        path = ROOT / f'public/samples/{name}-work.png'
+        path = test_pages / f'{name}-work.png'
         image.save(path, format='PNG', optimize=True)
         data = {
             'worksheet': {'title': field(title), 'subject': subject, 'subject_uncertain': False,
