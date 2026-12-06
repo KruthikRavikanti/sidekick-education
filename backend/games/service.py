@@ -33,37 +33,72 @@ def game_view(version):
 
 
 def _new_every_upload(settings):
-    """Testing mode: every upload gets its own newly written game. It needs a model that can write one."""
+    """Homework games: every upload gets a game written for its own questions. It needs a model that can write one."""
     return settings.new_every_upload and settings.autogenerate and model_configured()
+
+
+def _can_write(conn, security, active, settings):
+    """Whether a new game can be written for this family now: the writer is on, a model is set and today's builds are not used up."""
+    if not (settings.autogenerate and model_configured()):
+        return False
+    from backend.usage import Limits, allows
+    return allows(conn, security, active.account_id, 'game_builds', Limits.from_env(security).game_builds)
+
+
+def _page_skills(conn, upload_id):
+    """The ids the page step said the whole page practices, any subject. Subskill ids, or whole skill ids for older uploads."""
+    row = conn.execute('SELECT topic_json FROM homework_uploads WHERE id=?', (upload_id,)).fetchone()
+    topics = library.decode(row['topic_json'], {}) if row else {}
+    if not isinstance(topics, dict):
+        return set()
+    return {value for ids in topics.values() if isinstance(ids, list) for value in ids if isinstance(value, str)}
 
 
 def _pick(conn, security, kid_id, upload_id, active, settings):
     """The skill this upload is mostly about, and its game if one is playable.
 
-    Returns (skill, game, reason, since). Skills are ranked by what the work shows: a skill with a
-    wrong answer first, then the skill the most problems on the page practice. Whether a game already
-    exists only decides when nothing can write one, so a page about proportions is never answered with
-    a game for some other skill that happened to be ready. `since` is None except in new-every-upload
-    mode, where it is the time the upload was sent in: only a game written from then on counts for it.
+    Returns (skill, game, reason, since). Skills are ranked by what the work shows: a skill the whole page
+    was found to practice first, then a skill with a wrong answer, then the skill the most problems practice.
+    A few problems matched to a stray skill therefore cannot pull the game away from what the page is about.
+    Whether a game already exists only decides when nothing can write one, so a page about proportions is
+    never answered with a game for some other skill that happened to be ready.
+
+    `since` is None except for homework games (new-every-upload mode), where it is the time the upload was
+    sent in: only a game written from then on counts for it. When none can be written for the upload (its
+    build was turned down, or the family's builds for today are used up), the skill's usual game is offered
+    instead of nothing.
     """
     # Games exist for every grade in the skill map, high school included.
     candidates, reason = targets.candidates(conn, security, kid_id, upload_id, active, grade_of=library.grade_number)
     if not candidates:
         return None, None, reason or 'no_supported_skill', None
     since = library.submitted_at(conn, kid_id, upload_id) if _new_every_upload(settings) else None
+    page = _page_skills(conn, upload_id)
     skills = {}
     for priority, target, _ in candidates:
-        entry = skills.setdefault(target['subskill_id'], {'priority': priority, 'count': 0, 'order': len(skills), 'target': target})
+        entry = skills.setdefault(target['subskill_id'], {'priority': priority, 'count': 0, 'order': len(skills), 'target': target,
+                                                          'page': target['subskill_id'] in page or target['skill_id'] in page})
         entry['priority'] = min(entry['priority'], priority)
         entry['count'] += 1
-    ranked = sorted(skills.values(), key=lambda entry: (entry['priority'], -entry['count'], entry['order']))
+    ranked = sorted(skills.values(), key=lambda entry: (not entry['page'], entry['priority'], -entry['count'], entry['order']))
     for entry in ranked:
         entry['version'] = library.playable(conn, entry['target']['subskill_id'], settings.require_approval, settings.premade, since)
     main = ranked[0]
-    if not main['version'] and not (settings.autogenerate and model_configured()):
+    if main['version']:
+        return main['target'], main['version'], None, since
+    skill, now = main['target']['subskill_id'], security.clock.now()
+    if since is not None:
+        if not library.open_job(conn, skill, now) and (library.recently_failed(conn, skill, now, since) or not _can_write(conn, security, active, settings)):
+            main['version'] = library.playable(conn, skill, settings.require_approval, settings.premade)
+    elif not _can_write(conn, security, active, settings):
         # Nothing can write the main skill's game, so offer the most central skill that has one.
         main = next((entry for entry in ranked if entry['version']), main)
     return main['target'], main['version'], None, since
+
+
+def _for_homework(version, since):
+    """Whether this game was written for the upload sent in at `since`, rather than being the skill's usual game."""
+    return since is not None and version is not None and version['origin'] != library.PREMADE_ORIGIN and version['created_at'] >= since
 
 
 def homework_examples(conn, kid_id, upload_id, subskill_id, limit=4):
@@ -142,7 +177,7 @@ def _practice_items(conn, security, kid_id, active, settings):
 def suggestion(security, kid_id, upload_id, active):
     settings = GameSettings.from_env()
     # `approval` tells the card whether a person still has to look before a new game appears.
-    off = dict(enabled=False, state='off', reason=None, targetSkill=None, game=None, canRequest=False, runId=None, approval=settings.require_approval)
+    off = dict(enabled=False, state='off', reason=None, targetSkill=None, game=None, canRequest=False, runId=None, approval=settings.require_approval, forHomework=False)
     if not settings.enabled:
         with security.db.transaction() as conn:
             authorize(security, conn, kid_id, active, 'kid')
@@ -163,10 +198,12 @@ def suggestion(security, kid_id, upload_id, active):
             state = 'in_review'
         else:
             state = 'none'
-        writes = settings.autogenerate and model_configured()
-        failed = state == 'none' and writes and library.recently_failed(conn, skill, now, since)
+        failed = state == 'none' and settings.autogenerate and model_configured() and library.recently_failed(conn, skill, now, since)
+        can_request = state == 'none' and not failed and _can_write(conn, security, active, settings)
+        # `forHomework` tells the card the game on offer, or on its way, is written from this upload's own questions.
+        for_homework = _for_homework(version, since) if version else since is not None and (state != 'none' or can_request)
         return dict(enabled=True, state=state, reason='build_failed' if failed else None, targetSkill=skill_view(target), game=game_view(version) if version else None,
-                    canRequest=state == 'none' and writes and not failed, runId=run['id'] if run else None, approval=settings.require_approval)
+                    canRequest=can_request, runId=run['id'] if run else None, approval=settings.require_approval, forHomework=for_homework)
 
 
 def request_build(security, kid_id, upload_id, active):
@@ -184,6 +221,9 @@ def request_build(security, kid_id, upload_id, active):
             return dict(queued=False, state='ready')
         if library.waiting_for_review(conn, target['subskill_id'], settings.premade, since):
             return dict(queued=False, state='in_review')
+        if not _can_write(conn, security, active, settings):
+            # Today's builds are used up. Queueing would only fail, so ask for nothing.
+            return dict(queued=False, state='none')
         # The job names the skill and carries the page's question wording (no answers, names or emails), so the
         # game builds toward the kind of problem the child actually brought. Nothing else about the child goes to the model.
         job_id = library.enqueue(conn, target['subskill_id'], security.clock.now(), since,

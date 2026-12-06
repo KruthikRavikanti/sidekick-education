@@ -179,18 +179,19 @@ def already_made(conn, subskill_id, limit=6):
 def playable(conn, subskill_id, require_approval, premade=True, since=None):
     """The game a child may be offered for this skill, or None.
 
-    Normally that is the newest one. With `since` (the time an upload was sent in) only a game written from then
-    on counts, and the first of those is the one written for that upload.
+    Normally that is the newest one. With `since` (the time an upload was sent in) only a game the model wrote from
+    then on counts, and the first of those is the one written for that upload. A game shipped with the app never
+    counts as written for an upload, even one loaded after the upload came in.
     """
     statuses = ('approved',) if require_approval else ('approved', 'verified')
     marks = ','.join('?' for _ in statuses)
-    fresh, order = ('', 'DESC') if since is None else (' AND created_at>=?', 'ASC')
+    fresh, order = ('', 'DESC') if since is None else (f" AND created_at>=? AND origin!='{PREMADE_ORIGIN}'", 'ASC')
     return conn.execute(f"SELECT * FROM game_versions WHERE subskill_id=? AND status IN ({marks}){origin_filter(premade)}{fresh} ORDER BY status='approved' DESC, created_at {order}, id LIMIT 1",
                         (subskill_id, *statuses, *(() if since is None else (since,)))).fetchone()
 
 
 def waiting_for_review(conn, subskill_id, premade=True, since=None):
-    fresh = '' if since is None else ' AND created_at>=?'
+    fresh = '' if since is None else f" AND created_at>=? AND origin!='{PREMADE_ORIGIN}'"
     return conn.execute(f"SELECT id FROM game_versions WHERE subskill_id=? AND status='verified'{origin_filter(premade)}{fresh} LIMIT 1",
                         (subskill_id, *(() if since is None else (since,)))).fetchone()
 

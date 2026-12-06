@@ -19,6 +19,8 @@ export type GameSuggestionData = {
   runId: string | null;
   // True when a person still has to approve a new game before it appears.
   approval?: boolean;
+  // True when the game on offer, or on its way, is written from this upload's own questions.
+  forHomework?: boolean;
 };
 // Games to keep practicing, from earlier uploads. The child is shown the game, never a status.
 export type GamePractice = {
