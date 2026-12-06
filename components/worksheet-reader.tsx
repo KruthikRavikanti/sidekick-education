@@ -9,7 +9,6 @@ import {
   ImagePlus,
   LoaderCircle,
   ScanLine,
-  ShieldCheck,
   Sparkles,
   TriangleAlert,
   X,
@@ -40,6 +39,9 @@ export function WorksheetReader() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Extraction | null>(null);
   const [uploadId, setUploadId] = useState<string | null>(null);
+  // Whether each answer was right. They arrive a little after the page is read.
+  const [answers, setAnswers] = useState<UploadRecord["answers"]>();
+  const [checking, setChecking] = useState(false);
   const [limits, setLimits] = useState({ maxBytes: MAX_BYTES, maxPages: 6 });
   const uploadRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
@@ -92,6 +94,7 @@ export function WorksheetReader() {
     setError(null);
     setResult(null);
     setUploadId(null);
+    setAnswers(undefined);
     setPhase("upload");
     if (next.size > limits.maxBytes) {
       setError(
@@ -184,6 +187,45 @@ export function WorksheetReader() {
     }
   }
 
+  // Checking runs on the server after the page is read. Ask for the verdicts until every answer has one,
+  // the work fails, or a few minutes pass; demo pages are never checked.
+  useEffect(() => {
+    if (phase !== "results" || !uploadId || !result || result.source === "fixture")
+      return;
+    const controller = new AbortController();
+    const started = Date.now();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    setChecking(true);
+    async function poll() {
+      try {
+        const response = await apiFetch(`/api/learning/kid/uploads/${uploadId}`, {
+          signal: controller.signal,
+        });
+        const record = (await response.json().catch(() => null)) as UploadRecord | null;
+        if (controller.signal.aborted) return;
+        if (Array.isArray(record?.answers)) setAnswers(record.answers);
+        const finished =
+          !response.ok ||
+          record?.state === "completed" ||
+          record?.state === "failed" ||
+          Date.now() - started > 5 * 60_000;
+        if (finished) setChecking(false);
+        else
+          timer = setTimeout(
+            () => void poll(),
+            Date.now() - started < 60_000 ? 2500 : 6000,
+          );
+      } catch {
+        if (!controller.signal.aborted) setChecking(false);
+      }
+    }
+    void poll();
+    return () => {
+      controller.abort();
+      if (timer) clearTimeout(timer);
+    };
+  }, [phase, uploadId, result]);
+
   function reset() {
     selectionRef.current += 1;
     controllerRef.current?.abort();
@@ -196,6 +238,8 @@ export function WorksheetReader() {
     setPreview(null);
     setResult(null);
     setUploadId(null);
+    setAnswers(undefined);
+    setChecking(false);
     setError(null);
     if (uploadRef.current) uploadRef.current.value = "";
     if (cameraRef.current) cameraRef.current.value = "";
@@ -299,6 +343,7 @@ export function WorksheetReader() {
         throw new Error(
           "No problems could be read. Try a clearer photo with the whole page in view.",
         );
+      setAnswers(undefined);
       setResult(data as Extraction);
       setUploadId(savedId);
       setPhase("results");
@@ -344,6 +389,8 @@ export function WorksheetReader() {
             <ExtractionResults
               result={result}
               onReset={reset}
+              checks={answers?.map((correctness) => ({ correctness }))}
+              checking={checking}
               next={
                 uploadId ? (
                   <GameSuggestion key={`game:${uploadId}`} uploadId={uploadId} />
@@ -611,10 +658,6 @@ export function WorksheetReader() {
               />
             </section>
             <div className="below-card">
-              <p className="privacy-note">
-                <ShieldCheck size={16} aria-hidden="true" />
-                Stored privately. A parent can delete uploads.
-              </p>
               {file && phase !== "reading" && (
                 <button className="text-button back-button" onClick={reset}>
                   <ChevronLeft size={16} aria-hidden="true" />

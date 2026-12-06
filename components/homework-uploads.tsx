@@ -26,6 +26,24 @@ function pageCount(item: UploadRecord) {
   const pages = item.pageCount ?? item.pages ?? 0;
   return `${pages} ${pages === 1 ? "page" : "pages"}`;
 }
+// How many uploads show before "Show older uploads".
+const RECENT = 5;
+// One line a parent can read at a glance: 4 correct · 1 not correct · 3 not checked.
+function checkSummary(answers: UploadRecord["answers"], checking: boolean) {
+  if (!answers?.length) return null;
+  const count = (wanted: NonNullable<UploadRecord["answers"]>[number]) =>
+    answers.filter((value) => value === wanted).length;
+  const pending = count(null);
+  return [
+    [count("correct"), "correct"],
+    [count("incorrect"), "not correct"],
+    [count("ungraded") + (checking ? 0 : pending), "not checked"],
+    [checking ? pending : 0, "still being checked"],
+  ]
+    .filter(([total]) => Number(total) > 0)
+    .map(([total, label]) => `${total} ${label}`)
+    .join(" · ");
+}
 
 export function HomeworkUploads({
   kidId,
@@ -40,6 +58,7 @@ export function HomeworkUploads({
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const base = `/api/learning/parent/${kidId}/uploads`;
   // Kept in a ref so a new callback from the page never restarts loading.
   const changed = useRef(onChange);
@@ -159,6 +178,84 @@ export function HomeworkUploads({
       setBusy(false);
     }
   }
+  // The newest uploads show first; older ones wait behind a button so the list stays short.
+  const visible = showAll ? uploads : uploads.slice(0, RECENT);
+  const summary = selected ? checkSummary(selected.answers, processing) : null;
+  const details = selected && (
+    <section
+      className="homework-details"
+      id={`upload-${selected.id}`}
+      aria-label="Uploaded work details"
+    >
+      <h3>Work processing</h3>
+      <p role="status" aria-live="polite">
+        {selected.state} · {selected.stage}
+        {processing ? " · Reading continues in the background…" : ""}
+      </p>
+      {summary && <p className="homework-check-summary">{summary}</p>}
+      {selected.error && (
+        <p>
+          {typeof selected.error === "string"
+            ? selected.error
+            : selected.error.message}
+        </p>
+      )}
+      <a
+        className="account-link"
+        href={`${base}/${selected.id}/file`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Open private original
+      </a>
+      {selected.state !== "completed" && !demoAnalysis && (
+        <button
+          className="text-button"
+          disabled={busy}
+          onClick={() => void retry(selected.id)}
+        >
+          Retry processing
+        </button>
+      )}
+      {selected.extraction && (
+        <ExtractionResults
+          result={selected.extraction}
+          onReset={() => setSelected(null)}
+          resetLabel="Hide work"
+          compact
+          checks={selected.answers?.map((correctness, i) => ({
+            correctness,
+            note: selected.problems?.[i]?.grading?.explanation,
+            teacherConflict: selected.problems?.[i]?.teacherConflict,
+          }))}
+          checking={processing}
+        />
+      )}
+    </section>
+  );
+  const confirmation = (
+    <div
+      className="delete-confirmation"
+      role="alertdialog"
+      aria-label="Delete uploaded work"
+    >
+      <h3>Delete this upload?</h3>
+      <p>
+        The private file and its linked work records will be removed. Learning
+        states will be recalculated from remaining evidence.
+      </p>
+      <button
+        className="button danger"
+        disabled={busy}
+        onClick={() => void remove()}
+      >
+        Confirm delete upload
+      </button>
+      <button className="text-button" onClick={() => setDeleting(null)}>
+        Cancel
+      </button>
+    </div>
+  );
   return (
     <section className="dashboard-section">
       <div className="section-heading">
@@ -185,106 +282,63 @@ export function HomeworkUploads({
       </label>
       <FormError message={error} />
       <div className="homework-history">
-        {uploads.map((item) => (
-          <article key={item.id}>
-            <div>
-              <strong>{uploadedAt(item.createdAt)}</strong>
-              <p>
-                {pageCount(item)} · {STATES[item.state] ?? item.state}
-              </p>
+        {/* Work that was just sent in opens here until the list catches up. */}
+        {selected && !uploads.some((item) => item.id === selected.id) && details}
+        {visible.map((item) => {
+          const open = selected?.id === item.id;
+          return (
+            <div className="homework-entry" key={item.id}>
+              <article>
+                <div>
+                  <strong>{uploadedAt(item.createdAt)}</strong>
+                  <p>
+                    {pageCount(item)} · {STATES[item.state] ?? item.state}
+                  </p>
+                </div>
+                <button
+                  className="text-button"
+                  aria-expanded={open}
+                  aria-controls={open ? `upload-${item.id}` : undefined}
+                  onClick={() =>
+                    open ? setSelected(null) : void show(item.id)
+                  }
+                >
+                  {open ? "Hide work" : "View work"}
+                </button>
+                <button
+                  className="text-button"
+                  onClick={() => setDeleting(item.id)}
+                >
+                  Delete upload
+                </button>
+              </article>
+              {deleting === item.id && confirmation}
+              {open && details}
             </div>
-            <button className="text-button" onClick={() => void show(item.id)}>
-              View work
-            </button>
-            <button
-              className="text-button"
-              onClick={() => setDeleting(item.id)}
-            >
-              Delete upload
-            </button>
-          </article>
-        ))}
+          );
+        })}
       </div>
+      {uploads.length > RECENT && (
+        <button
+          className="text-button homework-more"
+          onClick={() => {
+            // Closing the older uploads also closes one that was open among them.
+            if (
+              showAll &&
+              selected &&
+              !uploads.slice(0, RECENT).some((item) => item.id === selected.id)
+            )
+              setSelected(null);
+            setShowAll(!showAll);
+          }}
+        >
+          {showAll
+            ? "Show only the newest uploads"
+            : `Show ${uploads.length - RECENT} older ${uploads.length - RECENT === 1 ? "upload" : "uploads"}`}
+        </button>
+      )}
       {uploads.length === 0 && !busy && (
         <p>No work has been uploaded for this child yet.</p>
-      )}
-      {deleting && (
-        <div
-          className="delete-confirmation"
-          role="alertdialog"
-          aria-label="Delete uploaded work"
-        >
-          <h3>Delete this upload?</h3>
-          <p>
-            The private file and its linked work records will be removed.
-            Learning states will be recalculated from remaining evidence.
-          </p>
-          <button
-            className="button danger"
-            disabled={busy}
-            onClick={() => void remove()}
-          >
-            Confirm delete upload
-          </button>
-          <button className="text-button" onClick={() => setDeleting(null)}>
-            Cancel
-          </button>
-        </div>
-      )}
-      {selected && (
-        <section className="homework-details">
-          <h3>Work processing</h3>
-          <p role="status" aria-live="polite">
-            {selected.state} · {selected.stage}
-            {processing ? " · Reading continues in the background…" : ""}
-          </p>
-          {selected.error && (
-            <p>
-              {typeof selected.error === "string"
-                ? selected.error
-                : selected.error.message}
-            </p>
-          )}
-          <a
-            className="account-link"
-            href={`${base}/${selected.id}/file`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Open private original
-          </a>
-          {selected.state !== "completed" && !demoAnalysis && (
-            <button
-              className="text-button"
-              disabled={busy}
-              onClick={() => void retry(selected.id)}
-            >
-              Retry processing
-            </button>
-          )}
-          {selected.problems?.map((problem, i) => (
-            <div className="homework-observation" key={problem.id}>
-              <strong>Problem {i + 1}</strong>
-              <p>
-                {problem.grading?.correctness || "ungraded"}:{" "}
-                {problem.grading?.explanation || "No confident grade yet."}
-              </p>
-              {problem.teacherConflict && (
-                <p className="teacher-suggestion">
-                  A visible teacher mark disagrees with the automatic check.
-                  Please review this problem; it is excluded from assessment
-                  evidence.
-                </p>
-              )}
-            </div>
-          ))}
-          {selected.extraction && (
-            <ExtractionResults
-              result={selected.extraction}
-              onReset={() => setSelected(null)}
-            />
-          )}
-        </section>
       )}
     </section>
   );

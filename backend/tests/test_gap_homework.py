@@ -296,7 +296,9 @@ def test_multipart_api_parent_child_sibling_csrf_and_provider_retry(homework_con
     adapter.fail_task=None
     retried=mutate(kid_client,'POST',f'/api/learning/kid/uploads/{upload_id}/retry')
     assert retried.status_code == 200
-    assert kid_client.get(f'/api/learning/kid/uploads/{upload_id}').json()['state'] == 'completed'
+    done=kid_client.get(f'/api/learning/kid/uploads/{upload_id}').json()
+    # The child sees whether each answer was right, in page order, and nothing else from the analysis.
+    assert done['state'] == 'completed' and done['answers'] == ['incorrect'] and 'problems' not in done
     assert adapter.calls['map'] == 1
     # Mutations cannot bypass CSRF even with an existing signed-in session.
     rejected=kid_client.post('/api/learning/kid/uploads',files=files,headers={'X-CSRF-Token':'invalid','Origin':'http://testserver'})
@@ -598,3 +600,12 @@ def test_an_unreadable_reply_is_asked_for_again_and_a_second_one_only_makes_that
 def test_an_outage_still_pauses_the_upload_without_asking_again(homework_context):
     adapter=FakeAdapter(fail_task='map')
     assert ingest(homework_context,adapter,key='outage')['state'] == 'failed' and adapter.calls['map'] == 1
+
+
+def test_the_child_sees_one_verdict_per_answer():
+    from backend.gap.homework import _answer
+    graded=lambda correctness,conflict=0: {"teacher_conflict":conflict,"grading_json":json.dumps({"correctness":correctness})}
+    assert [_answer(graded(value)) for value in ('correct','incorrect','ungraded')] == ['correct','incorrect','ungraded']
+    assert _answer({"teacher_conflict":0,"grading_json":None}) is None
+    # A teacher mark that disagrees with the check is never shown as a verdict.
+    assert _answer(graded('correct',1)) == 'ungraded'

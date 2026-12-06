@@ -96,7 +96,7 @@ function GameSuggestionContent({ uploadId }: { uploadId: string }) {
         </span>
         <div className="game-suggestion-copy">
           <p className="account-eyebrow">
-            {suggestion.forHomework ? "A GAME MADE FROM YOUR HOMEWORK" : "A GAME FOR THIS SKILL"}
+            {suggestion.forHomework ? "A GAME MADE FROM YOUR WORK" : "A GAME FOR THIS SKILL"}
           </p>
           <h2>{suggestion.game.title}</h2>
           <p>{suggestion.game.premise}</p>
@@ -132,7 +132,7 @@ function GameSuggestionContent({ uploadId }: { uploadId: string }) {
             <>
               <h2>
                 {suggestion.forHomework
-                  ? "Sidekick is making a game from your homework."
+                  ? "Sidekick is making a game from your work."
                   : "Sidekick is inventing a game for this skill."}
               </h2>
               <p>

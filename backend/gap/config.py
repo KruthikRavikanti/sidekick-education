@@ -10,10 +10,13 @@ from zoneinfo import ZoneInfo
 class LearningConfig:
     timezone: str = 'America/New_York'
     homework_errors_for_support: int = 1
-    # Correct answers, with none incorrect, that a later upload needs to close a gap.
+    # Correct answers, with none incorrect, that a later upload needs to count toward closing a gap.
     correct_to_close_gap: int = 2
-    # Different days on which a game on the skill was done well without hints.
+    # With no gap open: different days on which a game on the skill was done well without hints.
     strong_plays_for_on_track: int = 2
+    # A gap closes only after the skill is shown on this many different days after the latest incorrect
+    # work, by a game done well without hints or by an upload with enough correct answers and none incorrect.
+    success_days_to_close_gap: int = 2
     mapping_confidence: float = .6
 
     def date(self, timestamp: float) -> str:

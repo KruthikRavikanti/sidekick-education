@@ -146,6 +146,10 @@ def test_a_gap_closed_by_newer_work_leaves_the_list_and_switching_games_off_empt
     assert len(practice(client)['items']) == 1
     security_context.clock.advance(DAY)
     add_upload(security_context, child, ['correct', 'correct'])
+    # One clean page is a start, not mastery: the skill stays on the list until a second day shows it.
+    assert len(practice(client)['items']) == 1
+    security_context.clock.advance(DAY)
+    add_upload(security_context, child, ['correct', 'correct'])
     assert practice(client)['items'] == []
     security_context.clock.advance(DAY)
     add_upload(security_context, child, ['incorrect'])

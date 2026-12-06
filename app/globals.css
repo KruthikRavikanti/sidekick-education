@@ -664,9 +664,18 @@ img {
   border-radius: 20px;
   white-space: nowrap;
 }
-.status-answered {
+.status-correct {
   color: var(--forest);
   background: #edf2df;
+}
+.status-incorrect {
+  color: #7a4018;
+  background: #fde3d3;
+}
+.status-unchecked,
+.status-checking {
+  color: #606763;
+  background: #f0f1ed;
 }
 .status-blank {
   color: #606763;

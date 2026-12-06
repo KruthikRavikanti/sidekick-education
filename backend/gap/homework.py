@@ -85,11 +85,23 @@ def aggregate_pages(pages, source):
     return ExtractionResponse.model_validate({"worksheet": worksheet, "problems": problems, "source": source}).model_dump()
 
 
+def _answer(problem) -> str | None:
+    """Whether one answer was right, in page order, safe for the child to see: correct, incorrect,
+    ungraded (no automatic check), or None while the check is still running. A visible teacher mark
+    that disagrees with the check makes it ungraded, so the child never sees two different verdicts."""
+    if problem["teacher_conflict"]:
+        return "ungraded"
+    if not problem["grading_json"]:
+        return None
+    correctness = json.loads(problem["grading_json"]).get("correctness")
+    return correctness if correctness in ("correct", "incorrect", "ungraded") else "ungraded"
+
+
 def upload_view(security, kid_id, upload_id, *, expected_session=None, include_analysis=True):
     with security.db.transaction() as connection:
         row = _owned_upload(security, connection, kid_id, upload_id, expected_session)
         problems = connection.execute("SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order", (upload_id, kid_id)).fetchall()
-        result = {"id": row["id"], "state": row["state"], "stage": row["stage"], "pageCount": len(json.loads(row["pages_json"])), "problemCount": len(problems), "retryCount": row["retry_count"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "error": {"code": row["error_code"], "message": "Processing paused. Retry this worksheet to continue."} if row["error_code"] else None, "extraction": json.loads(row["extraction_json"]) if row["extraction_json"] else None}
+        result = {"id": row["id"], "state": row["state"], "stage": row["stage"], "pageCount": len(json.loads(row["pages_json"])), "problemCount": len(problems), "retryCount": row["retry_count"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "error": {"code": row["error_code"], "message": "Processing paused. Retry this worksheet to continue."} if row["error_code"] else None, "extraction": json.loads(row["extraction_json"]) if row["extraction_json"] else None, "answers": [_answer(problem) for problem in problems]}
         if include_analysis:
             result["problems"] = [{"id": problem["id"], "page": problem["page_number"], "order": problem["problem_order"], "extracted": json.loads(problem["extraction_json"]), "context": json.loads(problem["context_json"]), "teacherMarks": json.loads(problem["teacher_marks_json"]), "teacherConflict": bool(problem["teacher_conflict"]), "grading": json.loads(problem["grading_json"]) if problem["grading_json"] else None, "mapping": json.loads(problem["mapping_json"]) if problem["mapping_json"] else None, "signature": json.loads(problem["signature_json"]) if problem["signature_json"] else None} for problem in problems]
     return result

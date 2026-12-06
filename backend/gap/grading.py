@@ -28,8 +28,43 @@ def rational(value: Any) -> Fraction | None:
     return result
 
 
+# A whole number, a space, then a proper fraction: 4 2/9.
+MIXED_NUMBER = re.compile(r"(?<![\d./])(\d+)\s+(\d+)\s*/\s*(\d+)(?![\d./])")
+
+
+def _mixed_as_sums(text: str) -> str:
+    """Write each mixed number as a sum in parentheses, 4 2/9 as (4+2/9). Only a proper fraction after a whole counts."""
+    def whole_and_part(match):
+        whole, numerator, denominator = match.groups()
+        if int(denominator) == 0 or int(numerator) >= int(denominator):
+            return match.group(0)
+        return f"({whole}+{numerator}/{denominator})"
+    return MIXED_NUMBER.sub(whole_and_part, text)
+
+
+def _question_candidates(text: str) -> list[str]:
+    """The question as printed, then the arithmetic at its end when directions come first, as in
+    "Evaluate. Show your thinking below.\n3/10 + 4/5 =". Each candidate must still match the whole safe grammar."""
+    candidates = [text]
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if len(lines) > 1:
+        candidates.append(lines[-1])
+    tail = re.split(r"(?<=[.:])\s+(?=[\d(])", text.strip())
+    if len(tail) > 1:
+        candidates.append(tail[-1])
+    return list(dict.fromkeys(candidates))
+
+
 def extract_math_answer(question: str) -> Fraction | None:
     """Use the same explicit safe grammar as practice-item content verification."""
+    for candidate in _question_candidates(question):
+        answer = _solve_question(_mixed_as_sums(candidate))
+        if answer is not None:
+            return answer
+    return None
+
+
+def _solve_question(question: str) -> Fraction | None:
     from .items import solve_numeric_question
     text=question.strip()
     text=re.sub(r"^\s*(?:\d+[.)]|\([a-z]\))\s+","",text)
@@ -75,7 +110,23 @@ def representation_valid(value: str, representation: str) -> bool:
         fraction = rational(raw)
         if fraction is None:
             return False
-        return raw.replace(" ", "") == f"{fraction.numerator}/{fraction.denominator}"
+        compact = raw.replace(" ", "")
+        if fraction.denominator == 1:   # 8/4 in simplest form is 2
+            return compact in (str(fraction.numerator), f"{fraction.numerator}/1")
+        return compact == f"{fraction.numerator}/{fraction.denominator}"
+    if representation in ("fraction_or_mixed", "simplest_or_mixed"):
+        # "Express as a fraction or mixed number": 11/10, 1 1/10 and a whole number all qualify.
+        if not re.fullmatch(r"-?\d+(?:\s+\d+\s*/\s*\d+|\s*/\s*\d+)?", raw):
+            return False
+        if representation == "fraction_or_mixed":
+            return True
+        parts = re.findall(r"\d+", raw)
+        if len(parts) == 3:   # a mixed number: proper and in lowest terms
+            numerator, denominator = int(parts[1]), int(parts[2])
+            return numerator < denominator and Fraction(numerator, denominator).numerator == numerator
+        if len(parts) == 2:
+            return Fraction(int(parts[0]), int(parts[1])).numerator == int(parts[0])
+        return True
     if representation == "decimal":
         return bool(re.fullmatch(r"-?\d+(?:\.\d+)?", raw))
     if representation == "integer":
@@ -147,6 +198,56 @@ def field_text(field: Any) -> str | None:
     return field.get("text") if isinstance(field, dict) else None
 
 
+NUMBER_TOKEN = r"-?\d+(?:\.\d+)?(?:\s*/\s*\d+)?"
+
+
+def _order_direction(text: str) -> bool | None:
+    if re.search(r"\bleast\b\W*(?:to\W+)?greatest\b", text, re.I):
+        return True
+    if re.search(r"\bgreatest\b\W*(?:to\W+)?least\b", text, re.I):
+        return False
+    return None
+
+
+def ordering_task(question: str, directions: str = "") -> tuple[list[Fraction], bool] | None:
+    """A list of numbers to put in order, such as "13/12, 7/10, 5/8" under "Least ... Greatest".
+
+    Returns (the numbers, True for least to greatest) or None. The direction comes from the question, or
+    from the page directions when the question is only the list. A question that asks to explain the
+    order, or one whose list has a mixed number or a repeated value, is left to a person.
+    """
+    if re.search(r"\b(?:explain|why|how|describe)\b", question, re.I):
+        return None
+    found = re.search(rf"(?<![\d/.])({NUMBER_TOKEN}(?:\s*,\s*{NUMBER_TOKEN}){{2,}})(?![\d/.])", question)
+    if not found:
+        return None
+    ascending = _order_direction(question)
+    if ascending is None and question.strip() == found.group(1).strip():
+        ascending = _order_direction(directions)
+    if ascending is None:
+        return None
+    if MIXED_NUMBER.search(found.group(1)):
+        return None
+    values = [rational(token.replace(" ", "")) for token in found.group(1).split(",")]
+    if any(value is None for value in values) or len(set(values)) != len(values):
+        return None
+    return values, ascending
+
+
+def grade_order(task: tuple[list[Fraction], bool], response: str) -> GradeDecision:
+    values, ascending = task
+    if MIXED_NUMBER.search(response):
+        return ungraded("This ordered list needs adult review.")
+    response = re.sub(r"\b(?:least|greatest|to|from)\b", " ", re.sub(r"\s*/\s*", "/", response), flags=re.I)
+    tokens = [token for token in re.split(r"[\s,;<>]+", response.strip()) if token]
+    answer = [rational(token) for token in tokens]
+    if any(value is None for value in answer) or sorted(answer) != sorted(values):
+        return ungraded("The ordered list does not use exactly the numbers given.")
+    correct = answer == sorted(values, reverse=not ascending)
+    return GradeDecision(correctness="correct" if correct else "incorrect", source="deterministic", confidence=1.0,
+                         explanation="Checked the order of the listed numbers.")
+
+
 def grade_homework(problem: dict, context: list[dict] | None = None) -> GradeDecision:
     work = problem.get("student_work", {})
     if work.get("status") != "answered":
@@ -161,9 +262,6 @@ def grade_homework(problem: dict, context: list[dict] | None = None) -> GradeDec
     # A readable sequence of steps without a final answer is incomplete.
     if not field_text(answer) and not field_text(selected):
         return ungraded("The work does not identify a completed final response.")
-    expected = extract_math_answer(field_text(question))
-    if expected is None:
-        return ungraded("This question needs a supported rubric or adult review.")
     if field_text(selected):
         choices = problem.get("answer_choices", [])
         matching = [choice for choice in choices if field_text(choice.get("label")) == field_text(selected)]
@@ -172,8 +270,16 @@ def grade_homework(problem: dict, context: list[dict] | None = None) -> GradeDec
         value = field_text(matching[0].get("text"))
     else:
         value = field_text(answer)
-    instructions=" ".join(field_text(item.get("content",{})) or "" for item in context or [] if item.get("id","").startswith("sidekick:worksheet-directions"))
-    if any(item.get("content",{}).get("uncertain") for item in context or [] if item.get("id","").startswith("sidekick:worksheet-directions")):
+    directions = [item for item in context or [] if item.get("id","").startswith("sidekick:worksheet-directions")]
+    instructions=" ".join(field_text(item.get("content",{})) or "" for item in directions)
+    unsure = any(item.get("content",{}).get("uncertain") for item in directions)
+    order = ordering_task(field_text(question), "" if unsure else instructions)
+    if order:
+        return grade_order(order, value or "")
+    expected = extract_math_answer(field_text(question))
+    if expected is None:
+        return ungraded("This question needs a supported rubric or adult review.")
+    if unsure:
         return ungraded("The worksheet directions are uncertain.")
     source=field_text(question)+" "+instructions
     requirements=set()
@@ -184,9 +290,15 @@ def grade_homework(problem: dict, context: list[dict] | None = None) -> GradeDec
     if re.search(r"\b(?:simplest(?: fraction)?(?: form)?|lowest terms|reduced fractions?)\b",source,re.I):
         requirements.discard("fraction")
         requirements.add("simplest_fraction")
+    elif re.search(r"\bsimplif(?:y|ied)\b",source,re.I) and not requirements:
+        requirements.add("simplest_or_mixed")
     if re.search(r"\b(?:as (?:an? )?integers?|integer (?:form|answers?))\b",source,re.I):
         requirements.add("integer")
-    if len(requirements)>1 or re.search(r"\b(?:round|rounding|nearest|estimate|truncate|remainder)\b",instructions,re.I):
+    if re.search(r"\bmixed numbers?\b",source,re.I) and requirements & {"fraction","simplest_fraction"}:
+        # "As a fraction or mixed number": either form is right, 11/10 or 1 1/10.
+        requirements = {"simplest_or_mixed" if "simplest_fraction" in requirements else "fraction_or_mixed"}
+    # Directions can sit in the question itself ("Round to the nearest tenth. 2.35 + 1.12 ="), not only on the page.
+    if len(requirements)>1 or re.search(r"\b(?:round|rounding|nearest|estimate|truncate|remainder)\b",source,re.I):
         return ungraded("These combined or rounding directions need a supported rubric.")
     return grade_spec({"kind":"number","exactFraction":str(expected),"representation":next(iter(requirements),"equivalent")},value)
 
