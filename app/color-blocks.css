@@ -18,7 +18,7 @@
 
 /* ---------- shared pieces ---------- */
 h1, h2, h3 { font-family: Fredoka, Nunito, sans-serif; }
-.account-eyebrow, .eyebrow, .little-label { color: var(--forest); font-weight: 800; letter-spacing: 0.14em; }
+.account-eyebrow, .eyebrow { color: var(--forest); font-weight: 800; letter-spacing: 0.14em; }
 .button.primary {
   min-height: 58px; padding: 0 30px; border-radius: 999px; box-shadow: none;
   font-family: Fredoka, Nunito, sans-serif; font-weight: 600; font-size: 20px;
@@ -106,15 +106,15 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
 .kid-steps li::before { content: counter(step); flex: 0 0 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--forest); color: var(--cream); font-family: Fredoka, Nunito, sans-serif; font-size: 17px; }
 
 /* ---------- upload ---------- */
-.main-upload { max-width: 1180px; gap: 20px; align-items: stretch; padding-top: 36px; }
-.upload-intro { background: var(--sun); border-radius: var(--block-radius); padding: 48px; display: flex; flex-direction: column; justify-content: center; }
-.upload-intro h1 { font-size: clamp(48px, 6vw, 80px); line-height: 1; }
-.upload-intro p { color: var(--forest); font-weight: 700; font-size: 19px; }
-.intro-mascot { width: 220px; height: 160px; margin: 24px 0 0; transform: none; }
+.main-upload { max-width: 1180px; padding-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 0; }
+.upload-heading { margin: 8px 0 28px; text-align: center; color: var(--forest); font-size: clamp(36px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.5px; outline: none; }
+.main-upload > .upload-card, .main-upload > .below-card { width: 100%; max-width: 560px; }
+/* Preserve the drop area's height after shortening the empty-state copy. */
+.main-upload .upload-card:not(.has-photo) .upload-dropzone { padding-top: 46px; padding-bottom: 44px; }
 .upload-card { border: 0; box-shadow: none; border-radius: var(--block-radius); background: var(--forest); color: var(--cream); }
 /* Forest like the log in card: light text on the card, a sun button, and the white drop area keeps its dark text. */
 .upload-card :is(h2, h3, strong, .card-topline, .text-button) { color: var(--cream); }
-.upload-card :is(p, small, .page-label, .file-types, .file-caption, .reading-caption, .preview-toolbar > span) { color: var(--on-forest); }
+.upload-card :is(p, small, .file-types, .file-caption, .reading-caption, .preview-toolbar > span) { color: var(--on-forest); }
 .upload-card :is(.upload-dropzone, .pdf-preview) :is(h2, h3, strong) { color: var(--forest); }
 .upload-card :is(.upload-dropzone, .pdf-preview) :is(p, small) { color: var(--muted); }
 .upload-card .button.primary, .upload-card .button.primary * { background: var(--sun); color: var(--forest); }
@@ -218,10 +218,10 @@ body:has(.auth-layout, .picker-intro, .pin-card, .narrow-card, .kid-welcome, .ma
   .kid-practice-go { flex: 1 1 100%; text-align: center; }
   .kid-welcome { padding: 32px 28px; min-height: 0; }
   .kid-welcome::after { display: none; }
+  .main-upload .upload-card:not(.has-photo) .upload-dropzone { padding-top: 40px; padding-bottom: 39px; }
   .kid-action-card { min-height: 0; padding: 30px 28px; }
-  .auth-story, .upload-intro, .picker-intro, .results-intro { padding: 30px 26px; }
+  .auth-story, .picker-intro, .results-intro { padding: 30px 26px; }
   .account-card { padding: 28px 24px; }
-  .intro-mascot { display: none; }
   .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .profile-tile { min-height: 196px; font-size: 24px; }
 }
