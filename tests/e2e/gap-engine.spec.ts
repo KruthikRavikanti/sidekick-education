@@ -113,7 +113,7 @@ test("child uploads remain available and nothing offers the old practice questio
   await page.goto("/kid");
   await expect(page.getByRole("link", { name: /Upload work/ })).toBeVisible();
   await expect(
-    page.getByText("Add a worksheet, quiz, test, or other Math or ELA work.", {
+    page.getByText("Snap a photo of your math or reading homework.", {
       exact: true,
     }),
   ).toBeVisible();

@@ -59,6 +59,11 @@ class StartRequest(Strict):
         return self
 
 
+class NextRequest(Strict):
+    """Pick for the active child; a browser never supplies the child or skill."""
+    idempotencyKey: str = Field(min_length=8, max_length=64, pattern=r'^[A-Za-z0-9_-]+$')
+
+
 class RoundResult(Strict):
     id: str = Field(max_length=40)
     phase: Literal['guided', 'solo']
@@ -80,6 +85,38 @@ class GameResult(Strict):
     rounds: list[RoundResult] = Field(max_length=8)
     solo: SoloResult | None
     ms: int = Field(ge=0, le=86_400_000)
+
+
+class GameCard(Strict):
+    id: str
+    title: str
+    premise: str
+    emoji: str
+
+
+class GameSkill(Strict):
+    id: str
+    name: str
+    subject: Literal['math', 'ela'] | None
+
+
+class GameRunResponse(Strict):
+    """The same public run projection returned by start and resume."""
+    id: str
+    status: Literal['in_progress', 'completed']
+    uploadId: str | None
+    game: GameCard
+    targetSkill: GameSkill
+    messageToken: str
+    kitVersion: str
+    result: GameResult | None
+
+
+class NoNextGame(Strict):
+    ready: Literal[False] = False
+
+
+NextResponse = GameRunResponse | NoNextGame
 
 
 class FinishRequest(Strict):

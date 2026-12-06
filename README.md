@@ -2,7 +2,7 @@
 
 Sidekick is a local K–5 family prototype built with Next.js/TypeScript, FastAPI/Pydantic, and SQLite. Parents create profiles, unlock a PIN-protected dashboard, and review uploaded student work. Children upload a photo or PDF of a worksheet, quiz, test, or other Math/ELA work and review the verbatim extraction. When Sidekick reliably identifies the catalog skill a question is about, it offers a **game** for that skill. Every skill in the skill map ships with a game, new games can be written by a model against the Sidekick game kit, and no child sees a game until a person has approved it. The former standalone Practice section, diagnostic quizzes, and the earlier fixed-control activity system are retired. The [Sidekick design kit](https://preview--sidekick-colorway-studio.lovable.app/?__lovable_receipt=mat_6nx4bc71428r69zqdx974t1cnk), colors, components, and locally hosted fonts are retained.
 
-The flow, end to end: **upload work → Sidekick reads it and finds the skill → a game for that skill → the parent sees how play went.** A skill's status follows the latest uploaded work, and games done well without hints count too (see [How a skill's status moves](#how-a-skills-status-moves)).
+The flow, end to end: **upload work → Sidekick reads it and finds the skill → a game for that skill → the parent sees how play went.** Children can also tap **Play my next game** on their home page without uploading work that day. A skill's status follows the latest uploaded work, and games done well without hints count too (see [How a skill's status moves](#how-a-skills-status-moves)).
 
 ## Local setup
 
@@ -163,6 +163,8 @@ The top of the parent Work page shows **Questions read**, **Correct answers**, a
 The earlier check, practice and adult-review workflow is gone, along with its routes and the Practice URL. Old pending work was retired by migration; historical records are retained privately and nothing reads them.
 
 ## From uploaded work to a game
+
+**Play my next game** first uses the highest-ranked **Keep practicing** choice from the child's earlier work. If there is none, it walks the child's grade in skill-map file order, Math first and Reading/ELA second, skipping skills already on track and games that are not playable under the current approval and premade settings. An unfinished run of the selected game resumes; otherwise a new run starts. If nothing qualifies, the home page suggests snapping a page. This does not change the upload-based start endpoint or send any child data to a model or game frame.
 
 After **Read my work**, the results page asks the server what this child can play for this page. The answer comes from `backend/gap/targets.py`, which only reads:
 

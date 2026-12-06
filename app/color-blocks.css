@@ -69,6 +69,10 @@ h1, h2, h3 { font-family: Fredoka, Nunito, sans-serif; }
 .kid-welcome .kid-avatar { margin: 0 0 12px; background: var(--cream); border: 0; box-shadow: none; }
 .kid-welcome h1 { font-size: clamp(56px, 8vw, 104px); line-height: 0.95; letter-spacing: -1.5px; margin: 8px 0 12px; }
 .kid-welcome p:not(.account-eyebrow) { font-size: 24px; font-weight: 700; color: var(--forest); margin: 0; }
+.kid-next { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 72px; margin-top: 26px; padding: 0 38px 0 30px; border: 0; border-radius: 999px; background: var(--forest); color: var(--cream); font-family: Fredoka, Nunito, sans-serif; font-size: 28px; font-weight: 600; cursor: pointer; transition: transform .15s ease; }
+.kid-next:hover:not(:disabled) { transform: translateY(-3px); }
+.kid-next:disabled { opacity: .75; cursor: progress; }
+.kid-welcome p.kid-next-status { color: var(--forest); font-weight: 700; font-size: 18px; margin-top: 12px; }
 .kid-actions { grid-column: 1; grid-row: 2 / span 2; max-width: none; margin: 0; }
 /* Keep practicing: games from earlier uploads, right under the welcome panel. It is only on the page when there is something to play. */
 .kid-practice { grid-column: 1 / -1; background: var(--sand); border-radius: var(--block-radius); padding: 28px 32px; }
@@ -218,6 +222,7 @@ body:has(.auth-layout, .picker-intro, .pin-card, .narrow-card, .kid-welcome, .ma
   .kid-practice-go { flex: 1 1 100%; text-align: center; }
   .kid-welcome { padding: 32px 28px; min-height: 0; }
   .kid-welcome::after { display: none; }
+  .kid-next { width: 100%; font-size: 22px; min-height: 64px; padding: 0 20px; gap: 10px; white-space: nowrap; }
   .kid-action-card { min-height: 0; padding: 30px 28px; }
   .auth-story, .upload-intro, .picker-intro, .results-intro { padding: 30px 26px; }
   .account-card { padding: 28px 24px; }

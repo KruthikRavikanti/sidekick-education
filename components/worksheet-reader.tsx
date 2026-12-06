@@ -395,7 +395,7 @@ export function WorksheetReader() {
                 <span>Little first step.</span>
               </h1>
               <p>
-                Upload your Math or ELA work—a worksheet, quiz, or test.
+                Upload your math or reading homework: a worksheet, quiz, or test.
                 <br />
                 We’ll read the questions and the work you’ve done.
               </p>
