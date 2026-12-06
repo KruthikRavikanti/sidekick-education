@@ -385,28 +385,9 @@ export function WorksheetReader() {
           </div>
         ) : (
           <>
-            <div className="upload-intro">
-              <div className="little-label">
-                <span className="tiny-spark">✳</span>LET’S MAKE SENSE OF IT
-              </div>
-              <h1 ref={headingRef} tabIndex={-1}>
-                Big page.
-                <br />
-                <span>Little first step.</span>
-              </h1>
-              <p>
-                Upload your math or reading homework: a worksheet, quiz, or test.
-                <br />
-                We’ll read the questions and the work you’ve done.
-              </p>
-              <img
-                className="intro-mascot"
-                src="/sidekick-mascot.svg"
-                width="154"
-                height="154"
-                alt=""
-              />
-            </div>
+            <h1 className="upload-heading" ref={headingRef} tabIndex={-1}>
+              Upload any of your homework
+            </h1>
             <section
               className={`upload-card ${file ? "has-photo" : ""}`}
               aria-label="Upload work"
@@ -420,7 +401,6 @@ export function WorksheetReader() {
                       ? "Looking good?"
                       : "Start with your work"}
                 </span>
-                <span className="page-label">PHOTO OR PDF</span>
               </div>
               {phase === "reading" ? (
                 <div className="reading-state" role="status" aria-live="polite">
@@ -553,12 +533,7 @@ export function WorksheetReader() {
                         </div>
                         <span className="illustration-spark">✳</span>
                       </div>
-                      <h2>A photo is all it takes.</h2>
-                      <p>
-                        Keep the whole page in view
-                        <br />
-                        and your writing nice and clear.
-                      </p>
+                      <h2>Snap the whole page.</h2>
                       <span className="drop-hint">
                         You can drop an image here, too.
                       </span>
@@ -588,14 +563,20 @@ export function WorksheetReader() {
                         <div className="secondary-actions">
                           <button
                             className="text-button"
-                            onClick={() => cameraRef.current?.click()}
+                            onClick={() => {
+                              headingRef.current?.focus();
+                              cameraRef.current?.click();
+                            }}
                           >
                             <Camera size={17} aria-hidden="true" />
                             Retake photo
                           </button>
                           <button
                             className="text-button"
-                            onClick={() => uploadRef.current?.click()}
+                            onClick={() => {
+                              headingRef.current?.focus();
+                              uploadRef.current?.click();
+                            }}
                           >
                             <ImagePlus size={17} aria-hidden="true" />
                             Change image

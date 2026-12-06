@@ -55,6 +55,79 @@ async function downloadExtraction(page: Page) {
   return JSON.parse(await readFile(saved!, "utf8"));
 }
 
+test("the upload page has one clear heading and keeps its photo and PDF guidance", async ({
+  page,
+}) => {
+  const heading = page.getByRole("heading", {
+    name: "Upload any of your homework",
+    level: 1,
+    exact: true,
+  });
+  await expect(heading).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(heading).toHaveAttribute("tabindex", "-1");
+  await expect(
+    page.getByRole("heading", { name: "Snap the whole page.", exact: true }),
+  ).toBeVisible();
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    await expect(page.getByText("You can drop an image here, too.", { exact: true })).toBeVisible();
+    await assertNoHorizontalOverflow(page);
+  }
+  await expect(page.locator(".file-types")).toBeVisible();
+  await expect(page.locator(".file-types")).toHaveText(
+    /^JPG, PNG, WebP, HEIC, HEIF, or PDF · Up to [0-9.]+ MB$/,
+  );
+  await expect(page.getByText("PHOTO OR PDF", { exact: true })).toHaveCount(0);
+  await expect(page.locator(".step-dot")).toHaveText("1");
+  await expect(page.locator(".card-topline > span").nth(1)).toHaveText("Start with your work");
+  await expect(page.getByText("Stored privately. A parent can delete uploads.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Just taking a look? Try a sample.", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Fractions", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Reading", exact: true })).toBeVisible();
+  await assertNoHorizontalOverflow(page);
+});
+
+test("retaking or changing a photo focuses the heading and preserves the preview when cancelled", async ({
+  page,
+}) => {
+  await page.getByLabel("Choose work image", { exact: true }).setInputFiles(
+    path.join(root, "public/samples/math-worksheet.png"),
+  );
+  const heading = page.getByRole("heading", { name: "Upload any of your homework", exact: true });
+  const preview = page.getByRole("img", { name: "Preview of your selected work" });
+  await expect(preview).toBeVisible();
+  const selectedPhoto = await preview.getAttribute("src");
+  for (const label of ["Retake photo", "Change image"]) {
+    const choosing = page.waitForEvent("filechooser");
+    await page.getByRole("button", { name: label, exact: true }).click();
+    const chooser = await choosing;
+    await expect(heading).toBeFocused();
+    // An empty chooser selection leaves the original React preview intact.
+    await chooser.setFiles([]);
+    await expect(preview).toBeVisible();
+    await expect(preview).toHaveAttribute("src", selectedPhoto!);
+    await expect(page.getByRole("button", { name: "Read my work", exact: true })).toBeEnabled();
+  }
+});
+
+test("starting over or removing the selected photo returns focus to the upload heading", async ({
+  page,
+}) => {
+  const heading = page.getByRole("heading", { name: "Upload any of your homework", exact: true });
+  const input = page.getByLabel("Choose work image", { exact: true });
+  const preview = page.getByRole("img", { name: "Preview of your selected work" });
+  for (const label of ["Start over", "Remove photo"]) {
+    await input.setInputFiles(path.join(root, "public/samples/math-worksheet.png"));
+    await expect(preview).toBeVisible();
+    await expect(page.locator(".card-topline > span").nth(1)).toHaveText("Looking good?");
+    await page.getByRole("button", { name: label, exact: true }).click();
+    await expect(heading).toBeFocused();
+    await expect(preview).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Snap the whole page.", exact: true })).toBeVisible();
+  }
+});
+
 test("fractions flow preserves mistakes, step order, blanks, uncertainty, and JSON", async ({
   page,
 }) => {
@@ -181,8 +254,8 @@ test("fractions flow preserves mistakes, step order, blanks, uncertainty, and JS
   });
   await page.getByRole("button", { name: "Read more work" }).click();
   await expect(
-    page.getByRole("heading", { name: "Big page. Little first step." }),
-  ).toBeVisible();
+    page.getByRole("heading", { name: "Upload any of your homework", exact: true }),
+  ).toBeFocused();
   await expect(
     page.getByRole("img", { name: "Preview of your selected work" }),
   ).toHaveCount(0);
