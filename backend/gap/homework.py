@@ -313,7 +313,8 @@ def retrieve_candidates(security,subject,grade,problem,topic=None):
     from .catalog import search_candidates, subskills_of
     if subject not in {"math","ela"}:
         return []
-    topical=subskills_of(security,subject,list(topic or ()),limit=TOPIC_CANDIDATES)
+    # Ids may be subskills (what the page step now returns) or whole skills (topics saved before it did).
+    topical=[{**item,"page_skill":True} for item in subskills_of(security,subject,list(topic or ()),limit=TOPIC_CANDIDATES)]
     seen={item["id"] for item in topical}
     keyword=[item for item in search_candidates(security,subject,grade,problem.get("question",{}).get("text") or "",limit=10) if item["id"] not in seen]
     return (topical+keyword)[:10]
@@ -350,8 +351,8 @@ async def decide_topics(security,kid_id,upload_id,lease,extraction,subjects,adap
             except ExtractionError:
                 # The page step only sharpens matching. Without it each problem still gets keyword candidates.
                 return {}
-            topics[subject]=list(decision.skill_ids)
-            _audit(security,"homework_topic",upload_id,",".join(decision.skill_ids) or "none",model=getattr(adapter,"model",""),kid_id=kid_id)
+            topics[subject]=list(decision.subskill_ids)
+            _audit(security,"homework_topic",upload_id,",".join(decision.subskill_ids) or "none",model=getattr(adapter,"model",""),kid_id=kid_id)
     with security.db.transaction() as connection:
         _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
         connection.execute("UPDATE homework_uploads SET topic_json=? WHERE id=?",(_json(topics),upload_id))

@@ -264,39 +264,44 @@ def _candidate(row, data):
 
 
 def skill_menu(security, subject: str) -> list[dict]:
-    """Every K-8 skill for a subject, one line each: what a whole worksheet is matched against.
+    """Every K-8 skill for a subject with its subskills: what a whole worksheet is matched against.
 
-    Small enough to send once per upload (about 230 lines for math), so a page is judged by what
-    its problems ask for rather than by the words they happen to share with a skill.
+    Grouped by skill, about 230 skills and 600 subskills for math, so a page is judged by what its problems
+    ask for rather than by the words they share with a skill. The subskill names matter: a proportion like
+    3/4 = x/20 is "find missing values in equivalent ratios", which a skill name alone does not say.
     """
     subject = normalize_subject(subject)
     if not subject:
         return []
     conn = security.db.connect()
     try:
-        rows = conn.execute(f"SELECT skill_id,grade,raw_json FROM catalog_subskills WHERE active=1 AND subject=? AND grade IN ({','.join('?' for _ in GRADE_ORDER)}) ORDER BY id",
+        rows = conn.execute(f"SELECT id,skill_id,grade,subskill_order,raw_json FROM catalog_subskills WHERE active=1 AND subject=? AND grade IN ({','.join('?' for _ in GRADE_ORDER)})",
                             (subject, *GRADE_ORDER)).fetchall()
     finally:
         conn.close()
     menu = {}
-    for row in rows:
-        menu.setdefault(row["skill_id"], {"skill_id": row["skill_id"], "grade": row["grade"], "skill": str(json.loads(row["raw_json"]).get("skill") or "")[:120]})
-    return sorted(menu.values(), key=lambda item: (GRADE_ORDER[item["grade"]], item["skill_id"]))
+    for row in sorted(rows, key=lambda row: (GRADE_ORDER[row["grade"]], row["skill_id"], row["subskill_order"], row["id"])):
+        data = json.loads(row["raw_json"])
+        entry = menu.setdefault(row["skill_id"], {"skill_id": row["skill_id"], "grade": row["grade"], "skill": str(data.get("skill") or "")[:80], "subskills": []})
+        entry["subskills"].append({"id": row["id"], "name": str(data.get("subskill") or "")[:100]})
+    return list(menu.values())
 
 
-def subskills_of(security, subject: str, skill_ids: list[str], limit: int = 10) -> list[dict]:
-    """The subskills under the given skills, in the order the skills were given."""
+def subskills_of(security, subject: str, ids: list[str], limit: int = 10) -> list[dict]:
+    """Subskills named by id, or every subskill of a named skill, in the order the ids were given."""
     subject = normalize_subject(subject)
-    if not subject or not skill_ids:
+    if not subject or not ids:
         return []
+    marks = ",".join("?" for _ in ids)
     conn = security.db.connect()
     try:
-        rows = conn.execute(f"SELECT id,skill_id,raw_json,subskill_order,revision,content_hash FROM catalog_subskills WHERE active=1 AND subject=? AND skill_id IN ({','.join('?' for _ in skill_ids)})",
-                            (subject, *skill_ids)).fetchall()
+        rows = conn.execute(f"SELECT id,skill_id,raw_json,subskill_order,revision,content_hash FROM catalog_subskills WHERE active=1 AND subject=? AND (id IN ({marks}) OR skill_id IN ({marks}))",
+                            (subject, *ids, *ids)).fetchall()
     finally:
         conn.close()
-    rank = {skill_id: index for index, skill_id in enumerate(skill_ids)}
-    rows = sorted(rows, key=lambda row: (rank[row["skill_id"]], row["subskill_order"], row["id"]))
+    rank = {value: index for index, value in enumerate(ids)}
+    position = lambda row: min(rank.get(row["id"], len(ids)), rank.get(row["skill_id"], len(ids)))
+    rows = sorted(rows, key=lambda row: (position(row), row["subskill_order"], row["id"]))
     return [_candidate(row, json.loads(row["raw_json"])) for row in rows[:max(0, limit)]]
 
 

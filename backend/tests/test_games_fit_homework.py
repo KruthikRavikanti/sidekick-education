@@ -80,14 +80,23 @@ class Writer:
 
 # ------------------------------------------------------------------ matching the page to skills
 
-def test_skill_menu_lists_each_k8_skill_once_and_subskills_follow_the_given_order(security_context):
+def test_skill_menu_lists_each_k8_skill_once_with_its_subskills(security_context):
     seed_catalog(security_context.db)
     menu = skill_menu(security_context, 'math')
     ids = [item['skill_id'] for item in menu]
     assert len(ids) == len(set(ids)) and {'6.RP.A.3', '7.RP.A.2', 'K.CC.A.1'} <= set(ids)
     assert all(item['grade'] in {'K', *map(str, range(1, 9))} for item in menu)   # high-school courses stay out
-    found = subskills_of(security_context, 'math', ['7.RP.A.2', '6.RP.A.3'], limit=10)
-    assert found[0]['id'].startswith('7.RP.A.2-') and any(item['id'].startswith('6.RP.A.3-') for item in found)
+    ratio = next(item for item in menu if item['skill_id'] == '6.RP.A.3')
+    assert ratio['subskills'][0] == {'id': '6.RP.A.3-1', 'name': 'Make tables of equivalent ratios and find missing values'}
+    # The page step sees the menu as one line per skill; it must stay small enough to send once per upload.
+    assert sum(len(item['skill']) + sum(len(sub['id']) + len(sub['name']) + 2 for sub in item['subskills']) for item in menu) < 60_000
+
+
+def test_subskills_follow_the_given_order_and_skill_ids_expand(security_context):
+    seed_catalog(security_context.db)
+    found = subskills_of(security_context, 'math', ['6.RP.A.3-3', '6.RP.A.3-1', '7.RP.A.2'], limit=10)
+    assert [item['id'] for item in found[:2]] == ['6.RP.A.3-3', '6.RP.A.3-1']
+    assert [item['id'] for item in found[2:6]] == ['7.RP.A.2-1', '7.RP.A.2-2', '7.RP.A.2-3', '7.RP.A.2-4']   # a topic saved as a whole skill
 
 
 def test_the_page_skills_come_first_even_when_no_word_matches(security_context):
@@ -95,25 +104,46 @@ def test_the_page_skills_come_first_even_when_no_word_matches(security_context):
     question = {'question': field(PROPORTION)}
     plain = retrieve_candidates(security_context, 'math', '5', question)
     assert not any(item['id'].startswith(('6.RP', '7.RP')) for item in plain)   # keywords alone never reach proportions
-    topical = retrieve_candidates(security_context, 'math', '5', question, ['6.RP.A.3', '7.RP.A.2'])
-    assert topical[0]['id'].startswith('6.RP.A.3-') and len(topical) <= 10
-    assert any(item['id'].startswith('7.RP.A.2-') for item in topical)
+    topical = retrieve_candidates(security_context, 'math', '5', question, ['6.RP.A.3-1', '6.RP.A.3-3'])
+    assert [item['id'] for item in topical[:2]] == ['6.RP.A.3-1', '6.RP.A.3-3'] and len(topical) <= 10
+    assert [item.get('page_skill') for item in topical[:2]] == [True, True] and not any(item.get('page_skill') for item in topical[2:])
     assert len({item['id'] for item in topical}) == len(topical)
 
 
-def test_identify_skills_keeps_only_menu_ids_in_order_and_at_most_four(monkeypatch):
+def test_identify_skills_keeps_only_menu_ids_in_order_and_at_most_six(monkeypatch):
     seen = {}
 
     async def fake_call(response_model, **kwargs):
         seen.update(kwargs)
-        return TopicDecision(skill_ids=['7.RP.A.2', 'MADE.UP', '7.RP.A.2', '6.RP.A.3', '6.EE.C.9', '5.NBT.B.7', '4.NF.A.1'], explanation='Proportions with decimals.')
+        return TopicDecision(subskill_ids=['6.RP.A.3-1', 'MADE.UP-1', '6.RP.A.3-1', '6.RP.A.3-3', '7.RP.A.2', '5.NBT.B.7-3', '4.NF.A.1-1', '6.EE.C.9-2', '3.OA.A.4-2'],
+                             explanation='Proportions with decimals.')
 
     monkeypatch.setattr(vision, 'structured_call', fake_call)
-    menu = [{'skill_id': s, 'grade': s[0], 'skill': s} for s in ('4.NF.A.1', '5.NBT.B.7', '6.EE.C.9', '6.RP.A.3', '7.RP.A.2')]
+    menu = [{'skill_id': skill, 'grade': skill[0], 'skill': f'Skill {skill}', 'subskills': [{'id': f'{skill}-{n}', 'name': f'Part {n}'} for n in (1, 2, 3)]}
+            for skill in ('3.OA.A.4', '4.NF.A.1', '5.NBT.B.7', '6.EE.C.9', '6.RP.A.3', '7.RP.A.2')]
     adapter = vision.VisionAdapter(private_values=['Mia'])
     result = asyncio.run(adapter.identify_skills({'title': 'Mia proportions', 'directions': []}, [PROPORTION], menu))
-    assert result.skill_ids == ['7.RP.A.2', '6.RP.A.3', '6.EE.C.9', '5.NBT.B.7']
+    assert result.subskill_ids == ['6.RP.A.3-1', '6.RP.A.3-3', '7.RP.A.2', '5.NBT.B.7-3', '4.NF.A.1-1', '6.EE.C.9-2']
     assert 'Mia' not in str(seen['user']) and 'proportion' in seen['system'].lower()
+    assert '6.RP.A.3 [grade 6] Skill 6.RP.A.3: 6.RP.A.3-1 Part 1; 6.RP.A.3-2 Part 2; 6.RP.A.3-3 Part 3' in str(seen['user'])
+
+
+def test_the_matcher_is_told_which_candidates_came_from_the_whole_page(monkeypatch):
+    seen = []
+
+    async def fake_call(response_model, **kwargs):
+        seen.append(kwargs)
+        return MappingDecision(subskill_id='6.RP.A.3-1', confidence=.9, explanation='Missing value in equal ratios.')
+
+    monkeypatch.setattr(vision, 'structured_call', fake_call)
+    adapter = vision.VisionAdapter()
+    problem = {'id': '1', 'label': field('1'), 'question': field(PROPORTION), 'answer_choices': [], 'context_refs': [], 'student_work': {'final_answer': field('217.1'), 'status': 'answered'}}
+    page = [{'subskill_id': '6.RP.A.3-1', 'skill': 'Ratios', 'subskill': 'Missing values', 'grade': '6', 'page_skill': True}, {'subskill_id': '3.OA.A.4-2', 'skill': 'Unknowns', 'subskill': '? / 3 = 5', 'grade': '3'}]
+    asyncio.run(adapter.map_problem(problem, '5', page, []))
+    assert 'page_skill true' in seen[0]['system'] and '"page_skill": true' in json.dumps(seen[0]['user'])
+    assert '217.1' not in json.dumps(seen[0]['user'])
+    asyncio.run(adapter.map_problem(problem, '5', [{key: value for key, value in item.items() if key != 'page_skill'} for item in page], []))
+    assert 'page_skill' not in seen[1]['system'] and 'page_skill' not in json.dumps(seen[1]['user'])
 
 
 class TopicAdapter(HomeworkAdapter):
@@ -125,7 +155,7 @@ class TopicAdapter(HomeworkAdapter):
 
     async def identify_skills(self, worksheet, problems, menu):
         self.call('topic', {'worksheet': worksheet, 'problems': problems, 'menu': menu})
-        return TopicDecision(skill_ids=self.skills, explanation='Proportions.')
+        return TopicDecision(subskill_ids=self.skills, explanation='Proportions.')
 
 
 def proportion_page():
@@ -139,7 +169,7 @@ def proportion_page():
 
 def test_an_upload_names_its_skills_once_and_maps_problems_to_them(homework_context):
     security, kid_id, active = homework_context
-    adapter = TopicAdapter(['6.RP.A.3', '7.RP.A.2'])
+    adapter = TopicAdapter(['6.RP.A.3-1', '6.RP.A.3-3'])
 
     async def extractor(_):
         return proportion_page()
@@ -152,7 +182,9 @@ def test_an_upload_names_its_skills_once_and_maps_problems_to_them(homework_cont
     with security.db.transaction() as conn:
         saved = json.loads(conn.execute('SELECT topic_json FROM homework_uploads WHERE id=?', (result['id'],)).fetchone()[0])
         mapped = [json.loads(row['mapping_json'])['subskill_id'] for row in conn.execute('SELECT mapping_json FROM homework_problems WHERE upload_id=? ORDER BY problem_order', (result['id'],))]
-    assert saved == {'math': ['6.RP.A.3', '7.RP.A.2']} and all(item.startswith('6.RP.A.3-') for item in mapped)
+    assert saved == {'math': ['6.RP.A.3-1', '6.RP.A.3-3']} and mapped == ['6.RP.A.3-1', '6.RP.A.3-1']
+    first_map = next(item for item in adapter.payloads if 'candidates' in item)
+    assert [item['id'] for item in first_map['candidates'][:2]] == ['6.RP.A.3-1', '6.RP.A.3-3'] and first_map['candidates'][0]['page_skill'] is True
 
 
 def test_an_adapter_without_the_page_step_still_maps_by_keywords(homework_context):
