@@ -132,3 +132,23 @@ test("cancelling Google returns a useful message and keeps password sign-in avai
   await expect(page.getByRole("button", { name: "Continue with Google", exact: true })).toBeEnabled();
   expect((await context.request.get("/api/auth/session")).status()).toBe(401);
 });
+
+test("a background session check while signed out does not cancel Continue with Google", async ({ page }) => {
+  await googleResponse(page, null);
+  await page.goto("/login");
+  // Hold the CSRF token so the Google start request is still in flight when the
+  // window-focus session check (which returns 401 while signed out) finishes.
+  await page.route("**/api/auth/csrf", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    await route.continue();
+  });
+  const checked = page.waitForResponse((response) =>
+    response.url().endsWith("/api/auth/session") && response.status() === 401,
+  );
+  await page.getByRole("button", { name: "Continue with Google", exact: true }).click();
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await checked;
+  // Reaching Google and coming back proves the start request was not aborted.
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("Google sign-in was cancelled");
+  await expect(page.getByText("Please try again.", { exact: true })).toHaveCount(0);
+});

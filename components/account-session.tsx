@@ -133,8 +133,13 @@ export function AccountSessionProvider({
         if (ticket !== generation.current) return;
         if (error instanceof APIError && error.status === 401) {
           initializing.current = false;
-          clearPrivateRequests();
-          clearCSRF();
+          // Already signed out: nothing private is in flight, and a background
+          // check (window focus or the poll) must not cancel a sign-in the
+          // person just started, such as Continue with Google.
+          if (sessionRef.current !== null) {
+            clearPrivateRequests();
+            clearCSRF();
+          }
           sessionRef.current = null;
           setSession(null);
           setChecking(false);
