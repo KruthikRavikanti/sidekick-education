@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
-import type { GamePractice, GameRun } from "@/lib/game-types";
+import type { GamePractice, GameRun, NextGame } from "@/lib/game-types";
 import { FormError } from "./account-ui";
 
 // Starts a game for a skill from the child's earlier uploads. No new upload is needed.
@@ -21,6 +21,15 @@ export async function startGameForSkill(
 
 export async function loadPractice(signal?: AbortSignal) {
   return api<GamePractice>("/api/games/kid/practice", { signal });
+}
+
+export async function startNextGame(signal?: AbortSignal) {
+  const run = await api<NextGame>("/api/games/kid/next", {
+    method: "POST",
+    body: { idempotencyKey: crypto.randomUUID() },
+    signal,
+  });
+  return "ready" in run ? null : run.id;
 }
 
 // The row of games on the child's home screen. It says which game, never how a skill is going.
