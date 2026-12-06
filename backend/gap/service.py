@@ -8,6 +8,7 @@ from backend.accounts.security import AccountError, kid_view
 from .config import CONFIG
 from .reducer import initial_state, reduce_state, strong_play
 from .areas import area_for
+from .catalog import grade_labels
 
 
 def uid():
@@ -171,7 +172,12 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
         profile = kid_view(security.owned_kid(conn, account_id, kid_id))
         # This GET is read-only. Calculate from homework, not stale legacy quiz
         # states, and never prepare assignments or invoke a model while reading.
-        rows = conn.execute("SELECT s.* FROM catalog_subskills s WHERE (s.active=1 AND s.grade=?) OR EXISTS(SELECT 1 FROM learning_evidence e WHERE e.kid_id=? AND e.subskill_id=s.id AND e.source='homework') ORDER BY s.subject,s.skill_id,s.subskill_order", (profile.grade, kid_id)).fetchall()
+        # The child's own grade, and in high school its usual course and reading band, plus every skill their homework touched.
+        math, ela = grade_labels('Math', profile.grade), grade_labels('Reading/ELA', profile.grade)
+        rows = conn.execute(f"""SELECT s.* FROM catalog_subskills s WHERE (s.active=1 AND ((s.subject='Math' AND s.grade IN ({','.join('?' for _ in math)}))
+            OR (s.subject='Reading/ELA' AND s.grade IN ({','.join('?' for _ in ela)}))))
+            OR EXISTS(SELECT 1 FROM learning_evidence e WHERE e.kid_id=? AND e.subskill_id=s.id AND e.source='homework') ORDER BY s.subject,s.skill_id,s.subskill_order""",
+            (*math, *ela, kid_id)).fetchall()
         skills = []
         plays = _strong_plays(conn, kid_id)
         for row in rows:

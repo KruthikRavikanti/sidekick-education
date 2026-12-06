@@ -15,10 +15,38 @@ from .items import canonical_json, compile_item, digest, ready_items, save_item
 
 DEFAULT_CATALOG = ROOT / "data" / "sidekick_skill_map_v2.json"
 GRADE_ORDER = {"K": 0, **{str(i): i for i in range(1, 9)}}
-# These labels remain separate courses/bands, never inserted into K–8 windows.
+# High school is filed by course (math) or band (reading), each at the grade where it usually starts.
 MATH_COURSE_ORDER = {"Algebra 1": 9, "Geometry": 10, "Algebra 2": 11, "Precalculus / advanced (+)": 12}
 ELA_BAND_ORDER = {"9-10": 9, "11-12": 11}
 VALID_GRADES = set(GRADE_ORDER) | set(MATH_COURSE_ORDER) | set(ELA_BAND_ORDER)
+# A child's own grade, as a profile stores it: kindergarten through grade 12.
+KID_GRADES = ("K", *map(str, range(1, 13)))
+# The course or band that stands for each high school grade when a child's own grade is what matters
+# (the parent dashboard, the next game). A child's homework can still point at any course.
+MATH_COURSE_FOR_GRADE = {9: "Algebra 1", 10: "Geometry", 11: "Algebra 2", 12: "Precalculus / advanced (+)"}
+ELA_BAND_FOR_GRADE = {9: "9-10", 10: "9-10", 11: "11-12", 12: "11-12"}
+
+
+def kid_rank(grade) -> int | None:
+    """K is 0 and grades 1 to 12 are themselves. None for anything that is not a child's grade."""
+    grade = str(grade or "")
+    return KID_GRADES.index(grade) if grade in KID_GRADES else None
+
+
+def labels_up_to(subject: str, rank: int) -> list[str]:
+    """A subject's catalog grade labels at or below a rank, lowest first: K to 8, then courses or bands by where they start."""
+    order = GRADE_ORDER | (MATH_COURSE_ORDER if subject == "Math" else ELA_BAND_ORDER)
+    return sorted((label for label, place in order.items() if place <= rank), key=lambda label: order[label])
+
+
+def grade_labels(subject: str, grade) -> list[str]:
+    """The catalog labels for a child's own grade: the grade itself through 8, then its usual course or band."""
+    rank = kid_rank(grade)
+    if rank is None:
+        return []
+    if rank <= 8:
+        return [str(grade)]
+    return [(MATH_COURSE_FOR_GRADE if subject == "Math" else ELA_BAND_FOR_GRADE)[rank]]
 
 
 def normalize_subject(subject: str) -> str | None:
@@ -263,24 +291,29 @@ def _candidate(row, data):
     return {**data, "id": row["id"], "subskill_order": row["subskill_order"], "revision": row["revision"], "content_hash": row["content_hash"]}
 
 
-def skill_menu(security, subject: str) -> list[dict]:
-    """Every K-8 skill for a subject with its subskills: what a whole worksheet is matched against.
+def skill_menu(security, subject: str, grade=None) -> list[dict]:
+    """Every skill a worksheet for this child could practice, with its subskills: what a whole page is matched against.
 
-    Grouped by skill, about 230 skills and 600 subskills for math, so a page is judged by what its problems
-    ask for rather than by the words they share with a skill. The subskill names matter: a proportion like
-    3/4 = x/20 is "find missing values in equivalent ratios", which a skill name alone does not say.
+    Every child gets kindergarten through grade 8. High school courses or bands join once they start within
+    KEYWORD_GRADES_AHEAD of the child's grade, as homework often runs ahead: Algebra 1 from grade 7, everything
+    from grade 10. Grouped by skill, K-8 math is about 240 skills and 600 subskills, so a page is judged by what
+    its problems ask for rather than by the words they share with a skill. The subskill names matter: a
+    proportion like 3/4 = x/20 is "find missing values in equivalent ratios", which a skill name alone does not say.
     """
     subject = normalize_subject(subject)
     if not subject:
         return []
+    rank = kid_rank(grade)
+    labels = labels_up_to(subject, max(8, rank + KEYWORD_GRADES_AHEAD if rank is not None else 8))
+    order = {label: place for place, label in enumerate(labels)}
     conn = security.db.connect()
     try:
-        rows = conn.execute(f"SELECT id,skill_id,grade,subskill_order,raw_json FROM catalog_subskills WHERE active=1 AND subject=? AND grade IN ({','.join('?' for _ in GRADE_ORDER)})",
-                            (subject, *GRADE_ORDER)).fetchall()
+        rows = conn.execute(f"SELECT id,skill_id,grade,subskill_order,raw_json FROM catalog_subskills WHERE active=1 AND subject=? AND grade IN ({','.join('?' for _ in labels)})",
+                            (subject, *labels)).fetchall()
     finally:
         conn.close()
     menu = {}
-    for row in sorted(rows, key=lambda row: (GRADE_ORDER[row["grade"]], row["skill_id"], row["subskill_order"], row["id"])):
+    for row in sorted(rows, key=lambda row: (order[row["grade"]], row["skill_id"], row["subskill_order"], row["id"])):
         data = json.loads(row["raw_json"])
         entry = menu.setdefault(row["skill_id"], {"skill_id": row["skill_id"], "grade": row["grade"], "skill": str(data.get("skill") or "")[:80], "subskills": []})
         entry["subskills"].append({"id": row["id"], "name": str(data.get("subskill") or "")[:100]})
@@ -307,10 +340,13 @@ def subskills_of(security, subject: str, ids: list[str], limit: int = 10) -> lis
 
 def search_candidates(security, subject: str, grade: str, text: str, limit: int = 10) -> list[dict]:
     subject = normalize_subject(subject)
-    if not subject or grade not in GRADE_ORDER:
+    rank = kid_rank(grade)
+    if not subject or rank is None:
         return []
-    # Homework often runs ahead of the profile's grade, so look two grades up.
-    grades = [label for label, rank in GRADE_ORDER.items() if rank <= GRADE_ORDER[grade] + KEYWORD_GRADES_AHEAD]
+    # Homework often runs ahead of the profile's grade, so look two grades up. A high school course or band counts
+    # once it starts within those two grades: Algebra 1 for a 7th grader, Algebra 2 for a 9th grader.
+    grades = labels_up_to(subject, rank + KEYWORD_GRADES_AHEAD)
+    place = GRADE_ORDER | (MATH_COURSE_ORDER if subject == "Math" else ELA_BAND_ORDER)
     query = _search_text(text)
     tokens = _search_terms(text)
     if not tokens:
@@ -342,7 +378,8 @@ def search_candidates(security, subject: str, grade: str, text: str, limit: int 
             weight = .2 if token.replace(".", "").isdigit() else 2.0 if token in "+*/=<>-" else 1.5 if "/" in token else 1.0
             inverse_frequency = math.log(1 + len(documents) / (1 + document_frequency[token]))
             score += weight * inverse_frequency * (1 + math.log(min(words[token], 3)))
-        score += .1 / (1 + abs(GRADE_ORDER[data["grade"]] - GRADE_ORDER[grade]))
+        # A small nudge toward the child's own grade. A high school course counts from the grade it starts in.
+        score += .1 / (1 + abs(place[data["grade"]] - rank))
         ranked.append((score, row["id"], _candidate(row, data)))
     ranked.sort(key=lambda value: (-value[0], value[1]))
     return [value[2] for value in ranked[:max(0, min(limit, 10))]]

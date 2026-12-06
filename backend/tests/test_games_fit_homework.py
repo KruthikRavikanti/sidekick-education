@@ -88,11 +88,42 @@ def test_skill_menu_lists_each_k8_skill_once_with_its_subskills(security_context
     menu = skill_menu(security_context, 'math')
     ids = [item['skill_id'] for item in menu]
     assert len(ids) == len(set(ids)) and {'6.RP.A.3', '7.RP.A.2', 'K.CC.A.1'} <= set(ids)
-    assert all(item['grade'] in {'K', *map(str, range(1, 9))} for item in menu)   # high-school courses stay out
+    assert all(item['grade'] in {'K', *map(str, range(1, 9))} for item in menu)   # without a grade, K-8 as before
     ratio = next(item for item in menu if item['skill_id'] == '6.RP.A.3')
     assert ratio['subskills'][0] == {'id': '6.RP.A.3-1', 'name': 'Make tables of equivalent ratios and find missing values'}
     # The page step sees the menu as one line per skill; it must stay small enough to send once per upload.
-    assert sum(len(item['skill']) + sum(len(sub['id']) + len(sub['name']) + 2 for sub in item['subskills']) for item in menu) < 60_000
+    size = lambda menu: sum(len(item['skill']) + sum(len(sub['id']) + len(sub['name']) + 2 for sub in item['subskills']) for item in menu)  # noqa: E731
+    assert size(menu) < 60_000
+
+
+def test_older_children_also_see_the_high_school_courses_their_homework_could_reach(security_context):
+    seed_catalog(security_context.db)
+    grades = lambda subject, grade: {item['grade'] for item in skill_menu(security_context, subject, grade)}  # noqa: E731
+    k8 = {'K', *map(str, range(1, 9))}
+    assert grades('math', '5') == k8 and grades('math', '6') == k8          # younger children keep the full K-8 menu
+    assert grades('math', '7') == k8 | {'Algebra 1'}                          # courses join two grades before they start
+    assert grades('math', '9') == k8 | {'Algebra 1', 'Geometry', 'Algebra 2'}
+    assert grades('math', '10') == k8 | {'Algebra 1', 'Geometry', 'Algebra 2', 'Precalculus / advanced (+)'}
+    assert grades('ela', '9') == k8 | {'9-10', '11-12'}
+    whole = skill_menu(security_context, 'math', '12')
+    assert [item['grade'] for item in whole][-1] == 'Precalculus / advanced (+)'   # lowest grades first, courses after grade 8
+    assert sum(len(item['skill']) + sum(len(sub['id']) + len(sub['name']) + 2 for sub in item['subskills']) for item in whole) < 80_000
+    assert vision.grade_tag('6') == 'grade 6' and vision.grade_tag('K') == 'grade K'
+    assert vision.grade_tag('9-10') == 'grades 9-10' and vision.grade_tag('Algebra 1') == 'Algebra 1'
+
+
+def test_the_page_step_is_given_the_childs_grade(homework_context):
+    security, kid_id, active = homework_context
+    with security.db.transaction() as conn:
+        conn.execute("UPDATE kid_profiles SET grade='10' WHERE id=?", (kid_id,))
+    adapter = TopicAdapter(['6.RP.A.3-1'])
+
+    async def extractor(_):
+        return proportion_page()
+
+    asyncio.run(persist_ingest(security, kid_id, image_bytes(), 'image/png', extractor=extractor, adapter=adapter, expected_session=active, idempotency_key='topic-grade-10'))
+    menu = next(item for item in adapter.payloads if 'menu' in item)['menu']
+    assert {'Geometry', 'Precalculus / advanced (+)'} <= {item['grade'] for item in menu}
 
 
 def test_subskills_follow_the_given_order_and_skill_ids_expand(security_context):

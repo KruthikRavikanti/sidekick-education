@@ -21,6 +21,30 @@ AREAS = {
     'Reading: Literature': 'Reading stories',
     'Reading: Informational Text': 'Reading for information',
     'Reading: Foundational Skills': 'Reading foundations',
+    # High school math is filed under narrower domains. Parents see a few plain areas per course instead:
+    # Algebra 1 has 4, Geometry 3, Algebra 2 6 and Precalculus 7.
+    'The Real Number System': 'Number system',
+    'Quantities': 'Number system',
+    'Complex Numbers': 'Complex numbers',
+    'Vectors & Matrices': 'Vectors and matrices',
+    'Seeing Structure in Expressions': 'Expressions and equations',
+    'Polynomials & Rational Expressions': 'Expressions and equations',
+    'Creating Equations': 'Expressions and equations',
+    'Reasoning with Equations & Inequalities': 'Expressions and equations',
+    'Interpreting Functions': 'Functions',
+    'Building Functions': 'Functions',
+    'Linear, Quadratic & Exponential Models': 'Functions',
+    'Trigonometric Functions': 'Trigonometry',
+    'Similarity, Right Triangles & Trigonometry': 'Similarity and trigonometry',
+    'Congruence': 'Geometry',
+    'Circles': 'Geometry',
+    'Expressing Geometric Properties with Equations': 'Geometry',
+    'Geometric Measurement & Dimension': 'Geometry',
+    'Modeling with Geometry': 'Geometry',
+    'Interpreting Categorical & Quantitative Data': 'Statistics',
+    'Making Inferences & Justifying Conclusions': 'Statistics',
+    'Conditional Probability & Rules of Probability': 'Probability',
+    'Using Probability to Make Decisions': 'Probability',
 }
 
 # A few Georgia-only skills carry no Common Core domain. Their code names the strand.

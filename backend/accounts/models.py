@@ -3,7 +3,8 @@ import re
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-Grade = Literal['K', '1', '2', '3', '4', '5']
+# A child's school grade, kindergarten through grade 12.
+Grade = Literal['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 Avatar = Literal['fox', 'owl', 'bear', 'bunny', 'cat', 'panda']
 
 

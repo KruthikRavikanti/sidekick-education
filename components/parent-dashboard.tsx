@@ -12,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import { api, errorMessage } from "@/lib/account-api";
+import { GRADES } from "@/lib/account-types";
 import type {
   AvatarKey,
   DashboardData,
@@ -92,7 +93,7 @@ function ChildEditor({
         value={grade}
         onChange={(e) => setGrade(e.target.value as Grade)}
       >
-        {["K", "1", "2", "3", "4", "5"].map((value) => (
+        {GRADES.map((value) => (
           <option key={value} value={value}>
             {value === "K" ? "Kindergarten" : `Grade ${value}`}
           </option>

@@ -269,7 +269,7 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
         with security.db.transaction() as connection:
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             problems=[dict(item) for item in connection.execute("SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order",(upload_id,kid_id))]
-        topics = await decide_topics(security,kid_id,upload_id,lease,extraction,[page["worksheet"]["subject"] for page in pages],adapter,private_values,expected_session)
+        topics = await decide_topics(security,kid_id,upload_id,lease,extraction,[page["worksheet"]["subject"] for page in pages],adapter,private_values,expected_session,grade)
         for problem in problems:
             page = pages[problem["page_number"]-1]
             subject = page["worksheet"]["subject"]
@@ -331,7 +331,7 @@ def topic_payload(extraction,private_values):
     return redact(page,private_values),redact(questions,private_values)
 
 
-async def decide_topics(security,kid_id,upload_id,lease,extraction,subjects,adapter,private_values,expected_session):
+async def decide_topics(security,kid_id,upload_id,lease,extraction,subjects,adapter,private_values,expected_session,grade=None):
     """Once per upload: the skills each subject on the page practices. Saved so a resumed upload does not ask again."""
     from .catalog import skill_menu
     with security.db.transaction() as connection:
@@ -343,7 +343,7 @@ async def decide_topics(security,kid_id,upload_id,lease,extraction,subjects,adap
     if hasattr(adapter,"identify_skills"):
         page,questions=topic_payload(extraction,private_values)
         for subject in sorted(set(subjects) & {"math","ela"}):
-            menu=skill_menu(security,subject)
+            menu=skill_menu(security,subject,grade)
             if not menu or not questions:
                 continue
             try:
