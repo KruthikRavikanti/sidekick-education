@@ -197,3 +197,20 @@ Source bundles, images, deployment templates, a GitHub branch, and a successful 
 run do not establish that a staging website has been deployed. Record the exact
 host, commit, image IDs, migration versions, tested HTTPS URL and backup snapshot
 in the release record when a real environment is brought online.
+
+## Railway (private pilot)
+
+A Railway project can run the same images without Caddy: Railway terminates TLS.
+
+- `api` service: `Dockerfile.api`, a volume mounted at `/var/lib/sidekick`,
+  `RAILWAY_RUN_UID=0` (Railway volumes are root-owned), no public domain. Volumes
+  are not mounted during pre-deploy commands, so migrations run in the start command:
+  `sh -c "python -m backend.accounts migrate && python -m backend.gap seed-catalog && exec python -m uvicorn backend.main:app --host :: --port 8000 --proxy-headers --forwarded-allow-ips '*' --no-access-log"`.
+  `--host ::` lets Railway's private network reach it.
+- `web` service: `Dockerfile.web`, public domain on port 3000, and
+  `BACKEND_URL=http://api.railway.internal:8000` (used at build and at runtime).
+- One API replica only (SQLite). Set `SIDEKICK_PROCESSING_MODE=inline` so the API
+  processes uploads itself; a separate worker cannot share the API's volume.
+- Use the staging template's values with the Railway web domain in `APP_PUBLIC_URL`,
+  `FRONTEND_ORIGIN`, `TRUSTED_ORIGINS` and `GOOGLE_REDIRECT_URI`. Keep
+  `SIDEKICK_GAMES_REQUIRE_APPROVAL=true` and use synthetic family data only.
