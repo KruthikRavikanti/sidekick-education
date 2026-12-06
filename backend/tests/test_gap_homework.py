@@ -560,3 +560,41 @@ def test_private_storage_cannot_be_configured_inside_tracked_source(security_con
     with pytest.raises(ExtractionError,match='configuration_error'):
         private_root(security_context)
     assert not (ROOT/'data'/'private-worksheets').exists()
+
+
+class UnreadableReplies(FakeAdapter):
+    """Sends back a reply that cannot be read for the first `bad[task]` calls of each task."""
+    def __init__(self,bad,**kwargs):
+        super().__init__(**kwargs)
+        self.bad=bad
+    def call(self,task,payload):
+        super().call(task,payload)
+        if self.calls[task] <= self.bad.get(task,0):
+            raise ExtractionError("invalid_extraction","The reading was incomplete. Please retry or take a clearer photo.")
+
+
+def mapped_skills(security,upload_id):
+    with security.db.transaction() as conn:
+        return [json.loads(row['mapping_json'])['subskill_id'] for row in conn.execute('SELECT mapping_json FROM homework_problems WHERE upload_id=? ORDER BY problem_order',(upload_id,))]
+
+
+def test_an_unreadable_reply_is_asked_for_again_and_a_second_one_only_makes_that_problem_abstain(homework_context):
+    security=homework_context[0]
+    # One unreadable reply: asked again, and the page finishes as if nothing happened.
+    once=UnreadableReplies({'map':1})
+    result=ingest(homework_context,once,key='unreadable-once')
+    assert result['state'] == 'completed' and once.calls['map'] == 2 and once.calls['signature'] == 1
+    assert mapped_skills(security,result['id'])[0] is not None
+    # Two in a row: that problem abstains and the rest of the page still finishes. No pattern check without a skill.
+    twice=UnreadableReplies({'map':2})
+    result=ingest(homework_context,twice,data=image_bytes('another page'),key='unreadable-twice')
+    assert result['state'] == 'completed' and twice.calls['map'] == 2 and 'signature' not in twice.calls
+    assert mapped_skills(security,result['id']) == [None]
+    # The pattern check gets the same treatment.
+    checks=UnreadableReplies({'signature':2})
+    assert ingest(homework_context,checks,data=image_bytes('a third page'),key='unreadable-check')['state'] == 'completed' and checks.calls['signature'] == 2
+
+
+def test_an_outage_still_pauses_the_upload_without_asking_again(homework_context):
+    adapter=FakeAdapter(fail_task='map')
+    assert ingest(homework_context,adapter,key='outage')['state'] == 'failed' and adapter.calls['map'] == 1

@@ -375,6 +375,23 @@ def readable_response(problem,context):
     return not any(item.get("content",{}).get("uncertain") for item in context)
 
 
+DECISION_TRIES = 2
+
+
+async def _decide(call, abstain):
+    """One model decision about one problem. A reply that cannot be read is asked for again, and if it still cannot
+    be read, this problem abstains instead of pausing the whole upload: about one reply in two hundred came back
+    unreadable in live checks, enough to stop one page in twenty-five. Timeouts and outages still pause the upload,
+    so it can be retried as a whole once the provider answers."""
+    for _ in range(DECISION_TRIES):
+        try:
+            return await call()
+        except ExtractionError as error:
+            if error.code != "invalid_extraction":
+                raise
+    return abstain
+
+
 async def grade_content(problem,context,subject,adapter):
     if not readable_response(problem,context):
         return ungraded("The response is blank, unreadable, uncertain, or incomplete.")
@@ -383,14 +400,17 @@ async def grade_content(problem,context,subject,adapter):
     if subject == "ela":
         if not language_task_supported(problem,context):
             return ungraded("A required passage is missing or this task requires adult judgment.")
-        result=await adapter.grade_problem(problem,context)
+        result=await _decide(lambda: adapter.grade_problem(problem,context),ungraded("The grader's reply could not be read."))
         return GradeDecision.model_validate(result.model_dump() if hasattr(result,"model_dump") else result)
     return ungraded("The worksheet subject is not supported for automatic grading.")
 
 
 async def map_content(problem,context,grade,candidates,adapter):
     from .config import CONFIG
-    mapping=await adapter.map_problem(problem,grade,candidates,context) if candidates and not problem.get("question",{}).get("uncertain") else MappingDecision(subskill_id=None,confidence=0,explanation="No supported, readable catalog candidate was available.")
+    if candidates and not problem.get("question",{}).get("uncertain"):
+        mapping=await _decide(lambda: adapter.map_problem(problem,grade,candidates,context),MappingDecision(subskill_id=None,confidence=0,explanation="The skill match reply could not be read."))
+    else:
+        mapping=MappingDecision(subskill_id=None,confidence=0,explanation="No supported, readable catalog candidate was available.")
     mapping=MappingDecision.model_validate(mapping.model_dump() if hasattr(mapping,"model_dump") else mapping)
     if mapping.subskill_id not in {item.get("subskill_id",item.get("id")) for item in candidates} or mapping.confidence < CONFIG.mapping_confidence:
         mapping=MappingDecision(subskill_id=None,confidence=mapping.confidence,explanation="The candidate mapping did not meet the routing threshold.")
@@ -399,7 +419,10 @@ async def map_content(problem,context,grade,candidates,adapter):
 
 async def signature_content(problem,context,grading,mapping,candidates,adapter):
     candidate=next((item for item in candidates if item.get("subskill_id",item.get("id")) == mapping.subskill_id),None)
-    signature=await adapter.match_signature(problem,candidate,context) if grading.correctness == "incorrect" and candidate else SignatureDecision(status="uncertain",confidence=0,explanation="No confidently mapped incorrect response was available for pattern comparison.")
+    if grading.correctness == "incorrect" and candidate:
+        signature=await _decide(lambda: adapter.match_signature(problem,candidate,context),SignatureDecision(status="uncertain",confidence=0,explanation="The pattern check reply could not be read."))
+    else:
+        signature=SignatureDecision(status="uncertain",confidence=0,explanation="No confidently mapped incorrect response was available for pattern comparison.")
     return SignatureDecision.model_validate(signature.model_dump() if hasattr(signature,"model_dump") else signature)
 
 
