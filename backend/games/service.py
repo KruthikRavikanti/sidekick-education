@@ -10,7 +10,7 @@ import secrets
 
 from backend.accounts.security import AccountError
 from backend.gap import targets
-from backend.gap.catalog import DEFAULT_CATALOG, get_subskill
+from backend.gap.catalog import DEFAULT_CATALOG, get_subskill, grade_labels
 from backend.gap.service import authorize, refresh_after_play, skill_state
 
 from backend.gap.vision import redact
@@ -315,16 +315,17 @@ def next_game(security, kid_id, body, active):
             return _start_selected(conn, security, kid_id, target, version, request_key, resume=True)
 
         profile = security.owned_kid(conn, active.account_id, kid_id)
-        grade = library.grade_number({'grade': profile['grade']})
-        if grade is not None:
+        # The child's grade, and in high school its usual course and reading band (Geometry and 9-10 in grade 10).
+        labels = {subject: grade_labels(subject, profile['grade']) for subject in ('Math', 'Reading/ELA')}
+        if any(labels.values()):
             # SQL ordering by ids would change the authored curriculum order.
             rows = json.loads(DEFAULT_CATALOG.read_text())
             for subject in ('Math', 'Reading/ELA'):
                 for row in rows:
-                    if row['subject'] != subject or library.grade_number(row) != grade:
+                    if row['subject'] != subject or str(row['grade']) not in labels[subject]:
                         continue
                     target = get_subskill(conn, row['subskill_id'])
-                    if not target or not target['active'] or target['subject'] != subject or library.grade_number(target) != grade:
+                    if not target or not target['active'] or target['subject'] != subject or str(target['grade']) not in labels[subject]:
                         continue
                     if skill_state(conn, kid_id, target['subskill_id'])['status'] == 'on_track':
                         continue

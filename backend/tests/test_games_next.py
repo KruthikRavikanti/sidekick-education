@@ -71,6 +71,23 @@ def test_without_uploads_uses_authored_grade_order_with_math_before_ela(family, 
         assert conn.execute('SELECT COUNT(*) FROM learning_evidence').fetchone()[0] == 0
 
 
+def test_a_high_schooler_gets_their_grades_usual_course_then_reading_band(parent_client, security_context, games_on):
+    from backend.gap.catalog import seed_catalog
+    seed_catalog(security_context.db)
+    child = create_child(parent_client, grade='10').json()
+    assert child['grade'] == '10'
+    select_child(parent_client, child['id'])
+    algebra = next(row['subskill_id'] for row in ROWS if row['grade'] == 'Algebra 1')
+    geometry = next(row['subskill_id'] for row in ROWS if row['grade'] == 'Geometry')
+    band = next(row['subskill_id'] for row in ROWS if row['grade'] == '9-10' and row['subject'] == 'Reading/ELA')
+    for skill in (algebra, band):
+        store_for(security_context, skill)
+    # Algebra 1 is not a 10th grader's usual course, so their reading band comes first.
+    assert picked(parent_client)['targetSkill']['id'] == band
+    store_for(security_context, geometry)
+    assert picked(parent_client)['targetSkill']['id'] == geometry   # math before reading, as for every grade
+
+
 def test_file_order_wins_within_subject_even_if_reading_rows_appear_first(family, security_context, games_on, tmp_path, monkeypatch):
     _, client = family
     for skill in (MATH[0], MATH[1], ELA[0]):

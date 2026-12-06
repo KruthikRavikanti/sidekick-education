@@ -4,6 +4,8 @@ from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+# The first line of a migration that must run with foreign keys off (see Database._migrate_without_foreign_keys).
+FOREIGN_KEYS_OFF = "-- sidekick: foreign keys off"
 
 
 class Database:
@@ -51,7 +53,7 @@ class Database:
             from .security import AccountError
             raise AccountError('database_not_ready', 'Run the one-time database migration before starting Sidekick: npm run db:migrate.', 503) from None
 
-    def migrate(self):
+    def migrate(self, directory=None):
         self.path.parent.mkdir(parents=True, exist_ok=True)
         connection = self.connect()
         try:
@@ -60,12 +62,50 @@ class Database:
             connection.execute("CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY)")
         finally:
             connection.close()
-        for migration in sorted((ROOT / "backend" / "migrations").glob("*.sql")):
+        for migration in sorted((directory or ROOT / "backend" / "migrations").glob("*.sql")):
+            text = migration.read_text()
+            if text.startswith(FOREIGN_KEYS_OFF):
+                self._migrate_without_foreign_keys(migration.name, text)
+                continue
             with self.transaction() as connection:
                 if connection.execute("SELECT 1 FROM schema_migrations WHERE version=?", (migration.name,)).fetchone():
                     continue
                 # Each migration contains plain SQL DDL, not external application input.
-                for statement in migration.read_text().split(";"):
+                for statement in text.split(";"):
                     if statement.strip():
                         connection.execute(statement)
                 connection.execute("INSERT INTO schema_migrations VALUES (?)", (migration.name,))
+
+    def _migrate_without_foreign_keys(self, name, text):
+        """Run a migration that rebuilds a table other tables point at.
+
+        SQLite cannot change a CHECK in place, so such a table is copied, dropped and renamed. With foreign keys
+        on, dropping it would first delete every row that points at it (a child's uploads, evidence and games), and
+        SQLite only lets foreign keys be switched off outside a transaction. So they are switched off for this one
+        connection, the migration refuses to run if SQLite kept them on, and it rolls back if any row is left
+        pointing at nothing that was not already.
+        """
+        connection = self.connect()
+        try:
+            connection.execute("PRAGMA foreign_keys=OFF")
+            if connection.execute("PRAGMA foreign_keys").fetchone()[0] != 0:
+                raise RuntimeError(f"{name} needs foreign keys off, and SQLite kept them on. Nothing was changed.")
+            connection.execute("BEGIN IMMEDIATE")
+            try:
+                if connection.execute("SELECT 1 FROM schema_migrations WHERE version=?", (name,)).fetchone():
+                    connection.rollback()
+                    return
+                before = len(connection.execute("PRAGMA foreign_key_check").fetchall())
+                for statement in text.split(";"):
+                    if statement.strip():
+                        connection.execute(statement)
+                after = len(connection.execute("PRAGMA foreign_key_check").fetchall())
+                if after > before:
+                    raise RuntimeError(f"{name} would leave {after - before} rows pointing at nothing. Nothing was changed.")
+                connection.execute("INSERT INTO schema_migrations VALUES (?)", (name,))
+                connection.commit()
+            except BaseException:
+                connection.rollback()
+                raise
+        finally:
+            connection.close()

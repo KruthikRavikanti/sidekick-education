@@ -5,7 +5,7 @@ from fractions import Fraction
 
 import pytest
 
-from backend.gap.catalog import DEFAULT_CATALOG, GRADE_ORDER, KEYWORD_GRADES_AHEAD, get_roots, get_subskill, search_candidates, seed_catalog, trace_roots, validate_catalog
+from backend.gap.catalog import DEFAULT_CATALOG, GRADE_ORDER, KEYWORD_GRADES_AHEAD, grade_labels, kid_rank, labels_up_to, get_roots, get_subskill, search_candidates, seed_catalog, trace_roots, validate_catalog
 from backend.gap.catalog_models import CompiledItem
 from backend.gap.items import compile_item, compile_practice_item, exact_fraction, grade_response, item_record, numeric_values, public_item, ready_items, save_generated_item, solve_numeric_question
 
@@ -102,13 +102,36 @@ def test_validation_missing_cycles_direction_and_confidence():
 
 
 def test_retrieval_is_subject_grade_bounded(security_context, tmp_path):
-    # Homework often runs ahead of the profile, so keyword search looks two grades up, never into high-school courses.
+    # Homework often runs ahead of the profile, so keyword search looks two grades up. A first grader never reaches high school.
     rows = [draft_row(), draft_row("2.TEST.1-1", grade="2"), draft_row("3.TEST.1-1", grade="3"), draft_row("4.TEST.1-1", grade="4"), draft_row("A.TEST.1-1", grade="Algebra 1"), draft_row("RL.1.TEST-1", subject="Reading/ELA")]
     seed_catalog(security_context.db, write_catalog(tmp_path, rows))
     candidates = search_candidates(security_context, "math", "1", "Add two numbers 8 + 3", limit=10)
     assert {row["id"] for row in candidates} == {"1.TEST.1-1", "2.TEST.1-1", "3.TEST.1-1"}
     assert all(len(row["revision"]) == 64 and len(row["content_hash"]) == 64 for row in candidates)
-    assert not search_candidates(security_context, "math", "Algebra 1", "Add")
+    assert not search_candidates(security_context, "math", "Algebra 1", "Add")   # a course is not a child's grade
+
+
+def test_high_school_courses_enter_the_window_once_they_start_within_two_grades(security_context, tmp_path):
+    rows = [draft_row("7.TEST.1-1", grade="7"), draft_row("8.TEST.1-1", grade="8"), draft_row("A.TEST.1-1", grade="Algebra 1"), draft_row("G.TEST.1-1", grade="Geometry"),
+            draft_row("B.TEST.1-1", grade="Algebra 2"), draft_row("P.TEST.1-1", grade="Precalculus / advanced (+)"), draft_row("RL.9.TEST-1", subject="Reading/ELA", grade="9-10")]
+    seed_catalog(security_context.db, write_catalog(tmp_path, rows))
+    found = lambda grade: {row["id"] for row in search_candidates(security_context, "math", grade, "Add two numbers 8 + 3", limit=10)}  # noqa: E731
+    assert found("6") == {"7.TEST.1-1", "8.TEST.1-1"}
+    assert found("7") == {"7.TEST.1-1", "8.TEST.1-1", "A.TEST.1-1"}                     # Algebra 1 starts in grade 9
+    assert found("9") == {"7.TEST.1-1", "8.TEST.1-1", "A.TEST.1-1", "G.TEST.1-1", "B.TEST.1-1"}
+    assert found("12") == {"7.TEST.1-1", "8.TEST.1-1", "A.TEST.1-1", "G.TEST.1-1", "B.TEST.1-1", "P.TEST.1-1"}
+    assert not search_candidates(security_context, "math", "13", "Add two numbers 8 + 3")
+
+
+def test_a_childs_grade_maps_to_catalog_labels_through_grade_12():
+    assert [kid_rank(grade) for grade in ("K", "5", "8", "9", "12")] == [0, 5, 8, 9, 12]
+    assert kid_rank("13") is None and kid_rank("Algebra 1") is None and kid_rank(None) is None
+    assert labels_up_to("Math", 9)[-2:] == ["8", "Algebra 1"] and labels_up_to("Reading/ELA", 11)[-2:] == ["9-10", "11-12"]
+    # Through grade 8 a child's grade is its own label. In high school it stands for the usual course and reading band.
+    assert grade_labels("Math", "7") == ["7"] and grade_labels("Reading/ELA", "K") == ["K"]
+    assert [grade_labels("Math", grade) for grade in ("9", "10", "11", "12")] == [["Algebra 1"], ["Geometry"], ["Algebra 2"], ["Precalculus / advanced (+)"]]
+    assert [grade_labels("Reading/ELA", grade) for grade in ("9", "10", "11", "12")] == [["9-10"], ["9-10"], ["11-12"], ["11-12"]]
+    assert grade_labels("Math", "13") == []
 
 
 def test_compilation_checks_answer_independently_and_preserves_adult_rubric():

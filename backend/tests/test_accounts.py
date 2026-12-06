@@ -215,7 +215,7 @@ def test_parent_ownership_checks_cover_dashboard_transcripts_and_crud(parent_cli
 
 
 def test_profile_validation_edit_and_six_profile_limit(parent_client):
-    for values in [dict(name="", grade="3", avatar="fox"), dict(name="Alex", grade="6", avatar="fox"), dict(name="Alex", grade="K", avatar="url:https://example.com")]:
+    for values in [dict(name="", grade="3", avatar="fox"), dict(name="Alex", grade="13", avatar="fox"), dict(name="Alex", grade="PK", avatar="fox"), dict(name="Alex", grade="Algebra 1", avatar="fox"), dict(name="Alex", grade="K", avatar="url:https://example.com")]:
         response = create_child(parent_client, **values)
         assert response.status_code in (400, 422), response.text
     profiles = [child(parent_client, name=f"Kid {number}") for number in range(6)]

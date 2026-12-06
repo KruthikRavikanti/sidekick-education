@@ -31,6 +31,14 @@ PAGE_PREFERENCE = (" Candidates with page_skill true were chosen by reading the 
                    " question. When one of them fits this question, prefer it over a candidate that only shares surface features"
                    " such as numbers or a fraction bar. Choose another candidate only when it clearly fits better.")
 
+def grade_tag(label):
+    """How the page step sees a catalog grade: "grade 6", "grades 9-10" for a reading band, or a course name such as "Algebra 1"."""
+    label = str(label)
+    if label == "K" or label.isdigit():
+        return f"grade {label}"
+    return f"grades {label}" if label[:1].isdigit() else label
+
+
 # A fraction bar is not a division sign. Without this, a page of proportions gets matched to division facts like ? / 3 = 5.
 # It only rules that out and names no skill: an example such as 2/3 = ?/12 is a catalog sample question, and naming it
 # pulled a whole page of decimal proportions to grade 4 equivalent fractions.
@@ -133,7 +141,7 @@ class VisionAdapter:
     async def identify_skills(self, worksheet: dict, problems: list[str], menu: list[dict]) -> TopicDecision:
         """Name the subskills the page practices, judged from the whole page at once."""
         allowed = {sub["id"] for item in menu for sub in item["subskills"]} | {item["skill_id"] for item in menu}
-        lines = [f"{item['skill_id']} [grade {item['grade']}] {item['skill']}: " + "; ".join(f"{sub['id']} {sub['name']}" for sub in item["subskills"]) for item in menu]
+        lines = [f"{item['skill_id']} [{grade_tag(item['grade'])}] {item['skill']}: " + "; ".join(f"{sub['id']} {sub['name']}" for sub in item["subskills"]) for item in menu]
         result = await self._call(TopicDecision, "identify_skills", TOPIC_INSTRUCTION, {"worksheet": worksheet, "problems": problems[:30], "skills": lines})
         picked = list(dict.fromkeys(value for value in result.subskill_ids if value in allowed))[:TOPIC_LIMIT]
         return TopicDecision(subskill_ids=picked, explanation=result.explanation[:800])

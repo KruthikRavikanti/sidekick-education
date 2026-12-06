@@ -69,7 +69,8 @@ test("parent signs up, sets a PIN, adds two children, and explores real learning
     .click();
   await expect(page.getByText("Parent mode", { exact: true })).toBeVisible();
   await addChild(page, "Alex", "3", "Fox");
-  await addChild(page, "Maya", "1", "Owl");
+  // Profiles reach high school.
+  await addChild(page, "Maya", "11", "Owl");
   // The skill map is the first page of the portal. Each child has a button in the side panel.
   await page.getByRole("button", { name: "Skill map", exact: true }).click();
   const children = page.getByRole("group", { name: "Children" });
@@ -124,6 +125,7 @@ test("parent signs up, sets a PIN, adds two children, and explores real learning
   await expect(
     page.getByRole("heading", { name: "Maya’s work.", level: 1 }),
   ).toBeVisible();
+  await expect(page.getByText("Maya · Grade 11", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Games", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Maya’s games.", level: 1 }),
