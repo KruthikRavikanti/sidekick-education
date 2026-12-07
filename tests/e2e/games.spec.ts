@@ -34,6 +34,8 @@ async function uploadWork(page: Page, pageName: string) {
   const response = await extracted;
   expect(response.status()).toBe(200);
   await expect(page.getByRole("heading", { name: "Nice work, Alex.", exact: true })).toBeVisible();
+  // Both game pages hold one problem, and one is never "1 PROBLEMS".
+  await expect(page.getByText("1 PROBLEM READ", { exact: true })).toBeVisible();
   const uploadId = response.headers()["x-sidekick-upload-id"];
   expect(uploadId).toBeTruthy();
   return uploadId;

@@ -370,7 +370,9 @@ function KidResults({
     <div className="results results-kid">
       <section className="results-intro kid-results-hero" aria-labelledby="results-title">
         <div>
-          <p className="eyebrow">{result.problems.length} PROBLEMS READ</p>
+          <p className="eyebrow">
+            {result.problems.length} {result.problems.length === 1 ? "PROBLEM" : "PROBLEMS"} READ
+          </p>
           <h1 id="results-title" tabIndex={-1}>
             {firstName?.trim() ? `Nice work, ${firstName.trim()}.` : "Nice work!"}
           </h1>
@@ -453,7 +455,7 @@ export function ExtractionResults({
   checks,
   checking = false,
   compact = false,
-  resetLabel = compact ? "Read more work" : "Upload more homework",
+  resetLabel = compact ? "Read more work" : "Upload more work",
   firstName,
   heroLine,
 }: {

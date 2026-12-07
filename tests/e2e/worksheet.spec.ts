@@ -277,7 +277,7 @@ test("fractions results let the child browse mistakes, steps, blanks, uncertaint
     fullPage: true,
   });
 
-  await page.getByRole("button", { name: "Upload more homework" }).click();
+  await page.getByRole("button", { name: "Upload more work" }).click();
   await expect(
     page.getByRole("heading", { name: "Upload any of your homework", exact: true }),
   ).toBeFocused();
@@ -379,7 +379,7 @@ for (const state of ["building", "in_review", "build_failed"] as const) {
     )).toBeVisible();
     await page.getByRole("button", { name: "Problem 2, Blank", exact: true }).click();
     await expect(page.locator(".problem-detail").getByRole("heading", { name: "Problem 2", exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Upload more homework", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Upload more work", exact: true })).toBeVisible();
     await assertNoHorizontalOverflow(page);
   });
 }
