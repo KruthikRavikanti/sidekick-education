@@ -64,6 +64,11 @@ class NextRequest(Strict):
     idempotencyKey: str = Field(min_length=8, max_length=64, pattern=r'^[A-Za-z0-9_-]+$')
 
 
+class StarterRequest(UploadRef):
+    """Start the server-selected welcome game for one owned, already read upload."""
+    idempotencyKey: str = Field(min_length=8, max_length=64, pattern=r'^[A-Za-z0-9_-]+$')
+
+
 class RoundResult(Strict):
     id: str = Field(max_length=40)
     phase: Literal['guided', 'solo']

@@ -51,24 +51,35 @@ async def upload(request,kid_id=None,background=None):
         def extractor(_png):
             return extract_fixture(data)
     adapter = getattr(request.app.state,"gap_adapter",None)
+    game_options = dict(game_adapter=getattr(request.app.state, 'game_adapter', None), game_robot=getattr(request.app.state, 'game_robot', None))
     durable = processing_mode(security) == 'worker'
     result = await persist_ingest(security,kid_id,data,file.content_type,extractor=extractor,expected_session=session,adapter=adapter,source=source,idempotency_key=request.headers.get("Idempotency-Key"),defer_processing=durable or background is not None)
     if durable and result["state"] != "completed":
         enqueue_upload(security, kid_id, result['id'], expected_session=session)
     elif background is not None and result["state"] != "completed":
-        background.add_task(background_resume,security,kid_id,result["id"],extractor=extractor,expected_session=session,adapter=adapter)
+        background.add_task(background_resume,security,kid_id,result["id"],extractor=extractor,expected_session=session,adapter=adapter,**game_options)
+    elif result['state'] == 'completed':
+        from backend.games.after_upload import after_upload
+        if background is not None:
+            background.add_task(after_upload, security, kid_id, result['id'], session,
+                                adapter=game_options['game_adapter'], robot=game_options['game_robot'])
+        else:
+            await after_upload(security, kid_id, result['id'], session,
+                               adapter=game_options['game_adapter'], robot=game_options['game_robot'])
     if session.mode != "parent":
         result.pop("problems",None)
     return result
 
 
-async def background_resume(security,kid_id,upload_id,*,extractor,expected_session,adapter=None):
+async def background_resume(security,kid_id,upload_id,*,extractor,expected_session,adapter=None,game_adapter=None,game_robot=None):
     """A restart leaves resumable checkpoints; failures never emit private payloads."""
     try:
         await resume_upload(security,kid_id,upload_id,extractor=extractor,expected_session=expected_session,adapter=adapter)
     except Exception:
         # resume_upload has already persisted the safe failure code (when authorized).
         return
+    from backend.games.after_upload import after_upload
+    await after_upload(security, kid_id, upload_id, expected_session, adapter=game_adapter, robot=game_robot)
 
 
 @router.post('/kid/uploads')
@@ -141,12 +152,20 @@ async def retry(request,upload_id,kid_id=None,background=None):
         def extractor(_png):
             return extract_fixture(data)
     adapter=getattr(request.app.state,"gap_adapter",None)
+    game_options = dict(game_adapter=getattr(request.app.state, 'game_adapter', None), game_robot=getattr(request.app.state, 'game_robot', None))
     if background is not None:
         result=upload_view(security,kid_id,upload_id,expected_session=session,include_analysis=session.mode == "parent")
         if result["state"] != "completed":
-            background.add_task(background_resume,security,kid_id,upload_id,extractor=extractor,expected_session=session,adapter=adapter)
+            background.add_task(background_resume,security,kid_id,upload_id,extractor=extractor,expected_session=session,adapter=adapter,**game_options)
+        else:
+            from backend.games.after_upload import after_upload
+            background.add_task(after_upload, security, kid_id, upload_id, session,
+                                adapter=game_options['game_adapter'], robot=game_options['game_robot'])
     else:
         result=await resume_upload(security,kid_id,upload_id,extractor=extractor,expected_session=session,adapter=adapter)
+        from backend.games.after_upload import after_upload
+        await after_upload(security, kid_id, upload_id, session,
+                           adapter=game_options['game_adapter'], robot=game_options['game_robot'])
     if session.mode != "parent":
         result.pop("problems",None)
     return result

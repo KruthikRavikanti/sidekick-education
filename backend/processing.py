@@ -254,6 +254,9 @@ async def _run_upload(security, job, extractor=None, adapter=None):
                                  adapter=adapter, expected_session=scoped.authority)
     if result['state'] == 'failed':
         return result.get('error', {}).get('code') or 'processing_failed'
+    if result['state'] == 'completed':
+        from backend.games.after_upload import after_upload
+        await after_upload(scoped, job['kid_id'], job['upload_id'], scoped.authority, durable=True)
     return None
 
 

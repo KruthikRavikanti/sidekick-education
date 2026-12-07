@@ -32,6 +32,62 @@ def game_view(version):
     return dict(id=version['id'], title=version['title'], premise=version['premise'], emoji=version['emoji'])
 
 
+def _starter_upload(conn, security, kid_id, upload_id, active):
+    authorize(security, conn, kid_id, active, 'kid')
+    upload = conn.execute('SELECT extraction_json,stage FROM homework_uploads WHERE id=? AND kid_id=?', (upload_id, kid_id)).fetchone()
+    if not upload or upload['stage'] == 'deleting':
+        raise AccountError('not_found', 'That student work was not found.', 404)
+    return upload
+
+
+def starter(security, kid_id, upload_id, active):
+    """An explicitly separate fraction game, available before skill analysis finishes."""
+    settings = GameSettings.from_env()
+    view = dict(enabled=settings.enabled and settings.premade, state='none', reason='starter_unavailable',
+                targetSkill=None, game=None, canRequest=False, runId=None,
+                approval=settings.require_approval, forHomework=False)
+    with security.db.transaction() as conn:
+        upload = _starter_upload(conn, security, kid_id, upload_id, active)
+        if not view['enabled']:
+            return {**view, 'state': 'off'}
+        if not upload['extraction_json']:
+            return {**view, 'reason': 'upload_pending'}
+        version = library.starter_playable(conn, settings.require_approval, settings.premade)
+        target = get_subskill(conn, version['subskill_id']) if version else None
+        if not target or not target['active']:
+            return view
+        run = conn.execute("""SELECT id FROM game_runs WHERE kid_id=? AND upload_id=?
+            AND game_version_id=? AND status='in_progress' ORDER BY started_at DESC LIMIT 1""",
+                           (kid_id, upload_id, version['id'])).fetchone()
+        return {**view, 'state': 'ready', 'reason': None, 'targetSkill': skill_view(target),
+                'game': game_view(version), 'runId': run['id'] if run else None}
+
+
+def start_starter(security, kid_id, body, active):
+    settings = GameSettings.from_env()
+    # Public keys cannot contain ':', so a starter retry cannot collide with
+    # ordinary upload, practice, or next-game request keys.
+    request_key = 'starter:' + body.idempotencyKey
+    with security.db.transaction() as conn:
+        upload = _starter_upload(conn, security, kid_id, body.uploadId, active)
+        version = library.starter_playable(conn, settings.require_approval, settings.premade) if settings.enabled else None
+        target = get_subskill(conn, version['subskill_id']) if version else None
+        if not upload['extraction_json'] or not target or not target['active']:
+            raise AccountError('no_game_ready', 'This game is not ready to play yet.', 409)
+        earlier = conn.execute('''SELECT r.* FROM game_start_requests q JOIN game_runs r ON r.id=q.run_id
+            WHERE q.kid_id=? AND q.request_key=? AND r.kid_id=?''', (kid_id, request_key, kid_id)).fetchone()
+        if earlier:
+            if earlier['upload_id'] != body.uploadId or earlier['game_version_id'] != version['id']:
+                raise AccountError('idempotency_conflict', 'That request key belongs to a different game.', 409)
+            return _run_view(conn, earlier)
+        unfinished = conn.execute("""SELECT * FROM game_runs WHERE kid_id=? AND upload_id=? AND game_version_id=?
+            AND status='in_progress' ORDER BY started_at DESC LIMIT 1""", (kid_id, body.uploadId, version['id'])).fetchone()
+        if unfinished:
+            conn.execute('INSERT INTO game_start_requests VALUES (?,?,?,?)', (kid_id, request_key, unfinished['id'], security.clock.now()))
+            return _run_view(conn, unfinished)
+        return _start_selected(conn, security, kid_id, target, version, request_key, upload_id=body.uploadId)
+
+
 def _new_every_upload(settings):
     """Homework games: every upload gets a game written for its own questions. It needs a model that can write one."""
     return settings.new_every_upload and settings.autogenerate and model_configured()

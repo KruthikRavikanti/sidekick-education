@@ -190,7 +190,7 @@ test("fractions results let the child browse mistakes, steps, blanks, uncertaint
   ).toBeVisible();
   await expect(page.locator("#results-title")).toBeFocused();
   await expect(page.getByText("4 PROBLEMS READ", { exact: true })).toBeVisible();
-  await expect(page.getByText("Here's your page, problem by problem.", { exact: true })).toBeVisible();
+  await expect(page.locator(".kid-results-hero").getByText("Sidekick is making a game from your work. While you wait, peek at your page below.", { exact: true })).toBeVisible();
   await expect(
     page.getByText("Math · Grade 4", { exact: true }),
   ).toBeVisible();
