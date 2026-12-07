@@ -158,24 +158,6 @@ def seed_examples(db, now, *, robot=run_robot, approve=False, workers=1, only=No
 PREMADE_ORIGIN = 'seed_example'
 
 
-def starter_playable(conn, require_approval, premade=True):
-    """Only the shipped Froggy source may be offered as the immediate starter.
-
-    A title or skill match is not enough: generated games for the same fraction
-    skill can have a different premise. This never seeds or approves a game.
-    """
-    if not premade:
-        return None
-    item = next((game for game in prompts.load_examples() if game['slug'] == 'froggys-bridge'), None)
-    if item is None:
-        return None
-    statuses = ('approved',) if require_approval else ('approved', 'verified')
-    marks = ','.join('?' for _ in statuses)
-    return conn.execute(f"""SELECT * FROM game_versions WHERE source_sha256=? AND subskill_id=?
-        AND origin=? AND status IN ({marks}) LIMIT 1""",
-                        (source_hash(item['code'], item['css']), item['subskillId'], PREMADE_ORIGIN, *statuses)).fetchone()
-
-
 def origin_filter(premade, column='origin'):
     """SQL that leaves out the games shipped with the app when they are switched off. Empty when they are on."""
     return '' if premade else f" AND {column}!='{PREMADE_ORIGIN}'"

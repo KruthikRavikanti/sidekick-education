@@ -25,7 +25,6 @@ import {
   WORK_ACCEPT,
 } from "@/lib/upload-files";
 import { GameSuggestion, type GameSuggestionState } from "./game-suggestion";
-import { StarterGame } from "./starter-game";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 type Phase = "upload" | "reading" | "results";
@@ -406,14 +405,11 @@ export function WorksheetReader() {
               checking={checking}
               next={
                 uploadId ? (
-                  <>
-                    <StarterGame key={`starter:${uploadId}`} uploadId={uploadId} />
-                    <GameSuggestion
-                      key={`game:${uploadId}`}
-                      uploadId={uploadId}
-                      onStateChange={setGameState}
-                    />
-                  </>
+                  <GameSuggestion
+                    key={`game:${uploadId}`}
+                    uploadId={uploadId}
+                    onStateChange={setGameState}
+                  />
                 ) : undefined
               }
             />

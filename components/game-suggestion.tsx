@@ -4,7 +4,7 @@ import { ArrowRight, LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
-import type { GameCard, GameRun, GameSkill, GameSuggestionData } from "@/lib/game-types";
+import type { GameRun, GameSuggestionData } from "@/lib/game-types";
 import { useAccountSession } from "./account-session";
 import { FormError } from "./account-ui";
 
@@ -15,57 +15,10 @@ type GameSuggestionProps = {
   onStateChange?: (state: GameSuggestionState) => void;
 };
 
-export function PlayableGameCard({
-  label,
-  eyebrow,
-  game,
-  skill,
-  busy,
-  error,
-  resume,
-  onPlay,
-  className = "",
-}: {
-  label: string;
-  eyebrow: string;
-  game: GameCard;
-  skill: GameSkill | null;
-  busy: boolean;
-  error: string | null;
-  resume: boolean;
-  onPlay: () => void;
-  className?: string;
-}) {
-  return (
-    <section className={`game-suggestion ${className}`.trim()} aria-label={label}>
-      <span className="game-suggestion-art" aria-hidden="true">{game.emoji}</span>
-      <div className="game-suggestion-copy">
-        <p className="account-eyebrow">{eyebrow}</p>
-        <h2>{game.title}</h2>
-        <p>{game.premise}</p>
-        <FormError message={error} />
-        <div className="game-suggestion-actions">
-          <button className="button primary" disabled={busy} onClick={onPlay}>
-            {busy ? (
-              <><LoaderCircle className="spinner" size={20} aria-hidden="true" />Opening…</>
-            ) : (
-              <>{resume ? "Keep playing" : "Play"}<ArrowRight size={24} aria-hidden="true" /></>
-            )}
-          </button>
-          {skill ? <span className="game-suggestion-skill">{skill.name}</span> : null}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps) {
   const [suggestion, setSuggestion] = useState<GameSuggestionData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [retry, setRetry] = useState(0);
-  const [paused, setPaused] = useState(false);
   const controller = useRef<AbortController | null>(null);
   const startKey = useRef<string | null>(null);
   const requested = useRef(false);
@@ -75,11 +28,9 @@ function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps)
   // The greeting follows the card, without changing its polling or starting a
   // new request when the caller renders a different callback.
   const cardState = suggestion?.enabled
-    ? suggestion.reason === "analysis_pending"
-      ? "building"
-      : suggestion.state === "ready" && !suggestion.game
-        ? null
-        : suggestion.state
+    ? suggestion.state === "ready" && !suggestion.game
+      ? null
+      : suggestion.state
     : null;
   useEffect(() => {
     stateChangeCallback.current = onStateChange;
@@ -95,9 +46,6 @@ function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps)
     let timeout: ReturnType<typeof setTimeout> | undefined;
     let polls = 0;
     let waits = 0;
-    let failures = 0;
-    setLoadError(null);
-    setPaused(false);
     async function load() {
       try {
         let result = await api<GameSuggestionData>(
@@ -114,36 +62,20 @@ function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps)
             { method: "POST", body: { uploadId }, signal: request.signal },
           );
           if (queued.state === "building")
-            result = { ...result, state: "building", reason: null, canRequest: false };
-          else if (queued.state === "ready" || queued.state === "in_review")
-            // Another request or worker may finish between the suggestion and
-            // build request. Read the actual card instead of keeping stale none.
-            result = await api<GameSuggestionData>(
-              `/api/games/kid/suggestion?uploadId=${encodeURIComponent(uploadId)}`,
-              { signal: request.signal },
-            );
+            result = { ...result, state: "building", canRequest: false };
         }
         if (request.signal.aborted) return;
-        failures = 0;
-        setLoadError(null);
         setSuggestion(result);
-        if (result.reason === "analysis_pending" && polls++ < 200)
+        if (result.reason === "analysis_pending" && polls++ < 60)
           timeout = setTimeout(() => void load(), 3000);
         // A game being built or waiting for a grown-up can become ready while the page is open.
         // Look again now and then, so the card changes by itself: often while one is being
         // written (a few minutes), less often while one waits for a person.
         else if ((result.state === "building" || result.state === "in_review") && waits++ < 240)
           timeout = setTimeout(() => void load(), result.state === "building" ? 5000 : 15000);
-        else if (result.reason === "analysis_pending" || result.state === "building" || result.state === "in_review")
-          setPaused(true);
       } catch {
-        if (request.signal.aborted) return;
-        // An interrupted request must not permanently hide a game or strand a
-        // build request. Server-side build deduplication makes a retry safe.
-        requested.current = false;
-        setLoadError("Sidekick couldn’t check your game just now. Please try again.");
-        if (failures++ < 4)
-          timeout = setTimeout(() => void load(), Math.min(2000 * 2 ** (failures - 1), 15000));
+        // The game card is an extra. If it cannot load, the page works without it.
+        if (!request.signal.aborted) setSuggestion(null);
       }
     }
     void load();
@@ -152,7 +84,7 @@ function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps)
       clearTimeout(timeout);
       controller.current = null;
     };
-  }, [uploadId, retry]);
+  }, [uploadId]);
 
   async function play() {
     const signal = controller.current?.signal;
@@ -178,33 +110,42 @@ function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps)
     }
   }
 
-  if (!suggestion && loadError)
-    return (
-      <section className="game-suggestion game-suggestion-soon" aria-label="Check your game">
-        <span className="game-suggestion-art" aria-hidden="true">🧩</span>
-        <div className="game-suggestion-copy">
-          <p className="account-eyebrow">YOUR GAME</p>
-          <h2>Let’s check again.</h2>
-          <FormError message={loadError} />
-          <button className="text-button" onClick={() => setRetry((value) => value + 1)}>Try again</button>
-        </div>
-      </section>
-    );
   if (!suggestion?.enabled) return null;
   if (suggestion.state === "ready" && suggestion.game)
     return (
-      <PlayableGameCard
-        label="A game for this skill"
-        eyebrow={suggestion.forHomework ? "A GAME MADE FROM YOUR WORK" : "A GAME FOR THIS SKILL"}
-        game={suggestion.game}
-        skill={suggestion.targetSkill}
-        busy={busy}
-        error={error ?? loadError}
-        resume={!!suggestion.runId}
-        onPlay={() => void play()}
-      />
+      <section className="game-suggestion" aria-label="A game for this skill">
+        <span className="game-suggestion-art" aria-hidden="true">
+          {suggestion.game.emoji}
+        </span>
+        <div className="game-suggestion-copy">
+          <p className="account-eyebrow">
+            {suggestion.forHomework ? "A GAME MADE FROM YOUR WORK" : "A GAME FOR THIS SKILL"}
+          </p>
+          <h2>{suggestion.game.title}</h2>
+          <p>{suggestion.game.premise}</p>
+          <FormError message={error} />
+          <div className="game-suggestion-actions">
+            <button className="button primary" disabled={busy} onClick={() => void play()}>
+              {busy ? (
+                <>
+                  <LoaderCircle className="spinner" size={20} aria-hidden="true" />
+                  Opening…
+                </>
+              ) : (
+                <>
+                  {suggestion.runId ? "Keep playing" : "Play"}
+                  <ArrowRight size={24} aria-hidden="true" />
+                </>
+              )}
+            </button>
+            {suggestion.targetSkill ? (
+              <span className="game-suggestion-skill">{suggestion.targetSkill.name}</span>
+            ) : null}
+          </div>
+        </div>
+      </section>
     );
-  if (suggestion.reason === "analysis_pending" || suggestion.state === "building" || suggestion.state === "in_review")
+  if (suggestion.state === "building" || suggestion.state === "in_review")
     return (
       <section className="game-suggestion game-suggestion-soon" aria-label="A game is on the way">
         <span className="game-suggestion-art" aria-hidden="true">
@@ -212,12 +153,7 @@ function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps)
         </span>
         <div className="game-suggestion-copy">
           <p className="account-eyebrow">A NEW GAME IS ON THE WAY</p>
-          {suggestion.reason === "analysis_pending" ? (
-            <>
-              <h2>Sidekick is finding the skills on your page.</h2>
-              <p>Your own game will follow. You can play Froggy’s Bridge while Sidekick works.</p>
-            </>
-          ) : suggestion.state === "building" ? (
+          {suggestion.state === "building" ? (
             <>
               <h2>
                 {suggestion.forHomework
@@ -242,10 +178,6 @@ function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps)
           {suggestion.targetSkill ? (
             <p className="game-suggestion-skill">{suggestion.targetSkill.name}</p>
           ) : null}
-          <FormError message={loadError} />
-          {(loadError || paused) && (
-            <button className="text-button" onClick={() => setRetry((value) => value + 1)}>Check again</button>
-          )}
         </div>
       </section>
     );
@@ -263,27 +195,6 @@ function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps)
           {suggestion.targetSkill ? (
             <p className="game-suggestion-skill">{suggestion.targetSkill.name}</p>
           ) : null}
-        </div>
-      </section>
-    );
-  if (suggestion.state === "none")
-    return (
-      <section className="game-suggestion game-suggestion-soon" aria-label="A game from your page">
-        <span className="game-suggestion-art" aria-hidden="true">🧩</span>
-        <div className="game-suggestion-copy">
-          <p className="account-eyebrow">YOUR PAGE GAME</p>
-          <h2>
-            {suggestion.reason === "no_supported_skill"
-              ? "We couldn’t find a skill for a new game."
-              : suggestion.reason === "analysis_failed"
-                ? "Sidekick couldn’t finish checking this page."
-                : "A new game isn’t available for this page just now."}
-          </h2>
-          <p>You can still explore what we read below.</p>
-          <FormError message={loadError} />
-          {loadError && (
-            <button className="text-button" onClick={() => setRetry((value) => value + 1)}>Check again</button>
-          )}
         </div>
       </section>
     );

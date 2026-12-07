@@ -22,16 +22,6 @@ async function readAndLoadGame(kidId: string, uploadId: string, status: "waiting
   return JSON.parse(stdout) as Loaded;
 }
 
-async function froggyFixture(kidId: string, uploadId?: string) {
-  const database = process.env.SIDEKICK_E2E_DATABASE_URL;
-  expect(database, "Playwright must provide its isolated database URL").toBeTruthy();
-  const { stdout } = await execute("backend/.venv/bin/python", [
-    "tests/e2e/froggy_fixture.py", database!, kidId,
-    ...(uploadId ? ["complete", uploadId] : ["seed"]),
-  ]);
-  return JSON.parse(stdout) as { id?: string; title: string; skill: string };
-}
-
 async function uploadWork(page: Page, pageName: string) {
   await page.goto("/kid/homework");
   await page
@@ -356,112 +346,8 @@ test("a reading and words page leads to its own game", async ({ page, context })
   await expect(page).toHaveURL(new RegExp(`/kid/games/${secondRun}$`));
 });
 
-test("Froggy is playable before skill analysis and the upload game appears alongside it", async ({ page, context }) => {
-  test.setTimeout(150_000);
-  const family = await createFamily(context);
-  await froggyFixture(family.kid.id);
-  let phase: "analysis" | "building" | "ready" = "analysis";
-  let generatedRequests = 0;
-  await page.route("**/api/games/kid/suggestion?*", async (route) => {
-    generatedRequests += 1;
-    if (phase === "ready") return route.continue();
-    await route.fulfill({
-      status: 200,
-      json: {
-        enabled: true, state: phase === "analysis" ? "none" : "building",
-        reason: phase === "analysis" ? "analysis_pending" : null,
-        targetSkill: phase === "analysis" ? null : { id: "L.3.1-2", name: "Plural nouns", subject: "ela" },
-        game: null, canRequest: false, runId: null, forHomework: true, approval: true,
-      },
-    });
-  });
-  const uploadId = await uploadWork(page, "game-ela-work.png");
-  const starter = page.getByRole("region", { name: "A game to play now", exact: true });
-  const pending = page.getByRole("region", { name: "A game is on the way", exact: true });
-  await expect(starter.getByRole("heading", { name: "Froggy's Bridge", exact: true })).toBeVisible();
-  await expect(starter.getByRole("button", { name: "Play", exact: true })).toBeEnabled();
-  await expect(pending.getByRole("heading", { name: "Sidekick is finding the skills on your page.", exact: true })).toBeVisible();
-  const upload = await (await context.request.get(`/api/learning/kid/uploads/${uploadId}`)).json();
-  expect(upload.state).not.toBe("completed");
-  expect(upload.extraction.worksheet.subject).toBe("ela");
-  expect(upload.answers.every((answer: unknown) => answer === null)).toBe(true);
-
-  phase = "building";
-  await expect(pending.getByRole("heading", { name: "Sidekick is making a game from your work.", exact: true })).toBeVisible();
-  await expect(starter.getByRole("heading", { name: "Froggy's Bridge", exact: true })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: "/tmp/sidekick-screens/froggy-and-building-game.png", fullPage: true });
-  await starter.getByRole("button", { name: "Play", exact: true }).click();
-  await expect(page).toHaveURL(/\/kid\/games\/[0-9a-f]+$/);
-  const starterRunId = page.url().split("/").pop()!;
-  const starterRun = await (await context.request.get(`/api/games/kid/runs/${starterRunId}`)).json();
-  expect(starterRun.targetSkill.id).toBe("3.NF.A.1-2");
-  expect(starterRun.uploadId).toBe(uploadId);
-
-  // Complete the controlled provider boundary while the child is playing, with
-  // no results-page component mounted to request or poll for a new game.
-  const requestsBeforeCompletion = generatedRequests;
-  const generated = await froggyFixture(family.kid.id, uploadId);
-  phase = "ready";
-  expect(generatedRequests).toBe(requestsBeforeCompletion);
-  expect(await playToTheEnd(page)).toBe(4);
-  await expect.poll(async () => (await (await context.request.get(`/api/games/kid/runs/${starterRunId}`)).json()).status).toBe("completed");
-
-  expect(await uploadWork(page, "game-ela-work.png")).toBe(uploadId);
-  const generatedCard = page.getByRole("region", { name: "A game for this skill", exact: true });
-  await expect(starter.getByRole("heading", { name: "Froggy's Bridge", exact: true })).toBeVisible();
-  await expect(generatedCard.getByRole("heading", { name: generated.title, exact: true })).toBeVisible();
-  await expect(page.locator(".game-suggestion")).toHaveCount(2);
-  await generatedCard.getByRole("button", { name: "Play", exact: true }).click();
-  await expect(page).toHaveURL(/\/kid\/games\/[0-9a-f]+$/);
-  const generatedRunId = page.url().split("/").pop()!;
-  expect(generatedRunId).not.toBe(starterRunId);
-  await playToTheEnd(page);
-  await expect.poll(async () => (await (await context.request.get(`/api/games/kid/runs/${generatedRunId}`)).json()).status).toBe("completed");
-  await enterParent(page, context);
-  const history = await (await context.request.get(`/api/games/parent/${family.kid.id}/history`)).json();
-  expect(history.runs).toEqual(expect.arrayContaining([
-    expect.objectContaining({ id: starterRunId, title: "Froggy's Bridge", targetSkill: expect.objectContaining({ id: "3.NF.A.1-2" }), solo: expect.objectContaining({ solved: true }) }),
-    expect.objectContaining({ id: generatedRunId, title: generated.title, targetSkill: expect.objectContaining({ id: "L.3.1-2" }), solo: expect.objectContaining({ solved: true }) }),
-  ]));
-});
-
-test("a transient game lookup and a ready request race recover without hiding Froggy", async ({ page, context }) => {
-  const family = await createFamily(context);
-  await froggyFixture(family.kid.id);
-  let lookups = 0;
-  let builds = 0;
-  const suggestion = {
-    enabled: true, reason: null, runId: null, approval: true, forHomework: true,
-    targetSkill: { id: "L.3.1-2", name: "Plural nouns", subject: "ela" },
-  };
-  await page.route("**/api/games/kid/suggestion?*", async (route) => {
-    lookups += 1;
-    if (lookups === 1) {
-      return route.fulfill({ status: 503, json: { error: { code: "synthetic_unavailable", message: "Try again." } } });
-    }
-    await route.fulfill({ status: 200, json: lookups === 2
-      ? { ...suggestion, state: "none", canRequest: true, game: null }
-      : { ...suggestion, state: "ready", canRequest: false, game: { id: "synthetic-ready-game", title: "Fresh Forest Words", emoji: "🌲", premise: "Build plural words to open a path through the forest." } },
-    });
-  });
-  await page.route("**/api/games/kid/request", async (route) => {
-    builds += 1;
-    await route.fulfill({ status: 200, json: { queued: false, state: "ready" } });
-  });
-  await uploadWork(page, "game-ela-work.png");
-  const starter = page.getByRole("region", { name: "A game to play now", exact: true });
-  await expect(starter.getByRole("heading", { name: "Froggy's Bridge", exact: true })).toBeVisible();
-  const generated = page.getByRole("region", { name: "A game for this skill", exact: true });
-  await expect(generated.getByRole("heading", { name: "Fresh Forest Words", exact: true })).toBeVisible();
-  await expect(starter.getByRole("button", { name: "Play", exact: true })).toBeEnabled();
-  expect(lookups).toBeGreaterThanOrEqual(3);
-  expect(builds).toBe(1);
-});
-
-test("an upload without a matched skill still offers Froggy while keeping the reading available", async ({ page, context }) => {
-  const family = await createFamily(context);
-  await froggyFixture(family.kid.id);
+test("work with no reliably matched skill shows the reading and no game card", async ({ page, context }) => {
+  await createFamily(context);
   let asked = 0;
   await page.route("**/api/games/kid/suggestion?*", async (route) => {
     asked += 1;
@@ -482,9 +368,7 @@ test("an upload without a matched skill still offers Froggy while keeping the re
   await uploadWork(page, "game-math-work.png");
   await expect(page.getByText("How many 1/4 pieces make 3/4?", { exact: true })).toBeVisible();
   await expect.poll(() => asked).toBeGreaterThan(0);
-  await expect(page.getByRole("region", { name: "A game for this skill", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("region", { name: "A game from your page", exact: true }).getByRole("heading", { name: "We couldn’t find a skill for a new game.", exact: true })).toBeVisible();
-  await expect(page.getByRole("region", { name: "A game to play now", exact: true }).getByRole("heading", { name: "Froggy's Bridge", exact: true })).toBeVisible();
+  await expect(page.locator(".game-suggestion")).toHaveCount(0);
   // Nothing from the removed activity flow is requested or shown.
   await expect(page.getByRole("region", { name: "Suggested learning activity" })).toHaveCount(0);
 });

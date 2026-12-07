@@ -255,20 +255,11 @@ async def extract(request: Request, background_tasks: BackgroundTasks):
                 except Exception:
                     # The pipeline records a redacted failure checkpoint. Parent/child
                     # retries resume it; no worksheet or provider payload enters logs.
-                    return
-                from .games.after_upload import after_upload
-                await after_upload(get_security(request), kid_id, stored['id'], active,
-                    adapter=getattr(request.app.state, 'game_adapter', None), robot=getattr(request.app.state, 'game_robot', None))
+                    pass
             from .processing import processing_mode, enqueue_upload
             security = get_security(request)
             if processing_mode(security) == 'worker':
                 enqueue_upload(security, kid_id, stored['id'], expected_session=active, retry=True)
             else:
                 background_tasks.add_task(finish_analysis)
-        elif source == 'live' and stored['state'] == 'completed':
-            # Sending the same page again is a new upload request. Its own game
-            # must be queued even when there is no analysis left to resume.
-            from .games.after_upload import after_upload
-            background_tasks.add_task(after_upload, get_security(request), kid_id, stored['id'], active,
-                adapter=getattr(request.app.state, 'game_adapter', None), robot=getattr(request.app.state, 'game_robot', None))
         return JSONResponse(response.model_dump(), headers={"Cache-Control": "no-store", "X-Sidekick-Upload-Id": stored["id"]})
