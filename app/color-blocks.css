@@ -139,6 +139,91 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
 .context-card { border: 0; box-shadow: none; border-radius: 28px; background: var(--sand); }
 .problem-card { border: 0; border-radius: 28px; background: #fff; }
 
+/* A child's freshly read page: celebrate, play, then explore one problem at a time.
+   Keep these styles scoped so the parent's saved-work cards stay as they are. */
+.main-results:has(.results-kid) { max-width: 1008px; }
+.results-kid { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.results-kid > * { min-width: 0; }
+.results-kid .kid-results-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) 270px; align-items: center; gap: 28px;
+  background: var(--sun); border-radius: var(--block-radius); padding: 40px; margin: 0; color: var(--forest); text-align: left;
+}
+.results-kid .kid-results-hero .eyebrow { font-size: 12px; margin: 0 0 14px; }
+.results-kid .kid-results-hero h1 {
+  font-size: clamp(44px, 6.4vw, 76px); line-height: 1; letter-spacing: -1px;
+  margin: 0 0 18px; overflow-wrap: anywhere; outline: none;
+}
+.results-kid .kid-results-hero-line { font-size: 18px; font-weight: 700; line-height: 1.55; margin: 0; }
+.results-kid .kid-results-hero img { display: block; width: 270px; height: auto; max-width: 100%; }
+.results-kid .demo-notice { margin: 0; }
+.results-kid .kid-results-page { background: var(--lime); border-radius: var(--block-radius); padding: 32px; }
+.results-kid .kid-results-page-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 26px; }
+.results-kid .kid-results-page-heading > div { flex: 1 1 auto; min-width: 0; }
+.results-kid .kid-results-metadata { text-transform: uppercase; font-size: 12px; margin: 0 0 10px; }
+.results-kid .kid-results-page h2 { margin: 0; color: var(--forest); font-size: clamp(30px, 4.2vw, 40px); line-height: 1.12; }
+.results-kid .kid-results-directions { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: var(--forest); }
+.results-kid .kid-results-tile-hint { flex: 0 0 172px; margin: 0; font-size: 15px; line-height: 1.5; font-weight: 800; color: var(--forest); }
+.results-kid .problem-tile-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.results-kid .problem-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  min-width: 0; min-height: 96px; padding: 12px 6px; border: 0; border-radius: 24px; box-shadow: none;
+  background: var(--cream); color: var(--forest); font: inherit; cursor: pointer;
+}
+.results-kid .problem-tile-number { font: 600 38px/1 Fredoka, Nunito, sans-serif; overflow-wrap: anywhere; max-width: 100%; }
+.results-kid .problem-tile-status { display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 900; line-height: 1.2; text-align: center; }
+.results-kid .problem-tile-status svg { flex: 0 0 auto; }
+.results-kid .problem-tile-correct { background: #fff; }
+.results-kid .problem-tile-incorrect { background: var(--orange); }
+.results-kid .problem-tile-unclear { background: var(--sun); }
+.results-kid .problem-tile-blank { background: var(--sand); outline: 2px dashed var(--forest); outline-offset: -5px; }
+.results-kid .problem-tile[aria-pressed="true"] { background: var(--forest); color: var(--sand); }
+.results-kid .problem-tile-blank[aria-pressed="true"] { outline-color: var(--sand); }
+.results-kid .problem-tile:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+.results-kid .problem-tile-legend { margin: 18px 0 22px; font-size: 13px; font-weight: 800; color: var(--forest); line-height: 1.7; }
+.results-kid .problem-detail { border-radius: 28px; padding: 28px; background: #fff; color: var(--night); }
+.results-kid .problem-detail-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.results-kid .problem-detail h3 { font-size: 27px; line-height: 1.2; margin: 0; color: var(--forest); }
+.results-kid .problem-detail .status { font-size: 12px; padding: 7px 12px; }
+.results-kid .problem-detail .status-blank { color: var(--forest); }
+.results-kid .problem-detail .status-unclear { background: var(--sun); color: var(--forest); }
+.results-kid .problem-detail .problem-question { padding: 0; font-size: 20px; line-height: 1.65; }
+.results-kid .problem-detail .context-card { margin: 22px 0; }
+.results-kid .problem-detail .answer-choices { padding: 0; margin: 20px 0 0; }
+.results-kid .problem-detail .answer-choices li { font-size: 17px; }
+.results-kid .problem-detail-steps { margin-top: 26px; }
+.results-kid .problem-detail .eyebrow { font-size: 11px; margin: 0 0 12px; }
+.results-kid .problem-detail .work-steps { margin: 0; gap: 10px; font-size: 18px; }
+.results-kid .problem-detail .work-steps li::before { color: var(--forest); font-size: 13px; }
+.results-kid .problem-detail .blank-note { color: var(--forest); font-size: 15px; line-height: 1.6; margin: 0; }
+.results-kid .problem-detail-answer { background: var(--cream); border-radius: 22px; padding: 22px; margin-top: 24px; }
+.results-kid .problem-detail .answer-line { margin: 8px 0 0; }
+.results-kid .problem-detail .answer-line > span { color: var(--forest); font-size: 13px; }
+.results-kid .problem-detail .answer-line strong { font-size: 30px; line-height: 1.35; }
+.results-kid :is(.unclear-note, .check-note, .teacher-suggestion) { color: var(--forest); background: var(--cream); border: 0; box-shadow: none; border-radius: 16px; padding: 12px 16px; font-size: 13px; line-height: 1.6; }
+.results-kid .uncertainty { background: var(--sun); color: var(--forest); }
+.results-kid .unreadable { color: var(--forest); }
+.results-kid .kid-results-footer { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 8px; }
+.results-kid .kid-results-footer .button.primary { width: auto; max-width: 100%; min-height: 64px; background: var(--forest); color: var(--sand); border: 0; }
+.results-kid .button:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+.results-kid .kid-results-footer .results-footnote { margin: 0; border-radius: 999px; color: var(--forest); font-size: 12px; line-height: 1.6; padding: 10px 18px; }
+
+@media (max-width: 700px) {
+  .results-kid .kid-results-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 30px 26px; }
+  .results-kid .kid-results-hero h1 { font-size: clamp(42px, 10vw, 64px); }
+  .results-kid .kid-results-hero img { width: 160px; justify-self: center; }
+  .results-kid .kid-results-page { padding: 24px 20px; }
+  .results-kid .kid-results-page-heading { display: block; }
+  .results-kid .kid-results-tile-hint { margin-top: 16px; }
+  .results-kid .problem-tile-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .results-kid .problem-detail { padding: 22px 20px; }
+}
+@media (max-width: 420px) {
+  .results-kid .problem-tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .results-kid .problem-tile-number { font-size: 34px; }
+  .results-kid .problem-tile-status { font-size: 11px; }
+  .results-kid .kid-results-footer .button.primary { width: 100%; padding-inline: 22px; font-size: 19px; }
+}
+
 /* ---------- parent dashboard ---------- */
 
 .dashboard-section h2 { font-size: 32px; line-height: 1.05; }

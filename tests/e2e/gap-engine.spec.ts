@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { test, expect, type Page } from "@playwright/test";
 import { createFamily, mutate, PIN } from "./helpers";
@@ -159,11 +160,21 @@ test("parent uploads show saved processing progress, authorize the private origi
   // The work opens right under its own row, without the child's greeting, and folds away again.
   const entry = page.locator(".homework-entry").first();
   await expect(entry.locator(".homework-details .problem-card").first()).toBeVisible();
+  // The parent's compact results retain the full list and the original JSON export.
+  await expect(entry.locator(".homework-details .problem-card")).toHaveCount(4);
+  await expect(entry.locator(".problem-tile")).toHaveCount(0);
+  const pendingDownload = page.waitForEvent("download");
+  await entry.getByRole("button", { name: "Download JSON", exact: true }).click();
+  const download = await pendingDownload;
+  expect(download.suggestedFilename()).toBe("sidekick-worksheet.json");
+  const downloaded = JSON.parse(await readFile((await download.path())!, "utf8"));
+  const fixture = JSON.parse(await readFile(path.join(process.cwd(), "fixtures/math.json"), "utf8"));
+  expect(downloaded).toEqual({ ...fixture, source: "fixture" });
   await expect(
     entry.getByRole("button", { name: "Hide work", exact: true }).first(),
   ).toHaveAttribute("aria-expanded", "true");
   await expect(
-    page.getByRole("heading", { name: "Here’s your work.", exact: true }),
+    page.getByRole("heading", { name: "Nice work, Alex.", exact: true }),
   ).toHaveCount(0);
   const privateFile = `${base}/${upload.id}/file`;
   await expect(

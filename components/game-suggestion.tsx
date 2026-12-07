@@ -8,14 +8,37 @@ import type { GameRun, GameSuggestionData } from "@/lib/game-types";
 import { useAccountSession } from "./account-session";
 import { FormError } from "./account-ui";
 
-function GameSuggestionContent({ uploadId }: { uploadId: string }) {
+export type GameSuggestionState = GameSuggestionData["state"] | null;
+
+type GameSuggestionProps = {
+  uploadId: string;
+  onStateChange?: (state: GameSuggestionState) => void;
+};
+
+function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps) {
   const [suggestion, setSuggestion] = useState<GameSuggestionData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const controller = useRef<AbortController | null>(null);
   const startKey = useRef<string | null>(null);
   const requested = useRef(false);
+  const stateChangeCallback = useRef(onStateChange);
   const router = useRouter();
+
+  // The greeting follows the card, without changing its polling or starting a
+  // new request when the caller renders a different callback.
+  const cardState = suggestion?.enabled
+    ? suggestion.state === "ready" && !suggestion.game
+      ? null
+      : suggestion.state
+    : null;
+  useEffect(() => {
+    stateChangeCallback.current = onStateChange;
+  }, [onStateChange]);
+  useEffect(() => {
+    onStateChange?.(cardState);
+  }, [cardState, onStateChange]);
+  useEffect(() => () => stateChangeCallback.current?.(null), []);
 
   useEffect(() => {
     const request = new AbortController();
@@ -100,23 +123,25 @@ function GameSuggestionContent({ uploadId }: { uploadId: string }) {
           </p>
           <h2>{suggestion.game.title}</h2>
           <p>{suggestion.game.premise}</p>
-          {suggestion.targetSkill ? (
-            <p className="game-suggestion-skill">{suggestion.targetSkill.name}</p>
-          ) : null}
           <FormError message={error} />
-          <button className="button primary" disabled={busy} onClick={() => void play()}>
-            {busy ? (
-              <>
-                <LoaderCircle className="spinner" size={18} aria-hidden="true" />
-                Opening…
-              </>
-            ) : (
-              <>
-                {suggestion.runId ? "Keep playing" : "Play"}
-                <ArrowRight size={18} aria-hidden="true" />
-              </>
-            )}
-          </button>
+          <div className="game-suggestion-actions">
+            <button className="button primary" disabled={busy} onClick={() => void play()}>
+              {busy ? (
+                <>
+                  <LoaderCircle className="spinner" size={20} aria-hidden="true" />
+                  Opening…
+                </>
+              ) : (
+                <>
+                  {suggestion.runId ? "Keep playing" : "Play"}
+                  <ArrowRight size={24} aria-hidden="true" />
+                </>
+              )}
+            </button>
+            {suggestion.targetSkill ? (
+              <span className="game-suggestion-skill">{suggestion.targetSkill.name}</span>
+            ) : null}
+          </div>
         </div>
       </section>
     );
@@ -176,13 +201,18 @@ function GameSuggestionContent({ uploadId }: { uploadId: string }) {
   return null;
 }
 
-export function GameSuggestion({ uploadId }: { uploadId: string }) {
+export function GameSuggestion({ uploadId, onStateChange }: GameSuggestionProps) {
   const { session } = useAccountSession();
-  if (session?.mode !== "kid") return null;
+  const isKid = session?.mode === "kid";
+  useEffect(() => {
+    if (!isKid) onStateChange?.(null);
+  }, [isKid, onStateChange]);
+  if (!isKid) return null;
   return (
     <GameSuggestionContent
       key={`${session.activeKidProfileId}:${uploadId}`}
       uploadId={uploadId}
+      onStateChange={onStateChange}
     />
   );
 }

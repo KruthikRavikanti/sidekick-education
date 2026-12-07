@@ -24,13 +24,13 @@ import {
   PHOTO_ACCEPT,
   WORK_ACCEPT,
 } from "@/lib/upload-files";
-import { GameSuggestion } from "./game-suggestion";
+import { GameSuggestion, type GameSuggestionState } from "./game-suggestion";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 type Phase = "upload" | "reading" | "results";
 
 export function WorksheetReader() {
-  const { refresh } = useAccountSession();
+  const { session, refresh } = useAccountSession();
   const [file, setFile] = useState<File | null>(null);
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -42,6 +42,7 @@ export function WorksheetReader() {
   // Whether each answer was right. They arrive a little after the page is read.
   const [answers, setAnswers] = useState<UploadRecord["answers"]>();
   const [checking, setChecking] = useState(false);
+  const [gameState, setGameState] = useState<GameSuggestionState>(null);
   const [limits, setLimits] = useState({ maxBytes: MAX_BYTES, maxPages: 6 });
   const uploadRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
@@ -94,6 +95,7 @@ export function WorksheetReader() {
     setError(null);
     setResult(null);
     setUploadId(null);
+    setGameState(null);
     setAnswers(undefined);
     setPhase("upload");
     if (next.size > limits.maxBytes) {
@@ -238,6 +240,7 @@ export function WorksheetReader() {
     setPreview(null);
     setResult(null);
     setUploadId(null);
+    setGameState(null);
     setAnswers(undefined);
     setChecking(false);
     setError(null);
@@ -367,6 +370,13 @@ export function WorksheetReader() {
     }
   }
 
+  const heroLine =
+    gameState === "ready"
+      ? "Sidekick turned your work into a game. Play it first, then peek at your page below."
+      : gameState === "building" || gameState === "in_review"
+        ? "Sidekick is making a game from your work. While you wait, peek at your page below."
+        : "Here's your page, problem by problem.";
+
   return (
     <div className="app-shell">
       <header className="site-header">
@@ -388,12 +398,18 @@ export function WorksheetReader() {
           <div>
             <ExtractionResults
               result={result}
+              firstName={session?.activeKid?.firstName}
+              heroLine={heroLine}
               onReset={reset}
               checks={answers?.map((correctness) => ({ correctness }))}
               checking={checking}
               next={
                 uploadId ? (
-                  <GameSuggestion key={`game:${uploadId}`} uploadId={uploadId} />
+                  <GameSuggestion
+                    key={`game:${uploadId}`}
+                    uploadId={uploadId}
+                    onStateChange={setGameState}
+                  />
                 ) : undefined
               }
             />
