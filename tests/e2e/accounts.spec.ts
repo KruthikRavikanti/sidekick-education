@@ -503,7 +503,7 @@ test("switching children in another tab clears the old photo and delayed results
   release();
   await responseFinished;
   await expect(
-    page.getByRole("heading", { name: "Here’s your work." }),
+    page.getByRole("heading", { name: "Nice work, Alex." }),
   ).toHaveCount(0);
   await expect(
     page.getByRole("img", { name: "Preview of your selected work" }),

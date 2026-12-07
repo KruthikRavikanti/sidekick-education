@@ -33,7 +33,9 @@ async function uploadWork(page: Page, pageName: string) {
   await page.getByRole("button", { name: "Read my work", exact: true }).click();
   const response = await extracted;
   expect(response.status()).toBe(200);
-  await expect(page.getByRole("heading", { name: "Here’s your work.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nice work, Alex.", exact: true })).toBeVisible();
+  // Both game pages hold one problem, and one is never "1 PROBLEMS".
+  await expect(page.getByText("1 PROBLEM READ", { exact: true })).toBeVisible();
   const uploadId = response.headers()["x-sidekick-upload-id"];
   expect(uploadId).toBeTruthy();
   return uploadId;
@@ -181,12 +183,22 @@ test("the card changes to the game by itself once the game is approved", async (
   const soon = page.getByRole("region", { name: "A game is on the way", exact: true });
   await expect(soon).toBeVisible({ timeout: 20_000 });
   await expect(soon.getByRole("heading", { name: "A new game is waiting for a grown-up to try it." })).toBeVisible();
+  await expect(page.locator(".kid-results-hero").getByText("Sidekick is making a game from your work. While you wait, peek at your page below.", { exact: true })).toBeVisible();
   // A reviewer approves it while the child's page stays open. Nobody reloads anything.
   await readAndLoadGame(family.kid.id, uploadId, "approved");
   const card = page.getByRole("region", { name: "A game for this skill", exact: true });
   await expect(card).toBeVisible({ timeout: 30_000 });
   await expect(card.getByRole("heading", { name: loaded.title, exact: true })).toBeVisible();
   await expect(soon).toHaveCount(0);
+  await expect(page.locator(".kid-results-hero").getByText("Sidekick turned your work into a game. Play it first, then peek at your page below.", { exact: true })).toBeVisible();
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-ready-game-results.png", fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const playButton = await card.getByRole("button", { name: "Play", exact: true }).boundingBox();
+  const skillPill = await card.locator(".game-suggestion-skill").boundingBox();
+  expect(playButton).not.toBeNull();
+  expect(skillPill).not.toBeNull();
+  expect(Math.abs((playButton!.y + playButton!.height / 2) - (skillPill!.y + skillPill!.height / 2))).toBeLessThan(2);
+  await page.screenshot({ path: "/tmp/sidekick-screens/desktop-ready-game-results.png", fullPage: true });
 });
 
 test("a waiting game stays hidden until a parent approves it, then the child plays it to the end and the parent sees it", async ({

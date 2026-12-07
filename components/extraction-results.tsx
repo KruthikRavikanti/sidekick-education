@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AlertCircle,
   ArrowDownToLine,
@@ -9,7 +11,7 @@ import {
   RotateCcw,
   X,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type {
   Extraction,
   Problem,
@@ -222,6 +224,230 @@ function downloadJSON(result: Extraction) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function kidProblemStatus(problem: Problem, check: AnswerCheck | undefined, checking: boolean) {
+  if (problem.student_work.status === "blank")
+    return { key: "blank", label: "Blank", icon: null };
+  if (problem.student_work.status === "unclear")
+    return { key: "unclear", label: "Hard to read", icon: null };
+  return answerStatus(check, checking);
+}
+
+function KidProblemDetail({
+  problem,
+  index,
+  contexts,
+  check,
+  checking,
+}: {
+  problem: Problem;
+  index: number;
+  contexts: SharedContext[];
+  check?: AnswerCheck;
+  checking: boolean;
+}) {
+  const work = problem.student_work;
+  const status = kidProblemStatus(problem, check, checking);
+  const hasAnswer = work.final_answer.text !== null || work.final_answer.uncertain;
+  const hasChoice = work.selected_choice.text !== null || work.selected_choice.uncertain;
+  return (
+    <article
+      className="problem-detail"
+      id="problem-detail"
+      aria-label={`Problem ${problem.label.text ?? index + 1} detail`}
+      aria-live="polite"
+    >
+      <div className="problem-detail-heading">
+        <h3>
+          Problem <Transcription value={{ ...problem.label, text: problem.label.text?.trim() ? problem.label.text : null }} fallback={`${index + 1}`} />
+        </h3>
+        <span className={`status status-${status.key}`}>
+          {status.icon}
+          {status.label}
+        </span>
+      </div>
+      <div className="problem-question">
+        <Transcription value={problem.question} />
+      </div>
+      {problem.context_refs.map((ref) => {
+        const context = contexts.find((item) => item.id === ref);
+        return context ? <ContextCard key={ref} context={context} /> : (
+          <p className="unclear-note" key={ref}>The shared context for this problem could not be read.</p>
+        );
+      })}
+      {problem.answer_choices.length > 0 && (
+        <ul className="answer-choices" aria-label="Answer choices">
+          {problem.answer_choices.map((choice, i) => (
+            <li key={i}>
+              <strong><Transcription value={choice.label} fallback="?" /></strong>
+              <Transcription value={choice.text} />
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="problem-detail-steps">
+        <p className="eyebrow">YOUR STEPS</p>
+        {work.steps.length > 0 ? (
+          <ol className="work-steps" aria-label="Written steps in order">
+            {work.steps.map((step, i) => <li key={i}><Transcription value={step} /></li>)}
+          </ol>
+        ) : <p className="blank-note">Nothing written here yet.</p>}
+      </div>
+      <div className="problem-detail-answer">
+        <p className="eyebrow">YOUR ANSWER</p>
+        {hasAnswer && (
+          <p className="answer-line">
+            {hasChoice && <span>Written answer</span>}
+            <strong><Transcription value={work.final_answer} /></strong>
+          </p>
+        )}
+        {hasChoice && (
+          <p className="answer-line">
+            <span>Selected choice</span>
+            <strong><Transcription value={work.selected_choice} /></strong>
+          </p>
+        )}
+        {!hasAnswer && !hasChoice && (
+          <p className="blank-note">
+            {work.status === "blank" ? "No written response visible." : "A response is visible, but its text couldn’t be read."}
+          </p>
+        )}
+      </div>
+      {work.status === "unclear" && (
+        <p className="unclear-note">
+          <AlertCircle size={16} aria-hidden="true" />
+          Some writing couldn’t be read. Legible text is kept above.
+        </p>
+      )}
+      {work.status === "answered" && check?.correctness === "ungraded" && check.note && (
+        <p className="check-note">{check.note}</p>
+      )}
+      {check?.teacherConflict && (
+        <p className="teacher-suggestion">
+          A visible teacher mark disagrees with the automatic check. Please review this problem; it is excluded from assessment evidence.
+        </p>
+      )}
+    </article>
+  );
+}
+
+function KidResults({
+  result,
+  onReset,
+  next,
+  verdicts,
+  checking,
+  resetLabel,
+  firstName,
+  heroLine,
+}: {
+  result: Extraction;
+  onReset: () => void;
+  next?: ReactNode;
+  verdicts?: AnswerCheck[];
+  checking: boolean;
+  resetLabel: string;
+  firstName?: string;
+  heroLine?: string;
+}) {
+  // Keep the selection while verdicts arrive; a newly read page starts at its first problem.
+  const [selection, setSelection] = useState({ page: result, index: 0 });
+  const selectedIndex = selection.page === result && selection.index < result.problems.length ? selection.index : 0;
+  const selected = result.problems[selectedIndex];
+  const worksheet = result.worksheet;
+  const subject = { math: "Math", ela: "ELA", unknown: null }[worksheet.subject];
+  const printedGrade = worksheet.printed_grade.text?.trim().replace(/^grade\s*/i, "");
+  const hasGrade = !!printedGrade && !/^(unknown|unreadable)$/i.test(printedGrade);
+  const statuses = result.problems.map((problem, i) => kidProblemStatus(problem, verdicts?.[i], checking));
+  const legend = ["correct", "incorrect", "checking", "unchecked", "unclear", "blank"].flatMap((key) => {
+    const matching = statuses.filter((status) => status.key === key);
+    return matching.length ? [`${matching[0].label} ${matching.length}`] : [];
+  });
+  const unreferencedContexts = worksheet.shared_context.filter(
+    (context) => !result.problems.some((problem) => problem.context_refs.includes(context.id)),
+  );
+
+  return (
+    <div className="results results-kid">
+      <section className="results-intro kid-results-hero" aria-labelledby="results-title">
+        <div>
+          <p className="eyebrow">
+            {result.problems.length} {result.problems.length === 1 ? "PROBLEM" : "PROBLEMS"} READ
+          </p>
+          <h1 id="results-title" tabIndex={-1}>
+            {firstName?.trim() ? `Nice work, ${firstName.trim()}.` : "Nice work!"}
+          </h1>
+          <p className="kid-results-hero-line">{heroLine ?? "Here's your page, problem by problem."}</p>
+        </div>
+        <img src="/sidekick-mascot.svg" alt="" width={270} height={194} />
+      </section>
+      {next}
+      {result.source === "fixture" && (
+        <p className="demo-notice">
+          Demo mode: these results were written ahead of time for this test page.
+        </p>
+      )}
+      <section className="kid-results-page" aria-labelledby="your-page-title">
+        <div className="kid-results-page-heading">
+          <div>
+            {(subject || hasGrade) && (
+              <p className="eyebrow kid-results-metadata">
+                {subject}
+                {subject && worksheet.subject_uncertain && " · uncertain"}
+                {subject && hasGrade && " · "}
+                {hasGrade && <><span>Grade </span><Transcription value={{ ...worksheet.printed_grade, text: printedGrade ?? null }} /></>}
+              </p>
+            )}
+            <h2 id="your-page-title"><Transcription value={{ ...worksheet.title, text: worksheet.title.text?.trim() ? worksheet.title.text : null }} fallback="Your page" /></h2>
+            {worksheet.directions.length > 0 && (
+              <p className="kid-results-directions">
+                {worksheet.directions.map((direction, i) => (
+                  <span key={i}>{i > 0 && " "}<Transcription value={direction} /></span>
+                ))}
+              </p>
+            )}
+          </div>
+          <p className="kid-results-tile-hint">Tap a number to see what we read.</p>
+        </div>
+        {unreferencedContexts.map((context) => <ContextCard key={context.id} context={context} />)}
+        <div className="problem-tile-grid" role="group" aria-label="Problems on your page">
+          {result.problems.map((problem, i) => (
+            <button
+              key={problem.id}
+              type="button"
+              className={`problem-tile problem-tile-${statuses[i].key}`}
+              aria-pressed={selectedIndex === i}
+              aria-label={`Problem ${problem.label.text?.trim() || i + 1}, ${statuses[i].label}`}
+              aria-controls="problem-detail"
+              onClick={() => setSelection({ page: result, index: i })}
+            >
+              <span className="problem-tile-number">{problem.label.text?.trim() || i + 1}</span>
+              <span className="problem-tile-status">{statuses[i].icon}{statuses[i].label}</span>
+            </button>
+          ))}
+        </div>
+        {legend.length > 0 && <p className="problem-tile-legend" aria-label="Page answer summary">{legend.join(" · ")}</p>}
+        {selected ? (
+          <KidProblemDetail
+            problem={selected}
+            index={selectedIndex}
+            contexts={worksheet.shared_context}
+            check={verdicts?.[selectedIndex]}
+            checking={checking}
+          />
+        ) : <p>No problems could be read on this page.</p>}
+      </section>
+      <footer className="kid-results-footer">
+        <button className="button primary" onClick={onReset}>
+          <RotateCcw size={20} aria-hidden="true" />{resetLabel}
+        </button>
+        <p className="results-footnote">
+          Sidekick checks the answers it can work out on its own. A grown-up can look at any answer marked Not checked.
+        </p>
+      </footer>
+    </div>
+  );
+}
+
 export function ExtractionResults({
   result,
   onReset,
@@ -229,7 +455,9 @@ export function ExtractionResults({
   checks,
   checking = false,
   compact = false,
-  resetLabel = "Read more work",
+  resetLabel = compact ? "Read more work" : "Upload more work",
+  firstName,
+  heroLine,
 }: {
   result: Extraction;
   onReset: () => void;
@@ -242,6 +470,8 @@ export function ExtractionResults({
   // Leave out the large greeting, for a parent looking back at saved work.
   compact?: boolean;
   resetLabel?: string;
+  firstName?: string;
+  heroLine?: string;
 }) {
   // Checks that do not line up one to one with the problems are never shown.
   const verdicts =
@@ -253,20 +483,11 @@ export function ExtractionResults({
   const unclear = result.problems.filter(
     (p) => p.student_work.status === "unclear",
   ).length;
+  if (!compact) {
+    return <KidResults result={result} onReset={onReset} next={next} verdicts={verdicts} checking={checking} resetLabel={resetLabel} firstName={firstName} heroLine={heroLine} />;
+  }
   return (
-    <div className={compact ? "results results-compact" : "results"}>
-      {!compact && (
-        <div className="results-intro">
-          <div className="success-icon">
-            <Check size={24} aria-hidden="true" />
-          </div>
-          <p className="eyebrow">ONE PAGE, A LITTLE CLEARER</p>
-          <h1 tabIndex={-1} id="results-title">
-            Here’s your work.
-          </h1>
-          <p>Questions and your work, just as they appear on the page.</p>
-        </div>
-      )}
+    <div className="results results-compact">
       {next}
       {result.source === "fixture" && (
         <p className="demo-notice">

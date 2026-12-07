@@ -4,6 +4,7 @@ import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import { createFamily } from "./helpers";
+import type { Extraction } from "../../lib/extraction";
 
 const root = process.cwd();
 const screenshots = "/tmp/sidekick-screens";
@@ -43,16 +44,6 @@ async function assertNoHorizontalOverflow(page: Page) {
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
-}
-
-async function downloadExtraction(page: Page) {
-  const pending = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Download JSON" }).click();
-  const download = await pending;
-  expect(download.suggestedFilename()).toBe("sidekick-worksheet.json");
-  const saved = await download.path();
-  expect(saved).not.toBeNull();
-  return JSON.parse(await readFile(saved!, "utf8"));
 }
 
 test("the upload page has one clear heading and keeps its photo and PDF guidance", async ({
@@ -146,7 +137,7 @@ test("demo mode keeps test-page controls and files out of the public app", async
   }
 });
 
-test("fractions flow preserves mistakes, step order, blanks, uncertainty, and JSON", async ({
+test("fractions results let the child browse mistakes, steps, blanks, uncertainty, and context", async ({
   page,
 }) => {
   await mkdir(screenshots, { recursive: true });
@@ -195,20 +186,19 @@ test("fractions flow preserves mistakes, step order, blanks, uncertainty, and JS
     "multipart/form-data; boundary=",
   );
   await expect(
-    page.getByRole("heading", { name: "Here’s your work." }),
+    page.getByRole("heading", { name: "Nice work, Alex." }),
   ).toBeVisible();
+  await expect(page.locator("#results-title")).toBeFocused();
+  await expect(page.getByText("4 PROBLEMS READ", { exact: true })).toBeVisible();
+  await expect(page.getByText("Here's your page, problem by problem.", { exact: true })).toBeVisible();
   await expect(
-    page.getByText("Math · detected", { exact: true }),
+    page.getByText("Math · Grade 4", { exact: true }),
   ).toBeVisible();
-  await expect(page.getByText("Grade 4", { exact: true })).toBeVisible();
   await expect(
     page.getByText(
       "Solve each problem. Show your work. Use the table for 4(a).",
       { exact: true },
     ),
-  ).toBeVisible();
-  await expect(
-    page.getByText("Ingredient | Amount", { exact: false }),
   ).toBeVisible();
   await expect(
     page.getByText(
@@ -217,65 +207,77 @@ test("fractions flow preserves mistakes, step order, blanks, uncertainty, and JS
     ),
   ).toBeVisible();
 
-  const cards = page.getByRole("article");
-  await expect(cards).toHaveCount(4);
+  const tiles = page.locator(".problem-tile");
+  const detail = page.locator(".problem-detail");
+  await expect(tiles).toHaveCount(4);
+  await expect(detail).toHaveCount(1);
+  await expect(detail).toHaveAttribute("aria-live", "polite");
   expect(
-    await cards.evaluateAll((elements) =>
+    await tiles.evaluateAll((elements) =>
       elements.map((element) => element.getAttribute("aria-label")),
     ),
-  ).toEqual(["Problem 1", "Problem 2", "Problem 3", "Problem 4(a)"]);
+  ).toEqual(["Problem 1, Not checked", "Problem 2, Blank", "Problem 3, Hard to read", "Problem 4(a), Not checked"]);
+  await expect(tiles.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(detail.getByRole("heading", { name: "Problem 1", exact: true })).toBeVisible();
   await expect(
-    cards
-      .nth(0)
+    detail
       .getByRole("list", { name: "Written steps in order" })
       .getByRole("listitem"),
   ).toHaveText(["1 + 1 = 2", "2 + 3 = 5", "1/2 + 1/3 = 2/5"]);
-  await expect(cards.nth(0).getByText("2/5", { exact: true })).toBeVisible();
+  await expect(detail.getByText("2/5", { exact: true })).toBeVisible();
   // Demo pages are never checked, so a written answer says so instead of looking right.
-  await expect(cards.nth(0).getByText("Not checked", { exact: true })).toBeVisible();
+  await expect(detail.getByText("Not checked", { exact: true })).toBeVisible();
   await expect(page.getByText("Answered", { exact: true })).toHaveCount(0);
+  await tiles.nth(1).click();
+  await expect(tiles.nth(1)).toHaveAttribute("aria-pressed", "true");
+  await expect(tiles.first()).toHaveAttribute("aria-pressed", "false");
   await expect(
-    cards.nth(1).getByText("Blank response", { exact: true }),
+    detail.getByText("Blank", { exact: true }),
   ).toBeVisible();
   await expect(
-    cards.nth(1).getByText("No written response visible.", { exact: true }),
+    detail.getByText("Nothing written here yet.", { exact: true }),
+  ).toBeVisible();
+  await expect(detail.getByText("1/2 + 1/3 =", { exact: true })).toHaveCount(0);
+  await tiles.nth(2).click();
+  await expect(
+    detail.getByText("Hard to read", { exact: true }),
+  ).toBeVisible();
+  await expect(detail.getByRole("listitem")).toContainText("3/");
+  await expect(
+    detail.getByText("Unreadable text", { exact: true }),
   ).toBeVisible();
   await expect(
-    cards.nth(2).getByText("Unclear response", { exact: true }),
-  ).toBeVisible();
-  await expect(cards.nth(2).getByRole("listitem")).toContainText("3/");
-  await expect(
-    cards.nth(2).getByText("Unreadable text", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    cards.nth(2).getByText("Partly unreadable", { exact: true }),
+    detail.getByText("Partly unreadable", { exact: true }),
   ).toHaveCount(2);
+  await expect(detail.getByText("Some writing couldn’t be read. Legible text is kept above.", { exact: true })).toBeVisible();
+  await tiles.nth(3).click();
   await expect(
-    cards.nth(3).getByRole("link", { name: "See Recipe table" }),
-  ).toHaveAttribute("href", "#context-recipe-table");
-  await expect(
-    cards.nth(3).getByText("Selected choice", { exact: true }),
+    detail.getByText("Ingredient | Amount", { exact: false }),
   ).toBeVisible();
+  await expect(detail.locator("#context-recipe-table summary")).toContainText("Recipe table");
+  await expect(
+    detail.getByText("Selected choice", { exact: true }),
+  ).toBeVisible();
+  await expect(detail.getByRole("list", { name: "Answer choices" }).getByRole("listitem")).toHaveCount(3);
+  await expect(page.getByRole("button", { name: "Download JSON", exact: true })).toHaveCount(0);
+  await expect(page.locator(".problem-card")).toHaveCount(0);
+  for (const [width, columns] of [[1280, 6], [600, 4], [390, 3]]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect.poll(() => tiles.first().evaluate((tile) =>
+      getComputedStyle(tile.parentElement!).gridTemplateColumns.split(" ").length,
+    )).toBe(columns);
+    await assertNoHorizontalOverflow(page);
+    if (width === 1280) {
+      await page.screenshot({ path: `${screenshots}/desktop-math-results.png`, fullPage: true });
+    }
+  }
   await assertNoHorizontalOverflow(page);
   await page.screenshot({
     path: `${screenshots}/mobile-math-results.png`,
     fullPage: true,
   });
 
-  const downloaded = await downloadExtraction(page);
-  const expected = JSON.parse(
-    await readFile(path.join(root, "fixtures/math.json"), "utf8"),
-  );
-  expect(downloaded).toEqual({ ...expected, source: "fixture" });
-  expect(downloaded.problems[1].student_work.final_answer).toEqual({
-    text: null,
-    uncertain: false,
-  });
-  expect(downloaded.problems[2].student_work.final_answer).toEqual({
-    text: null,
-    uncertain: true,
-  });
-  await page.getByRole("button", { name: "Read more work" }).click();
+  await page.getByRole("button", { name: "Upload more work" }).click();
   await expect(
     page.getByRole("heading", { name: "Upload any of your homework", exact: true }),
   ).toBeFocused();
@@ -283,6 +285,104 @@ test("fractions flow preserves mistakes, step order, blanks, uncertainty, and JS
     page.getByRole("img", { name: "Preview of your selected work" }),
   ).toHaveCount(0);
 });
+
+test("problem tiles show checking, final verdicts, blanks, and hard-to-read writing without losing selection", async ({ page }) => {
+  const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
+  const result: Extraction = {
+    ...fixture,
+    source: "live",
+    problems: [
+      ...Array.from({ length: 4 }, (_, index) => ({
+        ...fixture.problems[0],
+        id: `checked-${index + 1}`,
+        label: { text: String(index + 1), uncertain: false },
+      })),
+      { ...fixture.problems[1], id: "blank-5", label: { text: "5", uncertain: false } },
+      { ...fixture.problems[2], id: "unclear-6", label: { text: "6", uncertain: false } },
+    ],
+  };
+  let releaseVerdicts!: () => void;
+  const verdictsReady = new Promise<void>((resolve) => { releaseVerdicts = resolve; });
+  await page.route("**/api/extract", (route) => route.fulfill({
+    status: 200,
+    headers: { "X-Sidekick-Upload-Id": "tile-verdicts" },
+    json: result,
+  }));
+  await page.route("**/api/learning/kid/uploads/tile-verdicts", async (route) => {
+    await verdictsReady;
+    await route.fulfill({
+      status: 200,
+      json: { id: "tile-verdicts", state: "completed", stage: "done", answers: ["correct", "incorrect", "ungraded", null, null, null] },
+    });
+  });
+  await page.route("**/api/games/kid/suggestion?*", (route) => route.fulfill({
+    status: 200,
+    json: { enabled: false, state: "off", reason: null, game: null, targetSkill: null, canRequest: false, runId: null },
+  }));
+  await page.getByLabel("Choose work image", { exact: true }).setInputFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
+  await page.getByRole("button", { name: "Read my work", exact: true }).click();
+  const tiles = page.locator(".problem-tile");
+  try {
+    await expect(tiles).toHaveCount(6);
+    for (let index = 0; index < 4; index += 1) {
+      await expect(tiles.nth(index)).toHaveAccessibleName(`Problem ${index + 1}, Checking…`);
+      await expect(tiles.nth(index).getByText("Checking…", { exact: true })).toBeVisible();
+    }
+    await expect(tiles.nth(4)).toHaveAccessibleName("Problem 5, Blank");
+    await expect(tiles.nth(5)).toHaveAccessibleName("Problem 6, Hard to read");
+    await tiles.nth(1).click();
+    await expect(tiles.nth(1)).toHaveAttribute("aria-pressed", "true");
+  } finally {
+    releaseVerdicts();
+  }
+  const words = ["Correct", "Not correct", "Not checked", "Not checked", "Blank", "Hard to read"];
+  for (let index = 0; index < words.length; index += 1) {
+    await expect(tiles.nth(index)).toHaveAccessibleName(`Problem ${index + 1}, ${words[index]}`);
+    await expect(tiles.nth(index).getByText(words[index], { exact: true })).toBeVisible();
+  }
+  await expect(tiles.nth(1)).toHaveAttribute("aria-pressed", "true");
+  await expect(tiles.nth(0).locator("svg")).toHaveCount(1);
+  await expect(tiles.nth(1).locator("svg")).toHaveCount(1);
+  await expect(page.getByLabel("Page answer summary", { exact: true })).toHaveText(
+    "Correct 1 · Not correct 1 · Not checked 2 · Hard to read 1 · Blank 1",
+  );
+  await expect(page.locator(".problem-detail").getByText("Not correct", { exact: true })).toBeVisible();
+  await expect(tiles.getByText("Checking…", { exact: true })).toHaveCount(0);
+  await assertNoHorizontalOverflow(page);
+});
+
+for (const state of ["building", "in_review", "build_failed"] as const) {
+  test(`the results hero follows the ${state} game card while the page stays browsable`, async ({ page }) => {
+    await page.route("**/api/games/kid/suggestion?*", (route) => route.fulfill({
+      status: 200,
+      json: {
+        enabled: true,
+        state: state === "build_failed" ? "none" : state,
+        reason: state === "build_failed" ? "build_failed" : null,
+        forHomework: true,
+        approval: false,
+        targetSkill: { id: "4.NF.A.1-1", name: "Equivalent fractions", subject: "math" },
+        game: null,
+        canRequest: false,
+        runId: null,
+      },
+    }));
+    await page.getByLabel("Choose work image", { exact: true }).setInputFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
+    await page.getByRole("button", { name: "Read my work", exact: true }).click();
+    const card = page.getByRole("region", { name: state === "build_failed" ? "No game this time" : "A game is on the way", exact: true });
+    await expect(card).toBeVisible();
+    await expect(page.locator(".kid-results-hero").getByText(
+      state !== "build_failed"
+        ? "Sidekick is making a game from your work. While you wait, peek at your page below."
+        : "Here's your page, problem by problem.",
+      { exact: true },
+    )).toBeVisible();
+    await page.getByRole("button", { name: "Problem 2, Blank", exact: true }).click();
+    await expect(page.locator(".problem-detail").getByRole("heading", { name: "Problem 2", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Upload more work", exact: true })).toBeVisible();
+    await assertNoHorizontalOverflow(page);
+  });
+}
 
 test("camera input reads ELA with passage, partial question, and selected answer", async ({
   page,
@@ -299,47 +399,45 @@ test("camera input reads ELA with passage, partial question, and selected answer
     .getByRole("button", { name: "Read my work", exact: true })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Here’s your work." }),
+    page.getByRole("heading", { name: "Nice work, Alex." }),
   ).toBeVisible();
-  await expect(page.getByText("ELA · detected", { exact: true })).toBeVisible();
-  await expect(page.getByText("Grade 3", { exact: true })).toBeVisible();
+  await expect(page.getByText("ELA · Grade 3", { exact: true })).toBeVisible();
   await expect(
     page.getByText("It was the first warm morning of spring.", {
       exact: false,
     }),
   ).toBeVisible();
-  const cards = page.getByRole("article");
+  const tiles = page.locator(".problem-tile");
+  const detail = page.locator(".problem-detail");
   await expect(
-    cards.nth(0).getByText("The story happens in winter.", { exact: true }),
+    detail.getByText("The story happens in winter.", { exact: true }),
+  ).toBeVisible();
+  await tiles.nth(1).click();
+  await expect(
+    detail.getByText("Blank", { exact: true }),
+  ).toBeVisible();
+  await tiles.nth(2).click();
+  await expect(
+    detail.getByText("Hard to read", { exact: true }),
   ).toBeVisible();
   await expect(
-    cards.nth(1).getByText("Blank response", { exact: true }),
+    detail.getByText("Why does … at the end?", { exact: false }),
   ).toBeVisible();
+  await expect(detail.getByRole("listitem")).toContainText("because she");
   await expect(
-    cards.nth(2).getByText("Unclear response", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    cards.nth(2).getByText("Why does … at the end?", { exact: false }),
-  ).toBeVisible();
-  await expect(cards.nth(2).getByRole("listitem")).toContainText("because she");
-  await expect(
-    cards.nth(2).getByText("Partly unreadable", { exact: true }),
+    detail.getByText("Partly unreadable", { exact: true }),
   ).toHaveCount(3);
+  await tiles.nth(3).click();
   await expect(
-    cards
-      .nth(3)
+    detail
       .getByRole("list", { name: "Answer choices" })
       .getByRole("listitem"),
   ).toHaveCount(3);
   await expect(
-    cards.nth(3).getByRole("link", { name: "See A seed for tomorrow" }),
-  ).toHaveAttribute("href", "#context-seed-passage");
-  const downloaded = await downloadExtraction(page);
-  expect(downloaded).toEqual({
-    ...JSON.parse(await readFile(path.join(root, "fixtures/ela.json"), "utf8")),
-    source: "fixture",
-  });
-  expect(downloaded.problems[3].student_work.selected_choice.text).toBe("B");
+    detail.locator("#context-seed-passage summary"),
+  ).toContainText("A seed for tomorrow");
+  await expect(detail.getByText("B", { exact: true }).last()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Download JSON", exact: true })).toHaveCount(0);
   await assertNoHorizontalOverflow(page);
   await mkdir(screenshots, { recursive: true });
   await page.screenshot({
@@ -381,9 +479,9 @@ test("native image chooser preserves the selected photo after a focus session ch
   await expect(page.getByText("math-worksheet.png", { exact: false })).toBeVisible();
   await page.getByRole("button", { name: "Read my work", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Here’s your work." }),
+    page.getByRole("heading", { name: "Nice work, Alex." }),
   ).toBeVisible();
-  await expect(page.getByText("Math · detected", { exact: true })).toBeVisible();
+  await expect(page.getByText("Math · Grade 4", { exact: true })).toBeVisible();
 });
 
 for (const mimeType of ["image/heic", "application/octet-stream"]) {
@@ -426,7 +524,7 @@ for (const mimeType of ["image/heic", "application/octet-stream"]) {
     expect(multipart!.includes(original)).toBe(true);
     expect(multipart!.toString("latin1")).toContain('filename="worksheet.HEIC"');
     expect(multipart!.toString("latin1")).toContain("Content-Type: image/heic");
-    await expect(page.getByRole("heading", { name: "Here’s your work." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Nice work, Alex." })).toBeVisible();
   });
 }
 
@@ -449,7 +547,7 @@ test("an unreadable HEIC photo shows an error and allows choosing a different im
   await input.setInputFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
   await expect(page.getByRole("img", { name: "Preview of your selected work" })).toBeVisible();
   await page.getByRole("button", { name: "Read my work", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Here’s your work." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nice work, Alex." })).toBeVisible();
 });
 
 test("a delayed HEIC preview cannot replace a newer image selection", async ({
@@ -490,7 +588,7 @@ test("a delayed HEIC preview cannot replace a newer image selection", async ({
   await expect(page.getByText("math-worksheet.png", { exact: false })).toBeVisible();
   await expect(page.getByText("older.heic", { exact: false })).toHaveCount(0);
   await page.getByRole("button", { name: "Read my work", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Here’s your work." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nice work, Alex." })).toBeVisible();
 });
 
 test("CSRF rejection keeps the photo and retries with a fresh token against the backend", async ({
@@ -541,7 +639,7 @@ test("CSRF rejection keeps the photo and retries with a fresh token against the 
   await freshToken;
   expect((await (await extracted).json()).source).toBe("fixture");
   await expect(
-    page.getByRole("heading", { name: "Here’s your work." }),
+    page.getByRole("heading", { name: "Nice work, Alex." }),
   ).toBeVisible();
   expect(attempts).toBe(2);
 });
@@ -631,7 +729,7 @@ test("provider failure keeps the photo and retry reaches the real backend", asyn
     .getByRole("button", { name: "Read my work", exact: true })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Here’s your work." }),
+    page.getByRole("heading", { name: "Nice work, Alex." }),
   ).toBeVisible();
   expect(attempts).toBe(2);
   await expect(
@@ -673,8 +771,9 @@ test("a slow reader response survives the external API proxy beyond thirty secon
   expect(Date.now() - started).toBeGreaterThanOrEqual(31_000);
   expect(response.status()).toBe(200);
   expect((await response.json()).source).toBe("fixture");
-  await expect(page.getByRole("heading", { name: "Here’s your work.", exact: true })).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(4);
+  await expect(page.getByRole("heading", { name: "Nice work, Alex.", exact: true })).toBeVisible();
+  await expect(page.locator(".problem-tile")).toHaveCount(4);
+  await expect(page.locator(".problem-detail")).toHaveCount(1);
 });
 
 for (const status of [500, 502]) {
@@ -708,7 +807,7 @@ for (const status of [500, 502]) {
     const extracted = page.waitForResponse((response) => response.url().endsWith("/api/extract") && response.status() === 200);
     await retry.click();
     expect((await (await extracted).json()).source).toBe("fixture");
-    await expect(page.getByRole("heading", { name: "Here’s your work.", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Nice work, Alex.", exact: true })).toBeVisible();
     expect(attempts).toBe(2);
   });
 }
@@ -778,13 +877,13 @@ test("cancelled extraction cannot replace a later upload", async ({
     .getByRole("button", { name: "Read my work", exact: true })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Here’s your work." }),
+    page.getByRole("heading", { name: "Nice work, Alex." }),
   ).toBeVisible();
-  await expect(page.getByText("ELA · detected", { exact: true })).toBeVisible();
+  await expect(page.getByText("ELA · Grade 3", { exact: true })).toBeVisible();
   releaseOldResponse();
   await pendingOldFinished;
-  await expect(page.getByText("ELA · detected", { exact: true })).toBeVisible();
-  await expect(page.getByText("Math · detected", { exact: true })).toHaveCount(
+  await expect(page.getByText("ELA · Grade 3", { exact: true })).toBeVisible();
+  await expect(page.getByText("Math · Grade 4", { exact: true })).toHaveCount(
     0,
   );
   expect(requests).toBe(2);
