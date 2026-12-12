@@ -1,0 +1,19 @@
+KIT.piece('abacus', {
+  spec: { what: 'A place value abacus: one rod for each place, with beads pushed on. Ten beads on a rod trade for one bead on the next rod.', use: 'Reading and building numbers to 9,999, what each digit is worth, zero as an empty rod, adding and taking away with regrouping.', params: { n: 'the number at the start (0 to 9999)', rods: 'how many rods, 2 to 4 (default: enough for the number, at least 3)' }, ops: { add: 'place (ones | tens | hundreds | thousands), n: push beads on; a rod holds 19 at most', take: 'place, n: slide beads off', trade: 'place: swap ten beads on this rod for one bead on the next rod', untrade: 'place: swap one bead on this rod for ten on the rod to its right', set: 'n: show another number' }, knobs: 'one more, one less, ten more, ten less; the value is the number', taps: 'rods (ones first)', parts: 'ones, tens, hundreds, thousands, number', sample: { params: { n: 247 }, ops: [{ op: 'add', place: 'ones', n: 5 }, { op: 'trade', place: 'ones' }, { op: 'add', place: 'tens', n: 6 }, { op: 'trade', place: 'tens' }] }, group: 'Place value', version: 1 },
+  digits(n, rods) { return rng(rods).map((i) => Math.floor(n / Math.pow(10, i)) % 10); },
+  init(p) { const n = lim(Math.round(p.n || 0), 0, 9999), rods = lim(p.rods || Math.max(3, String(n).length), 2, 4); need(n < Math.pow(10, rods), 'abacus: that number needs more rods'); return { b: this.digits(n, rods), x: {} }; },
+  width(s) { return s.b.length * 120 + 40; },
+  val(s) { return s.b.reduce((t, c, i) => t + c * Math.pow(10, i), 0); },
+  draw(s) { const W = this.width(s), X = (i) => W - 80 - i * 120; let h = `<g data-part="number" data-k="num">${TX(W / 2, 32, commas(this.val(s)), 'b sun')}</g><rect x="14" y="258" width="${W - 28}" height="12" rx="6" fill="${C.sand}"/>`;
+    s.b.forEach((c, i) => { const x = X(i); h += `<g data-part="${PLACES[i]}" data-tap="rods:${i}"><rect x="${x - 50}" y="48" width="100" height="218" fill="transparent"/>${LN(x, 56, x, 258, s.x[i] ? C.cream : C.soft, 6)}` + rng(c).map((k) => `<rect data-k="b${i}_${k}" x="${x - 34}" y="${246 - k * 10}" width="68" height="9" rx="4.5" fill="${c >= 10 && k >= c - 10 ? C.sun : C.orange}"/>`).join('') + '</g>' + TX(x, 296, c, 'b' + (c > 9 ? ' sun' : '')) + TX(x, 316, PLACES[i], 's'); });
+    return SVG(W, 324, h); },
+  rod(s, a, op) { const i = PLACES.indexOf(a.place); need(i >= 0 && i < s.b.length, 'abacus.' + op + ': no rod called ' + a.place); return i; },
+  ops: { add(s, a) { const i = PIECES.abacus.rod(s, a, 'add'), n = a.n || 1; need(n >= 1 && s.b[i] + n <= 19, 'abacus.add: a rod holds 19 beads at most'); s.b[i] += n; },
+    take(s, a) { const i = PIECES.abacus.rod(s, a, 'take'), n = a.n || 1; need(n >= 1 && s.b[i] >= n, 'abacus.take: not that many beads on the rod'); s.b[i] -= n; },
+    trade(s, a) { const i = PIECES.abacus.rod(s, a, 'trade'); need(i < s.b.length - 1, 'abacus.trade: there is no rod to trade to'); need(s.b[i] >= 10, 'abacus.trade: the rod needs ten beads first'); need(s.b[i + 1] < 19, 'abacus.trade: the next rod is full'); s.b[i] -= 10; s.b[i + 1] += 1; },
+    untrade(s, a) { const i = PIECES.abacus.rod(s, a, 'untrade'); need(i >= 1, 'abacus.untrade: the ones rod has nothing smaller'); need(s.b[i] >= 1, 'abacus.untrade: no bead to swap'); need(s.b[i - 1] <= 9, 'abacus.untrade: the smaller rod would overflow'); s.b[i] -= 1; s.b[i - 1] += 10; },
+    set(s, a) { const n = Math.round(a.n); need(n >= 0 && n < Math.pow(10, s.b.length), 'abacus.set: too big for these rods'); s.b = PIECES.abacus.digits(n, s.b.length); } },
+  knobs(s) { const P = this, go = (d) => () => { const n = P.val(s) + d; if (n >= 0 && n < Math.pow(10, s.b.length)) s.b = P.digits(n, s.b.length); }; return [{ t: '+1', f: go(1) }, { t: '−1', f: go(-1) }, { t: '+10', f: go(10) }, { t: '−10', f: go(-10) }]; },
+  value(s) { return this.val(s); },
+  tap: PICK.tap, picked: PICK.picked
+});

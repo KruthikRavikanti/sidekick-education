@@ -1,0 +1,16 @@
+KIT.piece('elapsed', {
+  spec: { what: 'A time line from a start time to an end time, hopped in friendly jumps: up to the next hour, across the whole hours, then the minutes left. The piece works out the jumps and the total.', use: 'Elapsed time, how long something lasts, counting up across the hour, start and end times in word problems.', params: { from: 'start time, like "2:45" or "9:50 am"', to: 'end time, like "4:10" or "1:15 pm" (give am and pm on both, or on neither)' }, ops: { hop: 'n: make the next jump (default 1)', all: 'make every jump', back: 'start again', total: 'show: write how long it is altogether', set: 'from, to' }, parts: 'start, end, h<index>, total', sample: { params: { from: '2:45', to: '4:10' }, ops: [{ op: 'hop' }, { op: 'hop' }, { op: 'hop' }, { op: 'total' }] }, group: 'Measurement', version: 1 },
+  tm(t) { const m = String(t).trim().match(/^(\d{1,2}):(\d{2})\s*(am|pm)?$/i); need(m && +m[1] >= 1 && +m[1] <= 12 && +m[2] < 60, 'elapsed: write times like 2:45 or 9:50 am'); return { v: (+m[1] % 12) * 60 + +m[2] + (m[3] && m[3].toLowerCase() === 'pm' ? 720 : 0), ap: !!m[3] }; },
+  read(p) { const A = this.tm(p.from === undefined ? '2:45' : p.from), B = this.tm(p.to === undefined ? '4:10' : p.to); need(A.ap === B.ap, 'elapsed: give am or pm on both times, or on neither'); let b = B.v; if (b <= A.v) b += A.ap ? 1440 : 720; const hops = []; let cur = A.v; const nh = Math.floor(cur / 60) * 60 + 60;
+    if (cur % 60 && nh <= b) { hops.push({ to: nh, t: '+ ' + (nh - cur) + ' min' }); cur = nh; } const hrs = Math.floor((b - cur) / 60); if (hrs) { cur += hrs * 60; hops.push({ to: cur, t: '+ ' + hrs + ' hr' }); } if (b > cur) hops.push({ to: b, t: '+ ' + (b - cur) + ' min' });
+    return { a: A.v, b, ap: A.ap, hops, k: 0, tot: false }; },
+  init(p) { return this.read(p); },
+  fmt(s, m) { const h = Math.floor(m / 60) % 24; return ((h % 12) || 12) + ':' + String(m % 60).padStart(2, '0') + (s.ap ? (h < 12 ? ' am' : ' pm') : ''); },
+  width() { return 620; },
+  draw(s) { const n = s.hops.length, X = (i) => 70 + i * 480 / n, P = this, T = s.b - s.a, mark = (i, m, part) => `<g data-part="${part}">${LN(X(i), 98, X(i), 122, C.sand, 4)}${TX(X(i), 150, P.fmt(s, m), '')}</g>`; let h = LN(X(0), 110, X(n), 110, C.sand, 4) + mark(0, s.a, 'start') + mark(n, s.b, 'end');
+    s.hops.slice(0, s.k).forEach((hp, i) => { const a = X(i), b = X(i + 1); h += `<g data-part="h${i}" data-k="h${i}"><path d="M${a} 100 Q${(a + b) / 2} 34 ${b} 100" fill="none" stroke="${C.sun}" stroke-width="4" stroke-linecap="round"/>${TX((a + b) / 2, 50, hp.t, 'sun')}</g>` + (i < n - 1 ? mark(i + 1, hp.to, 'm' + i) : ''); });
+    h += `<circle data-k="tok" cx="${X(s.k)}" cy="110" r="10" fill="${C.orange}"/>`;
+    if (s.tot) h += `<g data-part="total" data-k="tot">${TX(310, 198, P.fmt(s, s.a) + ' to ' + P.fmt(s, s.b) + ' is ' + [Math.floor(T / 60) ? Math.floor(T / 60) + ' hr' : '', T % 60 ? T % 60 + ' min' : ''].filter(Boolean).join(' '), 'b sun')}</g>`;
+    return SVG(620, 214, h); },
+  ops: { hop(s, a) { need(s.k < s.hops.length, 'elapsed.hop: already at the end time'); s.k = Math.min(s.hops.length, s.k + Math.max(1, a.n || 1)); }, all(s) { s.k = s.hops.length; }, back(s) { s.k = 0; }, total(s, a) { s.tot = a.show !== false; }, set(s, a) { Object.assign(s, PIECES.elapsed.read(a)); } }
+});

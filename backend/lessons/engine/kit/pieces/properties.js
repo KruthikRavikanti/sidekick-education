@@ -1,0 +1,17 @@
+KIT.piece('properties', {
+  spec: { what: 'A property of adding or multiplying, shown on real numbers: swap the order, move the brackets, spread a multiplier over a sum, add zero or multiply by one. The piece works out both sides so they can be seen to match.', use: 'The commutative, associative and distributive properties, the identity properties, using properties to make a calculation easier, why 3 × 4 and 4 × 3 match.', params: { kind: 'swap (commutative) | group (associative) | spread (distributive) | same (adding 0 or multiplying by 1) | zero (multiplying by 0)', sign: '+ or × (for swap, group and same)', a: '', b: '', c: 'the third number, for group and spread' }, ops: { other: 'show: write the second way', work: 'show: work out each side', name: 'show: the name of the property and what it says' }, parts: 'left, right, name', sample: { params: { kind: 'group', sign: '+', a: 7, b: 8, c: 2 }, ops: [{ op: 'other' }, { op: 'work' }, { op: 'name' }] }, group: 'Operations', version: 1 },
+  NAMES: { swap: ['commutative property', 'swap the order and the answer stays the same'], group: ['associative property', 'move the brackets and the answer stays the same'], spread: ['distributive property', 'multiply each part, then add'], same: ['identity property', 'the number stays the same'], zero: ['zero property', 'anything times zero is zero'] },
+  init(p) { const kind = p.kind || 'swap', t = /[×x*]/.test(String(p.sign || '+')), a = +p.a, b = +p.b, c = +p.c, f = (x, y) => t ? x * y : x + y, sg = t ? '×' : '+'; need(this.NAMES[kind], 'properties: kind is swap, group, spread, same or zero'); need(isFinite(a) && (kind === 'same' || kind === 'zero' || isFinite(b)) && ((kind !== 'group' && kind !== 'spread') || isFinite(c)), 'properties: a number is missing'); let L, R;
+    if (kind === 'swap') { L = [`${fnum4(a)} ${sg} ${fnum4(b)}`, [], f(a, b)]; R = [`${fnum4(b)} ${sg} ${fnum4(a)}`, [], f(b, a)]; }
+    else if (kind === 'group') { L = [`(${fnum4(a)} ${sg} ${fnum4(b)}) ${sg} ${fnum4(c)}`, [`${fnum4(f(a, b))} ${sg} ${fnum4(c)}`], f(f(a, b), c)]; R = [`${fnum4(a)} ${sg} (${fnum4(b)} ${sg} ${fnum4(c)})`, [`${fnum4(a)} ${sg} ${fnum4(f(b, c))}`], f(a, f(b, c))]; }
+    else if (kind === 'spread') { L = [`${fnum4(a)} × (${fnum4(b)} + ${fnum4(c)})`, [`${fnum4(a)} × ${fnum4(b + c)}`], a * (b + c)]; R = [`${fnum4(a)} × ${fnum4(b)} + ${fnum4(a)} × ${fnum4(c)}`, [`${fnum4(a * b)} + ${fnum4(a * c)}`], a * b + a * c]; }
+    else if (kind === 'same') { L = [`${fnum4(a)} ${sg} ${t ? 1 : 0}`, [], a]; R = [fnum4(a), [], a]; }
+    else { L = [`${fnum4(a)} × 0`, [], 0]; R = ['0', [], 0]; }
+    return { kind, L, R, ot: false, wk: false, nm: false }; },
+  width() { return 620; },
+  draw(s) { const side = (S, x, part) => { let g = `<g data-part="${part}" data-k="${part}">` + TX(x, 44, S[0], 'b'); if (s.wk) { S[1].forEach((t, i) => { g += TX(x, 84 + i * 36, '= ' + t, ''); }); g += TX(x, 84 + S[1].length * 36 + 4, '= ' + neg(fnum4(+S[2].toPrecision(12))), 'b sun'); } return g + '</g>'; }; let h = side(s.L, s.ot ? 160 : 310, 'left');
+    if (s.ot) h += TX(310, 44, '=', 'b lm') + side(s.R, 460, 'right'); const y = s.wk ? 84 + Math.max(s.L[1].length, s.R[1].length) * 36 + 44 : 84;
+    if (s.nm) h += `<g data-part="name" data-k="name">${TX(310, y, this.NAMES[s.kind][1], 'lm')}${TX(310, y + 26, this.NAMES[s.kind][0], 's')}</g>`;
+    return SVG(620, y + (s.nm ? 40 : -20), h); },
+  ops: { other(s, a) { s.ot = a.show !== false; }, work(s, a) { s.wk = a.show !== false; }, name(s, a) { s.nm = a.show !== false; } }
+});

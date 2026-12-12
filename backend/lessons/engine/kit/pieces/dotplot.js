@@ -1,0 +1,15 @@
+KIT.piece('dotplot', {
+  spec: { what: 'A line plot: a number line with a stack of dots above each value.', use: 'Recording and reading measurement data (also in halves and quarters), most and least common, range, median, mode.', params: { min: '', max: '', step: 'gap between marks; may be a fraction like "1/4"', counts: '{value: how many dots}', title: '' }, ops: { add: 'v, n: more dots above a value', color: 'v, style: sun | none', range: 'show: bracket from the smallest to the biggest value' }, taps: 'dots', parts: 'v<index>', sample: { params: { min: 1, max: 6, step: 1, counts: { 1: 2, 2: 4, 3: 1, 5: 3 }, title: 'Pets at home' }, ops: [{ op: 'add', v: 3, n: 2 }, { op: 'color', v: 2 }, { op: 'range' }] }, group: 'Data and chance', version: 1 },
+  ix(s, v) { const i = Math.round((num(v) - s.min) / s.step); need(i >= 0 && i < s.n, 'dotplot: ' + v + ' is not on the line'); return i; },
+  init(p) { const min = num(p.min === undefined ? 0 : p.min), max = num(p.max === undefined ? 10 : p.max), step = num(p.step || 1), n = Math.round((max - min) / step) + 1; need(n >= 2 && n <= 17, 'dotplot: 2 to 17 marks'); const s = { min, max, step, n, raw: String(p.step || 1), c: rng(n).map(() => 0), st: {}, title: p.title || '', range: false, x: {} }; Object.keys(p.counts || {}).forEach((k) => { const i = this.ix(s, k); s.c[i] = p.counts[k]; need(s.c[i] <= 8, 'dotplot: at most 8 dots in a stack'); }); return s; },
+  lab(s, i) { const v = s.min + i * s.step; if (Math.abs(v - Math.round(v)) < 1e-6) return String(Math.round(v)); const m = s.raw.match(/\/(\d+)$/); if (m) { const d = +m[1], t = Math.round(v * d), w = Math.floor(t / d); return (w ? w + ' ' : '') + (t - w * d) + '/' + d; } return fnum(v); },
+  width() { return 600; },
+  draw(s) { const x = (i) => +(40 + i * (520 / (s.n - 1))).toFixed(1), base = 232; let h = LN(24, base, 576, base, C.sand, 4), k = 0; if (s.title) h += TX(300, 20, s.title, 's sun');
+    rng(s.n).forEach((i) => { h += LN(x(i), base - 7, x(i), base + 7, C.sand, 3) + TX(x(i), base + 28, this.lab(s, i), 's'); rng(s.c[i]).forEach((j) => { h += `<circle data-k="d${i}_${j}" data-part="v${i}" data-tap="dots:${k}" cx="${x(i)}" cy="${base - 20 - j * 24}" r="10" fill="${s.st[i] ? C.sun : C.orange}" ${s.x[i + '_' + j] ? `stroke="${C.cream}" stroke-width="4"` : ''}/>`; k++; }); });
+    if (s.range) { const on = rng(s.n).filter((i) => s.c[i]); if (on.length) h += `<path d="M${x(on[0])} ${base + 40} v8 H${x(on[on.length - 1])} v-8" fill="none" stroke="${C.lime}" stroke-width="3"/>`; }
+    return SVG(600, base + 54, h); },
+  ops: { add(s, a) { const i = PIECES.dotplot.ix(s, a.v); s.c[i] += a.n || 1; need(s.c[i] <= 8, 'dotplot: at most 8 dots in a stack'); }, color(s, a) { const i = PIECES.dotplot.ix(s, a.v); if (a.style === 'none') delete s.st[i]; else s.st[i] = true; }, range(s, a) { s.range = a.show !== false; } },
+  keys(s) { const out = []; rng(s.n).forEach((i) => rng(s.c[i]).forEach((j) => out.push(i + '_' + j))); return out; },
+  tap(s, g, i) { const k = this.keys(s)[i]; if (k) s.x[k] = !s.x[k]; },
+  picked(s) { return this.keys(s).map((k, i) => s.x[k] ? i : -1).filter((i) => i >= 0); }
+});

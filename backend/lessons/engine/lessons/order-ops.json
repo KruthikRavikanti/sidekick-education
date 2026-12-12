@@ -1,0 +1,344 @@
+{
+ "id": "order-ops",
+ "order": 11,
+ "tag": "MATH · ORDER OF OPERATIONS",
+ "title": "Number 6, together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "kid": {
+  "name": "Ava"
+ },
+ "skill": {
+  "id": "5.OA.A.1-1",
+  "name": "Evaluate numerical expressions",
+  "slip": "Works left to right, adding before multiplying"
+ },
+ "source": {
+  "label": "Number 6 from your expressions page",
+  "title": "Expressions · Ava",
+  "problem": "6.  3 + 4 × 2 =",
+  "kid_answer": "14",
+  "answer": "11"
+ },
+ "facts": [
+  "4 × 2 = 8",
+  "3 + 8 = 11",
+  "3 + 4 = 7",
+  "7 × 2 = 14",
+  "2 × 3 = 6",
+  "10 - 6 = 4",
+  "3 + 4 × 2 = 11"
+ ],
+ "trick": "Times and divide go before plus and minus.",
+ "end": "3 + 4 × 2 = 11. You fixed number 6.",
+ "next": "Play Which First",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Hi Ava! Let's look at number six from your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Three plus four times two.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "left",
+         "lines": [
+          "3 + 4 × 2",
+          "= [a]"
+         ]
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "simplify",
+         "at": "right",
+         "expr": "3 + 4 × 2"
+        }
+       ]
+      },
+      "There are two jobs to do here, a plus and a times."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which job do you think we should do first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which part goes first?",
+      "options": [
+       {
+        "id": "plus",
+        "t": "3 + 4"
+       },
+       {
+        "id": "times",
+        "t": "4 × 2"
+       }
+      ],
+      "right": "times",
+      "hint": "One of these jobs is stronger than the other.",
+      "reply": {
+       "plus": "Going left to right makes sense, because that is how we read. But math has its own order.",
+       "times": "Yes! Let's see why that one goes first."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Times is stronger than plus, so it goes first.",
+       "do": [
+        {
+         "op": "hint",
+         "id": "s",
+         "when": 0.1
+        }
+       ]
+      },
+      {
+       "t": "Four times two is eight.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      "Now only the plus is left.",
+      {
+       "t": "Three plus eight is eleven.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 600
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "simplify",
+       "at": "right",
+       "expr": "10 − 2 × 3"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Here is a new one. Tap the sign for the job that goes first."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the sign that goes first.",
+      "on": "s2",
+      "value": "next",
+      "hint": "Look for the times sign. Times is stronger than minus.",
+      "not_yet": "Not quite yet. Look for the times sign.",
+      "then": [
+       {
+        "op": "next",
+        "id": "s2"
+       },
+       {
+        "op": "next",
+        "id": "s2"
+       }
+      ],
+      "after": "That's it! Times first, then minus. Ten minus six is four."
+     }
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Times and divide go before plus and minus!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "simplify",
+       "at": "right",
+       "expr": "3 + 4 × 2"
+      },
+      {
+       "op": "hint",
+       "id": "s3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to your problem.",
+      "Do the times first, then the plus. What do you get?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "What is 3 + 4 × 2?",
+      "right": 11,
+      "proof": "3 + 8 = 11",
+      "tiles": [
+       14,
+       11,
+       9
+      ],
+      "slip": 14,
+      "into": {
+       "id": "w",
+       "slot": "a"
+      },
+      "hint": "Four times two is eight. Then add the three.",
+      "not_yet": "Not quite yet. Do four times two first, then add three.",
+      "then": [
+       {
+        "op": "all",
+        "id": "s3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Eleven! You did the jobs in the right order.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Want to play Which First now?"
+    }
+   ]
+  }
+ ]
+}

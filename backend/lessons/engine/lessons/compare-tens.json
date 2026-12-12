@@ -1,0 +1,338 @@
+{
+ "id": "compare-tens",
+ "order": 9,
+ "tag": "MATH · COMPARING NUMBERS",
+ "title": "Number 7, together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "kid": {
+  "name": "Ben"
+ },
+ "skill": {
+  "id": "1.NBT.B.3-1",
+  "name": "Compare tens first, then ones",
+  "slip": "Compares the ones digits first"
+ },
+ "source": {
+  "label": "Number 7 from your math page",
+  "title": "Bigger or smaller · Ben",
+  "problem": "7.  Which is bigger, 47 or 52?",
+  "kid_answer": "47",
+  "answer": "52"
+ },
+ "facts": [
+  "52 > 47",
+  "5 > 4",
+  "7 > 2"
+ ],
+ "trick": "Compare the tens first.",
+ "end": "52 is bigger. You fixed number 7.",
+ "next": "Play Number Race",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Hi Ben! Let's look at number seven from your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Which is bigger, forty-seven or fifty-two?",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "cs",
+         "piece": "comparesign",
+         "at": "left",
+         "left": 47,
+         "right": 52
+        }
+       ]
+      },
+      "This one tricks lots of kids."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": [
+      "Look at the last digit of each number. A seven and a two.",
+      "Seven is bigger than two. So is forty-seven the bigger number?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is 47 the bigger number?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "Yes, 7 is more"
+       },
+       {
+        "id": "no",
+        "t": "No, 52 is"
+       }
+      ],
+      "right": "no",
+      "hint": "Think about which number has more tens.",
+      "reply": {
+       "yes": "Seven is bigger than two, that's true. But let's build both numbers and see.",
+       "no": "Good thinking! Let's build both numbers and see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "put",
+       "id": "b1",
+       "piece": "blocks",
+       "at": "right",
+       "tens": 4,
+       "ones": 7
+      }
+     ]
+    },
+    {
+     "wait": 300
+    },
+    {
+     "say": [
+      {
+       "t": "Here is forty-seven. It has four tens and seven ones.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b1",
+         "part": "count.tens",
+         "style": "glow",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "blocks",
+       "at": "right",
+       "tens": 5,
+       "ones": 2
+      }
+     ]
+    },
+    {
+     "wait": 300
+    },
+    {
+     "say": [
+      {
+       "t": "And here is fifty-two. It has five tens and two ones.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b2",
+         "part": "count.tens",
+         "style": "glow",
+         "when": 0.5
+        }
+       ]
+      },
+      "A ten is much bigger than a one, so the tens matter most."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b1"
+      },
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "pr",
+       "piece": "pairs",
+       "at": "right",
+       "left": [
+        "47",
+        "52"
+       ],
+       "right": [
+        "5 tens, 2 ones",
+        "4 tens, 7 ones"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Match each number to its tens and ones. Tap a number, then tap its partner."
+    },
+    {
+     "turn": {
+      "type": "match",
+      "ask": "Match each number.",
+      "on": "pr",
+      "right": {
+       "0": 1,
+       "1": 0
+      },
+      "hint": "The first digit tells you how many tens.",
+      "not_yet": "Not quite yet. Look at the first digit. That is how many tens.",
+      "after": "You matched them! Fifty-two has five tens, and forty-seven has only four."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When you compare two numbers, always look at the tens first!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "say": [
+      "Now back to number seven.",
+      "Five tens is more than four tens. Press the button to turn the sign, so the open side faces the bigger number."
+     ]
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Turn the sign.",
+      "on": "cs",
+      "right": "<",
+      "hint": "The open side of the sign always faces the bigger number.",
+      "not_yet": "Not quite yet. The open side should face fifty-two.",
+      "then": [
+       {
+        "op": "color",
+        "id": "cs",
+        "side": "right"
+       }
+      ],
+      "after": [
+       {
+        "t": "Fifty-two is bigger! You fixed number seven all by yourself.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Want to play Number Race now?"
+    }
+   ]
+  }
+ ]
+}

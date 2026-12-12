@@ -3,6 +3,7 @@ import "./globals.css";
 import "./accounts.css";
 import "./learning.css";
 import "./games.css";
+import "./lessons.css";
 import "./color-blocks.css";
 import "./portal.css";
 import { AccountSessionProvider } from "@/components/account-session";

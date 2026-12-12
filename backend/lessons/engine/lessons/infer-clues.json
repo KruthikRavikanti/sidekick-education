@@ -1,0 +1,321 @@
+{
+ "id": "infer-clues",
+ "order": 13,
+ "tag": "READING · READING BETWEEN THE LINES",
+ "title": "Number 2, together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "kid": {
+  "name": "Noah"
+ },
+ "skill": {
+  "id": "RL.4.1-1",
+  "name": "Draw inferences from details in a text",
+  "slip": "Answers from a guess, not from a clue in the text"
+ },
+ "source": {
+  "label": "Number 2 from your reading page",
+  "title": "Reading · Noah",
+  "problem": "2.  How does Sam feel?",
+  "kid_answer": "happy",
+  "answer": "scared"
+ },
+ "facts": [],
+ "trick": "A clue, plus what I know.",
+ "end": "Sam feels scared. You fixed number 2.",
+ "next": "Play Clue Hunt",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Hi Noah! Let's look at number two from your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here is the story about Sam.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "passage",
+         "at": "right",
+         "numbers": false,
+         "paragraphs": [
+          "Sam looked up at the tall diving board. His knees shook. He held the rail tight."
+         ]
+        }
+       ]
+      },
+      "The question asks how Sam feels."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The story never tells us how Sam feels. Do you think we can still work it out?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can we tell how Sam feels?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "Yes, from clues"
+       },
+       {
+        "id": "no",
+        "t": "No, it doesn't say"
+       }
+      ],
+      "right": "yes",
+      "hint": "Think about what Sam's body is doing.",
+      "reply": {
+       "no": "You're right that the story doesn't say it. But it leaves us clues, and we can be detectives.",
+       "yes": "Yes! The story leaves us clues, and we can be detectives."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "put",
+       "id": "i",
+       "piece": "infer",
+       "at": "right",
+       "boxes": [
+        {
+         "label": "The story says",
+         "text": "?"
+        },
+        {
+         "label": "I know",
+         "text": "?"
+        },
+        {
+         "label": "So I think",
+         "text": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "First, find a clue. His knees shook.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "His knees shook",
+         "when": 0.4
+        },
+        {
+         "op": "write",
+         "id": "i",
+         "i": 0,
+         "text": "His knees shook.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Next, think about what you already know. Knees shake when someone is afraid.",
+       "do": [
+        {
+         "op": "write",
+         "id": "i",
+         "i": 1,
+         "text": "Knees shake when you are afraid.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Put the clue and what you know together, and you can tell how Sam feels.",
+       "do": [
+        {
+         "op": "color",
+         "id": "i",
+         "i": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 600
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Your turn, detective! Tap one more sentence that is a clue about how Sam feels."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap another clue.",
+      "on": "t",
+      "match": "He held the rail",
+      "hint": "Look at what Sam does with his hands.",
+      "not_yet": "Not quite yet. Find the sentence about what Sam does with his hands.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t",
+        "match": "He held the rail"
+       }
+      ],
+      "after": "Yes! Holding on tight is another clue. People hold on tight when they are afraid."
+     }
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A clue, plus what you know, tells you what the story doesn't say!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "say": [
+      "Now back to your question.",
+      "Use the clues. Drag the word that tells how Sam feels."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "How does Sam feel?",
+      "tiles": [
+       "happy",
+       "scared",
+       "sleepy"
+      ],
+      "right": "scared",
+      "into": {
+       "id": "i",
+       "slot": "b2"
+      },
+      "hint": "His knees shook, and he held on tight.",
+      "not_yet": "Not quite yet. Shaking knees and holding on tight are the clues.",
+      "after": [
+       {
+        "t": "Scared! You worked that out from the clues, like a real detective.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Want to play Clue Hunt now?"
+    }
+   ]
+  }
+ ]
+}

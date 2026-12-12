@@ -1,0 +1,12 @@
+KIT.piece('bell', {
+  spec: { what: 'A bell curve with the mean in the middle and marks one, two and three standard deviations out.', use: 'Normal distributions, the 68-95-99.7 rule, z-scores, the share of data between two values.', params: { mean: '', sd: 'standard deviation', unit: 'optional word under the axis' }, ops: { shade: 'from, to (values on the axis; leave one out to shade a tail), label', point: 'v, label: a marked value', clear: '' }, parts: 'shade', sample: { params: { mean: 100, sd: 15 }, ops: [{ op: 'shade', from: 85, to: 115, label: '68%' }, { op: 'shade', from: 70, to: 130, label: '95%' }, { op: 'clear' }, { op: 'point', v: 120, label: 'z = 1.33' }] }, group: 'Data and chance', version: 1 },
+  init(p) { need(p.sd > 0, 'bell: sd must be more than 0'); return { m: p.mean || 0, sd: p.sd, unit: p.unit || '', sh: null, pts: [] }; },
+  width() { return 580; },
+  draw(s) { const x = (z) => 290 + z * 80, y = (z) => 200 - Math.exp(-z * z / 2) * 160, pts = (a, b) => rng(Math.round((b - a) * 20) + 1).map((i) => { const z = a + i / 20; return x(z).toFixed(1) + ',' + y(z).toFixed(1); }).join(' '); let h = '';
+    if (s.sh) { const a = s.sh.from === undefined ? -3.4 : lim((s.sh.from - s.m) / s.sd, -3.4, 3.4), b = s.sh.to === undefined ? 3.4 : lim((s.sh.to - s.m) / s.sd, -3.4, 3.4); h += `<polygon data-part="shade" data-k="sh${a.toFixed(2)}_${b.toFixed(2)}" points="${x(a).toFixed(1)},200 ${pts(a, b)} ${x(b).toFixed(1)},200" fill="${C.orange}"/>` + TX((x(a) + x(b)) / 2, 188, s.sh.label, 'dk'); }
+    h += `<polyline points="${pts(-3.4, 3.4)}" fill="none" stroke="${C.sand}" stroke-width="4"/>` + LN(14, 200, 566, 200, C.sand, 4);
+    rng(7).forEach((i) => { const z = i - 3; h += LN(x(z), 194, x(z), 206, C.sand, 3) + TX(x(z), 226, fnum(s.m + z * s.sd), 's' + (z ? '' : ' sun')); });
+    s.pts.forEach((p, i) => { const z = (p.v - s.m) / s.sd; h += `<g data-k="pt${i}">${LN(x(z), 200, x(z), y(z), C.lime, 4)}${TX(x(z), y(z) - 10, p.label, 's lm')}</g>`; });
+    return SVG(580, 250, h + (s.unit ? TX(290, 246, s.unit, 'xs') : '')); },
+  ops: { shade(s, a) { need(a.from !== undefined || a.to !== undefined, 'bell.shade: give from, to, or both'); s.sh = { from: a.from, to: a.to, label: a.label === undefined ? '' : String(a.label) }; }, point(s, a) { need(Math.abs(a.v - s.m) <= 3.4 * s.sd, 'bell.point: off the curve'); s.pts.push({ v: a.v, label: a.label === undefined ? '' : String(a.label) }); }, clear(s) { s.sh = null; s.pts = []; } }
+});

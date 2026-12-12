@@ -1,0 +1,399 @@
+{
+ "id": "equation-balance",
+ "order": 7,
+ "tag": "MATH · SOLVING EQUATIONS",
+ "title": "Number 4, together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "kid": {
+  "name": "Omar"
+ },
+ "skill": {
+  "id": "6.EE.B.7-1",
+  "name": "Solve x + p = q",
+  "slip": "Adds p to both sides"
+ },
+ "source": {
+  "label": "Number 4 from your equations page",
+  "title": "Equations · Omar",
+  "problem": "4.  x + 3 = 7,  x =",
+  "kid_answer": "10",
+  "answer": "4"
+ },
+ "facts": [
+  "7 - 3 = 4",
+  "4 + 3 = 7",
+  "7 + 3 = 10"
+ ],
+ "trick": "Undo it. Same thing on both sides.",
+ "end": "x = 4. You fixed number 4.",
+ "next": "Play Balance It",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Hi Omar! Let's look at number four from your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "x plus three equals seven.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "eq",
+         "piece": "equation",
+         "at": "left",
+         "left": "x + 3",
+         "right": "7"
+        }
+       ]
+      },
+      "The goal is to get x all by itself."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "balance",
+       "at": "right",
+       "left": [
+        "x",
+        3
+       ],
+       "right": [
+        7
+       ],
+       "x": 4
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      "Here is the same equation on a balance. The green box is x.",
+      "To get x alone, what should we do with the three?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What do we do with the 3?",
+      "options": [
+       {
+        "id": "add",
+        "t": "Add 3 to both"
+       },
+       {
+        "id": "take",
+        "t": "Take 3 from both"
+       }
+      ],
+      "right": "take",
+      "hint": "The three is sitting next to x. Do we want more of it there, or none of it?",
+      "reply": {
+       "add": [
+        {
+         "t": "Let's try adding three to both sides.",
+         "do": [
+          {
+           "op": "place",
+           "id": "b",
+           "side": "left",
+           "item": 3,
+           "when": 0.5
+          },
+          {
+           "op": "place",
+           "id": "b",
+           "side": "right",
+           "item": 3,
+           "when": 0.5
+          }
+         ]
+        },
+        "Now x has even more sitting next to it, so that did not get x alone.",
+        {
+         "t": "Let's put it back and try the other way.",
+         "do": [
+          {
+           "op": "take",
+           "id": "b",
+           "side": "left",
+           "item": 3,
+           "when": 0.3
+          },
+          {
+           "op": "take",
+           "id": "b",
+           "side": "right",
+           "item": 3,
+           "when": 0.3
+          }
+         ]
+        }
+       ],
+       "take": "Yes! Taking it away is how we get x alone."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Watch. I take three away from the left side.",
+       "do": [
+        {
+         "op": "both",
+         "id": "eq",
+         "text": "− 3",
+         "when": 0.3
+        },
+        {
+         "op": "take",
+         "id": "b",
+         "side": "left",
+         "item": 3,
+         "when": 0.6
+        }
+       ]
+      },
+      "Now x is alone. But look, the balance tipped!",
+      {
+       "t": "Whatever we do to one side, we have to do to the other side too.",
+       "do": [
+        {
+         "op": "step",
+         "id": "eq",
+         "left": "x",
+         "right": "?",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Your turn! Take three away from the right side too. Seven take away three. What is left?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "7 − 3 = ?",
+      "right": 4,
+      "proof": "7 - 3 = 4",
+      "tiles": [
+       4,
+       7,
+       10
+      ],
+      "slip": 10,
+      "into": {
+       "id": "eq",
+       "slot": "right"
+      },
+      "hint": "Start at seven and count back three.",
+      "not_yet": "Not quite yet. We are taking three away from seven.",
+      "then": [
+       {
+        "op": "take",
+        "id": "b",
+        "side": "right",
+        "item": 3
+       }
+      ],
+      "after": [
+       "Four! And the balance is level again.",
+       {
+        "t": "So x equals four.",
+        "do": [
+         {
+          "op": "reveal",
+          "id": "b",
+          "when": 0.3
+         },
+         {
+          "op": "color",
+          "id": "eq",
+          "row": 1,
+          "when": 0.3
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To get x alone, undo what was done to it, and do the same on both sides!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "say": [
+      "Now let's check it in your equation.",
+      {
+       "t": "Put four in where x was. What is four plus three?",
+       "do": [
+        {
+         "op": "color",
+         "id": "eq",
+         "row": 1,
+         "style": "none",
+         "when": 0.1
+        },
+        {
+         "op": "step",
+         "id": "eq",
+         "left": "4 + 3",
+         "right": "?",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "4 + 3 = ?",
+      "right": 7,
+      "proof": "4 + 3 = 7",
+      "tiles": [
+       1,
+       7,
+       12
+      ],
+      "into": {
+       "id": "eq",
+       "slot": "right"
+      },
+      "hint": "Start at four and count on three more.",
+      "not_yet": "Not quite yet. Start at four, and count on three more.",
+      "after": [
+       {
+        "t": "Seven! That matches, so x equals four is right.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       },
+       "You fixed number four all by yourself."
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Want to play Balance It now?"
+    }
+   ]
+  }
+ ]
+}

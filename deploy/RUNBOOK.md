@@ -222,6 +222,11 @@ A Railway project can run the same images without Caddy: Railway terminates TLS.
 - Homework games: with `SIDEKICK_GAMES_AUTOGENERATE=true`, a model, and `SIDEKICK_GAMES_NEW_EVERY_UPLOAD=true`, every
   upload gets a game written from its own questions. Each uses one of the family's `SIDEKICK_GAME_BUILDS_PER_DAY`
   (5 in production unless set); after that, and when a build is turned down, the skill's usual game is offered.
+- Guided lessons: set `SIDEKICK_LESSONS_ENABLED=true` and `SIDEKICK_LESSONS_AUTOBUILD=true` on the api service. They use
+  the same `VISION_API_KEY` for the writer, the voice (`gpt-4o-mini-tts`) and the listen-back (`gpt-transcribe`), and
+  the robot's browser, one at a time with game builds. To check them after a deploy without any family's homework, set
+  `SIDEKICK_LESSONS_SMOKE=true`, wait for the `lesson smoke {...}` line in the deploy log (`"status":"built"` is a
+  pass), then set it back to `false`: it spends model calls on every start.
 - Use the staging template's values with the Railway web domain in `APP_PUBLIC_URL`,
   `FRONTEND_ORIGIN`, `TRUSTED_ORIGINS` and `GOOGLE_REDIRECT_URI`. Keep
   `SIDEKICK_GAMES_REQUIRE_APPROVAL=true` and use synthetic family data only.

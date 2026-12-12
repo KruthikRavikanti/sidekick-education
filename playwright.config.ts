@@ -41,6 +41,9 @@ export default defineConfig({
         SIDEKICK_GAMES_PREMADE: "true",
         SIDEKICK_GAMES_NEW_EVERY_UPLOAD: "false",
         SIDEKICK_GAMES_PLAYGROUND: "false",
+        // Lessons are shown, and the tests store one themselves: nothing here can call a model to build one.
+        SIDEKICK_LESSONS_ENABLED: "true",
+        SIDEKICK_LESSONS_AUTOBUILD: "false",
         PASSWORD_POLICY: "dev",
         COOKIE_SECURE: "false",
         TRUSTED_ORIGINS: "http://localhost:3000",

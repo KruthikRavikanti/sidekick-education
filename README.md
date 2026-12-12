@@ -258,6 +258,40 @@ All 1,533 were written by Claude standing in for the model, to the same brief, k
 
 Known limits: a game shares one JavaScript realm with the kit, so a hostile game could fake what the robot sees; the robot and reviews are quality gates, and the frame is the security boundary. A frozen game can freeze its frame; the page watches a heartbeat and offers a restart. Review screenshots are not stored; reviewers play the game instead.
 
+## Guided lessons
+
+A guided lesson is a two-minute, talked-through walk back over one problem from the child's own page: the problem they slipped on, what the slip was, the idea behind it shown as a picture that moves, and the child finishing that same problem themselves. It sits above the game card on the child's results page when there is one. Most pages get none, and that is by design.
+
+**Lessons are data, not code.** One player (`backend/lessons/engine/player/`) and a kit of 332 tested pieces (`backend/lessons/engine/kit/pieces/`: number lines, fraction bars, grids, balances, tables, and so on) can play any lesson. A model only writes a script: which pieces go on the board, what they do, what the two friends say, and where the child takes a turn. It never writes code that runs in a child's browser.
+
+**When a lesson is built.** After an upload is read, the child's results page asks for a lesson (`backend/lessons/service.py`). It is built in the background, never while a request waits, and only when all of this holds:
+
+1. The problem is math, readable, answered, matched to a skill, and the gap engine marked the answer incorrect with no teacher's mark disputing it.
+2. A separate model call gives the right answer as plain arithmetic, and code re-works that arithmetic exactly. If it does not hold, or the child's answer turns out to match it, there is no lesson. A lesson shows a child their answer beside the right one, so it is only built when two separate checks agree the answer was a miss.
+3. The script passes the checker (`engine/checks.py`): every number sentence is re-worked, every turn's right answer is proven, every piece and action exists, nothing is too long, and none of the words Sidekick never says to a child appear.
+4. A robot (`scripts/lesson-robot.mjs`) plays the built page twice in headless Chromium under the page's real policy, once answering the right way and once slipping first. Both runs must reach the end with no error, no network request and nothing cut off.
+5. A second model reads the finished lesson, with pictures of every turn, for what code cannot judge: is everything said true, does it address this slip, would this child understand it.
+6. Every spoken line is recorded, then listened back to by a transcription model and compared with its script, with numbers compared as numbers. A line that came out as other words is recorded again once; if it is still off there is no lesson.
+
+A script that fails a check goes back to the writer with the reasons, up to three times, and one rewrite after the second reader. If the writer says no piece can picture the idea, it returns a kit request instead; the request is stored (`lesson_kit_requests`) and that page gets no lesson. Pages with nothing marked incorrect are settled from what is already stored, with no model call.
+
+**What the child's browser gets.** One self-contained page per lesson, in the same kind of locked frame games use: `<iframe sandbox="allow-scripts">`, `default-src 'none'`, scripts by nonce only, `connect-src 'none'`. The lesson's script, only the kit pieces it uses, the fonts and the recorded voice are all inside the page, and it is stored with the lesson (`lessons`, `lesson_audio`), so the lesson a child plays is exactly the one the robot played. Nothing about who the child is goes to a model or into a lesson: the child's name and the family's email are taken out of everything sent, lessons say "you", and a problem that itself contains the child's name is not taught from.
+
+**What a lesson changes.** Nothing but a record that it was watched (`lesson_views`). It does not move a skill's status and adds no evidence about the child's work. Deleting an upload deletes its lesson, sound and records with it.
+
+```bash
+npm run db:migrate                 # adds the lesson tables (migration 015)
+npm run lessons:kit                # rebuilds the kit's generated files after a change to kit/pieces or kit/helpers.js
+npm run lessons:verify             # checks and plays every lesson script in engine/lessons with the robot
+backend/.venv/bin/python -m backend.lessons robot backend/lessons/engine/lessons/area-inside.json --shots /tmp/area
+npm run lessons:smoke              # one whole build from a made-up page with the real model, robot and voice; saves nothing
+backend/.venv/bin/python -m backend.lessons status
+```
+
+Settings, all in `backend/.env.example`: `SIDEKICK_LESSONS_ENABLED` (default `false`; no child sees a lesson until it is on), `SIDEKICK_LESSONS_AUTOBUILD` (default `false`; build in the background when a results page asks), `SIDEKICK_LESSONS_REVIEW` (default `true`; the second reader), `SIDEKICK_LESSONS_SUBJECTS` (default `math`; reading answers cannot be re-worked by code, so reading lessons are not switched on), `SIDEKICK_LESSON_BUILDS_PER_DAY` (default `5` per family), `SIDEKICK_LESSON_VOICE` (`openai` or `silent`), `LESSON_TTS_MODEL`, `LESSON_TTS_VOICE`, `LESSON_TTS_VOICE_TRICK`, `LESSON_STT_MODEL`, `LESSONS_MODEL` (defaults to `GAMES_MODEL`, then `VISION_MODEL`), `LESSONS_REVIEW_MODEL` (the second reader; defaults to `VISION_MODEL`, because it is sent pictures), `LESSONS_TIMEOUT_SECONDS`, and `SIDEKICK_LESSONS_SMOKE` (run the smoke build once when the server starts). Building needs the `robot` image (Node and Chromium). `GET /api/lessons/health` is public and reports what is switched on, how many pieces the kit has, whether the robot can run, and counts of lessons and jobs; it says nothing about any family.
+
+A lesson build is about 4 to 7 model calls plus the voice, and takes one to three minutes. New kit pieces are still written and checked in the lesson lab outside this repo and copied into `kit/pieces`; the app does not write pieces by itself.
+
 ## Privacy, storage, and configuration
 
 Account sessions, parent PINs, ownership checks, sibling isolation, profile switching, CSRF, and route protection remain in force. State-changing API requests require an exact trusted `Origin` and a session-bound `X-CSRF-Token` obtained from `GET /api/auth/csrf`. Parent mode expires after 30 idle minutes; five wrong PINs lock the account gate for five minutes. Passwords and PINs use Argon2id. Keep `PASSWORD_POLICY=strict`, HTTPS, and secure cookies before a pilot; local development explicitly uses `APP_ENV=development`, `PASSWORD_POLICY=dev`, `COOKIE_SECURE=false`, and `TRUSTED_ORIGINS=http://localhost:3000`.

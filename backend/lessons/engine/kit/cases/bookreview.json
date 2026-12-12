@@ -1,0 +1,11 @@
+{"piece": "bookreview", "cases": [
+ {"name": "a full review", "params": {"title": "Dragon Summer", "author": "Mei Tanaka", "stars": 4, "about": "a girl who trains a dragon", "best": "when the dragon learns to fly", "for": "anyone who likes adventures"}, "ops": [{"op": "join"}], "has": ["Dragon Summer by Mei Tanaka is about a girl who trains a dragon.", "The best part is when the dragon learns to fly.", "I give it 4 out of 5 stars, and anyone who likes adventures would like it."]},
+ {"name": "blanks show as question marks and no review yet", "params": {"title": "Dragon Summer"}, "has": ["Dragon Summer", "?"], "lacks": ["Dragon Summer is", "I give it"]},
+ {"name": "only a title and stars", "params": {"title": "Dragon Summer", "stars": 5}, "ops": [{"op": "join"}], "has": ["Dragon Summer is a book I read.", "I give it 5 out of 5 stars."], "lacks": ["stars, and", "would like it."]},
+ {"name": "no stars given", "params": {"title": "Dragon Summer", "for": "Kids who like dragons"}, "ops": [{"op": "join"}], "has": ["Kids who like dragons would like it."], "lacks": ["I give it"]},
+ {"name": "a full stop already there is not doubled", "params": {"title": "Dragon Summer", "about": "A girl who trains a dragon.", "best": "The ending."}, "ops": [{"op": "join"}], "has": ["Dragon Summer is about a girl who trains a dragon.", "The best part is the ending."], "lacks": ["..", "dragon.."]},
+ {"name": "stars outside 1 to 5 are left out of the review", "params": {"title": "Dragon Summer", "stars": 9}, "ops": [{"op": "join"}], "lacks": ["out of 5 stars"]},
+ {"name": "a box is filled later", "params": {"title": "Dragon Summer"}, "ops": [{"op": "fill", "slot": "author", "value": "Mei Tanaka"}, {"op": "join"}], "has": ["Dragon Summer by Mei Tanaka is a book I read."]},
+ {"name": "joining with nothing filled", "params": {}, "ops": [{"op": "join"}], "refused": true},
+ {"name": "a box that does not exist", "params": {"title": "Dragon Summer"}, "ops": [{"op": "fill", "slot": "rating", "value": "4"}], "refused": true}
+]}

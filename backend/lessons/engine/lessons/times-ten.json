@@ -1,0 +1,311 @@
+{
+ "id": "times-ten",
+ "order": 15,
+ "tag": "MATH · TIMES TEN WITH DECIMALS",
+ "title": "Number 4, together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "kid": {
+  "name": "Sam"
+ },
+ "skill": {
+  "id": "5.NBT.A.2-1",
+  "name": "Multiply a decimal by a power of 10",
+  "slip": "Adds a zero on the end"
+ },
+ "source": {
+  "label": "Number 4 from your decimals page",
+  "title": "Decimals · Sam",
+  "problem": "4.  3.6 × 10 =",
+  "kid_answer": "3.60",
+  "answer": "36"
+ },
+ "facts": [
+  "3.6 × 10 = 36",
+  "4.5 × 10 = 45"
+ ],
+ "trick": "Times ten? Slide the digits left.",
+ "end": "3.6 × 10 = 36. You fixed number 4.",
+ "next": "Play Digit Slide",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Hi Sam! Let's look at number four from your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Three point six, times ten.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "left",
+         "lines": [
+          "3.6 × 10",
+          "= [a]"
+         ]
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pvshift",
+         "at": "right",
+         "n": "3.6"
+        }
+       ]
+      },
+      "Here is three point six on a place value chart."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "With whole numbers, we often put a zero on the end. Does a zero on the end make three point six any bigger?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is 3.60 bigger than 3.6?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "Yes, bigger"
+       },
+       {
+        "id": "no",
+        "t": "No, the same"
+       }
+      ],
+      "right": "no",
+      "hint": "Six tenths, and six tenths with no hundredths. Are they different?",
+      "reply": {
+       "yes": "A zero on the end does work for whole numbers. After a decimal point, though, it changes nothing, so we need another way.",
+       "no": "Good thinking! A zero after the decimal point changes nothing, so we need another way."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Times ten makes every digit worth ten times as much.",
+      {
+       "t": "So each digit slides one place to the left.",
+       "do": [
+        {
+         "op": "times",
+         "id": "p",
+         "by": 10,
+         "when": 0.3
+        }
+       ]
+      },
+      "The three moved to the tens. The six moved to the ones.",
+      {
+       "t": "The decimal point stayed put. It was the digits that moved.",
+       "do": [
+        {
+         "op": "caption",
+         "id": "p",
+         "text": "digits slide, the point stays",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 600
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "set",
+       "id": "p",
+       "n": "4.5"
+      },
+      {
+       "op": "caption",
+       "id": "p"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Here is four point five. Press a button to make it ten times as much."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Make 4.5 ten times as much.",
+      "on": "p",
+      "right": "45",
+      "hint": "Times ten slides the digits to the left.",
+      "not_yet": "Not quite yet. Times ten slides every digit one place to the left.",
+      "after": "Forty-five! The digits slid one place to the left."
+     }
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Times ten? Slide the digits left!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "set",
+       "id": "p",
+       "n": "3.6"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to your problem.",
+      "Slide the three and the six one place to the left. What is three point six times ten?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "What is 3.6 × 10?",
+      "right": 36,
+      "proof": "3.6 × 10 = 36",
+      "tiles": [
+       "3.60",
+       36,
+       360
+      ],
+      "slip": "3.60",
+      "into": {
+       "id": "w",
+       "slot": "a"
+      },
+      "hint": "The three slides to the tens. The six slides to the ones.",
+      "not_yet": "Not quite yet. Slide each digit just one place to the left.",
+      "then": [
+       {
+        "op": "times",
+        "id": "p",
+        "by": 10
+       }
+      ],
+      "after": [
+       {
+        "t": "Thirty-six! You slid the digits, and the point stayed put.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Want to play Digit Slide now?"
+    }
+   ]
+  }
+ ]
+}

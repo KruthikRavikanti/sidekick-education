@@ -31,6 +31,14 @@ async def serve(security, *, once=False):
                 raise RuntimeError('Processing worker could not check its queue.') from None
             print('Processing worker could not check its queue; retrying.', flush=True)
             done = False
+        try:
+            # Lessons keep their own small queue (one per upload). Build at most one between other jobs.
+            from backend.lessons.config import LessonSettings
+            if LessonSettings.from_env().enabled:
+                from backend.lessons import jobs as lesson_jobs
+                done = bool(await lesson_jobs.drain(security.db, security.clock, limit=1)) or done
+        except Exception:
+            print('Processing worker could not check the lesson queue; retrying.', flush=True)
         if once:
             return
         if not done:

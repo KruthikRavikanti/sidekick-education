@@ -1,0 +1,2658 @@
+{
+"abacus": {
+"full": true,
+"h": 330,
+"left": true,
+"right": true,
+"text": 15,
+"w": 400
+},
+"abcorder": {
+"full": true,
+"h": 196,
+"left": true,
+"right": true,
+"text": 28,
+"w": 180
+},
+"absvalue": {
+"full": true,
+"h": 262,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"accounts": {
+"full": true,
+"h": 216,
+"left": true,
+"right": true,
+"text": 15,
+"w": 420
+},
+"acronym": {
+"full": true,
+"h": 212,
+"left": true,
+"right": true,
+"text": 20,
+"w": 360
+},
+"adaptation": {
+"full": true,
+"h": 84,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"adjorder": {
+"full": true,
+"h": 109,
+"left": false,
+"right": true,
+"text": 15,
+"w": 520
+},
+"agreement": {
+"full": true,
+"h": 108,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"algebratiles": {
+"full": true,
+"h": 131,
+"left": true,
+"right": true,
+"text": 24,
+"w": 300
+},
+"allusion": {
+"full": true,
+"h": 176,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"alphabet": {
+"full": true,
+"h": 96,
+"left": true,
+"right": true,
+"text": 24,
+"w": 598
+},
+"alwaysnever": {
+"full": true,
+"h": 262,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"analogy": {
+"full": true,
+"h": 92,
+"left": false,
+"right": true,
+"text": 18,
+"w": 594
+},
+"angle": {
+"full": true,
+"h": 268,
+"left": false,
+"right": true,
+"text": 12,
+"w": 440
+},
+"anglepair": {
+"full": true,
+"h": 236,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"appeals": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 540
+},
+"areacut": {
+"full": true,
+"h": 178,
+"left": true,
+"right": true,
+"text": 15,
+"w": 440
+},
+"areamodel": {
+"full": true,
+"h": 203,
+"left": true,
+"right": true,
+"text": 24,
+"w": 300
+},
+"argument": {
+"full": true,
+"h": 240,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"arrange": {
+"full": true,
+"h": 84,
+"left": false,
+"right": true,
+"text": 20,
+"w": 640
+},
+"articles": {
+"full": true,
+"h": 88,
+"left": true,
+"right": true,
+"text": 17,
+"w": 520
+},
+"authorpurpose": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 540
+},
+"bag": {
+"full": true,
+"h": 282,
+"left": true,
+"right": true,
+"text": 28,
+"w": 520
+},
+"balance": {
+"full": true,
+"h": 276,
+"left": true,
+"right": true,
+"text": 20,
+"w": 560
+},
+"bars": {
+"full": true,
+"h": 134,
+"left": true,
+"right": true,
+"text": 25.2,
+"w": 600
+},
+"beads": {
+"full": true,
+"h": 164,
+"left": true,
+"right": true,
+"text": 28,
+"w": 520
+},
+"beaker": {
+"full": true,
+"h": 290,
+"left": true,
+"right": true,
+"text": 15,
+"w": 300
+},
+"bell": {
+"full": true,
+"h": 256,
+"left": false,
+"right": true,
+"text": 15,
+"w": 580
+},
+"benchmark": {
+"full": true,
+"h": 142,
+"left": true,
+"right": true,
+"text": 22,
+"w": 480
+},
+"bins": {
+"full": true,
+"h": 201,
+"left": false,
+"right": true,
+"text": 19.2,
+"w": 620
+},
+"blend": {
+"full": true,
+"h": 136,
+"left": true,
+"right": true,
+"text": 64,
+"w": 300
+},
+"blocks": {
+"full": true,
+"h": 284,
+"left": true,
+"right": true,
+"text": 20,
+"w": 432
+},
+"bond": {
+"full": true,
+"h": 232,
+"left": true,
+"right": true,
+"text": 28,
+"w": 320
+},
+"book": {
+"full": true,
+"h": 320,
+"left": false,
+"right": true,
+"text": 12,
+"w": 630
+},
+"bookreview": {
+"full": true,
+"h": 274,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"boxplot": {
+"full": true,
+"h": 214,
+"left": false,
+"right": true,
+"text": 12,
+"w": 600
+},
+"bubbles": {
+"full": true,
+"h": 215,
+"left": false,
+"right": true,
+"text": 15,
+"w": 560
+},
+"calendar": {
+"full": true,
+"h": 251,
+"left": true,
+"right": true,
+"text": 17,
+"w": 464
+},
+"causeeffect": {
+"full": true,
+"h": 153,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"chanceline": {
+"full": true,
+"h": 232,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"change": {
+"full": true,
+"h": 210,
+"left": true,
+"right": true,
+"text": 15,
+"w": 400
+},
+"changearc": {
+"full": true,
+"h": 84,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"charactermap": {
+"full": true,
+"h": 270,
+"left": false,
+"right": true,
+"text": 16,
+"w": 620
+},
+"checklist": {
+"full": true,
+"h": 224,
+"left": true,
+"right": true,
+"text": 22,
+"w": 363
+},
+"checksolution": {
+"full": true,
+"h": 208,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"circle": {
+"full": true,
+"h": 286,
+"left": true,
+"right": true,
+"text": 15,
+"w": 330
+},
+"circleeq": {
+"full": true,
+"h": 294,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"circlemeasure": {
+"full": true,
+"h": 258,
+"left": false,
+"right": true,
+"text": 15,
+"w": 660
+},
+"citation": {
+"full": true,
+"h": 128,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"clauses": {
+"full": true,
+"h": 202,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"clock": {
+"full": true,
+"h": 306,
+"left": true,
+"right": true,
+"text": 26,
+"w": 280
+},
+"coins": {
+"full": true,
+"h": 110,
+"left": true,
+"right": true,
+"text": 18,
+"w": 410
+},
+"collective": {
+"full": true,
+"h": 190,
+"left": false,
+"right": true,
+"text": 15,
+"w": 600
+},
+"column": {
+"full": true,
+"h": 364,
+"left": true,
+"right": true,
+"text": 44,
+"w": 328
+},
+"combine": {
+"full": true,
+"h": 131,
+"left": false,
+"right": true,
+"text": 20,
+"w": 640
+},
+"commas": {
+"full": true,
+"h": 69,
+"left": false,
+"right": true,
+"text": 17,
+"w": 640
+},
+"commonfactors": {
+"full": true,
+"h": 134,
+"left": true,
+"right": true,
+"text": 21,
+"w": 378
+},
+"comparesign": {
+"full": true,
+"h": 131,
+"left": true,
+"right": true,
+"text": 47.4,
+"w": 506
+},
+"completesquare": {
+"full": true,
+"h": 278,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"complexplane": {
+"full": true,
+"h": 286,
+"left": false,
+"right": true,
+"text": 15,
+"w": 660
+},
+"compound": {
+"full": true,
+"h": 126,
+"left": true,
+"right": true,
+"text": 52,
+"w": 392
+},
+"conflict": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 608
+},
+"congruent": {
+"full": true,
+"h": 282,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"connotation": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 540
+},
+"construct": {
+"full": true,
+"h": 296,
+"left": false,
+"right": true,
+"text": 15,
+"w": 500
+},
+"contents": {
+"full": true,
+"h": 195,
+"left": true,
+"right": true,
+"text": 19,
+"w": 440
+},
+"contextclue": {
+"full": true,
+"h": 184,
+"left": false,
+"right": true,
+"text": 17,
+"w": 640
+},
+"contraction": {
+"full": true,
+"h": 96,
+"left": true,
+"right": true,
+"text": 68,
+"w": 292
+},
+"coordgrid": {
+"full": true,
+"h": 312,
+"left": true,
+"right": true,
+"text": 12,
+"w": 330
+},
+"counters": {
+"full": true,
+"h": 175,
+"left": true,
+"right": true,
+"text": 20,
+"w": 556
+},
+"datacards": {
+"full": true,
+"h": 174,
+"left": true,
+"right": true,
+"text": 20,
+"w": 360
+},
+"datakinds": {
+"full": true,
+"h": 216,
+"left": true,
+"right": true,
+"text": 15,
+"w": 420
+},
+"degrees": {
+"full": true,
+"h": 185,
+"left": true,
+"right": true,
+"text": 30,
+"w": 560
+},
+"deviation": {
+"full": true,
+"h": 254,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"diagram": {
+"full": true,
+"h": 296,
+"left": false,
+"right": true,
+"text": 15,
+"w": 520
+},
+"dialogue": {
+"full": true,
+"h": 90,
+"left": false,
+"right": true,
+"text": 17,
+"w": 640
+},
+"dice": {
+"full": true,
+"h": 84,
+"left": true,
+"right": true,
+"text": 30,
+"w": 358
+},
+"dictionary": {
+"full": true,
+"h": 177,
+"left": true,
+"right": true,
+"text": 17,
+"w": 460
+},
+"distance": {
+"full": true,
+"h": 294,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"distribute": {
+"full": true,
+"h": 220,
+"left": true,
+"right": true,
+"text": 28,
+"w": 450
+},
+"divisible": {
+"full": true,
+"h": 252,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"dotplot": {
+"full": true,
+"h": 292,
+"left": false,
+"right": true,
+"text": 15,
+"w": 600
+},
+"doublebar": {
+"full": true,
+"h": 272,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"doubleline": {
+"full": true,
+"h": 210,
+"left": false,
+"right": true,
+"text": 15,
+"w": 600
+},
+"elapsed": {
+"full": true,
+"h": 220,
+"left": true,
+"right": true,
+"text": 20,
+"w": 620
+},
+"email": {
+"full": true,
+"h": 269,
+"left": false,
+"right": true,
+"text": 15,
+"w": 580
+},
+"endings": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 540
+},
+"equation": {
+"full": true,
+"h": 213,
+"left": true,
+"right": true,
+"text": 34,
+"w": 440
+},
+"essay": {
+"full": true,
+"h": 198,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"estimate": {
+"full": true,
+"h": 210,
+"left": false,
+"right": true,
+"text": 15,
+"w": 600
+},
+"evidence": {
+"full": true,
+"h": 188,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"evidencetypes": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 608
+},
+"expanded": {
+"full": true,
+"h": 80,
+"left": true,
+"right": true,
+"text": 60,
+"w": 458
+},
+"expectedvalue": {
+"full": true,
+"h": 166,
+"left": false,
+"right": true,
+"text": 16,
+"w": 620
+},
+"exprparts": {
+"full": true,
+"h": 179,
+"left": true,
+"right": true,
+"text": 15,
+"w": 360
+},
+"exprule": {
+"full": true,
+"h": 262,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"faces": {
+"full": true,
+"h": 132,
+"left": false,
+"right": true,
+"text": 15,
+"w": 586
+},
+"factfamily": {
+"full": true,
+"h": 256,
+"left": true,
+"right": true,
+"text": 28,
+"w": 540
+},
+"factopinion": {
+"full": true,
+"h": 216,
+"left": true,
+"right": true,
+"text": 15,
+"w": 420
+},
+"factorpairs": {
+"full": true,
+"h": 186,
+"left": true,
+"right": true,
+"text": 20,
+"w": 420
+},
+"factortree": {
+"full": true,
+"h": 198,
+"left": true,
+"right": true,
+"text": 20,
+"w": 300
+},
+"figure": {
+"full": true,
+"h": 231,
+"left": false,
+"right": true,
+"text": 17,
+"w": 640
+},
+"figuretypes": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 608
+},
+"fivew": {
+"full": true,
+"h": 176,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"fixup": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 608
+},
+"flashcard": {
+"full": true,
+"h": 180,
+"left": true,
+"right": true,
+"text": 36,
+"w": 320
+},
+"flatsolid": {
+"full": true,
+"h": 216,
+"left": true,
+"right": true,
+"text": 15,
+"w": 420
+},
+"flow": {
+"full": true,
+"h": 136,
+"left": false,
+"right": true,
+"text": 17,
+"w": 620
+},
+"formula": {
+"full": true,
+"h": 166,
+"left": true,
+"right": true,
+"text": 20,
+"w": 300
+},
+"fracadd": {
+"full": true,
+"h": 257,
+"left": true,
+"right": true,
+"text": 19,
+"w": 600
+},
+"fracarea": {
+"full": true,
+"h": 286,
+"left": true,
+"right": true,
+"text": 20,
+"w": 520
+},
+"fracdivide": {
+"full": true,
+"h": 272,
+"left": false,
+"right": true,
+"text": 14.8,
+"w": 600
+},
+"fracscale": {
+"full": true,
+"h": 198,
+"left": false,
+"right": true,
+"text": 15,
+"w": 600
+},
+"fracset": {
+"full": true,
+"h": 179,
+"left": true,
+"right": true,
+"text": 17.8,
+"w": 340
+},
+"fractionwall": {
+"full": true,
+"h": 222,
+"left": false,
+"right": true,
+"text": 15,
+"w": 600
+},
+"frayer": {
+"full": true,
+"h": 303,
+"left": false,
+"right": true,
+"text": 16,
+"w": 600
+},
+"functiontest": {
+"full": true,
+"h": 280,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"gallon": {
+"full": true,
+"h": 258,
+"left": false,
+"right": true,
+"text": 15,
+"w": 650
+},
+"genres": {
+"full": true,
+"h": 219,
+"left": false,
+"right": true,
+"text": 15,
+"w": 608
+},
+"geoboard": {
+"full": true,
+"h": 238,
+"left": true,
+"right": true,
+"text": 20,
+"w": 484
+},
+"graph": {
+"full": true,
+"h": 306,
+"left": true,
+"right": true,
+"text": 18,
+"w": 540
+},
+"graphread": {
+"full": true,
+"h": 190,
+"left": false,
+"right": true,
+"text": 15,
+"w": 680
+},
+"grid": {
+"full": true,
+"h": 195,
+"left": true,
+"right": true,
+"text": 26,
+"w": 412
+},
+"groups": {
+"full": true,
+"h": 170,
+"left": true,
+"right": true,
+"text": 24,
+"w": 332
+},
+"growth": {
+"full": true,
+"h": 328,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"halfplane": {
+"full": true,
+"h": 276,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"hands": {
+"full": true,
+"h": 222,
+"left": true,
+"right": true,
+"text": 40,
+"w": 420
+},
+"histogram": {
+"full": true,
+"h": 262,
+"left": false,
+"right": true,
+"text": 12,
+"w": 560
+},
+"howto": {
+"full": true,
+"h": 232,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"hundredchart": {
+"full": true,
+"h": 152,
+"left": true,
+"right": true,
+"text": 15,
+"w": 370
+},
+"hundredths": {
+"full": true,
+"h": 266,
+"left": true,
+"right": true,
+"text": 28,
+"w": 230
+},
+"ideatrack": {
+"full": true,
+"h": 190,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"infer": {
+"full": true,
+"h": 120,
+"left": false,
+"right": true,
+"text": 17,
+"w": 640
+},
+"interest": {
+"full": true,
+"h": 282,
+"left": false,
+"right": true,
+"text": 15,
+"w": 600
+},
+"irony": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 540
+},
+"journey": {
+"full": true,
+"h": 242,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"keyboard": {
+"full": true,
+"h": 214,
+"left": true,
+"right": true,
+"text": 20,
+"w": 540
+},
+"kwl": {
+"full": true,
+"h": 84,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"leads": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 608
+},
+"leftover": {
+"full": true,
+"h": 202,
+"left": true,
+"right": true,
+"text": 28,
+"w": 640
+},
+"lengths": {
+"full": true,
+"h": 228,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"letter": {
+"full": true,
+"h": 240,
+"left": true,
+"right": true,
+"text": 20,
+"w": 600
+},
+"letterform": {
+"full": true,
+"h": 286,
+"left": true,
+"right": true,
+"text": 99,
+"w": 320
+},
+"liketerms": {
+"full": true,
+"h": 93,
+"left": true,
+"right": true,
+"text": 22,
+"w": 424
+},
+"linegraph": {
+"full": true,
+"h": 270,
+"left": false,
+"right": true,
+"text": 12,
+"w": 600
+},
+"linepair": {
+"full": true,
+"h": 294,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"lines": {
+"full": true,
+"h": 276,
+"left": true,
+"right": true,
+"text": 15,
+"w": 460
+},
+"logform": {
+"full": true,
+"h": 228,
+"left": true,
+"right": true,
+"text": 40,
+"w": 520
+},
+"longdiv": {
+"full": true,
+"h": 298,
+"left": true,
+"right": true,
+"text": 40,
+"w": 198
+},
+"machine": {
+"full": true,
+"h": 117,
+"left": true,
+"right": true,
+"text": 26,
+"w": 470
+},
+"map": {
+"full": true,
+"h": 238,
+"left": true,
+"right": true,
+"text": 15,
+"w": 472
+},
+"mapping": {
+"full": true,
+"h": 230,
+"left": false,
+"right": true,
+"text": 15,
+"w": 480
+},
+"matrix": {
+"full": true,
+"h": 160,
+"left": true,
+"right": true,
+"text": 28,
+"w": 248
+},
+"matrixmath": {
+"full": true,
+"h": 176,
+"left": false,
+"right": true,
+"text": 15,
+"w": 510
+},
+"meter": {
+"full": true,
+"h": 138,
+"left": true,
+"right": true,
+"text": 22,
+"w": 640
+},
+"mirror": {
+"full": true,
+"h": 206,
+"left": true,
+"right": true,
+"text": 99,
+"w": 288
+},
+"mixed": {
+"full": true,
+"h": 180,
+"left": false,
+"right": true,
+"text": 15,
+"w": 530
+},
+"moods": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"multimeaning": {
+"full": true,
+"h": 220,
+"left": true,
+"right": true,
+"text": 16,
+"w": 420
+},
+"narrow": {
+"full": true,
+"h": 84,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"nested": {
+"full": true,
+"h": 324,
+"left": false,
+"right": true,
+"text": 18,
+"w": 600
+},
+"net": {
+"full": true,
+"h": 276,
+"left": false,
+"right": true,
+"text": 12,
+"w": 578
+},
+"newspaper": {
+"full": true,
+"h": 288,
+"left": false,
+"right": true,
+"text": 14,
+"w": 620
+},
+"notes": {
+"full": true,
+"h": 84,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"nounkinds": {
+"full": true,
+"h": 216,
+"left": true,
+"right": true,
+"text": 15,
+"w": 420
+},
+"numberline": {
+"full": true,
+"h": 196,
+"left": true,
+"right": true,
+"text": 22,
+"w": 660
+},
+"numberpath": {
+"full": true,
+"h": 108,
+"left": true,
+"right": true,
+"text": 20,
+"w": 510
+},
+"numbersets": {
+"full": true,
+"h": 300,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"numberwords": {
+"full": true,
+"h": 138,
+"left": true,
+"right": true,
+"text": 24,
+"w": 640
+},
+"oddeven": {
+"full": true,
+"h": 148,
+"left": true,
+"right": true,
+"text": 20,
+"w": 330
+},
+"opposites": {
+"full": true,
+"h": 212,
+"left": true,
+"right": true,
+"text": 28,
+"w": 520
+},
+"oreo": {
+"full": true,
+"h": 176,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"outcomes": {
+"full": true,
+"h": 242,
+"left": true,
+"right": true,
+"text": 15,
+"w": 357
+},
+"outline": {
+"full": true,
+"h": 202,
+"left": false,
+"right": true,
+"text": 13,
+"w": 560
+},
+"page": {
+"full": true,
+"h": 221,
+"left": false,
+"right": true,
+"text": 12,
+"w": 470
+},
+"pairs": {
+"full": true,
+"h": 158,
+"left": true,
+"right": true,
+"text": 20,
+"w": 600
+},
+"panels": {
+"full": true,
+"h": 143,
+"left": false,
+"right": true,
+"text": 17,
+"w": 590
+},
+"parabola": {
+"full": true,
+"h": 298,
+"left": false,
+"right": true,
+"text": 15,
+"w": 660
+},
+"paragraph": {
+"full": true,
+"h": 296,
+"left": false,
+"right": true,
+"text": 15,
+"w": 520
+},
+"parallel": {
+"full": true,
+"h": 201,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"paraphrase": {
+"full": true,
+"h": 228,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"partials": {
+"full": true,
+"h": 282,
+"left": true,
+"right": true,
+"text": 15,
+"w": 370
+},
+"pascal": {
+"full": true,
+"h": 210,
+"left": true,
+"right": true,
+"text": 15,
+"w": 440
+},
+"passage": {
+"full": true,
+"h": 147,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"pattern": {
+"full": true,
+"h": 112,
+"left": false,
+"right": true,
+"text": 12,
+"w": 472
+},
+"patternblocks": {
+"full": true,
+"h": 266,
+"left": true,
+"right": true,
+"text": 20,
+"w": 300
+},
+"percentbar": {
+"full": true,
+"h": 168,
+"left": false,
+"right": true,
+"text": 15,
+"w": 600
+},
+"percentchange": {
+"full": true,
+"h": 210,
+"left": true,
+"right": true,
+"text": 20,
+"w": 620
+},
+"perimeter": {
+"full": true,
+"h": 302,
+"left": true,
+"right": true,
+"text": 20,
+"w": 462
+},
+"phrases": {
+"full": true,
+"h": 53,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"pictograph": {
+"full": true,
+"h": 208,
+"left": true,
+"right": true,
+"text": 17,
+"w": 350
+},
+"picturerow": {
+"full": true,
+"h": 102,
+"left": true,
+"right": true,
+"text": 20,
+"w": 460
+},
+"pictures": {
+"full": true,
+"h": 124,
+"left": false,
+"right": true,
+"text": 18,
+"w": 640
+},
+"pie": {
+"full": true,
+"h": 220,
+"left": true,
+"right": true,
+"text": 28,
+"w": 570
+},
+"piecewise": {
+"full": true,
+"h": 276,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"plotmountain": {
+"full": true,
+"h": 292,
+"left": false,
+"right": true,
+"text": 12,
+"w": 620
+},
+"poem": {
+"full": true,
+"h": 168,
+"left": true,
+"right": true,
+"text": 20,
+"w": 390
+},
+"poemforms": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 608
+},
+"pointing": {
+"full": true,
+"h": 246,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"pointofview": {
+"full": true,
+"h": 101,
+"left": true,
+"right": true,
+"text": 21,
+"w": 640
+},
+"polyangles": {
+"full": true,
+"h": 282,
+"left": false,
+"right": true,
+"text": 15,
+"w": 650
+},
+"polydivide": {
+"full": true,
+"h": 206,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"polygon": {
+"full": true,
+"h": 190,
+"left": false,
+"right": true,
+"text": 15,
+"w": 608
+},
+"possessive": {
+"full": true,
+"h": 164,
+"left": true,
+"right": true,
+"text": 19,
+"w": 470
+},
+"powers": {
+"full": true,
+"h": 174,
+"left": true,
+"right": true,
+"text": 28,
+"w": 346
+},
+"pricetags": {
+"full": true,
+"h": 166,
+"left": true,
+"right": true,
+"text": 17,
+"w": 346
+},
+"probtree": {
+"full": true,
+"h": 212,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"pronouns": {
+"full": true,
+"h": 182,
+"left": false,
+"right": true,
+"text": 12,
+"w": 640
+},
+"proof": {
+"full": true,
+"h": 226,
+"left": false,
+"right": true,
+"text": 18,
+"w": 640
+},
+"proofread": {
+"full": true,
+"h": 106,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"properties": {
+"full": true,
+"h": 210,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"proportion": {
+"full": true,
+"h": 268,
+"left": false,
+"right": true,
+"text": 20,
+"w": 920
+},
+"pvchart": {
+"full": true,
+"h": 167,
+"left": true,
+"right": true,
+"text": 15,
+"w": 364
+},
+"pvshift": {
+"full": true,
+"h": 129,
+"left": true,
+"right": true,
+"text": 26,
+"w": 560
+},
+"quadbox": {
+"full": true,
+"h": 282,
+"left": true,
+"right": true,
+"text": 20,
+"w": 470
+},
+"quadfamily": {
+"full": true,
+"h": 232,
+"left": false,
+"right": true,
+"text": 12,
+"w": 640
+},
+"quadformula": {
+"full": true,
+"h": 256,
+"left": false,
+"right": true,
+"text": 20,
+"w": 640
+},
+"quadrants": {
+"full": true,
+"h": 280,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"radians": {
+"full": true,
+"h": 276,
+"left": false,
+"right": true,
+"text": 15,
+"w": 700
+},
+"radical": {
+"full": true,
+"h": 274,
+"left": false,
+"right": true,
+"text": 15,
+"w": 660
+},
+"ratechange": {
+"full": true,
+"h": 276,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"ratioplot": {
+"full": true,
+"h": 296,
+"left": false,
+"right": true,
+"text": 15,
+"w": 660
+},
+"ratiounits": {
+"full": true,
+"h": 141,
+"left": true,
+"right": true,
+"text": 24,
+"w": 600
+},
+"reasoning": {
+"full": true,
+"h": 84,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"receipt": {
+"full": true,
+"h": 248,
+"left": true,
+"right": true,
+"text": 18,
+"w": 380
+},
+"rectparts": {
+"full": true,
+"h": 262,
+"left": false,
+"right": true,
+"text": 12,
+"w": 460
+},
+"refers": {
+"full": true,
+"h": 88,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"register": {
+"full": true,
+"h": 216,
+"left": true,
+"right": true,
+"text": 15,
+"w": 420
+},
+"repeating": {
+"full": true,
+"h": 196,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"revise": {
+"full": true,
+"h": 230,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"revisemoves": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 608
+},
+"righttriangle": {
+"full": true,
+"h": 271,
+"left": false,
+"right": true,
+"text": 15,
+"w": 500
+},
+"rootfamily": {
+"full": true,
+"h": 232,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"roundhill": {
+"full": true,
+"h": 268,
+"left": false,
+"right": true,
+"text": 15,
+"w": 600
+},
+"roundsolid": {
+"full": true,
+"h": 246,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"ruler": {
+"full": true,
+"h": 204,
+"left": false,
+"right": true,
+"text": 12,
+"w": 600
+},
+"sample": {
+"full": true,
+"h": 148,
+"left": true,
+"right": true,
+"text": 20,
+"w": 550
+},
+"saysmeans": {
+"full": true,
+"h": 84,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"scale": {
+"full": true,
+"h": 306,
+"left": true,
+"right": true,
+"text": 15,
+"w": 320
+},
+"scatter": {
+"full": true,
+"h": 320,
+"left": false,
+"right": true,
+"text": 15,
+"w": 600
+},
+"scene": {
+"full": true,
+"h": 286,
+"left": true,
+"right": true,
+"text": 28,
+"w": 420
+},
+"scinote": {
+"full": true,
+"h": 196,
+"left": true,
+"right": true,
+"text": 15,
+"w": 320
+},
+"scoops": {
+"full": true,
+"h": 116,
+"left": true,
+"right": true,
+"text": 30,
+"w": 640
+},
+"script": {
+"full": true,
+"h": 183,
+"left": false,
+"right": true,
+"text": 15,
+"w": 580
+},
+"senses": {
+"full": true,
+"h": 259,
+"left": true,
+"right": true,
+"text": 17,
+"w": 390
+},
+"sentencecheck": {
+"full": true,
+"h": 204,
+"left": false,
+"right": true,
+"text": 14,
+"w": 640
+},
+"sentencekinds": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 608
+},
+"sentencetypes": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 540
+},
+"sequence": {
+"full": true,
+"h": 250,
+"left": false,
+"right": true,
+"text": 15,
+"w": 556
+},
+"shades": {
+"full": true,
+"h": 87,
+"left": false,
+"right": true,
+"text": 16,
+"w": 511
+},
+"shape": {
+"full": true,
+"h": 218,
+"left": true,
+"right": true,
+"text": 26,
+"w": 350
+},
+"share": {
+"full": true,
+"h": 215,
+"left": true,
+"right": true,
+"text": 19.2,
+"w": 600
+},
+"shiftgraph": {
+"full": true,
+"h": 294,
+"left": false,
+"right": true,
+"text": 15,
+"w": 650
+},
+"showtell": {
+"full": true,
+"h": 176,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"sieve": {
+"full": true,
+"h": 214,
+"left": false,
+"right": true,
+"text": 15,
+"w": 488
+},
+"signs": {
+"full": true,
+"h": 316,
+"left": false,
+"right": true,
+"text": 15,
+"w": 600
+},
+"similar": {
+"full": true,
+"h": 276,
+"left": true,
+"right": true,
+"text": 20,
+"w": 560
+},
+"simplify": {
+"full": true,
+"h": 171,
+"left": true,
+"right": true,
+"text": 26,
+"w": 434
+},
+"slice": {
+"full": true,
+"h": 246,
+"left": true,
+"right": true,
+"text": 28,
+"w": 470
+},
+"slope": {
+"full": true,
+"h": 294,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"solid": {
+"full": true,
+"h": 214,
+"left": true,
+"right": true,
+"text": 15,
+"w": 340
+},
+"soundalike": {
+"full": true,
+"h": 158,
+"left": false,
+"right": true,
+"text": 17,
+"w": 620
+},
+"soundboxes": {
+"full": true,
+"h": 92,
+"left": true,
+"right": true,
+"text": 46,
+"w": 300
+},
+"soundspell": {
+"full": true,
+"h": 178,
+"left": true,
+"right": true,
+"text": 22,
+"w": 450
+},
+"sourcecheck": {
+"full": true,
+"h": 176,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"spellchange": {
+"full": true,
+"h": 94,
+"left": true,
+"right": true,
+"text": 20,
+"w": 510
+},
+"spinner": {
+"full": true,
+"h": 268,
+"left": true,
+"right": true,
+"text": 15,
+"w": 440
+},
+"statquestion": {
+"full": true,
+"h": 232,
+"left": true,
+"right": true,
+"text": 15,
+"w": 420
+},
+"stemleaf": {
+"full": true,
+"h": 208,
+"left": true,
+"right": true,
+"text": 15,
+"w": 240
+},
+"stepcheck": {
+"full": true,
+"h": 180,
+"left": true,
+"right": true,
+"text": 24,
+"w": 600
+},
+"storymap": {
+"full": true,
+"h": 214,
+"left": false,
+"right": true,
+"text": 17,
+"w": 620
+},
+"storyorder": {
+"full": true,
+"h": 258,
+"left": false,
+"right": true,
+"text": 12,
+"w": 660
+},
+"strategy": {
+"full": true,
+"h": 258,
+"left": false,
+"right": true,
+"text": 15,
+"w": 500
+},
+"stretch": {
+"full": true,
+"h": 145,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"strips": {
+"full": true,
+"h": 152,
+"left": true,
+"right": true,
+"text": 20,
+"w": 620
+},
+"structures": {
+"full": true,
+"h": 184,
+"left": false,
+"right": true,
+"text": 15,
+"w": 650
+},
+"summary": {
+"full": true,
+"h": 196,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"swapword": {
+"full": true,
+"h": 132,
+"left": false,
+"right": true,
+"text": 17,
+"w": 640
+},
+"syllables": {
+"full": true,
+"h": 122,
+"left": true,
+"right": true,
+"text": 54,
+"w": 486
+},
+"syllabletypes": {
+"full": true,
+"h": 137,
+"left": true,
+"right": true,
+"text": 17,
+"w": 380
+},
+"symbol": {
+"full": true,
+"h": 84,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"system": {
+"full": true,
+"h": 306,
+"left": false,
+"right": true,
+"text": 15,
+"w": 650
+},
+"table": {
+"full": true,
+"h": 302,
+"left": true,
+"right": true,
+"text": 18,
+"w": 340
+},
+"tally": {
+"full": true,
+"h": 132,
+"left": true,
+"right": true,
+"text": 20,
+"w": 470
+},
+"tape": {
+"full": true,
+"h": 204,
+"left": true,
+"right": true,
+"text": 20,
+"w": 560
+},
+"taskcard": {
+"full": true,
+"h": 176,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"tchart": {
+"full": true,
+"h": 214,
+"left": false,
+"right": true,
+"text": 17,
+"w": 620
+},
+"tenses": {
+"full": true,
+"h": 172,
+"left": false,
+"right": true,
+"text": 16,
+"w": 620
+},
+"text": {
+"full": true,
+"h": 173,
+"left": true,
+"right": true,
+"text": 34,
+"w": 620
+},
+"theme": {
+"full": true,
+"h": 125,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"thermometer": {
+"full": true,
+"h": 306,
+"left": true,
+"right": true,
+"text": 15,
+"w": 270
+},
+"threeforms": {
+"full": true,
+"h": 242,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"tighten": {
+"full": true,
+"h": 190,
+"left": false,
+"right": true,
+"text": 17,
+"w": 640
+},
+"tiles": {
+"full": true,
+"h": 86,
+"left": true,
+"right": true,
+"text": 50,
+"w": 402
+},
+"timeline": {
+"full": true,
+"h": 280,
+"left": false,
+"right": true,
+"text": 12,
+"w": 620
+},
+"timestable": {
+"full": true,
+"h": 228,
+"left": true,
+"right": true,
+"text": 16,
+"w": 301
+},
+"towers": {
+"full": true,
+"h": 252,
+"left": true,
+"right": true,
+"text": 12,
+"w": 274
+},
+"transform": {
+"full": true,
+"h": 294,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"transitions": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 608
+},
+"tree": {
+"full": true,
+"h": 218,
+"left": true,
+"right": true,
+"text": 20,
+"w": 356
+},
+"trials": {
+"full": true,
+"h": 148,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+},
+"triangle": {
+"full": true,
+"h": 276,
+"left": false,
+"right": true,
+"text": 15,
+"w": 520
+},
+"trigratio": {
+"full": true,
+"h": 310,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"trisides": {
+"full": true,
+"h": 290,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"turn": {
+"full": true,
+"h": 336,
+"left": true,
+"right": true,
+"text": 20,
+"w": 340
+},
+"twotexts": {
+"full": true,
+"h": 138,
+"left": false,
+"right": true,
+"text": 18,
+"w": 640
+},
+"twoversions": {
+"full": true,
+"h": 84,
+"left": false,
+"right": true,
+"text": 16,
+"w": 640
+},
+"twoway": {
+"full": true,
+"h": 244,
+"left": true,
+"right": true,
+"text": 18,
+"w": 522
+},
+"unitchain": {
+"full": true,
+"h": 208,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"unitcircle": {
+"full": true,
+"h": 306,
+"left": false,
+"right": true,
+"text": 12,
+"w": 520
+},
+"unitkinds": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 540
+},
+"unitsteps": {
+"full": true,
+"h": 292,
+"left": false,
+"right": true,
+"text": 15,
+"w": 580
+},
+"vector": {
+"full": true,
+"h": 222,
+"left": false,
+"right": true,
+"text": 20,
+"w": 650
+},
+"venn": {
+"full": true,
+"h": 294,
+"left": false,
+"right": true,
+"text": 17,
+"w": 580
+},
+"verbals": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 540
+},
+"verbforms": {
+"full": true,
+"h": 260,
+"left": false,
+"right": true,
+"text": 12,
+"w": 640
+},
+"voice": {
+"full": true,
+"h": 99,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"vowelsound": {
+"full": true,
+"h": 176,
+"left": false,
+"right": true,
+"text": 15,
+"w": 560
+},
+"wave": {
+"full": true,
+"h": 306,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"web": {
+"full": true,
+"h": 290,
+"left": false,
+"right": true,
+"text": 16,
+"w": 600
+},
+"webpage": {
+"full": true,
+"h": 309,
+"left": false,
+"right": true,
+"text": 15,
+"w": 580
+},
+"wordcard": {
+"full": true,
+"h": 225,
+"left": false,
+"right": true,
+"text": 13,
+"w": 440
+},
+"wordfamily": {
+"full": true,
+"h": 144,
+"left": true,
+"right": true,
+"text": 22,
+"w": 370
+},
+"wordjobs": {
+"full": true,
+"h": 108,
+"left": false,
+"right": true,
+"text": 15,
+"w": 640
+},
+"wordladder": {
+"full": true,
+"h": 224,
+"left": true,
+"right": true,
+"text": 28,
+"w": 214
+},
+"wordparts": {
+"full": true,
+"h": 100,
+"left": true,
+"right": true,
+"text": 50,
+"w": 446
+},
+"wordproblem": {
+"full": true,
+"h": 135,
+"left": false,
+"right": true,
+"text": 20,
+"w": 640
+},
+"write": {
+"full": true,
+"h": 178,
+"left": true,
+"right": true,
+"text": 60,
+"w": 630
+},
+"writinglines": {
+"full": true,
+"h": 156,
+"left": true,
+"right": true,
+"text": 90,
+"w": 427
+},
+"writingtypes": {
+"full": true,
+"h": 216,
+"left": false,
+"right": true,
+"text": 15,
+"w": 540
+},
+"zeropairs": {
+"full": true,
+"h": 174,
+"left": true,
+"right": true,
+"text": 15,
+"w": 452
+},
+"zoomline": {
+"full": true,
+"h": 186,
+"left": false,
+"right": true,
+"text": 15,
+"w": 620
+}
+}

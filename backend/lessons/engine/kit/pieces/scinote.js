@@ -1,0 +1,16 @@
+KIT.piece('scinote', {
+  spec: { what: 'A number whose decimal point hops along until one digit is in front of it. Each hop is one power of ten. The piece counts the hops and writes the number in scientific notation.', use: 'Scientific notation for very big and very small numbers, positive and negative powers of ten, why the power is the number of hops.', params: { n: 'the number as text, like "45000" or "0.00032" (text keeps every zero)' }, ops: { hop: 'n: hop the point this many places toward its new home (default 1)', all: 'hop all the way', back: 'put the point back where it started', write: 'show: write the number as a number times a power of ten', set: 'n' }, knobs: 'hop left, hop right; the value is the power of ten so far', parts: 'digits, point, power', sample: { params: { n: '45000' }, ops: [{ op: 'hop' }, { op: 'hop', n: 2 }, { op: 'all' }, { op: 'write' }] }, group: 'Place value', version: 1 },
+  read(n) { const t = String(n).replace(/,/g, '').trim(); need(/^\d+(\.\d+)?$|^\.\d+$/.test(t), 'scinote: write the number in digits'); const q = t.split('.'), ip = (q[0] || '0').replace(/^0+(?=\d)/, ''), all = ip + (q[1] || ''), f = all.search(/[1-9]/); need(f >= 0, 'scinote: zero has no scientific notation'); need(all.length <= 13, 'scinote: 13 digits at most'); return { all, p0: ip.length, h: ip.length - (f + 1), e: 0, w: false }; },
+  init(p) { return this.read(p.n === undefined ? '45000' : p.n); },
+  width(s) { return Math.max(320, s.all.length * 40 + 60); },
+  mant(s) { const pc = s.p0 - s.e, L = s.all.slice(0, pc).replace(/^0+(?=\d)/, '') || '0', R = s.all.slice(pc).replace(/0+$/, ''); return L + (R ? '.' + R : ''); },
+  draw(s) { const W = this.width(s), x0 = (W - s.all.length * 40) / 2, bx = (i) => x0 + i * 40, pc = s.p0 - s.e, sg = s.e < 0 ? -1 : 1; let h = '<g data-part="digits">' + s.all.split('').map((d, i) => TX(bx(i) + 20, 62, d, 'h')).join('') + '</g>';
+    rng(Math.abs(s.e)).forEach((j) => { const a = bx(s.p0 - sg * j), b = bx(s.p0 - sg * (j + 1)); h += `<path d="M${a} 78 Q${(a + b) / 2} 112 ${b} 78" fill="none" stroke="${C.sun}" stroke-width="3" stroke-linecap="round"/>` + TX((a + b) / 2, 118, j + 1, 's sun'); });
+    if (s.e) h += `<circle cx="${bx(s.p0)}" cy="64" r="5" fill="none" stroke="${C.sand}" stroke-width="2"/>`;
+    h += `<circle data-part="point" data-k="pt" cx="${bx(pc)}" cy="64" r="6.5" fill="${C.sun}"/>`;
+    if (s.w) h += `<g data-part="power" data-k="pw">${POW(W / 2, 172, this.mant(s) + ' × 10', (s.e < 0 ? '−' : '') + Math.abs(s.e), 'h sun')}</g>`;
+    return SVG(W, 190, h); },
+  ops: { hop(s, a) { const n = a.n || 1, sg = s.h < 0 ? -1 : 1; need(n >= 1, 'scinote.hop: at least one hop'); need(Math.abs(s.e) + n <= Math.abs(s.h), 'scinote.hop: that goes past one digit in front of the point'); s.e += sg * n; }, all(s) { s.e = s.h; }, back(s) { s.e = 0; }, write(s, a) { s.w = a.show !== false; }, set(s, a) { const t = PIECES.scinote.read(a.n); Object.keys(s).forEach((k) => delete s[k]); Object.assign(s, t); } },
+  knobs(s) { const lo = Math.min(0, s.h), hi = Math.max(0, s.h); return [{ t: 'Hop left', f() { s.e = lim(s.e + 1, lo, hi); } }, { t: 'Hop right', f() { s.e = lim(s.e - 1, lo, hi); } }]; },
+  value(s) { return s.e; }
+});

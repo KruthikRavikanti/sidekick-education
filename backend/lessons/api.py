@@ -1,0 +1,58 @@
+"""Lesson routes. They reuse the app's cookie, profile version and CSRF boundary."""
+from fastapi import APIRouter, BackgroundTasks, Request
+from fastapi.responses import JSONResponse, Response
+
+from backend.accounts.security import AccountError, get_security, require_session
+from backend.processing import processing_mode
+from . import jobs, service
+from .models import FinishRequest, UploadRef
+
+router = APIRouter(prefix='/api/lessons')
+
+
+def kid_context(request):
+    active = require_session(request)
+    if active.mode != 'kid' or not active.active_kid_profile_id:
+        raise AccountError('kid_required', 'Choose a child profile to continue.', 403)
+    return get_security(request), active.active_kid_profile_id, active
+
+
+@router.get('/health')
+def health(request: Request):
+    return JSONResponse(service.health(get_security(request)), headers={'Cache-Control': 'no-store'})
+
+
+@router.get('/kid/suggestion')
+def suggestion(uploadId: str, request: Request):
+    security, kid_id, active = kid_context(request)
+    return service.suggestion(security, kid_id, uploadId, active)
+
+
+@router.post('/kid/request')
+def request_build(body: UploadRef, request: Request, background: BackgroundTasks):
+    security, kid_id, active = kid_context(request)
+    result = service.request_build(security, kid_id, body.uploadId, active)
+    # With a separate worker, the worker picks queued lessons up by itself. Otherwise the build runs here, after the reply.
+    if result.pop('kick') and processing_mode(security) != 'worker':
+        state = request.app.state
+        background.add_task(jobs.drain, security.db, security.clock, getattr(state, 'lesson_adapter', None), getattr(state, 'lesson_voice', None), getattr(state, 'lesson_robot', None))
+    return result
+
+
+@router.get('/kid/{lesson_id}')
+def lesson(lesson_id: str, request: Request):
+    security, kid_id, active = kid_context(request)
+    return service.lesson_view(security, kid_id, lesson_id, active)
+
+
+@router.get('/kid/{lesson_id}/frame')
+def lesson_frame(lesson_id: str, request: Request):
+    security, kid_id, active = kid_context(request)
+    html, headers = service.lesson_frame(security, kid_id, lesson_id, active)
+    return Response(content=html, headers=headers)
+
+
+@router.post('/kid/{lesson_id}/finish')
+def finish(lesson_id: str, body: FinishRequest, request: Request):
+    security, kid_id, active = kid_context(request)
+    return service.finish(security, kid_id, lesson_id, body, active)

@@ -1,0 +1,11 @@
+KIT.piece('scale', {
+  spec: { what: 'A weighing scale with a round dial and a needle.', use: 'Mass and weight in grams, kilograms, ounces or pounds; reading a dial between numbered marks.', params: { max: 'the number at the end of the dial', step: 'gap between numbered marks', value: 'what it reads', unit: 'text like kg', item: 'a word for what is on the scale', nudge: 'how far one press of the knob moves it' }, ops: { set: 'v', item: 'text' }, knobs: 'heavier, lighter; the value is the reading', parts: 'needle, item', sample: { params: { max: 10, step: 1, value: 3, unit: 'kg', item: 'melon' }, ops: [{ op: 'set', v: 6.5 }, { op: 'item', text: 'two melons' }, { op: 'set', v: 1 }] }, group: 'Measurement', version: 1 },
+  init(p) { const max = p.max || 10, step = p.step || 1; need(max / step <= 12, 'scale: at most 12 numbered marks'); return { max, step, v: p.value || 0, unit: p.unit || '', item: p.item || '', nudge: p.nudge || step / 2 }; },
+  width() { return 320; },
+  draw(s) { const cx = 160, cy = 180, deg = (v) => -135 + 270 * v / s.max; let h = (s.item ? TX(cx, 18, s.item, 's sun', 'data-part="item"') : '') + `<rect x="70" y="26" width="180" height="16" rx="8" fill="${C.sand}"/><rect x="150" y="40" width="20" height="34" fill="${C.sand}"/><circle cx="${cx}" cy="${cy}" r="112" fill="${C.cream}"/>`;
+    for (let v = 0; v <= s.max + 1e-9; v += s.step) { const a = PT(cx, cy, 104, deg(v)), b = PT(cx, cy, 90, deg(v)), t = PT(cx, cy, 72, deg(v)); h += LN(a[0], a[1], b[0], b[1], C.forest, 3) + TX(t[0], t[1] + 6, fnum(v), 's dk'); if (v + s.step / 2 <= s.max) { const c = PT(cx, cy, 104, deg(v + s.step / 2)), d = PT(cx, cy, 95, deg(v + s.step / 2)); h += LN(c[0], c[1], d[0], d[1], C.forest, 2); } }
+    const n = PT(cx, cy, 84, deg(s.v)); return SVG(320, 300, h + `<g data-part="needle">${LN(cx, cy, n[0], n[1], C.orange, 6)}<circle cx="${cx}" cy="${cy}" r="10" fill="${C.orange}"/></g>` + TX(cx, cy + 64, s.unit, 's dk')); },
+  ops: { set(s, a) { need(a.v >= 0 && a.v <= s.max, 'scale.set: off the dial'); s.v = a.v; }, item(s, a) { s.item = String(a.text || ''); } },
+  knobs(s) { return [{ t: 'Heavier', f() { s.v = lim(s.v + s.nudge, 0, s.max); } }, { t: 'Lighter', f() { s.v = lim(s.v - s.nudge, 0, s.max); } }]; },
+  value(s) { return fnum(s.v); }
+});

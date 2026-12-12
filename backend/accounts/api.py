@@ -19,7 +19,7 @@ router = APIRouter(prefix='/api')
 router.include_router(email_router)
 PUBLIC = {'/api/health', '/api/ready', '/api/auth/csrf', '/api/auth/signup', '/api/auth/login', '/api/auth/recovery',
           '/api/auth/providers', '/api/auth/google/start', '/api/auth/google/callback',
-          '/api/auth/password/reset', '/api/auth/email/verify', '/api/auth/capabilities'}
+          '/api/auth/password/reset', '/api/auth/email/verify', '/api/auth/capabilities', '/api/lessons/health'}
 UNVERIFIED_ALLOWED = {'/api/auth/session', '/api/auth/logout', '/api/auth/email/status', '/api/auth/email/resend'}
 
 

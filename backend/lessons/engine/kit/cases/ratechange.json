@@ -1,0 +1,13 @@
+{"piece": "ratechange", "cases": [
+ {"name": "x squared from 0 to 2", "params": {"rule": "x^2", "x1": 0, "x2": 2}, "ops": [{"op": "points"}, {"op": "triangle"}, {"op": "rate"}], "has": ["(0, 0) and (2, 4)", "rise 4, run 2", "4 ÷ 2 = 2"]},
+ {"name": "x squared from 0 to 3 is steeper", "params": {"rule": "x^2", "x1": 0, "x2": 2}, "ops": [{"op": "move", "x2": 3}, {"op": "rate"}], "has": ["9 ÷ 3 = 3"]},
+ {"name": "going left gives the same sign of slope", "params": {"rule": "x^2", "x1": 1, "x2": -2}, "ops": [{"op": "triangle"}, {"op": "rate"}], "has": ["(1, 1) and (−2, 4)", "rise 3, run −3", "3 ÷ −3 = −1"]},
+ {"name": "a line has the same rate everywhere", "params": {"rule": "2x + 1", "x1": -1, "x2": 3}, "ops": [{"op": "rate"}], "has": ["8 ÷ 4 = 2"]},
+ {"name": "a rate that is a fraction", "params": {"rule": "x^2", "x1": -1, "x2": 2}, "ops": [{"op": "rate"}], "has": ["3 ÷ 3 = 1"]},
+ {"name": "a decimal rule", "params": {"rule": "0.5x^2", "x1": 1, "x2": 3}, "ops": [{"op": "points"}, {"op": "rate"}], "has": ["(1, 0.5) and (3, 4.5)", "4 ÷ 2 = 2"]},
+ {"name": "a fraction answer", "params": {"rule": "x^2", "x1": 0, "x2": 2, "ymin": -2}, "ops": [{"op": "move", "x2": -3}, {"op": "rate"}], "has": ["9 ÷ −3 = −3"]},
+ {"name": "third of a unit", "params": {"rule": "x + 1", "x1": 0, "x2": 3}, "ops": [{"op": "rate"}], "has": ["3 ÷ 3 = 1"]},
+ {"name": "the same x twice", "params": {"rule": "x^2", "x1": 2, "x2": 2}, "refused": true},
+ {"name": "a point off the grid", "params": {"rule": "x^2", "x1": 0, "x2": 5}, "refused": true},
+ {"name": "a rule that cannot be read", "params": {"rule": "x^^2", "x1": 0, "x2": 1}, "refused": true}
+]}

@@ -1,0 +1,377 @@
+{
+ "id": "main-idea",
+ "order": 8,
+ "tag": "READING · MAIN IDEA",
+ "title": "Question 1, together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "kid": {
+  "name": "Priya"
+ },
+ "skill": {
+  "id": "RI.3.2-1",
+  "name": "Determine the main idea",
+  "slip": "Picks the first sentence or a detail"
+ },
+ "source": {
+  "label": "Question 1 from your reading page",
+  "title": "Night hunters · Priya",
+  "problem": "1.  The main idea is:",
+  "kid_answer": "big eyes",
+  "answer": "built to hunt at night"
+ },
+ "facts": [],
+ "trick": "Main idea: what all the details point to.",
+ "end": "You found the main idea!",
+ "next": "Play Main Idea Match",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Hi Priya! Let's look at the first question from your reading page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "It asks for the main idea of this passage.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Night hunters",
+         "paragraphs": [
+          "An owl has very big eyes. They let in lots of light when it is dark. Its soft feathers make no sound when it flies. Sharp claws help it grab a mouse fast. Every part of an owl helps it hunt at night."
+         ],
+         "numbers": false
+        }
+       ]
+      },
+      "The main idea is what the whole thing is mostly about."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "You picked the first sentence.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "An owl has very big eyes",
+         "style": "under",
+         "when": 0.3
+        }
+       ]
+      },
+      "Is the first sentence always the main idea?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is the first sentence always it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "Yes, always",
+        "hear": "Yes, always."
+       },
+       {
+        "id": "no",
+        "t": "Not always",
+        "hear": "Not always."
+       }
+      ],
+      "right": "no",
+      "hint": "Think about the other sentences. Are they all about eyes?",
+      "reply": {
+       "yes": "Lots of readers think so, and sometimes it is. But not every time, so let's test it.",
+       "no": "Right! Sometimes it is, but we have to test it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "web",
+       "at": "full",
+       "center": "?",
+       "spokes": [
+        "big eyes",
+        "soft feathers",
+        "sharp claws"
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    },
+    {
+     "say": [
+      "Here's the test. Let's pull out what each sentence is about.",
+      {
+       "t": "One part is about big eyes.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "i": 0,
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Another is about soft, quiet feathers.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "i": 1,
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "And another is about sharp claws.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "i": 2,
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "These are all details, and they all point to one big idea in the middle.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "w",
+         "part": "center",
+         "style": "glow",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Your turn! Big eyes, quiet feathers and sharp claws. What do they all help an owl do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What do they all help it do?",
+      "options": [
+       {
+        "id": "warm",
+        "t": "Stay warm",
+        "hear": "Stay warm."
+       },
+       {
+        "id": "hunt",
+        "t": "Hunt at night",
+        "hear": "Hunt at night."
+       }
+      ],
+      "right": "hunt",
+      "must": true,
+      "hint": "Think about when an owl is awake, and what it is looking for.",
+      "not_yet": "Not quite yet. Think about what the sharp claws are for.",
+      "then": [
+       {
+        "op": "center",
+        "id": "w",
+        "text": "built to hunt at night"
+       }
+      ],
+      "after": "Yes! Every detail helps the owl hunt at night."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The main idea is the one that all the details point to!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "passage",
+       "at": "full",
+       "title": "Night hunters",
+       "paragraphs": [
+        "An owl has very big eyes. They let in lots of light when it is dark. Its soft feathers make no sound when it flies. Sharp claws help it grab a mouse fast. Every part of an owl helps it hunt at night."
+       ],
+       "numbers": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to your passage.",
+      "One sentence says the big idea. Tap that sentence, and then press check."
+     ]
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the main idea sentence.",
+      "on": "p2",
+      "group": "sentences",
+      "match": [
+       "Every part of an owl"
+      ],
+      "hint": "Look for the sentence about the whole owl, not just one part.",
+      "not_yet": "Not quite yet. That is one detail. Find the sentence about every part of the owl.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p2",
+        "match": "Every part of an owl",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "That's it! Every part of an owl helps it hunt at night.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       },
+       "You found the main idea all by yourself."
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Want to play Main Idea Match now?"
+    }
+   ]
+  }
+ ]
+}

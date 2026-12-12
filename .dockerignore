@@ -22,3 +22,6 @@ test-results
 test-results-email
 *.tsbuildinfo
 .DS_Store
+backend/lessons/engine/player/pieces.js
+backend/lessons/engine/kit/catalog.json
+backend/lessons/engine/kit/KIT.md
