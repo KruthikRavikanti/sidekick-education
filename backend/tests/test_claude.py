@@ -21,10 +21,10 @@ from backend.gap import homework_models as hm
 from backend.games.models import GameDraft, GameReview
 from backend.lessons.writer import LessonKey, LessonReview, ModelLessonAdapter
 from backend.models import Extraction
-from backend.provider import ExtractionError, VisionSettings
+from backend.provider import ExtractionError, PageReading, VisionSettings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SHAPES = [Extraction, hm.GeneratedItems, hm.GradeDecision, hm.MappingDecision, hm.SignatureDecision, hm.SolverDecision,
+SHAPES = [Extraction, PageReading, hm.GeneratedItems, hm.GradeDecision, hm.MappingDecision, hm.SignatureDecision, hm.SolverDecision,
           hm.TeacherMarks, hm.TopicDecision, hm.VerificationDecision, hm.WorkCheck, GameDraft, GameReview, LessonKey, LessonReview]
 KEY = 'sk-ant-test-secret'
 REAL_CLIENT = httpx.AsyncClient
@@ -353,9 +353,10 @@ def test_a_big_page_photo_is_shrunk_to_what_claude_looks_at_and_small_pictures_g
     (lambda: httpx.Response(502, text='<html>private gateway words</html>'), 503, 'provider_unavailable', 3),
     (lambda: httpx.Response(200, content=b'event: error\ndata: {"type": "error", "error": {"type": "overloaded_error", "message": "private provider words"}}\n\n'), 503, 'provider_unavailable', 3),
     (lambda: httpx.Response(200, content=b'event: ping\ndata: {"type": "ping"}\n\n'), 503, 'provider_unavailable', 3),
-    (lambda: stream('{"worksheet": ', stopped='max_tokens'), 502, 'invalid_extraction', 1),
-    (lambda: stream('I cannot help with that.', stopped='refusal'), 502, 'invalid_extraction', 1),
-    (lambda: stream('{"problems": "not a list"}'), 502, 'invalid_extraction', 1),
+    # A page whose reply cannot be used is asked for once more (extract_with_vision), so each of these is two requests.
+    (lambda: stream('{"worksheet": ', stopped='max_tokens'), 502, 'invalid_extraction', 2),
+    (lambda: stream('I cannot help with that.', stopped='refusal'), 502, 'invalid_extraction', 2),
+    (lambda: stream('{"problems": "not a list"}'), 502, 'invalid_extraction', 2),
 ])
 def test_claude_failures_become_the_errors_sidekick_already_shows(kid_client, monkeypatch, on_claude, image_bytes, capsys, reply, status, code, requests):
     seen = stand_in(monkeypatch, lambda request: reply())

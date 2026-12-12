@@ -338,3 +338,76 @@ def test_health_exposes_no_credentials(client, monkeypatch):
     assert client.get("/api/health").json() == {"status": "ok", "mode": "live"}
     monkeypatch.setenv("SIDEKICK_FIXTURE_MODE", "true")
     assert client.get("/api/health").json() == {"status": "ok", "mode": "fixture"}
+
+
+def reading(problems, contexts=()):
+    """A page as a reader might send it back, contradictions and all."""
+    field = lambda text=None, uncertain=False: {"text": text, "uncertain": uncertain}
+    def problem(identifier, status, steps=(), final=None, refs=()):
+        return {"id": identifier, "label": field(identifier), "question": field("Use the fraction models to subtract."), "answer_choices": [], "context_refs": list(refs),
+                "student_work": {"steps": [field(step) for step in steps], "final_answer": final or field(), "selected_choice": field(), "status": status}}
+    return {"worksheet": {"title": field("Made-up page"), "subject": "math", "subject_uncertain": False, "printed_grade": field(), "directions": [],
+                          "shared_context": [{"id": ref, "type": "other", "title": field(), "content": field("Consider the expression shown.")} for ref in contexts]},
+            "problems": [problem(*item) if isinstance(item, tuple) else item for item in problems]}, field, problem
+
+
+def test_one_contradictory_answer_is_repaired_instead_of_costing_the_whole_page():
+    page, field, problem = reading([], contexts=("c1", "c1"))
+    page["problems"] = [
+        problem("8", "answered", refs=("c1", "not-on-the-page")),          # a shaded answer the reader gave no words for
+        problem("8", "blank", steps=("2/3 - 1/2",)),                          # called blank, with a step written down
+        problem("9", "blank", final=field(None, True)),                       # called blank, with an answer it could not read
+        problem("10", "unclear", final=field("8 1/8")),                       # called unclear, with nothing marked in doubt
+        problem("11", "answered", steps=("[shaded 4 of the 6 parts]",)),       # fine as it is
+    ]
+    with pytest.raises(ValidationError):
+        Extraction.model_validate(copy.deepcopy(page))   # the strict contract turns this page down, as before
+    loose = provider.PageReading.model_validate(copy.deepcopy(page))
+    fixed, made = provider.repair_reading(loose.model_dump())
+    result = Extraction.model_validate(fixed)
+    assert sorted(set(made)) == ["answered_without_words", "blank_with_work", "repeated_id", "unclear_without_doubt", "unknown_context"]
+    assert [(item.id, item.student_work.status, item.student_work.final_answer.uncertain) for item in result.problems] == [
+        ("8", "unclear", True), ("8-2", "answered", False), ("9", "unclear", True), ("10", "unclear", True), ("11", "answered", False)]
+    assert result.problems[0].context_refs == ["c1"] and [context.id for context in result.worksheet.shared_context] == ["c1", "c1-2"]
+    # Nothing that was transcribed is touched: every text is exactly what the reader sent.
+    texts = lambda data: [data["worksheet"]["title"]["text"]] + [(p["question"]["text"], [s["text"] for s in p["student_work"]["steps"]], p["student_work"]["final_answer"]["text"]) for p in data["problems"]]
+    assert texts(result.model_dump()) == texts(page)
+    # A reading with nothing to repair comes through untouched and unlabelled.
+    clean, _, _ = reading([("1", "answered", ("1/2 + 1/4 = 3/4",)), ("2", "blank")])
+    assert provider.repair_reading(copy.deepcopy(clean)) == (clean, [])
+
+
+def test_reading_a_page_repairs_asks_again_once_and_lets_outages_through(monkeypatch, capsys, image_bytes):
+    from backend.gap import vision
+    odd, _, _ = reading([("8", "answered")])
+    replies, asked = [], []
+
+    async def call(model, *, task, system, user, images=None, settings=None):
+        asked.append((model, task, images))
+        reply = replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return provider.PageReading.model_validate(copy.deepcopy(reply))
+    monkeypatch.setattr(vision, "structured_call", call)
+    unreadable = lambda: provider.ExtractionError("invalid_extraction", "The reading was incomplete. Please retry or take a clearer photo.")
+    # A drawn answer with no words: the page is read, that one answer is "unclear", and the log says so in a label.
+    replies[:] = [odd]
+    page = asyncio.run(provider.extract_with_vision(image_bytes))
+    assert isinstance(page, Extraction) and page.problems[0].student_work.status == "unclear" and len(asked) == 1
+    assert asked[0] == (provider.PageReading, "worksheet_extraction", [image_bytes])
+    assert "page reading repaired: answered_without_words" in capsys.readouterr().out
+    # A reply that cannot be used at all is asked for once more.
+    replies[:] = [unreadable(), odd]
+    assert asyncio.run(provider.extract_with_vision(image_bytes)).problems[0].id == "8" and len(asked) == 3
+    # Twice in a row: the page fails as it always did.
+    replies[:] = [unreadable(), unreadable()]
+    with pytest.raises(provider.ExtractionError) as stopped:
+        asyncio.run(provider.extract_with_vision(image_bytes))
+    assert stopped.value.code == "invalid_extraction" and len(asked) == 5
+    # A timeout is not asked for again here: the upload pauses and is retried as a whole.
+    replies[:] = [provider.ExtractionError("provider_timeout", "Reading took too long. Please retry.", 504), odd]
+    with pytest.raises(provider.ExtractionError) as slow:
+        asyncio.run(provider.extract_with_vision(image_bytes))
+    assert slow.value.code == "provider_timeout" and len(asked) == 6
+    # The reader is told how to write down an answer that is drawn, so it reaches the work check as "answered".
+    assert "[shaded 4 of the 6 parts of the bar]" in provider.SYSTEM_PROMPT and "status=answered always comes with at least one step" in provider.SYSTEM_PROMPT

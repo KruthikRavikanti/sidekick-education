@@ -10,7 +10,9 @@ import os
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
-from .models import Extraction
+from pydantic import ValidationError, model_validator
+
+from .models import Extraction, Problem, StudentWork
 
 OPENAI, CLAUDE = "openai", "claude"
 CLAUDE_BASE_URL = "https://api.anthropic.com/v1"
@@ -205,14 +207,105 @@ selected_choice={text:null,uncertain:false}. An unreadable response is unclear, 
 on its affected fields. Do not mistake a blank response for unreadable handwriting.
 Only put an answer in final_answer if a written final answer is identifiable; selected_choice
 is the label of an identifiable selected printed choice, otherwise null. Keep visible work in steps.
+When a response is drawn and not written (shading, a mark or jumps on a number line, a circled picture, a line
+joining two things), describe what is drawn in a few plain words in square brackets as one step, such as
+[shaded 4 of the 6 parts of the bar] or [two jumps back from 5 to 3], and use status=answered. Describe only
+what is visible; never say whether it is right.
+status=answered always comes with at least one step, a final answer or a selected choice. If marks are there but
+none of them can be put into words, use status=unclear with final_answer={text:null,uncertain:true}.
 Do not hallucinate questions on a blank, unusable image or an image without schoolwork; return problems=[].
 Return only the structured JSON object matching the schema, with all required keys.
 """
 
 
+class ReadWork(StudentWork):
+    @model_validator(mode="after")
+    def status_matches_visible_work(self):
+        return self   # checked after repair_reading, by Extraction itself
+
+
+class ReadProblem(Problem):
+    student_work: ReadWork
+
+
+# A page as the reader sends it back: the same fields as Extraction, without the rules that turn one contradictory
+# answer into an unusable page. extract_with_vision repairs it and then holds it to those rules. (A comment, not a
+# docstring: a docstring would be sent to the model as part of the reply shape.)
+class PageReading(Extraction):
+    problems: list[ReadProblem]
+
+    @model_validator(mode="after")
+    def validate_references(self):
+        return self
+
+
+def repair_reading(page: dict) -> tuple[dict, list[str]]:
+    """Settle the small contradictions a reader's reply can hold, so one odd answer never costs the whole page (and
+    with it the whole upload). No transcribed text is changed: only a status, a doubt flag, a reference or an id.
+    Returns the page and a label for each kind of repair made, for the log.
+
+    - "answered" with nothing written down (a drawn or shaded answer the reader gave no words for): unclear,
+      with the final answer marked in doubt, so the child sees "Hard to read" and never a verdict on nothing.
+    - "blank" with work written down: answered, or unclear when any of that work is in doubt.
+    - "unclear" with nothing marked in doubt: the final answer is marked in doubt.
+    - A reference to shared context that is not on the page is dropped. A repeated id gets a number added.
+    """
+    made = []
+    seen = set()
+    for context in page["worksheet"]["shared_context"]:
+        if context["id"] in seen:
+            made.append("repeated_id")
+            context["id"] = next(f"{context['id']}-{n}" for n in range(2, 1000) if f"{context['id']}-{n}" not in seen)
+        seen.add(context["id"])
+    contexts, seen = seen, set()
+    for problem in page["problems"]:
+        if problem["id"] in seen:
+            made.append("repeated_id")
+            problem["id"] = next(f"{problem['id']}-{n}" for n in range(2, 1000) if f"{problem['id']}-{n}" not in seen)
+        seen.add(problem["id"])
+        known = [ref for ref in problem["context_refs"] if ref in contexts]
+        if len(known) != len(problem["context_refs"]):
+            made.append("unknown_context")
+            problem["context_refs"] = known
+        work = problem["student_work"]
+        final, choice = work["final_answer"], work["selected_choice"]
+        written = bool(work["steps"]) or final["text"] is not None or choice["text"] is not None
+        doubt = lambda: any(field["uncertain"] for field in [*work["steps"], final, choice])
+        if work["status"] == "blank" and (written or doubt()):
+            made.append("blank_with_work")
+            work["status"] = "unclear" if doubt() else "answered"
+        if work["status"] == "answered" and not written:
+            made.append("answered_without_words")
+            work["status"], final["uncertain"] = "unclear", True
+        if work["status"] == "unclear" and not doubt():
+            made.append("unclear_without_doubt")
+            final["uncertain"] = True
+    return page, made
+
+
+READ_TRIES = 2
+
+
 async def extract_with_vision(image: bytes) -> Extraction:
+    """Read one page. A reply that cannot be used at all is asked for once more, and a reply with small
+    contradictions is repaired, because one unusable page pauses the whole upload and a retry lands on the same page.
+    What was repaired is logged as labels only, never a word from the page."""
     from .gap.vision import structured_call
-    return await structured_call(
-        Extraction, task="worksheet_extraction", system=SYSTEM_PROMPT,
-        user="Transcribe this schoolwork page and all visible student work.", images=[image],
-    )
+    unusable = ExtractionError("invalid_extraction", "The reading was incomplete. Please retry or take a clearer photo.")
+    for attempt in range(READ_TRIES):
+        try:
+            reading = await structured_call(
+                PageReading, task="worksheet_extraction", system=SYSTEM_PROMPT,
+                user="Transcribe this schoolwork page and all visible student work.", images=[image],
+            )
+            page, made = repair_reading(reading.model_dump())
+            if made:
+                print("page reading repaired: " + ",".join(sorted(set(made))), flush=True)
+            return Extraction.model_validate(page)
+        except ValidationError:
+            print("page reading unusable after repair", flush=True)
+        except ExtractionError as error:
+            if error.code != "invalid_extraction":
+                raise   # a timeout or an outage: the upload pauses and can be retried as a whole
+            print("page reading unusable: asked again" if attempt < READ_TRIES - 1 else "page reading unusable twice", flush=True)
+    raise unusable
