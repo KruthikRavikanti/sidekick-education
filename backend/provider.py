@@ -185,6 +185,8 @@ The grade is a school grade level, such as Grade 5, and may be part of the title
 such as 67% or 18/22, is never the grade.
 Extract title, directions, and shared passages/tables/diagram labels as shared_context with
 stable ids and type. Transcribe table rows in order and preserve their labels in content.
+shared_context is only for a passage, table, diagram or set of data that problems refer to. A subtitle or unit name
+under the page's heading is not shared context: leave it out, or keep it in the title.
 The title is the page's main heading on one line. Directions are only instructions for the whole page or a
 whole section. An instruction printed for one numbered problem belongs in that problem's question and is not
 repeated in directions. Leave out of the title and the directions: learning targets (lines such as "I can ..."),

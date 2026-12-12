@@ -1,6 +1,6 @@
 """Private homework decisions; transcription is always kept separately and verbatim."""
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
 
 
 class Decision(BaseModel):
@@ -34,6 +34,8 @@ class WorkCheck(Decision):
 class ReviewedGrade(GradeDecision):
     """A verdict kept together with the reading of the child's work it came with, when there is one."""
     work: WorkCheck | None = None
+    # How the verdict was reached, as a short label for the log (settle sets it). Never saved, never sent anywhere.
+    _why: str = PrivateAttr("")
 
 
 class MappingDecision(Decision):
