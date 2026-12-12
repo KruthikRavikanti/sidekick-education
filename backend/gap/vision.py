@@ -16,7 +16,8 @@ from .homework_models import (
 )
 
 PROMPT_VERSION = "sidekick-gap-v1"
-_CONCURRENCY = asyncio.Semaphore(3)
+# How many model calls may be in flight at once, across reading, checking and game writing.
+_CONCURRENCY = asyncio.Semaphore(6)
 T = TypeVar("T", bound=BaseModel)
 TOPIC_LIMIT = 6
 TOPIC_INSTRUCTION = """From the supplied skill list, choose up to six subskill ids (written like 6.RP.A.3-1) that the worksheet's

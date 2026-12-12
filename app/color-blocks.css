@@ -161,9 +161,11 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
 .results-kid .kid-results-page-heading > div { flex: 1 1 auto; min-width: 0; }
 .results-kid .kid-results-metadata { text-transform: uppercase; font-size: 12px; margin: 0 0 10px; }
 .results-kid .kid-results-page h2 { margin: 0; color: var(--forest); font-size: clamp(30px, 4.2vw, 40px); line-height: 1.12; }
+/* A long printed title (a test's full name) is set smaller, so it stays a heading and not a wall of words. */
+.results-kid .kid-results-page h2.kid-results-title-long { font-size: clamp(20px, 2.6vw, 26px); line-height: 1.25; }
 .results-kid .kid-results-directions { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: var(--forest); }
 .results-kid .kid-results-tile-hint { flex: 0 0 172px; margin: 0; font-size: 15px; line-height: 1.5; font-weight: 800; color: var(--forest); }
-.results-kid .problem-tile-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.results-kid .problem-tile-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .results-kid .problem-tile {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
   min-width: 0; min-height: 96px; padding: 12px 6px; border: 0; border-radius: 24px; box-shadow: none;

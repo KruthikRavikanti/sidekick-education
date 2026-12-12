@@ -609,3 +609,34 @@ def test_the_child_sees_one_verdict_per_answer():
     assert _answer({"teacher_conflict":0,"grading_json":None}) is None
     # A teacher mark that disagrees with the check is never shown as a verdict.
     assert _answer(graded('correct',1)) == 'ungraded'
+
+
+
+def test_problems_are_checked_several_at_a_time_and_one_failure_stops_the_rest_as_itself():
+    import asyncio
+    from backend.gap.homework import run_together
+    from backend.provider import ExtractionError
+    running, most, finished = 0, 0, []
+
+    def job(name, fail=False, slow=False):
+        async def work():
+            nonlocal running, most
+            running += 1
+            most = max(most, running)
+            try:
+                await asyncio.sleep(0.05 if slow else 0.01)
+                if fail:
+                    raise ExtractionError('provider_timeout', 'slow', 504)
+                finished.append(name)
+            finally:
+                running -= 1
+        return work
+
+    asyncio.run(run_together([job(n) for n in range(9)], limit=3))
+    assert most == 3 and sorted(finished) == list(range(9))   # three at a time, and all of them done
+    finished.clear()
+    with pytest.raises(ExtractionError) as error:
+        asyncio.run(run_together([job('a'), job('b', fail=True), job('c', slow=True), job('d', slow=True)], limit=4))
+    # The timeout comes out as a timeout, and the slow ones still running were stopped, not left behind.
+    assert error.value.code == 'provider_timeout' and 'c' not in finished and 'd' not in finished and running == 0
+    asyncio.run(run_together([]))

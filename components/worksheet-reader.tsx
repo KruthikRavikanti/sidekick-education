@@ -28,6 +28,8 @@ import { GameSuggestion, type GameSuggestionState } from "./game-suggestion";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 type Phase = "upload" | "reading" | "results";
+// How long the results wait for every answer to be checked before the page is shown anyway.
+const CHECK_WAIT_MS = 4 * 60_000;
 
 export function WorksheetReader() {
   const { session, refresh } = useAccountSession();
@@ -42,6 +44,10 @@ export function WorksheetReader() {
   // Whether each answer was right. They arrive a little after the page is read.
   const [answers, setAnswers] = useState<UploadRecord["answers"]>();
   const [checking, setChecking] = useState(false);
+  // While the photo is on screen and Sidekick is working: first the page is read, then every answer is checked.
+  const [stage, setStage] = useState<"reading" | "checking">("reading");
+  // True once the answers were already checked before the results were shown, so the results screen has nothing to wait for.
+  const checkedRef = useRef(false);
   const [gameState, setGameState] = useState<GameSuggestionState>(null);
   const [limits, setLimits] = useState({ maxBytes: MAX_BYTES, maxPages: 6 });
   const uploadRef = useRef<HTMLInputElement>(null);
@@ -192,7 +198,7 @@ export function WorksheetReader() {
   // Checking runs on the server after the page is read. Ask for the verdicts until every answer has one,
   // the work fails, or a few minutes pass; demo pages are never checked.
   useEffect(() => {
-    if (phase !== "results" || !uploadId || !result || result.source === "fixture")
+    if (phase !== "results" || !uploadId || !result || result.source === "fixture" || checkedRef.current)
       return;
     const controller = new AbortController();
     const started = Date.now();
@@ -243,6 +249,8 @@ export function WorksheetReader() {
     setGameState(null);
     setAnswers(undefined);
     setChecking(false);
+    checkedRef.current = false;
+    setStage("reading");
     setError(null);
     if (uploadRef.current) uploadRef.current.value = "";
     if (cameraRef.current) cameraRef.current.value = "";
@@ -254,6 +262,8 @@ export function WorksheetReader() {
     if (!file || preparing || !previewBlob || phase === "reading") return;
     const controller = new AbortController();
     controllerRef.current = controller;
+    checkedRef.current = false;
+    setStage("reading");
     setPhase("reading");
     setError(null);
     const isPDF = file.type === "application/pdf";
@@ -346,7 +356,42 @@ export function WorksheetReader() {
         throw new Error(
           "No problems could be read. Try a clearer photo with the whole page in view.",
         );
-      setAnswers(undefined);
+      // The page is read. Its answers are checked on the server next, and the results wait for that, so a child
+      // never sees a page where some problems are still being checked. The reading's own time limit no longer
+      // applies; if checking takes longer than CHECK_WAIT_MS the page is shown and finishes filling in by itself.
+      clearTimeout(timeout);
+      let verdicts: UploadRecord["answers"];
+      if (savedId && (data as Extraction).source !== "fixture") {
+        setStage("checking");
+        const started = Date.now();
+        try {
+          while (Date.now() - started < CHECK_WAIT_MS) {
+            const check = await apiFetch(`/api/learning/kid/uploads/${savedId}`, { signal: controller.signal });
+            const record = (await check.json().catch(() => null)) as UploadRecord | null;
+            if (Array.isArray(record?.answers)) verdicts = record.answers;
+            if (!check.ok || record?.state === "completed" || record?.state === "failed") {
+              checkedRef.current = true;
+              break;
+            }
+            await new Promise<void>((resolve, reject) => {
+              const abort = () => {
+                clearTimeout(timer);
+                reject(new DOMException("Aborted", "AbortError"));
+              };
+              const timer = setTimeout(() => {
+                controller.signal.removeEventListener("abort", abort);
+                resolve();
+              }, 1500);
+              if (controller.signal.aborted) abort();
+              else controller.signal.addEventListener("abort", abort, { once: true });
+            });
+          }
+        } catch {
+          // A dropped connection while waiting does not lose the page that was read. Cancel is handled just below.
+        }
+        if (controller.signal.aborted || controllerRef.current !== controller) return;
+      }
+      setAnswers(verdicts);
       setResult(data as Extraction);
       setUploadId(savedId);
       setPhase("results");
@@ -450,12 +495,20 @@ export function WorksheetReader() {
                       <ScanLine size={29} aria-hidden="true" />
                     </div>
                   </div>
-                  <h2>Reading your work…</h2>
-                  <p>
-                    Finding the questions, answers,
-                    <br />
-                    and every little step.
-                  </p>
+                  <h2>{stage === "checking" ? "Checking your answers…" : "Reading your work…"}</h2>
+                  {stage === "checking" ? (
+                    <p>
+                      Working each problem out,
+                      <br />
+                      one by one.
+                    </p>
+                  ) : (
+                    <p>
+                      Finding the questions, answers,
+                      <br />
+                      and every little step.
+                    </p>
+                  )}
                   <div className="reading-caption">
                     <LoaderCircle
                       size={16}

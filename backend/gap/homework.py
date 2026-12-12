@@ -1,4 +1,5 @@
 """Checkpointed private homework pipeline. Model calls are outside SQLite transactions."""
+import asyncio
 import hashlib
 import inspect
 import json
@@ -282,6 +283,17 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             problems=[dict(item) for item in connection.execute("SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order",(upload_id,kid_id))]
         topics = await decide_topics(security,kid_id,upload_id,lease,extraction,[page["worksheet"]["subject"] for page in pages],adapter,private_values,expected_session,grade)
+        # Checking one problem (is it right, which skill is it, what kind of mistake) does not depend on any other
+        # problem, so several are checked at once and each decision is saved as it is made. That is where a long
+        # page used to spend most of its time: one problem after another. The loop below then goes through the page
+        # in order, as before, finds every decision already saved, and records what was learned in page order.
+        def decide(problem):
+            subject = pages[problem["page_number"]-1]["worksheet"]["subject"]
+            return lambda: _analyze_problem(security,kid_id,upload_id,lease,problem,subject,grade,adapter,private_values,expected_session,topic=topics.get(subject),decide_only=True)
+        await run_together([decide(problem) for problem in problems])
+        with security.db.transaction() as connection:
+            _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
+            problems=[dict(item) for item in connection.execute("SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order",(upload_id,kid_id))]
         for problem in problems:
             page = pages[problem["page_number"]-1]
             subject = page["worksheet"]["subject"]
@@ -447,7 +459,37 @@ async def analyze_content(security,problem,subject,grade,context,adapter):
     return {"grading":grading.model_dump(),"mapping":mapping.model_dump(),"signature":signature.model_dump()}
 
 
-async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,adapter,private_values,expected_session,topic=None):
+CHECKED_AT_ONCE = 6
+
+
+async def run_together(jobs, limit=CHECKED_AT_ONCE):
+    """Run the given jobs (functions that return a coroutine) a few at a time and wait for all of them.
+
+    If one fails, the ones still running are stopped and that failure is raised as itself, so a timeout or a lost
+    lease is handled exactly as it was when the jobs ran one after another.
+    """
+    gate = asyncio.Semaphore(limit)
+
+    async def one(job):
+        async with gate:
+            return await job()
+    tasks = [asyncio.ensure_future(one(job)) for job in jobs]
+    if not tasks:
+        return
+    try:
+        await asyncio.wait(tasks, return_when=asyncio.FIRST_EXCEPTION)
+    finally:
+        unfinished = [task for task in tasks if not task.done()]
+        for task in unfinished:
+            task.cancel()
+        if unfinished:
+            await asyncio.gather(*unfinished, return_exceptions=True)
+    for task in tasks:
+        if not task.cancelled() and task.exception() is not None:
+            raise task.exception()
+
+
+async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,adapter,private_values,expected_session,topic=None,decide_only=False):
     from .service import record_homework_evidence
     problem = json.loads(stored["extraction_json"])
     context = json.loads(stored["context_json"])
@@ -472,6 +514,8 @@ async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,
         signature = await signature_content(safe_problem,safe_context,grading,mapping,candidates,adapter)
         _save_decision(security,kid_id,upload_id,lease,stored["id"],"signature_json",signature,expected_session)
         _audit(security,"homework_signature",stored["id"],signature.status,confidence=signature.confidence,revision=revision,model=getattr(adapter,"model",""),kid_id=kid_id)
+    if decide_only:
+        return   # the decisions are saved; what was learned is recorded later, in page order
     teacher_marks = json.loads(stored["teacher_marks_json"])
     conflict = any(not mark.get("uncertain") and mark.get("indicated_correctness") in {"correct","incorrect"} and mark["indicated_correctness"] != grading.correctness for mark in teacher_marks) if grading.correctness != "ungraded" else False
     with security.db.transaction() as connection:

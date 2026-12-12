@@ -224,6 +224,49 @@ function downloadJSON(result: Extraction) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+// What the child sees above and on the problem tiles is trimmed to what helps them find their place on the page.
+// The reading itself keeps everything it found; these only choose what is worth showing.
+
+/** The number on each tile. The printed labels are used when every one of them is a short number or letter
+ * ("3", "4(a)", "12b") and no two are the same. A page whose labels came out as sentences, or that numbers its
+ * sections over again, is counted 1, 2, 3 in page order instead, so every tile is short and no two match. */
+export function tileLabels(problems: Problem[]): string[] {
+  const printed = problems.map((problem) => {
+    const label = (problem.label.text ?? "").trim().replace(/^(problem|question|number|no\.?|#)\s*/i, "").replace(/[\s.:,;-]+$/, "");
+    // "1)" is a 1; "4(a)" keeps its bracket.
+    return label.endsWith(")") && !label.includes("(") ? label.slice(0, -1) : label;
+  });
+  const clean = printed.every((label) => /^[0-9A-Za-z()]{1,6}$/.test(label)) &&
+    new Set(printed.map((label) => label.toLowerCase())).size === printed.length;
+  return clean ? printed : problems.map((_, i) => String(i + 1));
+}
+
+/** A printed grade is shown only when it is a school grade. A score such as "67%" written beside the word
+ * "Grade" is not one. */
+export function gradeLevel(text: string | null | undefined): string | null {
+  const grade = (text ?? "").trim().replace(/^grade\s*/i, "").replace(/(st|nd|rd|th)(\s+grade)?$/i, "").trim();
+  if (/^(k|kindergarten)$/i.test(grade)) return "K";
+  return /^(1[0-2]|[1-9])$/.test(grade) ? grade : null;
+}
+
+/** The page's own directions, when there are any worth a line: short, for the whole page, and not already part
+ * of a problem. Learning targets ("I can ..."), standards codes, and instructions that belong to one numbered
+ * problem are left out, and a long block is not shown at all. */
+export function pageDirections(directions: TextField[], problems: Problem[]): TextField[] {
+  const questions = problems.map((problem) => (problem.question.text ?? "").toLowerCase());
+  const kept = directions.filter((direction) => {
+    const text = (direction.text ?? "").trim();
+    if (!text) return false;
+    if (/^\(?\d+[.)]\s/.test(text)) return false; // belongs to one numbered problem
+    if (/\bI can\b/.test(text)) return false; // a learning target
+    if (/\(?\b(\d{1,2}|K)\.[A-Z]{1,5}\.[A-Z0-9]/.test(text) || /\b[A-Z]{2,6}\.\d+\.\d/.test(text)) return false; // a standards code
+    if (/^(name|date|score|class|period|teacher)\b/i.test(text)) return false;
+    return !questions.some((question) => question.includes(text.toLowerCase()));
+  });
+  const length = kept.reduce((total, direction) => total + (direction.text ?? "").length, 0);
+  return length <= 160 ? kept.slice(0, 3) : [];
+}
+
 function kidProblemStatus(problem: Problem, check: AnswerCheck | undefined, checking: boolean) {
   if (problem.student_work.status === "blank")
     return { key: "blank", label: "Blank", icon: null };
@@ -234,13 +277,13 @@ function kidProblemStatus(problem: Problem, check: AnswerCheck | undefined, chec
 
 function KidProblemDetail({
   problem,
-  index,
+  label,
   contexts,
   check,
   checking,
 }: {
   problem: Problem;
-  index: number;
+  label: string;
   contexts: SharedContext[];
   check?: AnswerCheck;
   checking: boolean;
@@ -253,12 +296,12 @@ function KidProblemDetail({
     <article
       className="problem-detail"
       id="problem-detail"
-      aria-label={`Problem ${problem.label.text ?? index + 1} detail`}
+      aria-label={`Problem ${label} detail`}
       aria-live="polite"
     >
       <div className="problem-detail-heading">
         <h3>
-          Problem <Transcription value={{ ...problem.label, text: problem.label.text?.trim() ? problem.label.text : null }} fallback={`${index + 1}`} />
+          Problem <Transcription value={{ ...problem.label, text: label }} />
         </h3>
         <span className={`status status-${status.key}`}>
           {status.icon}
@@ -355,8 +398,11 @@ function KidResults({
   const selected = result.problems[selectedIndex];
   const worksheet = result.worksheet;
   const subject = { math: "Math", ela: "ELA", unknown: null }[worksheet.subject];
-  const printedGrade = worksheet.printed_grade.text?.trim().replace(/^grade\s*/i, "");
-  const hasGrade = !!printedGrade && !/^(unknown|unreadable)$/i.test(printedGrade);
+  const printedGrade = gradeLevel(worksheet.printed_grade.text);
+  const hasGrade = !!printedGrade;
+  const labels = tileLabels(result.problems);
+  const directions = pageDirections(worksheet.directions, result.problems);
+  const title = worksheet.title.text?.replace(/\s+/g, " ").trim() || null;
   const statuses = result.problems.map((problem, i) => kidProblemStatus(problem, verdicts?.[i], checking));
   const legend = ["correct", "incorrect", "checking", "unchecked", "unclear", "blank"].flatMap((key) => {
     const matching = statuses.filter((status) => status.key === key);
@@ -397,10 +443,10 @@ function KidResults({
                 {hasGrade && <><span>Grade </span><Transcription value={{ ...worksheet.printed_grade, text: printedGrade ?? null }} /></>}
               </p>
             )}
-            <h2 id="your-page-title"><Transcription value={{ ...worksheet.title, text: worksheet.title.text?.trim() ? worksheet.title.text : null }} fallback="Your page" /></h2>
-            {worksheet.directions.length > 0 && (
+            <h2 id="your-page-title" className={title && title.length > 36 ? "kid-results-title-long" : undefined}><Transcription value={{ ...worksheet.title, text: title }} fallback="Your page" /></h2>
+            {directions.length > 0 && (
               <p className="kid-results-directions">
-                {worksheet.directions.map((direction, i) => (
+                {directions.map((direction, i) => (
                   <span key={i}>{i > 0 && " "}<Transcription value={direction} /></span>
                 ))}
               </p>
@@ -416,11 +462,11 @@ function KidResults({
               type="button"
               className={`problem-tile problem-tile-${statuses[i].key}`}
               aria-pressed={selectedIndex === i}
-              aria-label={`Problem ${problem.label.text?.trim() || i + 1}, ${statuses[i].label}`}
+              aria-label={`Problem ${labels[i]}, ${statuses[i].label}`}
               aria-controls="problem-detail"
               onClick={() => setSelection({ page: result, index: i })}
             >
-              <span className="problem-tile-number">{problem.label.text?.trim() || i + 1}</span>
+              <span className="problem-tile-number">{labels[i]}</span>
               <span className="problem-tile-status">{statuses[i].icon}{statuses[i].label}</span>
             </button>
           ))}
@@ -429,7 +475,7 @@ function KidResults({
         {selected ? (
           <KidProblemDetail
             problem={selected}
-            index={selectedIndex}
+            label={labels[selectedIndex]}
             contexts={worksheet.shared_context}
             check={verdicts?.[selectedIndex]}
             checking={checking}

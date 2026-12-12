@@ -53,10 +53,22 @@ cross-outs where legible, and student steps EXACTLY as written and in their orig
 Never silently convert a student's incorrect answer into a correct answer.
 Keep all printed problems and subparts in page reading order, including blank responses.
 Give each subpart its own problem, retaining the full printed label such as 3(a).
+A problem's label is only the number or letter printed beside it, such as 3, 3(a) or B, with no trailing period
+or bracket. Never put words from the question in a label. If no number or letter is printed, use text=null.
+A problem's question holds everything printed for that problem that is needed to solve it: its instruction and
+the numbers, expression, equation, word problem or blanks themselves. A printed expression such as 1/8 + 2/3
+belongs in the question, never in the student's steps, even when the student wrote right beside it.
 Infer subject only from visible evidence; use unknown and subject_uncertain=true otherwise.
 Only extract a grade when it is explicitly printed. Never infer it from difficulty.
+The grade is a school grade level, such as Grade 5, and may be part of the title. A score, mark or percent,
+such as 67% or 18/22, is never the grade.
 Extract title, directions, and shared passages/tables/diagram labels as shared_context with
 stable ids and type. Transcribe table rows in order and preserve their labels in content.
+The title is the page's main heading on one line. Directions are only instructions for the whole page or a
+whole section. An instruction printed for one numbered problem belongs in that problem's question and is not
+repeated in directions. Leave out of the title and the directions: learning targets (lines such as "I can ..."),
+standards codes such as (5.NR.3.3), point values, scores, names, dates, page numbers, and publisher or
+copyright lines.
 Each problem's context_refs must reference the shared_context ids it uses; do not fabricate ids.
 Each text field has text and uncertain. Preserve every legible fragment, put [unreadable]
 in place of an unreadable span within text, and set uncertain=true for that field only.
