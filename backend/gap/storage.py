@@ -96,6 +96,17 @@ def mask_header(png):
         return output.getvalue()
 
 
+def check_picture(png, long_side=1600):
+    """A smaller JPEG copy of a page for checking answers against it. Checking sends the page once for each problem,
+    and a full-size PNG of a photo is several megabytes; this is a few hundred kilobytes and still easy to read."""
+    with Image.open(io.BytesIO(png)) as image:
+        image = image.convert("RGB")
+        image.thumbnail((long_side, long_side))
+        output = io.BytesIO()
+        image.save(output, format="JPEG", quality=85)
+        return output.getvalue()
+
+
 def prepare_pages(data: bytes, mime: str):
     if not data:
         raise ExtractionError("empty_file", "Choose a worksheet photo or PDF.", 400)

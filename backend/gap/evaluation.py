@@ -47,7 +47,7 @@ class _TrackedAdapter:
 
     def __getattr__(self,name):
         value=getattr(self.adapter,name)
-        stage={'grade_problem':'grading','map_problem':'mapping','match_signature':'signature'}.get(name)
+        stage={'grade_problem':'grading','check_work':'grading','map_problem':'mapping','match_signature':'signature'}.get(name)
         if stage is None:
             return value
         async def tracked(*args,**kwargs):

@@ -4,6 +4,7 @@ import hashlib
 import inspect
 import json
 import os
+import re
 import secrets
 import sqlite3
 from typing import Callable
@@ -14,9 +15,9 @@ from backend.accounts.security import AccountError
 from backend.models import Extraction, ExtractionResponse
 from backend.provider import ExtractionError
 from backend.usage import check_upload, metered_upload
-from .grading import grade_homework, language_task_supported, ungraded
-from .homework_models import GradeDecision, MappingDecision, SignatureDecision
-from .storage import cleanup_references, content_hash, mask_header, prepare_pages, read_bytes, save_bytes
+from .grading import grade_homework, language_task_supported, split_quantity, ungraded
+from .homework_models import GradeDecision, MappingDecision, ReviewedGrade, SignatureDecision, WorkCheck
+from .storage import check_picture, cleanup_references, content_hash, mask_header, prepare_pages, read_bytes, save_bytes
 from .vision import PROMPT_VERSION, VisionAdapter, redact
 
 
@@ -98,11 +99,22 @@ def _answer(problem) -> str | None:
     return correctness if correctness in ("correct", "incorrect", "ungraded") else "ungraded"
 
 
+def _work(problem) -> dict | None:
+    """How far the child's work got and which written steps hold up, safe for the child to see: marks only, never
+    the reader's own words or its answer. Shown only beside a verdict the child also sees."""
+    if _answer(problem) not in ("correct", "incorrect"):
+        return None
+    work = json.loads(problem["grading_json"]).get("work")
+    if not isinstance(work, dict):
+        return None
+    return {"reached": work.get("reached"), "steps": work.get("step_marks") or []}
+
+
 def upload_view(security, kid_id, upload_id, *, expected_session=None, include_analysis=True):
     with security.db.transaction() as connection:
         row = _owned_upload(security, connection, kid_id, upload_id, expected_session)
         problems = connection.execute("SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order", (upload_id, kid_id)).fetchall()
-        result = {"id": row["id"], "state": row["state"], "stage": row["stage"], "pageCount": len(json.loads(row["pages_json"])), "problemCount": len(problems), "retryCount": row["retry_count"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "error": {"code": row["error_code"], "message": "Processing paused. Retry this worksheet to continue."} if row["error_code"] else None, "extraction": json.loads(row["extraction_json"]) if row["extraction_json"] else None, "answers": [_answer(problem) for problem in problems]}
+        result = {"id": row["id"], "state": row["state"], "stage": row["stage"], "pageCount": len(json.loads(row["pages_json"])), "problemCount": len(problems), "retryCount": row["retry_count"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "error": {"code": row["error_code"], "message": "Processing paused. Retry this worksheet to continue."} if row["error_code"] else None, "extraction": json.loads(row["extraction_json"]) if row["extraction_json"] else None, "answers": [_answer(problem) for problem in problems], "work": [_work(problem) for problem in problems]}
         if include_analysis:
             result["problems"] = [{"id": problem["id"], "page": problem["page_number"], "order": problem["problem_order"], "extracted": json.loads(problem["extraction_json"]), "context": json.loads(problem["context_json"]), "teacherMarks": json.loads(problem["teacher_marks_json"]), "teacherConflict": bool(problem["teacher_conflict"]), "grading": json.loads(problem["grading_json"]) if problem["grading_json"] else None, "mapping": json.loads(problem["mapping_json"]) if problem["mapping_json"] else None, "signature": json.loads(problem["signature_json"]) if problem["signature_json"] else None} for problem in problems]
     return result
@@ -287,9 +299,23 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
         # problem, so several are checked at once and each decision is saved as it is made. That is where a long
         # page used to spend most of its time: one problem after another. The loop below then goes through the page
         # in order, as before, finds every decision already saved, and records what was learned in page order.
+        pictures = {}
+        def picture(page_number):
+            """The page a problem is on, as a small copy for checking answers, with its header masked as it is for
+            reading. Made once, however many of the page's problems ask for it at the same moment. A page that cannot
+            be prepared gives None, and its problems are checked from the text alone."""
+            if page_number not in pictures:
+                async def load():
+                    try:
+                        png = await run_in_threadpool(read_bytes,security,references[page_number])
+                        return await run_in_threadpool(check_picture, await run_in_threadpool(mask_header,png) if source == "live" else png)
+                    except Exception:
+                        return None
+                pictures[page_number] = asyncio.ensure_future(load())
+            return pictures[page_number]
         def decide(problem):
             subject = pages[problem["page_number"]-1]["worksheet"]["subject"]
-            return lambda: _analyze_problem(security,kid_id,upload_id,lease,problem,subject,grade,adapter,private_values,expected_session,topic=topics.get(subject),decide_only=True)
+            return lambda: _analyze_problem(security,kid_id,upload_id,lease,problem,subject,grade,adapter,private_values,expected_session,topic=topics.get(subject),decide_only=True,picture=picture)
         await run_together([decide(problem) for problem in problems])
         with security.db.transaction() as connection:
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
@@ -297,7 +323,7 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
         for problem in problems:
             page = pages[problem["page_number"]-1]
             subject = page["worksheet"]["subject"]
-            await _analyze_problem(security,kid_id,upload_id,lease,problem,subject,grade,adapter,private_values,expected_session,topic=topics.get(subject))
+            await _analyze_problem(security,kid_id,upload_id,lease,problem,subject,grade,adapter,private_values,expected_session,topic=topics.get(subject),picture=picture)
         with security.db.transaction() as connection:
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             connection.execute("UPDATE homework_uploads SET state='completed',stage='completed',lease_token=NULL,lease_until=NULL,error_code=NULL,updated_at=? WHERE id=?", (security.clock.now(),upload_id))
@@ -416,11 +442,89 @@ async def _decide(call, abstain):
     return abstain
 
 
-async def grade_content(problem,context,subject,adapter):
-    if not readable_response(problem,context):
-        return ungraded("The response is blank, unreadable, uncertain, or incomplete.")
+# A verdict from reading the work is shown only when the reader says it is at least this sure of it.
+WORK_CHECK_CONFIDENCE = 0.7
+# Words in a question or its directions that ask for the answer in one form, so an equal value can still be off.
+FORM_WORDS = re.compile(r"simplest|lowest terms|simplif|reduc|\bas an? |\bin the form|mixed number|improper|decimal|percent|round|nearest|estimat|\bunits?\b|\blabel", re.I)
+
+
+def check_all_work() -> bool:
+    """Whether every written answer is checked by working the problem out, not only the ones exact arithmetic can
+    decide. On unless SIDEKICK_CHECK_ALL_WORK is set to false."""
+    return os.getenv("SIDEKICK_CHECK_ALL_WORK", "true").strip().lower() not in {"false", "0", "off", "no"}
+
+
+def _tidy(review: WorkCheck, problem) -> WorkCheck:
+    """Keep the reading of the work consistent with itself: one mark for each written step or none at all,
+    "finished" only for a right answer, and no slip named for a right answer."""
+    steps = problem.get("student_work", {}).get("steps", [])
+    correct = review.verdict == "correct"
+    return review.model_copy(update={
+        "step_marks": list(review.step_marks) if len(review.step_marks) == len(steps) else [],
+        "reached": "finished" if correct else "most" if review.reached == "finished" else review.reached,
+        "slip": None if correct else review.slip,
+    })
+
+
+def _contradicts_itself(review: WorkCheck, problem, context) -> bool:
+    """The reader's verdict against its own answer, when both answers are plain numbers. Calling two different
+    numbers the same is a contradiction. So is calling the same number not right, unless the page asks for a form."""
+    work = problem.get("student_work", {})
+    if work.get("selected_choice", {}).get("text"):
+        return False
+    own, _ = split_quantity(review.own_answer or "")
+    child, _ = split_quantity(work.get("final_answer", {}).get("text") or "")
+    if own is None or child is None:
+        return False
+    if review.verdict == "correct":
+        return own != child
+    printed = " ".join([problem.get("question", {}).get("text") or "", *((item.get("content", {}).get("text") or "") for item in context or [])])
+    return own == child and not FORM_WORDS.search(printed)
+
+
+def settle(exact: GradeDecision, review: WorkCheck, problem, context=None) -> ReviewedGrade:
+    """One verdict from the exact check and the reading of the work. Exact arithmetic decides when it can. The
+    reading decides the rest when it is sure. When the two disagree, or the reading contradicts itself, no verdict
+    is shown and a grown-up is asked to look, so a child is never told something that one check thinks is untrue."""
+    left = lambda reason: ReviewedGrade(correctness="ungraded", source="none", confidence=0.0, explanation=reason, work=review)
+    sure = review.verdict != "cannot_tell" and review.confidence >= WORK_CHECK_CONFIDENCE
+    if exact.correctness != "ungraded":
+        if sure and review.verdict != exact.correctness:
+            return left("Two checks of this answer did not agree, so it is left for a grown-up to look at.")
+        right = exact.correctness == "correct"
+        fitted = review.model_copy(update={"reached": "finished" if right else "most" if review.reached == "finished" else review.reached, "slip": None if right else review.slip})
+        return ReviewedGrade(**exact.model_dump(), work=fitted)
+    if not sure:
+        return left(review.explanation if review.verdict == "cannot_tell" and review.explanation else "Sidekick was not sure enough about this answer to mark it.")
+    if _contradicts_itself(review, problem, context):
+        return left("Sidekick's own answer and its verdict did not match, so this is left for a grown-up to look at.")
+    return ReviewedGrade(correctness=review.verdict, source="model", confidence=review.confidence, explanation=review.explanation or "Checked by working the problem out and comparing it with the written answer.", work=review)
+
+
+async def with_work_check(problem, context, exact, adapter, picture=None):
+    """Check a written answer against the child's work: the reader works the problem out, compares, and says how far
+    the work got. `picture` gives the page the problem is on, for drawings and boxes the text reading cannot carry."""
+    work, question = problem.get("student_work", {}), problem.get("question", {})
+    if not (check_all_work() and hasattr(adapter, "check_work")) or work.get("status") != "answered" or not question.get("text"):
+        return exact
+    image = await picture() if picture else None
+    written = work.get("steps") or work.get("final_answer", {}).get("text") or work.get("selected_choice", {}).get("text")
+    if image is None and (question.get("uncertain") or not written):
+        return exact   # without the page there is nothing sure to compare
+    review = await _decide(lambda: adapter.check_work(problem, context, image), None)
+    if review is None:
+        return exact
+    review = _tidy(review if isinstance(review, WorkCheck) else WorkCheck.model_validate(review), problem)
+    return settle(exact, review, problem, context)
+
+
+async def grade_content(problem,context,subject,adapter,picture=None):
+    readable = readable_response(problem,context)
     if subject == "math":
-        return grade_homework(problem,context)
+        exact = grade_homework(problem,context) if readable else ungraded("The response is blank, unreadable, uncertain, or incomplete.")
+        return await with_work_check(problem,context,exact,adapter,picture)
+    if not readable:
+        return ungraded("The response is blank, unreadable, uncertain, or incomplete.")
     if subject == "ela":
         if not language_task_supported(problem,context):
             return ungraded("A required passage is missing or this task requires adult judgment.")
@@ -484,20 +588,21 @@ async def run_together(jobs, limit=CHECKED_AT_ONCE):
             task.cancel()
         if unfinished:
             await asyncio.gather(*unfinished, return_exceptions=True)
-    for task in tasks:
-        if not task.cancelled() and task.exception() is not None:
-            raise task.exception()
+    # Every failure is collected, so none is left behind unread when two jobs fail at the same moment; the first is raised.
+    failures = [task.exception() for task in tasks if not task.cancelled() and task.exception() is not None]
+    if failures:
+        raise failures[0]
 
 
-async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,adapter,private_values,expected_session,topic=None,decide_only=False):
+async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,adapter,private_values,expected_session,topic=None,decide_only=False,picture=None):
     from .service import record_homework_evidence
     problem = json.loads(stored["extraction_json"])
     context = json.loads(stored["context_json"])
     safe_problem, safe_context = redact(problem,private_values), redact(context,private_values)
     if stored["grading_json"]:
-        grading = GradeDecision.model_validate_json(stored["grading_json"])
+        grading = ReviewedGrade.model_validate_json(stored["grading_json"])
     else:
-        grading = await grade_content(safe_problem,safe_context,subject,adapter)
+        grading = await grade_content(safe_problem,safe_context,subject,adapter,picture=(lambda: picture(stored["page_number"])) if picture else None)
         _save_decision(security,kid_id,upload_id,lease,stored["id"],"grading_json",grading,expected_session)
         _audit(security,"homework_grade",stored["id"],grading.correctness,confidence=grading.confidence,model=getattr(adapter,"model","") if grading.source == "model" else "deterministic",kid_id=kid_id)
     candidates = retrieve_candidates(security,subject,grade,problem,topic)

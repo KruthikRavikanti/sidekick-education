@@ -43,6 +43,8 @@ export function WorksheetReader() {
   const [uploadId, setUploadId] = useState<string | null>(null);
   // Whether each answer was right. They arrive a little after the page is read.
   const [answers, setAnswers] = useState<UploadRecord["answers"]>();
+  // How far each answer's work got, alongside the verdicts.
+  const [work, setWork] = useState<UploadRecord["work"]>();
   const [checking, setChecking] = useState(false);
   // While the photo is on screen and Sidekick is working: first the page is read, then every answer is checked.
   const [stage, setStage] = useState<"reading" | "checking">("reading");
@@ -103,6 +105,7 @@ export function WorksheetReader() {
     setUploadId(null);
     setGameState(null);
     setAnswers(undefined);
+    setWork(undefined);
     setPhase("upload");
     if (next.size > limits.maxBytes) {
       setError(
@@ -212,6 +215,7 @@ export function WorksheetReader() {
         const record = (await response.json().catch(() => null)) as UploadRecord | null;
         if (controller.signal.aborted) return;
         if (Array.isArray(record?.answers)) setAnswers(record.answers);
+        if (Array.isArray(record?.work)) setWork(record.work);
         const finished =
           !response.ok ||
           record?.state === "completed" ||
@@ -248,6 +252,7 @@ export function WorksheetReader() {
     setUploadId(null);
     setGameState(null);
     setAnswers(undefined);
+    setWork(undefined);
     setChecking(false);
     checkedRef.current = false;
     setStage("reading");
@@ -361,6 +366,7 @@ export function WorksheetReader() {
       // applies; if checking takes longer than CHECK_WAIT_MS the page is shown and finishes filling in by itself.
       clearTimeout(timeout);
       let verdicts: UploadRecord["answers"];
+      let progress: UploadRecord["work"];
       if (savedId && (data as Extraction).source !== "fixture") {
         setStage("checking");
         const started = Date.now();
@@ -369,6 +375,7 @@ export function WorksheetReader() {
             const check = await apiFetch(`/api/learning/kid/uploads/${savedId}`, { signal: controller.signal });
             const record = (await check.json().catch(() => null)) as UploadRecord | null;
             if (Array.isArray(record?.answers)) verdicts = record.answers;
+            if (Array.isArray(record?.work)) progress = record.work;
             if (!check.ok || record?.state === "completed" || record?.state === "failed") {
               checkedRef.current = true;
               break;
@@ -392,6 +399,7 @@ export function WorksheetReader() {
         if (controller.signal.aborted || controllerRef.current !== controller) return;
       }
       setAnswers(verdicts);
+      setWork(progress);
       setResult(data as Extraction);
       setUploadId(savedId);
       setPhase("results");
@@ -446,7 +454,7 @@ export function WorksheetReader() {
               firstName={session?.activeKid?.firstName}
               heroLine={heroLine}
               onReset={reset}
-              checks={answers?.map((correctness) => ({ correctness }))}
+              checks={answers?.map((correctness, i) => ({ correctness, work: work?.[i] }))}
               checking={checking}
               next={
                 uploadId ? (

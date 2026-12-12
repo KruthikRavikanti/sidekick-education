@@ -278,6 +278,7 @@ Before model image calls, EXIF metadata is stripped and the top 6% of each page 
 | `SIDEKICK_PDF_TIMEOUT_SECONDS` | `20` | 2–60 seconds, isolated renderer CPU/wall deadline |
 | `SIDEKICK_PDF_MEMORY_MB` | `1024` | 256–2,048 MiB process memory ceiling where supported |
 | `SIDEKICK_HEADER_REDACTION_FRACTION` | `0.06` | 0–0.2 of page height; zero disables masking |
+| `SIDEKICK_CHECK_ALL_WORK` | `true` | Every written math answer is checked against the child's work: the reader works the problem out, compares, and says how far the work got. `false` goes back to exact math only |
 
 The PDF renderer rejects encrypted/invalid/oversized files and caps rendered output at 128 MiB. Photos also pass the reader's JPEG/PNG/WebP/HEIC/HEIF integrity, single-frame, minimum 64-pixel dimension, and 24-megapixel checks. Both upload APIs use the configured size bound. Limits apply before provider calls. The renderer is a bounded local process, not a hardened isolation service.
 

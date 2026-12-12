@@ -348,6 +348,91 @@ test("the results wait until every answer is checked, then show final verdicts, 
   await assertNoHorizontalOverflow(page);
 });
 
+test("a checked answer shows how far the work got and marks the child's own steps, in kind words only", async ({ page }) => {
+  const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
+  const text = (value: string | null) => ({ text: value, uncertain: false });
+  const written = (question: string, steps: string[], answer: string, id: string) => ({
+    ...fixture.problems[0],
+    id,
+    label: text(id),
+    question: text(question),
+    student_work: { steps: steps.map(text), final_answer: text(answer), selected_choice: text(null), status: "answered" as const },
+  });
+  // A made-up page: two word problems worked in steps, and one answer Sidekick could not be sure about.
+  const result: Extraction = {
+    ...fixture,
+    source: "live",
+    problems: [
+      written(
+        "Leo has 12 1/2 feet of ribbon. He uses 2 3/4 feet for a small bow and 4 3/8 feet for a large bow. How much ribbon is left for the wreath?",
+        ["12 1/2 = 12 4/8", "12 4/8 - 4 3/8 = 8 1/8"],
+        "8 1/8",
+        "1",
+      ),
+      written(
+        "Adesh has 5 7/8 gallons of paint. He uses 1 3/8 gallons on a bedroom and 1 1/2 gallons on a hallway. How many gallons are left?",
+        ["1 3/8 + 1 4/8 = 2 7/8", "5 7/8 - 2 7/8 = 3"],
+        "3",
+        "2",
+      ),
+      written("Explain how the model shows the problem.", ["It jumps back two times"], "It jumps back two times", "3"),
+    ],
+  };
+  await page.route("**/api/extract", (route) => route.fulfill({
+    status: 200,
+    headers: { "X-Sidekick-Upload-Id": "work-check" },
+    json: result,
+  }));
+  await page.route("**/api/learning/kid/uploads/work-check", (route) => route.fulfill({
+    status: 200,
+    json: {
+      id: "work-check",
+      state: "completed",
+      stage: "completed",
+      answers: ["incorrect", "correct", "ungraded"],
+      work: [{ reached: "some", steps: ["ok", "off"] }, { reached: "finished", steps: ["ok", "ok"] }, null],
+    },
+  }));
+  await page.route("**/api/games/kid/suggestion?*", (route) => route.fulfill({
+    status: 200,
+    json: { enabled: false, state: "off", reason: null, game: null, targetSkill: null, canRequest: false, runId: null },
+  }));
+  await page.getByLabel("Choose work image", { exact: true }).setInputFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
+  await page.getByRole("button", { name: "Read my work", exact: true }).click();
+  const tiles = page.locator(".problem-tile");
+  await expect(tiles).toHaveCount(3);
+  const detail = page.locator(".problem-detail");
+  // The first answer is not right: the step that works is ticked, the step to look at again is pointed out,
+  // and the bar says the work got partway.
+  await expect(detail.getByText("Not correct", { exact: true })).toBeVisible();
+  const steps = detail.locator(".work-steps li");
+  await expect(steps.nth(0).getByRole("img", { name: "This step works", exact: true })).toBeVisible();
+  await expect(steps.nth(1).getByText("Look again here", { exact: true })).toBeVisible();
+  await expect(steps.nth(1).getByRole("img", { name: "This step works", exact: true })).toHaveCount(0);
+  await expect(detail.getByText("HOW FAR YOU GOT", { exact: true })).toBeVisible();
+  await expect(detail.getByText("Partway there", { exact: true })).toBeVisible();
+  await expect(detail.locator(".work-progress-blocks span.on")).toHaveCount(2);
+  await mkdir(screenshots, { recursive: true });
+  await page.screenshot({ path: path.join(screenshots, "work-check-kid.png"), fullPage: true });
+  // A right answer: every step ticked and the bar full.
+  await tiles.nth(1).click();
+  await expect(detail.getByText("Correct", { exact: true })).toBeVisible();
+  await expect(detail.getByRole("img", { name: "This step works", exact: true })).toHaveCount(2);
+  await expect(detail.getByText("All the way there", { exact: true })).toBeVisible();
+  await expect(detail.locator(".work-progress-blocks span.on")).toHaveCount(4);
+  // No verdict, so no marks and no bar either.
+  await tiles.nth(2).click();
+  await expect(detail.getByText("Not checked", { exact: true })).toBeVisible();
+  await expect(detail.locator(".step-mark")).toHaveCount(0);
+  await expect(detail.locator(".work-progress")).toHaveCount(0);
+  // Nothing a child reads here uses the words Sidekick never says to a child.
+  const words = (await page.locator("main").innerText()).toLowerCase();
+  for (const banned of ["wrong", "incorrect", "fail", "behind", "gap", "grade level", "stupid", "dumb", "bad job", "easy"])
+    expect(words, banned).not.toContain(banned);
+  await expect(page.getByText("Sidekick works each problem out and checks it against your work.", { exact: false })).toBeVisible();
+  await assertNoHorizontalOverflow(page);
+});
+
 test("a messy test page is shown with plain numbers and without the extra words above the problems", async ({ page }) => {
   const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
   const field = (text: string) => ({ text, uncertain: false });

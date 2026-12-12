@@ -196,6 +196,27 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
 .results-kid .problem-detail .eyebrow { font-size: 11px; margin: 0 0 12px; }
 .results-kid .problem-detail .work-steps { margin: 0; gap: 10px; font-size: 18px; }
 .results-kid .problem-detail .work-steps li::before { color: var(--forest); font-size: 13px; }
+/* Sidekick's marks on the written steps, and how far the work got. Blocks of colour only: no borders, no shadows. */
+.work-steps li { align-items: baseline; flex-wrap: wrap; }
+.work-steps .step-text { min-width: 0; }
+.step-mark { display: inline-flex; align-items: center; border-radius: 999px; font-family: Nunito, sans-serif; font-size: 11px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.step-mark-ok { background: var(--lime); color: var(--forest); padding: 4px; align-self: center; }
+.step-mark-off { background: var(--orange-tint); color: var(--forest); padding: 6px 10px; }
+.work-progress { margin-top: 18px; }
+.work-progress-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; color: var(--forest); font-size: 14px; }
+.work-progress-blocks { display: inline-flex; gap: 5px; }
+.work-progress-blocks span { width: 30px; height: 12px; border-radius: 999px; background: var(--sand-deep); }
+.work-progress-blocks span.on { background: var(--forest); }
+.work-review { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.work-review .work-progress { margin-top: 0; }
+.work-review-line { margin: 0; font-size: 14px; line-height: 1.55; color: var(--night); }
+.work-review-line > span { display: inline-block; margin-right: 10px; color: var(--forest); font-size: 12px; font-weight: 800; }
+.work-review-how { margin: 0; color: var(--forest); font-size: 12px; line-height: 1.5; }
+.results-kid .problem-detail .work-progress { margin-top: 24px; }
+.results-kid .problem-detail .work-progress-row { font-size: 18px; }
+.results-kid .problem-detail .work-progress-row strong { font-family: Fredoka, Nunito, sans-serif; font-weight: 600; }
+.results-kid .problem-detail .work-progress-blocks span { width: 40px; height: 14px; }
+.results-kid .problem-detail .step-mark { font-size: 12px; }
 .results-kid .problem-detail .blank-note { color: var(--forest); font-size: 15px; line-height: 1.6; margin: 0; }
 .results-kid .problem-detail-answer { background: var(--cream); border-radius: 22px; padding: 22px; margin-top: 24px; }
 .results-kid .problem-detail .answer-line { margin: 8px 0 0; }

@@ -18,6 +18,7 @@ import type {
   SharedContext,
   TextField,
 } from "@/lib/extraction";
+import type { StepMark, WorkReached } from "@/lib/learning-types";
 
 function Transcription({
   value,
@@ -62,12 +63,77 @@ function ContextCard({ context }: { context: SharedContext }) {
   );
 }
 
+// What Sidekick saw in the work behind one answer.
+export interface WorkSummary {
+  // How far along a right path the work goes.
+  reached: WorkReached;
+  // One mark for each written step, in order. Shown only when there is exactly one for each step.
+  steps: StepMark[];
+  // For a parent only: the first place the work goes off, Sidekick's own answer, and whether exact math decided.
+  slip?: string | null;
+  ownAnswer?: string | null;
+  exact?: boolean;
+}
+
 // Sidekick's check of one answer. correctness is null while the check is still running.
 export interface AnswerCheck {
   correctness: "correct" | "incorrect" | "ungraded" | null;
   // For a parent: why an answer could not be checked automatically.
   note?: string;
   teacherConflict?: boolean;
+  work?: WorkSummary | null;
+}
+
+const REACHED: Record<WorkReached, { blocks: number; kid: string; parent: string }> = {
+  finished: { blocks: 4, kid: "All the way there", parent: "All the way to a right answer" },
+  most: { blocks: 3, kid: "Almost there", parent: "Right method, off at the last step or in how the answer is written" },
+  some: { blocks: 2, kid: "Partway there", parent: "Started on a right path, then stopped or went off" },
+  start: { blocks: 1, kid: "Off to a start", parent: "Only the first move is right" },
+  none: { blocks: 0, kid: "", parent: "Nothing written leads toward a right answer" },
+};
+
+// The written steps in order, each with Sidekick's mark when there is one for every step.
+function WorkSteps({ steps, marks, kid = false }: { steps: TextField[]; marks?: StepMark[]; kid?: boolean }) {
+  const lined = marks && marks.length === steps.length ? marks : undefined;
+  const firstOff = lined ? lined.indexOf("off") : -1;
+  return (
+    <ol className="work-steps" aria-label="Written steps in order">
+      {steps.map((step, i) => (
+        <li key={i}>
+          <span className="step-text">
+            <Transcription value={step} />
+          </span>
+          {lined?.[i] === "ok" && (
+            <span className="step-mark step-mark-ok" role="img" aria-label="This step works">
+              <Check size={13} aria-hidden="true" />
+            </span>
+          )}
+          {i === firstOff && (
+            <span className="step-mark step-mark-off">{kid ? "Look again here" : "Goes off here"}</span>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// Four blocks, filled as far as the work got.
+function WorkProgress({ reached, kid = false }: { reached: WorkReached; kid?: boolean }) {
+  const level = REACHED[reached];
+  if (!level || (kid && level.blocks === 0)) return null;
+  return (
+    <div className="work-progress">
+      <p className="eyebrow">{kid ? "HOW FAR YOU GOT" : "HOW FAR THE WORK GOT"}</p>
+      <div className="work-progress-row">
+        <span className="work-progress-blocks" role="img" aria-label={`${level.blocks} of 4 steps of the way`}>
+          {[0, 1, 2, 3].map((i) => (
+            <span key={i} className={i < level.blocks ? "on" : undefined} />
+          ))}
+        </span>
+        <strong>{kid ? level.kid : level.parent}</strong>
+      </div>
+    </div>
+  );
 }
 
 function answerStatus(check: AnswerCheck | undefined, checking: boolean) {
@@ -105,6 +171,8 @@ function ProblemCard({
       : work.status === "blank"
         ? { key: "blank", label: "Blank response", icon: null }
         : { key: "unclear", label: "Unclear response", icon: null };
+  // Marks on the steps and how far the work got are shown only beside a verdict.
+  const graded = check?.correctness === "correct" || check?.correctness === "incorrect";
   return (
     <article
       className="problem-card"
@@ -153,13 +221,7 @@ function ProblemCard({
       <div className="student-work">
         <p className="eyebrow">YOUR WORK</p>
         {work.steps.length > 0 && (
-          <ol className="work-steps" aria-label="Written steps in order">
-            {work.steps.map((step, i) => (
-              <li key={i}>
-                <Transcription value={step} />
-              </li>
-            ))}
-          </ol>
+          <WorkSteps steps={work.steps} marks={graded ? check?.work?.steps : undefined} />
         )}
         {work.status === "blank" ? (
           <p className="blank-note">No written response visible.</p>
@@ -198,6 +260,30 @@ function ProblemCard({
                 </p>
               )}
           </>
+        )}
+        {work.status === "answered" && check?.work && (
+          <div className="work-review">
+            {graded && <WorkProgress reached={check.work.reached} />}
+            {graded && check.work.slip && (
+              <p className="work-review-line">
+                <span>Where it went off</span>
+                {check.work.slip}
+              </p>
+            )}
+            {check.work.ownAnswer && (
+              <p className="work-review-line">
+                <span>Sidekick’s answer</span>
+                {check.work.ownAnswer}
+              </p>
+            )}
+            {graded && (
+              <p className="work-review-how">
+                {check.work.exact
+                  ? "Checked with exact math, then compared with the written steps."
+                  : "Checked by working the problem out and comparing it with the written work."}
+              </p>
+            )}
+          </div>
         )}
         {work.status === "answered" &&
           check?.correctness === "ungraded" &&
@@ -292,6 +378,9 @@ function KidProblemDetail({
   const status = kidProblemStatus(problem, check, checking);
   const hasAnswer = work.final_answer.text !== null || work.final_answer.uncertain;
   const hasChoice = work.selected_choice.text !== null || work.selected_choice.uncertain;
+  // Marks on the steps and how far the work got are shown only beside a verdict.
+  const graded =
+    work.status === "answered" && (check?.correctness === "correct" || check?.correctness === "incorrect");
   return (
     <article
       className="problem-detail"
@@ -330,11 +419,10 @@ function KidProblemDetail({
       <div className="problem-detail-steps">
         <p className="eyebrow">YOUR STEPS</p>
         {work.steps.length > 0 ? (
-          <ol className="work-steps" aria-label="Written steps in order">
-            {work.steps.map((step, i) => <li key={i}><Transcription value={step} /></li>)}
-          </ol>
+          <WorkSteps steps={work.steps} marks={graded ? check?.work?.steps : undefined} kid />
         ) : <p className="blank-note">Nothing written here yet.</p>}
       </div>
+      {graded && check?.work && <WorkProgress reached={check.work.reached} kid />}
       <div className="problem-detail-answer">
         <p className="eyebrow">YOUR ANSWER</p>
         {hasAnswer && (
@@ -487,7 +575,7 @@ function KidResults({
           <RotateCcw size={20} aria-hidden="true" />{resetLabel}
         </button>
         <p className="results-footnote">
-          Sidekick checks the answers it can work out on its own. A grown-up can look at any answer marked Not checked.
+          Sidekick works each problem out and checks it against your work. A grown-up can look at any answer marked Not checked.
         </p>
       </footer>
     </div>
@@ -594,8 +682,8 @@ export function ExtractionResults({
         ))}
       </div>
       <p className="results-footnote">
-        Sidekick checks the answers it can work out on its own. A grown-up can
-        look at any answer marked Not checked.
+        Sidekick works each problem out and checks it against the written
+        work. A grown-up can look at any answer marked Not checked.
       </p>
       <div className="results-actions">
         <button className="button primary" onClick={onReset}>
