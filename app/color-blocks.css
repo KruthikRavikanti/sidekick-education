@@ -161,9 +161,11 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
 .results-kid .kid-results-page-heading > div { flex: 1 1 auto; min-width: 0; }
 .results-kid .kid-results-metadata { text-transform: uppercase; font-size: 12px; margin: 0 0 10px; }
 .results-kid .kid-results-page h2 { margin: 0; color: var(--forest); font-size: clamp(30px, 4.2vw, 40px); line-height: 1.12; }
+/* A long printed title (a test's full name) is set smaller, so it stays a heading and not a wall of words. */
+.results-kid .kid-results-page h2.kid-results-title-long { font-size: clamp(20px, 2.6vw, 26px); line-height: 1.25; }
 .results-kid .kid-results-directions { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: var(--forest); }
 .results-kid .kid-results-tile-hint { flex: 0 0 172px; margin: 0; font-size: 15px; line-height: 1.5; font-weight: 800; color: var(--forest); }
-.results-kid .problem-tile-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.results-kid .problem-tile-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .results-kid .problem-tile {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
   min-width: 0; min-height: 96px; padding: 12px 6px; border: 0; border-radius: 24px; box-shadow: none;
@@ -194,6 +196,27 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
 .results-kid .problem-detail .eyebrow { font-size: 11px; margin: 0 0 12px; }
 .results-kid .problem-detail .work-steps { margin: 0; gap: 10px; font-size: 18px; }
 .results-kid .problem-detail .work-steps li::before { color: var(--forest); font-size: 13px; }
+/* Sidekick's marks on the written steps, and how far the work got. Blocks of colour only: no borders, no shadows. */
+.work-steps li { align-items: baseline; flex-wrap: wrap; }
+.work-steps .step-text { min-width: 0; }
+.step-mark { display: inline-flex; align-items: center; border-radius: 999px; font-family: Nunito, sans-serif; font-size: 11px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.step-mark-ok { background: var(--lime); color: var(--forest); padding: 4px; align-self: center; }
+.step-mark-off { background: var(--orange-tint); color: var(--forest); padding: 6px 10px; }
+.work-progress { margin-top: 18px; }
+.work-progress-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; color: var(--forest); font-size: 14px; }
+.work-progress-blocks { display: inline-flex; gap: 5px; }
+.work-progress-blocks span { width: 30px; height: 12px; border-radius: 999px; background: var(--sand-deep); }
+.work-progress-blocks span.on { background: var(--forest); }
+.work-review { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.work-review .work-progress { margin-top: 0; }
+.work-review-line { margin: 0; font-size: 14px; line-height: 1.55; color: var(--night); }
+.work-review-line > span { display: inline-block; margin-right: 10px; color: var(--forest); font-size: 12px; font-weight: 800; }
+.work-review-how { margin: 0; color: var(--forest); font-size: 12px; line-height: 1.5; }
+.results-kid .problem-detail .work-progress { margin-top: 24px; }
+.results-kid .problem-detail .work-progress-row { font-size: 18px; }
+.results-kid .problem-detail .work-progress-row strong { font-family: Fredoka, Nunito, sans-serif; font-weight: 600; }
+.results-kid .problem-detail .work-progress-blocks span { width: 40px; height: 14px; }
+.results-kid .problem-detail .step-mark { font-size: 12px; }
 .results-kid .problem-detail .blank-note { color: var(--forest); font-size: 15px; line-height: 1.6; margin: 0; }
 .results-kid .problem-detail-answer { background: var(--cream); border-radius: 22px; padding: 22px; margin-top: 24px; }
 .results-kid .problem-detail .answer-line { margin: 8px 0 0; }

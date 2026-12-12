@@ -309,6 +309,35 @@ def test_voice_records_every_clip_times_it_and_rerecords_only_what_was_off():
     assert run(voice.voice_lesson(silent, voice.SilentVoice())) == {} and silent['voiced'] is False and silent['clips']['c01']['d'] > 0
 
 
+def test_a_line_that_comes_back_silent_is_read_again_and_only_a_line_that_stays_silent_stops_the_lesson():
+    import numpy as np
+
+    class SometimesSilent(ToneVoice):
+        """Sends back silence for the first `quiet` readings of one line."""
+        def __init__(self, quiet):
+            super().__init__()
+            self.quiet, self.line = quiet, None
+        async def speak(self, text, who):
+            sound = await super().speak(text, who)
+            self.line = self.line or (who, text)
+            if (who, text) == self.line and self.quiet > 0:
+                self.quiet -= 1
+                return np.zeros_like(sound)
+            return sound
+
+    # Silent twice, then fine: the lesson is recorded whole, and only that line was read again.
+    lesson, speaker = checked(), SometimesSilent(2)
+    audio = run(voice.voice_lesson(lesson, speaker))
+    lines = {(c['who'], s['t']) for c in lesson['clips'].values() for s in c['s']}
+    assert set(audio) == set(lesson['clips']) and lesson['voiced'] is True and len(speaker.spoken) == len(lines) + 2
+    # Silent every time: the lesson stops, and says why without quoting the line.
+    stuck = SometimesSilent(99)
+    with pytest.raises(voice.VoiceError) as stopped:
+        run(voice.voice_lesson(checked(), stuck))
+    assert stopped.value.code == 'voice_unavailable' and stopped.value.detail == '1 spoken line(s) came back silent'
+    assert stuck.spoken.count(stuck.line) == voice.SILENT_LINE_TRIES
+
+
 def test_openai_voice_sends_no_name_and_reads_pcm(monkeypatch):
     import httpx
     import numpy as np

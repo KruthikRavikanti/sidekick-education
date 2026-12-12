@@ -609,3 +609,146 @@ def test_the_child_sees_one_verdict_per_answer():
     assert _answer({"teacher_conflict":0,"grading_json":None}) is None
     # A teacher mark that disagrees with the check is never shown as a verdict.
     assert _answer(graded('correct',1)) == 'ungraded'
+
+
+
+def test_problems_are_checked_several_at_a_time_and_one_failure_stops_the_rest_as_itself():
+    import asyncio
+    from backend.gap.homework import run_together
+    from backend.provider import ExtractionError
+    running, most, finished = 0, 0, []
+
+    def job(name, fail=False, slow=False):
+        async def work():
+            nonlocal running, most
+            running += 1
+            most = max(most, running)
+            try:
+                await asyncio.sleep(0.05 if slow else 0.01)
+                if fail:
+                    raise ExtractionError('provider_timeout', 'slow', 504)
+                finished.append(name)
+            finally:
+                running -= 1
+        return work
+
+    asyncio.run(run_together([job(n) for n in range(9)], limit=3))
+    assert most == 3 and sorted(finished) == list(range(9))   # three at a time, and all of them done
+    finished.clear()
+    with pytest.raises(ExtractionError) as error:
+        asyncio.run(run_together([job('a'), job('b', fail=True), job('c', slow=True), job('d', slow=True)], limit=4))
+    # The timeout comes out as a timeout, and the slow ones still running were stopped, not left behind.
+    assert error.value.code == 'provider_timeout' and 'c' not in finished and 'd' not in finished and running == 0
+    asyncio.run(run_together([]))
+
+
+def review(verdict,own,*,reached=None,marks=("ok",),slip=None,confidence=.9,explanation="Worked out and compared."):
+    from backend.gap.homework_models import WorkCheck
+    return WorkCheck(working="Worked out in a few steps.",own_answer=own,step_marks=list(marks),verdict=verdict,reached=reached or ("finished" if verdict == "correct" else "some"),slip=slip,confidence=confidence,explanation=explanation)
+
+
+class WorkChecker(UnreadableReplies):
+    """A stand-in reader that also works each problem out and compares it with the child's work, as the live one does."""
+    def __init__(self,reviews,bad=None,**kwargs):
+        super().__init__(bad or {},**kwargs)
+        self.reviews=reviews; self.pictures=[]
+    async def check_work(self,problem,context,image=None):
+        self.call("check",{"problem":problem,"context":context})
+        self.pictures.append(image)
+        return self.reviews[problem["question"]["text"]]
+
+
+PAINT="Adesh has 5 7/8 gallons of paint. He uses 1 3/8 gallons and 1 1/2 gallons. How many gallons are left?"
+EXPLAIN="Is the sum in Line 2 correct? Explain why."
+
+
+def test_every_written_answer_gets_a_verdict_from_the_childs_work(homework_context):
+    security,kid_id,active=homework_context
+    problems=[problem(PAINT,"3","1"),problem(EXPLAIN,"Yes because the tops were added","2"),problem("1/2 + 1/4 = __","3/4","3"),problem(PAINT+" ",None,"4",status="blank")]
+    adapter=WorkChecker({
+        PAINT:review("correct","3"),
+        EXPLAIN:review("incorrect","No: the denominators were added too.",marks=("off",),slip="Says the sum is right, but the denominators were added."),
+        "1/2 + 1/4 = __":review("correct","3/4"),
+    })
+    result=ingest(homework_context,adapter,extracted=extraction(problems),key="work-check")
+    assert result["state"] == "completed" and result["answers"] == ["correct","incorrect","correct","ungraded"]
+    # Three written answers were worked out; the blank one was not sent. Each check got the page as a small JPEG.
+    assert adapter.calls["check"] == 3 and all(picture[:3] == b"\xff\xd8\xff" for picture in adapter.pictures)
+    grading=[item["grading"] for item in result["problems"]]
+    # A word problem and an explanation are decided by the reading of the work; plain arithmetic is still decided by exact math.
+    assert [item["source"] for item in grading] == ["model","model","deterministic","none"]
+    assert grading[1]["work"]["slip"].startswith("Says the sum is right") and grading[0]["work"]["own_answer"] == "3"
+    assert grading[2]["work"]["reached"] == "finished" and grading[3].get("work") is None
+    # The child gets marks only: how far the work got and which steps hold up. Never the reader's words or its answer.
+    kid=upload_view(security,kid_id,result["id"],expected_session=active,include_analysis=False)
+    assert kid["work"] == [{"reached":"finished","steps":["ok"]},{"reached":"some","steps":["off"]},{"reached":"finished","steps":["ok"]},None]
+    assert "problems" not in kid and "slip" not in json.dumps(kid) and "own_answer" not in json.dumps(kid)
+    # A second look at the same upload asks for nothing again.
+    assert ingest(homework_context,adapter,extracted=extraction(problems),key="work-check")["id"] == result["id"] and adapter.calls["check"] == 3
+
+
+def test_checks_that_disagree_or_are_unsure_never_become_a_verdict():
+    from backend.gap.grading import ungraded
+    from backend.gap.homework import settle, _tidy
+    exact=lambda value: GradeDecision(correctness=value,source="deterministic",confidence=1.0,explanation="Checked against the exact required response and representation.")
+    none=ungraded("This question needs a supported rubric or adult review.")
+    word=problem(PAINT,"3")
+    # The reading alone decides only when it is sure.
+    assert settle(none,review("correct","3"),word).correctness == "correct"
+    assert settle(none,review("incorrect","3 1/8",slip="Subtracted only one amount."),problem(PAINT,"4 1/2")).correctness == "incorrect"
+    unsure=settle(none,review("correct","3",confidence=.5),word)
+    assert unsure.correctness == "ungraded" and "not sure enough" in unsure.explanation and unsure.work.own_answer == "3"
+    unread=settle(none,review("cannot_tell",None,explanation="The answer in the box cannot be read."),word)
+    assert unread.correctness == "ungraded" and unread.explanation == "The answer in the box cannot be read."
+    # Exact math and the reading agree: exact math is the verdict, and the reading adds the steps.
+    agreed=settle(exact("incorrect"),review("incorrect","3/4",reached="finished",slip="Added the denominators."),problem("1/2 + 1/4 = __","2/6"))
+    assert (agreed.correctness,agreed.source,agreed.work.reached,agreed.work.slip) == ("incorrect","deterministic","most","Added the denominators.")
+    # They disagree: neither is shown.
+    for one,other in (("correct","incorrect"),("incorrect","correct")):
+        split=settle(exact(one),review(other,"3/4"),problem("1/2 + 1/4 = __","3/4"))
+        assert split.correctness == "ungraded" and "did not agree" in split.explanation
+    # An unsure reading never overturns exact math.
+    assert settle(exact("correct"),review("incorrect","3/4",confidence=.4),problem("1/2 + 1/4 = __","3/4")).correctness == "correct"
+    # The reading contradicts itself: two different numbers called the same, or the same number called not right
+    # on a page that asks for no particular form. With units the numbers are still compared.
+    assert settle(none,review("correct","3 1/8 gallons"),word).correctness == "ungraded"
+    assert settle(none,review("correct","3 gallons"),word).correctness == "correct"
+    assert settle(none,review("incorrect","3",slip="Not simplified."),word).correctness == "ungraded"
+    simplest=problem("Write the amount left in simplest form. "+PAINT,"6/2")
+    assert settle(none,review("incorrect","3",slip="Not in simplest form."),simplest).correctness == "incorrect"
+    # Step marks that do not line up with the written steps are dropped, and only a right answer is "finished".
+    tidy=_tidy(review("incorrect","3",reached="finished",marks=("ok","off","ok"),slip="x"),word)
+    assert tidy.step_marks == [] and tidy.reached == "most"
+    assert _tidy(review("correct","3",slip="x"),word).slip is None
+
+
+def test_the_work_check_can_be_switched_off_and_an_unreadable_reply_leaves_exact_math_alone(homework_context,monkeypatch):
+    problems=[problem(PAINT,"3","1"),problem("1/2 + 1/4 = __","2/6","2")]
+    reviews={PAINT:review("correct","3"),"1/2 + 1/4 = __":review("incorrect","3/4")}
+    # Two replies in a row that cannot be read: the word problem stays unchecked, exact math still marks the other.
+    unread=WorkChecker(reviews,bad={"check":4})
+    result=ingest(homework_context,unread,extracted=extraction(problems),key="unreadable-work")
+    assert result["state"] == "completed" and result["answers"] == ["ungraded","incorrect"] and unread.calls["check"] == 4
+    monkeypatch.setenv("SIDEKICK_CHECK_ALL_WORK","false")
+    off=WorkChecker(reviews)
+    result=ingest(homework_context,off,data=image_bytes("switched off"),extracted=extraction(problems),key="work-off")
+    assert result["answers"] == ["ungraded","incorrect"] and "check" not in off.calls and result["work"] == [None,None]
+    # An outage during the check pauses the upload like any other, so it can be retried as a whole.
+    monkeypatch.delenv("SIDEKICK_CHECK_ALL_WORK")
+    assert ingest(homework_context,WorkChecker(reviews,fail_task="check"),data=image_bytes("outage"),extracted=extraction(problems),key="work-outage")["state"] == "failed"
+
+
+def test_the_live_reader_sends_the_work_check_one_problem_with_the_page_and_no_private_text(monkeypatch):
+    from backend.gap import vision
+    from backend.gap.homework_models import WorkCheck
+    seen={}
+    async def call(model,*,task,system,user,images=None,settings=None):
+        seen.update(model=model,task=task,system=system,user=user,images=images)
+        return review("correct","3")
+    monkeypatch.setattr(vision,"structured_call",call)
+    private=problem(PAINT+" Mia Lopez","3","12")
+    result=asyncio.run(VisionAdapter(private_values=["Mia Lopez"]).check_work(private,[{"id":"c","content":field("mia@example.com")}],b"\xff\xd8\xffpage"))
+    assert result.verdict == "correct" and seen["model"] is WorkCheck and seen["task"] == "check_work" and seen["images"] == [b"\xff\xd8\xffpage"]
+    sent=json.dumps(seen["user"])
+    assert "Mia Lopez" not in sent and "mia@example.com" not in sent and seen["user"]["problem"]["label"] == "12"
+    assert "Work the problem out yourself" in seen["system"] and "Teacher marks" in seen["system"]

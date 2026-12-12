@@ -223,11 +223,24 @@ export function HomeworkUploads({
           onReset={() => setSelected(null)}
           resetLabel="Hide work"
           compact
-          checks={selected.answers?.map((correctness, i) => ({
-            correctness,
-            note: selected.problems?.[i]?.grading?.explanation,
-            teacherConflict: selected.problems?.[i]?.teacherConflict,
-          }))}
+          checks={selected.answers?.map((correctness, i) => {
+            const grading = selected.problems?.[i]?.grading;
+            return {
+              correctness,
+              note: grading?.explanation,
+              teacherConflict: selected.problems?.[i]?.teacherConflict,
+              // A parent sees the whole reading of the work, also when no verdict could be given.
+              work: grading?.work
+                ? {
+                    reached: grading.work.reached,
+                    steps: grading.work.step_marks,
+                    slip: grading.work.slip,
+                    ownAnswer: grading.work.own_answer,
+                    exact: grading.source === "deterministic",
+                  }
+                : null,
+            };
+          })}
           checking={processing}
         />
       )}

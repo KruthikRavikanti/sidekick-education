@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { test, expect, type Page } from "@playwright/test";
 import { createFamily, mutate, PIN } from "./helpers";
@@ -130,6 +130,83 @@ test("child uploads remain available and nothing offers the old practice questio
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+
+test("a parent sees how far the work on each answer got, where it went off, and Sidekick's own answer", async ({
+  page,
+  context,
+}) => {
+  const family = await createFamily(context);
+  await mutate(context.request, "/api/session/picker");
+  await enterParent(page);
+  const base = `/api/learning/parent/${family.kid.id}/uploads`;
+  const fixture = JSON.parse(await readFile(path.join(process.cwd(), "fixtures/math.json"), "utf8"));
+  const text = (value: string | null) => ({ text: value, uncertain: false });
+  const written = (question: string, steps: string[], answer: string, id: string) => ({
+    ...fixture.problems[0],
+    id,
+    label: text(id),
+    question: text(question),
+    student_work: { steps: steps.map(text), final_answer: text(answer), selected_choice: text(null), status: "answered" },
+  });
+  const reading = (own: string, marks: string[], reached: string, slip: string | null) => ({
+    working: "Worked out in steps.", own_answer: own, step_marks: marks, verdict: slip ? "incorrect" : "correct",
+    reached, slip, confidence: 0.9, explanation: "Worked out and compared.",
+  });
+  // A made-up page as the server would send it back once every answer has been checked.
+  const record = {
+    id: "work-check",
+    state: "completed",
+    stage: "completed",
+    pageCount: 1,
+    problemCount: 3,
+    createdAt: 1765500000,
+    extraction: {
+      ...fixture,
+      source: "live",
+      problems: [
+        written("Leo has 12 1/2 feet of ribbon. He uses 2 3/4 feet for a small bow and 4 3/8 feet for a large bow. How much ribbon is left for the wreath?", ["12 1/2 = 12 4/8", "12 4/8 - 4 3/8 = 8 1/8"], "8 1/8", "1"),
+        written("1/2 + 1/4 =", ["2/4 + 1/4 = 3/4"], "3/4", "2"),
+        written("3/10 + 4/5 =", ["3/10 + 8/10 = 11/10"], "1 1/10", "3"),
+      ],
+    },
+    answers: ["incorrect", "correct", "ungraded"],
+    problems: [
+      { id: "a", grading: { correctness: "incorrect", source: "model", explanation: "Only the large bow was taken away.", work: reading("5 3/8", ["ok", "off"], "some", "Took away the large bow but not the small bow.") } },
+      { id: "b", grading: { correctness: "correct", source: "deterministic", explanation: "Checked against the exact required response and representation.", work: reading("3/4", ["ok"], "finished", null) } },
+      { id: "c", grading: { correctness: "ungraded", source: "none", explanation: "Two checks of this answer did not agree, so it is left for a grown-up to look at.", work: reading("11/10", ["ok"], "finished", null) } },
+    ],
+  };
+  await page.route(`**${base}`, (route) =>
+    route.request().method() === "GET"
+      ? route.fulfill({ status: 200, json: { uploads: [{ id: record.id, state: record.state, stage: record.stage, createdAt: record.createdAt, pageCount: 1, title: "Made-up page" }] } })
+      : route.continue(),
+  );
+  await page.route(`**${base}/work-check`, (route) => route.fulfill({ status: 200, json: record }));
+  await page.getByRole("button", { name: "Work", exact: true }).click();
+  await page.getByRole("button", { name: "View work", exact: true }).click();
+  const cards = page.locator(".homework-details .problem-card");
+  await expect(cards).toHaveCount(3);
+  // Not correct, decided by working the problem out: the step that goes off is named, with how far the work got.
+  await expect(cards.nth(0).getByText("Not correct", { exact: true })).toBeVisible();
+  await expect(cards.nth(0).getByRole("img", { name: "This step works", exact: true })).toHaveCount(1);
+  await expect(cards.nth(0).getByText("Goes off here", { exact: true })).toBeVisible();
+  await expect(cards.nth(0).getByText("Started on a right path, then stopped or went off", { exact: true })).toBeVisible();
+  await expect(cards.nth(0).locator(".work-review-line", { hasText: "Where it went off" })).toContainText("Took away the large bow but not the small bow.");
+  await expect(cards.nth(0).locator(".work-review-line", { hasText: "Sidekick’s answer" })).toContainText("5 3/8");
+  await expect(cards.nth(0).getByText("Checked by working the problem out and comparing it with the written work.", { exact: true })).toBeVisible();
+  // Correct, decided by exact math.
+  await expect(cards.nth(1).getByText("All the way to a right answer", { exact: true })).toBeVisible();
+  await expect(cards.nth(1).getByText("Checked with exact math, then compared with the written steps.", { exact: true })).toBeVisible();
+  // The two checks disagreed: no verdict, no marks on the steps, the reason, and Sidekick's own answer to compare.
+  await expect(cards.nth(2).getByText("Not checked", { exact: true })).toBeVisible();
+  await expect(cards.nth(2).locator(".step-mark")).toHaveCount(0);
+  await expect(cards.nth(2).locator(".work-progress")).toHaveCount(0);
+  await expect(cards.nth(2).getByText("Two checks of this answer did not agree, so it is left for a grown-up to look at.", { exact: true })).toBeVisible();
+  await expect(cards.nth(2).locator(".work-review-line", { hasText: "Sidekick’s answer" })).toContainText("11/10");
+  await mkdir("/tmp/sidekick-screens", { recursive: true });
+  await page.locator(".homework-details").screenshot({ path: "/tmp/sidekick-screens/work-check-parent.png" });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test("parent uploads show saved processing progress, authorize the private original, and support deletion", async ({

@@ -25,7 +25,7 @@ from backend.provider import ExtractionError, VisionSettings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SHAPES = [Extraction, hm.GeneratedItems, hm.GradeDecision, hm.MappingDecision, hm.SignatureDecision, hm.SolverDecision,
-          hm.TeacherMarks, hm.TopicDecision, hm.VerificationDecision, GameDraft, GameReview, LessonKey, LessonReview]
+          hm.TeacherMarks, hm.TopicDecision, hm.VerificationDecision, hm.WorkCheck, GameDraft, GameReview, LessonKey, LessonReview]
 KEY = 'sk-ant-test-secret'
 REAL_CLIENT = httpx.AsyncClient
 

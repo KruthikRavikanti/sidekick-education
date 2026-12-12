@@ -21,6 +21,9 @@ export interface LearningSkill {
   homeTip?: string;
   evidence?: unknown[];
 }
+// How far along a right path a child's work goes, and the mark on one written step.
+export type WorkReached = "finished" | "most" | "some" | "start" | "none";
+export type StepMark = "ok" | "off" | "unclear";
 export interface UploadRecord {
   id: string;
   state: string;
@@ -32,10 +35,24 @@ export interface UploadRecord {
   extraction?: import("./extraction").Extraction | null;
   // Whether each answer was right, in page order: null while the check is still running.
   answers?: ("correct" | "incorrect" | "ungraded" | null)[];
+  // How far each answer's work got and which written steps hold up, in page order. null when there is nothing to show.
+  work?: ({ reached: WorkReached; steps: StepMark[] } | null)[];
   problems?: {
     id: string;
     page?: number;
-    grading?: { correctness: string; explanation?: string };
+    grading?: {
+      correctness: string;
+      // deterministic: exact math decided. model: decided by working the problem out and reading the child's work.
+      source?: string;
+      explanation?: string;
+      // The reading of the child's work that came with the verdict. A parent sees all of it; a child only the marks.
+      work?: {
+        own_answer: string | null;
+        step_marks: StepMark[];
+        reached: WorkReached;
+        slip: string | null;
+      } | null;
+    };
     teacherConflict?: boolean;
     mapping?: unknown;
     signature?: unknown;

@@ -187,6 +187,10 @@ def _mp3(samples):
     return out.getvalue()
 
 
+# How many times one line is read before a silent recording stops the lesson.
+SILENT_LINE_TRIES = 3
+
+
 async def voice_lesson(lesson, voice, only=None):
     """Record the clips of a checked lesson (all of them, or just the ids in `only`). Fills in each sentence's
     timing and returns {clip id: mp3 bytes}. With a silent voice the lesson is timed for words only and no
@@ -197,15 +201,25 @@ async def voice_lesson(lesson, voice, only=None):
     spoken = {}
 
     async def record(who, text):
-        raw = await voice.speak(text, who)
-        spoken[(who, text)] = None if raw is None else _clean(raw)
+        # Now and then the speech model sends back a line with no sound in it (about one lesson in twenty had one).
+        # Reading that line again nearly always works, so it is read up to three times before the lesson gives up.
+        cleaned = None
+        for _ in range(SILENT_LINE_TRIES):
+            raw = await voice.speak(text, who)
+            if raw is None:
+                break   # a voice that makes no sound at all: nothing to read again
+            cleaned = _clean(raw)
+            if cleaned is not None:
+                break
+        spoken[(who, text)] = cleaned
 
     await asyncio.gather(*(record(who, text) for who, text in sorted(wanted)))
     if any(value is None for value in spoken.values()):
         if all(value is None for value in spoken.values()) and getattr(voice, 'name', '') == 'silent':
             silent_timing(lesson)
             return {}
-        raise VoiceError('voice_unavailable')
+        # Says why, with a count only: never a line of the lesson.
+        raise VoiceError('voice_unavailable', f'{sum(value is None for value in spoken.values())} spoken line(s) came back silent')
     audio = {}
     for clip_id, clip in clips.items():
         parts, position = [np.zeros(int(.06 * SR), dtype=np.float32)], .06

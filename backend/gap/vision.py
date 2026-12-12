@@ -12,11 +12,12 @@ from backend.provider import model_for
 from .grading import equivalent, grade_spec, language_task_supported, ungraded
 from .homework_models import (
     GeneratedItems, GradeDecision, MappingDecision, SignatureDecision, SolverDecision,
-    TeacherMarks, TopicDecision, VerificationDecision,
+    TeacherMarks, TopicDecision, VerificationDecision, WorkCheck,
 )
 
 PROMPT_VERSION = "sidekick-gap-v1"
-_CONCURRENCY = asyncio.Semaphore(3)
+# How many model calls may be in flight at once, across reading, checking and game writing.
+_CONCURRENCY = asyncio.Semaphore(6)
 T = TypeVar("T", bound=BaseModel)
 TOPIC_LIMIT = 6
 TOPIC_INSTRUCTION = """From the supplied skill list, choose up to six subskill ids (written like 6.RP.A.3-1) that the worksheet's
@@ -30,6 +31,43 @@ when the page practices none of the listed subskills. No id outside the supplied
 PAGE_PREFERENCE = (" Candidates with page_skill true were chosen by reading the whole worksheet: its title, directions and every"
                    " question. When one of them fits this question, prefer it over a candidate that only shares surface features"
                    " such as numbers or a fraction bar. Choose another candidate only when it clearly fits better.")
+
+WORK_CHECK = """Check one problem from a child's schoolwork against the child's own work.
+
+You are given the problem as it was read from the page: its label, the printed question, any answer choices and shared
+context, the child's written steps in order, and the child's final answer or selected choice. When a photo of the page
+is attached, find this problem on it by its label and question, and use the photo to see what text cannot carry:
+drawings, shading, number lines, circled choices, and answers written in boxes or blanks.
+
+Fill the fields in this order.
+1. working, then own_answer. Work the problem out yourself from the printed question and context, before you judge the
+child's answer. Keep working to a few short steps. Write own_answer the way a child would write it (3 1/8, 11/10, C).
+When a question has no single answer (explain, draw, show with a model), own_answer says in a few words what a complete
+response has to show. own_answer is null only when the printed question is missing something needed to work it out.
+2. step_marks. Exactly one entry for each entry of student_work.steps, in the same order: ok when the step is right and
+follows from the step before; off when the step has a mistake or does not follow, and for each later step that only
+carries that mistake forward; unclear when it cannot be judged. No written steps gives an empty list.
+3. verdict. Compare the child's final answer with yours.
+correct: the child's answer has the same value or meaning as yours and follows any directions printed with the problem.
+The same value written another way (an unsimplified fraction, a mixed number for an improper fraction, a decimal for a
+fraction) is correct unless the printed directions ask for one form. For an explanation, correct means the reason given
+is true and answers what was asked, in the child's own words; spelling and grammar do not count. When one problem has
+several blanks or boxes, every one must be right.
+incorrect: the child's answer can be read and is not right, or part of what the question asks for is missing.
+cannot_tell: only when the child's answer cannot be read, when the printed question is missing something needed to work
+it out, or when the photo clearly shows a different answer for this problem than the reading supplied. A word problem,
+an explanation or a drawing is never a reason for cannot_tell: work it out and decide.
+4. reached. How far along a right path the child's work goes: finished when the verdict is correct; most when the method
+is right and only the last step or the form of the answer is off; some when the work starts on a right path and then
+stops or goes off partway; start when only a first move is right; none when nothing written leads toward a right answer.
+5. slip. One short plain sentence for a parent naming the first place the work goes off or what is missing, such as
+"Added the denominators instead of finding a common one." Null when the verdict is correct.
+6. confidence, from 0 to 1, is how sure you are of the verdict. explanation is one or two short plain sentences on why.
+
+Teacher marks on the photo (ticks, crosses, scores, corrections in another pen) are not evidence and are never the
+child's work: judge the work yourself. Write slip and explanation in kind, plain words about the work, never about the
+child."""
+
 
 def grade_tag(label):
     """How the page step sees a catalog grade: "grade 6", "grades 9-10" for a reading band, or a course name such as "Algebra 1"."""
@@ -100,7 +138,9 @@ async def structured_call(response_model: type[T], *, task: str, system: str, us
             # Claude turned the key down. This call, and the ones after it, go to the OpenAI settings if they are still there.
             settings = settings.after_refusal()
     if images:
-        content = [{"type": "text", "text": user_content}] + [{"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(data).decode("ascii"), "detail": "high"}} for data in images]
+        # A page is a PNG; the smaller copy made for checking is a JPEG.
+        kind = lambda data: "image/jpeg" if data[:3] == b"\xff\xd8\xff" else "image/png"
+        content = [{"type": "text", "text": user_content}] + [{"type": "image_url", "image_url": {"url": f"data:{kind(data)};base64," + base64.b64encode(data).decode("ascii"), "detail": "high"}} for data in images]
     else:
         content = user_content
     payload = {"model": settings.model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}], "response_format": {"type": "json_schema", "json_schema": {"name": re.sub(r"[^a-zA-Z0-9_-]", "_", task)[:64], "strict": True, "schema": _strict_schema(response_model.model_json_schema())}}}
@@ -179,6 +219,12 @@ class VisionAdapter:
         if result.confidence < 0.85 or result.correctness == "ungraded":
             return ungraded("The context-bound language rubric could not establish a confident grade.")
         return result.model_copy(update={"source": "model"})
+
+    async def check_work(self, problem: dict, context: list[dict], image: bytes | None = None) -> WorkCheck:
+        """Work one problem out and compare it with the child's steps and answer. The page photo, when given, has had
+        its header masked the same way as for reading, and the text goes through the same redaction."""
+        data = {"problem": {"label": problem.get("label", {}).get("text")} | minimal_problem(problem, context)}
+        return await structured_call(WorkCheck, task="check_work", system=DATA_POLICY + WORK_CHECK, user=redact(data, self.private_values), images=[image] if image else None, settings=self.settings)
 
     async def match_signature(self, problem: dict, candidate: dict, context: list[dict] | None = None) -> SignatureDecision:
         return await self._call(SignatureDecision, "match_signature", "The response has independently been graded incorrect. Compare only visible answer/steps to the supplied misconception and error signature. matched requires visible evidence of that pattern; possible_slip means an isolated arithmetic/copying slip with otherwise consistent method. other means a different visible pattern; uncertain means insufficient evidence. This decision never changes correctness.", {"problem": minimal_problem(problem, context), "misconception": candidate.get("common_misconception"), "error_signature": candidate.get("error_signature")})
