@@ -52,7 +52,10 @@ async def run(settings=None, adapter=None, voice=None, robot=None):
     except RobotUnavailable as error:
         out['code'], out['detail'] = 'robot_unavailable', str(error)[-200:]
     except VoiceError as error:
-        out['code'] = error.code
+        out['code'], out['detail'] = error.code, error.detail
+        if error.result is not None:
+            out['modelCalls'], out['robotRuns'] = error.result.model_calls, error.result.robot_runs
+            out['tries'] = [{'stage': entry['stage'], 'problems': [str(problem)[:200] for problem in entry['problems'][:4]]} for entry in error.result.history[-4:]]
     except Exception as error:
         out['code'], out['kind'] = 'processing_failed', type(error).__name__
     out['seconds'] = round(time.time() - started)

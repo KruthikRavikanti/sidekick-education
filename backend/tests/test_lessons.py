@@ -320,9 +320,50 @@ def test_openai_voice_sends_no_name_and_reads_pcm(monkeypatch):
     assert body == {'model': 'gpt-4o-mini-tts', 'voice': 'cedar', 'input': 'Area is the inside.', 'response_format': 'pcm', 'instructions': voice.STYLE['l']}
     assert seen[0].headers['authorization'] == 'Bearer test-key'
     assert run(speaker.hear(b'mp3')) == 'Area is the inside.' and b'gpt-transcribe' in seen[1].content
-    failing = voice.OpenAIVoice(transport=httpx.MockTransport(lambda request: httpx.Response(500)))
-    with pytest.raises(voice.VoiceError):
+    # Busy or down, however often it is asked: the voice gives up with a reason that is safe to log.
+    failing = voice.OpenAIVoice(transport=httpx.MockTransport(lambda request: httpx.Response(500, json={'error': {'type': 'server_error', 'message': 'Hello. was in the prompt'}})), backoff=0)
+    with pytest.raises(voice.VoiceError) as stopped:
         run(failing.speak('Hello.', 'o'))
+    assert stopped.value.code == 'voice_unavailable' and stopped.value.detail == 'speech http 500 server_error' and 'Hello' not in stopped.value.detail
+
+
+def test_openai_voice_waits_when_busy_and_steps_down_to_a_plainer_voice_when_turned_down(monkeypatch):
+    import httpx
+    import numpy as np
+    monkeypatch.setenv('VISION_API_KEY', 'test-key')
+    monkeypatch.setenv('VISION_MODEL', 'test-model')
+    sound = (np.sin(np.arange(24000) / 20) * 9000).astype('<i2').tobytes()
+    asked, busy = [], [True]
+
+    def handler(request):
+        if request.url.path.endswith('/audio/transcriptions'):
+            model = request.content.split(b'name="model"')[1].split(b'--')[0].strip().decode()
+            asked.append(('hear', model))
+            return httpx.Response(200, json={'text': 'ok'}) if model == 'whisper-1' else httpx.Response(404, json={'error': {'code': 'model_not_found'}})
+        body = json.loads(request.content)
+        asked.append((body['model'], body['voice'], 'instructions' in body))
+        if busy[0]:
+            busy[0] = False
+            return httpx.Response(429, json={'error': {'type': 'rate_limit'}})
+        if body['voice'] in ('marin', 'cedar'):
+            return httpx.Response(400, json={'error': {'type': 'invalid_request_error', 'code': 'invalid_value', 'param': 'voice'}})
+        return httpx.Response(200, content=sound)
+
+    speaker = voice.OpenAIVoice(transport=httpx.MockTransport(handler), backoff=0)
+    assert len(run(speaker.speak('One.', 'o'))) == 24000
+    # Busy once, asked again; the chosen voice turned down, a plainer one taken; and that one kept for the next line.
+    assert asked == [('gpt-4o-mini-tts', 'marin', True), ('gpt-4o-mini-tts', 'marin', True), ('gpt-4o-mini-tts', 'nova', True)]
+    run(speaker.speak('Two.', 'o'))
+    run(speaker.speak('Three.', 'l'))
+    assert asked[3:] == [('gpt-4o-mini-tts', 'nova', True), ('gpt-4o-mini-tts', 'cedar', True), ('gpt-4o-mini-tts', 'echo', True)]
+    # The listener steps down the same way, and remembers.
+    assert run(speaker.hear(b'mp3')) == 'ok' and run(speaker.hear(b'mp3')) == 'ok'
+    assert [entry for entry in asked if entry[0] == 'hear'] == [('hear', 'gpt-transcribe'), ('hear', 'gpt-4o-mini-transcribe'), ('hear', 'whisper-1'), ('hear', 'whisper-1')]
+    # A refused key is not worked around.
+    refused = voice.OpenAIVoice(transport=httpx.MockTransport(lambda request: httpx.Response(401, json={'error': {'code': 'invalid_api_key'}})), backoff=0)
+    with pytest.raises(voice.VoiceError) as stopped:
+        run(refused.speak('One.', 'o'))
+    assert stopped.value.detail == 'speech http 401 invalid_api_key'
 
 
 def test_model_steps_use_the_right_model_and_the_second_reader_falls_back_to_no_pictures(monkeypatch):
@@ -441,10 +482,12 @@ def test_build_drops_a_lesson_whose_voice_says_other_words():
 
     class Broken(ToneVoice):
         async def speak(self, text, who):
-            raise voice.VoiceError('voice_unavailable')
+            raise voice.VoiceError('voice_unavailable', 'speech http 400 invalid_value voice')
 
-    with pytest.raises(voice.VoiceError):
+    with pytest.raises(voice.VoiceError) as stopped:
         make(speaker=Broken())
+    # What was done before the voice gave out travels with the error, for the log.
+    assert stopped.value.result.model_calls == 3 and stopped.value.result.history[-1] == {'stage': 'voice', 'problems': ['voice_unavailable: speech http 400 invalid_value voice']}
 
 
 def test_smoke_run_builds_from_a_made_up_page_and_never_raises():
