@@ -11,6 +11,7 @@ from backend.provider import ExtractionError
 
 from .build import RobotUnavailable, VoiceError, build_lesson
 from .config import LessonSettings
+from .frame import pieces_used
 
 
 def _item(n, problem, kid_answer, skill, marked):
@@ -43,7 +44,7 @@ async def run(settings=None, adapter=None, voice=None, robot=None):
         out = {'status': result.outcome, 'modelCalls': result.model_calls, 'robotRuns': result.robot_runs, 'voice': result.voice, 'model': str(getattr(adapter, 'model', ''))[:60],
                'clips': len(result.audio), 'audioKb': round(sum(len(data) for data in result.audio.values()) / 1024),
                'spokenSeconds': round(sum(clip.get('d', 0) for clip in (result.lesson or {}).get('clips', {}).values())),
-               'pieces': sorted({action.get('piece') for part in (result.lesson or {}).get('parts', []) for step in part.get('steps', []) for action in step.get('do', []) if action.get('piece')})[:8],
+               'pieces': pieces_used(result.lesson or {})[:8],
                'tries': [{'stage': entry['stage'], 'problems': [str(problem)[:200] for problem in entry['problems'][:4]]} for entry in result.history[-4:]]}
         if result.kit_request:
             out['kitRequest'] = {key: str(value)[:200] for key, value in result.kit_request.items()}

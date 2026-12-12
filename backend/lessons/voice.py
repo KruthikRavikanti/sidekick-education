@@ -121,7 +121,8 @@ class OpenAIVoice:
                 break   # busy or unreachable after several tries: another voice would not help
             if response.status_code < 400 and 2000 <= len(response.content) <= 12_000_000:
                 self._speaks.setdefault('l' if who == 'l' else 'o', (model, voice, style))
-                self.name = f'openai:{model}'
+                # The record of a lesson says which voices it was read in, in case a plainer one had to be used.
+                self.name = 'openai:' + '+'.join(dict.fromkeys(f'{kept[0]}/{kept[1]}' for kept in (self._speaks.get(key) for key in ('o', 'l')) if kept))[:60]
                 return np.frombuffer(response.content[:len(response.content) // 2 * 2], dtype='<i2').astype(np.float32) / 32768.0
             why = _why(response) if response.status_code >= 400 else f'http {response.status_code} sound of {len(response.content)} bytes'
             if response.status_code in (401, 403):

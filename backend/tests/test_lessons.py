@@ -355,6 +355,7 @@ def test_openai_voice_waits_when_busy_and_steps_down_to_a_plainer_voice_when_tur
     assert asked == [('gpt-4o-mini-tts', 'marin', True), ('gpt-4o-mini-tts', 'marin', True), ('gpt-4o-mini-tts', 'nova', True)]
     run(speaker.speak('Two.', 'o'))
     run(speaker.speak('Three.', 'l'))
+    assert speaker.name == 'openai:gpt-4o-mini-tts/nova+gpt-4o-mini-tts/echo'
     assert asked[3:] == [('gpt-4o-mini-tts', 'nova', True), ('gpt-4o-mini-tts', 'cedar', True), ('gpt-4o-mini-tts', 'echo', True)]
     # The listener steps down the same way, and remembers.
     assert run(speaker.hear(b'mp3')) == 'ok' and run(speaker.hear(b'mp3')) == 'ok'
