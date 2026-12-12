@@ -126,7 +126,7 @@ def main():
     try:
         settings=VisionSettings.from_env()
     except ExtractionError:
-        print('Set VISION_API_KEY and VISION_MODEL in backend/.env (optional VISION_BASE_URL), then run python -m backend.gap.evaluation --live. No credentials were printed.',file=sys.stderr)
+        print('Set ANTHROPIC_API_KEY, or VISION_API_KEY and VISION_MODEL (optional VISION_BASE_URL), in backend/.env, then run python -m backend.gap.evaluation --live. No credentials were printed.',file=sys.stderr)
         raise SystemExit(2) from None
     with tempfile.TemporaryDirectory(prefix='sidekick-evaluation-') as temporary:
         database=Database('sqlite:///'+str(Path(temporary)/'evaluation.sqlite3'))

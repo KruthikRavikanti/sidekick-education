@@ -26,6 +26,7 @@ jobs:
       COOKIE_SECURE: "false"
       TRUSTED_ORIGINS: http://localhost:3000
       VISION_API_KEY: ""
+      ANTHROPIC_API_KEY: ""
       GOOGLE_CLIENT_ID: ""
       GOOGLE_CLIENT_SECRET: ""
       SMTP_HOST: ""

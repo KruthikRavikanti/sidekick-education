@@ -22,8 +22,8 @@ class ModelGameAdapter:
 
     def __init__(self, settings=None):
         from backend.provider import VisionSettings
-        base = VisionSettings.from_env()
         games = settings or GameSettings.from_env()
+        base = VisionSettings.from_env('games')
         self.settings = dataclasses.replace(base, model=games.model or base.model, timeout=games.timeout)
         self.model = self.settings.model
 

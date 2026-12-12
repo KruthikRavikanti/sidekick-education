@@ -24,7 +24,7 @@ settings=(
   --env SIDEKICK_PRIVATE_UPLOAD_DIR=/var/lib/sidekick/uploads --env SIDEKICK_PROCESSING_MODE=worker
   --env SIDEKICK_FIXTURE_MODE=false --env SIDEKICK_GAMES_AUTOGENERATE=false
   --env SIDEKICK_GAMES_REQUIRE_APPROVAL=true --env SIDEKICK_GAMES_PLAYGROUND=false
-  --env VISION_API_KEY= --env GOOGLE_CLIENT_ID= --env GOOGLE_CLIENT_SECRET= --env GOOGLE_REDIRECT_URI=
+  --env VISION_API_KEY= --env ANTHROPIC_API_KEY= --env GOOGLE_CLIENT_ID= --env GOOGLE_CLIENT_SECRET= --env GOOGLE_REDIRECT_URI=
   --env SMTP_HOST= --env SMTP_USERNAME= --env SMTP_PASSWORD= --env SMTP_FROM=
 )
 docker run --rm "${settings[@]}" --mount "type=volume,source=$volume,target=/var/lib/sidekick" "$api_image" python -m backend.accounts migrate

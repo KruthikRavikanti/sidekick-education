@@ -150,6 +150,8 @@ def health(security):
         tables = bool(conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='lessons'").fetchone())
         counts = {row['status']: row['n'] for row in conn.execute('SELECT status,COUNT(*) AS n FROM lesson_jobs GROUP BY status')} if tables else {}
         lessons = conn.execute('SELECT COUNT(*) FROM lessons').fetchone()[0] if tables else 0
+    from backend.provider import active_provider
     return dict(enabled=settings.enabled, autobuild=settings.autobuild, review=settings.review, subjects=sorted(settings.subjects), modelSet=model_configured(),
+                provider=active_provider(),
                 voice=settings.voice, pieces=sum(1 for piece in catalog.PIECES.values() if piece.get('status') == 'ready'),
                 robot=available(), node=bool(shutil.which('node')), tables=tables, lessons=lessons, jobs=counts, smoke=dict(_smoke))

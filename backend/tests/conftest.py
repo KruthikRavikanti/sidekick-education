@@ -62,6 +62,21 @@ def game_settings_from_code_only(monkeypatch):
         monkeypatch.delenv(name, raising=False)
 
 
+@pytest.fixture(autouse=True)
+def model_provider_from_code_only(monkeypatch):
+    # The same goes for the model provider: a developer's own Claude key or model names must not decide which
+    # provider a test talks to. Every test starts with no provider chosen and nothing remembered from the test before.
+    from backend import claude, provider
+    for name in ('ANTHROPIC_API_KEY', 'ANTHROPIC_WORKSPACE_ID', 'SIDEKICK_MODEL_PROVIDER', 'SIDEKICK_CLAUDE_CHECK', 'CLAUDE_MODEL', 'CLAUDE_GAMES_MODEL', 'CLAUDE_LESSONS_MODEL',
+                 'CLAUDE_LESSONS_REVIEW_MODEL', 'CLAUDE_EFFORT', 'CLAUDE_WRITING_EFFORT', 'LESSONS_MODEL', 'LESSONS_REVIEW_MODEL'):
+        monkeypatch.delenv(name, raising=False)
+    provider.claude_refused('')
+    claude._described.clear()
+    yield
+    provider.claude_refused('')
+    claude._described.clear()
+
+
 @pytest.fixture
 def client_factory(security_context):
     clients = []

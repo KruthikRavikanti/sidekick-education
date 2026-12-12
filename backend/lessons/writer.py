@@ -56,10 +56,10 @@ class ModelLessonAdapter:
 
     def __init__(self, settings=None):
         from backend.provider import VisionSettings
-        base = VisionSettings.from_env()
         lessons = settings or LessonSettings.from_env()
-        self.settings = dataclasses.replace(base, model=lessons.model or base.model, timeout=lessons.timeout)
-        self.review_settings = dataclasses.replace(base, model=lessons.review_model or base.model, timeout=lessons.timeout)
+        writer, reader = VisionSettings.from_env('lessons'), VisionSettings.from_env('lessons_review')
+        self.settings = dataclasses.replace(writer, model=lessons.model or writer.model, timeout=lessons.timeout)
+        self.review_settings = dataclasses.replace(reader, model=lessons.review_model or reader.model, timeout=lessons.timeout)
         self.model = self.settings.model
 
     async def _structured(self, response_model, task, system, user, images=None, settings=None):
@@ -78,12 +78,21 @@ class ModelLessonAdapter:
 
     async def _json(self, system, user):
         """One JSON object back. A lesson script has a different shape for every piece, so it cannot be a fixed schema."""
+        from backend import claude
         from backend.gap.vision import _CONCURRENCY
-        from backend.provider import ExtractionError
-        payload = {'model': self.settings.model, 'response_format': {'type': 'json_object'},
-                   'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': json.dumps(user, ensure_ascii=False, separators=(',', ':'))}]}
+        from backend.provider import CLAUDE, ExtractionError
+        user_content = json.dumps(user, ensure_ascii=False, separators=(',', ':'))
         for attempt in (1, 2):
             try:
+                if self.settings.provider == CLAUDE:
+                    try:
+                        async with _CONCURRENCY:
+                            return await claude.free_json(system, user_content, settings=self.settings, task='lesson_script')
+                    except claude.Refused:
+                        # Claude turned the key down. The writer goes to the OpenAI settings if they are still there.
+                        self.settings = self.settings.after_refusal()
+                payload = {'model': self.settings.model, 'response_format': {'type': 'json_object'},
+                           'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user_content}]}
                 async with _CONCURRENCY:
                     async with httpx.AsyncClient(timeout=self.settings.timeout, follow_redirects=False) as client:
                         response = await client.post(f'{self.settings.base_url}/chat/completions', json=payload, headers={'Authorization': f'Bearer {self.settings.api_key}'})
@@ -105,6 +114,8 @@ class ModelLessonAdapter:
             except (ValueError, KeyError, IndexError, TypeError):
                 error = ExtractionError('invalid_extraction', 'The lesson writer sent back something unreadable.')
             except ExtractionError as caught:
+                if caught.code == 'provider_timeout':
+                    raise   # it has already taken minutes
                 error = caught
             if attempt == 2:
                 raise error

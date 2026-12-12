@@ -1,15 +1,30 @@
-"""Server-only, OpenAI-compatible vision adapter. No content is logged or saved."""
+"""Server-only model settings and the homework reader. No content is logged or saved.
 
-import base64
-import json
+Sidekick talks to one of two model providers: an OpenAI-compatible endpoint (the VISION_* settings) or Claude
+(ANTHROPIC_API_KEY and the CLAUDE_* settings). Which one answers, and with which model for which job, is decided
+here and nowhere else.
+"""
+
+import dataclasses
 import os
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
-import httpx
-from pydantic import ValidationError
-
 from .models import Extraction
+
+OPENAI, CLAUDE = "openai", "claude"
+CLAUDE_BASE_URL = "https://api.anthropic.com/v1"
+CLAUDE_MODEL = "claude-sonnet-5-5"        # reads homework, runs the skill-gap steps, writes games and lessons
+CLAUDE_REVIEW_MODEL = "claude-opus-5-5"   # the second reader of a finished lesson: a different model, so a truly second opinion
+
+# For each job: the settings that can name its model on an OpenAI-compatible endpoint, the ones that can name it on
+# Claude, and the model Claude uses when none of those is set. The first setting that holds a value wins.
+JOBS = {
+    "reading": (("VISION_MODEL",), ("CLAUDE_MODEL",), CLAUDE_MODEL),
+    "games": (("GAMES_MODEL", "VISION_MODEL"), ("CLAUDE_GAMES_MODEL", "CLAUDE_MODEL"), CLAUDE_MODEL),
+    "lessons": (("LESSONS_MODEL", "GAMES_MODEL", "VISION_MODEL"), ("CLAUDE_LESSONS_MODEL", "CLAUDE_GAMES_MODEL", "CLAUDE_MODEL"), CLAUDE_MODEL),
+    "lessons_review": (("LESSONS_REVIEW_MODEL", "VISION_MODEL"), ("CLAUDE_LESSONS_REVIEW_MODEL",), CLAUDE_REVIEW_MODEL),
+}
 
 
 class ExtractionError(Exception):
@@ -20,29 +35,133 @@ class ExtractionError(Exception):
         super().__init__(code)
 
 
+def _setting(name):
+    return os.getenv(name, "").strip()
+
+
+_claude_refused = ""   # why Claude turned the key down, once it has; empty while it has not
+
+
+def claude_refused(why=None):
+    """Remember that Claude turned the key down (a wrong key, no credits, no permission). Returns what is remembered.
+
+    Only this server process remembers it. The next deploy, which is what a corrected key causes, starts clean.
+    """
+    global _claude_refused
+    if why is not None:
+        _claude_refused = str(why)[:80]
+    return _claude_refused
+
+
+def _openai_ready():
+    return bool(_setting("VISION_API_KEY") and _setting("VISION_MODEL"))
+
+
+def active_provider():
+    """Which provider answers model calls right now: "claude" or "openai".
+
+    SIDEKICK_MODEL_PROVIDER=claude or openai decides it outright. Left unset, Claude answers as soon as
+    ANTHROPIC_API_KEY is set. If Claude then turns that key down while the OpenAI settings are still in place, this
+    process goes back to them, so a mistyped key or an account without credits does not stop families' uploads.
+    """
+    asked = _setting("SIDEKICK_MODEL_PROVIDER").casefold()
+    if asked in {CLAUDE, "anthropic"}:
+        return CLAUDE
+    if asked == OPENAI:
+        return OPENAI
+    if _setting("ANTHROPIC_API_KEY") and not (_claude_refused and _openai_ready()):
+        return CLAUDE
+    return OPENAI
+
+
+def model_for(job, provider=None):
+    """The model name for a job ("reading", "games", "lessons", "lessons_review") on a provider. Empty when none is set."""
+    provider = provider or active_provider()
+    openai_names, claude_names, claude_default = JOBS[job]
+    for name in (claude_names if provider == CLAUDE else openai_names):
+        if _setting(name):
+            return _setting(name)
+    return claude_default if provider == CLAUDE else ""
+
+
+def model_configured(job="reading"):
+    """Whether a model call for this job could be made at all: a key for the active provider, and a model name."""
+    provider = active_provider()
+    return bool(_setting("ANTHROPIC_API_KEY" if provider == CLAUDE else "VISION_API_KEY") and model_for(job, provider))
+
+
+def describe():
+    """One line for the server log: the provider and the model for each job. Never a key."""
+    provider = active_provider()
+    line = f"model provider: {provider} " + " ".join(f"{job}={model_for(job, provider) or 'unset'}" for job in JOBS)
+    if provider == OPENAI and _setting("ANTHROPIC_API_KEY"):
+        line += " (ANTHROPIC_API_KEY is set but not in use" + (f": {_claude_refused}" if _claude_refused else "") + ")"
+    return line
+
+
 @dataclass(frozen=True)
 class VisionSettings:
     api_key: str
     model: str
     base_url: str
     timeout: float
+    provider: str = OPENAI
+    job: str = "reading"
+
+    @staticmethod
+    def _timeout():
+        timeout = float(os.getenv("VISION_TIMEOUT_SECONDS", "120"))
+        if not 1 <= timeout <= 180:
+            raise ValueError
+        return timeout
+
+    @staticmethod
+    def _openai_base():
+        base = os.getenv("VISION_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+        parsed = urlparse(base)
+        valid_url = parsed.scheme == "https" or (parsed.scheme == "http" and parsed.hostname in {"localhost", "127.0.0.1", "::1"})
+        if not valid_url or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:
+            raise ValueError
+        return base
 
     @classmethod
-    def from_env(cls):
-        key = os.getenv("VISION_API_KEY", "").strip()
-        model = os.getenv("VISION_MODEL", "").strip()
-        base = os.getenv("VISION_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+    def from_env(cls, job="reading", provider=None):
+        """The settings for one job on the active provider (or on the one named)."""
+        provider = provider or active_provider()
         try:
-            timeout = float(os.getenv("VISION_TIMEOUT_SECONDS", "120"))
-            parsed = urlparse(base)
-            valid_url = parsed.scheme == "https" or (parsed.scheme == "http" and parsed.hostname in {"localhost", "127.0.0.1", "::1"})
-            if not valid_url or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment or not 1 <= timeout <= 180:
-                raise ValueError
+            timeout = cls._timeout()
+            base = CLAUDE_BASE_URL if provider == CLAUDE else cls._openai_base()
         except (ValueError, TypeError):
             raise ExtractionError("configuration_error", "Worksheet reading is not configured correctly. Please try again later.", 503) from None
+        key = _setting("ANTHROPIC_API_KEY" if provider == CLAUDE else "VISION_API_KEY")
+        model = model_for(job, provider)
         if not key or not model:
             raise ExtractionError("provider_not_configured", "Worksheet reading is not connected yet. Please try again later.", 503)
-        return cls(key, model, base, timeout)
+        return cls(key, model, base, timeout, provider, job)
+
+    @classmethod
+    def for_speech(cls):
+        """The OpenAI-compatible account, whichever provider answers the other calls. Claude has no speech models,
+        so a lesson's voice and its listen-back stay here."""
+        try:
+            timeout, base = cls._timeout(), cls._openai_base()
+        except (ValueError, TypeError):
+            raise ExtractionError("configuration_error", "Lesson voice is not configured correctly.", 503) from None
+        key = _setting("VISION_API_KEY")
+        if not key:
+            raise ExtractionError("provider_not_configured", "Lesson voice is not connected yet.", 503)
+        return cls(key, "", base, timeout, OPENAI, "speech")
+
+    def after_refusal(self):
+        """Where a call goes once Claude has turned the key down: the same job on the OpenAI settings, if they are
+        still in place and nobody forced Claude. Otherwise the call fails like any other the provider cannot take."""
+        try:
+            other = type(self).from_env(self.job) if self.job in JOBS else None
+        except ExtractionError:
+            other = None
+        if other is None or other.provider == CLAUDE:
+            raise ExtractionError("provider_unavailable", "Sidekick couldn't read the page right now. Please retry.", 503)
+        return dataclasses.replace(other, timeout=self.timeout)
 
 
 SYSTEM_PROMPT = """You transcribe a student's schoolwork image (worksheet, quiz, test, exam, or other assignment) into the supplied JSON schema.

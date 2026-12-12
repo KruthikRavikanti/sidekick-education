@@ -59,7 +59,8 @@ class SilentVoice:
 
 
 class OpenAIVoice:
-    """The provider's speech model reads a line; its transcription model listens back. Same account as the reader.
+    """A speech model reads a line; a transcription model listens back. Both are on the OpenAI-compatible account
+    (VISION_API_KEY), also when Claude answers every other call: Claude has no speech models.
 
     A request the provider is too busy for is tried again after a short wait. A request it turns down (an unknown
     voice, model or setting) is tried again with plainer choices, and the first choice that works is kept for the
@@ -70,7 +71,7 @@ class OpenAIVoice:
         from backend.provider import VisionSettings
         from .config import LessonSettings
         self.settings = settings or LessonSettings.from_env()
-        self.provider = VisionSettings.from_env()
+        self.provider = VisionSettings.for_speech()
         self.name = f'openai:{self.settings.tts_model}'
         self.transport, self.backoff = transport, backoff
         self._limit = asyncio.Semaphore(3)
