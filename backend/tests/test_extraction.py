@@ -218,7 +218,7 @@ def configure_mock_provider(monkeypatch, handler):
     monkeypatch.setenv("VISION_MODEL", "configurable-vision-model")
     monkeypatch.setenv("VISION_BASE_URL", "https://vision.example.test/v1")
     original = httpx.AsyncClient
-    monkeypatch.setattr(provider.httpx, "AsyncClient", lambda **kwargs: original(transport=httpx.MockTransport(handler), **kwargs))
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kwargs: original(transport=httpx.MockTransport(handler), **kwargs))
 
 
 def provider_result(payload, finish_reason="stop", refusal=None):

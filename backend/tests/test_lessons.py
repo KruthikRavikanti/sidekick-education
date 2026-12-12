@@ -680,7 +680,9 @@ def test_lessons_are_off_unless_switched_on(family, security_context, monkeypatc
 def test_health_is_public_and_says_nothing_about_a_family(raw_client, lessons_on):
     response = raw_client.get('/api/lessons/health')
     assert response.status_code == 200 and response.headers['cache-control'] == 'no-store'
-    assert set(response.json()) == {'enabled', 'autobuild', 'review', 'subjects', 'modelSet', 'voice', 'pieces', 'robot', 'node', 'tables', 'lessons', 'jobs', 'smoke'}
+    assert set(response.json()) == {'enabled', 'autobuild', 'review', 'subjects', 'modelSet', 'provider', 'voice', 'pieces', 'robot', 'node', 'tables', 'lessons', 'jobs', 'smoke'}
+    # Which model provider is answering, by name only: never a key or a model's reply.
+    assert response.json()['provider'] == 'openai'
     assert raw_client.get('/api/lessons/kid/suggestion?uploadId=x').status_code == 401
 
 

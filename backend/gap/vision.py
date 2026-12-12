@@ -2,13 +2,13 @@
 import asyncio
 import base64
 import json
-import os
 import re
 from typing import TypeVar
 
 import httpx
 from pydantic import BaseModel, ValidationError
 
+from backend.provider import model_for
 from .grading import equivalent, grade_spec, language_task_supported, ungraded
 from .homework_models import (
     GeneratedItems, GradeDecision, MappingDecision, SignatureDecision, SolverDecision,
@@ -80,13 +80,25 @@ def _strict_schema(schema):
 
 
 async def structured_call(response_model: type[T], *, task: str, system: str, user, images: list[bytes] | None = None, settings=None) -> T:
-    """One transport for extraction, mapping, grading, generation and verification."""
+    """One transport for extraction, mapping, grading, generation and verification.
+
+    The settings say which provider answers (backend/provider.py). Claude calls go through backend/claude.py; the rest
+    of this function is the OpenAI-compatible path. Both give back the same thing and raise the same errors.
+    """
     # Lazy import permits provider.extract_with_vision to use this transport too.
-    from backend.provider import ExtractionError, VisionSettings
+    from backend.provider import CLAUDE, ExtractionError, VisionSettings
     settings = settings or VisionSettings.from_env()
     from backend.usage import charge_model_call
     charge_model_call()
     user_content = user if isinstance(user, str) else json.dumps(user, ensure_ascii=False, separators=(",", ":"))
+    if settings.provider == CLAUDE:
+        from backend import claude
+        try:
+            async with _CONCURRENCY:
+                return await claude.structured(response_model, task=task, system=system, user=user_content, images=images, settings=settings)
+        except claude.Refused:
+            # Claude turned the key down. This call, and the ones after it, go to the OpenAI settings if they are still there.
+            settings = settings.after_refusal()
     if images:
         content = [{"type": "text", "text": user_content}] + [{"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(data).decode("ascii"), "detail": "high"}} for data in images]
     else:
@@ -133,7 +145,7 @@ class VisionAdapter:
     def __init__(self, *, settings=None, private_values=()):
         self.settings = settings
         self.private_values = tuple(private_values)
-        self.model = getattr(settings, "model", "") or os.getenv("VISION_MODEL", "")
+        self.model = getattr(settings, "model", "") or model_for("reading")
 
     async def _call(self, response_model, task, instruction, data):
         return await structured_call(response_model, task=task, system=DATA_POLICY + instruction, user=redact(data, self.private_values), settings=self.settings)

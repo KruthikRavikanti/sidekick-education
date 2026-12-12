@@ -6,6 +6,9 @@ exactly as before. Nothing here is on unless it is switched on.
 import os
 from dataclasses import dataclass
 
+from backend import provider
+from backend.provider import model_for
+
 PROMPT_VERSION = 'sidekick-lessons-v1'
 MAX_REPAIRS = 3     # rewrites after the checks or the robot found a problem
 MAX_REWRITES = 1    # rewrites after the second reader asked for a fix
@@ -52,13 +55,15 @@ class LessonSettings:
             review=_flag('SIDEKICK_LESSONS_REVIEW', True),
             # Which subjects get lessons. Math answers are re-worked by code; reading answers cannot be, so reading is off until it is asked for.
             subjects=frozenset(item.strip().casefold() for item in os.getenv('SIDEKICK_LESSONS_SUBJECTS', 'math').split(',') if item.strip()),
-            model=(os.getenv('LESSONS_MODEL', '').strip() or os.getenv('GAMES_MODEL', '').strip() or os.getenv('VISION_MODEL', '').strip()),
-            # The second reader looks at pictures of the lesson, so it defaults to the model that already reads photos of homework.
-            # A different model from the writer also makes it a truly second opinion.
-            review_model=(os.getenv('LESSONS_REVIEW_MODEL', '').strip() or os.getenv('VISION_MODEL', '').strip()),
+            # The writer and the second reader, on whichever provider is answering (backend/provider.py names the settings).
+            model=model_for('lessons'),
+            # The second reader looks at pictures of the lesson, and is a different model from the writer by default,
+            # which makes it a truly second opinion.
+            review_model=model_for('lessons_review'),
             timeout=_number('LESSONS_TIMEOUT_SECONDS', os.getenv('GAMES_TIMEOUT_SECONDS', '300'), 30, 900),
             builds_per_day=int(_number('SIDEKICK_LESSON_BUILDS_PER_DAY', 5, 0, 1000)),
-            # openai: the provider's speech model reads each line. silent: no sound, the words show instead (tests and local work).
+            # openai: the speech model on the OpenAI-compatible account (VISION_API_KEY) reads each line, whichever provider
+            # answers the other calls: Claude has no speech models. silent: no sound, the words show instead (tests and local work).
             voice=voice if voice in {'openai', 'silent'} else 'silent',
             tts_model=os.getenv('LESSON_TTS_MODEL', '').strip() or 'gpt-4o-mini-tts',
             tts_voice=os.getenv('LESSON_TTS_VOICE', '').strip() or 'marin',
@@ -69,4 +74,4 @@ class LessonSettings:
 
 
 def model_configured():
-    return bool(os.getenv('VISION_API_KEY', '').strip() and LessonSettings.from_env().model)
+    return provider.model_configured('lessons')
