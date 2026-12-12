@@ -96,10 +96,8 @@ def aggregate_pages(pages, source):
 
 def _answer(problem) -> str | None:
     """Whether one answer was right, in page order, safe for the child to see: correct, incorrect,
-    ungraded (no automatic check), or None while the check is still running. A visible teacher mark
-    that disagrees with the check makes it ungraded, so the child never sees two different verdicts."""
-    if problem["teacher_conflict"]:
-        return "ungraded"
+    ungraded (not checked), or None while the check is still running. Marks a teacher made on the paper play
+    no part: Sidekick decides from the child's answer alone."""
     if not problem["grading_json"]:
         return None
     correctness = json.loads(problem["grading_json"]).get("correctness")
@@ -276,28 +274,7 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
                 _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
                 connection.execute("UPDATE homework_uploads SET state='pending',stage='analysis_pending',lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=?", (security.clock.now(),upload_id))
             return upload_view(security,kid_id,upload_id,expected_session=expected_session)
-        # Teacher observations are a separate resumable stage after transcription.
-        for page_number, reference in enumerate(references[1:],1):
-            with security.db.transaction() as connection:
-                _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
-                saved = connection.execute("SELECT teacher_marks_json FROM homework_pages WHERE upload_id=? AND page_number=?",(upload_id,page_number)).fetchone()
-            if saved[0] is not None:
-                continue
-            teacher_marks=[]
-            if hasattr(adapter,"observe_teacher_marks"):
-                png=await run_in_threadpool(read_bytes,security,reference)
-                input_image=await run_in_threadpool(mask_header,png) if source == "live" else png
-                marks=await adapter.observe_teacher_marks(input_image)
-                teacher_marks=[item.model_dump() if hasattr(item,"model_dump") else item for item in getattr(marks,"marks",marks)]
-            with security.db.transaction() as connection:
-                _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
-                connection.execute("UPDATE homework_pages SET teacher_marks_json=? WHERE upload_id=? AND page_number=?",(_json(teacher_marks),upload_id,page_number))
-                for stored_problem in connection.execute("SELECT id,extraction_json FROM homework_problems WHERE upload_id=? AND page_number=?",(upload_id,page_number)).fetchall():
-                    raw=json.loads(stored_problem["extraction_json"])
-                    observations=[mark for mark in teacher_marks if mark.get("problem_id") in {raw["id"],raw["label"]["text"]}]
-                    connection.execute("UPDATE homework_problems SET teacher_marks_json=? WHERE id=?",(_json(observations),stored_problem["id"]))
-            if hasattr(adapter,"observe_teacher_marks"):
-                _audit(security,"teacher_marks",f"{upload_id}:page{page_number}","observed" if teacher_marks else "none",model=getattr(adapter,"model",""),kid_id=kid_id)
+        # Marks a teacher made on the paper are not read: Sidekick decides every answer itself.
         with security.db.transaction() as connection:
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             problems=[dict(item) for item in connection.execute("SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order",(upload_id,kid_id))]
@@ -451,8 +428,6 @@ async def _decide(call, abstain):
     return abstain
 
 
-# A verdict from reading the work is shown only when the reader says it is at least this sure of it.
-WORK_CHECK_CONFIDENCE = 0.7
 # Words in a question or its directions that ask for the answer in one form, so an equal value can still be off.
 FORM_WORDS = re.compile(r"simplest|lowest terms|simplif|reduc|\bas an? |\bin the form|mixed number|improper|decimal|percent|round|nearest|estimat|\bunits?\b|\blabel", re.I)
 
@@ -475,18 +450,6 @@ def _tidy(review: WorkCheck, problem) -> WorkCheck:
     })
 
 
-def _contradicts_itself(review: WorkCheck, problem, context) -> bool:
-    """The reader's verdict against its own answer, when both answers are plain numbers. Calling two different
-    numbers the same is a contradiction. So is calling the same number not right, unless the page asks for a form."""
-    own, child = _numbers(review, problem)
-    if own is None or child is None:
-        return False
-    if review.verdict == "correct":
-        return own != child
-    printed = " ".join([problem.get("question", {}).get("text") or "", *((item.get("content", {}).get("text") or "") for item in context or [])])
-    return own == child and not FORM_WORDS.search(printed)
-
-
 def _numbers(review: WorkCheck, problem):
     """The reader's own answer and the child's answer as plain numbers, when both are (units aside)."""
     work = problem.get("student_work", {})
@@ -495,33 +458,41 @@ def _numbers(review: WorkCheck, problem):
     return split_quantity(review.own_answer or "")[0], split_quantity(work.get("final_answer", {}).get("text") or "")[0]
 
 
+def _asks_for_form(problem, context) -> bool:
+    printed = " ".join([problem.get("question", {}).get("text") or "", *((item.get("content", {}).get("text") or "") for item in context or [])])
+    return bool(FORM_WORDS.search(printed))
+
+
+def _fit(review: WorkCheck, verdict: str) -> WorkCheck:
+    """How far the work got, kept in line with the verdict: only a right answer is "finished", and a right answer
+    names no place where the work went off."""
+    right = verdict == "correct"
+    return review.model_copy(update={"verdict": verdict, "reached": "finished" if right else "most" if review.reached == "finished" else review.reached, "slip": None if right else review.slip})
+
+
 def settle(exact: GradeDecision, review: WorkCheck, problem, context=None) -> ReviewedGrade:
-    """One verdict from the exact check and the reading of the work. Exact arithmetic decides when it can. The
-    reading decides the rest when it is sure. When the two disagree about the answer itself, or the reading
-    contradicts itself, no verdict is shown and a grown-up is asked to look, so a child is never told something that
-    one check thinks is untrue. The verdict carries a short label of how it was reached, for the log."""
+    """Solve the problem, then compare the child's answer with it.
+
+    The answer to compare with is exact math's when the problem is plain arithmetic that code can work out (it cannot
+    slip), and otherwise the reader's own. Every answer that can be read gets Correct or Not correct. "Not checked"
+    is left only for an answer, or a problem, the reader could not read. When both answers are plain numbers the
+    numbers decide: a different number is never called right, and the same number is right unless the page asks for
+    one form of it. The verdict carries a short label of how it was reached, for the log."""
     def result(grade, why):
-        grade._why = f"{why} exact={exact.correctness} reading={review.verdict} sure={'yes' if sure else 'no'}"
+        grade._why = f"{why} exact={exact.correctness} reading={review.verdict}"
         return grade
-    left = lambda reason, why: result(ReviewedGrade(correctness="ungraded", source="none", confidence=0.0, explanation=reason, work=review), why)
-    sure = review.verdict != "cannot_tell" and review.confidence >= WORK_CHECK_CONFIDENCE
     if exact.correctness != "ungraded":
-        right = exact.correctness == "correct"
-        if sure and review.verdict != exact.correctness:
-            # The two checks disagree. If the reader's own number says the same as exact math about the child's
-            # number (equal for a right answer, different for one that is not), they agree on the arithmetic and
-            # differ only on something exact math has already settled against the printed directions, such as the
-            # form of the answer or whether work was shown. Exact math stands. Anything else is a real disagreement.
-            own, child = _numbers(review, problem)
-            if own is None or child is None or (own == child) != right:
-                return left("Two checks of this answer did not agree, so it is left for a grown-up to look at.", "disagree")
-        fitted = review.model_copy(update={"reached": "finished" if right else "most" if review.reached == "finished" else review.reached, "slip": None if right else review.slip})
-        return result(ReviewedGrade(**exact.model_dump(), work=fitted), "exact" if not sure or review.verdict == exact.correctness else "exact_same_number")
-    if not sure:
-        return left(review.explanation if review.verdict == "cannot_tell" and review.explanation else "Sidekick was not sure enough about this answer to mark it.", "cannot_tell" if review.verdict == "cannot_tell" else "unsure")
-    if _contradicts_itself(review, problem, context):
-        return left("Sidekick's own answer and its verdict did not match, so this is left for a grown-up to look at.", "contradicts_itself")
-    return result(ReviewedGrade(correctness=review.verdict, source="model", confidence=review.confidence, explanation=review.explanation or "Checked by working the problem out and comparing it with the written answer.", work=review), "reading")
+        return result(ReviewedGrade(**exact.model_dump(), work=_fit(review, exact.correctness)), "exact")
+    if review.verdict == "cannot_tell":
+        return result(ReviewedGrade(correctness="ungraded", source="none", confidence=0.0, explanation=review.explanation or "The answer could not be read.", work=review), "cannot_read")
+    verdict, how = review.verdict, "reading"
+    own, child = _numbers(review, problem)
+    if own is not None and child is not None:
+        if own != child and verdict == "correct":
+            verdict, how = "incorrect", "numbers_differ"
+        elif own == child and verdict == "incorrect" and not _asks_for_form(problem, context):
+            verdict, how = "correct", "numbers_match"
+    return result(ReviewedGrade(correctness=verdict, source="model", confidence=review.confidence, explanation=review.explanation or "Worked out and compared with the written answer.", work=_fit(review, verdict)), how)
 
 
 async def with_work_check(problem, context, exact, adapter, picture=None):
@@ -543,7 +514,7 @@ async def with_work_check(problem, context, exact, adapter, picture=None):
 
 async def grade_content(problem,context,subject,adapter,picture=None):
     readable = readable_response(problem,context)
-    if subject == "math":
+    if subject in ("math","unknown"):
         exact = grade_homework(problem,context) if readable else ungraded("The response is blank, unreadable, uncertain, or incomplete.")
         return await with_work_check(problem,context,exact,adapter,picture)
     if not readable:
@@ -646,10 +617,7 @@ async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,
         _audit(security,"homework_signature",stored["id"],signature.status,confidence=signature.confidence,revision=revision,model=getattr(adapter,"model",""),kid_id=kid_id)
     if decide_only:
         return   # the decisions are saved; what was learned is recorded later, in page order
-    teacher_marks = json.loads(stored["teacher_marks_json"])
-    conflict = any(not mark.get("uncertain") and mark.get("indicated_correctness") in {"correct","incorrect"} and mark["indicated_correctness"] != grading.correctness for mark in teacher_marks) if grading.correctness != "ungraded" else False
-    if conflict:
-        _log(f"answer check page={stored['page_number']} order={stored['problem_order']+1} shown=ungraded how=teacher_mark_disagrees verdict_was={grading.correctness}")
+    conflict = False   # marks a teacher made on the paper are not read
     with security.db.transaction() as connection:
         _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
         connection.execute("UPDATE homework_problems SET teacher_conflict=? WHERE id=?", (int(conflict),stored["id"]))

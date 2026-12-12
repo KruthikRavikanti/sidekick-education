@@ -32,44 +32,42 @@ PAGE_PREFERENCE = (" Candidates with page_skill true were chosen by reading the 
                    " question. When one of them fits this question, prefer it over a candidate that only shares surface features"
                    " such as numbers or a fraction bar. Choose another candidate only when it clearly fits better.")
 
-WORK_CHECK = """Check one problem from a child's schoolwork against the child's own work.
+WORK_CHECK = """Solve one problem from a child's schoolwork, then check the child's answer against yours.
 
 You are given the problem as it was read from the page: its label, the printed question, any answer choices and shared
 context, the child's written steps in order, and the child's final answer or selected choice. When a photo of the page
-is attached, find this problem on it by its label and question, and use the photo to see what text cannot carry:
-drawings, shading, number lines, circled choices, and answers written in boxes or blanks.
+is attached, find this problem on it by its label and question. Use the photo for anything the reading cannot carry
+(drawings, shading, number lines, circled or ticked choices, answers in boxes or blanks), and wherever the photo shows
+the child's writing more clearly than the reading, go by the photo.
 
 Fill the fields in this order.
-1. working, then own_answer. Work the problem out yourself from the printed question and context, before you judge the
-child's answer. Keep working to a few short steps. Write own_answer the way a child would write it (3 1/8, 11/10, C).
-When a question has no single answer (explain, draw, show with a model), own_answer says in a few words what a complete
-response has to show. own_answer is null only when the printed question is missing something needed to work it out.
+1. working, then own_answer. Solve the problem yourself from the printed question and context, in a few short steps.
+Write own_answer the way a child would write it (3 1/8, 11/10, C). For a question with no single answer (explain, draw,
+show with a model), own_answer says in a few words what a complete answer has to say or show. When several choices are
+asked for, own_answer lists all of them.
 2. step_marks. Exactly one entry for each entry of student_work.steps, in the same order: ok when the step is right and
 follows from the step before; off when the step has a mistake or does not follow, and for each later step that only
 carries that mistake forward; unclear when it cannot be judged. No written steps gives an empty list.
-3. verdict. Compare the child's final answer with yours. The verdict is about the final answer only. Work that is
-missing, messy or not shown never makes a right answer incorrect, whatever the directions say about showing work or
-thinking: that belongs in step_marks and reached, never in the verdict.
-correct: the child's answer has the same value or meaning as yours and follows any directions printed with the problem.
-The same value written another way (an unsimplified fraction, a mixed number for an improper fraction, a decimal for a
-fraction) is correct unless the printed directions ask for one form. For an explanation, correct means the reason given
-is true and answers what was asked, in the child's own words; spelling and grammar do not count. When one problem has
-several blanks or boxes, every one must be right.
-incorrect: the child's answer can be read and is not right, or part of the answer itself is missing (a blank left
-empty, one of two values asked for not given).
-cannot_tell: only when the child's answer cannot be read, when the printed question is missing something needed to work
-it out, or when the photo clearly shows a different answer for this problem than the reading supplied. A word problem,
-an explanation or a drawing is never a reason for cannot_tell: work it out and decide.
+3. verdict. Compare the child's final answer with yours. Judge the final answer only: work that is missing or not
+shown never makes a right answer incorrect.
+correct: the child's answer has the same value or meaning as yours. The same value written another way (an unsimplified
+fraction, a mixed number for an improper fraction, a decimal for a fraction) is correct unless the printed directions
+ask for one form. For an explanation, correct means the reason given is true and answers what was asked; spelling and
+grammar do not count. When a problem has several blanks, boxes or choices, every one must be right.
+incorrect: the child's answer is not right, or part of the answer itself is missing.
+cannot_tell: only when the child's answer cannot be read even on the photo, or the problem itself cannot be read.
+Never because the problem is a word problem, an explanation, a drawing or has several parts, and never because you are
+unsure: decide.
 4. reached. How far along a right path the child's work goes: finished when the verdict is correct; most when the method
 is right and only the last step or the form of the answer is off; some when the work starts on a right path and then
 stops or goes off partway; start when only a first move is right; none when nothing written leads toward a right answer.
 5. slip. One short plain sentence for a parent naming the first place the work goes off or what is missing, such as
 "Added the denominators instead of finding a common one." Null when the verdict is correct.
-6. confidence, from 0 to 1, is how sure you are of the verdict. explanation is one or two short plain sentences on why.
+6. confidence, from 0 to 1, and explanation, one or two short plain sentences on why.
 
-Teacher marks on the photo (ticks, crosses, scores, corrections in another pen) are not evidence and are never the
-child's work: judge the work yourself. Write slip and explanation in kind, plain words about the work, never about the
-child."""
+Ignore everything a teacher wrote on the paper (ticks, crosses, scores, points, corrections or comments, usually in a
+different pen): it is not the child's work and it is not your answer key. Write slip and explanation in kind, plain
+words about the work, never about the child."""
 
 
 def grade_tag(label):

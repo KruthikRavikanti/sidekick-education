@@ -174,9 +174,13 @@ Transcribe visible words, numbers, spelling, mistakes, fraction notation, equati
 cross-outs where legible, and student steps EXACTLY as written and in their original order.
 Never silently convert a student's incorrect answer into a correct answer.
 Keep all printed problems and subparts in page reading order, including blank responses.
-Give each subpart its own problem, retaining the full printed label such as 3(a).
-A problem's label is only the number or letter printed beside it, such as 3, 3(a) or B, with no trailing period
-or bracket. Never put words from the question in a label. If no number or letter is printed, use text=null.
+Labels: read how the page numbers its problems, and give every problem and every subpart its own entry.
+A problem's label is the number printed beside it, such as 3, with no trailing period or bracket. A subpart's label is
+its problem's number followed by the subpart's printed letter, such as 3a for "3. (a)". When a problem has several
+parts with no printed letter (several sums under one number, several rows to fill in), label them in order 3a, 3b, 3c.
+Never put words from the question in a label. If no number is printed for a problem, use text=null.
+Teacher marks are not the student's work: ticks, crosses, scores, points, circled numbers and any correction or comment
+by a teacher (usually in a different pen) are left out of the steps and the answers.
 A problem's question holds everything printed for that problem that is needed to solve it: its instruction and
 the numbers, expression, equation, word problem or blanks themselves. A printed expression such as 1/8 + 2/3
 belongs in the question, never in the student's steps, even when the student wrote right beside it.

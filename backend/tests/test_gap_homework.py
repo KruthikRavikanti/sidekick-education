@@ -147,15 +147,18 @@ def test_same_question_in_another_upload_cannot_create_two_errors(homework_conte
         assert conn.execute('SELECT COUNT(*) FROM practice_assignments WHERE kid_id=?',(kid_id,)).fetchone()[0] == 0
 
 
-def test_blank_unclear_and_teacher_conflict_never_wrong_evidence(homework_context):
+def test_blank_and_unclear_are_never_wrong_and_a_teachers_marks_are_not_read(homework_context):
     items=[problem(answer=None,status='blank'),problem(answer=None,status='unclear',identifier='2'),problem(identifier='3')]
+    # A tick a teacher put beside a wrong answer: Sidekick does not look at it, and decides from the child's answer.
     adapter=FakeAdapter(marks=[TeacherMark(problem_id='3',text='✓',uncertain=False,indicated_correctness='correct')])
     result=ingest(homework_context,adapter,extracted=extraction(items))
     assert [p['grading']['correctness'] for p in result['problems']] == ['ungraded','ungraded','incorrect']
-    assert result['problems'][2]['teacherConflict'] is True
+    assert result['answers'] == ['ungraded','ungraded','incorrect'] and result['problems'][2]['teacherConflict'] is False
+    assert 'marks' not in adapter.calls   # one model call less for every page
     security,kid_id,_=homework_context
     with security.db.transaction() as conn:
-        assert conn.execute('SELECT COUNT(*) FROM learning_evidence WHERE eligible=1 AND kid_id=?',(kid_id,)).fetchone()[0] == 0
+        # Only the answer that was read and checked counts as evidence; blank and unclear never do.
+        assert conn.execute('SELECT COUNT(*) FROM learning_evidence WHERE eligible=1 AND kid_id=?',(kid_id,)).fetchone()[0] == 1
 
 
 def test_profile_switch_and_deleted_child_during_processing_fail_closed(homework_context,kid_client):
@@ -607,8 +610,8 @@ def test_the_child_sees_one_verdict_per_answer():
     graded=lambda correctness,conflict=0: {"teacher_conflict":conflict,"grading_json":json.dumps({"correctness":correctness})}
     assert [_answer(graded(value)) for value in ('correct','incorrect','ungraded')] == ['correct','incorrect','ungraded']
     assert _answer({"teacher_conflict":0,"grading_json":None}) is None
-    # A teacher mark that disagrees with the check is never shown as a verdict.
-    assert _answer(graded('correct',1)) == 'ungraded'
+    # A teacher's mark saved on an older upload no longer hides the verdict.
+    assert _answer(graded('correct',1)) == 'correct'
 
 
 
@@ -687,49 +690,42 @@ def test_every_written_answer_gets_a_verdict_from_the_childs_work(homework_conte
     assert ingest(homework_context,adapter,extracted=extraction(problems),key="work-check")["id"] == result["id"] and adapter.calls["check"] == 3
     # The log says how each verdict was reached, in labels only: no question, answer or step from the page.
     printed=capsys.readouterr().err   # on stderr, so a script that prints its result on stdout still reads it back cleanly
-    assert "answer check page=1 order=1 shown=correct how=reading exact=ungraded reading=correct sure=yes" in printed
-    assert "answer check page=1 order=3 shown=correct how=exact exact=correct reading=correct sure=yes" in printed
+    assert "answer check page=1 order=1 shown=correct how=reading exact=ungraded reading=correct" in printed
+    assert "answer check page=1 order=3 shown=correct how=exact exact=correct reading=correct" in printed
     assert "answer check page=1 order=4 shown=ungraded how=no_reading exact=ungraded" in printed
     assert "gallons" not in printed and "denominators" not in printed and "3/4" not in printed
 
 
-def test_checks_that_disagree_or_are_unsure_never_become_a_verdict():
+def test_every_answer_that_can_be_read_gets_a_verdict_by_solving_and_comparing():
     from backend.gap.grading import ungraded
     from backend.gap.homework import settle, _tidy
     exact=lambda value: GradeDecision(correctness=value,source="deterministic",confidence=1.0,explanation="Checked against the exact required response and representation.")
     none=ungraded("This question needs a supported rubric or adult review.")
     word=problem(PAINT,"3")
-    # The reading alone decides only when it is sure.
+    # Plain arithmetic: code works it out and its answer decides, whatever the reading says. The reading adds the steps.
+    for said in ("correct","incorrect","cannot_tell"):
+        kept=settle(exact("correct"),review(said,"3/4",slip="No thinking is shown."),problem("1/2 + 1/4 = __","3/4"))
+        assert (kept.correctness,kept.source,kept.work.reached,kept.work.slip) == ("correct","deterministic","finished",None) and kept._why.startswith("exact")
+    agreed=settle(exact("incorrect"),review("correct","2/6",reached="finished"),problem("1/2 + 1/4 = __","2/6"))
+    assert (agreed.correctness,agreed.source,agreed.work.reached) == ("incorrect","deterministic","most")
+    # Everything else: the reader solves it and its verdict stands, however sure it says it is.
     assert settle(none,review("correct","3"),word).correctness == "correct"
+    assert settle(none,review("correct","3",confidence=.2),word).correctness == "correct"
     assert settle(none,review("incorrect","3 1/8",slip="Subtracted only one amount."),problem(PAINT,"4 1/2")).correctness == "incorrect"
-    unsure=settle(none,review("correct","3",confidence=.5),word)
-    assert unsure.correctness == "ungraded" and "not sure enough" in unsure.explanation and unsure.work.own_answer == "3"
-    unread=settle(none,review("cannot_tell",None,explanation="The answer in the box cannot be read."),word)
-    assert unread.correctness == "ungraded" and unread.explanation == "The answer in the box cannot be read."
-    # Exact math and the reading agree: exact math is the verdict, and the reading adds the steps.
-    agreed=settle(exact("incorrect"),review("incorrect","3/4",reached="finished",slip="Added the denominators."),problem("1/2 + 1/4 = __","2/6"))
-    assert (agreed.correctness,agreed.source,agreed.work.reached,agreed.work.slip) == ("incorrect","deterministic","most","Added the denominators.")
-    # They disagree, but the reader's own number says the same as exact math about the child's number: the two agree
-    # on the arithmetic, so exact math stands. This is the right answer with no work shown that a strict reader called
-    # not right, and the reader that calls two different numbers the same.
-    kept=settle(exact("correct"),review("incorrect","3/4",slip="No thinking is shown."),problem("1/2 + 1/4 = __","3/4"))
-    assert (kept.correctness,kept.source,kept.work.reached,kept.work.slip) == ("correct","deterministic","finished",None) and kept._why.startswith("exact_same_number")
-    assert settle(exact("incorrect"),review("correct","3/4"),problem("1/2 + 1/4 = __","2/6")).correctness == "incorrect"
-    # They disagree about the answer itself, or there is no number to compare: neither is shown.
-    for one,other,own,wrote in (("correct","incorrect","5/6","3/4"),("incorrect","correct","3/4","3/4"),("correct","incorrect","three quarters","3/4")):
-        split=settle(exact(one),review(other,own),problem("1/2 + 1/4 = __",wrote))
-        assert split.correctness == "ungraded" and "did not agree" in split.explanation and split._why.startswith("disagree")
-    # The label of how a verdict was reached is for the log only: it is never saved with the verdict.
-    assert "_why" not in kept.model_dump() and "exact_same_number" not in kept.model_dump_json()
-    # An unsure reading never overturns exact math.
-    assert settle(exact("correct"),review("incorrect","3/4",confidence=.4),problem("1/2 + 1/4 = __","3/4")).correctness == "correct"
-    # The reading contradicts itself: two different numbers called the same, or the same number called not right
-    # on a page that asks for no particular form. With units the numbers are still compared.
-    assert settle(none,review("correct","3 1/8 gallons"),word).correctness == "ungraded"
+    # When both answers are plain numbers, the numbers decide: a different number is never right, and the same
+    # number is right unless the page asks for a form of it. Units are set aside to compare.
+    flipped=settle(none,review("correct","3 1/8 gallons"),word)
+    assert (flipped.correctness,flipped.work.reached,flipped._why.split()[0]) == ("incorrect","most","numbers_differ")
     assert settle(none,review("correct","3 gallons"),word).correctness == "correct"
-    assert settle(none,review("incorrect","3",slip="Not simplified."),word).correctness == "ungraded"
+    same=settle(none,review("incorrect","3",slip="Not simplified."),word)
+    assert (same.correctness,same.work.slip,same._why.split()[0]) == ("correct",None,"numbers_match")
     simplest=problem("Write the amount left in simplest form. "+PAINT,"6/2")
     assert settle(none,review("incorrect","3",slip="Not in simplest form."),simplest).correctness == "incorrect"
+    # "Not checked" only when the reader could not read the answer or the problem, and it says why.
+    unread=settle(none,review("cannot_tell",None,explanation="The answer in the box cannot be read."),word)
+    assert (unread.correctness,unread.explanation,unread._why.split()[0]) == ("ungraded","The answer in the box cannot be read.","cannot_read")
+    # The label of how a verdict was reached is for the log only: it is never saved with the verdict.
+    assert "_why" not in same.model_dump() and "numbers_match" not in same.model_dump_json()
     # Step marks that do not line up with the written steps are dropped, and only a right answer is "finished".
     tidy=_tidy(review("incorrect","3",reached="finished",marks=("ok","off","ok"),slip="x"),word)
     assert tidy.step_marks == [] and tidy.reached == "most"
@@ -765,6 +761,6 @@ def test_the_live_reader_sends_the_work_check_one_problem_with_the_page_and_no_p
     assert result.verdict == "correct" and seen["model"] is WorkCheck and seen["task"] == "check_work" and seen["images"] == [b"\xff\xd8\xffpage"]
     sent=json.dumps(seen["user"])
     assert "Mia Lopez" not in sent and "mia@example.com" not in sent and seen["user"]["problem"]["label"] == "12"
-    assert "Work the problem out yourself" in seen["system"] and "Teacher marks" in seen["system"]
-    # Whether work was shown is never part of the verdict.
-    assert "never makes a right answer incorrect" in seen["system"]
+    assert "Solve the problem yourself" in seen["system"] and "Ignore everything a teacher wrote on the paper" in seen["system"]
+    # Whether work was shown is never part of the verdict, and being unsure is never a reason not to decide.
+    assert "never makes a right answer incorrect" in seen["system"] and "never because you are\nunsure: decide" in seen["system"]

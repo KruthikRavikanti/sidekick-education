@@ -433,6 +433,31 @@ test("a checked answer shows how far the work got and marks the child's own step
   await assertNoHorizontalOverflow(page);
 });
 
+test("tiles follow the page's own numbering: parts are lettered and pages scanned out of order are put back in order", async ({ page }) => {
+  const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
+  const field = (text: string | null) => ({ text, uncertain: false });
+  // A test scanned with its pages out of order: problem 2 has three sums with no printed letter, problem 14 has two
+  // rows, and one answer line ("Leo uses ___ feet") came out with no number of its own, after problem 15.
+  const printed = ["1", "2", "2", "2", "14a", "14b", "15", null, "11", "3"];
+  const result: Extraction = {
+    ...fixture,
+    source: "live",
+    worksheet: { ...fixture.worksheet, shared_context: [] },
+    problems: printed.map((label, index) => ({ ...fixture.problems[0], id: `p-${index}`, context_refs: [], label: field(label) })),
+  };
+  await page.route("**/api/extract", (route) => route.fulfill({ status: 200, json: result }));
+  await page.getByLabel("Choose work image", { exact: true }).setInputFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
+  await page.getByRole("button", { name: "Read my work", exact: true }).click();
+  const tiles = page.locator(".problem-tile");
+  await expect(tiles.locator(".problem-tile-number")).toHaveText(["1", "2a", "2b", "2c", "3", "11", "14a", "14b", "15a", "15b"]);
+  // The first problem by number opens first, whatever page it was on.
+  await expect(page.locator(".problem-detail h3")).toHaveText("Problem 1");
+  await tiles.nth(4).click();
+  await expect(page.locator(".problem-detail h3")).toHaveText("Problem 3");
+  await expect(tiles.nth(4)).toHaveAttribute("aria-pressed", "true");
+  await assertNoHorizontalOverflow(page);
+});
+
 test("a messy test page is shown with plain numbers and without the extra words above the problems", async ({ page }) => {
   const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
   const field = (text: string) => ({ text, uncertain: false });
