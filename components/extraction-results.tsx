@@ -153,12 +153,15 @@ function answerStatus(check: AnswerCheck | undefined, checking: boolean) {
 function ProblemCard({
   problem,
   index,
+  label,
   contexts,
   check,
   checking,
 }: {
   problem: Problem;
   index: number;
+  // The problem's number as the tiles show it: printed, with lettered parts.
+  label: string;
   contexts: SharedContext[];
   check?: AnswerCheck;
   checking: boolean;
@@ -176,15 +179,12 @@ function ProblemCard({
   return (
     <article
       className="problem-card"
-      aria-label={`Problem ${problem.label.text ?? index + 1}`}
+      aria-label={`Problem ${label}`}
     >
       <div className="problem-heading">
         <h3>
           <span className="problem-number">{index + 1}</span>Problem{" "}
-          <Transcription
-            value={problem.label}
-            fallback={`${index + 1} · label unreadable`}
-          />
+          <Transcription value={{ ...problem.label, text: label }} />
         </h3>
         <span className={`status status-${status.key}`}>
           {status.icon}
@@ -313,18 +313,39 @@ function downloadJSON(result: Extraction) {
 // What the child sees above and on the problem tiles is trimmed to what helps them find their place on the page.
 // The reading itself keeps everything it found; these only choose what is worth showing.
 
-/** The number on each tile. The printed labels are used when every one of them is a short number or letter
- * ("3", "4(a)", "12b") and no two are the same. A page whose labels came out as sentences, or that numbers its
- * sections over again, is counted 1, 2, 3 in page order instead, so every tile is short and no two match. */
+/** The number on each tile, taken from how the page numbers its problems: "3", "3a", "4(a)".
+ * - A label that is missing, or came out as words, belongs to the problem before it, as another part of it.
+ * - The same number on problems next to each other means one problem with unlettered parts: 2a, 2b, 2c.
+ * - A page that numbers its sections over again (two problem 1s far apart), or where most labels could not be
+ *   read, is counted 1, 2, 3 in page order instead, so no two tiles match. */
 export function tileLabels(problems: Problem[]): string[] {
-  const printed = problems.map((problem) => {
-    const label = (problem.label.text ?? "").trim().replace(/^(problem|question|number|no\.?|#)\s*/i, "").replace(/[\s.:,;-]+$/, "");
+  const counted = () => problems.map((_, i) => String(i + 1));
+  const cleaned = problems.map((problem) => {
+    let label = (problem.label.text ?? "").trim().replace(/^(problem|question|number|no\.?|#)\s*/i, "").replace(/[\s.:,;-]+$/, "");
     // "1)" is a 1; "4(a)" keeps its bracket.
-    return label.endsWith(")") && !label.includes("(") ? label.slice(0, -1) : label;
+    if (label.endsWith(")") && !label.includes("(")) label = label.slice(0, -1);
+    return /^[0-9A-Za-z()]{1,6}$/.test(label) ? label : null;
   });
-  const clean = printed.every((label) => /^[0-9A-Za-z()]{1,6}$/.test(label)) &&
-    new Set(printed.map((label) => label.toLowerCase())).size === printed.length;
-  return clean ? printed : problems.map((_, i) => String(i + 1));
+  if (cleaned.filter((label) => label === null).length * 2 > cleaned.length) return counted();
+  const filled = cleaned.map((label, i) => label ?? cleaned.slice(0, i).reverse().find((before) => before !== null) ?? String(i + 1));
+  const labels: string[] = [];
+  for (let i = 0; i < filled.length; ) {
+    let end = i;
+    while (end + 1 < filled.length && filled[end + 1].toLowerCase() === filled[i].toLowerCase()) end += 1;
+    for (let part = i; part <= end; part += 1)
+      labels.push(end > i ? `${filled[i]}${String.fromCharCode(97 + Math.min(part - i, 25))}` : filled[i]);
+    i = end + 1;
+  }
+  return new Set(labels.map((label) => label.toLowerCase())).size === labels.length ? labels : counted();
+}
+
+/** The order to show problems in: by their printed number when every label starts with one, so a PDF whose pages
+ * were scanned out of order still reads 1, 2, 3. Otherwise page order. Parts of one problem stay together. */
+export function tileOrder(labels: string[]): number[] {
+  const order = labels.map((_, i) => i);
+  const numbers = labels.map((label) => /^(\d+)/.exec(label)?.[1]);
+  if (numbers.some((number) => number === undefined)) return order;
+  return order.sort((a, b) => Number(numbers[a]) - Number(numbers[b]) || a - b);
 }
 
 /** A printed grade is shown only when it is a school grade. A score such as "67%" written beside the word
@@ -480,15 +501,17 @@ function KidResults({
   firstName?: string;
   heroLine?: string;
 }) {
+  const labels = tileLabels(result.problems);
+  const order = tileOrder(labels);
   // Keep the selection while verdicts arrive; a newly read page starts at its first problem.
-  const [selection, setSelection] = useState({ page: result, index: 0 });
-  const selectedIndex = selection.page === result && selection.index < result.problems.length ? selection.index : 0;
+  const [selection, setSelection] = useState({ page: result, index: -1 });
+  const selectedIndex =
+    selection.page === result && selection.index >= 0 && selection.index < result.problems.length ? selection.index : order[0] ?? 0;
   const selected = result.problems[selectedIndex];
   const worksheet = result.worksheet;
   const subject = { math: "Math", ela: "ELA", unknown: null }[worksheet.subject];
   const printedGrade = gradeLevel(worksheet.printed_grade.text);
   const hasGrade = !!printedGrade;
-  const labels = tileLabels(result.problems);
   const directions = pageDirections(worksheet.directions, result.problems);
   const title = worksheet.title.text?.replace(/\s+/g, " ").trim() || null;
   const statuses = result.problems.map((problem, i) => kidProblemStatus(problem, verdicts?.[i], checking));
@@ -544,7 +567,7 @@ function KidResults({
         </div>
         {unreferencedContexts.map((context) => <ContextCard key={context.id} context={context} />)}
         <div className="problem-tile-grid" role="group" aria-label="Problems on your page">
-          {result.problems.map((problem, i) => (
+          {order.map((i) => result.problems[i]).map((problem, position) => { const i = order[position]; return (
             <button
               key={problem.id}
               type="button"
@@ -557,7 +580,7 @@ function KidResults({
               <span className="problem-tile-number">{labels[i]}</span>
               <span className="problem-tile-status">{statuses[i].icon}{statuses[i].label}</span>
             </button>
-          ))}
+          ); })}
         </div>
         {legend.length > 0 && <p className="problem-tile-legend" aria-label="Page answer summary">{legend.join(" · ")}</p>}
         {selected ? (
@@ -614,6 +637,7 @@ export function ExtractionResults({
   const subject = { math: "Math", ela: "ELA", unknown: "Subject unknown" }[
     worksheet.subject
   ];
+  const parentLabels = tileLabels(result.problems);
   const unclear = result.problems.filter(
     (p) => p.student_work.status === "unclear",
   ).length;
@@ -670,11 +694,12 @@ export function ExtractionResults({
         <ContextCard key={context.id} context={context} />
       ))}
       <div className="problem-list">
-        {result.problems.map((problem, i) => (
+        {tileOrder(parentLabels).map((i, position) => (
           <ProblemCard
-            key={problem.id}
-            problem={problem}
-            index={i}
+            key={result.problems[i].id}
+            problem={result.problems[i]}
+            index={position}
+            label={parentLabels[i]}
             contexts={worksheet.shared_context}
             check={verdicts?.[i]}
             checking={checking}
