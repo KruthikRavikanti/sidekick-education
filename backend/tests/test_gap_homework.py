@@ -686,7 +686,7 @@ def test_every_written_answer_gets_a_verdict_from_the_childs_work(homework_conte
     # A second look at the same upload asks for nothing again.
     assert ingest(homework_context,adapter,extracted=extraction(problems),key="work-check")["id"] == result["id"] and adapter.calls["check"] == 3
     # The log says how each verdict was reached, in labels only: no question, answer or step from the page.
-    printed=capsys.readouterr().out
+    printed=capsys.readouterr().err   # on stderr, so a script that prints its result on stdout still reads it back cleanly
     assert "answer check page=1 order=1 shown=correct how=reading exact=ungraded reading=correct sure=yes" in printed
     assert "answer check page=1 order=3 shown=correct how=exact exact=correct reading=correct sure=yes" in printed
     assert "answer check page=1 order=4 shown=ungraded how=no_reading exact=ungraded" in printed

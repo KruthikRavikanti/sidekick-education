@@ -395,7 +395,7 @@ def test_reading_a_page_repairs_asks_again_once_and_lets_outages_through(monkeyp
     page = asyncio.run(provider.extract_with_vision(image_bytes))
     assert isinstance(page, Extraction) and page.problems[0].student_work.status == "unclear" and len(asked) == 1
     assert asked[0] == (provider.PageReading, "worksheet_extraction", [image_bytes])
-    assert "page reading repaired: answered_without_words" in capsys.readouterr().out
+    assert "page reading repaired: answered_without_words" in capsys.readouterr().err
     # A reply that cannot be used at all is asked for once more.
     replies[:] = [unreadable(), odd]
     assert asyncio.run(provider.extract_with_vision(image_bytes)).problems[0].id == "8" and len(asked) == 3

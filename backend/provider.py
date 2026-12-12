@@ -7,6 +7,7 @@ here and nowhere else.
 
 import dataclasses
 import os
+import sys
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
@@ -288,6 +289,11 @@ def repair_reading(page: dict) -> tuple[dict, list[str]]:
 READ_TRIES = 2
 
 
+def _log(line):
+    # To stderr: scripts that run this code print their result on stdout and read it back.
+    print(line, file=sys.stderr, flush=True)
+
+
 async def extract_with_vision(image: bytes) -> Extraction:
     """Read one page. A reply that cannot be used at all is asked for once more, and a reply with small
     contradictions is repaired, because one unusable page pauses the whole upload and a retry lands on the same page.
@@ -302,12 +308,12 @@ async def extract_with_vision(image: bytes) -> Extraction:
             )
             page, made = repair_reading(reading.model_dump())
             if made:
-                print("page reading repaired: " + ",".join(sorted(set(made))), flush=True)
+                _log("page reading repaired: " + ",".join(sorted(set(made))))
             return Extraction.model_validate(page)
         except ValidationError:
-            print("page reading unusable after repair", flush=True)
+            _log("page reading unusable after repair")
         except ExtractionError as error:
             if error.code != "invalid_extraction":
                 raise   # a timeout or an outage: the upload pauses and can be retried as a whole
-            print("page reading unusable: asked again" if attempt < READ_TRIES - 1 else "page reading unusable twice", flush=True)
+            _log("page reading unusable: asked again" if attempt < READ_TRIES - 1 else "page reading unusable twice")
     raise unusable

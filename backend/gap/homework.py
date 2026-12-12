@@ -7,6 +7,7 @@ import os
 import re
 import secrets
 import sqlite3
+import sys
 from typing import Callable
 
 from starlette.concurrency import run_in_threadpool
@@ -52,6 +53,12 @@ def _audit(security, task, reference, outcome, *, confidence=None, revision="", 
     from .service import audit_model
     # The explanation is deliberately a fixed operational label, not copied model text.
     audit_model(security, task, reference, outcome, model=model, prompt_version=PROMPT_VERSION, catalog_revision=revision, confidence=confidence, explanation="Structured decision validated; worksheet content omitted from audit.",kid_id=kid_id)
+
+
+def _log(line):
+    """One short line for the server log: labels and numbers only, never anything from a page. It goes to stderr
+    because scripts that run this code print their result on stdout and read it back."""
+    print(line, file=sys.stderr, flush=True)
 
 
 def fingerprint(problem, context):
@@ -334,7 +341,7 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
                 safe_code = exc.code if isinstance(exc,(ExtractionError,AccountError)) else "processing_failed"
                 connection.execute("UPDATE homework_uploads SET state='failed',error_code=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=? AND lease_token=?", (safe_code,security.clock.now(),upload_id,lease))
                 # Why an upload paused, as labels only: without this line the reason exists nowhere outside the database.
-                print(f"upload paused code={safe_code} during={'checking' if exists['extraction_json'] else 'reading'}" + ("" if isinstance(exc,(ExtractionError,AccountError)) else f" error={type(exc).__name__}"), flush=True)
+                _log(f"upload paused code={safe_code} during={'checking' if exists['extraction_json'] else 'reading'}" + ("" if isinstance(exc,(ExtractionError,AccountError)) else f" error={type(exc).__name__}"))
         if not exists:
             cleanup_references(security,references)
         if isinstance(exc,AccountError) or not isinstance(exc,Exception) or (raise_extraction_errors and (not exists or not exists["extraction_json"])):
@@ -621,7 +628,7 @@ async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,
         grading = await grade_content(safe_problem,safe_context,subject,adapter,picture=(lambda: picture(stored["page_number"])) if picture else None)
         _save_decision(security,kid_id,upload_id,lease,stored["id"],"grading_json",grading,expected_session)
         # How each answer's verdict was reached, as labels only, so "why was this not checked" can be answered from the log.
-        print(f"answer check page={stored['page_number']} order={stored['problem_order']+1} shown={grading.correctness} how={getattr(grading,'_why','') or 'no_reading exact='+grading.correctness}", flush=True)
+        _log(f"answer check page={stored['page_number']} order={stored['problem_order']+1} shown={grading.correctness} how={getattr(grading,'_why','') or 'no_reading exact='+grading.correctness}")
         _audit(security,"homework_grade",stored["id"],grading.correctness,confidence=grading.confidence,model=getattr(adapter,"model","") if grading.source == "model" else "deterministic",kid_id=kid_id)
     candidates = retrieve_candidates(security,subject,grade,problem,topic)
     revision = candidates[0].get("revision","") if candidates else ""
@@ -642,7 +649,7 @@ async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,
     teacher_marks = json.loads(stored["teacher_marks_json"])
     conflict = any(not mark.get("uncertain") and mark.get("indicated_correctness") in {"correct","incorrect"} and mark["indicated_correctness"] != grading.correctness for mark in teacher_marks) if grading.correctness != "ungraded" else False
     if conflict:
-        print(f"answer check page={stored['page_number']} order={stored['problem_order']+1} shown=ungraded how=teacher_mark_disagrees verdict_was={grading.correctness}", flush=True)
+        _log(f"answer check page={stored['page_number']} order={stored['problem_order']+1} shown=ungraded how=teacher_mark_disagrees verdict_was={grading.correctness}")
     with security.db.transaction() as connection:
         _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
         connection.execute("UPDATE homework_problems SET teacher_conflict=? WHERE id=?", (int(conflict),stored["id"]))
