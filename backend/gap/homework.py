@@ -333,6 +333,8 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
             if exists:
                 safe_code = exc.code if isinstance(exc,(ExtractionError,AccountError)) else "processing_failed"
                 connection.execute("UPDATE homework_uploads SET state='failed',error_code=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=? AND lease_token=?", (safe_code,security.clock.now(),upload_id,lease))
+                # Why an upload paused, as labels only: without this line the reason exists nowhere outside the database.
+                print(f"upload paused code={safe_code} during={'checking' if exists['extraction_json'] else 'reading'}" + ("" if isinstance(exc,(ExtractionError,AccountError)) else f" error={type(exc).__name__}"), flush=True)
         if not exists:
             cleanup_references(security,references)
         if isinstance(exc,AccountError) or not isinstance(exc,Exception) or (raise_extraction_errors and (not exists or not exists["extraction_json"])):
