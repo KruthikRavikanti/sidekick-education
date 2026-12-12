@@ -1,0 +1,345 @@
+{
+ "piece": "expectedvalue",
+ "cases": [
+  {
+   "name": "win 5 one way, lose 1 three ways",
+   "params": {
+    "outcomes": [
+     {
+      "label": "Win",
+      "worth": 5,
+      "ways": 1
+     },
+     {
+      "label": "Lose",
+      "worth": -1,
+      "ways": 3
+     }
+    ],
+    "unit": "$"
+   },
+   "ops": [
+    {
+     "op": "total"
+    }
+   ],
+   "has": [
+    "$5 × 1 4 = $1.25",
+    "−$1 × 3 4 = −$0.75",
+    "Expected value: $0.50 a turn"
+   ]
+  },
+  {
+   "name": "a fair game comes to zero",
+   "params": {
+    "outcomes": [
+     {
+      "label": "Heads",
+      "worth": 1,
+      "ways": 1
+     },
+     {
+      "label": "Tails",
+      "worth": -1,
+      "ways": 1
+     }
+    ]
+   },
+   "ops": [
+    {
+     "op": "total"
+    }
+   ],
+   "has": [
+    "Expected value: 0 a turn"
+   ]
+  },
+  {
+   "name": "a die",
+   "params": {
+    "outcomes": [
+     {
+      "label": "1",
+      "worth": 1,
+      "ways": 1
+     },
+     {
+      "label": "2",
+      "worth": 2,
+      "ways": 1
+     },
+     {
+      "label": "3",
+      "worth": 3,
+      "ways": 1
+     },
+     {
+      "label": "4",
+      "worth": 4,
+      "ways": 1
+     },
+     {
+      "label": "5",
+      "worth": 5,
+      "ways": 1
+     }
+    ]
+   },
+   "ops": [
+    {
+     "op": "total"
+    }
+   ],
+   "has": [
+    "Expected value: 3 a turn"
+   ]
+  },
+  {
+   "name": "an answer that does not end is left as a fraction",
+   "params": {
+    "outcomes": [
+     {
+      "label": "A",
+      "worth": 1,
+      "ways": 1
+     },
+     {
+      "label": "B",
+      "worth": 0,
+      "ways": 2
+     }
+    ]
+   },
+   "ops": [
+    {
+     "op": "total"
+    }
+   ],
+   "has": [
+    "Expected value: 1/3 a turn"
+   ]
+  },
+  {
+   "name": "a losing game",
+   "params": {
+    "outcomes": [
+     {
+      "label": "Win",
+      "worth": 10,
+      "ways": 1
+     },
+     {
+      "label": "Lose",
+      "worth": -2,
+      "ways": 9
+     }
+    ],
+    "unit": "$"
+   },
+   "ops": [
+    {
+     "op": "total"
+    }
+   ],
+   "has": [
+    "Expected value: −$0.80 a turn"
+   ]
+  },
+  {
+   "name": "changing the ways changes the answer",
+   "params": {
+    "outcomes": [
+     {
+      "label": "Win",
+      "worth": 5,
+      "ways": 1
+     },
+     {
+      "label": "Lose",
+      "worth": -1,
+      "ways": 3
+     }
+    ]
+   },
+   "ops": [
+    {
+     "op": "ways",
+     "i": 0,
+     "n": 3
+    },
+    {
+     "op": "total"
+    }
+   ],
+   "has": [
+    "Expected value: 2 a turn"
+   ]
+  },
+  {
+   "name": "one outcome is not a game",
+   "params": {
+    "outcomes": [
+     {
+      "label": "Win",
+      "worth": 5,
+      "ways": 1
+     }
+    ]
+   },
+   "refused": true
+  },
+  {
+   "name": "no ways at all",
+   "params": {
+    "outcomes": [
+     {
+      "label": "Win",
+      "worth": 5,
+      "ways": 0
+     },
+     {
+      "label": "Lose",
+      "worth": 1,
+      "ways": 1
+     }
+    ]
+   },
+   "refused": true
+  },
+  {
+   "name": "picking a row",
+   "params": {
+    "outcomes": [
+     {
+      "label": "Win",
+      "worth": 5,
+      "ways": 1
+     },
+     {
+      "label": "Lose",
+      "worth": -1,
+      "ways": 3
+     }
+    ]
+   },
+   "taps": [
+    [
+     "rows",
+     1
+    ]
+   ],
+   "picked": {
+    "rows": [
+     1
+    ]
+   }
+  },
+  {
+   "name": "money that does not end is rounded to the cent and says about",
+   "params": {
+    "outcomes": [
+     {
+      "label": "A",
+      "worth": 1,
+      "ways": 1
+     },
+     {
+      "label": "B",
+      "worth": 0,
+      "ways": 2
+     }
+    ],
+    "unit": "$"
+   },
+   "ops": [
+    {
+     "op": "total"
+    }
+   ],
+   "has": [
+    "Expected value: about $0.33 a turn"
+   ]
+  },
+  {
+   "name": "two thirds of a dollar rounds up",
+   "params": {
+    "outcomes": [
+     {
+      "label": "A",
+      "worth": 2,
+      "ways": 1
+     },
+     {
+      "label": "B",
+      "worth": 0,
+      "ways": 2
+     }
+    ],
+    "unit": "$"
+   },
+   "ops": [
+    {
+     "op": "total"
+    }
+   ],
+   "has": [
+    "Expected value: about $0.67 a turn"
+   ]
+  },
+  {
+   "name": "whole dollars stay whole",
+   "params": {
+    "outcomes": [
+     {
+      "label": "A",
+      "worth": 4,
+      "ways": 1
+     },
+     {
+      "label": "B",
+      "worth": 2,
+      "ways": 1
+     }
+    ],
+    "unit": "$"
+   },
+   "ops": [
+    {
+     "op": "total"
+    }
+   ],
+   "has": [
+    "Expected value: $3 a turn"
+   ],
+   "lacks": [
+    "$3.00"
+   ]
+  },
+  {
+   "name": "a loss of an eighth of a dollar",
+   "params": {
+    "outcomes": [
+     {
+      "label": "A",
+      "worth": -1,
+      "ways": 1
+     },
+     {
+      "label": "B",
+      "worth": 0,
+      "ways": 7
+     }
+    ],
+    "unit": "$"
+   },
+   "ops": [
+    {
+     "op": "total"
+    }
+   ],
+   "has": [
+    "Expected value: about −$0.13 a turn"
+   ]
+  }
+ ]
+}

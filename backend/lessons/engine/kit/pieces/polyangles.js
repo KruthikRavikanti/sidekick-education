@@ -1,0 +1,15 @@
+KIT.piece('polyangles', {
+  spec: { what: 'A polygon cut into triangles from one corner. Each triangle holds 180 degrees, so the piece can add up all the corners, share them out for a regular polygon and find the outside angle.', use: 'The angle sum of a polygon, why it is two fewer triangles than sides, each angle of a regular polygon, outside angles adding to 360.', params: { n: 'number of sides (3 to 10)' }, ops: { cut: 'show: draw the triangles', sum: 'show: write the triangles times 180', each: 'show: share the sum among the corners (a regular polygon)', outside: 'show: write the outside angle', set: 'n' }, knobs: 'one more side, one fewer side; the value is the angle sum in degrees', parts: 'shape, t<index>, lines', sample: { params: { n: 6 }, ops: [{ op: 'cut' }, { op: 'sum' }, { op: 'each' }, { op: 'outside' }] }, group: 'Geometry', version: 1 },
+  NAMES: { 3: 'triangle', 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon', 7: 'heptagon', 8: 'octagon', 9: 'nonagon', 10: 'decagon' },
+  init(p) { return { n: lim(Math.round(p.n || 5), 3, 10), cut: false, sum: false, each: false, out: false }; },
+  width() { return 650; },
+  draw(s) { const n = s.n, pts = rng(n).map((i) => { const t = Math.PI / 2 - Math.PI / n + 2 * Math.PI * i / n; return [+(150 + 118 * Math.cos(t)).toFixed(1), +(138 + 118 * Math.sin(t)).toFixed(1)]; }), sum = (n - 2) * 180, dg = (v) => (Number.isInteger(v) ? '' : '≈ ') + fnum(v) + '°';
+    let h = '<g data-part="shape">'; if (s.cut) rng(n - 2).forEach((i) => { const a = pts[0], b = pts[i + 1], c = pts[i + 2]; h += `<polygon data-part="t${i}" points="${a} ${b} ${c}" fill="${i % 2 ? C.lime : C.orange}" fill-opacity="0.55"/>` + TX(((a[0] + b[0] + c[0]) / 3).toFixed(1), ((a[1] + b[1] + c[1]) / 3 + 6).toFixed(1), i + 1, 's'); });
+    h += `<polygon points="${pts.map((p) => p.join(',')).join(' ')}" fill="${s.cut ? 'none' : C.soft}" stroke="${C.sand}" stroke-width="4" stroke-linejoin="round"/></g>`; if (s.cut) rng(n - 3).forEach((i) => { h += LN(pts[0][0], pts[0][1], pts[i + 2][0], pts[i + 2][1], C.sand, 3); });
+    const L = [[this.NAMES[n] + ': ' + n + ' sides', 'b sun']]; if (s.cut) L.push([(n - 2) + (n === 3 ? ' triangle' : ' triangles'), '']); if (s.sum) L.push([(n - 2) + ' × 180° = ' + sum + '°', 'sun']); if (s.each) L.push([sum + '° ÷ ' + n + ' = ' + dg(sum / n) + ' at each corner', '']); if (s.out) L.push(['outside angle: 360° ÷ ' + n + ' = ' + dg(360 / n), '']);
+    h += '<g data-part="lines">' + L.map((q, i) => `<text x="300" y="${70 + i * 38}" class="kt l ${q[1]}">${esc(q[0])}</text>`).join('') + '</g>';
+    return SVG(650, 276, h); },
+  ops: { cut(s, a) { s.cut = a.show !== false; }, sum(s, a) { s.sum = a.show !== false; }, each(s, a) { s.each = a.show !== false; }, outside(s, a) { s.out = a.show !== false; }, set(s, a) { need(a.n >= 3 && a.n <= 10, 'polyangles.set: 3 to 10 sides'); s.n = Math.round(a.n); } },
+  knobs(s) { return [{ t: 'One more side', f() { if (s.n < 10) s.n++; } }, { t: 'One fewer side', f() { if (s.n > 3) s.n--; } }]; },
+  value(s) { return (s.n - 2) * 180; }
+});

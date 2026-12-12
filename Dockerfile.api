@@ -27,7 +27,7 @@ ENTRYPOINT ["sidekick-entrypoint"]
 # forwarded headers here; never publish this port directly on an internet host.
 CMD ["python", "-m", "uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*", "--no-access-log"]
 
-# Optional tool image for seeding/verifying games or enabling the game writer.
+# Optional tool image for seeding/verifying games, enabling the game writer, or building guided lessons.
 # The normal pilot runtime above intentionally has no browser or Node dependency.
 FROM node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS robot-deps
 WORKDIR /app
@@ -40,6 +40,7 @@ ENV PLAYWRIGHT_BROWSERS_PATH=/opt/playwright
 COPY --from=robot-deps /usr/local/bin/node /usr/local/bin/node
 COPY --from=robot-deps /app/node_modules ./node_modules
 COPY scripts/game-robot.mjs ./scripts/game-robot.mjs
+COPY scripts/lesson-robot.mjs ./scripts/lesson-robot.mjs
 RUN node node_modules/playwright/cli.js install --with-deps chromium \
     && chmod -R a+rX /opt/playwright \
     && rm -rf /var/lib/apt/lists/*

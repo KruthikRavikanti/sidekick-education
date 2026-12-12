@@ -1,0 +1,12 @@
+KIT.piece('thermometer', {
+  spec: { what: 'A thermometer: a number line standing up, with a level that rises and falls.', use: 'Reading a scale, temperature, numbers below zero, rising and falling by an amount.', params: { min: '', max: '', step: 'gap between numbered marks (default 10)', value: 'where the level is', unit: 'text like °F', nudge: 'how far one press of the knob moves it' }, ops: { set: 'v', show: 'v, label: a marker beside the scale', clear: '' }, knobs: 'up, down; the value is the level', parts: 'level', sample: { params: { min: -20, max: 50, step: 10, value: 30, unit: '°F' }, ops: [{ op: 'show', v: 0, label: 'zero' }, { op: 'set', v: -10 }, { op: 'set', v: 20 }] }, group: 'Measurement', version: 1 },
+  init(p) { const min = p.min === undefined ? 0 : p.min, max = p.max === undefined ? 100 : p.max, step = p.step || 10; need(max > min && (max - min) / step <= 14, 'thermometer: at most 14 numbered marks'); return { min, max, step, v: p.value === undefined ? min : p.value, unit: p.unit || '', marks: [], nudge: p.nudge || (step % 10 === 0 ? step / 10 : step % 5 === 0 ? step / 5 : 1) }; },
+  width() { return 270; },
+  draw(s) { const y = (v) => +(250 - (v - s.min) / (s.max - s.min) * 220).toFixed(1); let h = `<rect x="96" y="18" width="28" height="246" rx="14" fill="${C.cream}"/><circle cx="110" cy="272" r="24" fill="${C.orange}"/><rect data-part="level" data-k="lv" x="102" y="${y(s.v)}" width="16" height="${(272 - y(s.v)).toFixed(1)}" rx="6" fill="${C.orange}"/>`;
+    for (let v = s.min; v <= s.max + 1e-9; v += s.step) { h += LN(128, y(v), 144, y(v), C.sand, 3) + TX(150, y(v) + 6, fnum(v), 's l'); if (v + s.step / 2 <= s.max) h += LN(128, y(v + s.step / 2), 138, y(v + s.step / 2), C.sand, 2); }
+    s.marks.forEach((m, i) => { h += `<g data-k="mk${i}"><path d="M90 ${y(m.v)} l-14 -8 v16Z" fill="${C.lime}"/>${TX(70, y(m.v) + 6, m.label, 's r lm')}</g>`; });
+    return SVG(270, 300, h + TX(222, 30, s.unit, 'sun') + TX(222, 64, fnum(s.v), 'b sun')); },
+  ops: { set(s, a) { need(a.v >= s.min && a.v <= s.max, 'thermometer.set: off the scale'); s.v = a.v; }, show(s, a) { need(a.v >= s.min && a.v <= s.max, 'thermometer.show: off the scale'); s.marks.push({ v: a.v, label: a.label === undefined ? '' : String(a.label) }); }, clear(s) { s.marks = []; } },
+  knobs(s) { return [{ t: 'Up', f() { s.v = lim(s.v + s.nudge, s.min, s.max); } }, { t: 'Down', f() { s.v = lim(s.v - s.nudge, s.min, s.max); } }]; },
+  value(s) { return fnum(s.v); }
+});

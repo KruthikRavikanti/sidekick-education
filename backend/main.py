@@ -1,5 +1,7 @@
 """Bounded worksheet extraction with private, resumable learning records."""
 
+import asyncio
+import contextlib
 import hashlib
 import io
 import json
@@ -30,6 +32,7 @@ from .accounts.google import router as google_router
 from .accounts.security import AccountError, require_kid_context, assert_kid_context, get_security, require_session
 from .gap.uploads import router as homework_router
 from .games.api import router as games_router
+from .lessons.api import router as lessons_router
 from .gap.homework import persist_ingest, resume_upload
 from .gap.storage import max_upload_bytes
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
@@ -94,11 +97,39 @@ class BoundedBodyMiddleware:
         await self.app(scope, bounded_receive, send)
 
 
-app = FastAPI(title="Sidekick", version="0.2.0", docs_url=None, redoc_url=None, openapi_url=None)
+@contextlib.asynccontextmanager
+async def lifespan(_app):
+    """At startup the log says which model provider is answering. When that is Claude, each Claude model is asked one
+    tiny question first (backend/claude.py), and the lesson smoke check, if asked for, runs after it
+    (backend/lessons/smoke.py). None of it holds up the server."""
+    from . import claude, provider
+    print(provider.describe(), flush=True)
+    check = provider.active_provider() == provider.CLAUDE and not fixture_mode() and os.getenv("SIDEKICK_CLAUDE_CHECK", "true").strip().casefold() not in {"0", "false", "no", "off"}
+    option = os.getenv("SIDEKICK_LESSONS_SMOKE", "").strip().casefold()
+    smoke_wanted = option not in {"", "0", "false", "no", "off"}
+
+    async def startup():
+        if check:
+            try:
+                await claude.check()
+            except Exception as error:   # the check must never take the server down
+                print(f"claude check could not run: {type(error).__name__}", flush=True)
+        if smoke_wanted:
+            from .lessons import smoke
+            await smoke.run_and_log(option)
+
+    task = asyncio.create_task(startup()) if check or smoke_wanted else None
+    yield
+    if task and not task.done():
+        task.cancel()
+
+
+app = FastAPI(title="Sidekick", version="0.2.0", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 app.include_router(accounts_router)
 app.include_router(google_router)
 app.include_router(homework_router)
 app.include_router(games_router)
+app.include_router(lessons_router)
 app.add_middleware(BoundedBodyMiddleware)
 app.add_middleware(SessionSecurityMiddleware)
 app.add_middleware(CORSMiddleware,

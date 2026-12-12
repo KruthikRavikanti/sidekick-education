@@ -13,7 +13,7 @@ from starlette.concurrency import run_in_threadpool
 
 from backend.accounts.security import AccountError
 from backend.models import Extraction, ExtractionResponse
-from backend.provider import ExtractionError
+from backend.provider import ExtractionError, model_for
 from backend.usage import check_upload, metered_upload
 from .grading import grade_homework, language_task_supported, split_quantity, ungraded
 from .homework_models import GradeDecision, MappingDecision, ReviewedGrade, SignatureDecision, WorkCheck
@@ -257,7 +257,7 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
                         contexts.append({"id":"sidekick:worksheet-directions","type":"other","title":{"text":"Worksheet directions","uncertain":False},"content":{"text":"\n".join(item["text"] for item in directions if item.get("text")),"uncertain":any(item.get("uncertain") for item in directions)}})
                     marks = []
                     connection.execute("INSERT INTO homework_problems(id,upload_id,kid_id,page_number,problem_order,printed_id,extraction_json,context_json,fingerprint,teacher_marks_json,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)", (secrets.token_hex(16),upload_id,kid_id,page_number,index,problem["id"],_json(problem),_json(contexts),fingerprint(problem,contexts),_json(marks),security.clock.now()))
-            _audit(security,"worksheet_extract",f"{upload_id}:page{page_number}","extracted",model=os.getenv("VISION_MODEL","") if source == "live" else "fixture",kid_id=kid_id)
+            _audit(security,"worksheet_extract",f"{upload_id}:page{page_number}","extracted",model=model_for("reading") if source == "live" else "fixture",kid_id=kid_id)
         with security.db.transaction() as connection:
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             pages = [json.loads(page["extraction_json"]) for page in connection.execute("SELECT extraction_json FROM homework_pages WHERE upload_id=? ORDER BY page_number", (upload_id,))]

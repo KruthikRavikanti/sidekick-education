@@ -1,0 +1,12 @@
+{"piece": "halfplane", "cases": [
+ {"name": "the origin works for y > 2x − 1", "params": {"m": 2, "b": -1, "sign": ">", "points": [[0, 0], [3, 1]]}, "ops": [{"op": "test", "i": 0}], "has": ["y > 2x − 1", "test (0, 0)", "0 > 2 × 0 − 1", "0 > −1 is true"]},
+ {"name": "a point on the other side", "params": {"m": 2, "b": -1, "sign": ">", "points": [[0, 0], [3, 1]]}, "ops": [{"op": "shade"}, {"op": "test", "i": 1}], "has": ["1 > 2 × 3 − 1", "1 > 5 is not true", "this point is on the other side"]},
+ {"name": "a point on a dashed line does not count", "params": {"m": 1, "b": 0, "sign": "<", "points": [[2, 2]]}, "ops": [{"op": "test", "i": 0}], "has": ["2 < 2 is not true"]},
+ {"name": "a point on a solid line counts", "params": {"m": 1, "b": 0, "sign": "<=", "points": [[2, 2]]}, "ops": [{"op": "test", "i": 0}], "has": ["2 ≤ 2 is true"]},
+ {"name": "a slope that is a fraction", "params": {"m": "1/2", "b": 1, "sign": "≥", "points": [[3, 2]]}, "ops": [{"op": "test", "i": 0}], "has": ["2 ≥ 1/2 × 3 + 1", "2 ≥ 5/2 is not true"]},
+ {"name": "a negative slope", "params": {"m": -1, "b": 2, "sign": "<", "points": [[-2, 1]]}, "ops": [{"op": "shade"}, {"op": "test", "i": 0}], "has": ["1 < −1 × −2 + 2", "1 < 4 is true", "this point is on the shaded side"]},
+ {"name": "testing the point the kid tapped", "params": {"m": 2, "b": -1, "sign": ">", "points": [[0, 0], [3, 1]]}, "taps": [["points", 1]], "ops": [], "picked": {"points": [1]}},
+ {"name": "a sign that is not an inequality", "params": {"m": 2, "b": -1, "sign": "="}, "refused": true},
+ {"name": "a test point off the grid", "params": {"m": 2, "b": -1, "sign": ">", "points": [[9, 0]]}, "refused": true},
+ {"name": "a test with no point chosen", "params": {"m": 2, "b": -1, "sign": ">", "points": [[0, 0]]}, "ops": [{"op": "test"}], "refused": true}
+]}

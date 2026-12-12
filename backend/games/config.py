@@ -5,6 +5,8 @@ and nothing is generated in the background unless that is switched on."""
 import os
 from dataclasses import dataclass
 
+from backend.provider import model_for
+
 PROMPT_VERSION = 'sidekick-games-v3'  # v3: the reviewer stops defects only and leaves notes for the person who reviews
 MAX_REPAIRS = 3    # rewrites after the static checks or the robot found a problem
 MAX_REWRITES = 2   # rewrites after the model reviewer found a defect
@@ -49,6 +51,7 @@ class GameSettings:
             # Temporary: shows reviewers a page for trying any stored game. It adds no access of its own.
             playground=_flag('SIDEKICK_GAMES_PLAYGROUND', False),
             reviewers=frozenset(item.strip().casefold() for item in os.getenv('SIDEKICK_GAME_REVIEWERS', '').split(',') if item.strip()),
-            model=os.getenv('GAMES_MODEL', '').strip(),
+            # The games model on whichever provider is answering: GAMES_MODEL, or CLAUDE_GAMES_MODEL on Claude (backend/provider.py).
+            model=model_for('games'),
             timeout=min(max(timeout, 30.0), 900.0),
         )

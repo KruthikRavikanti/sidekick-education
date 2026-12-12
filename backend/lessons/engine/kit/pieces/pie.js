@@ -1,0 +1,21 @@
+KIT.piece('pie', {
+  spec: { what: 'Circles cut into slices: equal slices for fractions, or sized slices for a pie chart.', use: 'Fractions of a whole, comparing and adding fractions, equal fractions, mixed numbers, reading a pie chart.', params: { pies: 'list of {parts, shaded, label} for fraction circles', slices: 'or, for one pie chart: list of {label, v, color}' }, ops: { shade: 'pie, n: how many slices are shaded', split: 'pie, times: cut every slice into this many', label: 'pie, text', add: 'parts, shaded, label: another circle', point: 'label: pull out one pie-chart slice' }, taps: 'p0, p1, p2, p3 (give the circle as "group"; a tap shades or unshades one slice)', parts: 'p<index>', sample: { params: { pies: [{ parts: 4, shaded: 1, label: '1/4' }, { parts: 8, shaded: 1, label: '1/8' }] }, ops: [{ op: 'shade', pie: 0, n: 3 }, { op: 'split', pie: 0, times: 2 }, { op: 'label', pie: 0, text: '6/8' }, { op: 'add', parts: 2, shaded: 1, label: '1/2' }] }, group: 'Fractions, decimals, percent', version: 1 },
+  arc(cx, cy, r, a0, a1) { if (a1 - a0 >= 359.99) return `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0Z`; const p0 = PT(cx, cy, r, a0), p1 = PT(cx, cy, r, a1); return `M${cx} ${cy} L${p0[0]} ${p0[1]} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${p1[0]} ${p1[1]}Z`; },
+  mk(p) { need(p.parts >= 1 && p.parts <= 16, 'pie: 1 to 16 slices'); return { parts: p.parts, on: rng(p.parts).map((i) => i < (p.shaded || 0)), label: p.label === undefined ? '' : String(p.label) }; },
+  init(p) { if (p.slices) { need(p.slices.length >= 2 && p.slices.length <= 8, 'pie: 2 to 8 chart slices'); return { chart: p.slices.map((x) => ({ label: String(x.label), v: x.v, color: x.color })), hl: '' }; } const pies = (p.pies || [{ parts: 4, shaded: 1 }]).map((x) => this.mk(x)); need(pies.length <= 4, 'pie: at most 4 circles'); return { pies }; },
+  width(s) { return s.chart ? 420 : Math.min(600, s.pies.length * 190); },
+  draw(s) {
+    if (s.chart) { const tot = s.chart.reduce((a, x) => a + x.v, 0), cols = [C.orange, C.sun, C.lime, C.cream, C.tint, C.sand, '#1b7044', C.soft]; let a = 0, h = '', lg = ''; s.chart.forEach((x, i) => { const a1 = a + 360 * x.v / tot, col = x.color ? COL(x.color) : cols[i % 8], c = PT(124, 124, s.hl === x.label ? 12 : 0, (a + a1) / 2); h += `<path data-part="s${i}" d="${this.arc(c[0], c[1], 100, a, a1)}" fill="${col}" stroke="${C.forest}" stroke-width="3"/>`; lg += `<rect x="256" y="${28 + i * 30}" width="20" height="20" rx="5" fill="${col}"/>` + TX(286, 45 + i * 30, x.label, 's l'); a = a1; }); return SVG(420, 250, h + lg); }
+    const u = Math.min(190, 600 / s.pies.length), r = u / 2 - 14; let h = '';
+    s.pies.forEach((p, pi) => { const cx = u / 2 + pi * u, cy = r + 8; h += `<g data-part="p${pi}">` + p.on.map((on, i) => `<path data-k="p${pi}s${i}of${p.parts}" data-tap="p${pi}:${i}" d="${this.arc(cx, cy, r, i * 360 / p.parts, (i + 1) * 360 / p.parts)}" fill="${on ? C.orange : C.soft}" stroke="${C.sand}" stroke-width="3" stroke-linejoin="round"/>`).join('') + TX(cx, 2 * r + 40, p.label, 'b sun') + '</g>'; });
+    return SVG(u * s.pies.length, 2 * r + 52, h); },
+  ops: {
+    shade(s, a) { const p = s.pies && s.pies[a.pie || 0]; need(p && a.n >= 0 && a.n <= p.parts, 'pie.shade: no such circle, or more than it has'); p.on = p.on.map((_, i) => i < a.n); },
+    split(s, a) { const p = s.pies && s.pies[a.pie || 0]; need(p && a.times >= 2 && p.parts * a.times <= 16, 'pie.split: no such circle, or too many slices'); p.on = p.on.reduce((L, on) => L.concat(rng(a.times).map(() => on)), []); p.parts *= a.times; },
+    label(s, a) { need(s.pies && s.pies[a.pie || 0], 'pie.label: no such circle'); s.pies[a.pie || 0].label = String(a.text); },
+    add(s, a) { need(s.pies && s.pies.length < 4, 'pie.add: at most 4 circles'); s.pies.push(PIECES.pie.mk(a)); },
+    point(s, a) { need(s.chart, 'pie.point: only for a pie chart'); s.hl = a.label === undefined ? '' : String(a.label); }
+  },
+  tap(s, g, i) { const p = s.pies && s.pies[+String(g).slice(1)]; if (p && p.on[i] !== undefined) p.on[i] = !p.on[i]; },
+  picked(s, g) { const p = s.pies && s.pies[+String(g || 'p0').slice(1)]; return p ? p.on.map((on, i) => on ? i : -1).filter((i) => i >= 0) : []; }
+});

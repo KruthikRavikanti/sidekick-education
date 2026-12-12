@@ -1,0 +1,71 @@
+const { P, run, ok, has, refuses } = require('../test_math.js');
+let r; const H = require('../test_math.js').H, HOLDS_ = (t, x) => H.HOLDS(t, x).ok;
+// strategy
+r = run('strategy', { a: 8, b: 5, how: 'maketen' }); ok('maketen 8+5', r.s.L.join('|') === '8 + 5|8 + 2 + 3|10 + 3|13', r.s.L);
+r = run('strategy', { a: 28, b: 7, how: 'maketen' }); ok('maketen 28+7', r.s.L.join('|') === '28 + 7|28 + 2 + 5|30 + 5|35', r.s.L);
+refuses('maketen on a ten', () => run('strategy', { a: 20, b: 5, how: 'maketen' })); refuses('maketen too small', () => run('strategy', { a: 8, b: 2, how: 'maketen' }));
+r = run('strategy', { a: 6, b: 7, how: 'doubles' }); ok('near double', r.s.L.join('|') === '6 + 7|6 + 6 + 1|12 + 1|13', r.s.L);
+r = run('strategy', { a: 9, b: 9, how: 'doubles' }); ok('double', r.s.L[r.s.L.length - 1] === '18');
+r = run('strategy', { a: 47, b: 26, how: 'tens' }); ok('tens add', r.s.L.join('|') === '47 + 26|40 + 20 + 7 + 6|60 + 13|73', r.s.L);
+r = run('strategy', { a: 73, b: 26, sign: '−', how: 'tens' }); ok('tens subtract', r.s.L.join('|') === '73 − 26|73 − 20 − 6|53 − 6|47', r.s.L);
+r = run('strategy', { a: 45, b: 29, how: 'round' }); ok('round add', r.s.L.join('|') === '45 + 29|45 + 30 − 1|75 − 1|74', r.s.L);
+r = run('strategy', { a: 63, b: 28, sign: '-', how: 'round' }); ok('round subtract', r.s.L.join('|') === '63 − 28|63 − 30 + 2|33 + 2|35', r.s.L);
+r = run('strategy', { a: 52, b: 37, sign: '−', how: 'countup' }); ok('count up', r.s.L.join('|') === '52 − 37|37 + 3 = 40|40 + 12 = 52|3 + 12 = 15|15', r.s.L);
+r = run('strategy', { a: 50, b: 30, sign: '−', how: 'countup' }); ok('count up from a ten', r.s.L.join('|') === '50 − 30|30 + 20 = 50|20', r.s.L);
+r = run('strategy', { a: 12, b: 9, sign: '−', how: 'countup' }); ok('count up short', r.s.L.join('|') === '12 − 9|9 + 1 = 10|10 + 2 = 12|1 + 2 = 3|3', r.s.L);
+// every strategy's last line is the true answer
+[[8, 5, '+', 'maketen'], [6, 8, '+', 'doubles'], [58, 37, '+', 'tens'], [91, 47, '−', 'tens'], [136, 48, '+', 'round'], [200, 67, '−', 'round'], [403, 268, '−', 'countup']].forEach((c) => { r = run('strategy', { a: c[0], b: c[1], sign: c[2], how: c[3] }); ok('strategy ' + c.join(' '), +r.s.L[r.s.L.length - 1] === (c[2] === '+' ? c[0] + c[1] : c[0] - c[1]), r.s.L); });
+// leftover
+r = run('leftover', { total: 23, size: 4, things: 'eggs', groups: 'boxes' }); ok('23/4', r.s.q === 5 && r.s.r === 3);
+ok('full', P.leftover.says(r.s, 'full') === '5 boxes are full'); ok('needed', P.leftover.says(r.s, 'needed') === '6 boxes hold them all'); ok('left', P.leftover.says(r.s, 'left') === '3 eggs are left over'); ok('share', P.leftover.says(r.s, 'share') === '5 3/4 each');
+r = run('leftover', { total: 9, size: 8, things: 'children', groups: 'buses', thing: 'child', group: 'bus' }); ok('one bus', P.leftover.says(r.s, 'full') === '1 bus is full' && P.leftover.says(r.s, 'left') === '1 child is left over' && P.leftover.says(r.s, 'needed') === '2 buses hold them all', [P.leftover.says(r.s, 'full'), P.leftover.says(r.s, 'left')]);
+r = run('leftover', { total: 12, size: 4 }); ok('no remainder', P.leftover.says(r.s, 'needed') === '3 groups hold them all' && P.leftover.says(r.s, 'share') === '3 each');
+r = run('leftover', { total: 14, size: 4 }); ok('share reduces', P.leftover.says(r.s, 'share') === '3 1/2 each');
+// divisible
+const dv = (n, b) => P.divisible.why(n, b)[0];
+[2, 3, 4, 5, 6, 9, 10].forEach((b) => { let good = true; for (let n = 1; n <= 3000; n += 7) if (dv(n, b) !== (n % b === 0)) good = false; ok('divisible by ' + b + ' agrees with dividing', good); });
+ok('471 by 3 reason', P.divisible.why(471, 3)[1] === '4 + 7 + 1 = 12, and 12 is in the 3s'); ok('471 by 9 reason', P.divisible.why(471, 9)[1] === '4 + 7 + 1 = 12, and 12 is not in the 9s'); ok('316 by 4', P.divisible.why(316, 4)[1] === 'the last two digits make 16, and 16 is in the 4s');
+// signs
+[[-3, -2, '×', 6], [3, -2, '×', -6], [-4, 5, '×', -20], [0, -7, '×', 0], [-12, 3, '÷', -4], [-12, -4, '÷', 3], [12, -6, '÷', -2]].forEach((c) => { r = run('signs', { a: c[0], b: c[1], sign: c[2] }); ok('signs ' + c.join(' '), r.s.v === c[3], r.s.v); });
+r = run('signs', { a: -3, b: -2 }, [{ op: 'pattern' }, { op: 'rule' }, { op: 'answer' }]); has('pattern has the fact', r, '(−3) × (−2) = 6'); has('pattern steps', r, '(−3) × 2 = −6'); has('rule', r, 'same signs give a positive');
+r = run('signs', { a: 4, b: -5 }, [{ op: 'pattern' }, { op: 'rule' }]); has('different signs', r, 'different signs give a negative'); has('pattern reaches b', r, '4 × (−5) = −20');
+refuses('uneven division', () => run('signs', { a: 7, b: 2, sign: '÷' })); refuses('divide by zero', () => run('signs', { a: 6, b: 0, sign: '÷' }));
+// properties
+r = run('properties', { kind: 'group', sign: '+', a: 7, b: 8, c: 2 }); ok('associative both 17', r.s.L[2] === 17 && r.s.R[2] === 17);
+r = run('properties', { kind: 'spread', a: 6, b: 10, c: 4 }, [{ op: 'other' }, { op: 'work' }]); ok('distributive both 84', r.s.L[2] === 84 && r.s.R[2] === 84); has('spread shows products', r, '60 + 24');
+r = run('properties', { kind: 'swap', sign: '×', a: 3, b: 4 }); ok('swap 12', r.s.L[2] === 12 && r.s.R[2] === 12 && r.s.R[0] === '4 × 3');
+r = run('properties', { kind: 'same', sign: '×', a: 9 }); ok('identity', r.s.L[0] === '9 × 1' && r.s.R[2] === 9); r = run('properties', { kind: 'zero', a: 9 }); ok('zero', r.s.L[2] === 0);
+[['swap', '+'], ['swap', '×'], ['group', '+'], ['group', '×'], ['spread', '×']].forEach((k) => { for (let a = 1; a < 6; a++) { r = run('properties', { kind: k[0], sign: k[1], a: a * 1.5, b: a + 2, c: 7 - a }); ok('property sides match ' + k.join(), Math.abs(r.s.L[2] - r.s.R[2]) < 1e-9); } });
+// threeforms
+const tf = (v) => { const q = P.threeforms.read(v); return P.threeforms.forms(q[0], q[1]); };
+ok('3/4', JSON.stringify(tf('3/4')) === JSON.stringify({ fraction: '3/4', decimal: '0.75', percent: '75%', stops: true }), tf('3/4'));
+ok('0.75', tf('0.75').fraction === '3/4'); ok('75%', tf('75%').fraction === '3/4' && tf('75%').decimal === '0.75'); ok('12.5%', tf('12.5%').fraction === '1/8' && tf('12.5%').decimal === '0.125');
+ok('1/3', tf('1/3').decimal === '0.333…' && tf('1/3').percent === 'about 33.3%', tf('1/3')); ok('2/3', tf('2/3').decimal === '0.667…' && tf('2/3').percent === 'about 66.7%', tf('2/3'));
+ok('0.5', tf('0.5').fraction === '1/2' && tf('0.5').percent === '50%'); ok('5%', tf('5%').fraction === '1/20' && tf('5%').decimal === '0.05'); ok('1', tf('1').percent === '100%' && tf('1').fraction === '1/1'); ok('0.375', tf('0.375').fraction === '3/8' && tf('0.375').percent === '37.5%');
+refuses('over one', () => run('threeforms', { value: '5/4' })); refuses('hide all', () => run('threeforms', { value: '1/2', hide: ['fraction', 'decimal'] }, [{ op: 'hide', form: 'percent' }]));
+// repeating
+const rp = (n, d) => { const W = P.repeating.work(n, d); return W.whole + '.' + W.digs.slice(0, W.start < 0 ? W.digs.length : W.start).join('') + (W.start >= 0 ? '(' + W.digs.slice(W.start).join('') + ')' : ''); };
+ok('1/3', rp(1, 3) === '0.(3)', rp(1, 3)); ok('5/6', rp(5, 6) === '0.8(3)', rp(5, 6)); ok('1/7', rp(1, 7) === '0.(142857)', rp(1, 7)); ok('3/8', rp(3, 8) === '0.375', rp(3, 8)); ok('7/12', rp(7, 12) === '0.58(3)', rp(7, 12)); ok('22/7', rp(22, 7) === '3.(142857)', rp(22, 7)); ok('1/11', rp(1, 11) === '0.(09)', rp(1, 11)); ok('5/4', rp(5, 4) === '1.25', rp(5, 4)); ok('1/6', rp(1, 6) === '0.1(6)', rp(1, 6));
+for (let d = 2; d <= 40; d++) for (let n = 1; n < d; n += 3) { const W = P.repeating.work(n, d); let v = W.whole, digs = W.digs.slice(); if (W.start >= 0) for (let k = 0; k < 14; k++) digs = digs.concat(W.digs.slice(W.start)); digs.forEach((g, i) => { v += g / Math.pow(10, i + 1); }); if (Math.abs(v - n / d) > 1e-6) ok('repeating value ' + n + '/' + d, false, v); } ok('repeating digits match the true value for bottoms 2 to 40', true);
+refuses('bar on a stopping decimal', () => run('repeating', { n: 1, d: 4 }, [{ op: 'bar' }])); refuses('too long', () => run('repeating', { n: 1, d: 97 }));
+// percentchange
+r = run('percentchange', { from: 40, to: 50 }); ok('40 to 50', r.s.ch === 10 && Math.abs(r.s.pc - 25) < 1e-9 && P.percentchange.pct(r.s) === '25%');
+r = run('percentchange', { from: 80, to: 60 }, [{ op: 'change' }, { op: 'percent' }]); ok('80 to 60', r.s.ch === -20 && P.percentchange.pct(r.s) === '25%'); has('says less', r, '20 out of 80 is 25% less');
+r = run('percentchange', { from: 30, to: 40 }); ok('about', P.percentchange.pct(r.s) === 'about 33.3%', P.percentchange.pct(r.s));
+r = run('percentchange', { from: 60, percent: -15 }); ok('from percent', r.s.to === 51 && r.s.ch === -9); r = run('percentchange', { from: 20, percent: 150 }); ok('150% more', r.s.to === 50);
+// absvalue
+r = run('absvalue', { a: -5, b: 3 }, [{ op: 'distance', of: 'a' }, { op: 'distance', of: 'b' }, { op: 'compare' }]); has('abs -5', r, '|−5| = 5'); has('farther', r, '−5 is farther from zero'); has('greater', r, '3 is the greater number');
+r = run('absvalue', { a: -4, b: 4 }, [{ op: 'compare' }]); has('same distance', r, '−4 and 4 are the same distance from zero'); has('greater 4', r, '4 is the greater number');
+r = run('absvalue', { a: -2, b: -7 }, [{ op: 'compare' }]); has('-7 farther', r, '−7 is farther from zero'); has('-2 greater', r, '−2 is the greater number'); ok('indexOf', P.absvalue.indexOf(r.s, -7) === 3 && P.absvalue.indexOf(r.s, 0) === 10);
+// exprparts
+r = run('exprparts', { expr: '3x + y − 7' }); ok('terms', r.s.T.map((t) => t.c + '|' + t.v).join(' ') === '3|x 1|y -7|', r.s.T);
+r = run('exprparts', { expr: '-x^2 + 4x - 0.5' }); ok('terms 2', r.s.T.map((t) => t.c + '|' + t.v).join(' ') === '-1|x² 4|x -0.5|', r.s.T); r = run('exprparts', { expr: '3x + y − 7' }, [{ op: 'count' }]); has('count', r, '3 terms');
+// checksolution
+r = run('checksolution', { sentence: '2x + 3 = 11' }, [{ op: 'try', x: 3 }, { op: 'try', x: 4 }]); has('x=3', r, '9 = 11'); has('x=4 true', r, '11 = 11'); ok('truth', HOLDS_('2x + 3 = 11', 4) && !HOLDS_('2x + 3 = 11', 3));
+r = run('checksolution', { sentence: 'x + 4 > 9' }, [{ op: 'try', x: 5 }, { op: 'try', x: 6 }, { op: 'try', x: -2 }]); has('5 not > ', r, '9 &gt; 9 not true'); has('6 is', r, '10 &gt; 9 true'); ok('ineq', !HOLDS_('x + 4 > 9', 5) && HOLDS_('x + 4 > 9', 6) && HOLDS_('x + 4 ≥ 9', 5) && HOLDS_('3x ≤ 12', 4) && !HOLDS_('3x < 12', 4) && HOLDS_('x^2 = 9', -3) && HOLDS_('2(x + 1) = 8', 3));
+ok('substitution text', P.checksolution.put('2x + 3', 4) === '2 × 4 + 3' && P.checksolution.put('x - 5', -2) === '(−2) − 5' && P.checksolution.put('3x', -2) === '3 × (−2)', P.checksolution.put('x - 5', -2));
+// stepcheck
+ok('holds', P.stepcheck.holds('47 − 20 = 27') && !P.stepcheck.holds('27 + 1 = 29') && P.stepcheck.holds('47 − 19 = 47 − 20 + 1') && P.stepcheck.holds('3 × 4 = 6 + 6 = 12') && !P.stepcheck.holds('3 × 4 = 6 + 6 = 13') && P.stepcheck.holds('1,000 ÷ 8 = 125') && P.stepcheck.holds('0.5 + 0.25 = 0.75') && P.stepcheck.holds('7 > 5') && !P.stepcheck.holds('3 > 5') && P.stepcheck.holds('2^3 = 8'));
+r = run('stepcheck', { lines: ['47 − 19 = 47 − 20 + 1', '47 − 20 = 27', '27 + 1 = 29'] }); ok('first slip is line 2', P.stepcheck.first(r.s) === 2); r = run('stepcheck', { lines: ['47 − 19 = 47 − 20 + 1', '47 − 20 = 27', '27 + 1 = 29'] }, [{ op: 'all' }]); has('flag', r, 'look again');
+r = run('stepcheck', { lines: ['6 × 7 = 42', '42 + 8 = 50'] }, [{ op: 'all' }]); ok('no slip', P.stepcheck.first(r.s) === -1 && r.text.indexOf('look again') < 0); refuses('not a sentence', () => run('stepcheck', { lines: ['hello', '2 + 2 = 4'] }));
+r = run('checksolution', { sentence: 'x - 2 < 3' }, [{ op: 'try', x: 4 }]); ok('a < sign is escaped in the drawing', r.html.indexOf(' < ') < 0 && r.html.indexOf('&lt;') > 0);

@@ -1,0 +1,14 @@
+KIT.piece('divisible', {
+  spec: { what: 'The quick tests for dividing evenly by 2, 3, 4, 5, 6, 9 and 10. The piece runs each test on the number, shows the digits it looked at, and says yes or no.', use: 'Divisibility rules, factors and multiples, checking an answer, deciding whether a number can be shared equally.', params: { n: 'a whole number up to 999,999', by: 'which tests to list, from 2, 3, 4, 5, 6, 9, 10 (default 2, 3, 5, 9, 10)' }, ops: { test: 'by: run one test', all: 'run every listed test', hide: 'by: cover one test again (leave by out for all)' }, taps: 'tests', parts: 't<by>', sample: { params: { n: 471, by: [2, 3, 5, 9] }, ops: [{ op: 'test', by: 2 }, { op: 'test', by: 3 }, { op: 'test', by: 9 }] }, group: 'Operations', version: 1 },
+  init(p) { const n = Math.round(p.n), by = (p.by || [2, 3, 5, 9, 10]).map(Number); need(n >= 1 && n <= 999999, 'divisible: a whole number from 1 to 999,999'); need(by.length >= 1 && by.length <= 5 && by.every((b) => [2, 3, 4, 5, 6, 9, 10].indexOf(b) >= 0), 'divisible: up to five tests from 2, 3, 4, 5, 6, 9, 10'); return { n, by, on: {}, x: {} }; },
+  why(n, b) { const d = String(n).split('').map(Number), last = d[d.length - 1], sum = d.reduce((a, c) => a + c, 0), two = n % 100, yes = n % b === 0, plus = d.length > 1 ? d.join(' + ') + ' = ' + sum : 'the digit is ' + sum;
+    if (b === 2) return [yes, `the last digit is ${last}, which is ${last % 2 ? 'odd' : 'even'}`]; if (b === 5) return [yes, `the last digit is ${last}`]; if (b === 10) return [yes, `the last digit is ${last}`];
+    if (b === 3 || b === 9) return [yes, `${plus}, and ${sum} is ${sum % b ? 'not ' : ''}in the ${b}s`]; if (b === 4) return [yes, `the last two digits make ${two}, and ${two} is ${two % 4 ? 'not ' : ''}in the 4s`];
+    return [yes, `it is ${n % 2 ? 'odd' : 'even'}, and ${plus}, which is ${sum % 3 ? 'not ' : ''}in the 3s`]; },
+  width() { return 640; },
+  draw(s) { const P = this; let h = TX(320, 42, commas(s.n), 'h');
+    s.by.forEach((b, i) => { const y = 84 + i * 44, r = P.why(s.n, b), on = s.on[b]; h += `<g data-part="t${b}" data-tap="tests:${i}" data-k="t${b}"><rect x="10" y="${y - 28}" width="620" height="38" rx="12" fill="${C.soft}" ${s.x[i] ? `stroke="${C.orange}" stroke-width="4"` : ''}/><text x="26" y="${y - 2}" class="kt l">by ${b}?</text>` + (on ? `<text x="112" y="${y - 3}" class="kt s l">${esc(r[1])}</text><rect x="552" y="${y - 24}" width="68" height="30" rx="15" fill="${r[0] ? C.lime : C.sand}"/>${TX(586, y - 3, r[0] ? 'yes' : 'no', 'dk')}` : '') + '</g>'; });
+    return SVG(640, 70 + s.by.length * 44, h); },
+  ops: { test(s, a) { need(s.by.indexOf(+a.by) >= 0, 'divisible.test: that test is not listed'); s.on[+a.by] = true; }, all(s) { s.by.forEach((b) => { s.on[b] = true; }); }, hide(s, a) { if (a.by === undefined) s.on = {}; else delete s.on[+a.by]; } },
+  tap: PICK.tap, picked: PICK.picked
+});

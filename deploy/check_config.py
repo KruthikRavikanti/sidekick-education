@@ -63,6 +63,12 @@ def validate(values, environment, allow_unconfigured=False):
         errors.append('BACKEND_IMAGE_TARGET must be runtime or robot.')
     if values.get('SIDEKICK_GAMES_AUTOGENERATE', 'false') == 'true' and values.get('BACKEND_IMAGE_TARGET') != 'robot':
         errors.append('Automatic game generation requires BACKEND_IMAGE_TARGET=robot.')
+    if values.get('SIDEKICK_LESSONS_AUTOBUILD', 'false') == 'true' and values.get('BACKEND_IMAGE_TARGET') != 'robot':
+        errors.append('Building guided lessons requires BACKEND_IMAGE_TARGET=robot.')
+    if values.get('SIDEKICK_LESSONS_ENABLED', 'false') == 'true' and values.get('SIDEKICK_LESSONS_REVIEW', 'true') != 'true':
+        errors.append('SIDEKICK_LESSONS_REVIEW must stay true while lessons are shown to families.')
+    if values.get('SIDEKICK_LESSONS_SMOKE', 'false') not in {'', '0', 'false', 'no', 'off'}:
+        errors.append('SIDEKICK_LESSONS_SMOKE spends model calls on every start. Switch it off once the check has run.')
     if values.get('SMTP_SECURITY') not in {'starttls', 'ssl'}:
         errors.append('SMTP_SECURITY must use starttls or ssl.')
     if values.get('PASSWORD_SIGNUP_ENABLED') not in {'true', 'false'}:
@@ -75,11 +81,22 @@ def validate(values, environment, allow_unconfigured=False):
                 raise ValueError
         except ValueError:
             errors.append(f'{name} must set a positive hosted-use limit.')
+    # The model provider. Claude answers when ANTHROPIC_API_KEY is set (or SIDEKICK_MODEL_PROVIDER says so); otherwise
+    # the OpenAI-compatible VISION_* settings do. See backend/provider.py.
+    asked = values.get('SIDEKICK_MODEL_PROVIDER', '').casefold()
+    if asked not in {'', 'claude', 'anthropic', 'openai'}:
+        errors.append('SIDEKICK_MODEL_PROVIDER must be claude, openai or empty.')
+    for name in ('CLAUDE_EFFORT', 'CLAUDE_WRITING_EFFORT'):
+        if values.get(name, '').casefold() not in {'', 'low', 'medium', 'high', 'xhigh', 'max'}:
+            errors.append(f'{name} must be low, medium, high, xhigh, max or empty.')
+    on_claude = asked in {'claude', 'anthropic'} or (asked == '' and bool(values.get('ANTHROPIC_API_KEY')))
     if not allow_unconfigured:
-        for name in ('TLS_CONTACT_EMAIL', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET',
-                     'VISION_API_KEY', 'VISION_MODEL'):
+        needed = ('ANTHROPIC_API_KEY',) if on_claude else ('VISION_API_KEY', 'VISION_MODEL')
+        for name in ('TLS_CONTACT_EMAIL', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET') + needed:
             if not values.get(name):
                 errors.append(f'{name} still needs to be configured.')
+        if on_claude and values.get('SIDEKICK_LESSON_VOICE', '').casefold() == 'openai' and not values.get('VISION_API_KEY'):
+            errors.append('SIDEKICK_LESSON_VOICE=openai needs VISION_API_KEY: Claude has no speech models.')
         if values.get('PASSWORD_SIGNUP_ENABLED') == 'true' or values.get('SMTP_HOST'):
             for name in ('SMTP_HOST', 'SMTP_FROM'):
                 if not values.get(name):

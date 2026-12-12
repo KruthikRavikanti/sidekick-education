@@ -5,9 +5,9 @@ skill's status under the reducer's rules; it creates no student-work evidence ro
 """
 import hmac
 import json
-import os
 import secrets
 
+from backend import provider
 from backend.accounts.security import AccountError
 from backend.gap import targets
 from backend.gap.catalog import DEFAULT_CATALOG, get_subskill, grade_labels
@@ -21,7 +21,7 @@ from .frame import build_document, frame_headers
 
 
 def model_configured():
-    return bool(os.getenv('VISION_API_KEY', '').strip() and (os.getenv('GAMES_MODEL', '').strip() or os.getenv('VISION_MODEL', '').strip()))
+    return provider.model_configured('games')
 
 
 def skill_view(subskill):

@@ -222,6 +222,21 @@ A Railway project can run the same images without Caddy: Railway terminates TLS.
 - Homework games: with `SIDEKICK_GAMES_AUTOGENERATE=true`, a model, and `SIDEKICK_GAMES_NEW_EVERY_UPLOAD=true`, every
   upload gets a game written from its own questions. Each uses one of the family's `SIDEKICK_GAME_BUILDS_PER_DAY`
   (5 in production unless set); after that, and when a build is turned down, the skill's usual game is offered.
+- Model provider: with `ANTHROPIC_API_KEY` set on the api service, Claude answers every model call (reading, the
+  skill-gap steps, games, lessons); without it the `VISION_*` settings do. Adding or changing the variable redeploys the
+  service. The deploy log then says `model provider: claude ...` and, a few seconds later, one `claude check ok ...`
+  line per Claude model, or `claude check failed ...` with the HTTP status and Claude's short error label. If Claude
+  turns the key down (a wrong key, no credits) while `VISION_API_KEY` and `VISION_MODEL` are still set, the server goes
+  back to those by itself and the log says `ANTHROPIC_API_KEY is set but not in use`. Keep the `VISION_*` variables:
+  they are that safety net and the lesson voice. To go back on purpose, set `SIDEKICK_MODEL_PROVIDER=openai` or remove
+  the key. Families' pages then go to a different company, so the provider approval in the launch checklist above
+  covers Anthropic as well.
+- Guided lessons: set `SIDEKICK_LESSONS_ENABLED=true` and `SIDEKICK_LESSONS_AUTOBUILD=true` on the api service. The
+  writer and the second reader use the model provider above; the voice (`gpt-4o-mini-tts`) and the listen-back
+  (`gpt-transcribe`) always use the `VISION_API_KEY` account. They share the robot's browser, one at a time with game builds. To check them after a deploy without any family's homework, set
+  `SIDEKICK_LESSONS_SMOKE=true`, wait for the `lesson smoke {...}` line in the deploy log (`"status":"built"` is a
+  pass), then set it back to `false`: it spends model calls on every start. `all` builds eight made-up pages across
+  grades (about ten minutes and about a dollar of model use) and ends with a `lesson smoke-done` line.
 - Use the staging template's values with the Railway web domain in `APP_PUBLIC_URL`,
   `FRONTEND_ORIGIN`, `TRUSTED_ORIGINS` and `GOOGLE_REDIRECT_URI`. Keep
   `SIDEKICK_GAMES_REQUIRE_APPROVAL=true` and use synthetic family data only.

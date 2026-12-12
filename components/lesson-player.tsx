@@ -1,0 +1,194 @@
+"use client";
+
+import Link from "next/link";
+import { LoaderCircle } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { api, errorMessage } from "@/lib/account-api";
+import type { GameRun, GameSuggestionData } from "@/lib/game-types";
+import type { LessonView } from "@/lib/lesson-types";
+import { RequireMode } from "./account-session";
+import { AccountShell, FormError } from "./account-ui";
+import { GameFrame, type GameFrameMessage } from "./game-frame";
+
+/**
+ * One lesson, played in the same locked frame games use: scripts only, its own
+ * empty origin, and a policy that blocks every network request from inside it.
+ * The lesson's pictures, words and voice are all inside the page it is given.
+ */
+function LessonContent({ lessonId }: { lessonId: string }) {
+  const [lesson, setLesson] = useState<LessonView | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [stopped, setStopped] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  // Set when the child leaves the lesson's own last screen: what they can do next.
+  const [next, setNext] = useState<{ game: boolean } | null>(null);
+  const [starting, setStarting] = useState(false);
+  const controller = useRef<AbortController | null>(null);
+  const startKey = useRef<string | null>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    const request = new AbortController();
+    controller.current = request;
+    void api<LessonView>(`/api/lessons/kid/${encodeURIComponent(lessonId)}`, {
+      signal: request.signal,
+    })
+      .then((result) => {
+        if (!request.signal.aborted) setLesson(result);
+      })
+      .catch((caught) => {
+        if (!request.signal.aborted) setError(errorMessage(caught));
+      });
+    return () => {
+      request.abort();
+      controller.current = null;
+    };
+  }, [lessonId]);
+
+  async function onMessage(message: GameFrameMessage) {
+    const signal = controller.current?.signal;
+    if (!lesson || !signal || signal.aborted) return;
+    if (message.type === "finish") {
+      // Kept for the family's history. Watching again is its own record. The
+      // lesson goes on whether or not this is saved, so a failure is not shown.
+      void api(`/api/lessons/kid/${encodeURIComponent(lesson.id)}/finish`, {
+        method: "POST",
+        body: {
+          token: lesson.messageToken,
+          key: crypto.randomUUID(),
+          result: message.result,
+        },
+        signal,
+      }).catch(() => undefined);
+      return;
+    }
+    if (message.type !== "next") return;
+    // Offer the game for the same page when one is ready. If that cannot be
+    // read, watching again and going home still work.
+    let game = false;
+    try {
+      const suggestion = await api<GameSuggestionData>(
+        `/api/games/kid/suggestion?uploadId=${encodeURIComponent(lesson.uploadId)}`,
+        { signal },
+      );
+      game = suggestion.enabled && suggestion.state === "ready" && !!suggestion.game;
+    } catch {
+      game = false;
+    }
+    if (!signal.aborted) setNext({ game });
+  }
+
+  async function playGame() {
+    const signal = controller.current?.signal;
+    if (!lesson || starting || !signal || signal.aborted) return;
+    setStarting(true);
+    setError(null);
+    startKey.current ??= crypto.randomUUID();
+    try {
+      const run = await api<GameRun>("/api/games/kid/start", {
+        method: "POST",
+        body: { uploadId: lesson.uploadId, idempotencyKey: startKey.current },
+        signal,
+      });
+      if (!signal.aborted) router.push(`/kid/games/${encodeURIComponent(run.id)}`);
+    } catch (caught) {
+      if (signal.aborted) return;
+      setError(errorMessage(caught));
+      setStarting(false);
+    }
+  }
+
+  function watchAgain() {
+    setNext(null);
+    setStopped(null);
+    setAttempt((value) => value + 1);
+  }
+
+  return (
+    <AccountShell kind="kid" backHref="/kid">
+      <section className="lesson-player">
+        {!lesson && !error ? (
+          <div className="game-waiting" role="status">
+            <LoaderCircle className="spinner" size={26} aria-hidden="true" />
+            <p>Getting your lesson ready…</p>
+          </div>
+        ) : null}
+        {lesson ? (
+          next ? (
+            <div className="game-next" role="status">
+              <h2>Nice work! What next?</h2>
+              <div className="game-next-actions">
+                {next.game ? (
+                  <button
+                    type="button"
+                    className="button primary"
+                    disabled={starting}
+                    onClick={() => void playGame()}
+                  >
+                    Play the game
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className={next.game ? "button secondary" : "button primary"}
+                  disabled={starting}
+                  onClick={watchAgain}
+                >
+                  Watch again
+                </button>
+                <Link className="text-button" href="/kid">
+                  Done for today
+                </Link>
+              </div>
+            </div>
+          ) : stopped ? (
+            <div className="game-stopped" role="status">
+              <h2>This lesson needs a little fix.</h2>
+              <p>
+                You did nothing wrong. Try it again, or head back and pick
+                something else.
+              </p>
+              <div className="game-stopped-actions">
+                <button className="button primary" onClick={watchAgain}>
+                  Start again
+                </button>
+                <Link className="text-button" href="/kid">
+                  Back home
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <>
+              {/* Shown only on a phone held upright, where the lesson's pictures are small. */}
+              <p className="lesson-turn-tip">Turn your phone sideways for a bigger picture.</p>
+              <GameFrame
+                key={attempt}
+                src={`/api/lessons/kid/${encodeURIComponent(lesson.id)}/frame`}
+                title={lesson.title}
+                kit={lesson.frameVersion}
+                token={lesson.messageToken}
+                onMessage={(message) => void onMessage(message)}
+                onStopped={(reason) => setStopped(reason)}
+              />
+            </>
+          )
+        ) : null}
+        <FormError message={error} />
+        {error && !lesson ? (
+          <Link className="text-button" href="/kid">
+            Back home
+          </Link>
+        ) : null}
+      </section>
+    </AccountShell>
+  );
+}
+
+export function LessonPlayer({ lessonId }: { lessonId: string }) {
+  return (
+    <RequireMode mode="kid">
+      <LessonContent key={lessonId} lessonId={lessonId} />
+    </RequireMode>
+  );
+}

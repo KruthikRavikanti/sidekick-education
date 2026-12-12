@@ -1,0 +1,17 @@
+KIT.piece('gallon', {
+  spec: { what: 'One gallon opened up: four quarts inside it, two pints inside each quart, two cups inside each pint. The piece counts how many of each there are.', use: 'Capacity in the customary system, how gallons, quarts, pints and cups nest, changing between them, fractions of a gallon.', params: { open: 'how far it is opened at the start: gallon (default) | quarts | pints | cups' }, ops: { open: 'to: quarts | pints | cups (or gallon to close it)', fill: 'unit: quarts | pints | cups, n: light up this many of them and count what is inside', clear: '' }, taps: 'boxes (the smallest ones showing, left to right)', parts: 'gallon, q<index>, p<index>, c<index>, facts', sample: { params: {}, ops: [{ op: 'open', to: 'quarts' }, { op: 'open', to: 'pints' }, { op: 'open', to: 'cups' }, { op: 'fill', unit: 'quarts', n: 3 }] }, group: 'Measurement', version: 1 },
+  LV: ['gallon', 'quarts', 'pints', 'cups'],
+  init(p) { return { d: Math.max(0, this.LV.indexOf(p.open)), lit: null, x: {} }; },
+  width() { return 650; },
+  draw(s) { const PER = [1, 4, 8, 16], lu = s.lit ? this.LV.indexOf(s.lit.unit) : -1, on = (lvl, i) => s.lit && lvl >= lu && Math.floor(i * PER[lu] / PER[lvl]) < s.lit.n, tap = (lvl, i) => s.d === lvl ? `data-tap="boxes:${i}"` : '', pk = (lvl, i) => s.d === lvl && s.x[i] ? `stroke="${C.orange}" stroke-width="4"` : '';
+    let h = `<g data-part="gallon" ${tap(0, 0)}><rect x="5" y="5" width="640" height="212" rx="22" fill="${C.soft}" ${pk(0, 0)}/>${TX(60, 32, '1 gallon', 's sun')}</g>`;
+    if (s.d >= 1) rng(4).forEach((q) => { const qx = 14 + q * 157, lq = on(1, q); h += `<g data-part="q${q}" data-k="q${q}" ${tap(1, q)}><rect x="${qx}" y="42" width="150" height="166" rx="16" fill="${lq ? C.sun : '#1b7044'}" ${pk(1, q)}/>${TX(qx + 75, 64, 'quart', 's' + (lq ? ' dk' : ''))}</g>`;
+      if (s.d >= 2) rng(2).forEach((p) => { const pi = q * 2 + p, px = qx + 5 + p * 71, lp = on(2, pi); h += `<g data-part="p${pi}" data-k="p${pi}" ${tap(2, pi)}><rect x="${px}" y="74" width="69" height="128" rx="12" fill="${lp ? C.lime : C.forest}" ${pk(2, pi)}/>${TX(px + 34.5, 96, 'pint', 's' + (lp ? ' dk' : ''))}</g>`;
+        if (s.d >= 3) rng(2).forEach((c) => { const ci = pi * 2 + c, cx = px + 4 + c * 31; h += `<rect data-part="c${ci}" data-k="c${ci}" ${tap(3, ci)} x="${cx}" y="106" width="30" height="90" rx="9" fill="${on(3, ci) ? C.cream : C.soft}" ${pk(3, ci)}/>`; }); }); });
+    const names = ['gallon', 'quarts', 'pints', 'cups'], one = ['gallon', 'quart', 'pint', 'cup'], say = (lvl, n) => n + ' ' + (n === 1 ? one[lvl] : names[lvl]);
+    const facts = s.lit ? rng(4).filter((l) => l >= lu && l <= s.d).map((l) => say(l, s.lit.n * PER[l] / PER[lu])).join(' = ') : rng(s.d + 1).map((l) => say(l, PER[l])).join(' = ');
+    return SVG(650, 252, h + `<g data-part="facts">${TX(325, 242, facts, 'sun')}</g>`); },
+  ops: { open(s, a) { const d = PIECES.gallon.LV.indexOf(a.to); need(d >= 0, 'gallon.open: gallon, quarts, pints or cups'); s.d = d; s.x = {}; if (s.lit && PIECES.gallon.LV.indexOf(s.lit.unit) > d) s.lit = null; },
+    fill(s, a) { const lu = PIECES.gallon.LV.indexOf(a.unit), n = Math.round(a.n); need(lu >= 1, 'gallon.fill: quarts, pints or cups'); need(lu <= s.d, 'gallon.fill: open the gallon down to ' + a.unit + ' first'); need(n >= 1 && n <= [1, 4, 8, 16][lu], 'gallon.fill: there are only ' + [1, 4, 8, 16][lu] + ' ' + a.unit); s.lit = { unit: a.unit, n }; }, clear(s) { s.lit = null; s.x = {}; } },
+  tap: PICK.tap, picked: PICK.picked
+});

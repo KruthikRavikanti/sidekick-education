@@ -29,7 +29,14 @@ backend/.venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-acc
 
 Retain existing credentials when pulling updates. Add new settings from `backend/.env.example` instead of overwriting `backend/.env`. FastAPI reads that file; Next.js uses `.env.local` only for its server-side `BACKEND_URL` proxy. Restart servers after changing configuration. Never put credentials in `NEXT_PUBLIC_*` variables.
 
-Set **`VISION_API_KEY`** and **`VISION_MODEL`** in `backend/.env` to enable live extraction, skill mapping, supported language grading, and error-pattern observations through the shared adapter. Writing new games uses the same adapter (see Games). The provider must support image input and strict JSON Schema on an OpenAI-compatible `/chat/completions` endpoint. `VISION_BASE_URL` defaults to `https://api.openai.com/v1`; `VISION_TIMEOUT_SECONDS` defaults to 120 (1–180). Existing `.env` files keep their explicit value; use `VISION_TIMEOUT_SECONDS=120` for slower pages. The image UI allows four minutes, and the API rewrite allows fifteen minutes so a multi-page upload is not cut off by Next's default thirty seconds. Provider limits still apply. HTTPS is required except on loopback. No provider/model is silently selected.
+Live extraction, skill mapping, supported language grading, error-pattern observations, games and lessons all go through one shared adapter, which talks to one of two model providers (`backend/provider.py` decides):
+
+- **Claude.** Set **`ANTHROPIC_API_KEY`** in `backend/.env` and Claude answers every model call through its Messages API (`backend/claude.py`). The models default to `claude-sonnet-5-5`, with `claude-opus-5-5` as the second reader of a lesson; `CLAUDE_MODEL`, `CLAUDE_GAMES_MODEL`, `CLAUDE_LESSONS_MODEL` and `CLAUDE_LESSONS_REVIEW_MODEL` change them, and `CLAUDE_EFFORT` (reading, default `medium`) and `CLAUDE_WRITING_EFFORT` (games and lessons, default the model's own) set how hard Claude thinks. As the server starts it asks each Claude model one tiny question and logs `claude check ok ...` or why not. The key comes from the Claude Console and needs credits there.
+- **An OpenAI-compatible endpoint.** Set **`VISION_API_KEY`** and **`VISION_MODEL`**. This is what answers when no Claude key is set.
+
+Both can be configured at once. Claude is then used, and if Claude turns the key down (a wrong key, no credits) the server goes back to the `VISION_*` settings by itself and says so in the log (`model provider: ...`). `SIDEKICK_MODEL_PROVIDER=claude` or `openai` decides the provider outright. The voice of a lesson always uses the `VISION_API_KEY` account, because Claude has no speech models; with Claude alone, lessons show their words with no sound.
+
+The OpenAI-compatible provider must support image input and strict JSON Schema on `/chat/completions`. `VISION_BASE_URL` defaults to `https://api.openai.com/v1`; `VISION_TIMEOUT_SECONDS` defaults to 120 (1–180). Existing `.env` files keep their explicit value; use `VISION_TIMEOUT_SECONDS=120` for slower pages. The image UI allows four minutes, and the API rewrite allows fifteen minutes so a multi-page upload is not cut off by Next's default thirty seconds. Provider limits still apply. HTTPS is required except on loopback. No provider/model is silently selected.
 
 For an offline extraction walkthrough:
 
@@ -257,6 +264,40 @@ All 1,533 were written by Claude standing in for the model, to the same brief, k
 **What scales and what does not.** The robot checks a game in a few seconds with no person involved. Review is the bottleneck: 1,533 games for a person to play before children see them. The review page (`/parent/games`) is built for that: tabs for waiting, live and retired with counts, filters for subject and grade, search by title or skill id, and pages of 50, ordered by subject, grade and skill so a reviewer can work through one grade at a time. Start with the grades and skills real homework is hitting rather than the whole map. Many skills marked "needs an adult or AI rubric" in the skill map (open writing, read-aloud fluency, discussion) do not fit an auto-checked game well. Their games check a part that can be checked, and a fuller answer for those skills is still open work.
 
 Known limits: a game shares one JavaScript realm with the kit, so a hostile game could fake what the robot sees; the robot and reviews are quality gates, and the frame is the security boundary. A frozen game can freeze its frame; the page watches a heartbeat and offers a restart. Review screenshots are not stored; reviewers play the game instead.
+
+## Guided lessons
+
+A guided lesson is a two-minute, talked-through walk back over one problem from the child's own page: the problem they slipped on, what the slip was, the idea behind it shown as a picture that moves, and the child finishing that same problem themselves. It sits above the game card on the child's results page when there is one. Most pages get none, and that is by design.
+
+**Lessons are data, not code.** One player (`backend/lessons/engine/player/`) and a kit of 332 tested pieces (`backend/lessons/engine/kit/pieces/`: number lines, fraction bars, grids, balances, tables, and so on) can play any lesson. A model only writes a script: which pieces go on the board, what they do, what the two friends say, and where the child takes a turn. It never writes code that runs in a child's browser.
+
+**When a lesson is built.** After an upload is read, the child's results page asks for a lesson (`backend/lessons/service.py`). It is built in the background, never while a request waits, and only when all of this holds:
+
+1. The problem is math, readable, answered, matched to a skill, and the gap engine marked the answer incorrect with no teacher's mark disputing it.
+2. A separate model call gives the right answer as plain arithmetic, and code re-works that arithmetic exactly. If it does not hold, or the child's answer turns out to match it, there is no lesson. A lesson shows a child their answer beside the right one, so it is only built when two separate checks agree the answer was a miss.
+3. The script passes the checker (`engine/checks.py`): every number sentence is re-worked, every turn's right answer is proven, every piece and action exists, nothing is too long, and none of the words Sidekick never says to a child appear.
+4. A robot (`scripts/lesson-robot.mjs`) plays the built page twice in headless Chromium under the page's real policy, once answering the right way and once slipping first. Both runs must reach the end with no error, no network request and nothing cut off.
+5. A second model reads the finished lesson, with pictures of every turn, for what code cannot judge: is everything said true, does it address this slip, would this child understand it.
+6. Every spoken line is recorded, then listened back to by a transcription model and compared with its script, with numbers compared as numbers. A line that came out as other words is recorded again once; if it is still off there is no lesson.
+
+A script that fails a check goes back to the writer with the reasons, up to three times, and one rewrite after the second reader. If the writer says no piece can picture the idea, it returns a kit request instead; the request is stored (`lesson_kit_requests`) and that page gets no lesson. Pages with nothing marked incorrect are settled from what is already stored, with no model call.
+
+**What the child's browser gets.** One self-contained page per lesson, in the same kind of locked frame games use: `<iframe sandbox="allow-scripts">`, `default-src 'none'`, scripts by nonce only, `connect-src 'none'`. The lesson's script, only the kit pieces it uses, the fonts and the recorded voice are all inside the page, and it is stored with the lesson (`lessons`, `lesson_audio`), so the lesson a child plays is exactly the one the robot played. Nothing about who the child is goes to a model or into a lesson: the child's name and the family's email are taken out of everything sent, lessons say "you", and a problem that itself contains the child's name is not taught from.
+
+**What a lesson changes.** Nothing but a record that it was watched (`lesson_views`). It does not move a skill's status and adds no evidence about the child's work. Deleting an upload deletes its lesson, sound and records with it.
+
+```bash
+npm run db:migrate                 # adds the lesson tables (migration 015)
+npm run lessons:kit                # rebuilds the kit's generated files after a change to kit/pieces or kit/helpers.js
+npm run lessons:verify             # checks and plays every lesson script in engine/lessons with the robot
+backend/.venv/bin/python -m backend.lessons robot backend/lessons/engine/lessons/area-inside.json --shots /tmp/area
+npm run lessons:smoke              # one whole build from a made-up page with the real model, robot and voice; saves nothing
+backend/.venv/bin/python -m backend.lessons status
+```
+
+Settings, all in `backend/.env.example`: `SIDEKICK_LESSONS_ENABLED` (default `false`; no child sees a lesson until it is on), `SIDEKICK_LESSONS_AUTOBUILD` (default `false`; build in the background when a results page asks), `SIDEKICK_LESSONS_REVIEW` (default `true`; the second reader), `SIDEKICK_LESSONS_SUBJECTS` (default `math`; reading answers cannot be re-worked by code, so reading lessons are not switched on), `SIDEKICK_LESSON_BUILDS_PER_DAY` (default `5` per family), `SIDEKICK_LESSON_VOICE` (`openai` or `silent`), `LESSON_TTS_MODEL`, `LESSON_TTS_VOICE`, `LESSON_TTS_VOICE_TRICK`, `LESSON_STT_MODEL`, `LESSONS_MODEL` (defaults to `GAMES_MODEL`, then `VISION_MODEL`), `LESSONS_REVIEW_MODEL` (the second reader; defaults to `VISION_MODEL`, because it is sent pictures), `LESSONS_TIMEOUT_SECONDS`, and `SIDEKICK_LESSONS_SMOKE` (run the smoke build once when the server starts). Building needs the `robot` image (Node and Chromium). `GET /api/lessons/health` is public and reports what is switched on, how many pieces the kit has, whether the robot can run, and counts of lessons and jobs; it says nothing about any family.
+
+A lesson build is about 4 to 7 model calls plus the voice, and takes one to three minutes. New kit pieces are still written and checked in the lesson lab outside this repo and copied into `kit/pieces`; the app does not write pieces by itself.
 
 ## Privacy, storage, and configuration
 

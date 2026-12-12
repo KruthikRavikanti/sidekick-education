@@ -1,0 +1,9 @@
+{"piece": "ratiounits", "cases": [
+ {"name": "bags over minutes", "params": {"known": [[3, "bags"], [16, "minutes"]], "asked": [5, "bags"], "letter": "y"}, "ops": [{"op": "name", "row": "top", "unit": "bags"}, {"op": "name", "row": "bottom", "unit": "minutes"}, {"op": "place"}], "has": ["bags 3 = 5", "minutes 16 y"]},
+ {"name": "the other way up still lines up", "params": {"known": [[3, "bags"], [16, "minutes"]], "asked": [5, "bags"], "letter": "y"}, "ops": [{"op": "name", "row": "top", "unit": "minutes"}, {"op": "name", "row": "bottom", "unit": "bags"}, {"op": "place"}], "has": ["minutes 16 = y", "bags 3 5"]},
+ {"name": "dollars and hours, asked about hours", "params": {"known": [[25, "dollars"], [3, "hours"]], "asked": [7, "hours"]}, "ops": [{"op": "name", "row": "top", "unit": "dollars"}, {"op": "name", "row": "bottom", "unit": "hours"}, {"op": "place"}], "has": ["dollars 25 = ?", "hours 3 7"]},
+ {"name": "a unit that is not in the rate", "params": {"known": [[3, "bags"], [16, "minutes"]], "asked": [5, "bags"]}, "ops": [{"op": "name", "row": "bottom", "unit": "leaves"}], "refused": true},
+ {"name": "the same unit on both rows", "params": {"known": [[3, "bags"], [16, "minutes"]], "asked": [5, "bags"]}, "ops": [{"op": "name", "row": "top", "unit": "bags"}, {"op": "name", "row": "bottom", "unit": "bags"}], "refused": true},
+ {"name": "placing before the rows are named", "params": {"known": [[3, "bags"], [16, "minutes"]], "asked": [5, "bags"]}, "ops": [{"op": "place"}], "refused": true},
+ {"name": "a question in a third unit", "params": {"known": [[3, "bags"], [16, "minutes"]], "asked": [5, "hours"]}, "refused": true}
+]}

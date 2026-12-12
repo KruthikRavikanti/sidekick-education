@@ -1,0 +1,16 @@
+{"piece": "proportion", "cases": [
+ {"name": "the gym problem", "params": {"a": 2, "b": 125, "c": 8, "d": "Y", "names": ["months", "dollars"]}, "ops": [{"op": "cross"}, {"op": "products"}, {"op": "solve"}], "has": ["2 × Y = 125 × 8", "2 × Y = 1000", "Y = 1000 ÷ 2 = 500"]},
+ {"name": "unknown on top right, rounded", "params": {"a": 75, "b": 1.9, "c": "x", "d": 5.5}, "ops": [{"op": "solve"}], "has": ["1.9 × x = 75 × 5.5", "1.9 × x = 412.5", "x = 412.5 ÷ 1.9 ≈ 217.1"]},
+ {"name": "an answer that ends by itself is not rounded", "params": {"a": 8, "b": 37, "c": 0.4, "d": "y"}, "ops": [{"op": "solve"}], "has": ["8 × y = 37 × 0.4", "8 × y = 14.8", "y = 14.8 ÷ 8 = 1.85"]},
+ {"name": "unknown on top left", "params": {"a": "w", "b": 7.7, "c": 33.5, "d": 90}, "ops": [{"op": "solve"}], "has": ["90 × w = 7.7 × 33.5", "90 × w = 257.95", "w = 257.95 ÷ 90 ≈ 2.9"]},
+ {"name": "two places when asked", "params": {"a": "w", "b": 7.7, "c": 33.5, "d": 90, "places": 2}, "ops": [{"op": "solve"}], "has": ["≈ 2.87"]},
+ {"name": "unknown on the bottom left", "params": {"a": 14.1, "b": "z", "c": 40, "d": 51}, "ops": [{"op": "solve"}], "has": ["40 × z = 14.1 × 51", "40 × z = 719.1", "z = 719.1 ÷ 40 = 17.9775"]},
+ {"name": "the scale factor, worked out", "params": {"a": 2, "b": 125, "c": 8, "d": "Y"}, "ops": [{"op": "scale"}], "has": ["× 4"]},
+ {"name": "a scale factor that is a fraction", "params": {"a": 25, "b": 3, "c": "Y", "d": 7}, "ops": [{"op": "scale"}], "has": ["× 7/3"]},
+ {"name": "a scale factor with a decimal", "params": {"a": 4, "b": 10, "c": 6, "d": "n"}, "ops": [{"op": "scale"}], "has": ["× 1.5"]},
+ {"name": "scale text from the script still works", "params": {"a": 3, "b": 4, "c": "x", "d": 20}, "ops": [{"op": "scale", "text": "× 5"}], "has": ["× 5"]},
+ {"name": "products with two unknowns", "params": {"a": "x", "b": 4, "c": "y", "d": 20}, "ops": [{"op": "products"}], "refused": true},
+ {"name": "a blank that is not there", "params": {"a": 3, "b": 4, "c": "x", "d": 20}, "ops": [{"op": "fill", "slot": "e", "value": 1}], "refused": true},
+ {"name": "tapping two numbers", "params": {"a": 2, "b": 125, "c": 8, "d": "Y"}, "taps": [["numbers", 1], ["numbers", 2]], "picked": {"numbers": [1, 2]}},
+ {"name": "the old sample still reads the same", "params": {"a": 3, "b": 4, "c": "x", "d": 20, "names": ["cups", "people"]}, "ops": [{"op": "scale", "text": "× 5"}, {"op": "cross"}, {"op": "fill", "slot": "c", "value": 15}], "has": ["cups", "people", "15", "× 5"], "lacks": ["÷"]}
+]}

@@ -1,0 +1,157 @@
+"""Lessons a child can watch: the card on their results page, the lesson page, and the record that it was finished.
+
+A lesson belongs to one child and one upload. Finishing one is kept for the family's history and changes
+nothing else: it never moves a skill's status and creates no evidence about the child's work.
+"""
+import hmac
+import shutil
+
+from backend.accounts.security import AccountError
+from backend.gap.catalog import get_subskill
+from backend.gap.service import authorize
+
+from . import findings, library
+from .config import LessonSettings, model_configured
+from .frame import build_document, frame_headers
+
+DAY = 24 * 3600
+
+
+def _card(conn, lesson):
+    subskill = get_subskill(conn, lesson['subskill_id'])
+    script = library.decode(lesson['lesson_json'], {}) or {}
+    # How long the lesson runs when every turn goes well: the lines that are always spoken, and a few seconds for each turn.
+    clips, seconds = script.get('clips') or {}, 0.0
+    for part in script.get('parts') or []:
+        for step in part.get('steps') or []:
+            if 'say' in step:
+                seconds += float((clips.get(step['say']) or {}).get('d') or 0)
+            elif 'turn' in step:
+                seconds += 8 + float((clips.get(step['turn'].get('after')) or {}).get('d') or 0)
+            elif 'wait' in step:
+                seconds += float(step['wait'] or 0) / 1000
+    return dict(id=lesson['id'], title=lesson['title'], skill=subskill['subskill'] if subskill else None,
+                problem=str((script.get('source') or {}).get('label') or '')[:80], minutes=max(1, round(seconds / 60)))
+
+
+def _can_build(conn, security, active, settings):
+    if not (settings.autobuild and model_configured()):
+        return False
+    return not settings.builds_per_day or library.builds_since(conn, active.account_id, security.clock.now() - DAY) < settings.builds_per_day
+
+
+def _owned_upload(conn, kid_id, upload_id):
+    upload = conn.execute('SELECT id,state FROM homework_uploads WHERE id=? AND kid_id=?', (upload_id, kid_id)).fetchone()
+    if not upload:
+        raise AccountError('not_found', 'That student work was not found.', 404)
+    return upload
+
+
+def suggestion(security, kid_id, upload_id, active):
+    """What the lesson card on a child's results page should show for this upload."""
+    settings = LessonSettings.from_env()
+    card = dict(enabled=True, state='none', reason=None, lesson=None, canRequest=False)
+    with security.db.transaction() as conn:
+        authorize(security, conn, kid_id, active, 'kid')
+        if not settings.enabled:
+            return {**card, 'enabled': False, 'state': 'off'}
+        upload = _owned_upload(conn, kid_id, upload_id)
+        lesson = library.lesson_for(conn, kid_id, upload_id)
+        if lesson:
+            return {**card, 'state': 'ready', 'lesson': _card(conn, lesson)}
+        if upload['state'] != 'completed':
+            # The page is still being read (or could not be). The card looks again while it is pending.
+            return {**card, 'reason': 'analysis_failed' if upload['state'] == 'failed' else 'analysis_pending'}
+        now = security.clock.now()
+        job = library.job_for(conn, upload_id, now)
+        if job and job['status'] in {'queued', 'running'}:
+            # A queued build that nothing is working on (the server restarted) is picked up again by asking for it.
+            return {**card, 'state': 'building', 'canRequest': job['status'] == 'queued'}
+        return {**card, 'canRequest': (job is None or library.may_retry(job, now)) and _can_build(conn, security, active, settings)}
+
+
+def request_build(security, kid_id, upload_id, active):
+    """Ask for this upload's lesson. Returns whether a build is on its way and whether the queue needs a push."""
+    settings = LessonSettings.from_env()
+    with security.db.transaction() as conn:
+        authorize(security, conn, kid_id, active, 'kid')
+        if not settings.enabled:
+            return dict(queued=False, state='off', kick=False)
+        upload = _owned_upload(conn, kid_id, upload_id)
+        if library.lesson_for(conn, kid_id, upload_id):
+            return dict(queued=False, state='ready', kick=False)
+        now = security.clock.now()
+        job = library.job_for(conn, upload_id, now)
+        if job and job['status'] in {'queued', 'running'}:
+            return dict(queued=False, state='building', kick=job['status'] == 'queued')
+        if upload['state'] != 'completed' or not _can_build(conn, security, active, settings):
+            return dict(queued=False, state='none', kick=False)
+        if job is None:
+            # A page with nothing marked incorrect is settled here, from what is already stored: no build, no model call,
+            # and the child's page never says a lesson is coming when none can be.
+            found = findings.page_findings(conn, kid_id, upload_id, settings.subjects)
+            if not found or not any(entry['ask'] for entry in found['items']):
+                library.record_none(conn, kid_id, upload_id, now, 'nothing_to_teach')
+                return dict(queued=False, state='none', kick=False)
+        queued = library.enqueue(conn, kid_id, upload_id, now)
+        return dict(queued=bool(queued), state='building' if queued else 'none', kick=bool(queued))
+
+
+def _owned(conn, security, kid_id, lesson_id, active):
+    authorize(security, conn, kid_id, active, 'kid')
+    if not LessonSettings.from_env().enabled:
+        raise AccountError('not_found', 'Lessons are not turned on.', 404)
+    lesson = library.owned_lesson(conn, kid_id, lesson_id)
+    if not lesson:
+        raise AccountError('not_found', 'That lesson was not found.', 404)
+    return lesson
+
+
+def lesson_view(security, kid_id, lesson_id, active):
+    with security.db.transaction() as conn:
+        lesson = _owned(conn, security, kid_id, lesson_id, active)
+        return dict(**_card(conn, lesson), uploadId=lesson['upload_id'], messageToken=lesson['message_token'], frameVersion=lesson['frame_version'])
+
+
+def lesson_frame(security, kid_id, lesson_id, active):
+    """The locked document for one lesson: (html, headers). Everything it needs is inside it."""
+    with security.db.transaction() as conn:
+        lesson = _owned(conn, security, kid_id, lesson_id, active)
+        sound = library.audio(conn, lesson_id)
+    html, nonce = build_document(library.decode(lesson['lesson_json']), lesson['kit_js'], sound, token=lesson['message_token'], next_label='Keep going')
+    return html, frame_headers(nonce)
+
+
+def finish(security, kid_id, lesson_id, body, active):
+    """Record that the child reached the end. The same finish sent twice is kept once."""
+    with security.db.transaction() as conn:
+        lesson = _owned(conn, security, kid_id, lesson_id, active)
+        if not hmac.compare_digest(lesson['message_token'], body.token):
+            raise AccountError('invalid_request', 'Check the information and try again.', 400)
+        conn.execute('INSERT OR IGNORE INTO lesson_views VALUES (?,?,?,?,?,?,?,?)', (library.uid(), lesson_id, kid_id, body.key, int(body.result.whole), body.result.ms,
+                     library.encode([turn.model_dump() for turn in body.result.turns]), security.clock.now()))
+        return dict(ok=True)
+
+
+_smoke = {'status': 'not_run'}
+
+
+def set_smoke(result):
+    _smoke.clear()
+    _smoke.update(result)
+
+
+def health(security):
+    """What is switched on, for the people running Sidekick. Says nothing about any child or page."""
+    settings = LessonSettings.from_env()
+    from .engine.kit import catalog
+    from .robot import available
+    with security.db.transaction() as conn:
+        tables = bool(conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='lessons'").fetchone())
+        counts = {row['status']: row['n'] for row in conn.execute('SELECT status,COUNT(*) AS n FROM lesson_jobs GROUP BY status')} if tables else {}
+        lessons = conn.execute('SELECT COUNT(*) FROM lessons').fetchone()[0] if tables else 0
+    from backend.provider import active_provider
+    return dict(enabled=settings.enabled, autobuild=settings.autobuild, review=settings.review, subjects=sorted(settings.subjects), modelSet=model_configured(),
+                provider=active_provider(),
+                voice=settings.voice, pieces=sum(1 for piece in catalog.PIECES.values() if piece.get('status') == 'ready'),
+                robot=available(), node=bool(shutil.which('node')), tables=tables, lessons=lessons, jobs=counts, smoke=dict(_smoke))

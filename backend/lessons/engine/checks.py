@@ -1,0 +1,266 @@
+"""The checks a lesson script must pass before it is voiced, played or shown. Plain code, no model.
+
+    normalise(script)   any accepted way of writing a script -> the one form the player plays
+    validate(lesson)    -> (errors, warnings): every fact re-worked with exact arithmetic, every spoken number
+                        backed by a fact, the problem or the board, only real pieces and real actions, word rules,
+                        sentence length, room on the board, at least two kid turns
+    check_fact(text)    True, False, or why it could not be read
+
+The script is the only part a writer (a person or a model) produces.
+"""
+import json, re
+from fractions import Fraction
+
+from .kit.catalog import CATALOG, ROOM
+
+PIECES, TURNS, RULES = CATALOG['pieces'], CATALOG['turns'], CATALOG['rules']
+BOARD_OPS = set(CATALOG['board']['ops'])
+SAY_FIELDS = ('hint', 'not_yet', 'after')
+
+# ---------------------------------------------------------------- words and numbers
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = {w: (i + 2) * 10 for i, w in enumerate('twenty thirty forty fifty sixty seventy eighty ninety'.split())}
+WORDNUM = {w: i for i, w in enumerate(ONES)}
+
+def spoken_numbers(text):
+    """Whole numbers named in a sentence, from digits or words ('forty-seven', 'one hundred six').
+    'one ten' is two numbers, not eleven."""
+    out, cur, last = [], None, None
+    def push():
+        nonlocal cur, last
+        if cur is not None: out.append(cur)
+        cur, last = None, None
+    for w in re.findall(r"[a-z]+|\d+", text.lower().replace('-', ' ')):
+        if w.isdigit(): push(); out.append(int(w))
+        elif w in TENS:
+            if last == 'hundred': cur += TENS[w]
+            else: push(); cur = TENS[w]
+            last = 'tens'
+        elif w in WORDNUM:
+            v = WORDNUM[w]
+            if last == 'hundred' or (last == 'tens' and 0 < v < 10): cur += v
+            else: push(); cur = v
+            last = 'ones' if v < 10 else 'teen'
+        elif w == 'hundred' and last == 'ones': cur *= 100; last = 'hundred'
+        elif w == 'and' and last == 'hundred': pass
+        else: push()
+    push()
+    return out
+
+def split_sentences(text):
+    parts, out, carry = re.split(r'(?<=[.!?])\s+', text.strip()), [], ''
+    for i, p in enumerate(parts):
+        p = (carry + ' ' + p).strip() if carry else p; carry = ''
+        if len(p.split()) <= 2 and i < len(parts) - 1: carry = p
+        else: out.append(p)
+    if carry: out.append(carry)
+    return out
+
+MIXED = re.compile(r'(?<![\d./])(\d+) +(\d+)/(\d+)(?![\d./])')   # a mixed number written "2 3/4": a whole number, a space, a fraction
+
+def round_half_up(x, places):
+    """A Fraction rounded to this many decimal places the way school teaches it (5 goes up), as a Fraction."""
+    q = Fraction(10) ** places; n = abs(x) * q
+    r = Fraction(int(n + Fraction(1, 2)), 1) / q
+    return r if x >= 0 else -r
+
+def check_fact(fact):
+    """True, False, or a string saying why it could not be read. Exact arithmetic only.
+    Mixed numbers may be written the way a child writes them ("1 3/5 + 1 1/4 = 2 17/20"); write a division
+    with ÷ or with spaces round the slash ("8 / 5"). A chain is allowed ("5/8 < 7/10 < 13/12"): every link must hold.
+    A rounded answer is written with ≈: "37 × 0.4 ÷ 8 ≈ 1.9" holds when the left side, rounded to as many
+    decimal places as the number on the right shows, is that number. Nothing looser than that."""
+    s = fact.replace('−', '-').replace('×', '*').replace('÷', ' / ').replace('≠', '!=').replace('≤', '<=').replace('≥', '>=')
+    if not re.fullmatch(r"[0-9+\-*/(). <>=!≈]+", s): return 'not plain arithmetic'
+    s = MIXED.sub(r'(\1+\2/\3)', s)
+    m = re.split(r'(<=|>=|!=|=|<|>|≈)', s)
+    if len(m) < 3 or len(m) % 2 == 0 or not all(x.strip() for x in m[::2]): return 'needs two sides joined by one of = < > <= >= != ≈'
+    if '≈' in m[1::2] and (len(m) != 3 or not re.fullmatch(r'\s*-?\d+(\.\d+)?\s*', m[2])): return 'a rounded fact must end in one plain number, like "... ≈ 1.9"'
+    try:
+        vals = [eval(re.sub(r'\d+(?:\.\d+)?', lambda n: f'F("{n.group()}")', side), {'__builtins__': {}, 'F': Fraction}) for side in m[::2]]
+    except Exception as e:
+        return f'could not work it out ({type(e).__name__})'
+    if m[1] == '≈': return round_half_up(vals[0], len(m[2].strip().partition('.')[2])) == vals[1]
+    return all({'=': a == b, '<': a < b, '>': a > b, '<=': a <= b, '>=': a >= b, '!=': a != b}[op] for a, op, b in zip(vals, m[1::2], vals[1:]))
+
+# ---------------------------------------------------------------- normalise
+def norm_say(say):
+    """Any accepted way of writing speech -> {'who', 's': [{'t', 'do'}]}"""
+    who, items = 'o', say
+    if isinstance(say, dict): who, items = say.get('who', 'o'), say.get('s', say.get('t', ''))
+    if isinstance(items, str): items = [items]
+    out = []
+    for it in items:
+        if isinstance(it, str): out += [{'t': t, 'do': []} for t in split_sentences(it)]
+        else: out.append({'t': it['t'].strip(), 'do': it.get('do', [])})
+    return {'who': who, 's': out}
+
+def normalise(script):
+    L, clips, n = json.loads(json.dumps(script)), {}, [0]
+    def clip(say):
+        n[0] += 1; cid = f'c{n[0]:02d}'; clips[cid] = norm_say(say); return cid
+    for part in L['parts']:
+        for st in part['steps']:
+            if 'say' in st: st['say'] = clip(st['say'])
+            if 'turn' in st:
+                t = st['turn']
+                for f in SAY_FIELDS:
+                    if t.get(f): t[f] = clip(t[f])
+                if t.get('reply'): t['reply'] = {k: clip(v) for k, v in t['reply'].items()}
+                for o in t.get('options') or []:
+                    if o.get('hear'): o['hear'] = clip(o['hear'])
+    clips['idle'] = norm_say("Take your time. I'll wait.")
+    L['clips'] = clips
+    return L
+
+# ---------------------------------------------------------------- checks
+def validate(L):
+    errs, warns, ids, supported = [], [], {}, set()
+    def nums_in(o):
+        if isinstance(o, bool): return
+        if isinstance(o, (int, float)): supported.add(int(o))
+        elif isinstance(o, str): supported.update(int(x) for x in re.findall(r'\d+', o))
+        elif isinstance(o, dict): [nums_in(v) for v in o.values()]
+        elif isinstance(o, list): [nums_in(v) for v in o]
+    def action(a, where):
+        nums_in({k: v for k, v in a.items() if k not in ('when',)})
+        op = a.get('op')
+        if op == 'put':
+            p = PIECES.get(a.get('piece'))
+            if not p: return errs.append(f'{where}: there is no piece called "{a.get("piece")}"')
+            if p['status'] != 'ready': return errs.append(f'{where}: the piece "{a["piece"]}" is planned, not built')
+            if not a.get('id') or a['id'] in ids: return errs.append(f'{where}: piece id missing or used twice ("{a.get("id")}")')
+            if a.get('at', 'right') not in CATALOG['board']['zones']: errs.append(f'{where}: no zone called "{a.get("at")}"')
+            elif ROOM.get(a['piece'], {}).get(a.get('at', 'right')) is False: errs.append(f'{where}: "{a["piece"]}" is too wide for the {a.get("at", "right")} zone, so its words would be too small to read; put it at ' + ' or '.join(z for z in ('right', 'full') if ROOM[a['piece']].get(z)))
+            extra = set(a) - set(p['params']) - {'op', 'id', 'piece', 'at', 'when'}
+            if extra: warns.append(f'{where}: {a["piece"]} does not know the setting(s) {sorted(extra)}')
+            ids[a['id']] = a['piece']
+        elif op in ('slip', 'trick', 'celebrate', 'wipe'):
+            if op == 'wipe': ids.clear()
+            if op == 'slip' and not L.get('source'): errs.append(f'{where}: slip is used but the lesson has no source')
+            if op == 'trick' and not L.get('trick'): errs.append(f'{where}: trick is used but the lesson has no trick')
+        else:
+            if a.get('id') not in ids: return errs.append(f'{where}: action "{op}" on "{a.get("id")}", which is not on the board')
+            if op == 'putaway': ids.pop(a['id'])
+            elif op == 'caption':
+                cap = str(a.get('text') or '')
+                if len(cap) > 30: errs.append(f'{where}: caption is {len(cap)} characters; keep it to 30')
+                for bad in RULES['never_say']:
+                    if re.search(r'\b' + re.escape(bad) + r'\b', cap.lower()): errs.append(f'{where}: caption says "{bad}"')
+            elif op != 'mark' and op not in PIECES[ids[a['id']]]['ops']: errs.append(f'{where}: the {ids[a["id"]]} piece has no action "{op}"')
+    def speech(cid, where):
+        c = L['clips'][cid]
+        if c['who'] not in CATALOG['voices']: errs.append(f'{where}: unknown speaker "{c["who"]}"')
+        if not c['s']: errs.append(f'{where}: nothing to say')
+        for sen in c['s']:
+            t, low = sen['t'], sen['t'].lower()
+            if not t.strip(): errs.append(f'{where}: empty sentence')
+            if '—' in t or '–' in t: errs.append(f'{where}: dash in "{t}"')
+            for bad in RULES['never_say']:
+                if re.search(r'\b' + re.escape(bad) + r'\b', low): errs.append(f'{where}: says "{bad}" in "{t}"')
+            words = len(t.split())
+            if words > 22: errs.append(f'{where}: sentence of {words} words: "{t}"')
+            elif words > 18: warns.append(f'{where}: long sentence ({words} words): "{t}"')
+            for a in sen['do']:
+                if not isinstance(a.get('when', 0), (int, float)) or not 0 <= a.get('when', 0) <= 1: errs.append(f'{where}: "when" must be a number from 0 to 1')
+                action(a, where)
+    # facts first: they are what spoken numbers may lean on
+    for f in L.get('facts', []):
+        r = check_fact(f)
+        if r is not True: errs.append(f'fact "{f}" is ' + ('false' if r is False else f'unreadable: {r}'))
+        nums_in(f)
+    nums_in(L.get('source') or {})
+    kid_turns = 0
+    if not RULES['length']['parts'][0] <= len(L['parts']) <= RULES['length']['parts'][1]: errs.append(f'{len(L["parts"])} parts; the recipe allows {RULES["length"]["parts"]}')
+    for pi, part in enumerate(L['parts']):
+        has_turn = False
+        for si, st in enumerate(part['steps']):
+            where = f'part {pi + 1} "{part["name"]}" step {si + 1}'
+            if 'do' in st: [action(a, where) for a in st['do']]
+            elif 'say' in st: speech(st['say'], where)
+            elif 'wait' in st:
+                if not 0 < st['wait'] <= 5000: errs.append(f'{where}: wait must be 1 to 5000 ms')
+            elif 'turn' in st:
+                t, has_turn, kid_turns = st['turn'], True, kid_turns + 1
+                spec = TURNS.get(t.get('type'))
+                if not spec: errs.append(f'{where}: no turn type "{t.get("type")}"'); continue
+                extra = set(t) - set(spec['fields']) - set(CATALOG['turn_common']) - {'type'}
+                if extra: warns.append(f'{where}: turn has unknown field(s) {sorted(extra)}')
+                nums_in({k: t[k] for k in ('right', 'tiles', 'count', 'value') if k in t})
+                if t['type'] == 'choose':
+                    opts = [o['id'] for o in t.get('options', [])]
+                    if len(opts) < 2: errs.append(f'{where}: choose needs at least two options')
+                    if t.get('right') not in opts: errs.append(f'{where}: choose "right" is not one of the options')
+                    for k in (t.get('reply') or {}):
+                        if k not in opts: errs.append(f'{where}: reply for unknown option "{k}"')
+                if t['type'] == 'number':
+                    if 'right' not in t: errs.append(f'{where}: number turn has no "right"')
+                    proof = t.get('proof')
+                    if not proof: errs.append(f'{where}: number turn has no proof')
+                    else:
+                        r = check_fact(proof)
+                        if r is not True: errs.append(f'{where}: proof "{proof}" is ' + ('false' if r is False else f'unreadable: {r}'))
+                        elif check_fact(f'({proof.split("=")[-1]}) = {t.get("right")}') is not True: errs.append(f'{where}: proof "{proof}" does not end in the right answer {t.get("right")}')
+                    if t.get('tiles') and t.get('right') not in t['tiles']: errs.append(f'{where}: the right answer is not among the tiles')
+                    if t.get('into') and t['into'].get('id') not in ids: errs.append(f'{where}: "into" names a piece that is not on the board')
+                if t['type'] in ('tap', 'sort', 'match', 'adjust'):
+                    if t.get('on') not in ids: errs.append(f'{where}: turn is on "{t.get("on")}", which is not on the board')
+                    elif t['type'] == 'tap' and not PIECES[ids[t['on']]].get('taps'): errs.append(f'{where}: the {ids[t["on"]]} piece cannot be tapped')
+                    elif t['type'] == 'sort' and 'drop' not in PIECES[ids[t['on']]]['ops']: errs.append(f'{where}: the {ids[t["on"]]} piece does not take sorted cards')
+                    elif t['type'] == 'match' and 'link' not in PIECES[ids[t['on']]]['ops']: errs.append(f'{where}: match needs a pairs piece')
+                    elif t['type'] == 'adjust' and not PIECES[ids[t['on']]]['code'].get('knobs'): errs.append(f'{where}: the {ids[t["on"]]} piece has no knobs to adjust')
+                    if t['type'] == 'match' and not isinstance(t.get('right'), dict): errs.append(f'{where}: match "right" must map each left card to its partner')
+                    if t['type'] == 'adjust' and 'right' not in t: errs.append(f'{where}: adjust needs "right"')
+                    if t['type'] == 'tap' and not any(k in t for k in ('count', 'right', 'value', 'match')): errs.append(f'{where}: tap needs count, right, value or match')
+                if t['type'] == 'pick':
+                    opts = [str(o['id']) for o in t.get('options', [])]; right = [str(r) for r in t.get('right') or []] if isinstance(t.get('right'), list) else None
+                    if len(opts) < 3: errs.append(f'{where}: pick needs at least three options')
+                    if not right: errs.append(f'{where}: pick "right" must be a list of option ids')
+                    elif set(right) - set(opts): errs.append(f'{where}: pick "right" names an option that is not there')
+                    elif len(right) == len(opts): warns.append(f'{where}: every option is right, so there is nothing to think about')
+                if t['type'] == 'word':
+                    tiles = [str(v) for v in t.get('tiles') or []]
+                    if len(tiles) < 2: errs.append(f'{where}: word turn needs at least two tiles')
+                    if str(t.get('right')) not in tiles: errs.append(f'{where}: the right word is not among the tiles')
+                    into = t.get('into') or {}
+                    if into.get('id') not in ids: errs.append(f'{where}: "into" names a piece that is not on the board')
+                    elif not PIECES[ids[into['id']]]['code'].get('fill'): errs.append(f'{where}: the {ids[into["id"]]} piece has no blanks to fill')
+                if t['type'] == 'order':
+                    if sorted(t.get('right', [])) != list(range(len(t.get('items', [])))): errs.append(f'{where}: order "right" must list every item once')
+                    if t.get('into') and t['into'].get('id') not in ids: errs.append(f'{where}: "into" names a piece that is not on the board')
+                if not t.get('ask'): errs.append(f'{where}: turn has no "ask"')
+                elif len(t['ask']) > 46: warns.append(f'{where}: the card text is long ({len(t["ask"])} characters)')
+                for f in SAY_FIELDS:
+                    if t.get(f): speech(t[f], where + ' ' + f)
+                for cid in (t.get('reply') or {}).values(): speech(cid, where + ' reply')
+                for o in t.get('options') or []:
+                    if o.get('hear'): speech(o['hear'], where + ' hear')
+                [action(a, where + ' then') for a in t.get('then', [])]
+            else: errs.append(f'{where}: a step must be do, say, wait or turn')
+        if part.get('kid') and not has_turn: errs.append(f'part {pi + 1} "{part["name"]}" is marked as a kid part but has no turn')
+        if has_turn and not part.get('kid'): warns.append(f'part {pi + 1} "{part["name"]}" has a turn but is not marked kid')
+    if kid_turns < RULES['length']['kid_turns_min']: errs.append(f'only {kid_turns} kid turn(s); the recipe needs at least {RULES["length"]["kid_turns_min"]}')
+    for cid, c in L['clips'].items():
+        for sen in c['s']:
+            for n in spoken_numbers(sen['t']):
+                if n > 10 and n not in supported: errs.append(f'spoken number {n} in "{sen["t"]}" is not backed by a fact, the problem or the board')
+    return errs, warns
+
+# ---------------------------------------------------------------- timing without sound
+def silent_timing(L):
+    """Give every clip the timing the player needs when there is no recorded voice: about 15 characters a second,
+    with the same pauses between sentences that the voiced clips have. Used by tests and when a voice is not set up."""
+    total = 0.0
+    for c in L['clips'].values():
+        pos = .06
+        for i, sen in enumerate(c['s']):
+            dur = max(.9, len(sen['t']) / 15)
+            sen['a'], sen['b'] = round(pos, 2), round(pos + dur, 2); pos += dur
+            if i < len(c['s']) - 1: pos += pause_after(sen['t'])
+        c['d'] = round(pos + .15, 2); total += c['d']
+    L['voiced'] = False
+    return round(total, 1)
+
+def pause_after(sentence):
+    """The silence between two sentences of one clip, in seconds. A little shorter after an exclamation."""
+    return .5 if sentence.endswith('!') else .64

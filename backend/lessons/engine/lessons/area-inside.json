@@ -1,0 +1,398 @@
+{
+ "id": "area-inside",
+ "order": 4,
+ "tag": "MATH · AREA",
+ "title": "Number 4, together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "kid": {
+  "name": "Ava"
+ },
+ "skill": {
+  "id": "3.OA.A.3-2",
+  "name": "Solve array and area problems",
+  "slip": "Counts the perimeter instead of the inside"
+ },
+ "source": {
+  "label": "Number 4 from your math page",
+  "title": "Area practice · Ava",
+  "problem": "4.  Area of a 5 by 3 rectangle =",
+  "kid_answer": "16",
+  "answer": "15"
+ },
+ "facts": [
+  "3 × 5 = 15",
+  "5 + 3 + 5 + 3 = 16",
+  "2 × 4 = 8",
+  "4 + 4 = 8"
+ ],
+ "trick": "Area is the inside. Count the squares.",
+ "end": "15 squares! You fixed number 4.",
+ "next": "Play Garden Plots",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Hi Ava! Let's look at number four from your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "It asks for the area of this rectangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "left",
+         "lines": [
+          "Area = [a]"
+         ]
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "shape",
+         "at": "right",
+         "kind": "rect",
+         "w": 5,
+         "h": 3,
+         "w_label": "5",
+         "h_label": "3"
+        }
+       ]
+      },
+      "Area is a word that mixes up lots of kids."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think area means? Is it the walk around the edge, or the space inside?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What does area measure?",
+      "options": [
+       {
+        "id": "edge",
+        "t": "Around the edge"
+       },
+       {
+        "id": "in",
+        "t": "The space inside"
+       }
+      ],
+      "right": "in",
+      "hint": "Think about a rug. Area is how much floor the rug covers.",
+      "reply": {
+       "edge": [
+        {
+         "t": "The walk around the edge is real, and it has its own name.",
+         "do": [
+          {
+           "op": "trace",
+           "id": "r",
+           "sides": 4,
+           "when": 0.1
+          }
+         ]
+        },
+        {
+         "t": "Area is different. It's all the space inside.",
+         "do": [
+          {
+           "op": "trace",
+           "id": "r",
+           "sides": 0,
+           "when": 0.1
+          },
+          {
+           "op": "count",
+           "id": "r",
+           "n": 15,
+           "when": 0.5
+          }
+         ]
+        }
+       ],
+       "in": [
+        {
+         "t": "Yes! Area is all the space inside.",
+         "do": [
+          {
+           "op": "count",
+           "id": "r",
+           "n": 15,
+           "when": 0.4
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "wait": 500
+    },
+    {
+     "do": [
+      {
+       "op": "count",
+       "id": "r",
+       "n": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "grid",
+       "at": "right",
+       "rows": 2,
+       "cols": 4,
+       "rows_label": "2",
+       "cols_label": "4"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Let's try a small one first.",
+      {
+       "t": "To find the area, we fill the inside with squares.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "rows": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      "I filled one row, and that's four squares."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Your turn! Tap the empty squares to fill the rest."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap to fill every square.",
+      "on": "g",
+      "group": "cells",
+      "count": 8,
+      "hint": "Tap each empty square in the bottom row.",
+      "after": [
+       {
+        "t": "You filled all eight squares.",
+        "do": [
+         {
+          "op": "ring",
+          "id": "g",
+          "when": 0.3
+         }
+        ]
+       },
+       "So the area is eight. Two rows of four makes eight."
+      ]
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Area is the inside, so count the squares!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "r2",
+       "piece": "shape",
+       "at": "right",
+       "kind": "rect",
+       "w": 5,
+       "h": 3,
+       "w_label": "5",
+       "h_label": "3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to your rectangle.",
+      {
+       "t": "One row has five squares.",
+       "do": [
+        {
+         "op": "count",
+         "id": "r2",
+         "n": 5,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "And there are three rows just like it.",
+       "do": [
+        {
+         "op": "count",
+         "id": "r2",
+         "n": 15,
+         "when": 0.4
+        }
+       ]
+      },
+      "How many squares fill the inside?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many squares inside?",
+      "right": 15,
+      "proof": "3 × 5 = 15",
+      "tiles": [
+       8,
+       15,
+       16
+      ],
+      "slip": 16,
+      "into": {
+       "id": "w",
+       "slot": "a"
+      },
+      "hint": "Count the yellow squares. There are three rows of five.",
+      "not_yet": "Not quite yet. Count only the squares inside. There are three rows of five.",
+      "after": [
+       {
+        "t": "Fifteen! The area is fifteen squares.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       },
+       "You fixed number four all by yourself."
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Want to play Garden Plots now?"
+    }
+   ]
+  }
+ ]
+}

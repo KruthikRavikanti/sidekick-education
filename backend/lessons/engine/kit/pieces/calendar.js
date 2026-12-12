@@ -1,0 +1,14 @@
+KIT.piece('calendar', {
+  spec: { what: 'One month of a calendar.', use: 'Days of the week, dates, counting days and weeks between dates, patterns in a month.', params: { title: 'month name', days: 'how many days (default 30)', start: 'which weekday day 1 falls on: 0 is Sunday (default 0)' }, ops: { color: 'day (a number or a list), or from and to; style sun | orange | lime | none', note: 'day, text: a short word under a date' }, taps: 'days (in a tap turn use "value" for the right dates)', parts: 'd<day>', sample: { params: { title: 'March', days: 31, start: 2 }, ops: [{ op: 'color', day: 5, style: 'orange' }, { op: 'color', from: 12, to: 18 }, { op: 'note', day: 5, text: 'trip' }] }, group: 'Measurement', version: 1 },
+  css: `.cal{display:grid;grid-template-columns:repeat(7,62px);gap:4px}.cal h4{grid-column:1/-1;margin:0 0 2px;font:600 24px Fredoka,sans-serif;color:var(--sun);text-align:center}.cal em{font:800 12px Nunito,sans-serif;font-style:normal;color:var(--sand);text-align:center;letter-spacing:.06em}.cald{height:36px;border-radius:8px;background:var(--forest2);color:var(--sand);font:600 17px Fredoka,sans-serif;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.cald small{font:800 9px Nunito,sans-serif}.cald.sun{background:var(--sun);color:var(--forest)}.cald.orange{background:var(--orange);color:var(--forest)}.cald.lime{background:var(--lime);color:var(--forest)}`,
+  init(p) { const days = p.days || 30; need(days >= 28 && days <= 31, 'calendar: 28 to 31 days'); return { title: p.title || '', days, start: lim(p.start || 0, 0, 6), st: {}, notes: {}, x: {} }; },
+  width() { return 464; },
+  draw(s) { return `<div class="cal">${s.title ? `<h4>${esc(s.title)}</h4>` : ''}` + ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((d) => `<em>${d}</em>`).join('') + rng(s.start).map(() => '<span></span>').join('') + rng(s.days).map((i) => { const d = i + 1; return `<button class="cald ${s.st[d] || ''}${s.x[d] ? ' kpick' : ''}" data-k="d${d}" data-part="d${d}" data-tap="days:${i}">${d}${s.notes[d] ? `<small>${esc(s.notes[d])}</small>` : ''}</button>`; }).join('') + '</div>'; },
+  ops: {
+    color(s, a) { const ds = list(a.day).slice(); if (a.from) for (let d = a.from; d <= (a.to || a.from); d++) ds.push(d); need(ds.length, 'calendar.color: give day, or from and to'); ds.forEach((d) => { need(d >= 1 && d <= s.days, 'calendar.color: no day ' + d); if (a.style === 'none') delete s.st[d]; else s.st[d] = a.style || 'sun'; }); },
+    note(s, a) { need(a.day >= 1 && a.day <= s.days, 'calendar.note: no such day'); s.notes[a.day] = String(a.text).slice(0, 8); }
+  },
+  tap(s, g, i) { s.x[i + 1] = !s.x[i + 1]; },
+  picked(s) { return Object.keys(s.x).filter((d) => s.x[d]).map((d) => d - 1); },
+  indexOf(s, v) { return v - 1; }
+});

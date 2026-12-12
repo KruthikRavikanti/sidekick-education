@@ -26,3 +26,7 @@ deploy/*.env
 deploy/backups/
 *.backup/
 client_secret_*.json
+# Generated from backend/lessons/engine/kit by `python -m backend.lessons kit`
+backend/lessons/engine/player/pieces.js
+backend/lessons/engine/kit/catalog.json
+backend/lessons/engine/kit/KIT.md

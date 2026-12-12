@@ -1,0 +1,7 @@
+{"piece": "write", "cases": [
+ {"name": "a mixed number in a blank", "params": {"lines": ["1 3/5 + 1 1/4 = [sum]"]}, "ops": [{"op": "fill", "slot": "sum", "value": "2 17/20"}], "has": ["1 3 5 + 1 1 4 = 2 17 20"]},
+ {"name": "a whole number in a blank", "params": {"lines": ["3 × 6 = [p]"]}, "ops": [{"op": "fill", "slot": "p", "value": 18}], "has": ["3 × 6 = 18"]},
+ {"name": "a fraction in a blank", "params": {"lines": ["1/2 + 1/4 = [s]"]}, "ops": [{"op": "fill", "slot": "s", "value": "3/4"}], "has": ["1 2 + 1 4 = 3 4"]},
+ {"name": "a word in a blank", "params": {"lines": ["The [w] ran"]}, "ops": [{"op": "fill", "slot": "w", "value": "big dog"}], "has": ["The big dog ran"]},
+ {"name": "a blank that is not there", "params": {"lines": ["3 × 6 = [p]"]}, "ops": [{"op": "fill", "slot": "zz", "value": 1}], "refused": true}
+]}

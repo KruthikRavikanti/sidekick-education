@@ -1,0 +1,15 @@
+{"piece": "share", "cases": [
+ {"name": "8 by 5, the whole round", "params": {"total": 8, "plates": 5, "holder": "in each bowl"}, "ops": [{"op": "all"}], "has": ["1 in each bowl, 3 left over"]},
+ {"name": "8 by 5, leftovers cut", "params": {"total": 8, "plates": 5, "holder": "in each bowl"}, "ops": [{"op": "all"}, {"op": "cut"}], "has": ["1 in each bowl, 3 cut into 5 pieces each"]},
+ {"name": "8 by 5, shared right out", "params": {"total": 8, "plates": 5, "holder": "in each bowl"}, "ops": [{"op": "all"}, {"op": "cut"}, {"op": "hand"}, {"op": "write"}], "has": ["1 3 5 in each bowl", "8 ÷ 5 = 8 5 = 1 3 5"], "lacks": ["left over"]},
+ {"name": "3 by 4, less than one each", "params": {"total": 3, "plates": 4}, "ops": [{"op": "cut"}, {"op": "hand"}, {"op": "write"}], "has": ["3 4 on each plate", "3 ÷ 4 = 3 4"], "lacks": ["= 3 4 ="]},
+ {"name": "10 by 4, simplest form too", "params": {"total": 10, "plates": 4}, "ops": [{"op": "all"}, {"op": "cut"}, {"op": "hand"}, {"op": "write"}], "has": ["2 2 4 on each plate", "10 ÷ 4 = 10 4 = 2 2 4 = 2 1 2"]},
+ {"name": "6 by 6, one each", "params": {"total": 6, "plates": 6}, "ops": [{"op": "all"}, {"op": "write"}], "has": ["6 ÷ 6 = 1", "1 on each plate"]},
+ {"name": "12 by 4, no leftovers", "params": {"total": 12, "plates": 4}, "ops": [{"op": "all"}, {"op": "write"}], "has": ["12 ÷ 4 = 3", "3 on each plate"]},
+ {"name": "cut before the whole ones are dealt", "params": {"total": 8, "plates": 5}, "ops": [{"op": "cut"}], "refused": true},
+ {"name": "cut with nothing left over", "params": {"total": 12, "plates": 4}, "ops": [{"op": "all"}, {"op": "cut"}], "refused": true},
+ {"name": "hand before cut", "params": {"total": 8, "plates": 5}, "ops": [{"op": "all"}, {"op": "hand"}], "refused": true},
+ {"name": "deal after cut", "params": {"total": 8, "plates": 5}, "ops": [{"op": "all"}, {"op": "cut"}, {"op": "deal"}], "refused": true},
+ {"name": "one pick for each leftover thing", "params": {"total": 8, "plates": 5, "dealt": 1, "cut": true}, "taps": [["pieces", 2], ["pieces", 3], ["pieces", 7], ["pieces", 14]], "picked": {"pieces": [3, 7, 14]}},
+ {"name": "old behaviour kept", "params": {"total": 14, "plates": 4}, "ops": [{"op": "deal", "rounds": 1}, {"op": "deal", "rounds": 1}, {"op": "all"}], "has": ["3 on each plate, 2 left over"]}
+]}

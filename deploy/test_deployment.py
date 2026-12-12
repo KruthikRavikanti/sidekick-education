@@ -29,6 +29,24 @@ class DeploymentTests(unittest.TestCase):
         values['PASSWORD_SIGNUP_ENABLED'] = 'true'
         self.assertTrue(any('SMTP_HOST' in value for value in validate(values, 'production')))
 
+    def test_claude_can_be_the_model_provider_with_or_without_the_openai_settings(self):
+        values = read_env(Path(__file__).parent / 'production.env.example')
+        for name in ('TLS_CONTACT_EMAIL', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'ANTHROPIC_API_KEY'):
+            values[name] = 'synthetic-test-value'
+        self.assertEqual(validate(values, 'production'), [])
+        # Chosen outright, each provider needs its own key.
+        values['SIDEKICK_MODEL_PROVIDER'] = 'openai'
+        self.assertTrue(any('VISION_API_KEY' in value for value in validate(values, 'production')))
+        values['SIDEKICK_MODEL_PROVIDER'], values['ANTHROPIC_API_KEY'] = 'claude', ''
+        self.assertTrue(any('ANTHROPIC_API_KEY' in value for value in validate(values, 'production')))
+        values['SIDEKICK_MODEL_PROVIDER'], values['ANTHROPIC_API_KEY'] = 'gemini', 'synthetic-test-value'
+        self.assertTrue(any('SIDEKICK_MODEL_PROVIDER' in value for value in validate(values, 'production')))
+        values['SIDEKICK_MODEL_PROVIDER'], values['CLAUDE_EFFORT'] = '', 'turbo'
+        self.assertTrue(any('CLAUDE_EFFORT' in value for value in validate(values, 'production')))
+        # The voice lives on the OpenAI account, so asking for it without that key is caught.
+        values['CLAUDE_EFFORT'], values['SIDEKICK_LESSON_VOICE'] = '', 'openai'
+        self.assertTrue(any('SIDEKICK_LESSON_VOICE' in value for value in validate(values, 'production')))
+
     def test_duplicate_environment_settings_are_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / 'test.env'

@@ -32,6 +32,7 @@ export default defineConfig({
         APP_ENV: "test",
         // A developer's own backend/.env must not steer these tests or let them call a real model.
         VISION_API_KEY: "",
+        ANTHROPIC_API_KEY: "",
         GOOGLE_CLIENT_ID: "sidekick-e2e.apps.googleusercontent.com",
         GOOGLE_CLIENT_SECRET: "test-only-secret",
         GOOGLE_REDIRECT_URI: "http://localhost:3000/api/auth/google/callback",
@@ -41,6 +42,9 @@ export default defineConfig({
         SIDEKICK_GAMES_PREMADE: "true",
         SIDEKICK_GAMES_NEW_EVERY_UPLOAD: "false",
         SIDEKICK_GAMES_PLAYGROUND: "false",
+        // Lessons are shown, and the tests store one themselves: nothing here can call a model to build one.
+        SIDEKICK_LESSONS_ENABLED: "true",
+        SIDEKICK_LESSONS_AUTOBUILD: "false",
         PASSWORD_POLICY: "dev",
         COOKIE_SECURE: "false",
         TRUSTED_ORIGINS: "http://localhost:3000",

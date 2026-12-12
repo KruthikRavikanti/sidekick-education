@@ -1,0 +1,890 @@
+"""Guided lessons: taught only from a miss code confirmed, checked, played by a robot, voiced, and locked in a frame."""
+import asyncio
+import copy
+import json
+import shutil
+import subprocess
+import uuid
+from pathlib import Path
+
+import pytest
+
+from backend import main
+from backend.games.robot import RobotUnavailable
+from backend.gap.catalog import seed_catalog
+from backend.lessons import build, findings, frame, jobs, library, robot as lesson_robot, service, smoke, voice
+from backend.lessons.engine import checks, intake
+from backend.lessons.engine.kit import assemble, catalog
+from backend.lessons.writer import KeyItem, LessonKey, LessonReview
+from backend.provider import ExtractionError
+from backend.tests.account_helpers import create_child, mutate, picker, select_child, unlock
+
+ENGINE = Path(frame.__file__).resolve().parent / 'engine'
+SHIPPED = {path.stem: json.loads(path.read_text(encoding='utf-8')) for path in sorted((ENGINE / 'lessons').glob('*.json'))}
+AREA = SHIPPED['area-inside']    # number 4 on a made-up page: the area of a 5 by 3 rectangle, answered 16
+SKILL = AREA['skill']['id']
+PASSING = {'passed': True, 'runs': [{'mode': 'right', 'turns': 3}, {'mode': 'slip', 'turns': 3}], 'checks': [{'name': 'right_path_plays', 'ok': True, 'detail': ''}], 'screenshots': []}
+
+
+def key():
+    return uuid.uuid4().hex
+
+
+def script(**changes):
+    out = copy.deepcopy(AREA)
+    out.update(changes)
+    return out
+
+
+def checked(source=None):
+    lesson = checks.normalise(source or script())
+    assert checks.validate(lesson)[0] == []
+    checks.silent_timing(lesson)
+    return lesson
+
+
+class FakeAdapter:
+    """Stands in for the model. Scripts, verdicts and the answer key are handed out in order."""
+    model = 'fake-model'
+
+    def __init__(self, scripts=None, reviews=None, answer='15', check='5 × 3 = 15'):
+        self.scripts, self.reviews = list(scripts or [script()]), list(reviews or [])
+        self.answer, self.check, self.calls, self.sent, self.told = answer, check, [], [], []
+
+    async def key(self, problems):
+        self.calls.append('key'); self.sent.append(problems)
+        return LessonKey(items=[KeyItem(id=problem['id'], answer=self.answer, check=self.check, slip='') for problem in problems])
+
+    async def write(self, brief, kit_md):
+        self.calls.append('write'); self.sent.append({'brief': brief, 'kit': kit_md})
+        return self.scripts.pop(0)
+
+    async def repair(self, brief, kit_md, current, problems, stage='checks'):
+        self.calls.append('repair:' + stage); self.told.append(list(problems))
+        return self.scripts.pop(0)
+
+    async def review(self, brief, current, images=None):
+        self.calls.append('review')
+        return self.reviews.pop(0) if self.reviews else LessonReview(verdict='pass', fixes=[])
+
+
+class FakeRobot:
+    def __init__(self, reports=None):
+        self.reports, self.runs = list(reports or []), 0
+
+    def __call__(self, lesson, bundle, shots_dir=None):
+        self.runs += 1
+        return self.reports.pop(0) if self.reports else PASSING
+
+
+class ToneVoice:
+    """Makes a tone as long as the line, and "hears" whatever it is told to."""
+    name = 'tone'
+
+    def __init__(self, hears=None):
+        self.spoken, self.hears, self.listened = [], hears, 0
+
+    async def speak(self, text, who):
+        import numpy as np
+        self.spoken.append((who, text))
+        samples = int(voice.SR * max(.4, len(text) / 30))
+        return (0.2 * np.sin(2 * np.pi * (220 if who == 'o' else 330) * np.arange(samples) / voice.SR)).astype(np.float32)
+
+    async def hear(self, mp3):
+        self.listened += 1
+        return None if self.hears is None else self.hears(self.listened)
+
+
+def item(n, problem, wrote, marked, *, skill=SKILL, ask=None):
+    ask = marked == 'not right' if ask is None else ask
+    return {'n': n, 'ref': f'p{n}', 'problem': problem, 'choices': [], 'context': [], 'kid_answer': wrote, 'kid_work': '', 'answer': '', 'check': '', 'slip': '',
+            'subskill_id': skill, 'marked': marked, 'confidence': 'clear', 'unsure': '', 'ask': ask, 'hold': not ask}
+
+
+def page(*items):
+    return {'kid': {'grade': '3'}, 'page': {'title': 'Area practice', 'subject': 'Math'}, 'private': ['Alex', 'parent@example.com'],
+            'items': list(items) or [item('4', 'Area of a 5 by 3 rectangle =', '16', 'not right'), item('5', 'Area of a 2 by 4 rectangle =', '8', 'right')]}
+
+
+def run(coroutine):
+    return asyncio.run(coroutine)
+
+
+def make(found=None, adapter=None, speaker=None, robot=None, **kwargs):
+    adapter = adapter or FakeAdapter()
+    return run(build.build_lesson(found or page(), adapter, speaker or voice.SilentVoice(), robot=robot or FakeRobot(), lesson_id='lesson1', **kwargs)), adapter
+
+
+# ------------------------------------------------------------------ the engine: checker, intake, kit
+
+def test_every_shipped_lesson_passes_the_checker():
+    assert len(SHIPPED) >= 16
+    for name, source in SHIPPED.items():
+        errors, _ = checks.validate(checks.normalise(source))
+        assert errors == [], name
+
+
+def test_checker_stops_a_false_fact_an_unkind_word_and_a_piece_that_is_not_there():
+    def errors(change):
+        source = script()
+        change(source)
+        return ' | '.join(checks.validate(checks.normalise(source))[0])
+
+    assert 'false' in errors(lambda s: s['facts'].append('3 × 5 = 16'))
+    assert 'wrong' in errors(lambda s: s['parts'][0]['steps'].append({'say': 'That was wrong.'}))
+    assert 'no piece called' in errors(lambda s: s['parts'][0]['steps'].insert(0, {'do': [{'op': 'put', 'piece': 'hologram', 'id': 'h'}]}))
+    assert 'parts' in errors(lambda s: s.update(parts=s['parts'][:1]))
+    assert checks.check_fact('8 ÷ 5 + 1 1/4 = 2 17/20') is True and checks.check_fact('47 - 19 = 32') is False
+
+
+def test_intake_teaches_only_a_miss_that_code_confirmed():
+    found = page(item('4', 'Area of a 5 by 3 rectangle =', '16', 'not right'), item('5', '47 - 19 =', '32', 'not right', skill='2.NBT.B.5-2'),
+                 item('6', 'Area of a 2 by 4 rectangle =', '8', 'right'), item('7', 'Area of a 6 by 2 rectangle =', '', ''))
+    found['items'][0].update(answer='15', check='5 × 3 = 15')
+    found['items'][1].update(answer='28', check='47 - 19 = 28', hold=True)   # held: it may not be taught from
+    picked = intake.brief(findings.engine_findings(found))
+    target = picked['target']
+    assert target['item']['n'] == '4' and target['item']['answer'] == '15' and target['item']['key'] == 'worked again by code'
+    assert target['slip']['confirmed_by_code'] and 'grid' in target['pieces']['suggested']
+    assert [entry['n'] for entry in target['got_right']] == ['6'] and [entry['n'] for entry in target['not_attempted']] == ['7']
+    assert any('held back' in note for note in picked['notes'])
+    assert picked['kit_md'].count('## ') >= 3
+    # An answer key whose arithmetic does not hold throws its problem out, and with it the lesson.
+    broken = page(item('4', 'Area of a 5 by 3 rectangle =', '16', 'not right'))
+    broken['items'][0].update(answer='16', check='5 × 3 = 16')
+    assert intake.brief(findings.engine_findings(broken))['target'] is None
+    # So does a key that agrees with the child after all.
+    agrees = page(item('4', 'Area of a 5 by 3 rectangle =', '15', 'not right'))
+    agrees['items'][0].update(answer='15', check='5 × 3 = 15')
+    assert intake.brief(findings.engine_findings(agrees))['target'] is None
+
+
+def test_kit_bundle_for_one_lesson_is_small_and_frozen():
+    lesson = checked()
+    used = frame.pieces_used(lesson)
+    assert used and all((ENGINE / 'kit' / 'pieces' / f'{name}.js').exists() for name in used)
+    bundle = frame.kit_bundle(lesson)
+    assert len(bundle) < 120_000 < len(assemble.bundle())
+    assert 'Object.freeze' in bundle
+    with pytest.raises(KeyError):
+        assemble.bundle(['no-such-piece'])
+    ready = [name for name, piece in catalog.PIECES.items() if piece['status'] == 'ready']
+    assert len(ready) >= 330 and {'grid', 'column', 'write'} <= set(ready)
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='Node.js is needed to load the kit')
+def test_every_piece_works_with_only_its_own_bundle(tmp_path):
+    """A lesson's page carries only the pieces it uses. Each piece must bring everything it needs with it."""
+    ready = [name for name, piece in catalog.PIECES.items() if piece['status'] == 'ready']
+    for name in ready:
+        (tmp_path / f'{name}.js').write_text(assemble.bundle([name]), encoding='utf-8')
+    out = subprocess.run(['node', str(ENGINE / 'kit' / 'alone.js'), str(tmp_path)], capture_output=True, text=True, timeout=300)
+    assert out.returncode == 0, out.stderr[-400:]
+    result = json.loads(out.stdout)
+    assert result['tried'] == len(ready) and result['failed'] == {}
+    # The picture set is used by the helpers themselves, so every bundle holds it. A piece that uses another piece's names brings that piece.
+    assert 'pictures' in assemble.leans_on('picturerow') and 'const ICONS' in assemble.bundle(['grid'])
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='Node.js is needed to load the kit')
+def test_kit_answer_tests_pass():
+    """The kit's own tests: every piece's arithmetic and the answer cases pieces arrived with. They run on the whole kit as one script."""
+    data, problems = assemble.assemble(strict=False)
+    assert problems == [] and len(data['specs']) >= 330
+    for name, summary in (('test_math.js', 'math tests'), ('cases.js', 'answer cases')):
+        out = subprocess.run(['node', str(ENGINE / 'kit' / name)], capture_output=True, text=True, timeout=300, cwd=str(ENGINE))
+        last = (out.stdout.strip().splitlines() or [''])[-1]
+        assert out.returncode == 0 and last.startswith(summary) and last.endswith(' 0 failed'), (name, last, out.stderr[-300:])
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='Node.js is needed to load the kit')
+def test_generated_kit_description_matches_the_pieces(tmp_path):
+    """kit/specs.json is generated from kit/pieces and committed, because the app reads it at start. It must not go stale."""
+    built = tmp_path / 'pieces.js'
+    built.write_text(assemble.bundle(), encoding='utf-8')
+    out = subprocess.run(['node', str(ENGINE / 'kit' / 'dump.js'), str(built)], capture_output=True, text=True, timeout=120)
+    assert out.returncode == 0, out.stderr[-400:]
+    fresh, stored = json.loads(out.stdout), json.loads((ENGINE / 'kit' / 'specs.json').read_text(encoding='utf-8'))
+    fresh.pop('styles', None)
+    assert fresh == stored, 'run `python -m backend.lessons kit` and commit backend/lessons/engine/kit/specs.json'
+
+
+# ------------------------------------------------------------------ the page a child gets
+
+def test_lesson_page_is_self_contained_and_locked_down():
+    lesson = checked()
+    html, nonce = frame.build_document(lesson, frame.kit_bundle(lesson), {'c01': b'ID3-not-real-sound'}, token='tok_' + 'a' * 20, next_label='Keep going')
+    headers = frame.frame_headers(nonce)
+    policy = headers['Content-Security-Policy']
+    for rule in ("default-src 'none'", f"script-src 'nonce-{nonce}'", "connect-src 'none'", "img-src data: blob:", 'sandbox allow-scripts', "frame-ancestors 'self'", "form-action 'none'"):
+        assert rule in policy
+    assert 'allow-same-origin' not in policy and headers['Cache-Control'] == 'no-store' and headers['X-Content-Type-Options'] == 'nosniff'
+    # Nothing is fetched: no outside script, style, font, image or sound.
+    assert '<script src' not in html and '<link' not in html and 'fonts.googleapis' not in html and 'url(http' not in html
+    assert html.count('<script nonce="' + nonce + '"') == html.count('<script') >= 3
+    assert 'data:audio/mpeg;base64,' in html and 'data:font/woff2;base64,' in html and 'tok_' + 'a' * 20 in html
+    assert '/*FRAME*/' not in html and '__NONCE__' not in html and '__CSP__' not in html
+    # A lesson cannot break out of its own script block.
+    sneaky = copy.deepcopy(lesson)
+    sneaky['title'] = '</script><script>alert(1)</script>'
+    sneaky['end'] = '<!-- <script>'
+    page_html, _ = frame.build_document(sneaky, frame.kit_bundle(sneaky))
+    assert '</script><script>alert(1)' not in page_html and '<!-- <script>' not in page_html
+    with pytest.raises(ValueError):
+        frame.build_document(lesson, frame.kit_bundle(lesson), token='bad token"')
+
+
+def node_robot_or_skip(*args, **kwargs):
+    try:
+        return lesson_robot.play(*args, **kwargs)
+    except RobotUnavailable as error:
+        pytest.skip(f'robot player not available here: {error}')
+
+
+def test_robot_plays_a_shipped_lesson_every_way_and_stops_a_broken_page(tmp_path):
+    lesson = checked()
+    html, nonce = frame.build_document(lesson, frame.kit_bundle(lesson), next_label='Keep going')
+    report = node_robot_or_skip(html, nonce, shots_dir=tmp_path)
+    assert report['passed'], lesson_robot.failures(report)
+    # Right answers, a slip first, and right answers again on a small upright phone.
+    assert [run['mode'] for run in report['runs']] == ['right', 'slip', 'phone'] and all(run['turns'] >= 2 for run in report['runs'])
+    assert all(run['smallestText'] >= 9 for run in report['runs'])   # the smallest words on any piece, in real pixels
+    assert len(list(tmp_path.glob('turn*.png'))) >= 2 and len(list(tmp_path.glob('phone-turn*.png'))) >= 2 and (tmp_path / 'end.png').exists()
+    # A page whose lesson never loads is stopped, with a reason the writer can read.
+    broken = node_robot_or_skip(html.replace('window.__SK_LESSON', 'window.__SK_NOTHING', 1), nonce)
+    assert not broken['passed'] and lesson_robot.failures(broken)
+
+
+@pytest.mark.skipif(not __import__('os').environ.get('SIDEKICK_LESSONS_VERIFY_ALL'), reason='set SIDEKICK_LESSONS_VERIFY_ALL=1 to play every shipped lesson')
+@pytest.mark.parametrize('name', sorted(SHIPPED))
+def test_robot_plays_every_shipped_lesson(name):
+    lesson = checked(SHIPPED[name])
+    html, nonce = frame.build_document(lesson, frame.kit_bundle(lesson), next_label='Keep going')
+    report = node_robot_or_skip(html, nonce)
+    assert report['passed'], lesson_robot.failures(report)
+
+
+# ------------------------------------------------------------------ the voice
+
+def test_listen_back_counts_numbers_however_they_are_written():
+    same = [('Forty-seven take away nineteen is twenty-eight.', '47 take away 19 is 28'), ('One hundred and six is more than ninety.', '106 is more than 90.'),
+            ('That makes two thousand.', 'That makes 2,000.'), ('Put one ten with the ones.', 'Put 1 10 with the ones.'), ('Nice.', 'Nice!')]
+    for said, heard in same:
+        assert voice.heard_right(said, heard) == 1.0, said
+    # Decimals: words, digits and a trailing zero are one number. This once cost a decimals lesson its voice:
+    # the script said "Three point six zero" and the listener wrote "3.60".
+    for said, heard in [('Three point six zero', '3.60'), ('Three point six', '3.6.'), ('Is three point six zero bigger?', 'Is 3.60 bigger?'), ('Point five is a half.', '0.5 is a half.'),
+                        ('Zero point two five', '.25'), ('It costs one dollar and twenty-five cents.', 'It costs $1.25.'),
+                        ('Eight months cost five hundred dollars.', 'Eight months cost $500.'), ('One dollar and fifty cents', '$1.50')]:
+        assert voice.heard_right(said, heard) >= .7, (said, heard, voice._tokens(said), voice._tokens(heard))
+    assert voice.heard_right('Three point six', 'Three point five') == 0.0 and voice.heard_right('Three point six.', '36') == 0.0
+    # A number never runs on across a full stop. This once cost a percent lesson its voice: "stands for forty. One quarter" read as 41.
+    assert voice.heard_right('Now this whole bar stands for forty. One quarter of the bar shows ten.', 'Now this whole bar stands for 40. One quarter of the bar shows 10.') == 1.0
+    assert voice._tokens('Twenty, five and thirty-one. Six') == ['20', '5', 'and', '31', '6']
+    # A number that came out as another number is never close enough, however alike the rest is.
+    assert voice.heard_right('Five times three is fifteen.', 'Five times three is fifty.') == 0.0
+    assert voice.heard_right('The area is fifteen squares.', 'The area is squares.') == 0.0
+    assert voice.heard_right('It costs five hundred dollars.', 'It costs $50.') == 0.0
+
+
+def test_voice_records_every_clip_times_it_and_rerecords_only_what_was_off():
+    lesson, speaker = checked(), ToneVoice()
+    audio = run(voice.voice_lesson(lesson, speaker))
+    assert set(audio) == set(lesson['clips']) and lesson['voiced'] is True
+    assert all(data[:3] in (b'ID3', b'\xff\xfb', b'\xff\xf3', b'\xff\xe3') or data[0] == 0xFF for data in audio.values())
+    clip = lesson['clips']['c01']
+    assert clip['d'] > clip['s'][-1]['b'] > clip['s'][0]['a'] >= 0 and set(clip['e']) <= set('0123456789')
+    assert sum(len(data) for data in audio.values()) < 900_000
+    # Each different line is recorded once, however often it is used.
+    assert len(speaker.spoken) == len({(c['who'], s['t']) for c in lesson['clips'].values() for s in c['s']})
+    before = len(speaker.spoken)
+    again = run(voice.voice_lesson(lesson, speaker, only={'c02'}))
+    assert set(again) == {'c02'} and len(speaker.spoken) - before == len(lesson['clips']['c02']['s'])
+    # Listening back: a clip heard as other words is named; a voice that cannot listen names none.
+    assert run(voice.listen_back(lesson, audio, speaker)) == []
+    deaf = ToneVoice(hears=lambda n: 'something else entirely was said here')
+    off = run(voice.listen_back(lesson, {'c01': audio['c01']}, deaf))
+    assert [entry[0] for entry in off] == ['c01'] and off[0][1] < .7
+    silent = checked()
+    assert run(voice.voice_lesson(silent, voice.SilentVoice())) == {} and silent['voiced'] is False and silent['clips']['c01']['d'] > 0
+
+
+def test_a_line_that_comes_back_silent_is_read_again_and_only_a_line_that_stays_silent_stops_the_lesson():
+    import numpy as np
+
+    class SometimesSilent(ToneVoice):
+        """Sends back silence for the first `quiet` readings of one line."""
+        def __init__(self, quiet):
+            super().__init__()
+            self.quiet, self.line = quiet, None
+        async def speak(self, text, who):
+            sound = await super().speak(text, who)
+            self.line = self.line or (who, text)
+            if (who, text) == self.line and self.quiet > 0:
+                self.quiet -= 1
+                return np.zeros_like(sound)
+            return sound
+
+    # Silent twice, then fine: the lesson is recorded whole, and only that line was read again.
+    lesson, speaker = checked(), SometimesSilent(2)
+    audio = run(voice.voice_lesson(lesson, speaker))
+    lines = {(c['who'], s['t']) for c in lesson['clips'].values() for s in c['s']}
+    assert set(audio) == set(lesson['clips']) and lesson['voiced'] is True and len(speaker.spoken) == len(lines) + 2
+    # Silent every time: the lesson stops, and says why without quoting the line.
+    stuck = SometimesSilent(99)
+    with pytest.raises(voice.VoiceError) as stopped:
+        run(voice.voice_lesson(checked(), stuck))
+    assert stopped.value.code == 'voice_unavailable' and stopped.value.detail == '1 spoken line(s) came back silent'
+    assert stuck.spoken.count(stuck.line) == voice.SILENT_LINE_TRIES
+
+
+def test_openai_voice_sends_no_name_and_reads_pcm(monkeypatch):
+    import httpx
+    import numpy as np
+    monkeypatch.setenv('VISION_API_KEY', 'test-key')
+    monkeypatch.setenv('VISION_MODEL', 'test-model')
+    monkeypatch.setenv('SIDEKICK_LESSON_VOICE', 'openai')
+    seen = []
+
+    def handler(request):
+        seen.append(request)
+        if request.url.path.endswith('/audio/speech'):
+            return httpx.Response(200, content=(np.sin(np.arange(24000) / 20) * 9000).astype('<i2').tobytes())
+        return httpx.Response(200, json={'text': 'Area is the inside.'})
+
+    speaker = voice.OpenAIVoice(transport=httpx.MockTransport(handler))
+    samples = run(speaker.speak('Area is the inside.', 'l'))
+    assert len(samples) == 24000 and abs(float(samples.max())) < 1
+    body = json.loads(seen[0].content)
+    assert body == {'model': 'gpt-4o-mini-tts', 'voice': 'cedar', 'input': 'Area is the inside.', 'response_format': 'pcm', 'instructions': voice.STYLE['l']}
+    assert seen[0].headers['authorization'] == 'Bearer test-key'
+    assert run(speaker.hear(b'mp3')) == 'Area is the inside.' and b'gpt-transcribe' in seen[1].content
+    # Busy or down, however often it is asked: the voice gives up with a reason that is safe to log.
+    failing = voice.OpenAIVoice(transport=httpx.MockTransport(lambda request: httpx.Response(500, json={'error': {'type': 'server_error', 'message': 'Hello. was in the prompt'}})), backoff=0)
+    with pytest.raises(voice.VoiceError) as stopped:
+        run(failing.speak('Hello.', 'o'))
+    assert stopped.value.code == 'voice_unavailable' and stopped.value.detail == 'speech http 500 server_error' and 'Hello' not in stopped.value.detail
+
+
+def test_openai_voice_waits_when_busy_and_steps_down_to_a_plainer_voice_when_turned_down(monkeypatch):
+    import httpx
+    import numpy as np
+    monkeypatch.setenv('VISION_API_KEY', 'test-key')
+    monkeypatch.setenv('VISION_MODEL', 'test-model')
+    sound = (np.sin(np.arange(24000) / 20) * 9000).astype('<i2').tobytes()
+    asked, busy = [], [True]
+
+    def handler(request):
+        if request.url.path.endswith('/audio/transcriptions'):
+            model = request.content.split(b'name="model"')[1].split(b'--')[0].strip().decode()
+            asked.append(('hear', model))
+            return httpx.Response(200, json={'text': 'ok'}) if model == 'whisper-1' else httpx.Response(404, json={'error': {'code': 'model_not_found'}})
+        body = json.loads(request.content)
+        asked.append((body['model'], body['voice'], 'instructions' in body))
+        if busy[0]:
+            busy[0] = False
+            return httpx.Response(429, json={'error': {'type': 'rate_limit'}})
+        if body['voice'] in ('marin', 'cedar'):
+            return httpx.Response(400, json={'error': {'type': 'invalid_request_error', 'code': 'invalid_value', 'param': 'voice'}})
+        return httpx.Response(200, content=sound)
+
+    speaker = voice.OpenAIVoice(transport=httpx.MockTransport(handler), backoff=0)
+    assert len(run(speaker.speak('One.', 'o'))) == 24000
+    # Busy once, asked again; the chosen voice turned down, a plainer one taken; and that one kept for the next line.
+    assert asked == [('gpt-4o-mini-tts', 'marin', True), ('gpt-4o-mini-tts', 'marin', True), ('gpt-4o-mini-tts', 'nova', True)]
+    run(speaker.speak('Two.', 'o'))
+    run(speaker.speak('Three.', 'l'))
+    assert speaker.name == 'openai:gpt-4o-mini-tts/nova+gpt-4o-mini-tts/echo'
+    assert asked[3:] == [('gpt-4o-mini-tts', 'nova', True), ('gpt-4o-mini-tts', 'cedar', True), ('gpt-4o-mini-tts', 'echo', True)]
+    # The listener steps down the same way, and remembers.
+    assert run(speaker.hear(b'mp3')) == 'ok' and run(speaker.hear(b'mp3')) == 'ok'
+    assert [entry for entry in asked if entry[0] == 'hear'] == [('hear', 'gpt-transcribe'), ('hear', 'gpt-4o-mini-transcribe'), ('hear', 'whisper-1'), ('hear', 'whisper-1')]
+    # A refused key is not worked around.
+    refused = voice.OpenAIVoice(transport=httpx.MockTransport(lambda request: httpx.Response(401, json={'error': {'code': 'invalid_api_key'}})), backoff=0)
+    with pytest.raises(voice.VoiceError) as stopped:
+        run(refused.speak('One.', 'o'))
+    assert stopped.value.detail == 'speech http 401 invalid_api_key'
+
+
+def test_model_steps_use_the_right_model_and_the_second_reader_falls_back_to_no_pictures(monkeypatch):
+    from backend.gap import vision
+    from backend.lessons.writer import ModelLessonAdapter
+    monkeypatch.setenv('VISION_API_KEY', 'test-key')
+    monkeypatch.setenv('VISION_MODEL', 'reader-model')
+    monkeypatch.setenv('GAMES_MODEL', 'writer-model')
+    monkeypatch.delenv('LESSONS_MODEL', raising=False)
+    monkeypatch.delenv('LESSONS_REVIEW_MODEL', raising=False)
+    calls = []
+
+    async def fake(response_model, *, task, system, user, images=None, settings=None):
+        calls.append((task, settings.model, len(images or [])))
+        if task == 'lesson_review' and images:
+            raise ExtractionError('provider_unavailable', 'this model takes no pictures', 502)
+        if response_model is LessonKey:
+            return LessonKey(items=[])
+        return LessonReview(verdict='pass', fixes=[])
+
+    monkeypatch.setattr(vision, 'structured_call', fake)
+    adapter = ModelLessonAdapter()
+    assert adapter.model == 'writer-model'
+    run(adapter.key([{'id': 'p1', 'problem': '2 + 2 ='}]))
+    assert run(adapter.review({'item': {}}, {'parts': []}, [b'png-one', b'png-two'])).passed()
+    # The key comes from the writer's model. The second reader is the photo-reading model, tried with pictures and then without.
+    assert calls == [('lesson_answer_key', 'writer-model', 0), ('lesson_review', 'reader-model', 2), ('lesson_review', 'reader-model', 0)]
+    # Nothing in what the model steps are told may ask for a child's name.
+    for name in ('writer', 'key', 'review'):
+        assert '[name]' not in (ENGINE / 'prompts' / f'{name}.md').read_text(encoding='utf-8')
+
+
+# ------------------------------------------------------------------ building one lesson
+
+def test_build_checks_the_key_writes_plays_reviews_and_voices():
+    speaker = ToneVoice()
+    result, adapter = make(speaker=speaker)
+    assert result.ok and adapter.calls == ['key', 'write', 'review'] and result.model_calls == 3 and result.robot_runs == 1
+    # Only the problem marked incorrect went for an answer key, and nothing about the child went with it.
+    assert [problem['id'] for problem in adapter.sent[0]] == ['p4'] and 'Alex' not in json.dumps(adapter.sent)
+    brief = adapter.sent[1]['brief']
+    assert 'kid' not in brief and brief['item']['answer'] == '15' and brief['slip']['confirmed_by_code']
+    # Code owns the child's answer, the right answer and the lesson's id, whatever the writer returned.
+    assert result.lesson['id'] == 'lesson1' and result.lesson['source']['kid_answer'] == '16' and result.lesson['source']['answer'] == '15'
+    assert '5 × 3 = 15' in result.lesson['facts'] and 'kid' not in result.lesson and 'next' not in result.lesson
+    assert set(result.audio) == set(result.lesson['clips']) and result.lesson['voiced'] and result.voice == 'tone'
+    assert result.bundle and result.report['passed'] and result.review == {'verdict': 'pass', 'fixes': []}
+
+
+def test_build_never_teaches_from_an_unsure_miss():
+    # Nothing marked incorrect: no model call at all.
+    result, adapter = make(page(item('5', 'Area of a 2 by 4 rectangle =', '8', 'right')))
+    assert result.outcome == 'nothing_to_teach' and adapter.calls == []
+    # The key agrees with the child after all, or its arithmetic does not hold, or it has none: the writer is never asked.
+    for answer, check in (('16', '5 + 3 + 5 + 3 = 16'), ('15', '5 × 3 = 16'), ('15', ''), ('', '')):
+        result, adapter = make(adapter=FakeAdapter(answer=answer, check=check))
+        assert result.outcome == 'nothing_to_teach' and adapter.calls == ['key'], (answer, check)
+    # "15 squares" is the right number with a word after it.
+    result, adapter = make(page(item('4', 'Area of a 5 by 3 rectangle =', '15 squares', 'not right')))
+    assert result.outcome == 'nothing_to_teach' and adapter.calls == ['key']
+    # Rounding cannot be written as arithmetic. Code works it out from the problem itself, and the key has to agree.
+    assert [intake.rounding_answer(text) for text in ('Round 347 to the nearest hundred.', '2. Round 3.46 to the nearest tenth', 'Round 650 to the nearest hundred =',
+            'Round 347 to the nearest hundred, then add 5.', '347 + 100 =')] == ['300', '3.5', '700', None, None]
+    rounding = page(item('2', 'Round 347 to the nearest hundred.', '400', 'not right', skill='3.NBT.A.1-1'))
+    result, adapter = make(copy.deepcopy(rounding), adapter=FakeAdapter(answer='300', check='347 ≈ 300'))
+    assert result.ok and result.brief['item']['answer'] == '300' and result.brief['item']['key'].startswith('worked again by code') and result.brief['slip']['confirmed_by_code']
+    result, adapter = make(copy.deepcopy(rounding), adapter=FakeAdapter(answer='350', check=''))
+    assert result.outcome == 'nothing_to_teach' and adapter.calls == ['key']
+    # "16 squares" is compared, and shown, as the number.
+    result, adapter = make(page(item('4', 'Area of a 5 by 3 rectangle =', '16 squares', 'not right')))
+    assert result.ok and result.lesson['source']['kid_answer'] == '16'
+
+
+def test_build_repairs_then_gives_up_and_keeps_the_reasons():
+    bad = script(facts=AREA['facts'] + ['2 + 2 = 5'])
+    result, adapter = make(adapter=FakeAdapter([bad, script()]))
+    assert result.ok and adapter.calls == ['key', 'write', 'repair:checks', 'review'] and 'false' in adapter.told[0][0]
+    # The robot's findings go back to the writer too.
+    stopped = {'passed': False, 'runs': [], 'checks': [{'name': 'right_path_fits', 'ok': False, 'detail': 'part 2: the grid is cut off'}]}
+    result, adapter = make(adapter=FakeAdapter([script(), script()]), robot=FakeRobot([stopped]))
+    assert result.ok and adapter.calls == ['key', 'write', 'repair:robot', 'review'] and 'cut off' in adapter.told[0][0] and result.robot_runs == 2
+    # The second reader may ask for one rewrite. After that the lesson is dropped.
+    fix = LessonReview(verdict='fix', fixes=['part 3: the trick is only sometimes true'])
+    result, adapter = make(adapter=FakeAdapter([script(), script()], [fix]))
+    assert result.ok and adapter.calls == ['key', 'write', 'review', 'repair:review', 'review']
+    result, adapter = make(adapter=FakeAdapter([script(), script()], [fix, fix]))
+    assert result.outcome == 'not_verified' and not result.ok and result.lesson is None and result.history[-1]['stage'] == 'review'
+    # A script that never passes the checks stops after three repairs.
+    result, adapter = make(adapter=FakeAdapter([bad] * 4))
+    assert result.outcome == 'not_verified' and adapter.calls == ['key', 'write'] + ['repair:checks'] * 3 and len(result.history) == 4
+    # Something that is not a script at all is told so, not crashed on.
+    result, adapter = make(adapter=FakeAdapter([{'hello': 1}, ['x'], script()]))
+    assert result.ok and 'parts' in adapter.told[0][0]
+    # With the second reader switched off, the checks and the robot still decide.
+    result, adapter = make(review=False)
+    assert result.ok and adapter.calls == ['key', 'write'] and result.review is None
+
+
+def test_build_follows_piece_lookups_and_keeps_a_kit_request():
+    result, adapter = make(adapter=FakeAdapter([{'need_entries': ['numberline', 'no-such-piece']}, script()]))
+    assert result.ok and adapter.calls == ['key', 'write', 'write', 'review']
+    first, second = adapter.sent[1]['kit'], adapter.sent[2]['kit']
+    assert len(second) > len(first)
+    # Asking for a piece that does not exist is answered like any other non-script: the writer is told to send a script.
+    result, adapter = make(adapter=FakeAdapter([{'need_entries': ['no-such-piece']}, script()]))
+    assert result.ok and adapter.calls == ['key', 'write', 'repair:checks', 'review'] and 'parts' in adapter.told[0][0]
+    wanted = {'kit_request': {'kind': 'new piece', 'piece': 'geoboard', 'need': 'stretch a band round pegs', 'why_nothing_fits': 'grid cannot stretch'}}
+    result, adapter = make(adapter=FakeAdapter([wanted]))
+    assert result.outcome == 'kit_request' and result.kit_request['piece'] == 'geoboard' and adapter.calls == ['key', 'write'] and result.robot_runs == 0
+
+
+def test_build_drops_a_lesson_whose_voice_says_other_words():
+    heard = []
+
+    def hears(n):
+        heard.append(n)
+        return 'completely different words came out of this clip'
+
+    speaker = ToneVoice(hears=hears)
+    result, _ = make(speaker=speaker)
+    clips = len(checked()['clips'])
+    assert result.outcome == 'voice_failed' and not result.ok and result.history[-1]['stage'] == 'voice'
+    assert len(heard) == clips * 2   # every clip was listened to, recorded again, and listened to again
+
+    class Broken(ToneVoice):
+        async def speak(self, text, who):
+            raise voice.VoiceError('voice_unavailable', 'speech http 400 invalid_value voice')
+
+    with pytest.raises(voice.VoiceError) as stopped:
+        make(speaker=Broken())
+    # What was done before the voice gave out travels with the error, for the log.
+    assert stopped.value.result.model_calls == 3 and stopped.value.result.history[-1] == {'stage': 'voice', 'problems': ['voice_unavailable: speech http 400 invalid_value voice']}
+
+
+def test_smoke_pages_are_made_up_teachable_and_never_raise(capsys):
+    # Every made-up page has exactly one answer to teach from, on a skill in the skill map, with pieces to suggest.
+    rows = intake.skill_rows()
+    for name, made_up in smoke.PAGES.items():
+        asked = [entry for entry in made_up['items'] if entry['ask']]
+        assert len(asked) == 1 and made_up['private'] == [] and all(entry['subskill_id'] in rows for entry in made_up['items']), name
+
+    class Adapter(FakeAdapter):
+        async def key(self, problems):
+            self.calls.append('key')
+            return LessonKey(items=[KeyItem(id=problem['id'], answer='15', check='5 × 3 = 15', slip='') for problem in problems])
+
+    result = run(smoke.run(adapter=Adapter(), voice=voice.SilentVoice(), robot=FakeRobot(), page='area'))
+    assert result['status'] == 'built' and result['page'] == 'area' and result['modelCalls'] == 3 and 'grid' in result['pieces']
+
+    class Down(FakeAdapter):
+        async def key(self, problems):
+            raise ExtractionError('provider_unavailable', 'no', 503)
+
+    assert run(smoke.run(adapter=Down(), voice=voice.SilentVoice(), robot=FakeRobot()))['code'] == 'provider_unavailable'
+
+
+def test_smoke_at_start_logs_each_page_and_can_show_the_script(monkeypatch, capsys):
+    import base64
+    import zlib
+
+    async def one(page='subtraction', keep=None, **_):
+        if keep is not None and page == 'area':
+            keep['lesson'] = checked()
+        return {'page': page, 'status': 'built' if page == 'area' else 'failed', **({} if page == 'area' else {'code': 'not_verified'})}
+
+    monkeypatch.setattr(smoke, 'run', one)
+    monkeypatch.setattr(smoke, 'PAGES', {'area': smoke.PAGES['area'], 'rounding': smoke.PAGES['rounding']})
+    summary = run(smoke.run_and_log('all:show'))
+    assert summary['built'] == 1 and summary['of'] == 2 and summary['pages'] == {'area': 'built', 'rounding': 'not_verified'}
+    assert service.health.__module__ and service._smoke['status'] == 'done'
+    lines = capsys.readouterr().out.splitlines()
+    assert sum(line.startswith('lesson smoke {') for line in lines) == 2 and lines[-1].startswith('lesson smoke-done {')
+    parts = [line.split(' ', 4) for line in lines if line.startswith('lesson smoke-script area ')]
+    packed = ''.join(part[4] for part in parts)
+    assert json.loads(zlib.decompress(base64.b64decode(packed)))['title'] == AREA['title'] and parts[0][3] == f'1/{len(parts)}'
+    service.set_smoke({'status': 'not_run'})
+
+
+# ------------------------------------------------------------------ findings from a stored upload
+
+@pytest.fixture
+def lessons_on(monkeypatch):
+    monkeypatch.setenv('SIDEKICK_LESSONS_ENABLED', 'true')
+    monkeypatch.setenv('SIDEKICK_LESSONS_AUTOBUILD', 'true')
+    monkeypatch.setenv('SIDEKICK_LESSON_VOICE', 'silent')
+    monkeypatch.setenv('VISION_API_KEY', 'test-key')
+    monkeypatch.setenv('VISION_MODEL', 'test-model')
+    for name in ('LESSONS_MODEL', 'GAMES_MODEL', 'SIDEKICK_LESSONS_SUBJECTS', 'SIDEKICK_LESSON_BUILDS_PER_DAY', 'SIDEKICK_LESSONS_REVIEW', 'SIDEKICK_PROCESSING_MODE'):
+        monkeypatch.delenv(name, raising=False)
+
+
+@pytest.fixture
+def family(parent_client, security_context):
+    seed_catalog(security_context.db)
+    child = create_child(parent_client).json()
+    select_child(parent_client, child['id'])
+    return child, parent_client
+
+
+def field(text, uncertain=False):
+    return {'text': text, 'uncertain': uncertain}
+
+
+def problem_json(question, wrote, *, status='answered', steps=(), unsure=False):
+    return json.dumps({'id': key(), 'label': field(None), 'question': field(question, unsure), 'answer_choices': [], 'context_refs': [],
+                       'student_work': {'steps': [field(step) for step in steps], 'final_answer': field(wrote), 'selected_choice': field(None), 'status': status}})
+
+
+def upload(security, child, problems=None, *, state='completed'):
+    """Store a read upload. Each problem is (question, what the child wrote, grade, skill id) plus optional settings."""
+    problems = problems if problems is not None else [('Area of a 5 by 3 rectangle =', '16', 'incorrect', SKILL), ('Area of a 2 by 4 rectangle =', '8', 'correct', SKILL)]
+    upload_id, now = key(), security.clock.now()
+    worksheet = {'worksheet': {'title': field('Area practice'), 'subject': 'math'}, 'problems': []}
+    with security.db.transaction() as conn:
+        conn.execute("INSERT INTO homework_uploads(id,kid_id,content_hash,file_ref,mime,pages_json,source,state,stage,extraction_json,created_at,updated_at) VALUES(?,?,?,'opaque','image/png','[]','fixture',?,?,?,?,?)",
+                     (upload_id, child['id'], key(), state, state, json.dumps(worksheet), now, now))
+        for order, entry in enumerate(problems):
+            question, wrote, grade, skill = entry[:4]
+            extra = entry[4] if len(entry) > 4 else {}
+            context = json.dumps([{'id': 'sidekick:worksheet-directions', 'type': 'other', 'title': field(None), 'content': field(extra.get('directions', 'Find the area.'))}])
+            conn.execute("""INSERT INTO homework_problems(id,upload_id,kid_id,page_number,problem_order,printed_id,extraction_json,context_json,fingerprint,teacher_conflict,grading_json,mapping_json,created_at)
+                VALUES(?,?,?,1,?,?,?,?,?,?,?,?,?)""", (key(), upload_id, child['id'], order, str(order + 1),
+                problem_json(question, wrote, status=extra.get('status', 'answered' if wrote else 'blank'), steps=extra.get('steps', ()), unsure=extra.get('unsure', False)),
+                context, key(), int(extra.get('conflict', 0)),
+                json.dumps({'correctness': grade, 'source': 'model', 'confidence': .95, 'explanation': ''}) if grade else None,
+                json.dumps({'subskill_id': skill, 'confidence': extra.get('match', .95), 'explanation': ''}) if skill else None, now))
+    return upload_id
+
+
+def test_findings_ask_only_about_readable_incorrect_math_and_carry_no_name(family, security_context):
+    child, _ = family
+    upload_id = upload(security_context, child, [
+        ('Area of a 5 by 3 rectangle =', '16', 'incorrect', SKILL, {'directions': 'Alex, find the area. parent@example.com', 'steps': ['5 + 3 + 5 + 3']}),
+        ('Area of a 2 by 4 rectangle =', '8', 'correct', SKILL),
+        ('Area of a 6 by 2 rectangle =', None, 'ungraded', SKILL),
+        ('Area of a 3 by 3 rectangle =', '12', 'incorrect', SKILL, {'unsure': True}),
+        ('Area of a 4 by 4 rectangle =', '8', 'incorrect', SKILL, {'conflict': 1}),
+        ('Area of a 7 by 2 rectangle =', '9', 'incorrect', SKILL, {'match': .2}),
+        ('Alex has a 4 by 2 garden. What is its area?', '6', 'incorrect', SKILL),
+        ('Which word has a long vowel?', 'cat', 'incorrect', 'RF.1.2-1'),
+        ('Area of a 9 by 2 rectangle =', '11', 'ungraded', SKILL),
+    ])
+    with security_context.db.transaction() as conn:
+        found = findings.page_findings(conn, child['id'], upload_id)
+        assert findings.page_findings(conn, 'someone-else', upload_id) is None
+    by_problem = {entry['problem']: entry for entry in found['items']}
+    assert len(found['items']) == 7   # the poorly matched problem and the reading one are not part of a math lesson
+    assert [entry['problem'] for entry in found['items'] if entry['ask']] == ['Area of a 5 by 3 rectangle =']
+    assert by_problem['Area of a 5 by 3 rectangle =']['kid_work'] == '5 + 3 + 5 + 3' and by_problem['Area of a 5 by 3 rectangle =']['marked'] == 'not right'
+    assert by_problem['Area of a 6 by 2 rectangle =']['kid_answer'] == '' and by_problem['Area of a 3 by 3 rectangle =']['unsure']
+    assert by_problem['Alex has a 4 by 2 garden. What is its area?']['hold']   # it names the child, so it cannot go to the writer as written
+    assert found['kid'] == {'grade': '3'} and found['page'] == {'title': 'Area practice', 'subject': 'Math'}
+    asked = findings.key_request(found)
+    assert [entry['id'] for entry in asked] == [by_problem['Area of a 5 by 3 rectangle =']['ref']]
+    sent = json.dumps([asked, findings.engine_findings(found)])
+    assert 'Alex' not in sent and 'parent@example.com' not in sent and 'someone, find the area' in sent
+    pending = upload(security_context, child, state='processing')
+    with security_context.db.transaction() as conn:
+        assert [e['problem'] for e in findings.page_findings(conn, child['id'], upload_id, frozenset({'ela'}))['items']] == ['Which word has a long vowel?']
+        assert findings.page_findings(conn, child['id'], pending) is None
+
+
+# ------------------------------------------------------------------ the routes a child's page uses
+
+def stand_ins(adapter=None, speaker=None, robot=None):
+    state = main.app.state._state
+    state['lesson_adapter'], state['lesson_voice'], state['lesson_robot'] = adapter or FakeAdapter(), speaker or ToneVoice(), robot or FakeRobot()
+    return state['lesson_adapter']
+
+
+@pytest.fixture(autouse=True)
+def no_stand_ins_left_behind():
+    yield
+    for name in ('lesson_adapter', 'lesson_voice', 'lesson_robot'):
+        main.app.state._state.pop(name, None)
+
+
+def suggestion(client, upload_id):
+    response = client.get(f'/api/lessons/kid/suggestion?uploadId={upload_id}')
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def ask(client, upload_id):
+    return mutate(client, 'POST', '/api/lessons/kid/request', json={'uploadId': upload_id})
+
+
+def test_lessons_are_off_unless_switched_on(family, security_context, monkeypatch):
+    child, client = family
+    upload_id = upload(security_context, child)
+    assert suggestion(client, upload_id) == {'enabled': False, 'state': 'off', 'reason': None, 'lesson': None, 'canRequest': False}
+    assert ask(client, upload_id).json() == {'queued': False, 'state': 'off'}
+    assert client.get('/api/lessons/kid/anything').status_code == 404
+    health = client.get('/api/lessons/health').json()
+    assert health['enabled'] is False and health['pieces'] >= 330 and health['tables'] is True and health['lessons'] == 0
+    # Switched on but with no model set, or with building off, nothing can be asked for.
+    monkeypatch.setenv('SIDEKICK_LESSONS_ENABLED', 'true')
+    monkeypatch.delenv('VISION_API_KEY', raising=False)
+    assert suggestion(client, upload_id) == {'enabled': True, 'state': 'none', 'reason': None, 'lesson': None, 'canRequest': False}
+    assert ask(client, upload_id).json() == {'queued': False, 'state': 'none'}
+
+
+def test_health_is_public_and_says_nothing_about_a_family(raw_client, lessons_on):
+    response = raw_client.get('/api/lessons/health')
+    assert response.status_code == 200 and response.headers['cache-control'] == 'no-store'
+    assert set(response.json()) == {'enabled', 'autobuild', 'review', 'subjects', 'modelSet', 'provider', 'voice', 'pieces', 'robot', 'node', 'tables', 'lessons', 'jobs', 'smoke'}
+    # Which model provider is answering, by name only: never a key or a model's reply.
+    assert response.json()['provider'] == 'openai'
+    assert raw_client.get('/api/lessons/kid/suggestion?uploadId=x').status_code == 401
+
+
+def test_child_gets_a_lesson_from_their_upload_and_can_watch_and_finish_it(family, security_context, lessons_on):
+    child, client = family
+    upload_id = upload(security_context, child)
+    adapter = stand_ins()
+    assert suggestion(client, upload_id) == {'enabled': True, 'state': 'none', 'reason': None, 'lesson': None, 'canRequest': True}
+    # Asking queues the build; the test client runs it straight after the reply, the way the server does in the background.
+    assert ask(client, upload_id).json() == {'queued': True, 'state': 'building'}
+    assert adapter.calls == ['key', 'write', 'review'] and 'Alex' not in json.dumps(adapter.sent)
+    ready = suggestion(client, upload_id)
+    assert ready['state'] == 'ready' and ready['canRequest'] is False
+    card = ready['lesson']
+    assert card['title'] == AREA['title'] and card['skill'] and card['minutes'] >= 1 and 'Number 4' in card['problem']
+    assert ask(client, upload_id).json() == {'queued': False, 'state': 'ready'} and adapter.calls == ['key', 'write', 'review']
+
+    view = client.get(f"/api/lessons/kid/{card['id']}").json()
+    assert view['uploadId'] == upload_id and view['frameVersion'] == 'lesson-1' and len(view['messageToken']) >= 24
+    page_response = client.get(f"/api/lessons/kid/{card['id']}/frame")
+    assert page_response.status_code == 200 and 'sandbox allow-scripts' in page_response.headers['content-security-policy']
+    html = page_response.text
+    assert view['messageToken'] in html and 'data:audio/mpeg;base64,' in html and '"kid_answer":"16"' in html and 'Alex' not in html
+
+    body = {'token': view['messageToken'], 'key': key(), 'result': {'turns': [{'type': 'choose', 'tries': 1}, {'type': 'number', 'tries': 2}], 'ms': 95_000, 'whole': True}}
+    assert mutate(client, 'POST', f"/api/lessons/kid/{card['id']}/finish", json=body).json() == {'ok': True}
+    assert mutate(client, 'POST', f"/api/lessons/kid/{card['id']}/finish", json=body).json() == {'ok': True}
+    assert mutate(client, 'POST', f"/api/lessons/kid/{card['id']}/finish", json={**body, 'token': 'x' * 32}).status_code == 400
+    assert mutate(client, 'POST', f"/api/lessons/kid/{card['id']}/finish", json={**body, 'result': {**body['result'], 'score': 5}}).status_code == 400
+    with security_context.db.transaction() as conn:
+        assert conn.execute('SELECT COUNT(*) FROM lesson_views').fetchone()[0] == 1
+        stored = conn.execute('SELECT * FROM lessons').fetchone()
+        assert stored['subskill_id'] == SKILL and stored['model'] == 'fake-model' and stored['voice'] == 'tone' and json.loads(stored['report_json'])['passed']
+        assert conn.execute('SELECT COUNT(*) FROM lesson_audio WHERE lesson_id=?', (stored['id'],)).fetchone()[0] == len(json.loads(stored['lesson_json'])['clips'])
+        # Finishing a lesson is a record for the family. It moves no skill and adds no evidence.
+        assert conn.execute('SELECT COUNT(*) FROM learning_evidence').fetchone()[0] == 0 and conn.execute('SELECT COUNT(*) FROM skill_states').fetchone()[0] == 0
+
+
+def test_a_lesson_belongs_to_one_child_and_goes_when_the_upload_is_deleted(family, security_context, lessons_on):
+    child, client = family
+    upload_id = upload(security_context, child)
+    stand_ins()
+    ask(client, upload_id)
+    lesson_id = suggestion(client, upload_id)['lesson']['id']
+    # A parent session is not a child session.
+    picker(client)
+    assert client.get(f'/api/lessons/kid/{lesson_id}').status_code == 403
+    assert unlock(client).status_code == 200
+    sibling = create_child(client, name='Sam').json()
+    select_child(client, sibling['id'])
+    for path in (f'/api/lessons/kid/{lesson_id}', f'/api/lessons/kid/{lesson_id}/frame'):
+        assert client.get(path).status_code == 404
+    assert client.get(f'/api/lessons/kid/suggestion?uploadId={upload_id}').status_code == 404
+    assert ask(client, upload_id).status_code == 404
+    with security_context.db.transaction() as conn:
+        conn.execute('DELETE FROM homework_uploads WHERE id=?', (upload_id,))
+        for table in ('lessons', 'lesson_audio', 'lesson_jobs', 'lesson_views', 'lesson_kit_requests'):
+            assert conn.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0] == 0, table
+
+
+def test_pages_with_nothing_sure_to_teach_get_no_lesson_and_cost_nothing(family, security_context, lessons_on):
+    child, client = family
+    adapter = stand_ins()
+    all_right = upload(security_context, child, [('Area of a 2 by 4 rectangle =', '8', 'correct', SKILL)])
+    # Settled from what is stored: nothing is queued, so the page never says a lesson is coming.
+    assert ask(client, all_right).json() == {'queued': False, 'state': 'none'}
+    assert adapter.calls == [] and suggestion(client, all_right) == {'enabled': True, 'state': 'none', 'reason': None, 'lesson': None, 'canRequest': False}
+    # A reading page is not taught yet.
+    reading = upload(security_context, child, [('Which word has a long vowel?', 'cat', 'incorrect', 'RF.1.2-1')])
+    ask(client, reading)
+    assert adapter.calls == [] and suggestion(client, reading)['state'] == 'none'
+    # An upload that is still being read cannot be asked about yet.
+    pending = upload(security_context, child, state='processing')
+    assert suggestion(client, pending) == {'enabled': True, 'state': 'none', 'reason': 'analysis_pending', 'lesson': None, 'canRequest': False}
+    assert ask(client, pending).json() == {'queued': False, 'state': 'none'}
+    with security_context.db.transaction() as conn:
+        outcomes = [json.loads(row['outcome_json'])['code'] for row in conn.execute('SELECT outcome_json FROM lesson_jobs ORDER BY created_at')]
+        assert outcomes == ['nothing_to_teach', 'nothing_to_teach'] and conn.execute('SELECT COUNT(*) FROM lessons').fetchone()[0] == 0
+
+
+def test_a_kit_request_is_kept_and_a_turned_down_lesson_is_not_tried_again(family, security_context, lessons_on, clock):
+    child, client = family
+    first = upload(security_context, child)
+    stand_ins(FakeAdapter([{'kit_request': {'kind': 'new piece', 'piece': 'geoboard', 'need': 'stretch a band'}}]))
+    ask(client, first)
+    assert suggestion(client, first) == {'enabled': True, 'state': 'none', 'reason': None, 'lesson': None, 'canRequest': False}
+    second = upload(security_context, child)
+    bad = script(facts=['2 + 2 = 5'])
+    stand_ins(FakeAdapter([bad] * 4))
+    ask(client, second)
+    clock.advance(3600)
+    assert suggestion(client, second)['canRequest'] is False and ask(client, second).json() == {'queued': False, 'state': 'none'}
+    with security_context.db.transaction() as conn:
+        request = conn.execute('SELECT * FROM lesson_kit_requests').fetchone()
+        assert request['subskill_id'] == SKILL and json.loads(request['request_json'])['piece'] == 'geoboard'
+        job = conn.execute('SELECT * FROM lesson_jobs WHERE upload_id=?', (second,)).fetchone()
+        outcome = json.loads(job['outcome_json'])
+        assert job['status'] == 'failed' and outcome['code'] == 'not_verified' and outcome['history'][-1]['stage'] == 'checks'
+
+
+def test_a_build_the_provider_dropped_is_tried_again_later_but_not_forever(family, security_context, lessons_on, clock):
+    child, client = family
+    upload_id = upload(security_context, child)
+
+    class Down(FakeAdapter):
+        async def key(self, problems):
+            self.calls.append('key')
+            raise ExtractionError('provider_unavailable', 'no', 503)
+
+    stand_ins(Down())
+    ask(client, upload_id)
+    assert suggestion(client, upload_id) == {'enabled': True, 'state': 'none', 'reason': None, 'lesson': None, 'canRequest': False}   # not straight away
+    clock.advance(library.RETRY_SECONDS + 1)
+    assert suggestion(client, upload_id)['canRequest'] is True
+    ask(client, upload_id)
+    clock.advance(library.RETRY_SECONDS + 1)
+    ask(client, upload_id)
+    clock.advance(library.RETRY_SECONDS + 1)
+    assert suggestion(client, upload_id)['canRequest'] is False and ask(client, upload_id).json() == {'queued': False, 'state': 'none'}
+    with security_context.db.transaction() as conn:
+        assert conn.execute('SELECT attempts FROM lesson_jobs').fetchone()[0] == library.MAX_ATTEMPTS
+    # The robot being unavailable, or the voice, is the same kind of failure.
+    other = upload(security_context, child)
+
+    def no_robot(lesson, bundle, shots_dir=None):
+        raise RobotUnavailable('no browser here')
+
+    stand_ins(robot=no_robot)
+    ask(client, other)
+    with security_context.db.transaction() as conn:
+        assert json.loads(conn.execute('SELECT outcome_json FROM lesson_jobs WHERE upload_id=?', (other,)).fetchone()[0])['code'] == 'robot_unavailable'
+
+
+def test_a_family_gets_a_few_lesson_builds_a_day(family, security_context, lessons_on, monkeypatch, clock):
+    child, client = family
+    monkeypatch.setenv('SIDEKICK_LESSON_BUILDS_PER_DAY', '2')
+    stand_ins(FakeAdapter([script(), script(), script()]))
+    uploads = [upload(security_context, child) for _ in range(3)]
+    free = upload(security_context, child, [('Area of a 2 by 4 rectangle =', '8', 'correct', SKILL)])
+    assert ask(client, free).json() == {'queued': False, 'state': 'none'}   # nothing to teach: it costs nothing and is not counted
+    assert ask(client, uploads[0]).json()['queued'] and ask(client, uploads[1]).json()['queued']
+    assert suggestion(client, uploads[2])['canRequest'] is False and ask(client, uploads[2]).json() == {'queued': False, 'state': 'none'}
+    clock.advance(service.DAY + 1)
+    assert ask(client, uploads[2]).json() == {'queued': True, 'state': 'building'}
+
+
+def test_a_build_left_running_by_a_dead_server_is_picked_up_again(family, security_context, lessons_on, clock):
+    child, client = family
+    upload_id = upload(security_context, child)
+    with security_context.db.transaction() as conn:
+        library.enqueue(conn, child['id'], upload_id, clock.now())
+        assert library.claim_next(conn, clock.now())['upload_id'] == upload_id
+    assert suggestion(client, upload_id) == {'enabled': True, 'state': 'building', 'reason': None, 'lesson': None, 'canRequest': False}
+    clock.advance(library.JOB_LEASE_SECONDS + 1)
+    assert suggestion(client, upload_id) == {'enabled': True, 'state': 'building', 'reason': None, 'lesson': None, 'canRequest': True}
+    stand_ins()
+    assert ask(client, upload_id).json() == {'queued': False, 'state': 'building'}
+    assert suggestion(client, upload_id)['state'] == 'ready'
+
+
+def test_drain_runs_one_build_at_a_time_and_a_deleted_upload_leaves_nothing(family, security_context, lessons_on, clock):
+    child, _ = family
+    upload_id = upload(security_context, child)
+    with security_context.db.transaction() as conn:
+        library.enqueue(conn, child['id'], upload_id, clock.now())
+
+    class Deleting(FakeAdapter):
+        async def write(self, brief, kit_md):
+            with security_context.db.transaction() as conn:
+                conn.execute('DELETE FROM homework_uploads WHERE id=?', (upload_id,))
+            return await super().write(brief, kit_md)
+
+    assert run(jobs.drain(security_context.db, clock, Deleting(), ToneVoice(), FakeRobot())) == 1
+    assert run(jobs.drain(security_context.db, clock, FakeAdapter(), ToneVoice(), FakeRobot())) == 0
+    with security_context.db.transaction() as conn:
+        assert conn.execute('SELECT COUNT(*) FROM lessons').fetchone()[0] == 0 and conn.execute('SELECT COUNT(*) FROM lesson_audio').fetchone()[0] == 0
