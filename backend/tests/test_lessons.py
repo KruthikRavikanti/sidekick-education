@@ -425,6 +425,14 @@ def test_build_never_teaches_from_an_unsure_miss():
     # "15 squares" is the right number with a word after it.
     result, adapter = make(page(item('4', 'Area of a 5 by 3 rectangle =', '15 squares', 'not right')))
     assert result.outcome == 'nothing_to_teach' and adapter.calls == ['key']
+    # Rounding cannot be written as arithmetic. Code works it out from the problem itself, and the key has to agree.
+    assert [intake.rounding_answer(text) for text in ('Round 347 to the nearest hundred.', '2. Round 3.46 to the nearest tenth', 'Round 650 to the nearest hundred =',
+            'Round 347 to the nearest hundred, then add 5.', '347 + 100 =')] == ['300', '3.5', '700', None, None]
+    rounding = page(item('2', 'Round 347 to the nearest hundred.', '400', 'not right', skill='3.NBT.A.1-1'))
+    result, adapter = make(copy.deepcopy(rounding), adapter=FakeAdapter(answer='300', check='347 ≈ 300'))
+    assert result.ok and result.brief['item']['answer'] == '300' and result.brief['item']['key'].startswith('worked again by code') and result.brief['slip']['confirmed_by_code']
+    result, adapter = make(copy.deepcopy(rounding), adapter=FakeAdapter(answer='350', check=''))
+    assert result.outcome == 'nothing_to_teach' and adapter.calls == ['key']
     # "16 squares" is compared, and shown, as the number.
     result, adapter = make(page(item('4', 'Area of a 5 by 3 rectangle =', '16 squares', 'not right')))
     assert result.ok and result.lesson['source']['kid_answer'] == '16'
@@ -491,22 +499,48 @@ def test_build_drops_a_lesson_whose_voice_says_other_words():
     assert stopped.value.result.model_calls == 3 and stopped.value.result.history[-1] == {'stage': 'voice', 'problems': ['voice_unavailable: speech http 400 invalid_value voice']}
 
 
-def test_smoke_run_builds_from_a_made_up_page_and_never_raises():
+def test_smoke_pages_are_made_up_teachable_and_never_raise(capsys):
+    # Every made-up page has exactly one answer to teach from, on a skill in the skill map, with pieces to suggest.
+    rows = intake.skill_rows()
+    for name, made_up in smoke.PAGES.items():
+        asked = [entry for entry in made_up['items'] if entry['ask']]
+        assert len(asked) == 1 and made_up['private'] == [] and all(entry['subskill_id'] in rows for entry in made_up['items']), name
+
     class Adapter(FakeAdapter):
         async def key(self, problems):
             self.calls.append('key')
-            return LessonKey(items=[KeyItem(id=problem['id'], answer='28', check='47 - 19 = 28', slip='') for problem in problems])
+            return LessonKey(items=[KeyItem(id=problem['id'], answer='15', check='5 × 3 = 15', slip='') for problem in problems])
 
-    regroup = SHIPPED.get('regroup-tens') or next((s for s in SHIPPED.values() if s['source'].get('answer') == '28'), None)
-    if regroup:
-        result = run(smoke.run(adapter=Adapter([copy.deepcopy(regroup)]), voice=voice.SilentVoice(), robot=FakeRobot()))
-        assert result['status'] == 'built' and result['modelCalls'] == 3 and result['seconds'] >= 0
+    result = run(smoke.run(adapter=Adapter(), voice=voice.SilentVoice(), robot=FakeRobot(), page='area'))
+    assert result['status'] == 'built' and result['page'] == 'area' and result['modelCalls'] == 3 and 'grid' in result['pieces']
 
     class Down(FakeAdapter):
         async def key(self, problems):
             raise ExtractionError('provider_unavailable', 'no', 503)
 
     assert run(smoke.run(adapter=Down(), voice=voice.SilentVoice(), robot=FakeRobot()))['code'] == 'provider_unavailable'
+
+
+def test_smoke_at_start_logs_each_page_and_can_show_the_script(monkeypatch, capsys):
+    import base64
+    import zlib
+
+    async def one(page='subtraction', keep=None, **_):
+        if keep is not None and page == 'area':
+            keep['lesson'] = checked()
+        return {'page': page, 'status': 'built' if page == 'area' else 'failed', **({} if page == 'area' else {'code': 'not_verified'})}
+
+    monkeypatch.setattr(smoke, 'run', one)
+    monkeypatch.setattr(smoke, 'PAGES', {'area': smoke.PAGES['area'], 'rounding': smoke.PAGES['rounding']})
+    summary = run(smoke.run_and_log('all:show'))
+    assert summary['built'] == 1 and summary['of'] == 2 and summary['pages'] == {'area': 'built', 'rounding': 'not_verified'}
+    assert service.health.__module__ and service._smoke['status'] == 'done'
+    lines = capsys.readouterr().out.splitlines()
+    assert sum(line.startswith('lesson smoke {') for line in lines) == 2 and lines[-1].startswith('lesson smoke-done {')
+    parts = [line.split(' ', 4) for line in lines if line.startswith('lesson smoke-script area ')]
+    packed = ''.join(part[4] for part in parts)
+    assert json.loads(zlib.decompress(base64.b64decode(packed)))['title'] == AREA['title'] and parts[0][3] == f'1/{len(parts)}'
+    service.set_smoke({'status': 'not_run'})
 
 
 # ------------------------------------------------------------------ findings from a stored upload

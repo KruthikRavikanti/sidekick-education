@@ -1,8 +1,9 @@
 """A whole lesson build on a made-up page, with the real model, robot and voice, saving nothing.
 
 This is how the people running Sidekick check that lessons work where the app is deployed, without using
-any family's homework: `python -m backend.lessons smoke`, or set SIDEKICK_LESSONS_SMOKE=1 and the server runs
-it once when it starts. The result is one log line and is shown at /api/lessons/health.
+any family's homework: `python -m backend.lessons smoke`, or set SIDEKICK_LESSONS_SMOKE and the server runs
+it once when it starts ("true" for one page, "all" for every made-up page). The result is a log line for
+each page and is shown at /api/lessons/health.
 """
 import copy
 import time
@@ -14,24 +15,42 @@ from .config import LessonSettings
 from .frame import pieces_used
 
 
-def _item(n, problem, kid_answer, skill, marked):
+def _item(n, problem, kid_answer, skill, marked, directions='Show your work.'):
     ask = marked == 'not right'
-    return {'n': n, 'ref': f'smoke-{n}', 'problem': problem, 'choices': [], 'context': ['Subtract. Show your work.'], 'kid_answer': kid_answer, 'kid_work': '',
+    return {'n': n, 'ref': f'smoke-{n}', 'problem': problem, 'choices': [], 'context': [directions], 'kid_answer': kid_answer, 'kid_work': '',
             'answer': '', 'check': '', 'slip': '', 'subskill_id': skill, 'marked': marked, 'confidence': 'clear', 'unsure': '', 'ask': ask, 'hold': not ask}
 
 
-# Nobody's homework: a made-up subtraction page with one answer that took the smaller digit from the larger.
-PAGE = {'kid': {'grade': '2'}, 'page': {'title': 'Subtraction practice', 'subject': 'Math'}, 'private': [], 'items': [
-    _item('1', '58 - 23 =', '35', '2.NBT.B.5-2', 'right'),
-    _item('2', '47 - 19 =', '32', '2.NBT.B.5-2', 'not right'),
-    _item('3', '64 - 31 =', '33', '2.NBT.B.5-2', 'right'),
-]}
+def _page(grade, title, *items):
+    return {'kid': {'grade': grade}, 'page': {'title': title, 'subject': 'Math'}, 'private': [], 'items': list(items)}
 
 
-async def run(settings=None, adapter=None, voice=None, robot=None):
-    """Returns a small summary dict. Never raises."""
+# Nobody's homework: made-up pages, each with one answer that shows a slip children really make.
+PAGES = {
+    'subtraction': _page('2', 'Subtraction practice',
+                         _item('1', '58 - 23 =', '35', '2.NBT.B.5-2', 'right'), _item('2', '47 - 19 =', '32', '2.NBT.B.5-2', 'not right'), _item('3', '64 - 31 =', '33', '2.NBT.B.5-2', 'right')),
+    'area': _page('3', 'Area practice',
+                  _item('3', 'Area of a 2 by 4 rectangle =', '8', '3.MD.C.7-1', 'right', 'Find the area.'), _item('4', 'Area of a 5 by 3 rectangle =', '16', '3.MD.C.7-1', 'not right', 'Find the area.')),
+    'rounding': _page('3', 'Rounding',
+                      _item('1', 'Round 682 to the nearest hundred.', '700', '3.NBT.A.1-1', 'right'), _item('2', 'Round 347 to the nearest hundred.', '400', '3.NBT.A.1-1', 'not right')),
+    'fractions': _page('5', 'Adding fractions',
+                       _item('5', '1/4 + 2/4 =', '3/4', '5.NF.A.1-2', 'right', 'Add.'), _item('6', '1/2 + 1/3 =', '2/5', '5.NF.A.1-2', 'not right', 'Add.')),
+    'decimals': _page('5', 'Decimals times ten',
+                      _item('3', '5 × 10 =', '50', '5.NBT.A.2-2', 'right', 'Multiply.'), _item('4', '3.6 × 10 =', '3.60', '5.NBT.A.2-2', 'not right', 'Multiply.')),
+    'order': _page('6', 'Order of operations',
+                   _item('1', '(3 + 4) × 2 =', '14', '6.EE.A.2-4', 'right', 'Find the value.'), _item('2', '3 + 4 × 2 =', '14', '6.EE.A.2-4', 'not right', 'Find the value.')),
+    'percent': _page('6', 'Percent of a number',
+                     _item('1', 'What is 50% of 80?', '40', '6.RP.A.3-4', 'right'), _item('2', 'What is 25% of 80?', '2000', '6.RP.A.3-4', 'not right')),
+    'rates': _page('6', 'Ratio word problems',
+                   _item('1', 'A 2-month gym membership costs $125. At the same rate, how much do 8 months cost?', '7.8', '6.RP.A.3-1', 'not right', 'Solve.')),
+}
+PAGE = PAGES['subtraction']
+
+
+async def run(settings=None, adapter=None, voice=None, robot=None, page='subtraction', keep=None):
+    """Build one made-up page. Returns a small summary dict. Never raises. `keep`, a dict, is given the built lesson."""
     settings = settings or LessonSettings.from_env()
-    started, out = time.time(), {'status': 'failed'}
+    started, out = time.time(), {'page': page, 'status': 'failed'}
     try:
         if adapter is None:
             from .writer import ModelLessonAdapter
@@ -40,8 +59,10 @@ async def run(settings=None, adapter=None, voice=None, robot=None):
             from .voice import make_voice
             voice = make_voice(settings)
         kwargs = {'robot': robot} if robot else {}
-        result = await build_lesson(copy.deepcopy(PAGE), adapter, voice, review=settings.review, lesson_id='smoke', **kwargs)
-        out = {'status': result.outcome, 'modelCalls': result.model_calls, 'robotRuns': result.robot_runs, 'voice': result.voice, 'model': str(getattr(adapter, 'model', ''))[:60],
+        result = await build_lesson(copy.deepcopy(PAGES[page]), adapter, voice, review=settings.review, lesson_id=f'smoke-{page}', **kwargs)
+        if keep is not None and result.lesson:
+            keep['lesson'] = result.lesson
+        out = {'page': page, 'status': result.outcome, 'modelCalls': result.model_calls, 'robotRuns': result.robot_runs, 'voice': result.voice, 'model': str(getattr(adapter, 'model', ''))[:60],
                'clips': len(result.audio), 'audioKb': round(sum(len(data) for data in result.audio.values()) / 1024),
                'spokenSeconds': round(sum(clip.get('d', 0) for clip in (result.lesson or {}).get('clips', {}).values())),
                'pieces': pieces_used(result.lesson or {})[:8],
@@ -63,11 +84,33 @@ async def run(settings=None, adapter=None, voice=None, robot=None):
     return out
 
 
-async def run_and_log():
+async def run_and_log(option='true'):
+    """The check the server runs at start when SIDEKICK_LESSONS_SMOKE is set.
+
+    "true" builds one made-up page. "all" builds every made-up page, one after another. Adding ":show" (as in
+    "all:show") also writes each built lesson's script to the log, packed, so it can be played back elsewhere.
+    Every line is about a made-up page; nothing here touches a family's work.
+    """
+    import base64
     import json
+    import zlib
     from . import service
-    service.set_smoke({'status': 'running'})
-    result = await run()
-    service.set_smoke(result)
-    print('lesson smoke ' + json.dumps(result, ensure_ascii=False, separators=(',', ':')), flush=True)
-    return result
+    choice, _, extra = str(option).strip().casefold().partition(':')
+    names = list(PAGES) if choice == 'all' else [choice] if choice in PAGES else ['subtraction']
+    started, done = time.time(), {}
+    service.set_smoke({'status': 'running', 'pages': {}})
+    for name in names:
+        keep = {}
+        result = await run(page=name, keep=keep)
+        done[name] = result['status'] if result['status'] != 'failed' else result.get('code', 'failed')
+        service.set_smoke({'status': 'running', 'pages': dict(done)})
+        print('lesson smoke ' + json.dumps(result, ensure_ascii=False, separators=(',', ':')), flush=True)
+        if extra == 'show' and keep.get('lesson'):
+            packed = base64.b64encode(zlib.compress(json.dumps(keep['lesson'], ensure_ascii=False, separators=(',', ':')).encode('utf-8'), 9)).decode('ascii')
+            parts = [packed[at:at + 3000] for at in range(0, len(packed), 3000)]
+            for index, part in enumerate(parts, 1):
+                print(f'lesson smoke-script {name} {index}/{len(parts)} {part}', flush=True)
+    summary = {'status': 'done', 'built': sum(1 for state in done.values() if state == 'built'), 'of': len(done), 'pages': done, 'seconds': round(time.time() - started)}
+    service.set_smoke(summary)
+    print('lesson smoke-done ' + json.dumps(summary, separators=(',', ':')), flush=True)
+    return summary

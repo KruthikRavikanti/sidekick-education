@@ -226,7 +226,8 @@ A Railway project can run the same images without Caddy: Railway terminates TLS.
   the same `VISION_API_KEY` for the writer, the voice (`gpt-4o-mini-tts`) and the listen-back (`gpt-transcribe`), and
   the robot's browser, one at a time with game builds. To check them after a deploy without any family's homework, set
   `SIDEKICK_LESSONS_SMOKE=true`, wait for the `lesson smoke {...}` line in the deploy log (`"status":"built"` is a
-  pass), then set it back to `false`: it spends model calls on every start.
+  pass), then set it back to `false`: it spends model calls on every start. `all` builds eight made-up pages across
+  grades (about ten minutes and about a dollar of model use) and ends with a `lesson smoke-done` line.
 - Use the staging template's values with the Railway web domain in `APP_PUBLIC_URL`,
   `FRONTEND_ORIGIN`, `TRUSTED_ORIGINS` and `GOOGLE_REDIRECT_URI`. Keep
   `SIDEKICK_GAMES_REQUIRE_APPROVAL=true` and use synthetic family data only.
