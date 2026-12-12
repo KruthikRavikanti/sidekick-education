@@ -1,0 +1,18 @@
+KIT.piece('pointing', {
+  spec: { what: 'The four pointing words in a two-by-two chart: this and these for things close by, that and those for things far away. A small picture shows where the thing is and how many there are, and the piece picks the word and builds a sentence with is or are.', use: 'Using this, that, these and those, determiners, matching a pointing word to near or far and to one or many.', params: { near: 'true for close by, false for far away', many: 'true for more than one', thing: 'the word for one, like book', things: 'the word for more than one, like books' }, ops: { set: 'near, many: change where it is and how many', word: 'show: light the word that fits and write the sentence', ask: 'show: leave the word as a blank' }, slots: 'word', knobs: 'near or far, one or many; the value is the pointing word', taps: 'cells (0 this, 1 these, 2 that, 3 those)', parts: 'this, these, that, those, line', sample: { params: { near: true, many: false, thing: 'book', things: 'books' }, ops: [{ op: 'word' }, { op: 'set', near: false, many: true }] }, group: 'Sentences and reading', version: 1 },
+  pick(s) { return s.near ? (s.many ? 'these' : 'this') : (s.many ? 'those' : 'that'); },
+  init(p) { return { near: p.near !== false, many: !!p.many, th: String(p.thing || 'book'), ths: String(p.things || (p.thing ? p.thing + 's' : 'books')), wd: false, ask: false, got: null, x: {} }; },
+  width() { return 620; },
+  draw(s) { const P = this, W = ['this', 'these', 'that', 'those'], me = P.pick(s); let h = ICOAT('person', 18, 96, 64) + `<text x="50" y="180" class="kt s" text-anchor="middle">me</text>`;
+    const n = s.many ? 3 : 1, bx = s.near ? 92 : 150; rng(n).forEach((i) => { h += `<g data-k="thing${i}">${ICOAT('book', bx + i * 30, s.near ? 118 : 60, 34)}</g>`; }); h += LN(84, 128, s.near ? 92 : 150, s.near ? 132 : 84, C.sun, 2, 'stroke-dasharray="5 5"');
+    h += TX(410, 24, 'one', 'sun') + TX(540, 24, 'more than one', 'sun') + `<text x="340" y="72" class="kt s r lm">close by</text><text x="340" y="132" class="kt s r lm">far away</text>`;
+    W.forEach((w, i) => { const x = 350 + (i % 2) * 130, y = 38 + Math.floor(i / 2) * 60, lit = s.wd && w === me; h += `<g data-part="${w}" data-tap="cells:${i}" data-k="${w}"><rect x="${x}" y="${y}" width="120" height="50" rx="12" fill="${lit ? C.sun : C.soft}" ${s.x[i] ? `stroke="${C.orange}" stroke-width="4"` : ''}/>${TX(x + 60, y + 34, w, 'b' + (lit ? ' dk' : ''))}</g>`; });
+    const noun = s.many ? s.ths : s.th, be = s.many ? 'are' : 'is';
+    if (s.ask && s.got === null) h += `<g data-slot="word"><rect x="150" y="186" width="110" height="46" rx="12" fill="none" stroke="${C.sun}" stroke-width="3" stroke-dasharray="8 6"/>${TX(205, 219, '?', 'b sun')}<text x="272" y="219" class="kt b l">${esc(noun)} ${be} mine.</text></g>`;
+    else if (s.wd || s.got !== null) h += `<g data-part="line" data-k="line${me}">${TX(310, 219, CAP(s.got !== null ? String(s.got) : me) + ' ' + noun + ' ' + be + ' mine.', 'b')}</g>`;
+    return SVG(620, 240, h); },
+  ops: { set(s, a) { if (a.near !== undefined) s.near = !!a.near; if (a.many !== undefined) s.many = !!a.many; s.got = null; }, word(s, a) { s.wd = a.show !== false; if (s.wd) { s.ask = false; s.got = null; } }, ask(s, a) { s.ask = a.show !== false; s.got = null; if (s.ask) s.wd = false; } },
+  fill(s, slot, v) { need(slot === 'word' && s.ask, 'pointing.fill: no blank is showing'); s.got = v; },
+  knobs(s) { return [{ t: 'Near or far', f() { s.near = !s.near; } }, { t: 'One or many', f() { s.many = !s.many; } }]; }, value(s) { return PIECES.pointing.pick(s); },
+  tap(s, g, i) { const was = s.x[i]; s.x = {}; if (!was) s.x[i] = true; }, picked: PICK.picked
+});

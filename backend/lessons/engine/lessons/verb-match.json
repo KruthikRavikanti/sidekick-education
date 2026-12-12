@@ -1,0 +1,384 @@
+{
+ "id": "verb-match",
+ "order": 5,
+ "tag": "WRITING · ACTION WORDS",
+ "title": "Sentence 2, together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "kid": {
+  "name": "Noah"
+ },
+ "skill": {
+  "id": "L.1.1-3",
+  "name": "Match singular and plural nouns with verbs (he hops, we hop)",
+  "slip": "Writes 'they runs'"
+ },
+ "source": {
+  "label": "Sentence 2 from your writing page",
+  "title": "Writing practice · Noah",
+  "problem": "2.  They ___ to the park.",
+  "kid_answer": "runs",
+  "answer": "run"
+ },
+ "facts": [],
+ "trick": "They or we? No s on the action word.",
+ "end": "They run to the park. You fixed it!",
+ "next": "Play Sentence Train",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Hi Noah! Let's look at sentence two from your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here is the sentence you wrote.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "left",
+         "text": "They runs to the park.",
+         "wide": 320
+        }
+       ]
+      },
+      "Let's read it together and listen closely."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "They runs to the park.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "runs",
+         "style": "hl",
+         "when": 0.2
+        }
+       ]
+      },
+      "How does that sound to you?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How does it sound?",
+      "options": [
+       {
+        "id": "ok",
+        "t": "Sounds fine"
+       },
+       {
+        "id": "odd",
+        "t": "Sounds a bit off"
+       }
+      ],
+      "right": "odd",
+      "hint": "Say it out loud. They runs. Would you say it that way to a friend?",
+      "reply": {
+       "ok": "It's a tricky one to hear. Let's look at a picture and find out.",
+       "odd": "Good ear! Let's find out what makes it sound that way."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "put",
+       "id": "c",
+       "piece": "counters",
+       "at": "right",
+       "groups": [
+        {
+         "n": 1,
+         "label": "She runs"
+        },
+        {
+         "n": 3,
+         "label": "They run",
+         "color": "sun"
+        }
+       ],
+       "count": false
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "When it's just one person, the action word gets an s. She runs.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "c",
+         "part": "g0",
+         "style": "glow",
+         "when": 0.15
+        }
+       ]
+      },
+      {
+       "t": "When it's more than one, the s goes away. They run.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "c",
+         "part": "g0",
+         "style": "off",
+         "when": 0.1
+        },
+        {
+         "op": "mark",
+         "id": "c",
+         "part": "g1",
+         "style": "glow",
+         "when": 0.15
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    },
+    {
+     "do": [
+      {
+       "op": "mark",
+       "id": "c",
+       "part": "g1",
+       "style": "off"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "bn",
+       "piece": "bins",
+       "at": "right",
+       "bins": [
+        "Just one",
+        "More than one"
+       ],
+       "cards": [
+        "He jumps",
+        "We jump",
+        "The cat sits",
+        "The cats sit"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Put each card in the box where it belongs."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Where does this one go?",
+      "on": "bn",
+      "right": {
+       "He jumps": 0,
+       "We jump": 1,
+       "The cat sits": 0,
+       "The cats sit": 1
+      },
+      "hint": "Look at the action word. Does it end with an s?",
+      "not_yet": "Not quite yet. Check the action word. If it ends with an s, it's just one.",
+      "after": [
+       "You sorted them all!",
+       "Every card in the just one box has an s on the action word."
+      ]
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "With they or we, there's no s on the action word!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "bn"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to your sentence.",
+      "They is more than one. So which action word fits?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "They ___ to the park.",
+      "options": [
+       {
+        "id": "runs",
+        "t": "runs"
+       },
+       {
+        "id": "run",
+        "t": "run"
+       }
+      ],
+      "right": "run",
+      "must": true,
+      "hint": "They means more than one. Does the action word keep its s?",
+      "not_yet": "Not quite yet. They is more than one, so the s goes away.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "t"
+       },
+       {
+        "op": "put",
+        "id": "t2",
+        "piece": "text",
+        "at": "left",
+        "text": "They run to the park.",
+        "wide": 320
+       },
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "run",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "They run to the park. That sounds just right!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       },
+       "You fixed sentence two all by yourself."
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Want to play Sentence Train now?"
+    }
+   ]
+  }
+ ]
+}

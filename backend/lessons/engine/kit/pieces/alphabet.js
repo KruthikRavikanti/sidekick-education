@@ -1,0 +1,12 @@
+KIT.piece('alphabet', {
+  spec: { what: 'The alphabet in order, with letters that can light up.', use: 'Letter names and order, vowels and consonants, capital and small letters, alphabetical order, the letter before and after.', params: { upper: 'true shows capitals, "both" shows Aa', rows: '1, 2 or 3 rows (default 2)' }, ops: { color: 'letters: a string or list of letters; style sun | orange | lime | dim | none', vowels: 'show: colour a, e, i, o, u', clear: '' }, taps: 'letters (in a tap turn use "value" for the right letters)', parts: 'l<letter>', sample: { params: {}, ops: [{ op: 'vowels' }, { op: 'color', letters: 'cat', style: 'orange' }, { op: 'clear' }, { op: 'color', letters: ['m', 'n', 'o'] }] }, group: 'Words and sounds', version: 1 },
+  css: `.ab{display:grid;gap:4px}.abl{width:42px;height:46px;border-radius:9px;background:var(--forest2);color:var(--sand);font:600 24px Fredoka,sans-serif;padding:0;display:grid;place-items:center}.abl.wide{width:56px;font-size:20px}.abl.sun{background:var(--sun);color:var(--forest)}.abl.orange{background:var(--orange);color:var(--forest)}.abl.lime{background:var(--lime);color:var(--forest)}.abl.dim{opacity:.3}`,
+  ABC: 'abcdefghijklmnopqrstuvwxyz',
+  init(p) { return { upper: p.upper || false, rows: lim(p.rows || 2, 1, 3), st: {}, x: {} }; },
+  width(s) { return Math.ceil(26 / s.rows) * (s.upper === 'both' ? 60 : 46); },
+  draw(s) { return `<div class="ab" style="grid-template-columns:repeat(${Math.ceil(26 / s.rows)},auto)">` + this.ABC.split('').map((c, i) => `<button class="abl${s.upper === 'both' ? ' wide' : ''} ${s.st[c] || ''}${s.x[c] ? ' kpick' : ''}" data-k="l${c}" data-part="l${c}" data-tap="letters:${i}">${s.upper === 'both' ? c.toUpperCase() + c : s.upper ? c.toUpperCase() : c}</button>`).join('') + '</div>'; },
+  ops: { color(s, a) { (Array.isArray(a.letters) ? a.letters : String(a.letters || '').split('')).forEach((c) => { c = String(c).toLowerCase(); need(PIECES.alphabet.ABC.indexOf(c) >= 0, 'alphabet.color: "' + c + '" is not a letter'); if (a.style === 'none') delete s.st[c]; else s.st[c] = a.style || 'sun'; }); }, vowels(s, a) { 'aeiou'.split('').forEach((c) => { if (a.show === false) delete s.st[c]; else s.st[c] = 'sun'; }); }, clear(s) { s.st = {}; s.x = {}; } },
+  tap(s, g, i) { const c = this.ABC[i]; s.x[c] = !s.x[c]; },
+  picked(s) { return Object.keys(s.x).filter((c) => s.x[c]).map((c) => this.ABC.indexOf(c)); },
+  indexOf(s, v) { return this.ABC.indexOf(String(v).toLowerCase()); }
+});

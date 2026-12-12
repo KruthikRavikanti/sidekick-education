@@ -63,6 +63,12 @@ def validate(values, environment, allow_unconfigured=False):
         errors.append('BACKEND_IMAGE_TARGET must be runtime or robot.')
     if values.get('SIDEKICK_GAMES_AUTOGENERATE', 'false') == 'true' and values.get('BACKEND_IMAGE_TARGET') != 'robot':
         errors.append('Automatic game generation requires BACKEND_IMAGE_TARGET=robot.')
+    if values.get('SIDEKICK_LESSONS_AUTOBUILD', 'false') == 'true' and values.get('BACKEND_IMAGE_TARGET') != 'robot':
+        errors.append('Building guided lessons requires BACKEND_IMAGE_TARGET=robot.')
+    if values.get('SIDEKICK_LESSONS_ENABLED', 'false') == 'true' and values.get('SIDEKICK_LESSONS_REVIEW', 'true') != 'true':
+        errors.append('SIDEKICK_LESSONS_REVIEW must stay true while lessons are shown to families.')
+    if values.get('SIDEKICK_LESSONS_SMOKE', 'false') == 'true':
+        errors.append('SIDEKICK_LESSONS_SMOKE spends model calls on every start. Switch it off once the check has run.')
     if values.get('SMTP_SECURITY') not in {'starttls', 'ssl'}:
         errors.append('SMTP_SECURITY must use starttls or ssl.')
     if values.get('PASSWORD_SIGNUP_ENABLED') not in {'true', 'false'}:

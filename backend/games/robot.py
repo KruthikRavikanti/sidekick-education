@@ -4,6 +4,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import threading
 from pathlib import Path
 
 from .checks import static_issues
@@ -11,6 +12,8 @@ from .frame import ROOT, build_document, content_security_policy
 
 ROBOT_SCRIPT = ROOT / 'scripts' / 'game-robot.mjs'
 ROBOT_TIMEOUT_SECONDS = 240
+# One robot browser at a time in a process, games and lessons together: each one needs a few hundred megabytes.
+ONE_BROWSER = threading.Lock()
 
 
 class RobotUnavailable(RuntimeError):
@@ -47,7 +50,8 @@ def play(code, css='', *, seed=None, shots_dir=None, trials=30, timeout=ROBOT_TI
         env = {key: value for key, value in os.environ.items() if key in {'PATH', 'HOME', 'NODE_PATH', 'PLAYWRIGHT_BROWSERS_PATH', 'LANG', 'TMPDIR'}}
         env.setdefault('NODE_PATH', str(ROOT / 'node_modules'))
         try:
-            done = subprocess.run(command, cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=timeout)
+            with ONE_BROWSER:
+                done = subprocess.run(command, cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
             return _failed('robot_time_limit', f'The game did not finish a robot run in {timeout} seconds.')
     if done.returncode != 0:

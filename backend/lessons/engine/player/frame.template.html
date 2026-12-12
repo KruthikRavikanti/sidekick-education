@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- The page one Sidekick lesson plays in. Built by backend/lessons/frame.py: everything it needs is inside it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<style>
+/*FONTCSS*/
+/* Sidekick Color Blocks: flat panels in sun, orange, forest and lime on cream. Fredoka headings, Nunito body. */
+:root{--sun:#ffd45c;--orange:#f79256;--forest:#054a29;--forest2:#0b5c35;--lime:#b7ce63;--cream:#fff9f0;--sand:#f3ecdb;--tint:#fde3d3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--forest);font-family:Nunito,system-ui,sans-serif;font-weight:700}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+h1,h2,p{margin:0}
+.fk{font-family:Fredoka,Nunito,sans-serif;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 24px 26px;display:flex;flex-direction:column;gap:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/*PIECECSS*/
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <div class="topr">
+    <span class="chip none" id="chip"><span id="chiplab"></span><b><span id="chipq"></span> <i id="chipans"></i></b></span>
+    <button class="chip bookbtn" id="book" aria-expanded="false" aria-controls="bookpanel">Trick book <b id="bookn">0</b></button>
+  </div>
+  <div class="bookpanel" id="bookpanel" hidden><small>MY TRICKS</small><span class="fk" id="booktext">Your tricks will show up here.</span></div>
+</div>
+
+<div id="lessonview">
+<section class="board" id="board" aria-label="Lesson">
+  <div class="box" id="box">
+    <div class="scene" id="scene">
+      <div class="zone" id="zL"></div><div class="zone" id="zR"></div><div class="zone" id="zF"></div>
+      <div class="card" id="card"></div>
+      <div class="slip fk" id="slip" aria-hidden="true"><small id="sliplab"></small><span class="q"><span id="slipq"></span> <b id="slipans"></b></span></div>
+      <div class="sticker fk" id="sticker" aria-hidden="true"><small>TRICK</small><span id="sticktext"></span></div>
+    </div>
+  </div>
+  <div class="talk">
+    <div class="head" id="head">
+      <svg class="fo" viewBox="0 0 200 200" role="img" aria-label="Sidekick, the orange puzzle friend">
+        <circle cx="100" cy="36" r="26" fill="#f79256"/><circle cx="178" cy="120" r="20" fill="#f79256"/><rect x="18" y="46" width="160" height="142" rx="46" fill="#f79256"/>
+        <path d="M56 106q14-24 28 0M116 106q14-24 28 0" fill="none" stroke="#054a29" stroke-width="9" stroke-linecap="round"/>
+        <path id="moO" d="M70 126h60a30 20 0 0 1-60 0z" fill="#054a29" visibility="hidden"/><ellipse id="tgO" cx="100" cy="142" rx="13" ry="5" fill="#fde3d3" visibility="hidden"/>
+        <path id="smO" d="M76 132q24 22 48 0" fill="none" stroke="#054a29" stroke-width="9" stroke-linecap="round"/>
+      </svg>
+      <svg class="fl" viewBox="0 0 200 200" role="img" aria-label="The lime puzzle friend, who brings the tricks">
+        <circle cx="22" cy="120" r="20" fill="#b7ce63"/><circle cx="100" cy="36" r="26" fill="#b7ce63"/><rect x="22" y="46" width="160" height="142" rx="46" fill="#b7ce63"/>
+        <path d="M60 106q14-24 28 0M120 106q14-24 28 0" fill="none" stroke="#054a29" stroke-width="9" stroke-linecap="round"/>
+        <path id="moL" d="M74 126h60a30 20 0 0 1-60 0z" fill="#054a29" visibility="hidden"/><ellipse id="tgL" cx="104" cy="142" rx="13" ry="5" fill="#fff9f0" visibility="hidden"/>
+        <path id="smL" d="M78 132q26 26 52 0" fill="none" stroke="#054a29" stroke-width="9" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="cap fk" id="cap" aria-live="polite"></p>
+    <button class="again" id="again" aria-label="Say it again"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9a4 4 0 0 1 0 6"/></svg></button>
+  </div>
+  <div class="poster" id="poster">
+    <svg viewBox="0 0 200 200" width="140" height="140" aria-hidden="true">
+      <circle cx="100" cy="36" r="26" fill="#f79256"/><circle cx="178" cy="120" r="20" fill="#f79256"/><rect x="18" y="46" width="160" height="142" rx="46" fill="#f79256"/>
+      <path d="M56 106q14-24 28 0M116 106q14-24 28 0" fill="none" stroke="#054a29" stroke-width="9" stroke-linecap="round"/>
+      <path d="M70 126h60a30 30 0 0 1-60 0z" fill="#054a29"/><ellipse cx="100" cy="148" rx="14" ry="6" fill="#fde3d3"/>
+    </svg>
+    <h1 class="fk" id="ptitle">Lesson</h1>
+    <p id="psub"></p>
+    <button class="go" id="go"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg>Play lesson</button>
+  </div>
+</section>
+<div class="ctl">
+  <button class="pp" id="pp" aria-label="Play"></button>
+  <div class="segs" id="segs"></div>
+  <button class="tog" id="cc" aria-pressed="true">Words</button>
+  <button class="tog" id="slow" aria-pressed="false">Slower</button>
+</div>
+<p class="note"><span><span class="dot1"></span>The video stops here for the kid's turn.</span><span id="note2">The voices are computer-made.</span></p>
+</div>
+<p class="toast" id="toast" role="status" hidden></p>
+
+</div>
+<script nonce="__NONCE__">window.__SK_LESSON=/*FRAME*/null;</script>
+<script nonce="__NONCE__">
+/*PIECEJS*/
+</script>
+<script nonce="__NONCE__">
+/*PLAYERJS*/
+</script>
+</body>
+</html>

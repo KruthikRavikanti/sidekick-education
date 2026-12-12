@@ -1,0 +1,82 @@
+"""Background lesson builds. One at a time in a process, never while a child's request waits."""
+import asyncio
+import sqlite3
+
+from backend.provider import ExtractionError
+
+from . import findings, library
+from .build import RobotUnavailable, VoiceError, build_lesson
+from .config import LessonSettings
+from .robot import run_robot
+
+_drain_lock = asyncio.Lock()
+
+
+def log(event, **fields):
+    """One line for the server log. Ids, counts and reason codes only: never homework wording, a name or a prompt."""
+    print('lesson ' + event + ' ' + ' '.join(f'{key}={value}' for key, value in fields.items()), flush=True)
+
+
+async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settings=None):
+    """Run one claimed job to the end and record what happened. Returns (lesson id or None, outcome)."""
+    settings = settings or LessonSettings.from_env()
+    lesson_id, status, outcome, result = None, 'failed', {'code': 'processing_failed'}, None
+    try:
+        with db.transaction() as conn:
+            found = findings.page_findings(conn, job['kid_id'], job['upload_id'], settings.subjects)
+        if found is None:
+            status, outcome = 'none', {'code': 'upload_gone'}
+        else:
+            if adapter is None:
+                from .writer import ModelLessonAdapter
+                adapter = ModelLessonAdapter(settings)
+            if voice is None:
+                from .voice import make_voice
+                voice = make_voice(settings)
+            lesson_id = library.uid()
+            result = await build_lesson(found, adapter, voice, robot=robot or run_robot, review=settings.review, lesson_id=lesson_id)
+            outcome = {'code': result.outcome, 'modelCalls': result.model_calls, 'robotRuns': result.robot_runs}
+            if result.ok:
+                status = 'done'
+            elif result.outcome in {'nothing_to_teach', 'kit_request'}:
+                status, outcome['notes'] = 'none', [str(note)[:300] for note in result.notes][:12]
+            else:
+                outcome['history'] = result.history[-6:]
+    except ExtractionError as error:
+        # The provider code is safe to keep; provider bodies and prompts are never stored.
+        outcome = {'code': error.code}
+    except RobotUnavailable:
+        outcome = {'code': 'robot_unavailable'}
+    except VoiceError as error:
+        outcome = {'code': error.code}
+    except Exception as error:   # a build must never take the server down, and its text is never logged
+        outcome = {'code': 'processing_failed', 'kind': type(error).__name__}
+    try:
+        with db.transaction() as conn:
+            now = clock.now()
+            if status == 'done':
+                library.save_lesson(conn, now, job['kid_id'], job['upload_id'], result, lesson_id=lesson_id, model=getattr(adapter, 'model', '') or 'unknown')
+            elif result is not None and result.outcome == 'kit_request' and result.kit_request:
+                library.save_kit_request(conn, now, job['upload_id'], str((result.brief or {}).get('skill', {}).get('subskill_id') or ''), result.kit_request)
+            library.close_job(conn, job['id'], now, status, lesson_id=lesson_id if status == 'done' else None, outcome=outcome)
+    except sqlite3.IntegrityError:
+        # The upload (or the child) was deleted while the lesson was being built. There is nothing to keep.
+        status, outcome, lesson_id = 'none', {'code': 'upload_gone'}, None
+    log('build', job=job['id'][:8], status=status, code=outcome.get('code'), model_calls=outcome.get('modelCalls', 0), robot_runs=outcome.get('robotRuns', 0))
+    return (lesson_id if status == 'done' else None), outcome
+
+
+async def drain(db, clock, adapter=None, voice=None, robot=None, limit=10):
+    """Work through queued builds. Safe to call often: only one drain runs at a time."""
+    if _drain_lock.locked():
+        return 0
+    done = 0
+    async with _drain_lock:
+        while done < limit:
+            with db.transaction() as conn:
+                job = library.claim_next(conn, clock.now())
+            if not job:
+                break
+            await build_one(db, clock, job, adapter, voice, robot)
+            done += 1
+    return done

@@ -1,0 +1,13 @@
+{"piece": "revise", "cases": [
+ {"name": "cut two, swap one, add one", "params": {"before": "The dog ran really very fast down the street.", "after": "The dog sprinted down the empty street."}, "ops": [{"op": "count"}], "has": ["4 words cut, 2 words added", "9 words became 7"]},
+ {"name": "only the first sentence to start", "params": {"before": "The dog ran fast.", "after": "The dog sprinted."}, "has": ["The dog ran fast."], "lacks": ["sprinted", "after"]},
+ {"name": "the second comes in on request", "params": {"before": "The dog ran fast.", "after": "The dog sprinted."}, "ops": [{"op": "show", "what": "after"}], "has": ["The dog sprinted."], "lacks": ["cut"]},
+ {"name": "one word added", "params": {"before": "She opened the door.", "after": "She slowly opened the door."}, "ops": [{"op": "count"}], "has": ["0 words cut, 1 word added", "4 words became 5"]},
+ {"name": "one word cut", "params": {"before": "It was a very big house.", "after": "It was a big house."}, "ops": [{"op": "count"}], "has": ["1 word cut, 0 words added", "6 words became 5"]},
+ {"name": "capitals and punctuation do not count as changes", "params": {"before": "the cat sat", "after": "The cat sat."}, "ops": [{"op": "count"}], "has": ["nothing changed", "3 words became 3"]},
+ {"name": "every word changed", "params": {"before": "Go now", "after": "Leave immediately please"}, "ops": [{"op": "count"}], "has": ["2 words cut, 3 words added"]},
+ {"name": "a repeated word is matched in order", "params": {"before": "the the cat", "after": "the cat"}, "ops": [{"op": "count"}], "has": ["1 word cut, 0 words added"]},
+ {"name": "words with a less-than sign are drawn as words", "params": {"before": "x <b> y", "after": "x y"}, "ops": [{"op": "count"}], "has": ["x <b> y", "1 word cut"]},
+ {"name": "no second sentence", "params": {"before": "The dog ran."}, "refused": true},
+ {"name": "an unknown thing to show", "params": {"before": "a b", "after": "a c"}, "ops": [{"op": "show", "what": "everything"}], "refused": true}
+]}

@@ -1,0 +1,12 @@
+{"piece": "piecewise", "cases": [
+ {"name": "a point on the first part", "params": {"parts": [{"rule": "x + 4", "from": -6, "to": 0, "ends": "[)"}, {"rule": "x^2", "from": 0, "to": 3, "ends": "[]"}]}, "ops": [{"op": "find", "x": -2}], "has": ["at x = −2, y = 2", "y = x + 4 when −6 ≤ x < 0", "y = x² when 0 ≤ x ≤ 3"]},
+ {"name": "the shared end belongs to the part that includes it", "params": {"parts": [{"rule": "x + 4", "from": -6, "to": 0, "ends": "[)"}, {"rule": "x^2", "from": 0, "to": 3, "ends": "[]"}]}, "ops": [{"op": "find", "x": 0}], "has": ["at x = 0, y = 0"]},
+ {"name": "the other way round at the shared end", "params": {"parts": [{"rule": "x + 4", "from": -6, "to": 0, "ends": "[]"}, {"rule": "x^2", "from": 0, "to": 3, "ends": "(]"}]}, "ops": [{"op": "find", "x": 0}], "has": ["at x = 0, y = 4"]},
+ {"name": "a point on the second part", "params": {"parts": [{"rule": "x + 4", "from": -6, "to": 0, "ends": "[)"}, {"rule": "x^2", "from": 0, "to": 3, "ends": "[]"}]}, "ops": [{"op": "find", "x": 2}], "has": ["at x = 2, y = 4"]},
+ {"name": "outside every stretch", "params": {"parts": [{"rule": "x + 4", "from": -6, "to": 0, "ends": "[)"}, {"rule": "x^2", "from": 0, "to": 3, "ends": "[]"}]}, "ops": [{"op": "find", "x": 5}], "has": ["no value at x = 5"]},
+ {"name": "a hole where both ends are open", "params": {"parts": [{"rule": "2", "from": -4, "to": 1, "ends": "[)"}, {"rule": "5", "from": 1, "to": 4, "ends": "(]"}]}, "ops": [{"op": "find", "x": 1}], "has": ["no value at x = 1"]},
+ {"name": "three parts", "params": {"parts": [{"rule": "1", "from": -6, "to": -2, "ends": "[)"}, {"rule": "3", "from": -2, "to": 2, "ends": "[)"}, {"rule": "5", "from": 2, "to": 6, "ends": "[]"}]}, "ops": [{"op": "find", "x": 2}], "has": ["at x = 2, y = 5"]},
+ {"name": "two parts that both claim an end", "params": {"parts": [{"rule": "x", "from": -6, "to": 0, "ends": "[]"}, {"rule": "x^2", "from": 0, "to": 3, "ends": "[]"}]}, "refused": true},
+ {"name": "only one part", "params": {"parts": [{"rule": "x", "from": -6, "to": 0, "ends": "[]"}]}, "refused": true},
+ {"name": "tapping a rule", "params": {"parts": [{"rule": "x + 4", "from": -6, "to": 0, "ends": "[)"}, {"rule": "x^2", "from": 0, "to": 3, "ends": "[]"}]}, "taps": [["parts", 1]], "picked": {"parts": [1]}}
+]}

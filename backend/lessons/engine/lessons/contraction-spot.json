@@ -1,0 +1,347 @@
+{
+ "id": "contraction-spot",
+ "order": 16,
+ "tag": "WRITING · CONTRACTIONS",
+ "title": "Number 1, together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "kid": {
+  "name": "Ella"
+ },
+ "skill": {
+  "id": "L.2.2.C-1",
+  "name": "Use an apostrophe to form contractions",
+  "slip": "Puts the apostrophe between the two words, not where the letter left"
+ },
+ "source": {
+  "label": "Number 1 from your writing page",
+  "title": "Contractions · Ella",
+  "problem": "1.  do not =",
+  "kid_answer": "do'nt",
+  "answer": "don't"
+ },
+ "facts": [],
+ "trick": "The apostrophe sits where the letter left.",
+ "end": "do not = don't. You fixed number 1.",
+ "next": "Play Squeeze It",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Hi Ella! Let's look at number one from your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "We are squeezing do and not into one short word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "left",
+         "lines": [
+          "do not",
+          "= [a]"
+         ]
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "contraction",
+         "at": "right",
+         "words": [
+          "do",
+          "not"
+         ],
+         "short": "don't"
+        }
+       ]
+      },
+      "The tricky part is where the apostrophe goes."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "When the two words squeeze together, one letter pops out. Which letter do you think it is?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which letter pops out?",
+      "options": [
+       {
+        "id": "do",
+        "t": "the o in do"
+       },
+       {
+        "id": "not",
+        "t": "the o in not"
+       }
+      ],
+      "right": "not",
+      "hint": "Say the short word slowly. Which o can you still hear?",
+      "reply": {
+       "do": "That o is right where the two words meet, so it's a smart place to look. Let's watch and see.",
+       "not": "Good ear! Let's watch it happen."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here is the letter that pops out. It's the o in not.",
+       "do": [
+        {
+         "op": "missing",
+         "id": "c",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Now the words squeeze together.",
+       "do": [
+        {
+         "op": "squeeze",
+         "id": "c",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The apostrophe sits right where that letter used to be.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "c",
+         "part": "apostrophe",
+         "style": "glow",
+         "when": 0.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 600
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "contraction",
+       "at": "right",
+       "words": [
+        "is",
+        "not"
+       ],
+       "short": "isn't"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Here are is and not. Tap the letter that pops out when they squeeze together."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the letter that pops out.",
+      "on": "c2",
+      "match": "dropped",
+      "hint": "Say isn't slowly. Which letter can't you hear any more?",
+      "not_yet": "Not quite yet. Say isn't slowly, and listen for the letter that is gone.",
+      "then": [
+       {
+        "op": "missing",
+        "id": "c2"
+       },
+       {
+        "op": "squeeze",
+        "id": "c2"
+       }
+      ],
+      "after": "Yes, the o again! And the apostrophe takes its place."
+     }
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The apostrophe sits where the letter left!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "contraction",
+       "at": "right",
+       "words": [
+        "do",
+        "not"
+       ],
+       "short": "don't"
+      },
+      {
+       "op": "missing",
+       "id": "c3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to your word.",
+      "The o in not pops out. Drag the one with the apostrophe in that spot."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Which one is do not, squeezed?",
+      "tiles": [
+       "do'nt",
+       "don't",
+       "dont"
+      ],
+      "right": "don't",
+      "into": {
+       "id": "w",
+       "slot": "a"
+      },
+      "hint": "The apostrophe goes where the o in not used to be.",
+      "not_yet": "Not quite yet. Find the one with the apostrophe where the o in not used to be.",
+      "then": [
+       {
+        "op": "squeeze",
+        "id": "c3"
+       }
+      ],
+      "after": [
+       {
+        "t": "That's the one! The apostrophe sits where the letter left.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Want to play Squeeze It now?"
+    }
+   ]
+  }
+ ]
+}

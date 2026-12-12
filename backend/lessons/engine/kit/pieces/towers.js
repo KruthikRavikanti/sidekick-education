@@ -1,0 +1,22 @@
+KIT.piece('towers', {
+  spec: { what: 'Towers of snap-together cubes standing side by side.', use: 'Comparing lengths and amounts, taller and shorter, measuring with cubes, teen numbers as a ten and some ones, making a number in different ways, how many more, the mean as levelling out.', params: { towers: 'list of {n, color, label}', numbers: 'false hides the count under each tower' }, ops: { add: 'tower, n, color', take: 'tower, n', move: 'from, to, n', tower: 'n, color, label: a new tower', label: 'tower, text', level: 'show: a dashed line at the mean height, with its value', even: 'move cubes from taller towers to shorter ones until they are all level (the cubes must share out evenly)' }, taps: 'cubes (a tap takes one cube off, a second tap puts it back)', parts: 't<index>, count.t<index>, level', sample: { params: { towers: [{ n: 7, label: 'Mia' }, { n: 4, color: 'lime', label: 'Jon' }] }, ops: [{ op: 'add', tower: 1, n: 2 }, { op: 'move', from: 0, to: 1, n: 1 }, { op: 'tower', n: 8, color: 'sun', label: 'Zoe' }, { op: 'level' }, { op: 'even' }] }, group: 'Counting and number', version: 2 },
+  mk(t, seq) { need((t.n || 0) <= 20, 'towers: at most 20 cubes in a tower'); return { label: t.label === undefined ? '' : String(t.label), color: t.color || 'orange', cubes: rng(t.n || 0).map(() => ({ k: seq.n++, c: t.color || 'orange', x: false })) }; },
+  init(p) { const seq = { n: 0 }, T = (p.towers || [{ n: 5 }]).map((t) => this.mk(t, seq)); need(T.length >= 1 && T.length <= 8, 'towers: 1 to 8 towers'); return { T, seq, numbers: p.numbers !== false, level: false }; },
+  width(s) { return s.T.length * 70 + 20 + (s.level ? 44 : 0); },
+  draw(s) { const max = Math.max(5, Math.max.apply(null, s.T.map((t) => t.cubes.length))), u = Math.min(26, 250 / max), base = max * u + 8; let h = '', n = 0;
+    s.T.forEach((t, ti) => { const x = 22 + ti * 70; h += `<g data-part="t${ti}">` + t.cubes.map((c, j) => `<rect data-k="c${c.k}" data-tap="cubes:${n++}" x="${x}" y="${(base - (j + 1) * u).toFixed(1)}" width="46" height="${(u - 2).toFixed(1)}" rx="5" fill="${c.x ? 'none' : COL(c.c)}" ${c.x ? `stroke="#2e7d57" stroke-width="2" stroke-dasharray="5 4"` : ''}/>`).join('') + '</g>' + LN(x - 6, base + 2, x + 52, base + 2, C.sand, 3) + (s.numbers ? TX(x + 23, base + 28, t.cubes.filter((c) => !c.x).length, 'sun', `data-part="count.t${ti}"`) : '') + TX(x + 23, base + (s.numbers ? 48 : 24), t.label, 'xs'); });
+    if (s.level) { const W = s.T.length * 70 + 20, m = s.T.reduce((a, t) => a + t.cubes.length, 0) / s.T.length, y = +(base - m * u).toFixed(1); h += `<g data-part="level" data-k="level">${LN(8, y, W, y, C.cream, 3, 'stroke-dasharray="8 7"')}${TX(W + 22, y + 6, fnum(m), 's')}</g>`; }
+    return SVG(this.width(s), base + 56, h); },
+  ops: {
+    add(s, a) { const t = s.T[a.tower || 0]; need(t, 'towers.add: no such tower'); rng(a.n || 1).forEach(() => t.cubes.push({ k: s.seq.n++, c: a.color || t.color, x: false })); need(t.cubes.length <= 20, 'towers: at most 20 cubes in a tower'); },
+    take(s, a) { const t = s.T[a.tower || 0]; need(t && t.cubes.length >= (a.n || 1), 'towers.take: not that many cubes'); t.cubes.splice(t.cubes.length - (a.n || 1), a.n || 1); },
+    move(s, a) { const f = s.T[a.from], t = s.T[a.to]; need(f && t && f.cubes.length >= (a.n || 1), 'towers.move: no such tower, or not that many cubes'); f.cubes.splice(f.cubes.length - (a.n || 1), a.n || 1).forEach((c) => t.cubes.push(c)); need(t.cubes.length <= 20, 'towers: at most 20 cubes in a tower'); },
+    tower(s, a) { need(s.T.length < 8, 'towers: at most 8 towers'); s.T.push(PIECES.towers.mk(a, s.seq)); },
+    label(s, a) { need(s.T[a.tower || 0], 'towers.label: no such tower'); s.T[a.tower || 0].label = String(a.text); },
+    level(s, a) { s.level = a.show !== false; },
+    even(s) { const tot = s.T.reduce((a, t) => a + t.cubes.length, 0), n = s.T.length; need(tot % n === 0, 'towers.even: ' + tot + ' cubes do not share out evenly between ' + n + ' towers'); for (let g = 0; g < 200; g++) { const hi = s.T.reduce((a, t) => t.cubes.length > a.cubes.length ? t : a), lo = s.T.reduce((a, t) => t.cubes.length < a.cubes.length ? t : a); if (hi.cubes.length <= tot / n) break; lo.cubes.push(hi.cubes.pop()); } }
+  },
+  all(s) { return s.T.reduce((L, t) => L.concat(t.cubes), []); },
+  tap(s, g, i) { const c = this.all(s)[i]; if (c) c.x = !c.x; },
+  picked(s) { return this.all(s).map((c, i) => c.x ? i : -1).filter((i) => i >= 0); }
+});

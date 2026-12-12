@@ -1,0 +1,12 @@
+{"piece": "meter", "cases": [
+ {"name": "iambic pentameter", "params": {"line": "The cat sat down be-side the gar-den wall"}, "ops": [{"op": "stress", "pattern": "u/u/u/u/u/"}, {"op": "feet"}, {"op": "name"}], "has": ["5 feet of soft, strong", "iambic pentameter"]},
+ {"name": "trochaic tetrameter", "params": {"line": "Ti-ger ti-ger burn-ing bright-ly"}, "ops": [{"op": "stress", "pattern": "/u/u/u/u"}, {"op": "feet"}, {"op": "name"}], "has": ["4 feet of strong, soft", "trochaic tetrameter"]},
+ {"name": "anapestic", "params": {"line": "In the mid-dle of night when the moon"}, "ops": [{"op": "stress", "pattern": "uu/uu/uu/"}, {"op": "name"}], "has": ["anapestic trimeter"]},
+ {"name": "dactylic", "params": {"line": "Mer-ri-ly mer-ri-ly"}, "ops": [{"op": "stress", "pattern": "/uu/uu"}, {"op": "name"}], "has": ["dactylic dimeter"]},
+ {"name": "beats that are not steady", "params": {"line": "The cat sat down be-side the gar-den wall"}, "ops": [{"op": "stress", "pattern": "//u/u/u/u/"}, {"op": "feet"}, {"op": "name"}], "has": ["the beats do not make a steady pattern yet", "no steady meter"]},
+ {"name": "nothing marked yet", "params": {"line": "The cat sat down"}, "ops": [{"op": "name"}], "has": ["no steady meter"]},
+ {"name": "taps make syllables strong", "params": {"line": "The cat sat down be-side the gar-den wall"}, "taps": [["syllables", 1], ["syllables", 3], ["syllables", 5], ["syllables", 7], ["syllables", 9], ["syllables", 0], ["syllables", 0]], "ops": [{"op": "name"}], "has": ["iambic pentameter"], "picked": {"syllables": [1, 3, 5, 7, 9]}},
+ {"name": "a pattern of the wrong length", "params": {"line": "The cat sat down"}, "ops": [{"op": "stress", "pattern": "u/u"}], "refused": true},
+ {"name": "a pattern with other marks", "params": {"line": "The cat sat down"}, "ops": [{"op": "stress", "pattern": "x/x/"}], "refused": true},
+ {"name": "a one-syllable line", "params": {"line": "Go"}, "refused": true}
+]}

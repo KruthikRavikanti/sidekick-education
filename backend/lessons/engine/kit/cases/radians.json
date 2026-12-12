@@ -1,0 +1,14 @@
+{"piece": "radians", "cases": [
+ {"name": "a right angle", "params": {"deg": 90}, "has": ["90°", "π/2", "about 1.57"]},
+ {"name": "a straight angle", "params": {"deg": 180}, "ops": [{"op": "arc"}], "has": ["180°", "π radians", "about 3.14", "arc length = π × r"]},
+ {"name": "sixty degrees", "params": {"deg": 60}, "has": ["π/3", "about 1.05"]},
+ {"name": "forty-five degrees", "params": {"deg": 45}, "has": ["π/4", "about 0.79"]},
+ {"name": "three quarters of a turn", "params": {"deg": 270}, "ops": [{"op": "arc"}], "has": ["3π/2", "about 4.71", "arc length = 3π/2 × r"]},
+ {"name": "a full turn", "params": {"deg": 360}, "has": ["2π", "about 6.28"]},
+ {"name": "one hundred fifty degrees", "params": {"deg": 90}, "ops": [{"op": "turn", "deg": 150}], "has": ["150°", "5π/6", "about 2.62"]},
+ {"name": "fifteen degrees", "params": {"deg": 15}, "has": ["π/12", "about 0.26"]},
+ {"name": "nothing open", "params": {"deg": 0}, "ops": [{"op": "arc"}], "has": ["0°", "arc length = 0"], "lacks": ["π"]},
+ {"name": "one radian is shown on request", "params": {"deg": 90}, "ops": [{"op": "one"}], "has": ["1 radian: the arc is one radius long"]},
+ {"name": "an angle that is not a multiple of 15", "params": {"deg": 50}, "refused": true},
+ {"name": "more than a full turn", "params": {"deg": 90}, "ops": [{"op": "turn", "deg": 375}], "refused": true}
+]}

@@ -1,0 +1,338 @@
+{
+ "id": "clock-fives",
+ "order": 6,
+ "tag": "MATH · TELLING TIME",
+ "title": "Number 2, together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "kid": {
+  "name": "Zoe"
+ },
+ "skill": {
+  "id": "3.MD.A.1-1",
+  "name": "Tell and write time to the nearest minute",
+  "slip": "Reads the minute hand as the hour number"
+ },
+ "source": {
+  "label": "Number 2 from your time page",
+  "title": "Telling time · Zoe",
+  "problem": "2.  The clock shows 3:",
+  "kid_answer": "06",
+  "answer": "30"
+ },
+ "facts": [
+  "6 × 5 = 30",
+  "1 × 5 = 5",
+  "2 × 5 = 10",
+  "3 × 5 = 15"
+ ],
+ "trick": "Long hand? Count by fives.",
+ "end": "3:30! You fixed number 2.",
+ "next": "Play Clock Shop",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Hi Zoe! Let's look at number two from your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "What time does this clock show?",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "left",
+         "lines": [
+          "3 : [m]"
+         ]
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "clock",
+         "at": "right",
+         "h": 3,
+         "m": 30
+        }
+       ]
+      },
+      "Clocks can be sneaky, so let's look closely."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": [
+      "The long hand points at the six.",
+      "So is it six minutes past three?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is it 6 minutes past 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "Yes, 6 minutes"
+       },
+       {
+        "id": "no",
+        "t": "No, it's more"
+       }
+      ],
+      "right": "no",
+      "hint": "Look how far the long hand has gone around. It is halfway.",
+      "reply": {
+       "yes": "The six is right there, so that makes sense. But the long hand counts in a special way.",
+       "no": "Good thinking! The long hand counts in a special way."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "set",
+       "id": "c",
+       "h": 3,
+       "m": 0
+      },
+      {
+       "op": "digital",
+       "id": "c",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 500
+    },
+    {
+     "say": [
+      "Let's start at three o'clock.",
+      {
+       "t": "When the long hand gets to the one, five minutes have gone by.",
+       "do": [
+        {
+         "op": "set",
+         "id": "c",
+         "h": 3,
+         "m": 5,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "At the two, it's ten minutes.",
+       "do": [
+        {
+         "op": "set",
+         "id": "c",
+         "h": 3,
+         "m": 10,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Every number means five more minutes.",
+       "do": [
+        {
+         "op": "set",
+         "id": "c",
+         "h": 3,
+         "m": 15,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "digital",
+       "id": "c",
+       "show": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Press the button to move the long hand until it points at the six."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Move the long hand to the 6.",
+      "on": "c",
+      "right": "3:30",
+      "knobs": [
+       2,
+       3
+      ],
+      "hint": "Press plus five minutes. Keep going until the long hand points at the six.",
+      "not_yet": "Not quite yet. Keep going until the long hand points at the six.",
+      "after": "You got it to the six, counting by fives the whole way."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "For the long hand, count by fives!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "say": [
+      "Now back to your clock.",
+      "The long hand is on the six. Count by fives, six times. How many minutes is that?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many minutes past 3?",
+      "right": 30,
+      "proof": "6 × 5 = 30",
+      "tiles": [
+       6,
+       30,
+       36
+      ],
+      "slip": 6,
+      "into": {
+       "id": "w",
+       "slot": "m"
+      },
+      "hint": "Count by fives for each number, all the way to the six.",
+      "not_yet": "Not quite yet. Count by fives for each number, all the way around to the six.",
+      "then": [
+       {
+        "op": "digital",
+        "id": "c",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Three thirty! You read the clock all by yourself.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Want to play Clock Shop now?"
+    }
+   ]
+  }
+ ]
+}

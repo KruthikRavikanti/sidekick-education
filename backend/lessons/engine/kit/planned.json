@@ -1,0 +1,22 @@
+{
+ "handwriting": {
+  "what": "A letter or number the kid traces with a finger, with the trace checked stroke by stroke.",
+  "use": "Practising letter and number formation by hand. The letterform piece now shows every stroke in order with its start dot and direction; what is still missing is reading the kid's own finger trace."
+ },
+ "freedraw": {
+  "what": "A blank patch the kid draws or writes on with a finger.",
+  "use": "Drawing a shape, writing an answer by hand, showing working. Needs someone or something to read what was drawn."
+ },
+ "tangram": {
+  "what": "Seven flat pieces that slide, turn and flip to fill an outline.",
+  "use": "Composing shapes, turns and flips by hand. The patternblocks piece covers a hexagon only."
+ },
+ "recorder": {
+  "what": "The kid reads aloud and hears it back.",
+  "use": "Reading fluency and speaking. Needs the microphone, so it is a product decision as well as a piece."
+ },
+ "photo": {
+  "what": "The kid's own page, cropped to the problem being talked about.",
+  "use": "The first part of every lesson. Today the problem is typed out again on the slip; the real photo would need the upload passed through."
+ }
+}

@@ -1,0 +1,17 @@
+KIT.piece('patternblocks', {
+  spec: { what: 'A hexagon covered with pattern blocks: trapezoids, rhombuses and triangles.', use: 'Making a shape from smaller shapes, halves, thirds and sixths of a whole, equal shares, adding fractions with a picture.', params: { block: 'the block the buttons add: triangle (default) | rhombus | trapezoid | hexagon', placed: 'how many of that block are already on' }, ops: { place: 'block, n: put n more of a block on the next free space', take: 'n: take the last n blocks off', fill: 'block: cover the whole hexagon with one kind of block', label: 'show: write each block\'s fraction of the hexagon', clear: '' }, knobs: 'one more block, take one off; the value is how many blocks are on', taps: 'blocks', parts: 'hexagon, b<index>', sample: { params: { block: 'rhombus', placed: 1 }, ops: [{ op: 'place', block: 'rhombus', n: 2 }, { op: 'label' }, { op: 'fill', block: 'trapezoid' }, { op: 'take', n: 1 }, { op: 'place', block: 'triangle', n: 3 }] }, group: 'Geometry', version: 1 },
+  SZ: { hexagon: 6, trapezoid: 3, rhombus: 2, triangle: 1 },
+  CO: { hexagon: 'sun', trapezoid: 'orange', rhombus: 'lime', triangle: 'cream' },
+  used(s) { return s.cover.reduce((a, c) => a + this.SZ[c.kind], 0); },
+  put(s, kind, n) { const z = this.SZ[kind]; need(z, 'patternblocks: no block called ' + kind); rng(n).forEach(() => { const u = this.used(s); need(u + z <= 6, 'patternblocks: that block does not fit in the space that is left'); s.cover.push({ kind, at: u }); }); },
+  init(p) { const s = { block: p.block || 'triangle', cover: [], lab: false, x: {} }; need(this.SZ[s.block], 'patternblocks: block is hexagon, trapezoid, rhombus or triangle'); if (p.placed) this.put(s, s.block, p.placed); return s; },
+  width() { return 300; },
+  draw(s) { const cx = 150, cy = 130, a = 108, V = rng(6).map((i) => PT(cx, cy, a, 30 + i * 60)), P = this, str = (L) => L.map((p) => p.join(',')).join(' '); let h = `<polygon data-part="hexagon" points="${str(V)}" fill="${C.soft}" stroke="${C.sand}" stroke-width="3" stroke-dasharray="8 7"/>`;
+    s.cover.forEach((c, i) => { const z = P.SZ[c.kind], pts = (z < 3 ? [[cx, cy]] : []).concat(rng(z === 6 ? 6 : z + 1).map((j) => V[(c.at + j) % 6])), mx = pts.reduce((t, p) => t + p[0], 0) / pts.length, my = pts.reduce((t, p) => t + p[1], 0) / pts.length;
+      h += `<g data-part="b${i}" data-k="b${i}${c.kind}" data-tap="blocks:${i}"><polygon points="${str(pts)}" fill="${COL(P.CO[c.kind])}" stroke="${C.forest}" stroke-width="4" stroke-linejoin="round"/>${s.x[i] ? `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="11" fill="${C.forest}"/>` : s.lab ? TX(mx.toFixed(1), (my + 7).toFixed(1), z === 6 ? '1' : '1/' + 6 / z, 'dk') : ''}</g>`; });
+    return SVG(300, 260, h); },
+  ops: { place(s, a) { PIECES.patternblocks.put(s, a.block || s.block, a.n || 1); }, take(s, a) { const n = a.n || 1; need(n <= s.cover.length, 'patternblocks.take: not that many blocks on'); s.cover.splice(s.cover.length - n); s.x = {}; }, fill(s, a) { const P = PIECES.patternblocks; need(P.SZ[a.block], 'patternblocks.fill: no block called ' + a.block); s.cover = []; s.x = {}; P.put(s, a.block, 6 / P.SZ[a.block]); s.block = a.block; }, label(s, a) { s.lab = a.show !== false; }, clear(s) { s.cover = []; s.x = {}; } },
+  knobs(s) { const P = this; return [{ t: 'One more block', f() { const u = P.used(s); if (u + P.SZ[s.block] <= 6) s.cover.push({ kind: s.block, at: u }); } }, { t: 'Take one off', f() { s.cover.pop(); } }]; },
+  value(s) { return s.cover.length; },
+  tap: PICK.tap, picked: PICK.picked
+});

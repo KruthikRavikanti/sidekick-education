@@ -1,0 +1,411 @@
+{
+ "id": "frac-compare",
+ "order": 2,
+ "tag": "MATH · COMPARING FRACTIONS",
+ "title": "Number 5, together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "kid": {
+  "name": "Leo"
+ },
+ "skill": {
+  "id": "3.NF.A.3-4",
+  "name": "Compare fractions with the same numerator or denominator",
+  "slip": "Thinks 1/8 > 1/4 because 8 > 4"
+ },
+ "source": {
+  "label": "Number 5 from your fractions page",
+  "title": "Fractions · Leo",
+  "problem": "5.  Which is bigger, 1/4 or 1/8?",
+  "kid_answer": "1/8",
+  "answer": "1/4"
+ },
+ "facts": [
+  "1/4 > 1/8",
+  "1/2 > 1/4",
+  "8 > 4",
+  "1/8 + 1/8 = 1/4"
+ ],
+ "trick": "More pieces? Smaller pieces.",
+ "end": "1/4 is bigger. You fixed number 5.",
+ "next": "Play Pizza Party",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Hi Leo! Let's look at number five from your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Which is bigger, one fourth or one eighth?",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "left",
+         "lines": [
+          "1/4 [c] 1/8"
+         ]
+        }
+       ]
+      },
+      "This one fools a lot of kids, so let's look closely."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Eight is a bigger number than four.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "w",
+         "part": "l0.t2",
+         "style": "glow",
+         "when": 0.1
+        }
+       ]
+      },
+      "So is one eighth the bigger piece?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is 1/8 the bigger piece?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "Yes, 8 is more"
+       },
+       {
+        "id": "no",
+        "t": "No, it's smaller"
+       }
+      ],
+      "right": "no",
+      "hint": "Think about sharing a snack bar with eight friends. Is your piece big or small?",
+      "then": [
+       {
+        "op": "mark",
+        "id": "w",
+        "part": "l0.t2",
+        "style": "off"
+       }
+      ],
+      "reply": {
+       "yes": "That's what lots of kids think. Let's cut a snack bar and see what happens.",
+       "no": "Good thinking! Let's cut a snack bar and see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here is a snack bar cut into four equal pieces.",
+       "do": [
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bars",
+         "at": "right",
+         "bars": [
+          {
+           "parts": 4,
+           "shaded": 0,
+           "label": ""
+          }
+         ],
+         "when": 0.1
+        }
+       ]
+      },
+      {
+       "t": "One piece is one fourth.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "b",
+         "bar": 0,
+         "n": 1,
+         "when": 0.1
+        },
+        {
+         "op": "label",
+         "id": "b",
+         "bar": 0,
+         "text": "1/4",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    },
+    {
+     "say": [
+      {
+       "t": "Now I cut the same bar into eight equal pieces.",
+       "do": [
+        {
+         "op": "add",
+         "id": "b",
+         "parts": 8,
+         "shaded": 0,
+         "label": "",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "One piece is one eighth.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "b",
+         "bar": 1,
+         "n": 1,
+         "when": 0.1
+        },
+        {
+         "op": "label",
+         "id": "b",
+         "bar": 1,
+         "text": "1/8",
+         "when": 0.5
+        }
+       ]
+      },
+      "Look how much smaller that piece is."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Your turn! Here is a bar cut into just two pieces.",
+       "do": [
+        {
+         "op": "add",
+         "id": "b",
+         "parts": 2,
+         "shaded": 0,
+         "label": "",
+         "when": 0.4
+        }
+       ]
+      },
+      "Tap one piece to color it in."
+     ]
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap one piece of the new bar.",
+      "on": "b",
+      "group": "b2",
+      "count": 1,
+      "hint": "The new bar is at the bottom. Tap one of its two pieces.",
+      "then": [
+       {
+        "op": "label",
+        "id": "b",
+        "bar": 2,
+        "text": "1/2"
+       }
+      ],
+      "after": [
+       "That's one half, and it's the biggest piece of all.",
+       "The bar is only cut in two, so each piece is huge."
+      ]
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "More pieces means smaller pieces!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Now you get to finish number five.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "b0",
+         "style": "glow",
+         "when": 0.5
+        },
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "b1",
+         "style": "glow",
+         "when": 0.5
+        }
+       ]
+      },
+      "Look at the two colored pieces. Which one is bigger?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which piece is bigger?",
+      "options": [
+       {
+        "id": "q",
+        "t": "1/4"
+       },
+       {
+        "id": "e",
+        "t": "1/8"
+       }
+      ],
+      "right": "q",
+      "must": true,
+      "hint": "Look at the top two bars. Which colored piece is longer?",
+      "not_yet": "Not quite yet. Look at the two colored pieces, and find the longer one.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "w",
+        "slot": "c",
+        "value": ">"
+       },
+       {
+        "op": "mark",
+        "id": "b",
+        "part": "b1",
+        "style": "off"
+       }
+      ],
+      "after": [
+       {
+        "t": "Yes! One fourth is bigger than one eighth.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       },
+       "You fixed number five all by yourself."
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Want to play Pizza Party now?"
+    }
+   ]
+  }
+ ]
+}

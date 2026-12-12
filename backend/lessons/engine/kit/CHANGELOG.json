@@ -1,0 +1,912 @@
+[
+ {
+  "when": "2026-12-10",
+  "piece": "bond",
+  "kind": "change",
+  "version": 2,
+  "why": "A make-ten lesson needs to light up one part of the bond",
+  "actions": [
+   "color",
+   "fill",
+   "set"
+  ],
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 5,
+   "lessons_replayed": 0
+  }
+ },
+ {
+  "when": "2026-12-10",
+  "piece": "comparesign",
+  "kind": "new piece",
+  "version": 1,
+  "why": "Comparing two numbers needs a sign box the kid can turn",
+  "actions": [
+   "color",
+   "set",
+   "sign"
+  ],
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 5,
+   "lessons_replayed": 0
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "comparesign",
+  "kind": "change",
+  "version": 2,
+  "why": "In the compare lesson the first press of the knob landed on the right sign by luck; the turn order now starts on the other side",
+  "actions": [
+   "color",
+   "set",
+   "sign"
+  ],
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 9,
+   "lessons_replayed": 0
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "pairs",
+  "kind": "change",
+  "version": 2,
+  "why": "A card can be a picture",
+  "actions": [
+   "color",
+   "link",
+   "unlink"
+  ],
+  "by": "builder batch",
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 16,
+   "lessons_replayed": 16,
+   "note": "changed by hand in the extension, then put through the same kit check and lesson replay the gate runs"
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "flow",
+  "kind": "change",
+  "version": 2,
+  "why": "A step can be a picture",
+  "actions": [
+   "add",
+   "color",
+   "fill"
+  ],
+  "by": "builder batch",
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 16,
+   "lessons_replayed": 16,
+   "note": "changed by hand in the extension, then put through the same kit check and lesson replay the gate runs"
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "towers",
+  "kind": "change",
+  "version": 2,
+  "why": "The mean as levelling out: a level line and an even-out move",
+  "actions": [
+   "add",
+   "even",
+   "label",
+   "level",
+   "move",
+   "take",
+   "tower"
+  ],
+  "by": "builder batch",
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 16,
+   "lessons_replayed": 16,
+   "note": "changed by hand in the extension, then put through the same kit check and lesson replay the gate runs"
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "clock",
+  "kind": "change",
+  "version": 3,
+  "why": "A wedge for the minutes that pass",
+  "actions": [
+   "digital",
+   "set",
+   "sweep"
+  ],
+  "by": "builder batch",
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 16,
+   "lessons_replayed": 16,
+   "note": "changed by hand in the extension, then put through the same kit check and lesson replay the gate runs"
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "circle",
+  "kind": "change",
+  "version": 2,
+  "why": "Chords, tangents, central and inscribed angles (the piece works the angle out)",
+  "actions": [
+   "angle",
+   "chord",
+   "clear",
+   "diameter",
+   "edge",
+   "point",
+   "radius",
+   "sector",
+   "tangent"
+  ],
+  "by": "builder batch",
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 16,
+   "lessons_replayed": 16,
+   "note": "changed by hand in the extension, then put through the same kit check and lesson replay the gate runs"
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "coordgrid",
+  "kind": "change",
+  "version": 3,
+  "why": "An oval beside the circle",
+  "actions": [
+   "clear",
+   "flip",
+   "graph",
+   "line",
+   "oval",
+   "point",
+   "region",
+   "remove",
+   "ring",
+   "rise",
+   "segment",
+   "shape",
+   "slide",
+   "turn",
+   "vector"
+  ],
+  "by": "builder batch",
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 16,
+   "lessons_replayed": 16,
+   "note": "changed by hand in the extension, then put through the same kit check and lesson replay the gate runs"
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "table",
+  "kind": "change",
+  "version": 2,
+  "why": "The step between rows, worked out by the piece",
+  "actions": [
+   "fill",
+   "row",
+   "steps"
+  ],
+  "by": "builder batch",
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 16,
+   "lessons_replayed": 16,
+   "note": "changed by hand in the extension, then put through the same kit check and lesson replay the gate runs"
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "pattern",
+  "kind": "change",
+  "version": 2,
+  "why": "A different hop each time, for growing patterns",
+  "actions": [
+   "extend",
+   "fill",
+   "jumps",
+   "unit"
+  ],
+  "by": "builder batch",
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 16,
+   "lessons_replayed": 16,
+   "note": "changed by hand in the extension, then put through the same kit check and lesson replay the gate runs"
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "pictures",
+  "kind": "change",
+  "version": 2,
+  "why": "First, second, third under the pictures; 65 more pictures",
+  "actions": [
+   "add",
+   "group",
+   "label",
+   "move",
+   "ordinal",
+   "take"
+  ],
+  "by": "builder batch",
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 16,
+   "lessons_replayed": 16,
+   "note": "changed by hand in the extension, then put through the same kit check and lesson replay the gate runs"
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "text",
+  "kind": "change",
+  "version": 3,
+  "why": "Tie a pronoun to the word it stands for",
+  "actions": [
+   "clear",
+   "divide",
+   "highlight",
+   "insert",
+   "link",
+   "replace",
+   "tag"
+  ],
+  "by": "builder batch",
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 16,
+   "lessons_replayed": 16,
+   "note": "changed by hand in the extension, then put through the same kit check and lesson replay the gate runs"
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "numberpath, factfamily, pricetags, share, scene, expanded, pvshift, partials, percentbar, powers, fracarea, rectparts, areacut, stemleaf, bag, outcomes, proportion, patternblocks, mirror, slice, construct, mapping, nested, formula, unitsteps, zeropairs, simplify, similar, unitcircle, roundhill, hundredths, datacards, lengths, writinglines, wordfamily, syllables, book, letter, shades, contraction, twotexts, charactermap, infer, diagram, bubbles, contents, causeeffect, map, dictionary, paragraph, picturerow, keyboard, flashcard, frayer, faces",
+  "kind": "55 new pieces",
+  "version": 1,
+  "why": "The second big extension of the kit",
+  "by": "builder batch",
+  "checked": {
+   "kit_pieces": true,
+   "safety_scan": true,
+   "scripts": 16,
+   "lessons_replayed": 16,
+   "note": "written by hand, every one looked at, then put through the gate's safety scan, kit check and lesson replay as a batch"
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "faces",
+  "kind": "change",
+  "version": 2,
+  "why": "Stories about bedtime and big days need tired and excited faces",
+  "actions": [
+   "color",
+   "names"
+  ],
+  "checked": {
+   "kit_pieces": true,
+   "scripts": 16,
+   "lessons_replayed": 0
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "abacus, numberwords, scinote, groups, sieve, commonfactors, factortree, estimate, oddeven, mixed, fracscale, fracadd, fracdivide, fracset, zoomline, change, receipt, elapsed, unitchain, gallon, perimeter, circlemeasure, turn, geoboard, polyangles, trigratio, congruent, proof, scatter, twoway, doublebar, chanceline, probtree, deviation, trials, sample, liketerms, distribute, quadbox, exprule, radical, sequence, growth, journey, pascal, system, parabola, shiftgraph, arrange, vector, complexplane, logform, wave, matrixmath, blend, letterform, soundspell, compound, soundalike, spellchange, wordladder, analogy, rootfamily, figure, abcorder, acronym, stretch, summary, fivew, theme, combine, tenses, possessive, degrees, strips, scoops, proofread, pointofview, argument, structures, panels, webpage, newspaper, howto, email, citation, essay, senses, paraphrase",
+  "kind": "89 new pieces",
+  "version": 1,
+  "why": "The third big extension of the kit: number and operations, fractions, measurement, data and chance, geometry, algebra and upper-grade math, words and sounds, sentences, reading and writing",
+  "by": "builder batch",
+  "checked": {
+   "kit_pieces": true,
+   "safety_scan": true,
+   "answer_tests": 348,
+   "scripts": 16,
+   "lessons_replayed": 16,
+   "note": "written by hand, every one looked at, answer tests for the ones that compute, then the gate's safety scan, kit check and lesson replay as a batch"
+  }
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "98 new pieces",
+  "kind": "builder batch",
+  "version": 1,
+  "why": "Round four. Pieces made for skills that only a general piece covered, plus grammar, kinds-of sorting pieces and fill-in organizers. Also one fix to factorpairs (title moved inside its drawing).",
+  "by": "builder batch",
+  "checked": {
+   "kit_pieces": true,
+   "safety_scan": true,
+   "answer_tests": 348,
+   "scripts": 16,
+   "lessons_replayed": 16,
+   "note": "written by hand, every one looked at, answer tests for the ones that compute, then the gate's safety scan, kit check and lesson replay as a batch"
+  },
+  "pieces": [
+   "absvalue",
+   "accounts",
+   "adaptation",
+   "adjorder",
+   "agreement",
+   "allusion",
+   "alwaysnever",
+   "anglepair",
+   "appeals",
+   "articles",
+   "authorpurpose",
+   "benchmark",
+   "changearc",
+   "checksolution",
+   "circleeq",
+   "clauses",
+   "collective",
+   "commas",
+   "completesquare",
+   "conflict",
+   "connotation",
+   "contextclue",
+   "datakinds",
+   "dialogue",
+   "distance",
+   "divisible",
+   "endings",
+   "evidence",
+   "evidencetypes",
+   "exprparts",
+   "factopinion",
+   "figuretypes",
+   "fixup",
+   "flatsolid",
+   "functiontest",
+   "genres",
+   "graphread",
+   "ideatrack",
+   "interest",
+   "irony",
+   "kwl",
+   "leads",
+   "leftover",
+   "linepair",
+   "moods",
+   "multimeaning",
+   "narrow",
+   "notes",
+   "nounkinds",
+   "numbersets",
+   "opposites",
+   "oreo",
+   "parallel",
+   "percentchange",
+   "phrases",
+   "poemforms",
+   "pointing",
+   "pronouns",
+   "properties",
+   "quadfamily",
+   "quadformula",
+   "quadrants",
+   "ratioplot",
+   "reasoning",
+   "refers",
+   "register",
+   "repeating",
+   "roundsolid",
+   "saysmeans",
+   "sentencecheck",
+   "sentencekinds",
+   "sentencetypes",
+   "showtell",
+   "signs",
+   "slope",
+   "sourcecheck",
+   "statquestion",
+   "stepcheck",
+   "storyorder",
+   "strategy",
+   "swapword",
+   "syllabletypes",
+   "symbol",
+   "taskcard",
+   "threeforms",
+   "tighten",
+   "transform",
+   "transitions",
+   "trisides",
+   "twoversions",
+   "unitkinds",
+   "verbals",
+   "verbforms",
+   "voice",
+   "vowelsound",
+   "wordjobs",
+   "wordproblem",
+   "writingtypes"
+  ],
+  "answer_tests": 1110,
+  "played_in_a_lesson": "all 321 pieces, 46 throwaway lessons, both paths"
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "share",
+  "kind": "change",
+  "why": "A sharing problem with a fraction answer (8 cups in 5 bowls): the leftover cups must be cut and shared too, and the plates must be able to be bowls. Asked for by the writer for the lesson avaneesh-3-5-nf-b-3-2",
+  "actions": [
+   "all",
+   "back",
+   "cut",
+   "deal",
+   "hand",
+   "write"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "share",
+  "kind": "change",
+  "why": "Cream pictures (cup, jar, egg, drop) could not be seen on the cream plates. The plates are now a soft dark box, so every picture shows",
+  "actions": [
+   "all",
+   "back",
+   "cut",
+   "deal",
+   "hand",
+   "write"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "write",
+  "kind": "change",
+  "why": "A mixed number dropped into a blank (2 17/20) was drawn as plain text beside stacked fractions. Seen in the first lesson built from an upload",
+  "actions": [
+   "erase",
+   "fill",
+   "line",
+   "set"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 9,
+   "lessons_replayed": 9,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "share",
+  "kind": "change",
+  "why": "The cut pieces in the pile were small to tap. They are bigger now",
+  "actions": [
+   "all",
+   "back",
+   "cut",
+   "deal",
+   "hand",
+   "write"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 1,
+   "lessons_replayed": 1,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "proportion",
+  "kind": "change",
+  "why": "The cross must be worked: the piece now writes the cross products, works them out and divides. Asked for by the writer for the lesson harshil-w3-6-rp-a-3-3",
+  "actions": [
+   "cross",
+   "fill",
+   "products",
+   "scale",
+   "solve"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "proportion",
+  "kind": "change",
+  "why": "The working was written under the ratios, which made the whole piece small on the board. It is written beside them now, and the small labels are bigger",
+  "actions": [
+   "cross",
+   "fill",
+   "products",
+   "scale",
+   "solve"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 1,
+   "lessons_replayed": 1,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "ratiounits",
+  "kind": "new piece",
+  "why": "New piece: the units of a rate name the two rows, and the piece puts each number on its unit's row",
+  "actions": [
+   "clear",
+   "name",
+   "place"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "expectedvalue",
+  "kind": "new piece",
+  "why": "New piece: expected value worked out from outcomes, their worth and their ways",
+  "actions": [
+   "plain",
+   "total",
+   "ways",
+   "weigh"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "ratechange",
+  "kind": "new piece",
+  "why": "New piece: average rate of change between two points on a curve, worked out by the piece",
+  "actions": [
+   "move",
+   "points",
+   "rate",
+   "secant",
+   "triangle"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "piecewise",
+  "kind": "new piece",
+  "why": "New piece: a piecewise rule, its graph with open and closed ends, and the value at any x",
+  "actions": [
+   "clear",
+   "find"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "halfplane",
+  "kind": "new piece",
+  "why": "New piece: a linear inequality on a grid, a test point worked out by the piece, and the side that works shaded",
+  "actions": [
+   "clear",
+   "shade",
+   "test"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "radians",
+  "kind": "new piece",
+  "why": "New piece: an angle on a circle in degrees and in radians as a multiple of pi, with one radian laid along the edge",
+  "actions": [
+   "arc",
+   "one",
+   "turn"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "polydivide",
+  "kind": "new piece",
+  "why": "New piece: polynomial long division, every step worked by the piece",
+  "actions": [
+   "all",
+   "answer",
+   "back",
+   "step"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "meter",
+  "kind": "new piece",
+  "why": "New piece: the beats of a line of verse, marked by the kid and read by the piece",
+  "actions": [
+   "clear",
+   "feet",
+   "name",
+   "stress"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "revise",
+  "kind": "new piece",
+  "why": "New piece: a sentence before and after a revision, compared word by word by the piece",
+  "actions": [
+   "back",
+   "count",
+   "show"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": [
+   "the group \"Writing\" is not one of the kit's groups, so the piece is filed under General"
+  ]
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "revisemoves",
+  "kind": "new piece",
+  "why": "New piece: the revising moves as a card set, built on the kit's shared card-set helper",
+  "actions": [
+   "color",
+   "drop",
+   "tips",
+   "write"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "bookreview",
+  "kind": "new piece",
+  "why": "New piece: a book review organizer built on the kit's fill-in form helper",
+  "actions": [
+   "color",
+   "empty",
+   "fill",
+   "join"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "expectedvalue",
+  "kind": "change",
+  "why": "Look fix: money is written to the cent (/bin/bash.50, not /bin/bash.5), and says about when rounded",
+  "actions": [
+   "plain",
+   "total",
+   "ways",
+   "weigh"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "revisemoves",
+  "kind": "change",
+  "why": "Look fix: shorter how-to lines so they stay big enough to read in the boxes",
+  "actions": [
+   "color",
+   "drop",
+   "tips",
+   "write"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "meter",
+  "kind": "change",
+  "why": "Look fix: a ten-syllable line fits on one row",
+  "actions": [
+   "clear",
+   "feet",
+   "name",
+   "stress"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "radians",
+  "kind": "change",
+  "why": "Look fix: the one-radian line is full size",
+  "actions": [
+   "arc",
+   "one",
+   "turn"
+  ],
+  "by": "gate",
+  "checked": {
+   "piece": true,
+   "also_checked": [],
+   "lessons_using_it": 0,
+   "lessons_replayed": 0,
+   "not_built": []
+  },
+  "notes": []
+ },
+ {
+  "when": "2026-12-11",
+  "piece": "coordgrid",
+  "kind": "change",
+  "why": "The kit is now frozen (helpers, pieces and the registry), so the id counter this piece kept on the registry moved to the new UID helper. Made with the helpers change, not through the gate; the whole-kit check, the answer tests and all 18 lessons were run afterwards.",
+  "actions": [
+   "clear",
+   "flip",
+   "graph",
+   "line",
+   "oval",
+   "point",
+   "region",
+   "remove",
+   "ring",
+   "rise",
+   "segment",
+   "shape",
+   "slide",
+   "turn",
+   "vector"
+  ],
+  "by": "builder",
+  "checked": {
+   "whole_kit": true,
+   "lessons_replayed": 18
+  },
+  "notes": []
+ }
+]

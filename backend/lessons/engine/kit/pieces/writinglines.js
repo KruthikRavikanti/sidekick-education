@@ -1,0 +1,16 @@
+KIT.piece('writinglines', {
+  spec: { what: 'Handwriting lines with a word sitting on them: a top line, a dotted middle line and a bottom line.', use: 'Tall letters, small letters and letters with tails; where each letter sits on the lines; capital and lower-case letters; spaces between words.', params: { text: 'a word, a few letters or a short sentence (up to 16 characters)' }, ops: { color: 'kind: tall | small | tail | capital | none: colour every letter of that kind', set: 'text', lines: 'show' }, taps: 'letters (in a tap turn use "match" with tall, small, tail or capital)', parts: 'l<index>, lines', sample: { params: { text: 'big Yard' }, ops: [{ op: 'color', kind: 'tall' }, { op: 'color', kind: 'tail' }, { op: 'color', kind: 'small' }, { op: 'color', kind: 'capital' }] }, group: 'Words and sounds', version: 1 },
+  W: { a: 56, b: 56, c: 50, d: 56, e: 54, f: 40, g: 55, h: 55, i: 24, j: 24, k: 50, l: 30, m: 80, n: 56, o: 56, p: 55, q: 55, r: 42, s: 46, t: 41, u: 56, v: 56, w: 75, x: 52, y: 56, z: 54, A: 71, B: 62, C: 64, D: 67, E: 61, F: 62, G: 71, H: 66, I: 23, J: 54, K: 59, L: 56, M: 81, N: 68, O: 72, P: 60, Q: 79, R: 61, S: 55, T: 65, U: 69, V: 73, W: 95, X: 69, Y: 64, Z: 59, '.': 22, ',': 22, '!': 24, '?': 48, "'": 19 },
+  kind(ch) { return /[A-Z]/.test(ch) ? 'capital' : 'bdfhklt'.indexOf(ch) >= 0 ? 'tall' : 'gjpqy'.indexOf(ch) >= 0 ? 'tail' : /[a-z]/.test(ch) ? 'small' : ''; },
+  ok(t) { t = String(t); need(t.length >= 1 && t.length <= 16, 'writinglines: 1 to 16 characters'); return t; },
+  init(p) { return { t: this.ok(p.text || 'cat'), st: {}, lines: true, x: {} }; },
+  lay(s) { let x = 24, i = 0; const out = []; s.t.split('').forEach((ch) => { if (ch === ' ') { x += 30; return; } const w = (this.W[ch] || 56) * .9; out.push({ ch, x: x + w / 2, i: i++, kind: this.kind(ch) }); x += w + 5; }); return { L: out, w: x + 20 }; },
+  width(s) { return Math.round(this.lay(s).w); },
+  find(s, phrase) { return this.lay(s).L.filter((l) => l.kind === String(phrase)).map((l) => l.i); },
+  draw(s) { const o = this.lay(s), W = Math.round(o.w), y0 = 112, col = { tall: C.sun, small: C.lime, tail: C.orange, capital: C.cream }; let h = '';
+    if (s.lines) h += `<g data-part="lines">${LN(8, y0 - 65, W - 8, y0 - 65, '#2e8256', 3)}${LN(8, y0 - 45, W - 8, y0 - 45, '#2e8256', 3, 'stroke-dasharray="3 9"')}${LN(8, y0, W - 8, y0, C.sand, 3)}</g>`;
+    o.L.forEach((l) => { h += `<g data-part="l${l.i}" data-tap="letters:${l.i}"><rect x="${(l.x - 26).toFixed(1)}" y="${y0 - 76}" width="52" height="106" fill="${C.forest}" fill-opacity="0"/><text x="${l.x.toFixed(1)}" y="${y0}" text-anchor="middle" class="kt" style="font-size:90px;fill:${s.st[l.kind] ? col[l.kind] : C.sand}">${esc(l.ch)}</text>${s.x[l.i] ? LN(l.x - 18, y0 + 30, l.x + 18, y0 + 30, C.cream, 6) : ''}</g>`; });
+    return SVG(W, 150, h); },
+  ops: { color(s, a) { need(['tall', 'small', 'tail', 'capital', 'none'].indexOf(a.kind) >= 0, 'writinglines.color: tall, small, tail, capital or none'); if (a.kind === 'none') s.st = {}; else s.st[a.kind] = true; }, set(s, a) { s.t = PIECES.writinglines.ok(a.text); s.st = {}; s.x = {}; }, lines(s, a) { s.lines = a.show !== false; } },
+  tap: PICK.tap, picked: PICK.picked
+});

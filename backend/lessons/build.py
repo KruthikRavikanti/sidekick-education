@@ -1,0 +1,185 @@
+"""One lesson, start to finish: answer key -> what to teach -> script -> checks -> robot -> second reader -> voice.
+
+Nothing a model writes is trusted until code has checked it:
+  - the answer key's arithmetic is re-worked exactly, and the child's answer must differ from it
+  - the script must pass the lesson checker (every fact, every turn's proof, every piece and action)
+  - a robot plays the built page twice in a real browser, once the right way and once slipping first
+  - a second model reads the finished lesson, with pictures of it, for what code cannot judge
+  - every spoken line is listened back to and compared with its script
+A lesson that fails any of these is not shown. The child's page then simply has no lesson card.
+"""
+import asyncio
+import copy
+import tempfile
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from backend.games.robot import RobotUnavailable
+
+from . import findings as page
+from .config import MAX_ENTRY_ROUNDS, MAX_REPAIRS, MAX_REWRITES
+from .engine import checks, intake
+from .engine.kit import catalog
+from .frame import kit_bundle
+from .robot import failures, run_robot
+from .voice import VoiceError, listen_back, voice_lesson
+
+
+@dataclass
+class LessonResult:
+    outcome: str = 'not_verified'    # built | nothing_to_teach | kit_request | not_verified | voice_failed
+    lesson: dict | None = None       # the checked script, with its clips and their timing
+    bundle: str | None = None        # the kit pieces this lesson uses, frozen with it
+    audio: dict = field(default_factory=dict)
+    brief: dict | None = None
+    report: dict | None = None
+    review: dict | None = None
+    kit_request: dict | None = None
+    notes: list = field(default_factory=list)
+    history: list = field(default_factory=list)   # what went off on each try, for people looking into a failed build
+    model_calls: int = 0
+    robot_runs: int = 0
+    voice: str = ''
+
+    @property
+    def ok(self):
+        return self.outcome == 'built'
+
+
+def prepare(script, brief):
+    """The writer's script with the parts code owns put in: its id, the child's own answer and the right answer
+    (copied from the brief, so they cannot be changed), and the answer key's arithmetic among the facts."""
+    lesson = copy.deepcopy(script)
+    lesson['id'] = brief['lesson_id']
+    for key in ('kid', 'next', 'clips', 'voiced'):
+        lesson.pop(key, None)
+    source = lesson.get('source') if isinstance(lesson.get('source'), dict) else {}
+    source['kid_answer'], source['answer'] = str(brief['item'].get('kid_answer', '')), str(brief['item'].get('answer', ''))
+    source.setdefault('problem', str(brief['item'].get('problem', ''))[:120])
+    lesson['source'] = source
+    facts = [str(fact) for fact in lesson.get('facts') or [] if isinstance(fact, (str, int, float))]
+    if brief['item'].get('check') and brief['item']['check'] not in facts:
+        facts.insert(0, brief['item']['check'])
+    lesson['facts'] = facts
+    return lesson
+
+
+def check(script, brief):
+    """Returns (lesson, problems). The lesson is the normalised script when there are no problems."""
+    if not isinstance(script, dict) or not isinstance(script.get('parts'), list) or not script['parts']:
+        return None, ['the script must be one JSON object with a "parts" list, as the shape in the instructions shows']
+    try:
+        lesson = checks.normalise(prepare(script, brief))
+        errors, _ = checks.validate(lesson)
+    except Exception as error:   # a script in the wrong shape can trip the checker anywhere
+        return None, [f'the script is not in the shape the instructions show ({type(error).__name__}: {str(error)[:160]})']
+    return (lesson if not errors else None), [str(item)[:400] for item in errors][:20]
+
+
+def _shots(folder):
+    """The pictures the second reader gets: the first and last kid turn and the end screen on a wide screen, and one turn on a phone."""
+    folder = Path(folder)
+    wide = sorted(folder.glob('turn*.png'), key=lambda file: (len(file.name), file.name))
+    phone = sorted(folder.glob('phone-turn*.png'), key=lambda file: (len(file.name), file.name))
+    picked = wide[:1] + (wide[-1:] if len(wide) > 1 else []) + [file for file in (folder / 'end.png',) if file.exists()] + phone[len(phone) // 2:len(phone) // 2 + 1]
+    return [file.read_bytes() for file in picked if file.stat().st_size < 3_000_000]
+
+
+async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, lesson_id=None,
+                       max_repairs=MAX_REPAIRS, max_rewrites=MAX_REWRITES):
+    """Build one lesson from page findings (backend/lessons/findings.py). Returns a LessonResult.
+
+    `adapter` is the model (key, write, repair, review), `voice` records and listens back, `robot` plays the page.
+    All three can be stand-ins, which is how the tests run this without a model, a browser or sound.
+    """
+    result = LessonResult(voice=getattr(voice, 'name', ''))
+    wanted = page.key_request(found)
+    if not wanted:
+        result.outcome, result.notes = 'nothing_to_teach', ['nothing on this page was marked incorrect with a readable answer']
+        return result
+    key = await adapter.key(wanted)
+    result.model_calls += 1
+    result.notes += page.apply_key(found, getattr(key, 'items', None) or (key.get('items') if isinstance(key, dict) else []) or [])
+    found['lesson_id'] = lesson_id or 'lesson'
+    picked = intake.brief(page.engine_findings(found))
+    result.notes += picked['notes']
+    if not picked['target']:
+        result.outcome = 'nothing_to_teach'
+        return result
+    brief, kit_md = picked['target'], picked['kit_md']
+    brief.pop('kid', None)   # the grade is in the skill; nothing else about the child is needed
+    result.brief = brief
+    shown = ['write'] + list(brief['pieces']['suggested'])
+
+    async def ask(call):
+        """One writer call. Follows up to a few "show me these pieces in full" answers, then returns the script or request."""
+        nonlocal kit_md
+        answer = await call(kit_md)
+        result.model_calls += 1
+        rounds = 0
+        while isinstance(answer, dict) and answer.get('need_entries') and 'parts' not in answer and rounds < MAX_ENTRY_ROUNDS:
+            more = [name for name in answer['need_entries'] if isinstance(name, str) and name in catalog.PIECES and catalog.PIECES[name].get('status') == 'ready' and name not in shown]
+            if not more:
+                break
+            shown.extend(more[:6])
+            kit_md = catalog.kit_md(shown)
+            answer = await call(kit_md)
+            result.model_calls += 1
+            rounds += 1
+        return answer
+
+    script = await ask(lambda kit: adapter.write(brief, kit))
+    repairs = rewrites = 0
+    while True:
+        if isinstance(script, dict) and script.get('kit_request') and 'parts' not in script:
+            request = script['kit_request'] if isinstance(script['kit_request'], dict) else {'need': str(script['kit_request'])}
+            result.outcome, result.kit_request = 'kit_request', {str(k)[:40]: str(v)[:600] for k, v in list(request.items())[:8]}
+            return result
+        lesson, problems = check(script, brief)
+        stage, report, verdict = 'checks', None, None
+        if lesson:
+            checks.silent_timing(lesson)
+            bundle = kit_bundle(lesson)
+            with tempfile.TemporaryDirectory(prefix='sidekick-lesson-shots-') as folder:
+                # The robot drives a real browser, so it must not block the server's event loop.
+                report = await asyncio.to_thread(robot, lesson, bundle, shots_dir=folder if review else None)
+                result.robot_runs += 1
+                stage, problems = 'robot', failures(report) if not report.get('passed') else []
+                if not problems and review:
+                    verdict = await adapter.review(brief, script, _shots(folder))
+                    result.model_calls += 1
+                    stage, problems = 'review', [] if verdict.passed() else ['review: ' + item for item in verdict.problems()]
+            if not problems:
+                result.lesson, result.bundle = lesson, bundle
+                result.report = {'passed': True, 'checks': report.get('checks', []), 'runs': report.get('runs', [])}
+                result.review = verdict.model_dump() if verdict is not None else None
+                break
+        result.history.append({'stage': stage, 'problems': problems[:20]})
+        if (rewrites if stage == 'review' else repairs) >= (max_rewrites if stage == 'review' else max_repairs):
+            return result
+        rewrites += stage == 'review'
+        repairs += stage != 'review'
+        previous = script
+        script = await ask(lambda kit: adapter.repair(brief, kit, previous, problems, stage))
+
+    # The voice. A line that comes back as different words is recorded again once; if it is still off, there is no lesson.
+    try:
+        result.audio = await voice_lesson(result.lesson, voice)
+        if result.audio:
+            off = await listen_back(result.lesson, result.audio, voice)
+            if off:
+                result.audio.update(await voice_lesson(result.lesson, voice, only={clip for clip, _, _ in off}))
+                off = await listen_back(result.lesson, {clip: result.audio[clip] for clip, _, _ in off}, voice)
+            if off:
+                result.history.append({'stage': 'voice', 'problems': [f'{clip}: heard {score} of the script' for clip, score, _ in off][:10]})
+                result.outcome = 'voice_failed'
+                return result
+    except VoiceError as error:
+        result.history.append({'stage': 'voice', 'problems': [error.code]})
+        result.outcome = 'voice_failed'
+        raise
+    result.outcome = 'built'
+    return result
+
+
+__all__ = ['LessonResult', 'RobotUnavailable', 'VoiceError', 'build_lesson', 'check', 'prepare']

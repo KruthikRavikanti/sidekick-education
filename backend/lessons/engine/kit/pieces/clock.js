@@ -1,0 +1,17 @@
+KIT.piece('clock', {
+  spec: {"what": "A clock face with two hands.", "use": "Telling time, time to the hour, half hour, quarter hour and minute, elapsed time.", "params": {"h": "1 to 12", "m": "0 to 59", "digital": "true also shows the time in digits"}, "ops": {"set": {"h": "", "m": ""}, "digital": {"show": "true|false"}, "sweep": {"from": "the minute where the wedge starts (0 to 59)", "to": "the minute where it ends, up to an hour later (so it can pass 60)", "show": "false takes the wedge away"}}, "sample": {"params": {"h": 3, "m": 0}, "ops": [{"op": "set", "h": 3, "m": 30}, {"op": "digital"}, {"op": "set", "h": 4, "m": 15}, {"op": "sweep", "from": 15, "to": 45}]}, "parts": "sweep", "group": "Measurement", "version": 3, "knobs": "an hour later or earlier, five minutes later or earlier; the value is the time like 3:30"},
+  init(p) { return { h: p.h, m: p.m || 0, ph: p.h, pm: p.m || 0, digital: !!p.digital, n: 0, sw: null }; },
+  width() { return 280; },
+  draw(s) {
+    const ang = (h, m) => [((h % 12) + m / 60) * 30, m * 6], a = ang(s.h, s.m), b = ang(s.ph, s.pm);
+    let h = '<svg viewBox="0 0 280 300" width="280" height="300"><circle cx="140" cy="140" r="128" fill="#fff9f0"/><circle cx="140" cy="140" r="128" fill="none" stroke="#f79256" stroke-width="10"/>';
+    rng(12).forEach((i) => { const t = (i + 1) * Math.PI / 6; h += `<text class="ckn" x="${140 + Math.sin(t) * 98}" y="${140 - Math.cos(t) * 98 + 10}" text-anchor="middle">${i + 1}</text>`; });
+    if (s.sw) { const a = PT(140, 140, 116, s.sw[0] * 6), b = PT(140, 140, 116, s.sw[1] * 6), full = s.sw[1] - s.sw[0] >= 60; h += full ? `<circle data-part="sweep" cx="140" cy="140" r="116" fill="#ffd45c"/>` : `<path data-part="sweep" d="M140 140 L${a[0]} ${a[1]} A116 116 0 ${(s.sw[1] - s.sw[0]) * 6 > 180 ? 1 : 0} 1 ${b[0]} ${b[1]}Z" fill="#ffd45c"/>`; rng(12).forEach((i) => { const t = (i + 1) * Math.PI / 6; h += `<text class="ckn" x="${140 + Math.sin(t) * 98}" y="${140 - Math.cos(t) * 98 + 10}" text-anchor="middle">${i + 1}</text>`; }); }
+    h += `<g class="hand" data-k="hh${s.n}" style="--a:${b[0]}deg;--b:${a[0]}deg"><line x1="140" y1="140" x2="140" y2="82" stroke="#054a29" stroke-width="11" stroke-linecap="round"/></g><g class="hand" data-k="mh${s.n}" style="--a:${b[1]}deg;--b:${a[1]}deg"><line x1="140" y1="140" x2="140" y2="48" stroke="#f79256" stroke-width="7" stroke-linecap="round"/></g><circle cx="140" cy="140" r="9" fill="#054a29"/>`;
+    if (s.digital) h += `<text class="ckd" x="140" y="295" text-anchor="middle">${s.h}:${String(s.m).padStart(2, '0')}</text>`;
+    return h + '</svg>';
+  },
+  ops: { set(s, a) { need(a.h >= 1 && a.h <= 12 && (a.m || 0) >= 0 && (a.m || 0) < 60, 'clock.set: not a time'); s.ph = s.h; s.pm = s.m; s.h = a.h; s.m = a.m || 0; s.n++; }, digital(s, a) { s.digital = a.show !== false; }, sweep(s, a) { if (a.show === false) { s.sw = null; return; } need(a.from >= 0 && a.from < 60 && a.to > a.from && a.to <= a.from + 60, 'clock.sweep: from is a minute from 0 to 59, and to is later by an hour at most'); s.sw = [a.from, a.to]; } },
+  knobs(s) { const go = (dh, dm) => () => { let m = s.m + dm, h = s.h + dh; if (m >= 60) { m -= 60; h++; } if (m < 0) { m += 60; h--; } s.ph = s.h; s.pm = s.m; s.h = ((h - 1) % 12 + 12) % 12 + 1; s.m = m; s.n++; }; return [{ t: '+1 hour', f: go(1, 0) }, { t: '−1 hour', f: go(-1, 0) }, { t: '+5 min', f: go(0, 5) }, { t: '−5 min', f: go(0, -5) }]; },
+  value(s) { return s.h + ':' + String(s.m).padStart(2, '0'); }
+});

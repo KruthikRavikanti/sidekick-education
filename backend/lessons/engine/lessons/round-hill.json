@@ -1,0 +1,327 @@
+{
+ "id": "round-hill",
+ "order": 10,
+ "tag": "MATH · ROUNDING",
+ "title": "Number 5, together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "kid": {
+  "name": "Leo"
+ },
+ "skill": {
+  "id": "3.NBT.A.1-1",
+  "name": "Round whole numbers to the nearest 10",
+  "slip": "Keeps the tens digit and drops the ones, whatever the ones are"
+ },
+ "source": {
+  "label": "Number 5 from your rounding page",
+  "title": "Rounding · Leo",
+  "problem": "5.  Round 47 to the nearest ten:",
+  "kid_answer": "40",
+  "answer": "50"
+ },
+ "facts": [
+  "47 > 45",
+  "50 - 47 = 3",
+  "47 - 40 = 7",
+  "3 < 7",
+  "42 < 45",
+  "47 + 3 = 50"
+ ],
+ "trick": "Past the middle? Roll forward.",
+ "end": "47 rounds to 50. You fixed number 5.",
+ "next": "Play Hill Roll",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Hi Leo! Let's look at number five from your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "We need to round forty-seven to the nearest ten.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "left",
+         "lines": [
+          "47",
+          "→ [r]"
+         ]
+        },
+        {
+         "op": "put",
+         "id": "h",
+         "piece": "roundhill",
+         "at": "right",
+         "n": 47,
+         "to": 10
+        }
+       ]
+      },
+      "Rounding means finding the ten that is closest."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": [
+      "Forty-seven sits between forty and fifty.",
+      "Which one do you think it is closer to?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which ten is 47 closer to?",
+      "options": [
+       {
+        "id": "lo",
+        "t": "40"
+       },
+       {
+        "id": "hi",
+        "t": "50"
+       }
+      ],
+      "right": "hi",
+      "hint": "Look at where the ball sits on the hill.",
+      "reply": {
+       "lo": "Forty-seven does start with a four, so forty feels right. Let's check it on the hill.",
+       "hi": "Good eye! Let's see why on the hill."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The top of the hill is forty-five, right in the middle.",
+       "do": [
+        {
+         "op": "mid",
+         "id": "h",
+         "when": 0.2
+        }
+       ]
+      },
+      "Forty-seven is past the top.",
+      {
+       "t": "So it rolls forward, all the way down to fifty.",
+       "do": [
+        {
+         "op": "roll",
+         "id": "h",
+         "when": 0.25
+        },
+        {
+         "op": "caption",
+         "id": "h",
+         "text": "past the top, roll forward",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 600
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "set",
+       "id": "h",
+       "n": 42
+      },
+      {
+       "op": "caption",
+       "id": "h"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Here is forty-two. Tap the end it rolls to."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap where 42 rolls.",
+      "on": "h",
+      "value": 40,
+      "hint": "Is forty-two before the top of the hill, or past it?",
+      "not_yet": "Not quite yet. Look at which side of the top the ball is on.",
+      "then": [
+       {
+        "op": "roll",
+        "id": "h"
+       }
+      ],
+      "after": "Yes! Forty-two is before the top, so it rolls back to forty."
+     }
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Past the middle? Roll forward!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "set",
+       "id": "h",
+       "n": 47
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to your problem.",
+      "Forty-seven is past the top. Which ten does it roll to?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "47 rounds to which ten?",
+      "right": 50,
+      "proof": "47 + 3 = 50",
+      "tiles": [
+       40,
+       50,
+       47
+      ],
+      "slip": 40,
+      "into": {
+       "id": "w",
+       "slot": "r"
+      },
+      "hint": "The top of the hill is forty-five. Forty-seven is past it.",
+      "not_yet": "Not quite yet. Forty-seven is past the top of the hill, so which way does it roll?",
+      "then": [
+       {
+        "op": "roll",
+        "id": "h"
+       }
+      ],
+      "after": [
+       {
+        "t": "Fifty! You rounded it all by yourself.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Want to play Hill Roll now?"
+    }
+   ]
+  }
+ ]
+}

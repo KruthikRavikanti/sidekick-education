@@ -1,0 +1,50 @@
+{
+ "id": "sub-regroup", "order": 1, "tag": "MATH · SUBTRACTING WITH REGROUPING", "title": "Number 3, together", "sub": "About 2 minutes. Turn your sound on.",
+ "kid": {"name": "Maya"},
+ "skill": {"id": "2.NBT.B.5-2", "name": "Subtract two-digit numbers using place value", "slip": "Subtracts the smaller digit from the larger in each place"},
+ "source": {"label": "Number 3 from your Friday Review", "title": "Friday Review · Maya", "problem": "3.  47 − 19 =", "kid_answer": "32", "answer": "28"},
+ "facts": ["47 - 19 = 28", "7 < 9", "40 + 7 = 30 + 17", "17 - 9 = 8", "3 - 1 = 2", "20 + 8 = 28"],
+ "trick": "Bottom number bigger? Trade a ten first.",
+ "end": "28! You fixed number 3.", "next": "Play Bus Stop",
+ "parts": [
+  {"name": "Your page", "kid": false, "steps": [
+    {"do": [{"op": "slip", "show": "big"}]}, {"wait": 700},
+    {"say": "Hi Maya! Let's look at number three from your page."}, {"wait": 500},
+    {"say": [{"t": "Forty-seven take away nineteen.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "col", "piece": "column", "at": "left", "top": 47, "bottom": 19}]}, "This one trips up lots of kids.", "Let's figure it out together."]},
+    {"wait": 500}]},
+  {"name": "You try", "kid": true, "steps": [
+    {"do": [{"op": "put", "id": "b", "piece": "blocks", "at": "right", "tens": 4, "ones": 7}]}, {"wait": 400},
+    {"say": [{"t": "Let's start with the ones.", "do": [{"op": "focus", "id": "col", "place": "ones", "when": 0.4}]}, {"t": "There's a seven on top, and a nine on the bottom.", "do": [{"op": "mark", "id": "col", "part": "top.ones", "style": "glow", "when": 0.15}, {"op": "mark", "id": "col", "part": "bottom.ones", "style": "glow", "when": 0.6}]}, "So, can you take nine away from seven?"]},
+    {"turn": {"type": "choose", "ask": "Can you take 9 from 7?", "options": [{"id": "yes", "t": "Yes, I can"}, {"id": "no", "t": "No, only 7"}], "right": "no",
+      "hint": "Try counting the little ones. Are there nine of them?",
+      "then": [{"op": "mark", "id": "col", "part": "top.ones", "style": "off"}, {"op": "mark", "id": "col", "part": "bottom.ones", "style": "off"}],
+      "reply": {"yes": [{"t": "Hmm, let's count the little ones together.", "do": [{"op": "mark", "id": "b", "part": "count.ones", "style": "glow", "when": 0.4}]}, "There are only seven!", "Nine is too many to take away, so we need more ones."], "no": "You spotted it! Seven ones isn't enough, so we need more ones."}}},
+    {"wait": 500}]},
+  {"name": "Watch", "kid": false, "steps": [
+    {"say": ["Now watch this.", {"t": "I'm going to take one ten, and break it into ten ones.", "do": [{"op": "lift", "id": "b", "when": 0.25}, {"op": "strike", "id": "col", "place": "tens", "when": 0.3}, {"op": "note", "id": "col", "place": "tens", "text": "3", "when": 0.35}, {"op": "trade", "id": "b", "from": "tens", "when": 0.62}]}]},
+    {"wait": 500},
+    {"say": [{"t": "Now we have three tens and seventeen ones.", "do": [{"op": "mark", "id": "b", "part": "count.tens", "style": "glow", "when": 0.3}, {"op": "strike", "id": "col", "place": "ones", "when": 0.6}, {"op": "note", "id": "col", "place": "ones", "text": "17", "when": 0.62}, {"op": "mark", "id": "b", "part": "count.ones", "style": "glow", "when": 0.62}]}, "That's still forty-seven.", {"t": "We just traded.", "do": [{"op": "settle", "id": "b"}, {"op": "mark", "id": "b", "part": "count.tens", "style": "off"}, {"op": "mark", "id": "b", "part": "count.ones", "style": "off"}]}]},
+    {"wait": 500}]},
+  {"name": "Your turn", "kid": true, "steps": [
+    {"say": "Okay, your turn! Tap nine of the ones to take them away."},
+    {"turn": {"type": "tap", "ask": "Tap 9 ones to take them away.", "on": "b", "group": "ones", "count": 9,
+      "hint": "Tap an orange square to take it away. If you change your mind, tap it again to put it back.",
+      "after": [{"t": "Nine are gone, and eight ones are left."}, {"t": "So we write an eight.", "do": [{"op": "answer", "id": "col", "place": "ones", "digit": 8, "when": 0.4}]}]}},
+    {"do": [{"op": "focus", "id": "col", "place": null}]}, {"wait": 500}]},
+  {"name": "A trick", "kid": false, "steps": [
+    {"say": "Oh! My friend has a trick for you."}, {"wait": 300},
+    {"do": [{"op": "trick", "show": true}]}, {"wait": 400},
+    {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "If the bottom number is bigger, trade a ten first!"]}}, {"wait": 600},
+    {"do": [{"op": "trick", "show": "keep"}]}, {"wait": 800}]},
+  {"name": "Finish it", "kid": true, "steps": [
+    {"do": [{"op": "focus", "id": "col", "place": "tens"}]},
+    {"say": ["Now you get to finish it.", {"t": "We have three tens, and we take away one ten.", "do": [{"op": "mark", "id": "b", "part": "count.tens", "style": "glow", "when": 0.2}]}, {"t": "Drag a tile into the empty box.", "do": [{"op": "ask", "id": "col", "place": "tens", "when": 0.1}]}]},
+    {"turn": {"type": "number", "ask": "Drag a tile to the box.", "right": 2, "proof": "3 - 1 = 2", "tiles": [1, 2, 3], "slip": 3, "into": {"id": "col", "slot": "tens"},
+      "hint": "Look at the tall tens. There are three of them. Now take one away.",
+      "not_yet": "Not quite yet. We have three tens, and we take one ten away. How many are left?",
+      "then": [{"op": "take", "id": "b", "what": "tens", "n": 1}, {"op": "focus", "id": "col", "place": null}, {"op": "mark", "id": "b", "part": "count.tens", "style": "off"}],
+      "after": [{"t": "Twenty-eight! You fixed number three all by yourself.", "do": [{"op": "glow", "id": "col", "when": 0.05}, {"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+    {"wait": 500},
+    {"say": "That was the tricky part, and you got it. Want to play Bus Stop now?"}]}
+ ]
+}

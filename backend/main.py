@@ -1,5 +1,7 @@
 """Bounded worksheet extraction with private, resumable learning records."""
 
+import asyncio
+import contextlib
 import hashlib
 import io
 import json
@@ -30,6 +32,7 @@ from .accounts.google import router as google_router
 from .accounts.security import AccountError, require_kid_context, assert_kid_context, get_security, require_session
 from .gap.uploads import router as homework_router
 from .games.api import router as games_router
+from .lessons.api import router as lessons_router
 from .gap.homework import persist_ingest, resume_upload
 from .gap.storage import max_upload_bytes
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
@@ -94,11 +97,24 @@ class BoundedBodyMiddleware:
         await self.app(scope, bounded_receive, send)
 
 
-app = FastAPI(title="Sidekick", version="0.2.0", docs_url=None, redoc_url=None, openapi_url=None)
+@contextlib.asynccontextmanager
+async def lifespan(_app):
+    """Nothing runs at startup unless the lesson smoke check is asked for (see backend/lessons/smoke.py)."""
+    task = None
+    if os.getenv("SIDEKICK_LESSONS_SMOKE", "").strip().casefold() in {"1", "true", "yes", "on"}:
+        from .lessons import smoke
+        task = asyncio.create_task(smoke.run_and_log())
+    yield
+    if task and not task.done():
+        task.cancel()
+
+
+app = FastAPI(title="Sidekick", version="0.2.0", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 app.include_router(accounts_router)
 app.include_router(google_router)
 app.include_router(homework_router)
 app.include_router(games_router)
+app.include_router(lessons_router)
 app.add_middleware(BoundedBodyMiddleware)
 app.add_middleware(SessionSecurityMiddleware)
 app.add_middleware(CORSMiddleware,

@@ -1,0 +1,72 @@
+"""Settings for guided lessons.
+
+Lessons are an extra beside games: when they are off, or a lesson cannot be built, the child's page works
+exactly as before. Nothing here is on unless it is switched on.
+"""
+import os
+from dataclasses import dataclass
+
+PROMPT_VERSION = 'sidekick-lessons-v1'
+MAX_REPAIRS = 3     # rewrites after the checks or the robot found a problem
+MAX_REWRITES = 1    # rewrites after the second reader asked for a fix
+MAX_ENTRY_ROUNDS = 2   # times the writer may ask to see more kit pieces in full
+
+
+def _flag(name, default):
+    return os.getenv(name, 'true' if default else 'false').strip().casefold() in {'1', 'true', 'yes', 'on'}
+
+
+def _number(name, default, low, high):
+    try:
+        return min(max(float(os.getenv(name, str(default))), low), high)
+    except ValueError:
+        return float(default)
+
+
+@dataclass(frozen=True)
+class LessonSettings:
+    enabled: bool
+    autobuild: bool
+    review: bool
+    subjects: frozenset
+    model: str
+    review_model: str
+    timeout: float
+    builds_per_day: int
+    voice: str
+    tts_model: str
+    tts_voice: str
+    tts_voice_trick: str
+    stt_model: str
+
+    @classmethod
+    def from_env(cls):
+        key = os.getenv('VISION_API_KEY', '').strip()
+        voice = os.getenv('SIDEKICK_LESSON_VOICE', '').strip().casefold() or ('openai' if key else 'silent')
+        return cls(
+            # Off unless switched on. With it off, children see no lesson card and no lesson can be opened.
+            enabled=_flag('SIDEKICK_LESSONS_ENABLED', False),
+            # Build a lesson in the background after an upload is read. Off means lessons are only built from the command line.
+            autobuild=_flag('SIDEKICK_LESSONS_AUTOBUILD', False),
+            # A second model call reads the finished lesson before it is shown. Off skips that reader; the checks and the robot still run.
+            review=_flag('SIDEKICK_LESSONS_REVIEW', True),
+            # Which subjects get lessons. Math answers are re-worked by code; reading answers cannot be, so reading is off until it is asked for.
+            subjects=frozenset(item.strip().casefold() for item in os.getenv('SIDEKICK_LESSONS_SUBJECTS', 'math').split(',') if item.strip()),
+            model=(os.getenv('LESSONS_MODEL', '').strip() or os.getenv('GAMES_MODEL', '').strip() or os.getenv('VISION_MODEL', '').strip()),
+            # The second reader looks at pictures of the lesson, so it defaults to the model that already reads photos of homework.
+            # A different model from the writer also makes it a truly second opinion.
+            review_model=(os.getenv('LESSONS_REVIEW_MODEL', '').strip() or os.getenv('VISION_MODEL', '').strip()),
+            timeout=_number('LESSONS_TIMEOUT_SECONDS', os.getenv('GAMES_TIMEOUT_SECONDS', '300'), 30, 900),
+            builds_per_day=int(_number('SIDEKICK_LESSON_BUILDS_PER_DAY', 5, 0, 1000)),
+            # openai: the provider's speech model reads each line. silent: no sound, the words show instead (tests and local work).
+            voice=voice if voice in {'openai', 'silent'} else 'silent',
+            tts_model=os.getenv('LESSON_TTS_MODEL', '').strip() or 'gpt-4o-mini-tts',
+            tts_voice=os.getenv('LESSON_TTS_VOICE', '').strip() or 'marin',
+            tts_voice_trick=os.getenv('LESSON_TTS_VOICE_TRICK', '').strip() or 'cedar',
+            # The model that listens back to every clip. Empty skips the listen-back.
+            stt_model=os.getenv('LESSON_STT_MODEL', 'gpt-transcribe').strip(),
+        )
+
+
+def model_configured():
+    return bool(os.getenv('VISION_API_KEY', '').strip() and LessonSettings.from_env().model)

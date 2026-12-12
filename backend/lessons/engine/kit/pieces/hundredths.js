@@ -1,0 +1,15 @@
+KIT.piece('hundredths', {
+  spec: { what: 'A square cut into a hundred small squares, shaded a column at a time. A full column is one tenth. There can be two squares for amounts past one.', use: 'Decimals as tenths and hundredths, 0.3 and 0.30 are the same, comparing decimals, percent as out of a hundred, adding decimals.', params: { n: 'how many hundredths are shaded (0 to 200)', wholes: '1 (default) or 2 squares', label: 'decimal | fraction | percent | none' }, ops: { shade: 'n: shade exactly n hundredths', add: 'n: shade n more (a negative number unshades)', label: 'as: decimal | fraction | percent | none', lines: 'show: false hides the small squares so only the ten columns show' }, knobs: 'one more tenth, one more hundredth, one less tenth, one less hundredth; the value is the decimal', parts: 'w<index>, label', sample: { params: { n: 30, label: 'decimal' }, ops: [{ op: 'add', n: 5 }, { op: 'label', as: 'fraction' }, { op: 'label', as: 'percent' }, { op: 'lines', show: false }, { op: 'shade', n: 60 }] }, group: 'Fractions, decimals, percent', version: 1 },
+  init(p) { const wholes = p.wholes === 2 ? 2 : 1; return { n: lim(p.n || 0, 0, wholes * 100), wholes, lab: p.label || 'none', lines: true }; },
+  width(s) { return s.wholes * 222 + 8; },
+  value(s) { return (s.n / 100).toFixed(2).replace(/0$/, '').replace(/\.0$/, '') || '0'; },
+  draw(s) { const u = 21; let h = '';
+    rng(s.wholes).forEach((w) => { const ox = 6 + w * 222, n = lim(s.n - w * 100, 0, 100), full = Math.floor(n / 10), rest = n % 10; h += `<g data-part="w${w}"><rect x="${ox}" y="6" width="210" height="210" fill="${C.soft}"/>`;
+      rng(full).forEach((c) => { h += `<rect data-k="c${w}_${c}" x="${ox + c * u}" y="6" width="${u}" height="210" fill="${C.orange}"/>`; });
+      if (rest) h += `<rect data-k="c${w}_${full}" x="${ox + full * u}" y="6" width="${u}" height="${rest * u}" fill="${C.sun}"/>`;
+      rng(11).forEach((i) => { h += LN(ox + i * u, 6, ox + i * u, 216, C.forest, i % 10 ? 2 : 0.1); if (s.lines) h += LN(ox, 6 + i * u, ox + 210, 6 + i * u, C.forest, i % 10 ? 1 : 0.1); }); h += '</g>'; });
+    if (s.lab !== 'none') h += TX(this.width(s) / 2, 250, s.lab === 'fraction' ? s.n + '/100' : s.lab === 'percent' ? s.n + '%' : (s.n / 100).toFixed(2), 'b sun', 'data-part="label"');
+    return SVG(this.width(s), s.lab === 'none' ? 222 : 260, h); },
+  ops: { shade(s, a) { need(a.n >= 0 && a.n <= s.wholes * 100, 'hundredths.shade: 0 to ' + s.wholes * 100); s.n = a.n; }, add(s, a) { const n = s.n + (a.n || 1); need(n >= 0 && n <= s.wholes * 100, 'hundredths.add: that goes off the squares'); s.n = n; }, label(s, a) { need(['decimal', 'fraction', 'percent', 'none'].indexOf(a.as) >= 0, 'hundredths.label: decimal, fraction, percent or none'); s.lab = a.as; }, lines(s, a) { s.lines = a.show !== false; } },
+  knobs(s) { const max = s.wholes * 100, by = (d) => () => { s.n = lim(s.n + d, 0, max); }; return [{ t: '+ 0.1', f: by(10) }, { t: '+ 0.01', f: by(1) }, { t: '− 0.1', f: by(-10) }, { t: '− 0.01', f: by(-1) }]; }
+});

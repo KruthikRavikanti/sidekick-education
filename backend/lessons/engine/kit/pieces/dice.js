@@ -1,0 +1,11 @@
+const PIPS = { 0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+KIT.piece('dice', {
+  spec: { what: 'Dice or dominoes showing dots.', use: 'Seeing amounts at a glance, adding two numbers, doubles, chance.', params: { faces: 'list of numbers 0 to 6', kind: 'dice | domino (pairs of faces joined)', total: 'true shows the total' }, ops: { roll: 'values: a new list of faces', add: 'value', total: 'show' }, taps: 'dice (a tap picks one)', parts: 'd<index>, total', sample: { params: { faces: [3, 5] }, ops: [{ op: 'total' }, { op: 'roll', values: [6, 6] }, { op: 'add', value: 1 }] }, group: 'Counting and number', version: 1 },
+  css: `.dc{display:flex;gap:12px;align-items:center;justify-content:center}.die{background:var(--cream);border-radius:16px;width:84px;height:84px;padding:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.die i{border-radius:50%}.die i.on{background:var(--forest)}.dc.domino .die:nth-child(odd){border-radius:16px 0 0 16px;margin-right:-9px}.dc.domino .die:nth-child(even){border-radius:0 16px 16px 0}.dct{font:600 30px Fredoka,sans-serif;color:var(--sun);margin-left:8px}`,
+  init(p) { const f = (p.faces || [3, 4]).slice(); f.forEach((v) => need(v >= 0 && v <= 6, 'dice: faces are 0 to 6')); return { f, kind: p.kind || 'dice', total: !!p.total, x: {}, n: 0 }; },
+  width(s) { return s.f.length * 96 + (s.total ? 70 : 0); },
+  draw(s) { return `<div class="dc ${s.kind}">` + s.f.map((v, i) => `<button class="die${s.x[i] ? ' kpick' : ''}" data-k="d${i}_${s.n}" data-tap="dice:${i}" data-part="d${i}">${rng(9).map((c) => `<i class="${PIPS[v].indexOf(c) >= 0 ? 'on' : ''}"></i>`).join('')}</button>`).join('') + (s.total ? `<span class="dct" data-part="total">${s.f.reduce((a, b) => a + b, 0)}</span>` : '') + '</div>'; },
+  ops: { roll(s, a) { need((a.values || []).length && a.values.every((v) => v >= 0 && v <= 6), 'dice.roll: faces are 0 to 6'); s.f = a.values.slice(); s.n++; s.x = {}; }, add(s, a) { need(a.value >= 0 && a.value <= 6 && s.f.length < 6, 'dice.add: face 0 to 6, at most 6 dice'); s.f.push(a.value); }, total(s, a) { s.total = a.show !== false; } },
+  tap(s, g, i) { s.x[i] = !s.x[i]; },
+  picked(s) { return Object.keys(s.x).filter((k) => s.x[k]).map(Number); }
+});
