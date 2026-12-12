@@ -7,6 +7,7 @@ here and nowhere else.
 
 import dataclasses
 import os
+import sys
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
@@ -185,6 +186,8 @@ The grade is a school grade level, such as Grade 5, and may be part of the title
 such as 67% or 18/22, is never the grade.
 Extract title, directions, and shared passages/tables/diagram labels as shared_context with
 stable ids and type. Transcribe table rows in order and preserve their labels in content.
+shared_context is only for a passage, table, diagram or set of data that problems refer to. A subtitle or unit name
+under the page's heading is not shared context: leave it out, or keep it in the title.
 The title is the page's main heading on one line. Directions are only instructions for the whole page or a
 whole section. An instruction printed for one numbered problem belongs in that problem's question and is not
 repeated in directions. Leave out of the title and the directions: learning targets (lines such as "I can ..."),
@@ -286,6 +289,11 @@ def repair_reading(page: dict) -> tuple[dict, list[str]]:
 READ_TRIES = 2
 
 
+def _log(line):
+    # To stderr: scripts that run this code print their result on stdout and read it back.
+    print(line, file=sys.stderr, flush=True)
+
+
 async def extract_with_vision(image: bytes) -> Extraction:
     """Read one page. A reply that cannot be used at all is asked for once more, and a reply with small
     contradictions is repaired, because one unusable page pauses the whole upload and a retry lands on the same page.
@@ -300,12 +308,12 @@ async def extract_with_vision(image: bytes) -> Extraction:
             )
             page, made = repair_reading(reading.model_dump())
             if made:
-                print("page reading repaired: " + ",".join(sorted(set(made))), flush=True)
+                _log("page reading repaired: " + ",".join(sorted(set(made))))
             return Extraction.model_validate(page)
         except ValidationError:
-            print("page reading unusable after repair", flush=True)
+            _log("page reading unusable after repair")
         except ExtractionError as error:
             if error.code != "invalid_extraction":
                 raise   # a timeout or an outage: the upload pauses and can be retried as a whole
-            print("page reading unusable: asked again" if attempt < READ_TRIES - 1 else "page reading unusable twice", flush=True)
+            _log("page reading unusable: asked again" if attempt < READ_TRIES - 1 else "page reading unusable twice")
     raise unusable

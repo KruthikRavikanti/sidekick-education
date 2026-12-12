@@ -7,6 +7,7 @@ import os
 import re
 import secrets
 import sqlite3
+import sys
 from typing import Callable
 
 from starlette.concurrency import run_in_threadpool
@@ -52,6 +53,12 @@ def _audit(security, task, reference, outcome, *, confidence=None, revision="", 
     from .service import audit_model
     # The explanation is deliberately a fixed operational label, not copied model text.
     audit_model(security, task, reference, outcome, model=model, prompt_version=PROMPT_VERSION, catalog_revision=revision, confidence=confidence, explanation="Structured decision validated; worksheet content omitted from audit.",kid_id=kid_id)
+
+
+def _log(line):
+    """One short line for the server log: labels and numbers only, never anything from a page. It goes to stderr
+    because scripts that run this code print their result on stdout and read it back."""
+    print(line, file=sys.stderr, flush=True)
 
 
 def fingerprint(problem, context):
@@ -334,7 +341,7 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
                 safe_code = exc.code if isinstance(exc,(ExtractionError,AccountError)) else "processing_failed"
                 connection.execute("UPDATE homework_uploads SET state='failed',error_code=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=? AND lease_token=?", (safe_code,security.clock.now(),upload_id,lease))
                 # Why an upload paused, as labels only: without this line the reason exists nowhere outside the database.
-                print(f"upload paused code={safe_code} during={'checking' if exists['extraction_json'] else 'reading'}" + ("" if isinstance(exc,(ExtractionError,AccountError)) else f" error={type(exc).__name__}"), flush=True)
+                _log(f"upload paused code={safe_code} during={'checking' if exists['extraction_json'] else 'reading'}" + ("" if isinstance(exc,(ExtractionError,AccountError)) else f" error={type(exc).__name__}"))
         if not exists:
             cleanup_references(security,references)
         if isinstance(exc,AccountError) or not isinstance(exc,Exception) or (raise_extraction_errors and (not exists or not exists["extraction_json"])):
@@ -471,11 +478,7 @@ def _tidy(review: WorkCheck, problem) -> WorkCheck:
 def _contradicts_itself(review: WorkCheck, problem, context) -> bool:
     """The reader's verdict against its own answer, when both answers are plain numbers. Calling two different
     numbers the same is a contradiction. So is calling the same number not right, unless the page asks for a form."""
-    work = problem.get("student_work", {})
-    if work.get("selected_choice", {}).get("text"):
-        return False
-    own, _ = split_quantity(review.own_answer or "")
-    child, _ = split_quantity(work.get("final_answer", {}).get("text") or "")
+    own, child = _numbers(review, problem)
     if own is None or child is None:
         return False
     if review.verdict == "correct":
@@ -484,23 +487,41 @@ def _contradicts_itself(review: WorkCheck, problem, context) -> bool:
     return own == child and not FORM_WORDS.search(printed)
 
 
+def _numbers(review: WorkCheck, problem):
+    """The reader's own answer and the child's answer as plain numbers, when both are (units aside)."""
+    work = problem.get("student_work", {})
+    if work.get("selected_choice", {}).get("text"):
+        return None, None
+    return split_quantity(review.own_answer or "")[0], split_quantity(work.get("final_answer", {}).get("text") or "")[0]
+
+
 def settle(exact: GradeDecision, review: WorkCheck, problem, context=None) -> ReviewedGrade:
     """One verdict from the exact check and the reading of the work. Exact arithmetic decides when it can. The
-    reading decides the rest when it is sure. When the two disagree, or the reading contradicts itself, no verdict
-    is shown and a grown-up is asked to look, so a child is never told something that one check thinks is untrue."""
-    left = lambda reason: ReviewedGrade(correctness="ungraded", source="none", confidence=0.0, explanation=reason, work=review)
+    reading decides the rest when it is sure. When the two disagree about the answer itself, or the reading
+    contradicts itself, no verdict is shown and a grown-up is asked to look, so a child is never told something that
+    one check thinks is untrue. The verdict carries a short label of how it was reached, for the log."""
+    def result(grade, why):
+        grade._why = f"{why} exact={exact.correctness} reading={review.verdict} sure={'yes' if sure else 'no'}"
+        return grade
+    left = lambda reason, why: result(ReviewedGrade(correctness="ungraded", source="none", confidence=0.0, explanation=reason, work=review), why)
     sure = review.verdict != "cannot_tell" and review.confidence >= WORK_CHECK_CONFIDENCE
     if exact.correctness != "ungraded":
-        if sure and review.verdict != exact.correctness:
-            return left("Two checks of this answer did not agree, so it is left for a grown-up to look at.")
         right = exact.correctness == "correct"
+        if sure and review.verdict != exact.correctness:
+            # The two checks disagree. If the reader's own number says the same as exact math about the child's
+            # number (equal for a right answer, different for one that is not), they agree on the arithmetic and
+            # differ only on something exact math has already settled against the printed directions, such as the
+            # form of the answer or whether work was shown. Exact math stands. Anything else is a real disagreement.
+            own, child = _numbers(review, problem)
+            if own is None or child is None or (own == child) != right:
+                return left("Two checks of this answer did not agree, so it is left for a grown-up to look at.", "disagree")
         fitted = review.model_copy(update={"reached": "finished" if right else "most" if review.reached == "finished" else review.reached, "slip": None if right else review.slip})
-        return ReviewedGrade(**exact.model_dump(), work=fitted)
+        return result(ReviewedGrade(**exact.model_dump(), work=fitted), "exact" if not sure or review.verdict == exact.correctness else "exact_same_number")
     if not sure:
-        return left(review.explanation if review.verdict == "cannot_tell" and review.explanation else "Sidekick was not sure enough about this answer to mark it.")
+        return left(review.explanation if review.verdict == "cannot_tell" and review.explanation else "Sidekick was not sure enough about this answer to mark it.", "cannot_tell" if review.verdict == "cannot_tell" else "unsure")
     if _contradicts_itself(review, problem, context):
-        return left("Sidekick's own answer and its verdict did not match, so this is left for a grown-up to look at.")
-    return ReviewedGrade(correctness=review.verdict, source="model", confidence=review.confidence, explanation=review.explanation or "Checked by working the problem out and comparing it with the written answer.", work=review)
+        return left("Sidekick's own answer and its verdict did not match, so this is left for a grown-up to look at.", "contradicts_itself")
+    return result(ReviewedGrade(correctness=review.verdict, source="model", confidence=review.confidence, explanation=review.explanation or "Checked by working the problem out and comparing it with the written answer.", work=review), "reading")
 
 
 async def with_work_check(problem, context, exact, adapter, picture=None):
@@ -606,6 +627,8 @@ async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,
     else:
         grading = await grade_content(safe_problem,safe_context,subject,adapter,picture=(lambda: picture(stored["page_number"])) if picture else None)
         _save_decision(security,kid_id,upload_id,lease,stored["id"],"grading_json",grading,expected_session)
+        # How each answer's verdict was reached, as labels only, so "why was this not checked" can be answered from the log.
+        _log(f"answer check page={stored['page_number']} order={stored['problem_order']+1} shown={grading.correctness} how={getattr(grading,'_why','') or 'no_reading exact='+grading.correctness}")
         _audit(security,"homework_grade",stored["id"],grading.correctness,confidence=grading.confidence,model=getattr(adapter,"model","") if grading.source == "model" else "deterministic",kid_id=kid_id)
     candidates = retrieve_candidates(security,subject,grade,problem,topic)
     revision = candidates[0].get("revision","") if candidates else ""
@@ -625,6 +648,8 @@ async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,
         return   # the decisions are saved; what was learned is recorded later, in page order
     teacher_marks = json.loads(stored["teacher_marks_json"])
     conflict = any(not mark.get("uncertain") and mark.get("indicated_correctness") in {"correct","incorrect"} and mark["indicated_correctness"] != grading.correctness for mark in teacher_marks) if grading.correctness != "ungraded" else False
+    if conflict:
+        _log(f"answer check page={stored['page_number']} order={stored['problem_order']+1} shown=ungraded how=teacher_mark_disagrees verdict_was={grading.correctness}")
     with security.db.transaction() as connection:
         _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
         connection.execute("UPDATE homework_problems SET teacher_conflict=? WHERE id=?", (int(conflict),stored["id"]))

@@ -662,7 +662,7 @@ PAINT="Adesh has 5 7/8 gallons of paint. He uses 1 3/8 gallons and 1 1/2 gallons
 EXPLAIN="Is the sum in Line 2 correct? Explain why."
 
 
-def test_every_written_answer_gets_a_verdict_from_the_childs_work(homework_context):
+def test_every_written_answer_gets_a_verdict_from_the_childs_work(homework_context,capsys):
     security,kid_id,active=homework_context
     problems=[problem(PAINT,"3","1"),problem(EXPLAIN,"Yes because the tops were added","2"),problem("1/2 + 1/4 = __","3/4","3"),problem(PAINT+" ",None,"4",status="blank")]
     adapter=WorkChecker({
@@ -685,6 +685,12 @@ def test_every_written_answer_gets_a_verdict_from_the_childs_work(homework_conte
     assert "problems" not in kid and "slip" not in json.dumps(kid) and "own_answer" not in json.dumps(kid)
     # A second look at the same upload asks for nothing again.
     assert ingest(homework_context,adapter,extracted=extraction(problems),key="work-check")["id"] == result["id"] and adapter.calls["check"] == 3
+    # The log says how each verdict was reached, in labels only: no question, answer or step from the page.
+    printed=capsys.readouterr().err   # on stderr, so a script that prints its result on stdout still reads it back cleanly
+    assert "answer check page=1 order=1 shown=correct how=reading exact=ungraded reading=correct sure=yes" in printed
+    assert "answer check page=1 order=3 shown=correct how=exact exact=correct reading=correct sure=yes" in printed
+    assert "answer check page=1 order=4 shown=ungraded how=no_reading exact=ungraded" in printed
+    assert "gallons" not in printed and "denominators" not in printed and "3/4" not in printed
 
 
 def test_checks_that_disagree_or_are_unsure_never_become_a_verdict():
@@ -703,10 +709,18 @@ def test_checks_that_disagree_or_are_unsure_never_become_a_verdict():
     # Exact math and the reading agree: exact math is the verdict, and the reading adds the steps.
     agreed=settle(exact("incorrect"),review("incorrect","3/4",reached="finished",slip="Added the denominators."),problem("1/2 + 1/4 = __","2/6"))
     assert (agreed.correctness,agreed.source,agreed.work.reached,agreed.work.slip) == ("incorrect","deterministic","most","Added the denominators.")
-    # They disagree: neither is shown.
-    for one,other in (("correct","incorrect"),("incorrect","correct")):
-        split=settle(exact(one),review(other,"3/4"),problem("1/2 + 1/4 = __","3/4"))
-        assert split.correctness == "ungraded" and "did not agree" in split.explanation
+    # They disagree, but the reader's own number says the same as exact math about the child's number: the two agree
+    # on the arithmetic, so exact math stands. This is the right answer with no work shown that a strict reader called
+    # not right, and the reader that calls two different numbers the same.
+    kept=settle(exact("correct"),review("incorrect","3/4",slip="No thinking is shown."),problem("1/2 + 1/4 = __","3/4"))
+    assert (kept.correctness,kept.source,kept.work.reached,kept.work.slip) == ("correct","deterministic","finished",None) and kept._why.startswith("exact_same_number")
+    assert settle(exact("incorrect"),review("correct","3/4"),problem("1/2 + 1/4 = __","2/6")).correctness == "incorrect"
+    # They disagree about the answer itself, or there is no number to compare: neither is shown.
+    for one,other,own,wrote in (("correct","incorrect","5/6","3/4"),("incorrect","correct","3/4","3/4"),("correct","incorrect","three quarters","3/4")):
+        split=settle(exact(one),review(other,own),problem("1/2 + 1/4 = __",wrote))
+        assert split.correctness == "ungraded" and "did not agree" in split.explanation and split._why.startswith("disagree")
+    # The label of how a verdict was reached is for the log only: it is never saved with the verdict.
+    assert "_why" not in kept.model_dump() and "exact_same_number" not in kept.model_dump_json()
     # An unsure reading never overturns exact math.
     assert settle(exact("correct"),review("incorrect","3/4",confidence=.4),problem("1/2 + 1/4 = __","3/4")).correctness == "correct"
     # The reading contradicts itself: two different numbers called the same, or the same number called not right
@@ -752,3 +766,5 @@ def test_the_live_reader_sends_the_work_check_one_problem_with_the_page_and_no_p
     sent=json.dumps(seen["user"])
     assert "Mia Lopez" not in sent and "mia@example.com" not in sent and seen["user"]["problem"]["label"] == "12"
     assert "Work the problem out yourself" in seen["system"] and "Teacher marks" in seen["system"]
+    # Whether work was shown is never part of the verdict.
+    assert "never makes a right answer incorrect" in seen["system"]

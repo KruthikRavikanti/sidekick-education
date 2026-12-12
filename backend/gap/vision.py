@@ -47,13 +47,16 @@ response has to show. own_answer is null only when the printed question is missi
 2. step_marks. Exactly one entry for each entry of student_work.steps, in the same order: ok when the step is right and
 follows from the step before; off when the step has a mistake or does not follow, and for each later step that only
 carries that mistake forward; unclear when it cannot be judged. No written steps gives an empty list.
-3. verdict. Compare the child's final answer with yours.
+3. verdict. Compare the child's final answer with yours. The verdict is about the final answer only. Work that is
+missing, messy or not shown never makes a right answer incorrect, whatever the directions say about showing work or
+thinking: that belongs in step_marks and reached, never in the verdict.
 correct: the child's answer has the same value or meaning as yours and follows any directions printed with the problem.
 The same value written another way (an unsimplified fraction, a mixed number for an improper fraction, a decimal for a
 fraction) is correct unless the printed directions ask for one form. For an explanation, correct means the reason given
 is true and answers what was asked, in the child's own words; spelling and grammar do not count. When one problem has
 several blanks or boxes, every one must be right.
-incorrect: the child's answer can be read and is not right, or part of what the question asks for is missing.
+incorrect: the child's answer can be read and is not right, or part of the answer itself is missing (a blank left
+empty, one of two values asked for not given).
 cannot_tell: only when the child's answer cannot be read, when the printed question is missing something needed to work
 it out, or when the photo clearly shows a different answer for this problem than the reading supplied. A word problem,
 an explanation or a drawing is never a reason for cannot_tell: work it out and decide.
