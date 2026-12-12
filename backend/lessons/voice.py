@@ -241,8 +241,11 @@ def _tokens(text):
         value, base, last = None, None, None
 
     text = re.sub(r'(?<=\d),(?=\d{3}\b)', '', text.lower().replace('-', ' '))
-    for word in re.findall(r"\d+(?:\.\d+)?|[a-z']+", text):
-        if word[0].isdigit():
+    text = re.sub(r'(?<![\d.])\.(?=\d)', '0.', text)   # ".5" is 0.5
+    for word in re.findall(r"\d+(?:\.\d+)?|[a-z']+|[.,;:!?]", text):
+        if word in '.,;:!?':
+            push()   # a number never runs on across a full stop or a comma: "forty. One quarter" is 40 and 1, not 41
+        elif word[0].isdigit():
             push()
             out.append(word)
         elif word in TENS:
@@ -271,6 +274,45 @@ def _tokens(text):
             push()
             out.append(word)
     push()
+    return _decimals(_money(out))
+
+
+def _money(tokens):
+    """Write money one way: "one dollar and twenty-five cents" is 1.25, and "125 dollars" is 125, as in "$1.25" and "$125"."""
+    out, at = [], 0
+    while at < len(tokens):
+        token = tokens[at]
+        if token.isdigit() and at + 1 < len(tokens) and tokens[at + 1] in ('dollar', 'dollars'):
+            cents = at + 3 if at + 2 < len(tokens) and tokens[at + 2] == 'and' else at + 2
+            if cents + 1 < len(tokens) and tokens[cents].isdigit() and len(tokens[cents]) <= 2 and tokens[cents + 1] in ('cent', 'cents'):
+                out.append(f'{token}.{int(tokens[cents]):02d}')
+                at = cents + 2
+                continue
+            out.append(token)
+            at += 2
+            continue
+        out.append(token)
+        at += 1
+    return out
+
+
+def _decimals(tokens):
+    """Write every decimal one way, so "three point six zero", "3.60" and "3.6" are the same number, and so are
+    "point five" and "0.5". A listener writes digits where a script has words."""
+    out, at = [], 0
+    while at < len(tokens):
+        token = tokens[at]
+        whole = token if token.isdigit() else None
+        point = at + 1 if whole is not None else at
+        if point < len(tokens) and tokens[point] == 'point' and point + 1 < len(tokens) and tokens[point + 1].isdigit() and len(tokens[point + 1]) == 1:
+            end = point + 1
+            while end < len(tokens) and tokens[end].isdigit() and len(tokens[end]) == 1:
+                end += 1
+            token, at = (whole or '0') + '.' + ''.join(tokens[point + 1:end]), end - 1
+        if re.fullmatch(r'\d+\.\d+', token):
+            token = token.rstrip('0').rstrip('.')
+        out.append(token)
+        at += 1
     return out
 
 
@@ -285,7 +327,9 @@ def heard_right(script_text, heard_text):
     be a little off in its small words, never in its numbers."""
     want, heard = _tokens(script_text), _tokens(heard_text)
     missing = list(_big_numbers(want))
-    for number in _big_numbers(heard):
+    # A listener may write "one dollar and twenty-five cents" as "$1.25": the 25 is there, inside a decimal.
+    inside = [part for token in heard if re.fullmatch(r'\d+\.\d+', token) for part in token.split('.')]
+    for number in _big_numbers(heard) + _big_numbers(inside):
         if number in missing:
             missing.remove(number)
     if missing:

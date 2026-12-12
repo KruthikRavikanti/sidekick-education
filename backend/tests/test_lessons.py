@@ -271,10 +271,20 @@ def test_listen_back_counts_numbers_however_they_are_written():
             ('That makes two thousand.', 'That makes 2,000.'), ('Put one ten with the ones.', 'Put 1 10 with the ones.'), ('Nice.', 'Nice!')]
     for said, heard in same:
         assert voice.heard_right(said, heard) == 1.0, said
+    # Decimals: words, digits and a trailing zero are one number. This once cost a decimals lesson its voice:
+    # the script said "Three point six zero" and the listener wrote "3.60".
+    for said, heard in [('Three point six zero', '3.60'), ('Three point six', '3.6.'), ('Is three point six zero bigger?', 'Is 3.60 bigger?'), ('Point five is a half.', '0.5 is a half.'),
+                        ('Zero point two five', '.25'), ('It costs one dollar and twenty-five cents.', 'It costs $1.25.'),
+                        ('Eight months cost five hundred dollars.', 'Eight months cost $500.'), ('One dollar and fifty cents', '$1.50')]:
+        assert voice.heard_right(said, heard) >= .7, (said, heard, voice._tokens(said), voice._tokens(heard))
+    assert voice.heard_right('Three point six', 'Three point five') == 0.0 and voice.heard_right('Three point six.', '36') == 0.0
+    # A number never runs on across a full stop. This once cost a percent lesson its voice: "stands for forty. One quarter" read as 41.
+    assert voice.heard_right('Now this whole bar stands for forty. One quarter of the bar shows ten.', 'Now this whole bar stands for 40. One quarter of the bar shows 10.') == 1.0
+    assert voice._tokens('Twenty, five and thirty-one. Six') == ['20', '5', 'and', '31', '6']
     # A number that came out as another number is never close enough, however alike the rest is.
     assert voice.heard_right('Five times three is fifteen.', 'Five times three is fifty.') == 0.0
     assert voice.heard_right('The area is fifteen squares.', 'The area is squares.') == 0.0
-    assert .7 < voice.heard_right('Eight months costs five hundred dollars.', 'Eight months costs $500.') < 1
+    assert voice.heard_right('It costs five hundred dollars.', 'It costs $50.') == 0.0
 
 
 def test_voice_records_every_clip_times_it_and_rerecords_only_what_was_off():
