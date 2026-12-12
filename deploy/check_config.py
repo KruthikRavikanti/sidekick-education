@@ -67,7 +67,7 @@ def validate(values, environment, allow_unconfigured=False):
         errors.append('Building guided lessons requires BACKEND_IMAGE_TARGET=robot.')
     if values.get('SIDEKICK_LESSONS_ENABLED', 'false') == 'true' and values.get('SIDEKICK_LESSONS_REVIEW', 'true') != 'true':
         errors.append('SIDEKICK_LESSONS_REVIEW must stay true while lessons are shown to families.')
-    if values.get('SIDEKICK_LESSONS_SMOKE', 'false') == 'true':
+    if values.get('SIDEKICK_LESSONS_SMOKE', 'false') not in {'', '0', 'false', 'no', 'off'}:
         errors.append('SIDEKICK_LESSONS_SMOKE spends model calls on every start. Switch it off once the check has run.')
     if values.get('SMTP_SECURITY') not in {'starttls', 'ssl'}:
         errors.append('SMTP_SECURITY must use starttls or ssl.')

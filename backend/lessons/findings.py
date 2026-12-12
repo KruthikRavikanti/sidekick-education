@@ -13,7 +13,7 @@ from backend.gap.config import CONFIG
 from backend.gap.targets import subject_for
 from backend.gap.vision import redact
 
-from .engine.intake import num, same
+from .engine.intake import num, rounding_answer, same
 
 
 def _decode(value, default=None):
@@ -120,7 +120,16 @@ def apply_key(findings, key_items):
             continue
         get = (lambda name: str(entry.get(name) or '')) if isinstance(entry, dict) else (lambda name: str(getattr(entry, name, '') or ''))
         item['answer'], item['check'], item['slip'] = get('answer').strip()[:300], get('check').strip()[:300], get('slip').strip()[:300]
-        if not item['answer'] or not item['check']:
+        rounded = rounding_answer(item['problem'])
+        if rounded is not None:
+            # "Round 347 to the nearest hundred" cannot be written as arithmetic, so code works it out from the problem
+            # itself. The key must agree with it, or the problem is not what it looks like and is held back.
+            if item['answer'] and not same(item['answer'], rounded):
+                item['hold'] = True
+                notes.append(f"item {item['n']}: the answer key and the rounding worked by code disagree; held back")
+                continue
+            item['answer'], item['check'], item['worked'] = rounded, '', True
+        elif not item['answer'] or not item['check']:
             item['hold'] = True
             notes.append(f"item {item['n']}: no answer key that code can re-work; held back")
             continue

@@ -101,9 +101,10 @@ class BoundedBodyMiddleware:
 async def lifespan(_app):
     """Nothing runs at startup unless the lesson smoke check is asked for (see backend/lessons/smoke.py)."""
     task = None
-    if os.getenv("SIDEKICK_LESSONS_SMOKE", "").strip().casefold() in {"1", "true", "yes", "on"}:
+    option = os.getenv("SIDEKICK_LESSONS_SMOKE", "").strip().casefold()
+    if option not in {"", "0", "false", "no", "off"}:
         from .lessons import smoke
-        task = asyncio.create_task(smoke.run_and_log())
+        task = asyncio.create_task(smoke.run_and_log(option))
     yield
     if task and not task.done():
         task.cancel()

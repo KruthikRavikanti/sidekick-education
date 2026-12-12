@@ -271,10 +271,20 @@ def test_listen_back_counts_numbers_however_they_are_written():
             ('That makes two thousand.', 'That makes 2,000.'), ('Put one ten with the ones.', 'Put 1 10 with the ones.'), ('Nice.', 'Nice!')]
     for said, heard in same:
         assert voice.heard_right(said, heard) == 1.0, said
+    # Decimals: words, digits and a trailing zero are one number. This once cost a decimals lesson its voice:
+    # the script said "Three point six zero" and the listener wrote "3.60".
+    for said, heard in [('Three point six zero', '3.60'), ('Three point six', '3.6.'), ('Is three point six zero bigger?', 'Is 3.60 bigger?'), ('Point five is a half.', '0.5 is a half.'),
+                        ('Zero point two five', '.25'), ('It costs one dollar and twenty-five cents.', 'It costs $1.25.'),
+                        ('Eight months cost five hundred dollars.', 'Eight months cost $500.'), ('One dollar and fifty cents', '$1.50')]:
+        assert voice.heard_right(said, heard) >= .7, (said, heard, voice._tokens(said), voice._tokens(heard))
+    assert voice.heard_right('Three point six', 'Three point five') == 0.0 and voice.heard_right('Three point six.', '36') == 0.0
+    # A number never runs on across a full stop. This once cost a percent lesson its voice: "stands for forty. One quarter" read as 41.
+    assert voice.heard_right('Now this whole bar stands for forty. One quarter of the bar shows ten.', 'Now this whole bar stands for 40. One quarter of the bar shows 10.') == 1.0
+    assert voice._tokens('Twenty, five and thirty-one. Six') == ['20', '5', 'and', '31', '6']
     # A number that came out as another number is never close enough, however alike the rest is.
     assert voice.heard_right('Five times three is fifteen.', 'Five times three is fifty.') == 0.0
     assert voice.heard_right('The area is fifteen squares.', 'The area is squares.') == 0.0
-    assert .7 < voice.heard_right('Eight months costs five hundred dollars.', 'Eight months costs $500.') < 1
+    assert voice.heard_right('It costs five hundred dollars.', 'It costs $50.') == 0.0
 
 
 def test_voice_records_every_clip_times_it_and_rerecords_only_what_was_off():
@@ -320,9 +330,51 @@ def test_openai_voice_sends_no_name_and_reads_pcm(monkeypatch):
     assert body == {'model': 'gpt-4o-mini-tts', 'voice': 'cedar', 'input': 'Area is the inside.', 'response_format': 'pcm', 'instructions': voice.STYLE['l']}
     assert seen[0].headers['authorization'] == 'Bearer test-key'
     assert run(speaker.hear(b'mp3')) == 'Area is the inside.' and b'gpt-transcribe' in seen[1].content
-    failing = voice.OpenAIVoice(transport=httpx.MockTransport(lambda request: httpx.Response(500)))
-    with pytest.raises(voice.VoiceError):
+    # Busy or down, however often it is asked: the voice gives up with a reason that is safe to log.
+    failing = voice.OpenAIVoice(transport=httpx.MockTransport(lambda request: httpx.Response(500, json={'error': {'type': 'server_error', 'message': 'Hello. was in the prompt'}})), backoff=0)
+    with pytest.raises(voice.VoiceError) as stopped:
         run(failing.speak('Hello.', 'o'))
+    assert stopped.value.code == 'voice_unavailable' and stopped.value.detail == 'speech http 500 server_error' and 'Hello' not in stopped.value.detail
+
+
+def test_openai_voice_waits_when_busy_and_steps_down_to_a_plainer_voice_when_turned_down(monkeypatch):
+    import httpx
+    import numpy as np
+    monkeypatch.setenv('VISION_API_KEY', 'test-key')
+    monkeypatch.setenv('VISION_MODEL', 'test-model')
+    sound = (np.sin(np.arange(24000) / 20) * 9000).astype('<i2').tobytes()
+    asked, busy = [], [True]
+
+    def handler(request):
+        if request.url.path.endswith('/audio/transcriptions'):
+            model = request.content.split(b'name="model"')[1].split(b'--')[0].strip().decode()
+            asked.append(('hear', model))
+            return httpx.Response(200, json={'text': 'ok'}) if model == 'whisper-1' else httpx.Response(404, json={'error': {'code': 'model_not_found'}})
+        body = json.loads(request.content)
+        asked.append((body['model'], body['voice'], 'instructions' in body))
+        if busy[0]:
+            busy[0] = False
+            return httpx.Response(429, json={'error': {'type': 'rate_limit'}})
+        if body['voice'] in ('marin', 'cedar'):
+            return httpx.Response(400, json={'error': {'type': 'invalid_request_error', 'code': 'invalid_value', 'param': 'voice'}})
+        return httpx.Response(200, content=sound)
+
+    speaker = voice.OpenAIVoice(transport=httpx.MockTransport(handler), backoff=0)
+    assert len(run(speaker.speak('One.', 'o'))) == 24000
+    # Busy once, asked again; the chosen voice turned down, a plainer one taken; and that one kept for the next line.
+    assert asked == [('gpt-4o-mini-tts', 'marin', True), ('gpt-4o-mini-tts', 'marin', True), ('gpt-4o-mini-tts', 'nova', True)]
+    run(speaker.speak('Two.', 'o'))
+    run(speaker.speak('Three.', 'l'))
+    assert speaker.name == 'openai:gpt-4o-mini-tts/nova+gpt-4o-mini-tts/echo'
+    assert asked[3:] == [('gpt-4o-mini-tts', 'nova', True), ('gpt-4o-mini-tts', 'cedar', True), ('gpt-4o-mini-tts', 'echo', True)]
+    # The listener steps down the same way, and remembers.
+    assert run(speaker.hear(b'mp3')) == 'ok' and run(speaker.hear(b'mp3')) == 'ok'
+    assert [entry for entry in asked if entry[0] == 'hear'] == [('hear', 'gpt-transcribe'), ('hear', 'gpt-4o-mini-transcribe'), ('hear', 'whisper-1'), ('hear', 'whisper-1')]
+    # A refused key is not worked around.
+    refused = voice.OpenAIVoice(transport=httpx.MockTransport(lambda request: httpx.Response(401, json={'error': {'code': 'invalid_api_key'}})), backoff=0)
+    with pytest.raises(voice.VoiceError) as stopped:
+        run(refused.speak('One.', 'o'))
+    assert stopped.value.detail == 'speech http 401 invalid_api_key'
 
 
 def test_model_steps_use_the_right_model_and_the_second_reader_falls_back_to_no_pictures(monkeypatch):
@@ -383,6 +435,14 @@ def test_build_never_teaches_from_an_unsure_miss():
     # "15 squares" is the right number with a word after it.
     result, adapter = make(page(item('4', 'Area of a 5 by 3 rectangle =', '15 squares', 'not right')))
     assert result.outcome == 'nothing_to_teach' and adapter.calls == ['key']
+    # Rounding cannot be written as arithmetic. Code works it out from the problem itself, and the key has to agree.
+    assert [intake.rounding_answer(text) for text in ('Round 347 to the nearest hundred.', '2. Round 3.46 to the nearest tenth', 'Round 650 to the nearest hundred =',
+            'Round 347 to the nearest hundred, then add 5.', '347 + 100 =')] == ['300', '3.5', '700', None, None]
+    rounding = page(item('2', 'Round 347 to the nearest hundred.', '400', 'not right', skill='3.NBT.A.1-1'))
+    result, adapter = make(copy.deepcopy(rounding), adapter=FakeAdapter(answer='300', check='347 ≈ 300'))
+    assert result.ok and result.brief['item']['answer'] == '300' and result.brief['item']['key'].startswith('worked again by code') and result.brief['slip']['confirmed_by_code']
+    result, adapter = make(copy.deepcopy(rounding), adapter=FakeAdapter(answer='350', check=''))
+    assert result.outcome == 'nothing_to_teach' and adapter.calls == ['key']
     # "16 squares" is compared, and shown, as the number.
     result, adapter = make(page(item('4', 'Area of a 5 by 3 rectangle =', '16 squares', 'not right')))
     assert result.ok and result.lesson['source']['kid_answer'] == '16'
@@ -441,28 +501,56 @@ def test_build_drops_a_lesson_whose_voice_says_other_words():
 
     class Broken(ToneVoice):
         async def speak(self, text, who):
-            raise voice.VoiceError('voice_unavailable')
+            raise voice.VoiceError('voice_unavailable', 'speech http 400 invalid_value voice')
 
-    with pytest.raises(voice.VoiceError):
+    with pytest.raises(voice.VoiceError) as stopped:
         make(speaker=Broken())
+    # What was done before the voice gave out travels with the error, for the log.
+    assert stopped.value.result.model_calls == 3 and stopped.value.result.history[-1] == {'stage': 'voice', 'problems': ['voice_unavailable: speech http 400 invalid_value voice']}
 
 
-def test_smoke_run_builds_from_a_made_up_page_and_never_raises():
+def test_smoke_pages_are_made_up_teachable_and_never_raise(capsys):
+    # Every made-up page has exactly one answer to teach from, on a skill in the skill map, with pieces to suggest.
+    rows = intake.skill_rows()
+    for name, made_up in smoke.PAGES.items():
+        asked = [entry for entry in made_up['items'] if entry['ask']]
+        assert len(asked) == 1 and made_up['private'] == [] and all(entry['subskill_id'] in rows for entry in made_up['items']), name
+
     class Adapter(FakeAdapter):
         async def key(self, problems):
             self.calls.append('key')
-            return LessonKey(items=[KeyItem(id=problem['id'], answer='28', check='47 - 19 = 28', slip='') for problem in problems])
+            return LessonKey(items=[KeyItem(id=problem['id'], answer='15', check='5 × 3 = 15', slip='') for problem in problems])
 
-    regroup = SHIPPED.get('regroup-tens') or next((s for s in SHIPPED.values() if s['source'].get('answer') == '28'), None)
-    if regroup:
-        result = run(smoke.run(adapter=Adapter([copy.deepcopy(regroup)]), voice=voice.SilentVoice(), robot=FakeRobot()))
-        assert result['status'] == 'built' and result['modelCalls'] == 3 and result['seconds'] >= 0
+    result = run(smoke.run(adapter=Adapter(), voice=voice.SilentVoice(), robot=FakeRobot(), page='area'))
+    assert result['status'] == 'built' and result['page'] == 'area' and result['modelCalls'] == 3 and 'grid' in result['pieces']
 
     class Down(FakeAdapter):
         async def key(self, problems):
             raise ExtractionError('provider_unavailable', 'no', 503)
 
     assert run(smoke.run(adapter=Down(), voice=voice.SilentVoice(), robot=FakeRobot()))['code'] == 'provider_unavailable'
+
+
+def test_smoke_at_start_logs_each_page_and_can_show_the_script(monkeypatch, capsys):
+    import base64
+    import zlib
+
+    async def one(page='subtraction', keep=None, **_):
+        if keep is not None and page == 'area':
+            keep['lesson'] = checked()
+        return {'page': page, 'status': 'built' if page == 'area' else 'failed', **({} if page == 'area' else {'code': 'not_verified'})}
+
+    monkeypatch.setattr(smoke, 'run', one)
+    monkeypatch.setattr(smoke, 'PAGES', {'area': smoke.PAGES['area'], 'rounding': smoke.PAGES['rounding']})
+    summary = run(smoke.run_and_log('all:show'))
+    assert summary['built'] == 1 and summary['of'] == 2 and summary['pages'] == {'area': 'built', 'rounding': 'not_verified'}
+    assert service.health.__module__ and service._smoke['status'] == 'done'
+    lines = capsys.readouterr().out.splitlines()
+    assert sum(line.startswith('lesson smoke {') for line in lines) == 2 and lines[-1].startswith('lesson smoke-done {')
+    parts = [line.split(' ', 4) for line in lines if line.startswith('lesson smoke-script area ')]
+    packed = ''.join(part[4] for part in parts)
+    assert json.loads(zlib.decompress(base64.b64decode(packed)))['title'] == AREA['title'] and parts[0][3] == f'1/{len(parts)}'
+    service.set_smoke({'status': 'not_run'})
 
 
 # ------------------------------------------------------------------ findings from a stored upload

@@ -48,7 +48,8 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
     except RobotUnavailable:
         outcome = {'code': 'robot_unavailable'}
     except VoiceError as error:
-        outcome = {'code': error.code}
+        done = error.result
+        outcome = {'code': error.code, 'detail': error.detail, 'modelCalls': done.model_calls if done else 0, 'robotRuns': done.robot_runs if done else 0}
     except Exception as error:   # a build must never take the server down, and its text is never logged
         outcome = {'code': 'processing_failed', 'kind': type(error).__name__}
     try:
@@ -62,7 +63,8 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
     except sqlite3.IntegrityError:
         # The upload (or the child) was deleted while the lesson was being built. There is nothing to keep.
         status, outcome, lesson_id = 'none', {'code': 'upload_gone'}, None
-    log('build', job=job['id'][:8], status=status, code=outcome.get('code'), model_calls=outcome.get('modelCalls', 0), robot_runs=outcome.get('robotRuns', 0))
+    log('build', job=job['id'][:8], status=status, code=outcome.get('code'), model_calls=outcome.get('modelCalls', 0), robot_runs=outcome.get('robotRuns', 0),
+        **({'detail': '"' + outcome['detail'] + '"'} if outcome.get('detail') else {}))
     return (lesson_id if status == 'done' else None), outcome
 
 

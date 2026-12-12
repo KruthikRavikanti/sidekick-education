@@ -175,9 +175,11 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
                 result.outcome = 'voice_failed'
                 return result
     except VoiceError as error:
-        result.history.append({'stage': 'voice', 'problems': [error.code]})
+        result.history.append({'stage': 'voice', 'problems': [f'{error.code}: {error.detail}'.rstrip(': ')]})
         result.outcome = 'voice_failed'
+        error.result = result   # what was done before the voice gave out, for the log
         raise
+    result.voice = getattr(voice, 'name', '') or result.voice   # the voices that were really used, once they have spoken
     result.outcome = 'built'
     return result
 

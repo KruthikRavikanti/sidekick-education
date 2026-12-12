@@ -39,6 +39,18 @@ def _first(out, k, right, cands):
     return False
 OPS = {'+': lambda a, b: a + b, '-': lambda a, b: a - b, 'x': lambda a, b: a * b, '/': lambda a, b: a / b if b else None}
 
+_ROUND_UNITS = {'ten': 10, '10': 10, 'hundred': 100, '100': 100, 'thousand': 1000, '1000': 1000, 'whole number': 1, 'whole': 1, 'tenth': Fraction(1, 10), 'hundredth': Fraction(1, 100)}
+
+def rounding_answer(problem):
+    """The right answer to "Round 347 to the nearest hundred", worked out from the problem itself, or None when the
+    problem is not exactly that. Rounding cannot be written as plain arithmetic, so this is how code checks it."""
+    low = re.sub(r'^\s*\d+[.)]\s+', '', str(problem).lower().replace(',', '')).strip()
+    m = re.fullmatch(r'round\s+(\d+(?:\.\d+)?)\s+to the nearest\s+(ten|hundred|thousand|whole number|whole|tenth|hundredth|1000|100|10)\s*[.=?]?\s*', low)
+    if not m: return None
+    n, u = _f(m[1]), _ROUND_UNITS[m[2]]
+    lo = (n // u) * u; right = lo + u if n - lo >= Fraction(u) / 2 else lo
+    return str(right.numerator) if right.denominator == 1 else str(float(right))
+
 def more_slips(problem, kid):
     """Slips beyond whole-number sums: rounding, order of operations, decimals, fractions, negatives, powers,
     percents, one-step equations, the mean and its cousins. Same rule as before: a slip counts only when it
@@ -260,7 +272,7 @@ def brief(F):
             if r is not True: notes.append(f'{tag}: the answer key "{it["check"]}" does not hold ({r}); left out'); continue
             if num(it['answer']) is not None and check_fact(f"({re.split('[=≈]', it['check'])[-1]}) = {it['answer']}") is not True: notes.append(f'{tag}: the answer "{it["answer"]}" does not match its own working "{it["check"]}"; left out'); continue
             it['key'] = 'worked again by code'
-        else: it['key'] = 'not checkable by code; goes to the second reader'
+        else: it['key'] = 'worked again by code, from the problem itself' if it.get('worked') else 'not checkable by code; goes to the second reader'
         it['correct'] = same(it['kid_answer'], it['answer']) or (num(it['answer']) is None and it.get('marked') == 'right')   # a written explanation cannot be compared by code, so the teacher's tick on the page decides it
         if num(it['answer']) is not None and it.get('marked') in ('right', 'not right') and (it.get('marked') == 'right') != it['correct']: notes.append(f"{tag}: the page is marked {it['marked']} but the arithmetic says otherwise; the arithmetic is used")
         if it['correct']: right.append(it); continue

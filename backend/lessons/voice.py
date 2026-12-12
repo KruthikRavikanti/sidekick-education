@@ -22,9 +22,29 @@ STYLE = {
 
 
 class VoiceError(Exception):
-    def __init__(self, code):
-        self.code = code
+    """The voice or the listener could not be used. `detail` is safe to log: a status and the provider's short
+    error labels, never a message, a prompt or a line of the lesson."""
+
+    def __init__(self, code, detail=''):
+        self.code, self.detail, self.result = code, str(detail)[:160], None
         super().__init__(code)
+
+
+def _why(response):
+    """The status and the provider's own short labels for an error (its type, code and the setting it names)."""
+    labels = []
+    try:
+        error = response.json().get('error') or {}
+        labels = [re.sub(r'[^A-Za-z0-9_.-]', '', str(error.get(key) or ''))[:40] for key in ('type', 'code', 'param')]
+    except Exception:
+        pass
+    return ' '.join(part for part in [f'http {response.status_code}'] + labels if part)
+
+
+# Used when the provider turns the chosen voice or speech model down: plain choices every speech model takes.
+FALLBACK_VOICE = {'o': 'nova', 'l': 'echo'}
+FALLBACK_TTS_MODEL = 'tts-1'
+FALLBACK_STT_MODELS = ('gpt-4o-mini-transcribe', 'whisper-1')
 
 
 class SilentVoice:
@@ -39,47 +59,96 @@ class SilentVoice:
 
 
 class OpenAIVoice:
-    """The provider's speech model reads a line; its transcription model listens back. Same account as the reader."""
+    """The provider's speech model reads a line; its transcription model listens back. Same account as the reader.
 
-    def __init__(self, settings=None, transport=None):
+    A request the provider is too busy for is tried again after a short wait. A request it turns down (an unknown
+    voice, model or setting) is tried again with plainer choices, and the first choice that works is kept for the
+    rest of the lesson, so one lesson keeps one voice for each friend.
+    """
+
+    def __init__(self, settings=None, transport=None, backoff=2.0):
         from backend.provider import VisionSettings
         from .config import LessonSettings
         self.settings = settings or LessonSettings.from_env()
         self.provider = VisionSettings.from_env()
         self.name = f'openai:{self.settings.tts_model}'
-        self.transport = transport
-        self._limit = asyncio.Semaphore(4)
+        self.transport, self.backoff = transport, backoff
+        self._limit = asyncio.Semaphore(3)
+        self._speaks, self._hears = {}, None   # the choices that worked
 
     def _client(self):
         return httpx.AsyncClient(timeout=min(self.provider.timeout, 90), follow_redirects=False, transport=self.transport)
 
+    async def _send(self, path, **body):
+        """POST, waiting and trying again when the provider is busy or the connection drops. Returns (response, why not)."""
+        why = 'no answer'
+        for attempt in range(3):
+            try:
+                async with self._limit, self._client() as client:
+                    response = await client.post(f'{self.provider.base_url}{path}', headers={'Authorization': f'Bearer {self.provider.api_key}'}, **body)
+            except httpx.HTTPError as error:
+                why = 'network ' + type(error).__name__
+            else:
+                if response.status_code != 429 and response.status_code < 500:
+                    return response, ''
+                why = _why(response)
+                try:
+                    asked = float(response.headers.get('retry-after') or 0)
+                except ValueError:
+                    asked = 0
+                await asyncio.sleep(min(asked, 20) if asked and self.backoff else 0)
+            await asyncio.sleep(self.backoff * (attempt + 1))
+        return None, why
+
+    def _speech_choices(self, who):
+        who = 'l' if who == 'l' else 'o'
+        model = self.settings.tts_model
+        voice = self.settings.tts_voice_trick if who == 'l' else self.settings.tts_voice
+        style = None if model.startswith('tts-1') else STYLE[who]
+        choices = [(model, voice, style), (model, FALLBACK_VOICE[who], style), (model, FALLBACK_VOICE[who], None), (FALLBACK_TTS_MODEL, FALLBACK_VOICE[who], None)]
+        kept = self._speaks.get(who)
+        return [kept] if kept else list(dict.fromkeys(choices))
+
     async def speak(self, text, who):
         import numpy as np
-        voice = self.settings.tts_voice_trick if who == 'l' else self.settings.tts_voice
-        payload = {'model': self.settings.tts_model, 'voice': voice, 'input': text, 'response_format': 'pcm'}
-        if not self.settings.tts_model.startswith('tts-1'):
-            payload['instructions'] = STYLE['l' if who == 'l' else 'o']
-        try:
-            async with self._limit, self._client() as client:
-                response = await client.post(f'{self.provider.base_url}/audio/speech', json=payload, headers={'Authorization': f'Bearer {self.provider.api_key}'})
-        except httpx.HTTPError:
-            raise VoiceError('voice_unavailable') from None
-        if response.status_code >= 400 or len(response.content) < 2000 or len(response.content) > 12_000_000:
-            raise VoiceError('voice_unavailable')
-        return np.frombuffer(response.content[:len(response.content) // 2 * 2], dtype='<i2').astype(np.float32) / 32768.0
+        why = ''
+        for model, voice, style in self._speech_choices(who):
+            payload = {'model': model, 'voice': voice, 'input': text, 'response_format': 'pcm'}
+            if style:
+                payload['instructions'] = style
+            response, why = await self._send('/audio/speech', json=payload)
+            if response is None:
+                break   # busy or unreachable after several tries: another voice would not help
+            if response.status_code < 400 and 2000 <= len(response.content) <= 12_000_000:
+                self._speaks.setdefault('l' if who == 'l' else 'o', (model, voice, style))
+                # The record of a lesson says which voices it was read in, in case a plainer one had to be used.
+                self.name = 'openai:' + '+'.join(dict.fromkeys(f'{kept[0]}/{kept[1]}' for kept in (self._speaks.get(key) for key in ('o', 'l')) if kept))[:60]
+                return np.frombuffer(response.content[:len(response.content) // 2 * 2], dtype='<i2').astype(np.float32) / 32768.0
+            why = _why(response) if response.status_code >= 400 else f'http {response.status_code} sound of {len(response.content)} bytes'
+            if response.status_code in (401, 403):
+                break   # the key itself was refused
+        raise VoiceError('voice_unavailable', 'speech ' + why)
 
     async def hear(self, mp3):
         if not self.settings.stt_model:
             return None
-        try:
-            async with self._limit, self._client() as client:
-                response = await client.post(f'{self.provider.base_url}/audio/transcriptions', headers={'Authorization': f'Bearer {self.provider.api_key}'},
-                                             data={'model': self.settings.stt_model, 'language': 'en'}, files={'file': ('clip.mp3', mp3, 'audio/mpeg')})
-            if response.status_code >= 400:
-                raise VoiceError('listener_unavailable')
-            return str(response.json().get('text') or '')
-        except (httpx.HTTPError, ValueError):
-            raise VoiceError('listener_unavailable') from None
+        why = ''
+        for model in ([self._hears] if self._hears else list(dict.fromkeys((self.settings.stt_model,) + FALLBACK_STT_MODELS))):
+            response, why = await self._send('/audio/transcriptions', data={'model': model, 'language': 'en'}, files={'file': ('clip.mp3', mp3, 'audio/mpeg')})
+            if response is None:
+                break
+            if response.status_code < 400:
+                try:
+                    heard = str(response.json().get('text') or '')
+                except ValueError:
+                    why = 'unreadable answer'
+                    continue
+                self._hears = model
+                return heard
+            why = _why(response)
+            if response.status_code in (401, 403):
+                break
+        raise VoiceError('listener_unavailable', 'listen ' + why)
 
 
 def make_voice(settings=None):
@@ -172,8 +241,11 @@ def _tokens(text):
         value, base, last = None, None, None
 
     text = re.sub(r'(?<=\d),(?=\d{3}\b)', '', text.lower().replace('-', ' '))
-    for word in re.findall(r"\d+(?:\.\d+)?|[a-z']+", text):
-        if word[0].isdigit():
+    text = re.sub(r'(?<![\d.])\.(?=\d)', '0.', text)   # ".5" is 0.5
+    for word in re.findall(r"\d+(?:\.\d+)?|[a-z']+|[.,;:!?]", text):
+        if word in '.,;:!?':
+            push()   # a number never runs on across a full stop or a comma: "forty. One quarter" is 40 and 1, not 41
+        elif word[0].isdigit():
             push()
             out.append(word)
         elif word in TENS:
@@ -202,6 +274,45 @@ def _tokens(text):
             push()
             out.append(word)
     push()
+    return _decimals(_money(out))
+
+
+def _money(tokens):
+    """Write money one way: "one dollar and twenty-five cents" is 1.25, and "125 dollars" is 125, as in "$1.25" and "$125"."""
+    out, at = [], 0
+    while at < len(tokens):
+        token = tokens[at]
+        if token.isdigit() and at + 1 < len(tokens) and tokens[at + 1] in ('dollar', 'dollars'):
+            cents = at + 3 if at + 2 < len(tokens) and tokens[at + 2] == 'and' else at + 2
+            if cents + 1 < len(tokens) and tokens[cents].isdigit() and len(tokens[cents]) <= 2 and tokens[cents + 1] in ('cent', 'cents'):
+                out.append(f'{token}.{int(tokens[cents]):02d}')
+                at = cents + 2
+                continue
+            out.append(token)
+            at += 2
+            continue
+        out.append(token)
+        at += 1
+    return out
+
+
+def _decimals(tokens):
+    """Write every decimal one way, so "three point six zero", "3.60" and "3.6" are the same number, and so are
+    "point five" and "0.5". A listener writes digits where a script has words."""
+    out, at = [], 0
+    while at < len(tokens):
+        token = tokens[at]
+        whole = token if token.isdigit() else None
+        point = at + 1 if whole is not None else at
+        if point < len(tokens) and tokens[point] == 'point' and point + 1 < len(tokens) and tokens[point + 1].isdigit() and len(tokens[point + 1]) == 1:
+            end = point + 1
+            while end < len(tokens) and tokens[end].isdigit() and len(tokens[end]) == 1:
+                end += 1
+            token, at = (whole or '0') + '.' + ''.join(tokens[point + 1:end]), end - 1
+        if re.fullmatch(r'\d+\.\d+', token):
+            token = token.rstrip('0').rstrip('.')
+        out.append(token)
+        at += 1
     return out
 
 
@@ -216,7 +327,9 @@ def heard_right(script_text, heard_text):
     be a little off in its small words, never in its numbers."""
     want, heard = _tokens(script_text), _tokens(heard_text)
     missing = list(_big_numbers(want))
-    for number in _big_numbers(heard):
+    # A listener may write "one dollar and twenty-five cents" as "$1.25": the 25 is there, inside a decimal.
+    inside = [part for token in heard if re.fullmatch(r'\d+\.\d+', token) for part in token.split('.')]
+    for number in _big_numbers(heard) + _big_numbers(inside):
         if number in missing:
             missing.remove(number)
     if missing:

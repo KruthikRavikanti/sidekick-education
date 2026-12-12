@@ -94,9 +94,13 @@ def _smoke(args):
     from . import smoke
     if args.voice:
         os.environ['SIDEKICK_LESSON_VOICE'] = args.voice
-    result = asyncio.run(smoke.run())
-    print(json.dumps(result, ensure_ascii=False, indent=1))
-    return 0 if result.get('status') == 'built' else 1
+    pages = list(smoke.PAGES) if args.page == 'all' else [args.page]
+    bad = 0
+    for page in pages:
+        result = asyncio.run(smoke.run(page=page))
+        print(json.dumps(result, ensure_ascii=False, indent=1))
+        bad += result.get('status') != 'built'
+    return 1 if bad else 0
 
 
 def _security():
@@ -137,6 +141,7 @@ def main():
     verify.set_defaults(run=_verify)
     smoke = commands.add_parser('smoke')
     smoke.add_argument('--voice', choices=['openai', 'silent'])
+    smoke.add_argument('--page', default='subtraction', help='one of the made-up pages, or all')
     smoke.set_defaults(run=_smoke)
     commands.add_parser('status').set_defaults(run=_status)
     drain = commands.add_parser('drain')
