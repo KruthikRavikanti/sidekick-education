@@ -181,15 +181,14 @@
 .seg{flex:1;min-width:0;background:none;padding:6px 0;min-height:48px;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:left}
 .bar{display:block;height:12px;border-radius:999px;background:#ddd2b8;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--forest)}.seg.done .bar i{background:#7f9a2f}
 .lb{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seg.kid .lb::before,.dot1{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:6px}
+.seg.kid .lb::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:6px}
 .tog{flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:var(--cream);font-weight:800;font-size:15px}.tog[aria-pressed="true"]{background:var(--forest);color:var(--sand)}
-.note{font-size:14px;font-weight:700;color:#3d6b52;display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px}
 .toast{background:var(--forest);color:var(--sand);border-radius:16px;padding:10px 16px;font-size:15px}
 @media (max-width:560px){.wrap{padding:12px 12px 20px}.board{padding:16px 14px;border-radius:28px}.lb{font-size:11px}.head{width:72px;height:72px}.head svg{width:56px;height:56px}.again{width:48px;height:48px}}
 
 svg .new,.sq{transform-box:fill-box;transform-origin:center}
 .clock .dig{margin-top:10px}
-.short .note{display:none}.short .board{padding:12px 20px;gap:8px;border-radius:28px}.short .head{width:66px;height:66px}.short .head svg{width:52px;height:52px}.short .cap{min-height:0;padding:10px 18px;font-size:20px}.short .ctl{margin-top:8px;padding:6px 12px}.short .top{gap:6px}
+.short .board{padding:12px 20px;gap:8px;border-radius:28px}.short .head{width:66px;height:66px}.short .head svg{width:52px;height:52px}.short .cap{min-height:0;padding:10px 18px;font-size:20px}.short .ctl{margin-top:8px;padding:6px 12px}.short .top{gap:6px}
 .kgroup{grid-column:1/-1;font-size:26px;color:var(--forest);margin:18px 0 0}
 .hear{flex:none;width:40px;height:40px;border-radius:50%;background:var(--forest);display:grid;place-items:center;padding:0;margin-right:-4px}
 

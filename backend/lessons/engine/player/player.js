@@ -394,7 +394,6 @@ window.addEventListener('resize', fit);
 function loadLesson(L, base) {
   S.L = L; S.base = base; S.started = S.ended = false; S.token++; S.beat = 0; URLS = {};
   $('board').classList.remove('started'); $('ptitle').textContent = L.title || 'Lesson'; $('psub').textContent = L.sub || '';
-  if ($('note2')) $('note2').textContent = (FRAME ? 'Made from your page.' : L.from_upload ? 'Built from an uploaded page.' : 'An example lesson with made-up student work.') + (L.voiced === false ? '' : ' The voices are computer-made.');
   tg($('chip'), 'none', !L.source); if (L.source) { $('chiplab').textContent = L.source.label || ''; $('chipq').textContent = L.source.problem || ''; $('chipans').textContent = L.source.kid_answer || ''; $('sliplab').textContent = (L.source.title || '').toUpperCase(); $('slipq').textContent = L.source.problem || ''; $('slipans').textContent = L.source.kid_answer || ''; }
   $('sticktext').textContent = L.trick || '';
   $('segs').innerHTML = ''; segs = L.parts.map((p, i) => { const b = document.createElement('button'); b.className = 'seg' + (p.kid ? ' kid' : ''); b.innerHTML = '<span class="bar"><i></i></span><span class="lb"></span>'; b.lastChild.textContent = p.name; b.setAttribute('aria-label', 'Go to part ' + (i + 1) + ': ' + p.name); b.addEventListener('click', () => { if (!S.started) start(i); else go(i); }); $('segs').appendChild(b); return b; });
