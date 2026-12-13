@@ -482,7 +482,7 @@ export function WorksheetReader() {
         ) : (
           <>
             <h1 className="upload-heading" ref={headingRef} tabIndex={-1}>
-              Upload any of your homework
+              Upload any of your work
             </h1>
             <section
               className={`upload-card ${file ? "has-photo" : ""}`}

@@ -50,7 +50,7 @@ test("the upload page has one clear heading and keeps its photo and PDF guidance
   page,
 }) => {
   const heading = page.getByRole("heading", {
-    name: "Upload any of your homework",
+    name: "Upload any of your work",
     level: 1,
     exact: true,
   });
@@ -172,7 +172,7 @@ test("retaking or changing a photo focuses the heading and preserves the preview
   await page.getByLabel("Choose work image", { exact: true }).setInputFiles(
     path.join(root, "fixtures/pages/math-worksheet.png"),
   );
-  const heading = page.getByRole("heading", { name: "Upload any of your homework", exact: true });
+  const heading = page.getByRole("heading", { name: "Upload any of your work", exact: true });
   const preview = page.getByRole("img", { name: "Preview of your selected work" });
   await expect(preview).toBeVisible();
   const selectedPhoto = await preview.getAttribute("src");
@@ -192,7 +192,7 @@ test("retaking or changing a photo focuses the heading and preserves the preview
 test("starting over or removing the selected photo returns focus to the upload heading", async ({
   page,
 }) => {
-  const heading = page.getByRole("heading", { name: "Upload any of your homework", exact: true });
+  const heading = page.getByRole("heading", { name: "Upload any of your work", exact: true });
   const input = page.getByLabel("Choose work image", { exact: true });
   const preview = page.getByRole("img", { name: "Preview of your selected work" });
   for (const label of ["Start over", "Remove photo"]) {
@@ -368,7 +368,7 @@ test("fractions results let the child browse mistakes, steps, blanks, uncertaint
 
   await page.getByRole("button", { name: "Upload more work" }).click();
   await expect(
-    page.getByRole("heading", { name: "Upload any of your homework", exact: true }),
+    page.getByRole("heading", { name: "Upload any of your work", exact: true }),
   ).toBeFocused();
   await expect(
     page.getByRole("img", { name: "Preview of your selected work" }),
