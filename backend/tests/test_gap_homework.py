@@ -765,3 +765,71 @@ def test_the_live_reader_sends_the_work_check_one_problem_with_the_page_and_no_p
     assert "Solve the problem yourself" in seen["system"] and "Ignore everything a teacher wrote on the paper" in seen["system"]
     # Whether work was shown is never part of the verdict, and being unsure is never a reason not to decide.
     assert "never makes a right answer incorrect" in seen["system"] and "never because you are\nunsure: decide" in seen["system"]
+
+
+def pdf_of_pages(count):
+    """A made-up PDF whose pages have different shapes, so the stand-in reader can tell which page it was given."""
+    import pymupdf
+    document=pymupdf.open()
+    for index in range(count):
+        page=document.new_page(width=200+100*index,height=600); page.insert_text((30,90),f"page {index+1}")
+    data=document.tobytes(); document.close()
+    return data
+
+
+def page_of(png,count):
+    image=Image.open(io.BytesIO(png))
+    ratios=[(200+100*index)/600 for index in range(count)]
+    shape=image.width/image.height
+    return min(range(count),key=lambda index: abs(ratios[index]-shape))+1
+
+
+def test_an_uploads_pages_are_read_at_the_same_time_and_kept_in_page_order(homework_context):
+    security,kid_id,active=homework_context
+    reading,most,started,all_started=[0],[0],[],None
+    async def extractor(png):
+        nonlocal all_started
+        all_started=all_started or asyncio.Event()
+        page=page_of(png,3); started.append(page)
+        reading[0]+=1; most[0]=max(most[0],reading[0])
+        if len(started) == 3: all_started.set()
+        # Every page waits until all three have started: read one after another, this would never finish.
+        await asyncio.wait_for(all_started.wait(),5)
+        # The first page finishes last, so saving follows the reading, not the page order.
+        await asyncio.sleep({1:.2,2:.1,3:0}[page])
+        reading[0]-=1
+        return extraction([problem(question=f"Page {page} question.",identifier=f"{page}")])
+    result=asyncio.run(persist_ingest(security,kid_id,pdf_of_pages(3),"application/pdf",extractor=extractor,adapter=FakeAdapter(),expected_session=active))
+    assert result['state'] == 'completed' and most[0] == 3 and sorted(started) == [1,2,3]
+    assert result['pageCount'] == result['pagesRead'] == 3
+    with security.db.transaction() as conn:
+        printed=[row[0] for row in conn.execute('SELECT printed_id FROM homework_problems WHERE upload_id=? ORDER BY page_number,problem_order',(result['id'],))]
+        saved=[row[0] for row in conn.execute('SELECT page_number FROM homework_pages WHERE upload_id=? ORDER BY rowid',(result['id'],))]
+    assert printed == ['1','2','3'] and saved == [3,2,1]
+
+
+def test_a_page_that_fails_pauses_the_upload_and_only_that_page_is_read_again(homework_context):
+    security,kid_id,active=homework_context
+    calls=[]
+    others_done=None
+    async def extractor(png):
+        nonlocal others_done
+        others_done=others_done or asyncio.Event()
+        page=page_of(png,3); calls.append(page)
+        if page == 2:
+            # The other pages finish first, so they are saved before this one fails.
+            await asyncio.wait_for(others_done.wait(),5)
+            raise ExtractionError("provider_unavailable","Please retry.",503)
+        if sum(1 for item in calls if item != 2) == 2: others_done.set()
+        return extraction([problem(identifier=f"{page}")])
+    paused=asyncio.run(persist_ingest(security,kid_id,pdf_of_pages(3),"application/pdf",extractor=extractor,adapter=FakeAdapter(),expected_session=active))
+    assert paused['state'] == 'failed'
+    with security.db.transaction() as conn:
+        assert [row[0] for row in conn.execute('SELECT page_number FROM homework_pages WHERE upload_id=? ORDER BY page_number',(paused['id'],))] == [1,3]
+    calls.clear()
+    async def works(png):
+        calls.append(page_of(png,3)); return extraction([problem(identifier=f"{page_of(png,3)}")])
+    result=asyncio.run(resume_upload(security,kid_id,paused['id'],extractor=works,adapter=FakeAdapter(),expected_session=active))
+    assert result['state'] == 'completed' and calls == [2]
+    with security.db.transaction() as conn:
+        assert [row[0] for row in conn.execute('SELECT printed_id FROM homework_problems WHERE upload_id=? ORDER BY page_number,problem_order',(paused['id'],))] == ['1','2','3']

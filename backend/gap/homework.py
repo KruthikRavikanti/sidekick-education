@@ -216,6 +216,27 @@ async def _extract(extractor, png):
     return Extraction.model_validate(value).model_dump()
 
 
+async def _read_page(security,kid_id,upload_id,lease,expected_session,extractor,source,page_number,reference):
+    """Read one page of an upload and save it, with its problems, the moment it is read."""
+    png = await run_in_threadpool(read_bytes, security, reference)
+    # Top header masking and metadata stripping apply only to model input, not stored transcription.
+    image_for_model = await run_in_threadpool(mask_header, png) if source == "live" else png
+    extracted = await _extract(extractor, image_for_model)
+    if not extracted["problems"]:
+        raise ExtractionError("unreadable_page", "We couldn't find readable problems. Retake the photo with the whole worksheet in focus.", 422)
+    with security.db.transaction() as connection:
+        _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
+        connection.execute("INSERT INTO homework_pages(upload_id,page_number,extraction_json,teacher_marks_json) VALUES(?,?,?,?)", (upload_id,page_number,_json(extracted),None))
+        for index, problem in enumerate(extracted["problems"]):
+            contexts = [context for context in extracted["worksheet"]["shared_context"] if context["id"] in problem["context_refs"]]
+            directions=extracted["worksheet"].get("directions",[])
+            if any(item.get("text") or item.get("uncertain") for item in directions):
+                contexts.append({"id":"sidekick:worksheet-directions","type":"other","title":{"text":"Worksheet directions","uncertain":False},"content":{"text":"\n".join(item["text"] for item in directions if item.get("text")),"uncertain":any(item.get("uncertain") for item in directions)}})
+            marks = []
+            connection.execute("INSERT INTO homework_problems(id,upload_id,kid_id,page_number,problem_order,printed_id,extraction_json,context_json,fingerprint,teacher_marks_json,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)", (secrets.token_hex(16),upload_id,kid_id,page_number,index,problem["id"],_json(problem),_json(contexts),fingerprint(problem,contexts),_json(marks),security.clock.now()))
+    _audit(security,"worksheet_extract",f"{upload_id}:page{page_number}","extracted",model=model_for("reading") if source == "live" else "fixture",kid_id=kid_id)
+
+
 @metered_upload
 async def resume_upload(security, kid_id, upload_id, *, extractor, expected_session=None, adapter=None, raise_extraction_errors=False):
     lease = secrets.token_hex(16)
@@ -242,29 +263,16 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
     if adapter is None:
         adapter = False if source == "fixture" else VisionAdapter(private_values=private_values)
     try:
-        for page_number, reference in enumerate(references[1:], 1):
-            with security.db.transaction() as connection:
-                _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
-                page = connection.execute("SELECT * FROM homework_pages WHERE upload_id=? AND page_number=?", (upload_id,page_number)).fetchone()
-            if page:
-                continue
-            png = await run_in_threadpool(read_bytes, security, reference)
-            # Top header masking and metadata stripping apply only to model input, not stored transcription.
-            image_for_model = await run_in_threadpool(mask_header, png) if source == "live" else png
-            extracted = await _extract(extractor, image_for_model)
-            if not extracted["problems"]:
-                raise ExtractionError("unreadable_page", "We couldn't find readable problems. Retake the photo with the whole worksheet in focus.", 422)
-            with security.db.transaction() as connection:
-                _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
-                connection.execute("INSERT INTO homework_pages(upload_id,page_number,extraction_json,teacher_marks_json) VALUES(?,?,?,?)", (upload_id,page_number,_json(extracted),None))
-                for index, problem in enumerate(extracted["problems"]):
-                    contexts = [context for context in extracted["worksheet"]["shared_context"] if context["id"] in problem["context_refs"]]
-                    directions=extracted["worksheet"].get("directions",[])
-                    if any(item.get("text") or item.get("uncertain") for item in directions):
-                        contexts.append({"id":"sidekick:worksheet-directions","type":"other","title":{"text":"Worksheet directions","uncertain":False},"content":{"text":"\n".join(item["text"] for item in directions if item.get("text")),"uncertain":any(item.get("uncertain") for item in directions)}})
-                    marks = []
-                    connection.execute("INSERT INTO homework_problems(id,upload_id,kid_id,page_number,problem_order,printed_id,extraction_json,context_json,fingerprint,teacher_marks_json,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)", (secrets.token_hex(16),upload_id,kid_id,page_number,index,problem["id"],_json(problem),_json(contexts),fingerprint(problem,contexts),_json(marks),security.clock.now()))
-            _audit(security,"worksheet_extract",f"{upload_id}:page{page_number}","extracted",model=model_for("reading") if source == "live" else "fixture",kid_id=kid_id)
+        # Reading one page does not depend on any other page, so an upload's pages are read at the same time (six at
+        # once at most) and each is saved the moment it is read. A six-page PDF used to wait for one page after
+        # another, about twenty seconds each. A page already saved (an upload picked up again after a pause) is not
+        # read again, and if one page fails the others still being read are stopped and that failure pauses the upload.
+        with security.db.transaction() as connection:
+            _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
+            read_already = {row[0] for row in connection.execute("SELECT page_number FROM homework_pages WHERE upload_id=?", (upload_id,))}
+        def read_page(page_number, reference):
+            return lambda: _read_page(security,kid_id,upload_id,lease,expected_session,extractor,source,page_number,reference)
+        await run_together([read_page(page_number, reference) for page_number, reference in enumerate(references[1:], 1) if page_number not in read_already])
         with security.db.transaction() as connection:
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             pages = [json.loads(page["extraction_json"]) for page in connection.execute("SELECT extraction_json FROM homework_pages WHERE upload_id=? ORDER BY page_number", (upload_id,))]
