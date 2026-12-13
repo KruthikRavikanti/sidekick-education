@@ -105,6 +105,7 @@ async def lifespan(_app):
     from . import claude, provider
     print(provider.describe(), flush=True)
     check = provider.active_provider() == provider.CLAUDE and not fixture_mode() and os.getenv("SIDEKICK_CLAUDE_CHECK", "true").strip().casefold() not in {"0", "false", "no", "off"}
+    tier_check = provider.active_provider() == provider.OPENAI and provider.service_tier() and not fixture_mode()
     option = os.getenv("SIDEKICK_LESSONS_SMOKE", "").strip().casefold()
     smoke_wanted = option not in {"", "0", "false", "no", "off"}
 
@@ -114,11 +115,17 @@ async def lifespan(_app):
                 await claude.check()
             except Exception as error:   # the check must never take the server down
                 print(f"claude check could not run: {type(error).__name__}", flush=True)
+        if tier_check:
+            try:
+                from .gap.vision import tier_check as check_tier
+                await check_tier()
+            except Exception as error:   # the check must never take the server down
+                print(f"openai check could not run: {type(error).__name__}", flush=True)
         if smoke_wanted:
             from .lessons import smoke
             await smoke.run_and_log(option)
 
-    task = asyncio.create_task(startup()) if check or smoke_wanted else None
+    task = asyncio.create_task(startup()) if check or tier_check or smoke_wanted else None
     yield
     if task and not task.done():
         task.cancel()

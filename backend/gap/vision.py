@@ -145,17 +145,28 @@ async def structured_call(response_model: type[T], *, task: str, system: str, us
     else:
         content = user_content
     payload = {"model": settings.model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}], "response_format": {"type": "json_schema", "json_schema": {"name": re.sub(r"[^a-zA-Z0-9_-]", "_", task)[:64], "strict": True, "schema": _strict_schema(response_model.model_json_schema())}}}
+    from backend.provider import refuses_tier, service_tier, tier_refused
+    if service_tier():
+        payload["service_tier"] = service_tier()
+    chunks = None
     try:
-        async with _CONCURRENCY:
-            async with httpx.AsyncClient(timeout=settings.timeout, follow_redirects=False) as client:
-                async with client.stream("POST", f"{settings.base_url}/chat/completions", json=payload, headers={"Authorization": f"Bearer {settings.api_key}"}) as response:
-                    if response.status_code >= 400:
-                        raise ExtractionError("provider_unavailable", "Sidekick couldn't read the page right now. Please retry.", 503 if response.status_code == 429 or response.status_code >= 500 else 502)
-                    chunks = bytearray()
-                    async for chunk in response.aiter_bytes():
-                        chunks.extend(chunk)
-                        if len(chunks) > 2 * 1024 * 1024:
-                            raise ExtractionError("invalid_extraction", "The reading was incomplete. Please retry or take a clearer photo.")
+        while chunks is None:
+            async with _CONCURRENCY:
+                async with httpx.AsyncClient(timeout=settings.timeout, follow_redirects=False) as client:
+                    async with client.stream("POST", f"{settings.base_url}/chat/completions", json=payload, headers={"Authorization": f"Bearer {settings.api_key}"}) as response:
+                        if response.status_code >= 400:
+                            if "service_tier" in payload and refuses_tier(response.status_code, await response.aread()):
+                                # OpenAI turned Fast mode down: ask again at the standard speed, and stop asking for it.
+                                tier_refused(f"status {response.status_code}")
+                                payload.pop("service_tier")
+                                continue
+                            raise ExtractionError("provider_unavailable", "Sidekick couldn't read the page right now. Please retry.", 503 if response.status_code == 429 or response.status_code >= 500 else 502)
+                        received = bytearray()
+                        async for chunk in response.aiter_bytes():
+                            received.extend(chunk)
+                            if len(received) > 2 * 1024 * 1024:
+                                raise ExtractionError("invalid_extraction", "The reading was incomplete. Please retry or take a clearer photo.")
+                        chunks = received
     except httpx.TimeoutException:
         raise ExtractionError("provider_timeout", "Reading took too long. Please retry.", 504) from None
     except httpx.RequestError:
@@ -169,6 +180,42 @@ async def structured_call(response_model: type[T], *, task: str, system: str, us
         return response_model.model_validate_json(message["content"])
     except (ValidationError, ValueError, KeyError, IndexError, TypeError):
         raise ExtractionError("invalid_extraction", "The reading was incomplete. Please retry or take a clearer photo.") from None
+
+
+async def tier_check():
+    """With Fast mode asked for, put one tiny question with a picture to the reading model when the server starts.
+
+    It is the same kind of call as reading a page (a picture and a fixed-shape reply), so it proves OpenAI takes Fast
+    mode for it, and the log says which tier OpenAI actually used. Never a key, never a family's page.
+    """
+    import time
+    from backend.claude import _check_picture
+    from backend.provider import VisionSettings, refuses_tier, service_tier, tier_refused
+    tier = service_tier()
+    if not tier:
+        return
+    settings = VisionSettings.from_env("reading")
+    picture = "data:image/png;base64," + base64.b64encode(_check_picture()).decode("ascii")
+    schema = {"type": "object", "properties": {"number": {"type": "string"}}, "required": ["number"], "additionalProperties": False}
+    payload = {"model": settings.model, "service_tier": tier, "response_format": {"type": "json_schema", "json_schema": {"name": "check", "strict": True, "schema": schema}},
+               "messages": [{"role": "system", "content": "Read the number drawn in the picture."},
+                            {"role": "user", "content": [{"type": "text", "text": "Which two-digit number is drawn here? Give its digits only."}, {"type": "image_url", "image_url": {"url": picture}}]}]}
+    started = time.monotonic()
+    try:
+        async with httpx.AsyncClient(timeout=min(settings.timeout, 90), follow_redirects=False) as client:
+            response = await client.post(f"{settings.base_url}/chat/completions", json=payload, headers={"Authorization": f"Bearer {settings.api_key}"})
+        if response.status_code >= 400:
+            if refuses_tier(response.status_code, response.content):
+                tier_refused(f"status {response.status_code}")
+            else:
+                print(f"openai check failed model={settings.model} status={response.status_code}", flush=True)
+            return
+        body = response.json()
+        number = re.sub(r"\D", "", json.loads(body["choices"][0]["message"]["content"]).get("number", ""))
+        print(f"openai check {'ok' if number == '47' else 'answered, but not with 47'} model={settings.model} tier_asked={tier} "
+              f"tier_used={str(body.get('service_tier') or 'not said')[:20]} seconds={time.monotonic() - started:.1f}", flush=True)
+    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as error:
+        print(f"openai check could not finish: {type(error).__name__}", flush=True)
 
 
 def minimal_problem(problem: dict, context: list[dict] | None = None):
