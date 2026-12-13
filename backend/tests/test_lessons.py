@@ -1094,3 +1094,18 @@ def test_a_kit_request_ends_the_build_when_the_new_piece_never_passes_or_is_swit
     assert [entry['stage'] for entry in result.history] == ['piece'] * 3 and not (server_kit / 'pieces').exists()
     result, adapter = make(adapter=PieceAdapter([wanted], [broken]), new_pieces=False)
     assert result.outcome == 'kit_request' and adapter.calls == ['key', 'write']
+
+
+def test_words_past_the_edge_of_a_drawing_with_no_viewbox_are_brought_back_in(server_kit):
+    # A model may draw its own <svg> without a viewBox. The player gives it one, so the drawing can grow to hold its words.
+    from backend.lessons.engine.kit import gate
+    text = """KIT.piece('nobox', {
+  spec: { what: 'A plain drawing made without a viewBox, with a long label.', use: 'Words past the edge of a drawing are brought back in.', params: { t: 'the label' }, ops: { say: 't: new words' }, group: 'General', sample: { params: { t: 'A label that runs well past the edge of this small drawing' }, ops: [{ op: 'say', t: 'Another label that runs past the right edge' }] } },
+  init(p) { return { t: String(p.t || 'hello') }; },
+  width(s) { return 200; },
+  draw(s) { return `<svg width="200" height="80"><text x="10" y="50" class="kt l">${esc(s.t)}</text></svg>`; },
+  ops: { say(s, a) { s.t = String(a.t); } }
+});"""
+    verdict = gate.check('nobox', text, [{'name': 'draws', 'params': {'t': 'hi'}, 'has': ['hi']}], server_kit / 'work')
+    assert verdict.ok, verdict.problems
+    assert verdict.room['w'] > 400   # it grew to hold the long label
