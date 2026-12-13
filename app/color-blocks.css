@@ -279,6 +279,50 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
 .reading-picture { box-shadow: 6px 7px 0 var(--sun); }
 .scan-beam { background: linear-gradient(transparent, #ffd45c99); }
 
+/* ---------- the reading screen ----------
+   The child's own page is the star, shown clearly with the scan line moving over it; a PDF of several pages sits on
+   a stack of colour blocks and counts its pages. Under it, three steps in colour (Read, Check, Play): the one going
+   now glows, the ones done get a tick, the one to come waits in a darker green. No borders, no shadows. */
+.upload-card .reading-state { padding: 28px 24px 18px; }
+.upload-card .reading-picture {
+  width: 216px; height: 280px; border: 0; border-radius: 18px; margin: 4px auto 30px; transform: rotate(-2deg);
+}
+.upload-card .reading-picture.is-stack { box-shadow: 7px 8px 0 var(--sun), 14px 16px 0 var(--orange); }
+.upload-card .reading-picture > img { opacity: 1; object-fit: cover; object-position: top center; }
+.upload-card .reading-picture .reading-icon { top: calc(50% - 30px); left: calc(50% - 30px); box-shadow: none; }
+.reading-page-count {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); white-space: nowrap;
+  padding: 5px 13px; border-radius: 999px; background: var(--forest); color: var(--cream);
+  font-family: Nunito, sans-serif; font-size: 12px; font-weight: 800;
+}
+.upload-card .reading-state h2 { font-size: 26px; }
+.reading-steps {
+  list-style: none; margin: 20px 0 14px; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+}
+.reading-step {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 6px 12px; border-radius: 20px;
+  background: var(--forest-soft); color: var(--on-forest);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.reading-step-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: #ffffff1f; }
+.reading-step-label { font-family: Fredoka, Nunito, sans-serif; font-size: 16px; font-weight: 600; }
+.reading-step.is-next { opacity: 0.75; }
+.reading-step:is(.is-now, .is-done) { color: var(--forest); }
+.reading-step:is(.is-now, .is-done) .reading-step-icon { background: #ffffff66; }
+.reading-step.step-read:is(.is-now, .is-done) { background: var(--sun); }
+.reading-step.step-check:is(.is-now, .is-done) { background: var(--orange); }
+.reading-step.step-play:is(.is-now, .is-done) { background: var(--lime); }
+.reading-step.is-now { animation: step-glow 1.2s ease-in-out infinite alternate; }
+@keyframes step-glow { from { transform: scale(1); } to { transform: scale(1.05); } }
+@media (max-width: 520px) {
+  .upload-card .reading-picture { width: 184px; height: 238px; }
+  .reading-steps { gap: 8px; }
+  .reading-step { padding: 12px 4px 10px; border-radius: 16px; }
+  .reading-step-label { font-size: 15px; }
+}
+
 /* ---------- the outside: a little world ----------
    The page around the panels is a small landscape, drawn behind everything and never in the way of a click.
    Two soft clouds sit near the top of every screen. On screens made of panels (log in, sign up, the profile

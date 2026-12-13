@@ -6,7 +6,9 @@ import {
   Camera,
   Check,
   ChevronLeft,
+  Gamepad2,
   ImagePlus,
+  ListChecks,
   LoaderCircle,
   ScanLine,
   TriangleAlert,
@@ -37,6 +39,8 @@ export function WorksheetReader() {
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
   // How many pages a chosen PDF has, from its preview.
   const [pdfPages, setPdfPages] = useState<number | null>(null);
+  // How many pages have been read so far, while a PDF is being read.
+  const [pagesRead, setPagesRead] = useState(0);
   const [preview, setPreview] = useState<string | null>(null);
   const [preparing, setPreparing] = useState(false);
   const [phase, setPhase] = useState<Phase>("upload");
@@ -276,6 +280,7 @@ export function WorksheetReader() {
     controllerRef.current = controller;
     checkedRef.current = false;
     setStage("reading");
+    setPagesRead(0);
     setPhase("reading");
     setError(null);
     const isPDF = file.type === "application/pdf";
@@ -323,6 +328,7 @@ export function WorksheetReader() {
             signal: controller.signal,
           });
           data = await response.json().catch(() => null);
+          if (typeof data?.pagesRead === "number") setPagesRead(data.pagesRead);
           if (!response.ok) break;
         }
         if (response.ok) {
@@ -494,35 +500,50 @@ export function WorksheetReader() {
               </div>
               {phase === "reading" ? (
                 <div className="reading-state" role="status" aria-live="polite">
-                  <div className="reading-picture">
-                    {preview && <img src={preview} alt="Work being read" />}
+                  {/* The child's own page is the star: shown clearly, with the scan line moving over it. */}
+                  <div className={`reading-picture ${pdfPages && pdfPages > 1 ? "is-stack" : ""}`}>
+                    {preview ? (
+                      <img src={preview} alt="Work being read" />
+                    ) : (
+                      <div className="reading-icon">
+                        <ScanLine size={29} aria-hidden="true" />
+                      </div>
+                    )}
                     <div className="scan-beam" />
-                    <div className="reading-icon">
-                      <ScanLine size={29} aria-hidden="true" />
-                    </div>
+                    {pdfPages && pdfPages > 1 && (
+                      <span className="reading-page-count">
+                        {stage === "checking"
+                          ? `All ${pdfPages} pages`
+                          : `Page ${Math.min(pagesRead + 1, pdfPages)} of ${pdfPages}`}
+                      </span>
+                    )}
                   </div>
                   <h2>{stage === "checking" ? "Checking your answers…" : "Reading your work…"}</h2>
-                  {stage === "checking" ? (
-                    <p>
-                      Working each problem out,
-                      <br />
-                      one by one.
-                    </p>
-                  ) : (
-                    <p>
-                      Finding the questions, answers,
-                      <br />
-                      and every little step.
-                    </p>
-                  )}
-                  <div className="reading-caption">
-                    <LoaderCircle
-                      size={16}
-                      className="spinner"
-                      aria-hidden="true"
-                    />
-                    This can take a moment
-                  </div>
+                  {/* Three steps in color: the one going now glows, the ones done get a tick. */}
+                  <ol className="reading-steps" aria-label="Steps">
+                    {(
+                      [
+                        { key: "read", label: "Read", icon: <ScanLine size={22} aria-hidden="true" /> },
+                        { key: "check", label: "Check", icon: <ListChecks size={22} aria-hidden="true" /> },
+                        { key: "play", label: "Play", icon: <Gamepad2 size={22} aria-hidden="true" /> },
+                      ] as const
+                    ).map((step, i) => {
+                      const now = stage === "checking" ? 1 : 0;
+                      const state = i < now ? "done" : i === now ? "now" : "next";
+                      return (
+                        <li
+                          key={step.key}
+                          className={`reading-step step-${step.key} is-${state}`}
+                          aria-current={state === "now" ? "step" : undefined}
+                        >
+                          <span className="reading-step-icon">
+                            {state === "done" ? <Check size={22} aria-hidden="true" /> : step.icon}
+                          </span>
+                          <span className="reading-step-label">{step.label}</span>
+                        </li>
+                      );
+                    })}
+                  </ol>
                   <button
                     className="text-button"
                     onClick={() => {

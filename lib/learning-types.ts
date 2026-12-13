@@ -35,6 +35,8 @@ export interface UploadRecord {
   extraction?: import("./extraction").Extraction | null;
   // Whether each answer was right, in page order: null while the check is still running.
   answers?: ("correct" | "incorrect" | "ungraded" | null)[];
+  // How many of the upload's pages (pageCount) have been read so far.
+  pagesRead?: number;
   // How far each answer's work got and which written steps hold up, in page order. null when there is nothing to show.
   work?: ({ reached: WorkReached; steps: StepMark[] } | null)[];
   problems?: {

@@ -675,6 +675,7 @@ def test_every_written_answer_gets_a_verdict_from_the_childs_work(homework_conte
     })
     result=ingest(homework_context,adapter,extracted=extraction(problems),key="work-check")
     assert result["state"] == "completed" and result["answers"] == ["correct","incorrect","correct","ungraded"]
+    assert result["pageCount"] == result["pagesRead"] == 1   # the reading screen counts pages as they are read
     # Three written answers were worked out; the blank one was not sent. Each check got the page as a small JPEG.
     assert adapter.calls["check"] == 3 and all(picture[:3] == b"\xff\xd8\xff" for picture in adapter.pictures)
     grading=[item["grading"] for item in result["problems"]]

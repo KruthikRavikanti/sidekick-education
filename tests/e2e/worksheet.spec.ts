@@ -104,7 +104,51 @@ test("a PDF shows a preview of its first page and its page count, on the upload 
   await page.screenshot({ path: path.join(screenshots, "pdf-preview.png"), fullPage: true });
   await page.getByRole("button", { name: "Read my work", exact: true }).click();
   await expect(page.getByRole("img", { name: "Work being read" })).toBeVisible();
+  // While a PDF is read: its pages are counted, and the Read step is the one going now.
+  await expect(page.locator(".reading-page-count")).toHaveText("Page 1 of 3");
+  const steps = page.getByRole("list", { name: "Steps" }).getByRole("listitem");
+  await expect(steps).toHaveText(["Read", "Check", "Play"]);
+  await expect(steps.nth(0)).toHaveAttribute("aria-current", "step");
   await page.screenshot({ path: path.join(screenshots, "pdf-reading.png"), fullPage: true });
+  await assertNoHorizontalOverflow(page);
+});
+
+test("the reading screen counts pages as they are read, then moves on to checking", async ({ page }) => {
+  const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
+  const picture = await readFile(path.join(root, "fixtures/pages/math-worksheet.png"));
+  await page.route("**/api/images/preview", (route) =>
+    route.fulfill({ status: 200, contentType: "image/png", headers: { "X-Sidekick-Pages": "3" }, body: picture }));
+  // The server reads one page per poll, then holds the upload in checking so that screen can be looked at.
+  let polls = 0;
+  await page.route("**/api/learning/kid/uploads", (route) =>
+    route.fulfill({ status: 200, json: { id: "pages", state: "processing", stage: "reading", pageCount: 3, pagesRead: 0 } }));
+  await page.route("**/api/learning/kid/uploads/pages", (route) => {
+    polls += 1;
+    const read = Math.min(polls, 3);
+    return route.fulfill({
+      status: 200,
+      json: read < 3
+        ? { id: "pages", state: "processing", stage: "reading", pageCount: 3, pagesRead: read }
+        : { id: "pages", state: "processing", stage: "analysis", pageCount: 3, pagesRead: 3, extraction: { ...fixture, source: "live" } },
+    });
+  });
+  await page.getByLabel("Choose work image", { exact: true }).setInputFiles({
+    name: "three-pages.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.7\n"),
+  });
+  await page.getByRole("button", { name: "Read my work", exact: true }).click();
+  await expect(page.locator(".reading-page-count")).toHaveText("Page 2 of 3");
+  await expect(page.getByRole("heading", { name: "Checking your answers…" })).toBeVisible();
+  await expect(page.locator(".reading-page-count")).toHaveText("All 3 pages");
+  const steps = page.getByRole("list", { name: "Steps" }).getByRole("listitem");
+  await expect(steps.nth(1)).toHaveAttribute("aria-current", "step");
+  await expect(steps.nth(0)).toHaveClass(/is-done/);
+  await expect(steps.nth(2)).toHaveClass(/is-next/);
+  await mkdir(screenshots, { recursive: true });
+  await page.screenshot({ path: path.join(screenshots, "pdf-checking.png"), fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.screenshot({ path: path.join(screenshots, "pdf-checking-wide.png"), fullPage: true });
   await assertNoHorizontalOverflow(page);
 });
 
