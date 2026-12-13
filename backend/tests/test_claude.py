@@ -237,7 +237,7 @@ def test_limits_claude_does_not_take_move_into_the_description_and_field_names_a
     assert inner['properties']['pattern']['description'] == 'A short code.\n\n{maxLength: 5}'
     assert inner['properties']['default']['description'] == '{maximum: 9, minimum: 1}'
     # A choice between fixed words is sent as the words alone, the way Anthropic's own library sends it.
-    assert claude.claude_schema(LessonReview.model_json_schema())['properties']['verdict'] == {'enum': ['pass', 'fix'], 'title': 'Verdict'}
+    assert claude.claude_schema(hm.WorkCheck.model_json_schema())['properties']['verdict'] == {'enum': ['correct', 'incorrect', 'cannot_tell'], 'title': 'Verdict'}
     # The reply is still held to the limits by the class itself.
     with pytest.raises(ValueError):
         Outer.model_validate_json('{"format": [{"pattern": "toolong", "default": 3}], "one": ["a"], "note": null}')
@@ -546,7 +546,7 @@ def test_a_lesson_is_keyed_written_and_read_again_by_claude(monkeypatch, on_clau
             return stream('```json\n{"title": "Area", "parts": []}\n```')
         if pictures:
             assert content[-1]['type'] == 'text' and all(block['source']['media_type'] == 'image/png' for block in pictures)
-            return stream(json.dumps({'verdict': 'pass', 'fixes': []}))
+            return stream(json.dumps({'notes': []}))
         return stream(json.dumps({'items': [{'id': 'p1', 'answer': '15', 'check': '5 x 3', 'slip': 'added'}]}))
     stand_in(monkeypatch, handler)
     adapter = ModelLessonAdapter()

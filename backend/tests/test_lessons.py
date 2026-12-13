@@ -12,10 +12,10 @@ import pytest
 from backend import main
 from backend.games.robot import RobotUnavailable
 from backend.gap.catalog import seed_catalog
-from backend.lessons import build, findings, frame, jobs, library, robot as lesson_robot, service, smoke, voice
+from backend.lessons import build, findings, frame, jobs, library, robot as lesson_robot, service, smoke, voice, writer
 from backend.lessons.engine import checks, intake
 from backend.lessons.engine.kit import assemble, catalog
-from backend.lessons.writer import KeyItem, LessonKey, LessonReview
+from backend.lessons.writer import KeyItem, LessonKey, LessonReview, ReviewNote
 from backend.provider import ExtractionError
 from backend.tests.account_helpers import create_child, mutate, picker, select_child, unlock
 
@@ -65,7 +65,17 @@ class FakeAdapter:
 
     async def review(self, brief, current, images=None):
         self.calls.append('review')
-        return self.reviews.pop(0) if self.reviews else LessonReview(verdict='pass', fixes=[])
+        return self.reviews.pop(0) if self.reviews else LessonReview(notes=[])
+
+
+def must(*fixes, question=1):
+    """A second reader's answer with notes on a question that stops a lesson (1 true, 2 answer key, 10 discouraging)."""
+    return LessonReview(notes=[ReviewNote(question=question, fix=fix) for fix in fixes])
+
+
+def polish(*fixes, question=8):
+    """A second reader's answer with notes on a polish question only (3 to 9)."""
+    return LessonReview(notes=[ReviewNote(question=question, fix=fix) for fix in fixes])
 
 
 class FakeRobot:
@@ -422,7 +432,7 @@ def test_model_steps_use_the_right_model_and_the_second_reader_falls_back_to_no_
             raise ExtractionError('provider_unavailable', 'this model takes no pictures', 502)
         if response_model is LessonKey:
             return LessonKey(items=[])
-        return LessonReview(verdict='pass', fixes=[])
+        return LessonReview(notes=[])
 
     monkeypatch.setattr(vision, 'structured_call', fake)
     adapter = ModelLessonAdapter()
@@ -450,7 +460,7 @@ def test_build_checks_the_key_writes_plays_reviews_and_voices():
     assert result.lesson['id'] == 'lesson1' and result.lesson['source']['kid_answer'] == '16' and result.lesson['source']['answer'] == '15'
     assert '5 × 3 = 15' in result.lesson['facts'] and 'kid' not in result.lesson and 'next' not in result.lesson
     assert set(result.audio) == set(result.lesson['clips']) and result.lesson['voiced'] and result.voice == 'tone'
-    assert result.bundle and result.report['passed'] and result.review == {'verdict': 'pass', 'fixes': []}
+    assert result.bundle and result.report['passed'] and result.review == {'notes': []}
 
 
 def test_build_never_teaches_from_an_unsure_miss():
@@ -485,10 +495,11 @@ def test_build_repairs_then_gives_up_and_keeps_the_reasons():
     stopped = {'passed': False, 'runs': [], 'checks': [{'name': 'right_path_fits', 'ok': False, 'detail': 'part 2: the grid is cut off'}]}
     result, adapter = make(adapter=FakeAdapter([script(), script()]), robot=FakeRobot([stopped]))
     assert result.ok and adapter.calls == ['key', 'write', 'repair:robot', 'review'] and 'cut off' in adapter.told[0][0] and result.robot_runs == 2
-    # The second reader may ask for one rewrite. After that the lesson is dropped.
-    fix = LessonReview(verdict='fix', fixes=['part 3: the trick is only sometimes true'])
+    # A must-fix note from the second reader gets one rewrite. After that the lesson is dropped.
+    fix = must('part 3: the trick is only sometimes true')
     result, adapter = make(adapter=FakeAdapter([script(), script()], [fix]))
     assert result.ok and adapter.calls == ['key', 'write', 'review', 'repair:review', 'review']
+    assert adapter.told[0] == ['must fix: part 3: the trick is only sometimes true']
     result, adapter = make(adapter=FakeAdapter([script(), script()], [fix, fix]))
     assert result.outcome == 'not_verified' and not result.ok and result.lesson is None and result.history[-1]['stage'] == 'review'
     # A script that never passes the checks stops after three repairs.
@@ -500,6 +511,56 @@ def test_build_repairs_then_gives_up_and_keeps_the_reasons():
     # With the second reader switched off, the checks and the robot still decide.
     result, adapter = make(review=False)
     assert result.ok and adapter.calls == ['key', 'write'] and result.review is None
+
+
+def test_only_untrue_wrong_or_discouraging_stops_a_lesson():
+    # Questions 1 (true), 2 (answer key) and 10 (discouraging) stop a lesson, and so does a number off the list.
+    stops = LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in (1, 2, 10, 0, 11)])
+    assert stops.must_fix() == ['q1', 'q2', 'q10', 'q0', 'q11'] and stops.polish() == [] and not stops.passed()
+    tidy = LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in range(3, 10)] + [ReviewNote(question=4, fix='  ')])
+    assert tidy.must_fix() == [] and tidy.polish() == [f'q{q}' for q in range(3, 10)] + ['question 4: no reason given']
+    assert LessonReview(notes=[]).passed() and LessonReview.model_validate_json('{"notes": [{"question": 9, "fix": "part 2: tiny"}]}').polish() == ['part 2: tiny']
+    # The reviewer is told which questions are which, and code holds the same list.
+    told = (Path(writer.__file__).parent / 'engine' / 'prompts' / 'review.md').read_text()
+    assert 'Questions 1, 2 and 10' in told and writer.MUST_FIX == {1, 2, 10}
+
+
+def test_polish_gets_one_rewrite_and_never_costs_the_child_the_lesson():
+    tidier = script(facts=AREA['facts'] + ['1 + 1 = 2'])   # the polished rewrite, told apart by one more true fact
+    shipped = lambda result: '1 + 1 = 2' in result.lesson['facts']
+    # Polish notes alone: one rewrite to tidy, and the tidied lesson goes out.
+    result, adapter = make(adapter=FakeAdapter([script(), tidier], [polish('part 2: a shorter line')]))
+    assert result.ok and shipped(result) and adapter.calls == ['key', 'write', 'review', 'repair:polish', 'review']
+    assert adapter.told == [['polish: part 2: a shorter line']] and [entry['stage'] for entry in result.history] == ['polish']
+    # Polish notes still left after that rewrite do not hold the lesson back.
+    result, adapter = make(adapter=FakeAdapter([script(), tidier], [polish('part 2: shorter'), polish('part 3: bigger', question=9)]))
+    assert result.ok and shipped(result) and result.review == {'notes': [{'question': 9, 'fix': 'part 3: bigger'}]}
+    # The rewrite comes back worse in any way: the lesson from before it goes out, with no more repairs spent.
+    bad = script(facts=AREA['facts'] + ['2 + 2 = 5'])
+    result, adapter = make(adapter=FakeAdapter([script(), bad], [polish('part 2: shorter')]))
+    assert result.ok and not shipped(result) and '2 + 2 = 5' not in result.lesson['facts'] and adapter.calls == ['key', 'write', 'review', 'repair:polish']
+    assert [entry['stage'] for entry in result.history] == ['polish', 'checks'] and result.review['notes'][0]['fix'] == 'part 2: shorter'
+    result, adapter = make(adapter=FakeAdapter([script(), tidier], [polish('part 2: shorter'), must('part 1: not always true')]))
+    assert result.ok and not shipped(result) and [entry['stage'] for entry in result.history] == ['polish', 'review']
+    stopped = {'passed': False, 'runs': [], 'checks': [{'name': 'right_path_fits', 'ok': False, 'detail': 'part 2: cut off'}]}
+    result, adapter = make(adapter=FakeAdapter([script(), tidier], [polish('part 2: shorter')]), robot=FakeRobot([PASSING, stopped]))
+    assert result.ok and not shipped(result) and result.robot_runs == 2 and [entry['stage'] for entry in result.history] == ['polish', 'robot']
+    wanted = {'kit_request': {'kind': 'new piece', 'piece': 'geoboard', 'need': 'a band', 'why_nothing_fits': 'none'}}
+    result, adapter = make(adapter=FakeAdapter([script(), wanted], [polish('part 2: shorter')]))
+    assert result.ok and not shipped(result) and result.kit_request is None
+
+
+def test_a_must_fix_comes_first_and_polish_after_it_does_not_stop_the_lesson():
+    tidier = script(facts=AREA['facts'] + ['1 + 1 = 2'])
+    # Must-fix and polish together: the rewrite is told only what must change.
+    both = LessonReview(notes=[ReviewNote(question=2, fix='part 1: the key is off'), ReviewNote(question=8, fix='part 2: shorter')])
+    result, adapter = make(adapter=FakeAdapter([script(), tidier], [both, polish('part 2: shorter')]))
+    assert result.ok and '1 + 1 = 2' in result.lesson['facts'] and adapter.told == [['must fix: part 1: the key is off']]
+    assert adapter.calls == ['key', 'write', 'review', 'repair:review', 'review'] and [entry['stage'] for entry in result.history] == ['review']
+    # Discouraging words are a must-fix too, and a second one drops the lesson.
+    unkind = must('part 2: "you got it wrong" would sting', question=10)
+    result, adapter = make(adapter=FakeAdapter([script(), tidier], [unkind, unkind]))
+    assert result.outcome == 'not_verified' and result.lesson is None
 
 
 def test_build_follows_piece_lookups_and_keeps_a_kit_request():
@@ -792,7 +853,7 @@ def test_pages_with_nothing_sure_to_teach_get_no_lesson_and_cost_nothing(family,
         assert outcomes == ['nothing_to_teach', 'nothing_to_teach'] and conn.execute('SELECT COUNT(*) FROM lessons').fetchone()[0] == 0
 
 
-def test_a_kit_request_is_kept_and_a_turned_down_lesson_is_not_tried_again(family, security_context, lessons_on, clock):
+def test_a_kit_request_is_kept_and_a_turned_down_lesson_is_not_tried_again(family, security_context, lessons_on, clock, capsys):
     child, client = family
     first = upload(security_context, child)
     stand_ins(FakeAdapter([{'kit_request': {'kind': 'new piece', 'piece': 'geoboard', 'need': 'stretch a band'}}]))
@@ -810,6 +871,10 @@ def test_a_kit_request_is_kept_and_a_turned_down_lesson_is_not_tried_again(famil
         job = conn.execute('SELECT * FROM lesson_jobs WHERE upload_id=?', (second,)).fetchone()
         outcome = json.loads(job['outcome_json'])
         assert job['status'] == 'failed' and outcome['code'] == 'not_verified' and outcome['history'][-1]['stage'] == 'checks'
+        # The log and the record say which step sent the script back each time: names only, never the reasons.
+        assert outcome['stages'] == ['checks'] * 4
+    lines = [line for line in capsys.readouterr().out.splitlines() if line.startswith('lesson build') and 'status=failed' in line]
+    assert lines and lines[-1].endswith('stages=checks,checks,checks,checks') and '2 + 2' not in lines[-1]
 
 
 def test_a_build_the_provider_dropped_is_tried_again_later_but_not_forever(family, security_context, lessons_on, clock):
