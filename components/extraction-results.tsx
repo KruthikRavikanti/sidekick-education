@@ -615,9 +615,6 @@ function KidResults({
         <button className="button primary" onClick={onReset}>
           <RotateCcw size={20} aria-hidden="true" />{resetLabel}
         </button>
-        <p className="results-footnote">
-          Sidekick works each problem out and checks it against your work. A grown-up can look at any answer marked Not checked.
-        </p>
       </footer>
     </div>
   );
@@ -724,10 +721,6 @@ export function ExtractionResults({
           />
         ))}
       </div>
-      <p className="results-footnote">
-        Sidekick works each problem out and checks it against the written
-        work. A grown-up can look at any answer marked Not checked.
-      </p>
       <div className="results-actions">
         <button className="button primary" onClick={onReset}>
           {compact ? (
