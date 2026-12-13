@@ -314,29 +314,47 @@ function downloadJSON(result: Extraction) {
 // The reading itself keeps everything it found; these only choose what is worth showing.
 
 /** The number on each tile, taken from how the page numbers its problems: "3", "3a", "4(a)".
+ * - "2 a", "2. a" and "14 (b)" are read as 2a and 14(b).
  * - A label that is missing, or came out as words, belongs to the problem before it, as another part of it.
- * - The same number on problems next to each other means one problem with unlettered parts: 2a, 2b, 2c.
- * - A page that numbers its sections over again (two problem 1s far apart), or where most labels could not be
- *   read, is counted 1, 2, 3 in page order instead, so no two tiles match. */
+ * - A number used more than once gets a letter for each use, in page order: three sums under one 2 become 2a, 2b,
+ *   2c, and an answer line for problem 10 that sits on another page becomes 10a beside problem 10's 10b.
+ * - Only a page that numbers its sections over again (many numbers coming back, such as 1 to 5 and then 1 to 5
+ *   again), or where most labels could not be read, is counted 1, 2, 3 in page order instead. */
 export function tileLabels(problems: Problem[]): string[] {
   const counted = () => problems.map((_, i) => String(i + 1));
   const cleaned = problems.map((problem) => {
-    let label = (problem.label.text ?? "").trim().replace(/^(problem|question|number|no\.?|#)\s*/i, "").replace(/[\s.:,;-]+$/, "");
+    let label = (problem.label.text ?? "")
+      .trim()
+      .replace(/^(problem|question|number|no\.?|#)\s*/i, "")
+      .replace(/[\s.:,;-]+$/, "")
+      .replace(/^(\d+)[\s.]+(?=[a-z(])/i, "$1")
+      .replace(/\s+/g, "");
     // "1)" is a 1; "4(a)" keeps its bracket.
     if (label.endsWith(")") && !label.includes("(")) label = label.slice(0, -1);
     return /^[0-9A-Za-z()]{1,6}$/.test(label) ? label : null;
   });
   if (cleaned.filter((label) => label === null).length * 2 > cleaned.length) return counted();
   const filled = cleaned.map((label, i) => label ?? cleaned.slice(0, i).reverse().find((before) => before !== null) ?? String(i + 1));
-  const labels: string[] = [];
-  for (let i = 0; i < filled.length; ) {
-    let end = i;
-    while (end + 1 < filled.length && filled[end + 1].toLowerCase() === filled[i].toLowerCase()) end += 1;
-    for (let part = i; part <= end; part += 1)
-      labels.push(end > i ? `${filled[i]}${String.fromCharCode(97 + Math.min(part - i, 25))}` : filled[i]);
-    i = end + 1;
-  }
-  return new Set(labels.map((label) => label.toLowerCase())).size === labels.length ? labels : counted();
+  const key = (label: string) => label.toLowerCase();
+  // How often a number comes back after something else came between: once or twice is a problem continued
+  // elsewhere; a third of the page or more is numbering that starts over.
+  const seen = new Set<string>();
+  let comebacks = 0;
+  filled.forEach((label, i) => {
+    if (seen.has(key(label)) && key(filled[i - 1]) !== key(label)) comebacks += 1;
+    seen.add(key(label));
+  });
+  if (comebacks * 3 > seen.size) return counted();
+  const uses = new Map<string, number>();
+  filled.forEach((label) => uses.set(key(label), (uses.get(key(label)) ?? 0) + 1));
+  const used = new Map<string, number>();
+  const labels = filled.map((label) => {
+    if ((uses.get(key(label)) ?? 0) < 2) return label;
+    const nth = used.get(key(label)) ?? 0;
+    used.set(key(label), nth + 1);
+    return `${label}${String.fromCharCode(97 + Math.min(nth, 25))}`;
+  });
+  return new Set(labels.map(key)).size === labels.length ? labels : counted();
 }
 
 /** The order to show problems in: by their printed number when every label starts with one, so a PDF whose pages
