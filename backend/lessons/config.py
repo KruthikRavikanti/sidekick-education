@@ -11,7 +11,7 @@ from backend.provider import model_for
 
 PROMPT_VERSION = 'sidekick-lessons-v1'
 MAX_REPAIRS = 3     # rewrites after the checks or the robot found a problem
-MAX_REWRITES = 1    # rewrites after the second reader asked for a fix
+MAX_REWRITES = 1    # rewrites after the second reader's notes (must-fix or polish); polish never drops a lesson
 MAX_ENTRY_ROUNDS = 2   # times the writer may ask to see more kit pieces in full
 
 

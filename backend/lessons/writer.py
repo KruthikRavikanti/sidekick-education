@@ -7,8 +7,6 @@ until code has checked it (backend/lessons/build.py).
 import dataclasses
 import json
 from pathlib import Path
-from typing import Literal
-
 import httpx
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -36,15 +34,33 @@ class LessonKey(_Strict):
     items: list[KeyItem]
 
 
+# The second reader's questions that stop a lesson: is everything it says true (1), is the answer key right (2), and
+# is anything discouraging to the child (10). Every other question is polish: worth one rewrite, never a reason to
+# drop a lesson that is true, right and kind. Code sorts the notes by question number, not the model.
+MUST_FIX = frozenset({1, 2, 10})
+
+
+class ReviewNote(_Strict):
+    question: int = Field(description='The number of the question this note answers no to.')
+    fix: str = Field(description='One line: where, and what to change. For example "part 3: ...".')
+
+
 class LessonReview(_Strict):
-    verdict: Literal['pass', 'fix']
-    fixes: list[str]
+    notes: list[ReviewNote] = Field(description='One note for each question answered no. Empty when every answer is yes.')
 
     def passed(self):
-        return self.verdict == 'pass'
+        return not self.notes
 
-    def problems(self):
-        return [str(item)[:400] for item in self.fixes][:10] or ['the second reader asked for a fix and gave no reason']
+    @staticmethod
+    def _line(note):
+        return note.fix.strip()[:400] or f'question {note.question}: no reason given'
+
+    def must_fix(self):
+        """Notes that stop the lesson. A question number that is not on the list counts here, on the safe side."""
+        return [self._line(note) for note in self.notes if note.question in MUST_FIX or not 1 <= note.question <= 10][:10]
+
+    def polish(self):
+        return [self._line(note) for note in self.notes if 1 <= note.question <= 10 and note.question not in MUST_FIX][:10]
 
 
 def prompt(name):
@@ -133,7 +149,9 @@ class ModelLessonAdapter:
         how = {
             'checks': 'Your script was checked by code and did not pass. Fix exactly the problems listed and return the whole script again.',
             'robot': 'Your script passed the checks, but when a robot played it in a browser these things went off. Fix them and return the whole script again.',
-            'review': 'A second reader asked for these fixes. Make them, keep everything else, and return the whole script again.',
+            'review': 'A second reader found these must-fix problems. Fix every one, keep everything else, and return the whole script again.',
+            'polish': ('A second reader found the lesson true and kind, and suggested these small improvements. Make them where they '
+                       'clearly help, change nothing else, and return the whole script again.'),
         }[stage]
         return await self._json(self._writer_system(kit_md), {'brief': brief, 'your_script': script, 'what_to_do': how, 'problems': list(problems)[:20]})
 

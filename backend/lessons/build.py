@@ -4,7 +4,9 @@ Nothing a model writes is trusted until code has checked it:
   - the answer key's arithmetic is re-worked exactly, and the child's answer must differ from it
   - the script must pass the lesson checker (every fact, every turn's proof, every piece and action)
   - a robot plays the built page twice in a real browser, once the right way and once slipping first
-  - a second model reads the finished lesson, with pictures of it, for what code cannot judge
+  - a second model reads the finished lesson, with pictures of it, for what code cannot judge. Only something
+    untrue, a wrong answer key or a discouraging word stops a lesson; polish notes get one rewrite, and a rewrite
+    that comes back worse leaves the lesson as it was before it
   - every spoken line is listened back to and compared with its script
 A lesson that fails any of these is not shown. The child's page then simply has no lesson card.
 """
@@ -85,6 +87,12 @@ def _shots(folder):
     return [file.read_bytes() for file in picked if file.stat().st_size < 3_000_000]
 
 
+def _keep(result, lesson, bundle, report, verdict):
+    result.lesson, result.bundle = lesson, bundle
+    result.report = {'passed': True, 'checks': report.get('checks', []), 'runs': report.get('runs', [])}
+    result.review = verdict.model_dump() if verdict is not None else None
+
+
 async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, lesson_id=None,
                        max_repairs=MAX_REPAIRS, max_rewrites=MAX_REWRITES):
     """Build one lesson from page findings (backend/lessons/findings.py). Returns a LessonResult.
@@ -130,8 +138,16 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
 
     script = await ask(lambda kit: adapter.write(brief, kit))
     repairs = rewrites = 0
+    # A lesson the second reader found true, right and kind, kept while one rewrite polishes it. If that rewrite
+    # comes back worse in any way, this one is the lesson.
+    good_enough = None
     while True:
         if isinstance(script, dict) and script.get('kit_request') and 'parts' not in script:
+            if good_enough is not None:
+                # Asked to polish, the writer wanted a new piece instead. The lesson it already has is the lesson.
+                result.history.append({'stage': 'polish', 'problems': ['the writer asked for a new kit piece instead of polishing']})
+                _keep(result, *good_enough)
+                break
             request = script['kit_request'] if isinstance(script['kit_request'], dict) else {'need': str(script['kit_request'])}
             result.outcome, result.kit_request = 'kit_request', {str(k)[:40]: str(v)[:600] for k, v in list(request.items())[:8]}
             return result
@@ -148,17 +164,29 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
                 if not problems and review:
                     verdict = await adapter.review(brief, script, _shots(folder))
                     result.model_calls += 1
-                    stage, problems = 'review', [] if verdict.passed() else ['review: ' + item for item in verdict.problems()]
+                    must, polish = verdict.must_fix(), verdict.polish()
+                    if must:
+                        # Untrue, a wrong answer key, or discouraging: this never reaches a child.
+                        stage, problems = 'review', ['must fix: ' + item for item in must]
+                    elif polish and good_enough is None and rewrites < max_rewrites:
+                        stage, problems = 'polish', ['polish: ' + item for item in polish]
+                        good_enough = (lesson, bundle, report, verdict)
+                    else:
+                        # Polish notes left after the one rewrite do not hold a true, right and kind lesson back.
+                        stage, problems = 'review', []
             if not problems:
-                result.lesson, result.bundle = lesson, bundle
-                result.report = {'passed': True, 'checks': report.get('checks', []), 'runs': report.get('runs', [])}
-                result.review = verdict.model_dump() if verdict is not None else None
+                _keep(result, lesson, bundle, report, verdict)
                 break
         result.history.append({'stage': stage, 'problems': problems[:20]})
-        if (rewrites if stage == 'review' else repairs) >= (max_rewrites if stage == 'review' else max_repairs):
+        if good_enough is not None and stage != 'polish':
+            # The polishing rewrite went worse somewhere. The lesson from before it goes out instead.
+            _keep(result, *good_enough)
+            break
+        rewriting = stage in {'review', 'polish'}
+        if (rewrites if rewriting else repairs) >= (max_rewrites if rewriting else max_repairs):
             return result
-        rewrites += stage == 'review'
-        repairs += stage != 'review'
+        rewrites += rewriting
+        repairs += not rewriting
         previous = script
         script = await ask(lambda kit: adapter.repair(brief, kit, previous, problems, stage))
 
