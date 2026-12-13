@@ -7,7 +7,7 @@ import uuid
 from .config import PROMPT_VERSION
 from .frame import FRAME_VERSION
 
-JOB_LEASE_SECONDS = 10 * 60
+JOB_LEASE_SECONDS = 20 * 60   # a build that needs a new kit piece can take ten minutes; past this it is taken as stuck
 RETRY_SECONDS = 10 * 60     # after the model, the voice or the robot could not be reached at all
 MAX_ATTEMPTS = 3
 # What may be tried again. Anything else is a decision about the lesson itself, and trying again would most likely end the same way.

@@ -29,6 +29,8 @@ settings=(
 )
 docker run --rm "${settings[@]}" --mount "type=volume,source=$volume,target=/var/lib/sidekick" "$api_image" python -m backend.accounts migrate
 docker run --rm "${settings[@]}" --mount "type=volume,source=$volume,target=/var/lib/sidekick" "$api_image" python -m backend.gap seed-catalog >/dev/null
+# The new-piece gate needs Node.js, the acorn parser and its browser check inside the api image.
+docker run --rm "${settings[@]}" "$api_image" python -c "from backend.lessons.engine.kit import gate; assert gate.available(), 'the new-piece gate cannot run in the api image'"
 docker run --detach --name "$api" --network "$network" --network-alias api --init \
   "${settings[@]}" --mount "type=volume,source=$volume,target=/var/lib/sidekick" "$api_image" >/dev/null
 docker run --detach --name "$worker" --network "$network" --init \

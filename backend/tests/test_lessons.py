@@ -982,3 +982,115 @@ def test_drain_runs_one_build_at_a_time_and_a_deleted_upload_leaves_nothing(fami
     assert run(jobs.drain(security_context.db, clock, FakeAdapter(), ToneVoice(), FakeRobot())) == 0
     with security_context.db.transaction() as conn:
         assert conn.execute('SELECT COUNT(*) FROM lessons').fetchone()[0] == 0 and conn.execute('SELECT COUNT(*) FROM lesson_audio').fetchone()[0] == 0
+
+
+# ------------------------------------------------------------------ a piece the kit does not have
+
+CUPSROW = """KIT.piece('cupsrow', {
+  spec: { what: 'A row of numbered cups; some cups can be filled to show a count.', use: 'Counting on, how many are filled out of a total, one more or one less.', params: { n: 'how many cups (1 to 10)', full: 'how many are filled' }, ops: { add: 'one more cup', fill: 'n: fill this many cups' }, parts: 'c<i>', group: 'Counting and number', sample: { params: { n: 4, full: 1 }, ops: [{ op: 'add' }, { op: 'fill', n: 3 }] } },
+  init(p) { return { n: Math.max(1, Math.min(10, p.n || 3)), full: p.full || 0 }; },
+  width(s) { return 40 + s.n * 64; },
+  draw(s) { let h = ''; rng(s.n).forEach((i) => { const x = 20 + i * 64, on = i < s.full; h += `<g data-part="c${i}" data-k="c${i}"><rect x="${x}" y="20" width="52" height="60" rx="12" fill="${on ? C.sun : C.soft}"/>${TX(x + 26, 58, String(i + 1), on ? 'dk' : '')}</g>`; }); return SVG(40 + s.n * 64, 110, h + TX(20 + s.n * 32, 104, s.full + ' of ' + s.n + ' filled', 's')); },
+  ops: { add(s) { need(s.n < 10, 'cupsrow: at most 10 cups'); s.n += 1; }, fill(s, a) { need(a.n >= 0 && a.n <= s.n, 'cupsrow: fill 0 to n cups'); s.full = a.n; } }
+});"""
+CUPS_CASES = [{'name': 'five cups, three filled', 'params': {'n': 5}, 'ops': [{'op': 'fill', 'n': 3}], 'has': ['3 of 5 filled']},
+              {'name': 'eleven cups is too many', 'params': {'n': 10}, 'ops': [{'op': 'add'}], 'refused': True}]
+
+
+@pytest.fixture
+def server_kit(tmp_path, monkeypatch):
+    """The kit folder beside the database, empty, and the catalog as it was afterwards."""
+    from backend.lessons.engine.kit import gate
+    if not gate.available():
+        pytest.skip('the new-piece gate needs Node.js, the acorn parser and the browser check')
+    monkeypatch.setenv('SIDEKICK_KIT_DIR', str(tmp_path / 'kit'))
+    names, room, stamp = set(catalog.PIECES), dict(catalog.ROOM), catalog._EXTRA['stamp']
+    yield tmp_path / 'kit'
+    for name in set(catalog.PIECES) - names:
+        del catalog.PIECES[name]
+    catalog.ROOM.clear(); catalog.ROOM.update(room); catalog._EXTRA['stamp'] = stamp
+
+
+def with_cups(base=None):
+    """The area lesson with the new piece put on the board, then put away, in its second part."""
+    lesson = copy.deepcopy(base or AREA)
+    lesson['parts'][1]['steps'][:0] = [{'do': [{'op': 'put', 'id': 'cu', 'piece': 'cupsrow', 'at': 'right', 'n': 3}]}, {'wait': 300}, {'do': [{'op': 'putaway', 'id': 'cu'}]}]
+    return lesson
+
+
+def test_a_new_piece_passes_the_gate_joins_the_kit_and_a_lesson_can_use_it(server_kit):
+    from backend.lessons import newpiece
+    verdict = newpiece.check_and_keep('cupsrow', CUPSROW, CUPS_CASES, server_kit, why='a row of cups to count', rounds=1, model='fake')
+    assert verdict.ok, verdict.problems
+    assert verdict.room['full'] and verdict.spec['ops'].keys() == {'add', 'fill'}
+    # Kept beside the database: the file, its cases, its spec, a photo and a line in the change log.
+    assert (server_kit / 'pieces' / 'cupsrow.js').read_text() == CUPSROW and (server_kit / 'photos' / 'cupsrow.png').stat().st_size > 1000
+    assert json.loads((server_kit / 'cases' / 'cupsrow.json').read_text())['cases'] == CUPS_CASES
+    assert [entry['piece'] for entry in json.loads((server_kit / 'CHANGELOG.json').read_text())] == ['cupsrow']
+    # In the kit at once: the writer can read it, the checker knows it, and a lesson's page carries it.
+    assert catalog.PIECES['cupsrow']['built_on_server'] and '### cupsrow' in catalog.kit_md(['cupsrow'])
+    lesson = checked(with_cups())
+    assert "KIT.piece('cupsrow'" in frame.kit_bundle(lesson) and "KIT.piece('cupsrow'" not in frame.kit_bundle(checked())
+    # A built piece is always a new piece: its name, or a shipped piece's, is not taken again.
+    for name in ('cupsrow', 'tape'):
+        again = newpiece.check_and_keep(name, CUPSROW.replace("'cupsrow'", f"'{name}'"), CUPS_CASES, server_kit)
+        assert not again.ok and again.step == 'name' and 'already has a piece' in again.problems[0]
+
+
+@pytest.mark.parametrize('change, step, said', [
+    (("draw(s) {", "draw(s) { fetch('x');"), 'safety', 'talks to the network'),
+    (("init(p) {", "init(p) { const q = document.body;"), 'safety', 'reaches outside its own drawing'),
+    (("' filled'", "' wrong'"), 'safety', 'never says'),
+    (("fill: 'n: fill this many cups' }", "fill: 'n', empty: 'x' }"), 'shape', 'disagree on actions'),
+    (("s.full + ' of ' + s.n + ' filled'", "'cups: 2 + 2 = 5'"), 'piece', '"2 + 2 = 5", which is not true'),
+    (("String(i + 1)", "'Cupnumber' + (i + 1)"), 'piece', 'do not fit in their box'),
+])
+def test_the_gate_turns_away_unsafe_broken_untrue_or_cut_off_pieces(server_kit, change, step, said):
+    from backend.lessons import newpiece
+    cases = [{'name': 'draws', 'params': {'n': 2}}]
+    verdict = newpiece.check_and_keep('cupsrow', CUPSROW.replace(*change), cases, server_kit)
+    assert not verdict.ok and verdict.step == step and said in ' '.join(verdict.problems), verdict.problems
+    assert not (server_kit / 'pieces' / 'cupsrow.js').exists() and 'cupsrow' not in catalog.PIECES
+
+
+class PieceAdapter(FakeAdapter):
+    """A fake model that also builds pieces: each try is (name, file, cases), handed out in order."""
+    def __init__(self, scripts, pieces):
+        super().__init__(scripts)
+        self.pieces, self.piece_asks = list(pieces), []
+
+    async def piece(self, context, previous=None, problems=()):
+        self.calls.append('piece'); self.piece_asks.append({'context': context, 'previous': previous, 'problems': list(problems)})
+        name, text, cases = self.pieces.pop(0)
+        return {'name': name, 'file': text, 'cases': cases, 'why': 'cups to count'}
+
+    async def write(self, brief, kit_md):
+        self.calls.append('write'); self.sent.append({'brief': copy.deepcopy(brief), 'kit': kit_md})
+        return self.scripts.pop(0)
+
+
+def test_a_kit_request_is_answered_with_a_new_piece_and_then_the_lesson(server_kit):
+    wanted = {'kit_request': {'kind': 'new piece', 'piece': 'tape', 'need': 'cups to count', 'why_nothing_fits': 'no cups'}}
+    broken = ('cupsrow', CUPSROW.replace("draw(s) {", "draw(s) { fetch('x');"), CUPS_CASES)
+    adapter = PieceAdapter([wanted, with_cups()], [broken, ('cupsrow', CUPSROW, CUPS_CASES)])
+    result, adapter = make(adapter=adapter, new_pieces=True)
+    assert result.ok and result.new_piece == 'cupsrow' and adapter.calls == ['key', 'write', 'piece', 'piece', 'write', 'review']
+    # The gate's reasons went back to the builder, which was given the request, the helpers and a piece to copy from.
+    first, second = adapter.piece_asks
+    assert first['context']['request']['need'] == 'cups to count' and 'tape' in first['context']['copy_from'] and 'SVG(' in first['context']['helpers']
+    assert 'cupsrow' not in first['context']['taken_names'] and 'tape' in first['context']['taken_names']
+    assert second['previous']['name'] == 'cupsrow' and any('talks to the network' in problem for problem in second['problems'])
+    assert [entry['stage'] for entry in result.history] == ['piece']
+    # The writer was asked again with the new piece in full and named in the brief.
+    assert adapter.sent[-1]['brief']['new_piece']['name'] == 'cupsrow' and '### cupsrow' in adapter.sent[-1]['kit'].split('## Every other piece')[0]
+    assert "KIT.piece('cupsrow'" in result.bundle and (server_kit / 'pieces' / 'cupsrow.js').exists()
+
+
+def test_a_kit_request_ends_the_build_when_the_new_piece_never_passes_or_is_switched_off(server_kit):
+    wanted = {'kit_request': {'kind': 'new piece', 'piece': '', 'need': 'cups to count', 'why_nothing_fits': 'no cups'}}
+    broken = ('cupsrow', CUPSROW.replace("draw(s) {", "draw(s) { fetch('x');"), CUPS_CASES)
+    result, adapter = make(adapter=PieceAdapter([wanted], [broken] * 3), new_pieces=True)
+    assert result.outcome == 'kit_request' and result.kit_request['need'] == 'cups to count' and adapter.calls == ['key', 'write', 'piece', 'piece', 'piece']
+    assert [entry['stage'] for entry in result.history] == ['piece'] * 3 and not (server_kit / 'pieces').exists()
+    result, adapter = make(adapter=PieceAdapter([wanted], [broken]), new_pieces=False)
+    assert result.outcome == 'kit_request' and adapter.calls == ['key', 'write']

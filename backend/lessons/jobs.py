@@ -34,10 +34,12 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
                 from .voice import make_voice
                 voice = make_voice(settings)
             lesson_id = library.uid()
-            result = await build_lesson(found, adapter, voice, robot=robot or run_robot, review=settings.review, lesson_id=lesson_id)
+            result = await build_lesson(found, adapter, voice, robot=robot or run_robot, review=settings.review, lesson_id=lesson_id, new_pieces=settings.new_pieces)
             # The steps that sent the script back, in order (checks, robot, review, polish, voice): names only, never the reasons.
             outcome = {'code': result.outcome, 'modelCalls': result.model_calls, 'robotRuns': result.robot_runs,
                        'stages': [str(entry.get('stage', ''))[:12] for entry in result.history][:12]}
+            if result.new_piece:
+                outcome['newPiece'] = result.new_piece   # a piece name, chosen by the builder; never its file
             if result.ok:
                 status = 'done'
             elif result.outcome in {'nothing_to_teach', 'kit_request'}:
@@ -66,7 +68,8 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
         # The upload (or the child) was deleted while the lesson was being built. There is nothing to keep.
         status, outcome, lesson_id = 'none', {'code': 'upload_gone'}, None
     log('build', job=job['id'][:8], status=status, code=outcome.get('code'), model_calls=outcome.get('modelCalls', 0), robot_runs=outcome.get('robotRuns', 0),
-        stages=','.join(outcome.get('stages') or []) or '-', **({'detail': '"' + outcome['detail'] + '"'} if outcome.get('detail') else {}))
+        stages=','.join(outcome.get('stages') or []) or '-', **({'new_piece': outcome['newPiece']} if outcome.get('newPiece') else {}),
+        **({'detail': '"' + outcome['detail'] + '"'} if outcome.get('detail') else {}))
     return (lesson_id if status == 'done' else None), outcome
 
 
