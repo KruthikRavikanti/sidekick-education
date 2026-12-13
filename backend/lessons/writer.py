@@ -163,6 +163,15 @@ class ModelLessonAdapter:
         }[stage]
         return await self._json(self._writer_system(kit_md), {'brief': brief, 'your_script': script, 'what_to_do': how, 'problems': list(problems)[:20]})
 
+    async def piece(self, context, previous=None, problems=()):
+        """The piece builder: one new kit piece as {"name", "file", "cases", "why"}. With `previous` and `problems`, the
+        gate's reasons for sending the last try back."""
+        user = {'task': context}
+        if previous is not None:
+            user.update({'your_last_try': previous, 'what_to_do': 'The gate sent your piece back. Fix exactly these problems and return the whole piece again, as the same JSON object.',
+                         'problems': list(problems)[:12]})
+        return await self._json(DATA_POLICY + '\n' + prompt('piece_builder'), user)
+
     async def review(self, brief, script, images=None):
         return await self._structured(LessonReview, 'lesson_review', DATA_POLICY + '\n' + prompt('review'), {'brief': brief, 'script': script},
                                       images=images or None, settings=self.review_settings)

@@ -13,6 +13,7 @@ PROMPT_VERSION = 'sidekick-lessons-v1'
 MAX_REPAIRS = 3     # rewrites after the checks or the robot found a problem
 MAX_REWRITES = 1    # rewrites after the second reader's notes (must-fix or polish); polish never drops a lesson
 MAX_ENTRY_ROUNDS = 2   # times the writer may ask to see more kit pieces in full
+MAX_PIECE_ROUNDS = 3   # times the piece builder may try again after the new-piece gate sent its piece back
 
 
 def _flag(name, default):
@@ -31,6 +32,7 @@ class LessonSettings:
     enabled: bool
     autobuild: bool
     review: bool
+    new_pieces: bool
     subjects: frozenset
     model: str
     review_model: str
@@ -53,6 +55,9 @@ class LessonSettings:
             autobuild=_flag('SIDEKICK_LESSONS_AUTOBUILD', False),
             # A second model call reads the finished lesson before it is shown. Off skips that reader; the checks and the robot still run.
             review=_flag('SIDEKICK_LESSONS_REVIEW', True),
+            # When no kit piece can picture the idea, build a new one, test it and add it to the kit (backend/lessons/newpiece.py).
+            # Off keeps the old way: the request is kept for people and the page gets no lesson.
+            new_pieces=_flag('SIDEKICK_LESSONS_NEW_PIECES', True),
             # Which subjects get lessons. Math answers are re-worked by code; reading answers cannot be, so reading is off until it is asked for.
             subjects=frozenset(item.strip().casefold() for item in os.getenv('SIDEKICK_LESSONS_SUBJECTS', 'math').split(',') if item.strip()),
             # The writer and the second reader, on whichever provider is answering (backend/provider.py names the settings).

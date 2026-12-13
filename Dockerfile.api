@@ -41,6 +41,7 @@ COPY --from=robot-deps /usr/local/bin/node /usr/local/bin/node
 COPY --from=robot-deps /app/node_modules ./node_modules
 COPY scripts/game-robot.mjs ./scripts/game-robot.mjs
 COPY scripts/lesson-robot.mjs ./scripts/lesson-robot.mjs
+COPY scripts/piece-check.mjs ./scripts/piece-check.mjs
 RUN node node_modules/playwright/cli.js install --with-deps chromium \
     && chmod -R a+rX /opt/playwright \
     && rm -rf /var/lib/apt/lists/*

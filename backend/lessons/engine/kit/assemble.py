@@ -5,9 +5,37 @@ and what its code really offers (through Node) -> specs.json. Any mismatch betwe
 
 specs.json is committed, because the app reads the kit from it without needing Node; a test fails when it is stale.
 player/pieces.js (the whole kit as one script) is only for the kit's own tests and is not committed.
-A lesson's page never carries the whole kit: bundle(names) is the helpers plus the pieces that lesson uses."""
-import collections, json, pathlib, re, subprocess, sys
+A lesson's page never carries the whole kit: bundle(names) is the helpers plus the pieces that lesson uses.
+
+The kit also grows on the server: a piece built for a lesson that no piece could picture (backend/lessons/newpiece.py)
+is kept in the kit folder beside the database (extra_dir()), so it outlasts a deploy and later lessons can use it.
+Those pieces are part of every bundle and lookup here, but never of specs.json, which holds the shipped kit only."""
+import collections, json, os, pathlib, re, subprocess, sys
 HERE = pathlib.Path(__file__).parent; ROOT = HERE.parent
+
+
+def extra_dir():
+    """Where pieces built on the server live: SIDEKICK_KIT_DIR, or a "kit" folder beside a SQLite database. None if neither."""
+    value = os.getenv('SIDEKICK_KIT_DIR', '').strip()
+    if value:
+        return pathlib.Path(value)
+    url = os.getenv('DATABASE_URL', '').strip()
+    if url.startswith('sqlite:///') and not url.endswith(':memory:'):
+        return pathlib.Path(url[len('sqlite:///'):]).parent / 'kit'
+    return None
+
+
+def index(also=()):
+    """{piece name: its file}: the shipped pieces, then the pieces built on the server, then `also` (a candidate the
+    gate is testing). A shipped piece always wins its name."""
+    out = {f.stem: f for f in sorted((HERE / 'pieces').glob('*.js'))}
+    extra = extra_dir()
+    if extra and (extra / 'pieces').is_dir():
+        for f in sorted((extra / 'pieces').glob('*.js')):
+            out.setdefault(f.stem, f)
+    for f in also:
+        out.setdefault(pathlib.Path(f).stem, pathlib.Path(f))
+    return out
 TAIL = "\nif (typeof document !== 'undefined' && document.head) { const st = document.createElement('style'); st.textContent = KIT.css.join('\\n'); document.head.appendChild(st); }\n"
 # The kit is one strict-mode script. The helpers are frozen before the first piece file runs, each piece is frozen as it
 # registers, and the registry is frozen after the last one. So a piece that tries to change a helper, another piece or
@@ -49,26 +77,29 @@ def css_clashes(files, styles):
         for c in sorted((uses[n] & app) - SHARED - OLD): out.append(f'{n}: style name ".{c}" already belongs to the player; pick another')
     return out
 
-_OWNERS = None
-def owners():
-    """Names a piece file sets up for other pieces to use (ICO in pictures.js, SHAPES in polygon.js): {name: the piece that owns it}."""
-    global _OWNERS
-    if _OWNERS is None:
-        _OWNERS = {n: f.stem for f in sorted((HERE / 'pieces').glob('*.js')) for n in re.findall(r'^(?:const|let|var|function\*?|class)\s+(\w+)', f.read_text(), re.M)}
-    return _OWNERS
+_OWNERS = {}
+def owners(also=()):
+    """Names a piece file sets up for other pieces to use (ICO in pictures.js, SHAPES in polygon.js): {name: the piece that owns it}.
+    Only the shipped pieces may set names up for others: a piece built on the server never becomes a dependency."""
+    if 'shipped' not in _OWNERS:
+        _OWNERS['shipped'] = {n: f.stem for f in sorted((HERE / 'pieces').glob('*.js')) for n in re.findall(r'^(?:const|let|var|function\*?|class)\s+(\w+)', f.read_text(), re.M)}
+    return _OWNERS['shipped']
 
-def leans_on(name):
+def leans_on(name, also=()):
     """The other pieces this piece needs: the ones it calls (PIECES.<other>) and the ones whose shared names it uses.
     A bundle that holds a piece holds these too."""
-    text = (HERE / 'pieces' / f'{name}.js').read_text()
-    called = {m for m in re.findall(r'\bPIECES\.(\w+)\b', text) if m != name and (HERE / 'pieces' / f'{m}.js').exists()}
+    files = index(also)
+    text = files[name].read_text()
+    called = {m for m in re.findall(r'\bPIECES\.(\w+)\b', text) if m != name and m in files}
     shared = {owner for n, owner in owners().items() if owner != name and re.search(r'\b' + re.escape(n) + r'\b', text)}
     return sorted(called | shared)
 
-def bundle(names=None):
+def bundle(names=None, also=()):
     """The kit as one script: the helpers, then the pieces, frozen. With a list of names, only those pieces and
-    the pieces they call: that is what one lesson's page carries, so it stays small."""
-    if names is None: files = sorted((HERE / 'pieces').glob('*.js'))
+    the pieces they call: that is what one lesson's page carries, so it stays small. `also` adds piece files
+    that are not in the kit (the candidate the new-piece gate is testing)."""
+    files_by_name = index(also)
+    if names is None: files = list(files_by_name.values())
     else:
         helpers_text = (HERE / 'helpers.js').read_text()
         # The helpers themselves use names a piece file sets up (the picture set in pictures.js), so every bundle holds those pieces.
@@ -76,15 +107,15 @@ def bundle(names=None):
         while todo:
             n = todo.pop()
             if n in want: continue
-            if not (HERE / 'pieces' / f'{n}.js').exists(): raise KeyError(f'there is no piece called "{n}"')
-            want.add(n); todo += leans_on(n)
-        files = [HERE / 'pieces' / f'{n}.js' for n in sorted(want)]
+            if n not in files_by_name: raise KeyError(f'there is no piece called "{n}"')
+            want.add(n); todo += leans_on(n, also)
+        files = [files_by_name[n] for n in sorted(want)]
     helpers = (HERE / 'helpers.js').read_text(); shared = re.findall(r'^const (\w+)', helpers, re.M)
     return HEAD + helpers + ice_helpers(shared) + '\n'.join(f.read_text() for f in files) + TAIL + ICE_ALL
 
 def assemble(strict=True):
     files = sorted((HERE / 'pieces').glob('*.js'))
-    js = bundle()
+    js = HEAD + (HERE / 'helpers.js').read_text() + ice_helpers(re.findall(r'^const (\w+)', (HERE / 'helpers.js').read_text(), re.M)) + '\n'.join(f.read_text() for f in files) + TAIL + ICE_ALL   # the shipped kit only
     (ROOT / 'player' / 'pieces.js').write_text(js)
     try: out = subprocess.run(['node', '--max-old-space-size=512', str(HERE / 'dump.js'), str(ROOT / 'player' / 'pieces.js')], capture_output=True, text=True, timeout=LOAD_LIMIT)
     except subprocess.TimeoutExpired: raise SystemExit(f'the kit does not finish loading: after {LOAD_LIMIT} seconds a piece was still running (a loop that never ends?)')

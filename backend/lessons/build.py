@@ -9,6 +9,10 @@ Nothing a model writes is trusted until code has checked it:
     that comes back worse leaves the lesson as it was before it
   - every spoken line is listened back to and compared with its script
 A lesson that fails any of these is not shown. The child's page then simply has no lesson card.
+
+When no kit piece can picture the idea, the writer sends a kit request. A new piece is then built for it, tested by
+the new-piece gate and added to the kit (newpiece.py), and the writer is asked again with it. Everything above
+still applies to the lesson that uses it.
 """
 import asyncio
 import copy
@@ -18,7 +22,7 @@ from pathlib import Path
 
 from backend.games.robot import RobotUnavailable
 
-from . import findings as page
+from . import findings as page, newpiece
 from .config import MAX_ENTRY_ROUNDS, MAX_REPAIRS, MAX_REWRITES
 from .engine import checks, intake
 from .engine.kit import catalog
@@ -37,6 +41,7 @@ class LessonResult:
     report: dict | None = None
     review: dict | None = None
     kit_request: dict | None = None
+    new_piece: str | None = None     # a piece built for this lesson and added to the kit
     notes: list = field(default_factory=list)
     history: list = field(default_factory=list)   # what went off on each try, for people looking into a failed build
     model_calls: int = 0
@@ -94,13 +99,15 @@ def _keep(result, lesson, bundle, report, verdict):
 
 
 async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, lesson_id=None,
-                       max_repairs=MAX_REPAIRS, max_rewrites=MAX_REWRITES):
+                       max_repairs=MAX_REPAIRS, max_rewrites=MAX_REWRITES, new_pieces=False):
     """Build one lesson from page findings (backend/lessons/findings.py). Returns a LessonResult.
 
-    `adapter` is the model (key, write, repair, review), `voice` records and listens back, `robot` plays the page.
+    `adapter` is the model (key, write, repair, review, piece), `voice` records and listens back, `robot` plays the page.
+    `new_pieces` lets a kit request be answered with a new piece built on the spot; off, a kit request ends the build.
     All three can be stand-ins, which is how the tests run this without a model, a browser or sound.
     """
     result = LessonResult(voice=getattr(voice, 'name', ''))
+    catalog.refresh()   # pieces another process built since this one started
     wanted = page.key_request(found)
     if not wanted:
         result.outcome, result.notes = 'nothing_to_teach', ['nothing on this page was marked incorrect with a readable answer']
@@ -138,6 +145,7 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
 
     script = await ask(lambda kit: adapter.write(brief, kit))
     repairs = rewrites = 0
+    piece_tried = False   # at most one new piece per lesson
     # A lesson the second reader found true, right and kind, kept while one rewrite polishes it. If that rewrite
     # comes back worse in any way, this one is the lesson.
     good_enough = None
@@ -149,7 +157,22 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
                 _keep(result, *good_enough)
                 break
             request = script['kit_request'] if isinstance(script['kit_request'], dict) else {'need': str(script['kit_request'])}
-            result.outcome, result.kit_request = 'kit_request', {str(k)[:40]: str(v)[:600] for k, v in list(request.items())[:8]}
+            request = {str(k)[:40]: str(v)[:600] for k, v in list(request.items())[:8]}
+            if new_pieces and not piece_tried:
+                # Build the piece the writer asked for, test it, add it to the kit, and ask the writer again with it.
+                piece_tried = True
+                made = await newpiece.make(request, brief, adapter)
+                result.model_calls += made.model_calls
+                result.history += made.history
+                if made.name:
+                    result.new_piece = made.name
+                    result.notes.append(f'built a new kit piece "{made.name}" in {made.rounds} round(s) and {made.seconds:.0f} seconds')
+                    shown.insert(1, made.name)
+                    kit_md = catalog.kit_md(shown)
+                    brief['new_piece'] = {'name': made.name, 'built_for': request.get('need', '')}
+                    script = await ask(lambda kit: adapter.write(brief, kit))
+                    continue
+            result.outcome, result.kit_request = 'kit_request', request
             return result
         lesson, problems = check(script, brief)
         stage, report, verdict = 'checks', None, None

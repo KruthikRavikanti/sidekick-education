@@ -2,10 +2,11 @@
 // It draws the sample, steps through the sample's actions, turns each knob, taps the first thing that can be tapped
 // and fills the first blank. Its one job is to catch a piece that never finishes, and to say where it got stuck.
 // Prints {"ok": true} or {"ok": false, "why": "..."}.
+// SIDEKICK_KIT_JS points it at another assembled kit (the new-piece gate uses this).
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const name = process.argv[2], LIMIT = 5000, ctx = { BOARD: ['put', 'putaway', 'wipe', 'mark', 'caption', 'slip', 'trick', 'celebrate'] }; vm.createContext(ctx);   // BOARD: actions the board does, which a sample may also use
 const say = (o) => { process.stdout.write(JSON.stringify(o)); process.exit(0); };
-try { vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'player', 'pieces.js'), 'utf8') + `;this.__try = (name) => { const P = PIECES[name], sp = KIT.specs[name], sm = sp.sample || {}, fresh = () => P.init(JSON.parse(JSON.stringify(sm.params || {})));
+try { vm.runInContext(fs.readFileSync(process.env.SIDEKICK_KIT_JS || path.join(__dirname, '..', 'player', 'pieces.js'), 'utf8') + `;this.__try = (name) => { const P = PIECES[name], sp = KIT.specs[name], sm = sp.sample || {}, fresh = () => P.init(JSON.parse(JSON.stringify(sm.params || {})));
   __at = 'starting up (init)'; let s = fresh(); __at = 'drawing its sample'; let html = P.draw(s); P.width(s);
   (sm.ops || []).forEach((a) => { if (!P.ops || !P.ops[a.op]) { if (BOARD.indexOf(a.op) < 0) throw new Error('the sample uses an action the piece does not have: "' + a.op + '"'); return; } const b = Object.assign({}, a); delete b.op; __at = 'the action "' + a.op + '"'; P.ops[a.op](s, b); __at = 'drawing after the action "' + a.op + '"'; html = P.draw(s); });
   if (P.knobs) { const n = P.knobs(s).length; for (let k = 0; k < n; k++) { const t = fresh(), kn = P.knobs(t)[k]; if (!kn) continue; __at = 'the knob "' + kn.t + '"'; try { kn.f(); kn.f(); } catch (e) {} __at = 'drawing after the knob "' + kn.t + '"'; P.draw(t); if (P.value) { __at = 'reading its value'; P.value(t); } } }

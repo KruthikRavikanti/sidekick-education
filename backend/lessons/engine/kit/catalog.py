@@ -62,6 +62,34 @@ for _n, _p in PIECES.items():  # a piece action may never share a name with a bo
     assert not set(_p.get("ops", {})) & set(BOARD["ops"]), (_n, set(_p["ops"]) & set(BOARD["ops"]))
     assert not set(_p.get("params", {})) & {"op", "id", "piece", "at", "when"}, (_n, "setting name clashes with an action field")
 
+# Pieces built on the server (backend/lessons/newpiece.py) join the kit here, as the new-piece gate read them. Another
+# process may build one while this one runs, so a lesson build calls refresh() first.
+_EXTRA = {'stamp': None}
+def refresh():
+    from .assemble import extra_dir
+    folder = extra_dir()
+    file = folder / 'specs.json' if folder else None
+    try:
+        stamp = file.stat().st_mtime_ns if file and file.exists() else None
+    except OSError:
+        stamp = None
+    if stamp is None or stamp == _EXTRA['stamp']:
+        return
+    try:
+        data = json.loads(file.read_text())
+    except (OSError, ValueError):
+        return
+    _EXTRA['stamp'] = stamp
+    for n, spec in (data.get('specs') or {}).items():
+        if n in _DATA['specs'] or n not in (data.get('code') or {}) or not (folder / 'pieces' / f'{n}.js').exists():
+            continue   # a shipped piece always keeps its name
+        if set(spec.get('ops', {})) & set(BOARD['ops']) or set(spec.get('params', {})) & {'op', 'id', 'piece', 'at', 'when'}:
+            continue
+        PIECES[n] = {**spec, 'status': 'ready', 'code': data['code'][n], 'built_on_server': True}
+        if PIECES[n].get('group') not in GROUPS: PIECES[n]['group'] = 'General'
+    for n, room in (data.get('room') or {}).items():
+        if n in PIECES and PIECES[n].get('built_on_server'): ROOM[n] = room
+
 CATALOG = {"version": 1, "pieces": PIECES, "board": BOARD, "turns": TURNS, "turn_common": TURN_COMMON, "recipe": RECIPE, "rules": RULES, "voices": VOICES}
 
 def _args(v):
@@ -117,3 +145,4 @@ def write_docs():
     (HERE / "KIT.md").write_text(kit_md())
     ready = [k for k, v in PIECES.items() if v["status"] == "ready"]
     return {"pieces": len(PIECES), "ready": len(ready), "actions": sum(len(PIECES[k]["ops"]) for k in ready) + len(BOARD["ops"]), "turn_types": len(TURNS), "kit_md_chars": len(kit_md())}
+refresh()

@@ -87,7 +87,13 @@ const WORDFIT = (() => {   // one name on the page, so a piece can never clash w
   function past(t) { const svg = t.ownerSVGElement, v = svg.getBoundingClientRect(), r = inked(t); return r.left < v.left - 1 || r.right > v.right + 1 || r.top < v.top - 1 || r.bottom > v.bottom + 1; }
   // Grow a drawing just enough to hold these words, keeping its scale: the piece is then fitted to the board as usual.
   function grow(t) {
-    const svg = t.ownerSVGElement, vb = svg.viewBox && svg.viewBox.baseVal, m = svg.getScreenCTM(); if (!vb || !vb.width || !m) return;
+    const svg = t.ownerSVGElement, m = svg.getScreenCTM(); if (!m) return;
+    let vb = svg.viewBox && svg.viewBox.baseVal;
+    if (!vb || !vb.width) {   // a drawing made without a viewBox: give it one the size it is drawn at, so it can grow
+      const w = parseFloat(svg.getAttribute('width')), h = parseFloat(svg.getAttribute('height'));
+      if (!(w > 0 && h > 0) || /%/.test(svg.getAttribute('width') + svg.getAttribute('height'))) return;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`); vb = svg.viewBox.baseVal;
+    }
     const inv = m.inverse(), r = inked(t), p = svg.createSVGPoint(), xs = [], ys = [];
     [[r.left, r.top], [r.right, r.top], [r.left, r.bottom], [r.right, r.bottom]].forEach(([x, y]) => { p.x = x; p.y = y; const q = p.matrixTransform(inv); xs.push(q.x); ys.push(q.y); });
     const x0 = Math.min(vb.x, Math.min(...xs) - 4), y0 = Math.min(vb.y, Math.min(...ys) - 4), x1 = Math.max(vb.x + vb.width, Math.max(...xs) + 4), y1 = Math.max(vb.y + vb.height, Math.max(...ys) + 4);
