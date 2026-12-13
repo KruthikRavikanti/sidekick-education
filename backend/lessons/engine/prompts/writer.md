@@ -48,4 +48,5 @@ Before you return the script, check
 - the words in "ask" are short enough to read at a glance (under 46 characters)
 - no piece with a "room: wide" note sits at left, and no zone holds two wide pieces: the robot stops a lesson when a piece's words come out too small to read
 - on an adjust turn the piece's own buttons share the card with "ask", so keep "ask" to a few words there
+- words written inside a box on a piece (a piece of a bar, a cell, a card) are a few characters, like "2 3/4", and the friend says the name out loud: a narrow box takes only short words, and the robot stops a lesson when words do not fit in their box or are cut off
 - no banned word, no dash, no emoji

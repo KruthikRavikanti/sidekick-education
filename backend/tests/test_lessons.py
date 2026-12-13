@@ -265,6 +265,35 @@ def test_robot_plays_a_shipped_lesson_every_way_and_stops_a_broken_page(tmp_path
     assert not broken['passed'] and lesson_robot.failures(broken)
 
 
+def ribbon(bars=None):
+    """A ribbon word problem drawn as a bar, like a real one where "Small 2 3/4" came out as "mall 2 3/" on a narrow piece."""
+    bars = bars or [{'label': 'Ribbon', 'segs': [{'w': 2.75, 't': 'Small 2 3/4', 'color': 'orange'}, {'w': 4.375, 't': 'Large 4 3/8', 'color': 'sun'}, {'w': 5.375, 't': '?'}], 'total': '12 1/2'}]
+    return {'id': 'ribbon', 'order': 99, 'tag': 'MATH', 'title': 'Number 10, together', 'sub': 'About 2 minutes.', 'kid': {'name': 'Leo'},
+            'skill': {'id': '5.NF.A.2', 'name': 'Subtract mixed numbers', 'slip': 'Takes away only one piece'},
+            'source': {'label': 'Number 10 from your page', 'title': 'Fractions', 'problem': '10. A ribbon is 12 1/2 feet long. A small piece is 2 3/4 feet and a large piece is 4 3/8 feet. How much is left?', 'kid_answer': '5 1/8', 'answer': '5 3/8'},
+            'facts': ['2 3/4 + 4 3/8 = 7 1/8', '12 1/2 - 7 1/8 = 5 3/8'], 'trick': 'Take away every piece.', 'end': '5 3/8 feet is left.', 'next': 'Play the game',
+            'parts': [
+                {'name': 'Your page', 'kid': False, 'steps': [{'say': [{'t': "Let's look at number ten.", 'do': [{'op': 'slip', 'show': 'pin'}, {'op': 'put', 'id': 't', 'piece': 'tape', 'at': 'full', 'bars': bars}]}]}]},
+                {'name': 'You try', 'kid': True, 'steps': [{'say': 'Two pieces get cut off. How much do they make together?'}, {'turn': {'type': 'choose', 'ask': '2 3/4 + 4 3/8 = ?', 'options': [{'id': 'a', 't': '7 1/8'}, {'id': 'b', 't': '6 1/8'}], 'right': 'a', 'hint': 'Change 3/4 into eighths first.'}}]},
+                {'name': 'Finish it', 'kid': True, 'steps': [{'say': 'Now take that away from the whole ribbon.'}, {'turn': {'type': 'choose', 'ask': '12 1/2 - 7 1/8 = ?', 'options': [{'id': 'a', 't': '5 3/8'}, {'id': 'b', 't': '5 1/8'}], 'right': 'a', 'must': True, 'hint': 'One half is four eighths.', 'not_yet': 'Not yet. One half is four eighths.', 'then': [{'op': 'seg', 'id': 't', 'bar': 0, 'i': 2, 't': '5 3/8', 'color': 'lime'}]}}]}]}
+
+
+def test_robot_fits_long_labels_and_stops_words_that_are_cut_off():
+    # "Small 2 3/4" is wider than its piece of the bar. The player puts it on two lines, so the lesson passes,
+    # on a laptop and on a phone.
+    lesson = checked(ribbon())
+    report = node_robot_or_skip(*frame.build_document(lesson, frame.kit_bundle(lesson), next_label='Keep going'))
+    assert report['passed'], lesson_robot.failures(report)
+    # A label with no room anywhere (too long for its sliver of the bar, with the bracket over it and the next bar's
+    # total under it) is not let through: the robot names the piece and the words, so the writer can change them.
+    crowded = ribbon([{'label': 'Ribbon', 'segs': [{'w': 6.05, 't': ''}, {'w': 0.4, 't': 'Leftovers'}, {'w': 6.05, 't': '?'}], 'total': '12 1/2'},
+                      {'label': '', 'segs': [{'w': 12.5, 't': ''}], 'total': '12 1/2'}])
+    lesson = checked(crowded)
+    report = node_robot_or_skip(*frame.build_document(lesson, frame.kit_bundle(lesson), next_label='Keep going'))
+    said = ' '.join(lesson_robot.failures(report))
+    assert not report['passed'] and 't (tape): the words "Leftovers" do not fit in their box' in said and 'use fewer words there' in said
+
+
 @pytest.mark.skipif(not __import__('os').environ.get('SIDEKICK_LESSONS_VERIFY_ALL'), reason='set SIDEKICK_LESSONS_VERIFY_ALL=1 to play every shipped lesson')
 @pytest.mark.parametrize('name', sorted(SHIPPED))
 def test_robot_plays_every_shipped_lesson(name):

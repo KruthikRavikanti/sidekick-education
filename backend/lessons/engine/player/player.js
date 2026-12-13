@@ -55,7 +55,115 @@ function drawInst(inst, first) {
   pi.style.width = inst.P.width(inst.s) + 'px';
   pi.replaceChildren(cleanDrawing(inst.P.draw(inst.s), inst.type));
   Object.keys(inst.marks).forEach((part) => pi.querySelectorAll('[data-part~="' + part + '"]').forEach((e) => e.classList.add('mk-' + inst.marks[part])));
+  WORDFIT.fit(pi);
 }
+/* Words that do not fit. A label sits on a box when a rect, circle or ellipse drawn before it in the same group holds its middle.
+   WORDFIT.fit makes a label that spills out of its box fit, in this order: a little smaller (never under 80% of its size or 12px),
+   then on two lines, then just outside the box where nothing else is drawn. Words that run past the edge of their drawing, where
+   the drawing cuts them off, are made a little smaller, or the drawing grows to hold them. WORDFIT.out lists whatever still does
+   not fit, and the robot stops a lesson with any of it, so a child never sees "mall 2 3/" in place of "Small 2 3/4".
+   Boxes are measured in the drawing's own units, so this comes out the same on every screen. */
+const WORDFIT = (() => {   // one name on the page, so a piece can never clash with these
+  const SH = { rect: 1, circle: 1, ellipse: 1 }, NS = 'http://www.w3.org/2000/svg';
+  const paint = (v) => v && v !== 'none' && v !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(v);
+  const seen = (e) => { const c = getComputedStyle(e); return c.display !== 'none' && c.visibility !== 'hidden' && +c.opacity > 0 && (paint(c.fill) && +c.fillOpacity > 0 || paint(c.stroke) && parseFloat(c.strokeWidth) > 0); };
+  const size = (t) => parseFloat(getComputedStyle(t).fontSize) || 16;
+  // The shape a label is written on: the nearest shape drawn before it, in the same group, that holds the label's middle.
+  function boxOf(t, tb) {
+    if (t.getAttribute('transform')) return null;
+    const cx = tb.x + tb.width / 2, cy = tb.y + tb.height / 2;
+    for (let e = t.previousElementSibling, n = 0; e && n < 8; e = e.previousElementSibling, n++) {   // its box is drawn just before it
+      if (!SH[e.tagName] || e.getAttribute('transform') || !seen(e)) continue;
+      const b = e.getBBox();
+      if (b.width > 4 && b.height > 4 && cx >= b.x && cx <= b.x + b.width && cy >= b.y && cy <= b.y + b.height) return { b, e };
+    }
+    return null;
+  }
+  // A line's box runs above the capitals and below the letters; this is the part the letters really fill.
+  const INK = [.03, .24, .03, .14];
+  function spills(t, b) { const tb = t.getBBox(), fs = size(t); return tb.x + fs * INK[0] < b.x - 1 || tb.x + tb.width - fs * INK[2] > b.x + b.width + 1 || tb.y + fs * INK[1] < b.y - 1 || tb.y + tb.height - fs * INK[3] > b.y + b.height + 1; }
+  // The same, on the screen and in the drawing's units, for words that may be turned or moved by a transform.
+  function inked(t) { const r = t.getBoundingClientRect(), m = t.getScreenCTM(), k = m ? Math.hypot(m.a, m.b) : 1, fs = size(t) * k; return { left: r.left + fs * INK[0], top: r.top + fs * INK[1], right: r.right - fs * INK[2], bottom: r.bottom - fs * INK[3] }; }
+  function past(t) { const svg = t.ownerSVGElement, v = svg.getBoundingClientRect(), r = inked(t); return r.left < v.left - 1 || r.right > v.right + 1 || r.top < v.top - 1 || r.bottom > v.bottom + 1; }
+  // Grow a drawing just enough to hold these words, keeping its scale: the piece is then fitted to the board as usual.
+  function grow(t) {
+    const svg = t.ownerSVGElement, vb = svg.viewBox && svg.viewBox.baseVal, m = svg.getScreenCTM(); if (!vb || !vb.width || !m) return;
+    const inv = m.inverse(), r = inked(t), p = svg.createSVGPoint(), xs = [], ys = [];
+    [[r.left, r.top], [r.right, r.top], [r.left, r.bottom], [r.right, r.bottom]].forEach(([x, y]) => { p.x = x; p.y = y; const q = p.matrixTransform(inv); xs.push(q.x); ys.push(q.y); });
+    const x0 = Math.min(vb.x, Math.min(...xs) - 4), y0 = Math.min(vb.y, Math.min(...ys) - 4), x1 = Math.max(vb.x + vb.width, Math.max(...xs) + 4), y1 = Math.max(vb.y + vb.height, Math.max(...ys) + 4);
+    if (x0 === vb.x && y0 === vb.y && x1 === vb.x + vb.width && y1 === vb.y + vb.height) return;
+    const k = (parseFloat(svg.getAttribute('width')) || vb.width) / vb.width;
+    svg.setAttribute('viewBox', [x0, y0, x1 - x0, y1 - y0].map((v) => +v.toFixed(1)).join(' '));
+    svg.setAttribute('width', ((x1 - x0) * k).toFixed(1)); svg.setAttribute('height', ((y1 - y0) * k).toFixed(1));
+  }
+  function lines2(t, words, at, x) { t.textContent = ''; return [words.slice(0, at), words.slice(at)].map((w) => { const s = document.createElementNS(NS, 'tspan'); s.setAttribute('x', x); s.textContent = w.join(' '); t.appendChild(s); return s; }); }
+  function fitInBox(t, tb, box) {
+    const b = box.b, fs = size(t), floor = Math.max(12, fs * .8), text = t.textContent, x = t.getAttribute('x'), y = t.getAttribute('y'), room = b.width - 8;
+    const back = () => { t.textContent = text; t.style.fontSize = ''; t.style.fill = ''; t.style.textAnchor = ''; if (x !== null) t.setAttribute('x', x); if (y !== null) t.setAttribute('y', y); };
+    // 1. A little smaller.
+    if (fs * room / tb.width >= floor) { t.style.fontSize = (fs * room / tb.width).toFixed(1) + 'px'; if (!spills(t, b)) return; back(); }
+    // 2. Two lines, split where the longer line is shortest.
+    const words = text.trim().split(/\s+/), num = (v) => v !== null && /^-?[\d.]+$/.test(v);
+    if (words.length > 1 && num(x) && num(y) && !t.children.length && !t.getAttribute('dy')) {
+      let best = null;
+      for (let at = 1; at < words.length; at++) { const w = Math.max(...lines2(t, words, at, x).map((s) => s.getComputedTextLength())); if (!best || w < best.w) best = { at, w }; }
+      const s = Math.min(fs, fs * room / best.w, (b.height - 6) / 1.75), mid = tb.y + tb.height / 2 - fs * .05;
+      if (s >= floor) {
+        const gap = s * 1.02, ln = lines2(t, words, best.at, x); t.style.fontSize = s.toFixed(1) + 'px';
+        ln[0].setAttribute('y', (mid - gap / 2 + s * .35).toFixed(1)); ln[1].setAttribute('y', (mid + gap / 2 + s * .35).toFixed(1));
+        if (!spills(t, b)) return;
+      }
+      back();
+    }
+    // 3. Just outside its box, under it or over it, where nothing else is drawn. The drawing grows if it has to.
+    if (!num(x) || !num(y) || t.children.length) return;
+    const svg = t.ownerSVGElement, others = Array.from(svg.querySelectorAll('text, rect, circle, ellipse, path, line, polyline, polygon')).filter((o) => o !== t && o !== box.e && seen(o)).map((o) => o.getBoundingClientRect()).filter((r) => r.width || r.height);
+    for (const yb of [b.y + b.height + fs * .95, b.y - fs * .3]) {
+      t.setAttribute('x', (b.x + b.width / 2).toFixed(1)); t.setAttribute('y', yb.toFixed(1)); t.style.textAnchor = 'middle'; t.style.fill = '#f3ecdb';
+      const r = inked(t), under = (o) => o.left <= r.left && o.right >= r.right && o.top <= r.top && o.bottom >= r.bottom;   // a panel behind it is fine
+      if (others.some((o) => !under(o) && !(o.right <= r.left - 2 || o.left >= r.right + 2 || o.bottom <= r.top - 2 || o.top >= r.bottom + 2))) continue;
+      if (past(t)) grow(t);
+      return;
+    }
+    back();
+  }
+  function fitToEdge(t) {
+    const fs = size(t), had = t.style.fontSize;
+    for (const k of [.95, .9, .85, .8]) { if (fs * k < 12) break; t.style.fontSize = (fs * k).toFixed(1) + 'px'; if (!past(t)) return; }
+    t.style.fontSize = had; grow(t);
+  }
+  function fit(pi) {
+    // A piece put in a part of the board that is not showing yet cannot be measured: layout() fits it once it shows.
+    if (!pi.isConnected || !pi.getClientRects().length) { pi.dataset.refit = '1'; return; }
+    delete pi.dataset.refit;
+    pi.querySelectorAll('svg text').forEach((t) => {
+      try {
+        if (!t.textContent.trim()) return; const tb = t.getBBox(); if (!tb.width) return;
+        const box = boxOf(t, tb); if (box && spills(t, box.b)) fitInBox(t, tb, box);
+        if (past(t)) { if (box) grow(t); else fitToEdge(t); }
+      } catch (e) { /* words that cannot be measured are left as they were drawn */ }
+    });
+    const w = Array.from(pi.children).reduce((m, c) => Math.max(m, c.tagName === 'svg' ? parseFloat(c.getAttribute('width')) || 0 : 0), 0);
+    if (w > parseFloat(pi.style.width || 0)) pi.style.width = Math.ceil(w) + 'px';
+  }
+  function out(i) {
+    const found = [], who = i.id + ' (' + i.type + ')', said = (e) => '"' + e.textContent.replace(/\s+/g, ' ').trim().slice(0, 40) + '"';
+    i.pi.querySelectorAll('svg text').forEach((t) => {
+      if (!t.textContent.trim() || !seen(t)) return; const tb = t.getBBox(); if (!tb.width) return;
+      const box = boxOf(t, tb);
+      if (box && spills(t, box.b)) found.push(who + ': the words ' + said(t) + ' do not fit in their box, even made smaller, put on two lines or moved next to the box: use fewer words there');
+      else if (past(t)) found.push(who + ': the words ' + said(t) + ' run past the edge of the drawing and are cut off: use fewer words there');
+    });
+    // Words in a piece drawn with HTML, inside something that hides what does not fit.
+    i.pi.querySelectorAll('*').forEach((e) => {
+      if (e.closest('svg') || !Array.from(e.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim())) return;
+      const c = getComputedStyle(e); if (c.display === 'none' || c.visibility === 'hidden') return;
+      for (let p = e; p && p !== i.pi; p = p.parentElement) { const pc = getComputedStyle(p); if ((pc.overflowX !== 'visible' && p.scrollWidth > p.clientWidth + 1) || (pc.overflowY !== 'visible' && p.scrollHeight > p.clientHeight + 1)) { found.push(who + ': the words ' + said(e) + ' are cut off: use fewer words there'); return; } }
+    });
+    return [...new Set(found)];
+  }
+  return { fit, out };
+})();
 function smallText(i) { let m = 99; i.pi.querySelectorAll('text, span, div, b, p, button').forEach((e) => { if (!Array.from(e.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim())) return; if (!e.getBoundingClientRect().width) return; const f = parseFloat(getComputedStyle(e).fontSize) * (i.k || 1); if (f < m) m = f; }); return m; }
 function fitInst(inst) {
   const cap = inst.cap ? 40 : 0, w = inst.el.clientWidth, h = inst.el.clientHeight - cap, pw = inst.pi.offsetWidth || 1, ph = inst.pi.offsetHeight || 1;
@@ -87,6 +195,7 @@ function layout() {
     const row = Math.min.apply(null, L.map((i) => Math.min((W - g) / n / i.pi.offsetWidth, H / i.pi.offsetHeight)));
     zone.style.flexDirection = row > col ? 'row' : 'column';
   });
+  Object.values(INST).forEach((i) => { if (i.pi.dataset.refit) WORDFIT.fit(i.pi); });
   Object.values(INST).forEach(fitInst);
   Object.values(INST).forEach((i) => flip(i, S.scale));
   // On a narrow screen the board is a stack, and it grows when a piece lands in a zone that was empty.
@@ -463,8 +572,9 @@ window.__bot = {
     if (sc.bottom > bx.bottom + 3) out.push('the board runs ' + Math.round(sc.bottom - bx.bottom) + 'px under the caption');
     if (sc.left < bd.left - 3 || sc.right > bd.right + 3) out.push('the board is cut off at the side');
     if (c.classList.contains('on')) { const r = c.getBoundingClientRect(); if (r.bottom > tk.top + 3 && r.top < tk.bottom - 3) out.push('the turn card is under the caption'); if (r.left < bd.left - 3 || r.right > bd.right + 3) out.push('the turn card is cut off at the side'); if (r.height * 1 < 30) out.push('the turn card is too small to tap (' + Math.round(r.height) + 'px tall)'); }
+    document.querySelectorAll('#segs .lb').forEach((e) => { if (e.scrollWidth > e.clientWidth + 1) out.push('the part name "' + e.textContent + '" is cut off: use a shorter name'); });
     return out; },
-  fits() { const out = []; Object.values(INST).forEach((i) => { const a = i.pi.getBoundingClientRect(), b = $('scene').getBoundingClientRect(); if (a.left < b.left - 3 || a.right > b.right + 3 || a.top < b.top - 3 || a.bottom > b.bottom + 3) out.push(i.id + ' sticks out of the board'); if ((i.k || 1) < .5) out.push(i.id + ' (' + i.type + ') is drawn very small (' + (i.k || 0).toFixed(2) + '): give it more room, such as at full'); else { const m = smallText(i); if (m < 11) out.push(i.id + ' (' + i.type + ') has words too small to read (' + m.toFixed(1) + 'px): give it more room, such as at full'); } }); const c = $('card'), q = c.querySelector('.q'); if (c.scrollWidth > c.clientWidth + 4 || c.scrollHeight > c.clientHeight + 4) out.push('the turn card is too full'); if (q && !q.classList.contains('sr') && (q.scrollHeight > q.clientHeight + 3 || q.scrollWidth > q.clientWidth + 3)) out.push('the turn card text does not fit'); return out; }
+  fits() { const out = []; Object.values(INST).forEach((i) => { out.push(...WORDFIT.out(i)); const a = i.pi.getBoundingClientRect(), b = $('scene').getBoundingClientRect(); if (a.left < b.left - 3 || a.right > b.right + 3 || a.top < b.top - 3 || a.bottom > b.bottom + 3) out.push(i.id + ' sticks out of the board'); if ((i.k || 1) < .5) out.push(i.id + ' (' + i.type + ') is drawn very small (' + (i.k || 0).toFixed(2) + '): give it more room, such as at full'); else { const m = smallText(i); if (m < 11) out.push(i.id + ' (' + i.type + ') has words too small to read (' + m.toFixed(1) + 'px): give it more room, such as at full'); } }); const c = $('card'), q = c.querySelector('.q'); if (c.scrollWidth > c.clientWidth + 4 || c.scrollHeight > c.clientHeight + 4) out.push('the turn card is too full'); if (q && !q.classList.contains('sr') && (q.scrollHeight > q.clientHeight + 3 || q.scrollWidth > q.clientWidth + 3)) out.push('the turn card text does not fit'); return out; }
 };
 requestAnimationFrame(ui);
 if (FRAME) {
@@ -476,4 +586,5 @@ if (FRAME) {
   if (window.ResizeObserver) { let last = 0; new ResizeObserver(() => { const h = Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height); if (Math.abs(h - last) > 1) { last = h; post('resize', { height: h }); } }).observe(document.querySelector('.wrap')); }
   if (QS.has('auto')) start(0);
 } else route();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+// Labels are fitted with the real letters, so fit them again once the fonts are in.
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const was = S.instant; S.instant = true; Object.values(INST).forEach((i) => drawInst(i)); S.instant = was; if (S.L) layout(); fit(); });
