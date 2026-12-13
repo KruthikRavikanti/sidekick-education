@@ -96,7 +96,7 @@ class ModelLessonAdapter:
         """One JSON object back. A lesson script has a different shape for every piece, so it cannot be a fixed schema."""
         from backend import claude
         from backend.gap.vision import _CONCURRENCY
-        from backend.provider import CLAUDE, ExtractionError
+        from backend.provider import CLAUDE, ExtractionError, refuses_tier, service_tier, tier_refused
         user_content = json.dumps(user, ensure_ascii=False, separators=(',', ':'))
         for attempt in (1, 2):
             try:
@@ -109,9 +109,17 @@ class ModelLessonAdapter:
                         self.settings = self.settings.after_refusal()
                 payload = {'model': self.settings.model, 'response_format': {'type': 'json_object'},
                            'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user_content}]}
+                if service_tier():
+                    payload['service_tier'] = service_tier()
                 async with _CONCURRENCY:
                     async with httpx.AsyncClient(timeout=self.settings.timeout, follow_redirects=False) as client:
-                        response = await client.post(f'{self.settings.base_url}/chat/completions', json=payload, headers={'Authorization': f'Bearer {self.settings.api_key}'})
+                        send = lambda: client.post(f'{self.settings.base_url}/chat/completions', json=payload, headers={'Authorization': f'Bearer {self.settings.api_key}'})
+                        response = await send()
+                        if response.status_code >= 400 and 'service_tier' in payload and refuses_tier(response.status_code, response.content):
+                            # OpenAI turned Fast mode down: ask again at the standard speed, and stop asking for it.
+                            tier_refused(f'status {response.status_code}')
+                            payload.pop('service_tier')
+                            response = await send()
                 if response.status_code >= 400:
                     raise ExtractionError('provider_unavailable', 'The lesson writer could not be reached.', 503)
                 if len(response.content) > 2 * 1024 * 1024:

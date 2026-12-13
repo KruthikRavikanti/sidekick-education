@@ -60,6 +60,36 @@ def _openai_ready():
     return bool(_setting("VISION_API_KEY") and _setting("VISION_MODEL"))
 
 
+# OpenAI Fast mode. OPENAI_SERVICE_TIER=fast asks OpenAI to answer the same model faster, at twice the price per token.
+# It goes on the chat calls only (reading, checking, games, lessons), never on the lesson voice. If OpenAI turns it down,
+# that call is asked again at the standard speed and no call asks for it again until the next restart, so an upload
+# never fails because of it.
+_TIERS = {"fast", "priority"}
+_tier_refused = ""   # why OpenAI turned Fast mode down, once it has; empty while it has not
+
+
+def service_tier():
+    """The OpenAI service tier to ask for, or None for the standard speed."""
+    value = _setting("OPENAI_SERVICE_TIER").casefold()
+    return value if value in _TIERS and not _tier_refused else None
+
+
+def tier_refused(why):
+    """Stop asking OpenAI for Fast mode until the next restart, and say so once in the log."""
+    global _tier_refused
+    if not _tier_refused:
+        _tier_refused = str(why)[:80] or "turned down"
+        print(f"openai fast mode turned down ({_tier_refused}): calls go at the standard speed until the next restart", flush=True)
+
+
+def refuses_tier(status, body):
+    """True when OpenAI's answer is a refusal of the service tier itself, not of the call."""
+    if status not in (400, 403, 404, 422):
+        return False
+    text = body.decode("utf-8", "replace") if isinstance(body, (bytes, bytearray)) else str(body)
+    return "service_tier" in text or "service tier" in text.casefold()
+
+
 def active_provider():
     """Which provider answers model calls right now: "claude" or "openai".
 
@@ -97,6 +127,8 @@ def describe():
     """One line for the server log: the provider and the model for each job. Never a key."""
     provider = active_provider()
     line = f"model provider: {provider} " + " ".join(f"{job}={model_for(job, provider) or 'unset'}" for job in JOBS)
+    if provider == OPENAI and _setting("OPENAI_SERVICE_TIER").casefold() in _TIERS:
+        line += f" openai_tier={_setting('OPENAI_SERVICE_TIER').casefold()}" + (f" (turned down: {_tier_refused})" if _tier_refused else "")
     if provider == OPENAI and _setting("ANTHROPIC_API_KEY"):
         line += " (ANTHROPIC_API_KEY is set but not in use" + (f": {_claude_refused}" if _claude_refused else "") + ")"
     return line
