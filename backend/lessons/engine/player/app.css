@@ -184,7 +184,7 @@
 .seg.kid .lb::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:6px}
 .tog{flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:var(--cream);font-weight:800;font-size:15px}.tog[aria-pressed="true"]{background:var(--forest);color:var(--sand)}
 .toast{background:var(--forest);color:var(--sand);border-radius:16px;padding:10px 16px;font-size:15px}
-@media (max-width:560px){.wrap{padding:12px 12px 20px}.board{padding:16px 14px;border-radius:28px}.lb{font-size:11px}.head{width:72px;height:72px}.head svg{width:56px;height:56px}.again{width:48px;height:48px}}
+@media (max-width:560px){.wrap{padding:12px 12px 20px}.board{padding:16px 14px;border-radius:28px}.lb{font-size:11px;white-space:normal;line-height:1.15;text-overflow:clip}.head{width:72px;height:72px}.head svg{width:56px;height:56px}.again{width:48px;height:48px}}
 
 svg .new,.sq{transform-box:fill-box;transform-origin:center}
 .clock .dig{margin-top:10px}
