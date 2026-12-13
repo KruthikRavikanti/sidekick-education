@@ -77,6 +77,51 @@ test("the upload page has one clear heading and keeps its photo and PDF guidance
   await assertNoHorizontalOverflow(page);
 });
 
+test("a PDF shows a preview of its first page and its page count, on the upload screen and while it is read", async ({ page }) => {
+  // The server renders the preview; here it stands in with a picture of a page and a count of 3.
+  const picture = await readFile(path.join(root, "fixtures/pages/math-worksheet.png"));
+  const previews: string[] = [];
+  await page.route("**/api/images/preview", async (route) => {
+    previews.push(route.request().headers()["content-type"] ?? "");
+    await route.fulfill({ status: 200, contentType: "image/png", headers: { "X-Sidekick-Pages": "3" }, body: picture });
+  });
+  // Reading is held, so the reading screen can be looked at.
+  await page.route("**/api/learning/kid/uploads", () => new Promise(() => {}));
+  await expect(page.getByText("Your learning sidekick", { exact: true })).toHaveCount(0);
+  await page.getByLabel("Choose work image", { exact: true }).setInputFiles({
+    name: "unit-test.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.7\n% a made-up PDF for the preview\n"),
+  });
+  const preview = page.getByRole("img", { name: "Preview of your selected work" });
+  await expect(preview).toBeVisible();
+  await expect.poll(() => preview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.getByText("PDF ready", { exact: true })).toBeVisible();
+  await expect(page.locator(".file-caption")).toContainText("unit-test.pdf · 3 pages");
+  expect(previews).toHaveLength(1);
+  expect(previews[0]).toContain("multipart/form-data");
+  await mkdir(screenshots, { recursive: true });
+  await page.screenshot({ path: path.join(screenshots, "pdf-preview.png"), fullPage: true });
+  await page.getByRole("button", { name: "Read my work", exact: true }).click();
+  await expect(page.getByRole("img", { name: "Work being read" })).toBeVisible();
+  await page.screenshot({ path: path.join(screenshots, "pdf-reading.png"), fullPage: true });
+  await assertNoHorizontalOverflow(page);
+});
+
+test("a PDF the server cannot open is turned down before reading, with its reason", async ({ page }) => {
+  await page.route("**/api/images/preview", (route) => route.fulfill({
+    status: 413,
+    json: { error: { code: "pdf_page_limit", message: "Choose a PDF with no more than 6 pages." } },
+  }));
+  await page.getByLabel("Choose work image", { exact: true }).setInputFiles({
+    name: "long.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.7\n"),
+  });
+  await expect(page.getByRole("region", { name: "Upload work" }).getByRole("alert")).toContainText("Choose a PDF with no more than 6 pages.");
+  await expect(page.getByRole("img", { name: "Preview of your selected work" })).toHaveCount(0);
+});
+
 test("retaking or changing a photo focuses the heading and preserves the preview when cancelled", async ({
   page,
 }) => {
@@ -429,7 +474,9 @@ test("a checked answer shows how far the work got and marks the child's own step
   const words = (await page.locator("main").innerText()).toLowerCase();
   for (const banned of ["wrong", "incorrect", "fail", "behind", "gap", "grade level", "stupid", "dumb", "bad job", "easy"])
     expect(words, banned).not.toContain(banned);
-  await expect(page.getByText("Sidekick works each problem out and checks it against your work.", { exact: false })).toBeVisible();
+  // The footnotes under the results are gone.
+  await expect(page.getByText("Sidekick works each problem out", { exact: false })).toHaveCount(0);
+  await expect(page.getByText("saved privately for your family", { exact: false })).toHaveCount(0);
   await assertNoHorizontalOverflow(page);
 });
 

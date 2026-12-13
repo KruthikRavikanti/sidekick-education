@@ -9,7 +9,6 @@ import {
   ImagePlus,
   LoaderCircle,
   ScanLine,
-  Sparkles,
   TriangleAlert,
   X,
 } from "lucide-react";
@@ -36,6 +35,8 @@ export function WorksheetReader() {
   const { session, refresh } = useAccountSession();
   const [file, setFile] = useState<File | null>(null);
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
+  // How many pages a chosen PDF has, from its preview.
+  const [pdfPages, setPdfPages] = useState<number | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [preparing, setPreparing] = useState(false);
   const [phase, setPhase] = useState<Phase>("upload");
@@ -101,6 +102,7 @@ export function WorksheetReader() {
     setFile(null);
     setPreview(null);
     setPreviewBlob(null);
+    setPdfPages(null);
     setError(null);
     setResult(null);
     setUploadId(null);
@@ -126,7 +128,9 @@ export function WorksheetReader() {
       return;
     }
     setFile(selected);
-    if (!isHeifFile(selected)) {
+    const isPDF = selected.type === "application/pdf";
+    const noun = isPDF ? "PDF" : "photo";
+    if (!isHeifFile(selected) && !isPDF) {
       setPreviewBlob(selected);
       setTimeout(() => {
         if (selectionRef.current === selection) readRef.current?.focus();
@@ -134,8 +138,8 @@ export function WorksheetReader() {
       return;
     }
 
-    // Browsers cannot all display Apple photo originals. Decode only a temporary
-    // preview here; Read my work still submits the untouched original bytes.
+    // Browsers cannot all display Apple photo originals, and a PDF has no picture of its own. The server makes a
+    // temporary preview (a PDF's first page) without storing anything; Read my work still submits the original bytes.
     const controller = new AbortController();
     preparationRef.current = controller;
     setPreparing(true);
@@ -164,13 +168,15 @@ export function WorksheetReader() {
         if (data?.error?.code === "csrf_failed") clearCSRF();
         throw new Error(
           data?.error?.message ||
-            "That photo couldn’t be opened. Please choose it again.",
+            `That ${noun} couldn’t be opened. Please choose it again.`,
         );
       }
+      const pages = Number(response.headers.get("X-Sidekick-Pages")) || null;
       const image = await response.blob();
       if (controller.signal.aborted || selectionRef.current !== selection) return;
       if (image.type !== "image/png" || image.size === 0)
-        throw new Error("That photo couldn’t be opened. Please choose it again.");
+        throw new Error(`That ${noun} couldn’t be opened. Please choose it again.`);
+      setPdfPages(isPDF ? pages : null);
       setPreviewBlob(image);
       setTimeout(() => {
         if (selectionRef.current === selection) readRef.current?.focus();
@@ -185,10 +191,10 @@ export function WorksheetReader() {
       setPreviewBlob(null);
       setError(
         controller.signal.reason === "timeout"
-          ? "Opening this photo took too long. Choose it again or try another photo."
+          ? `Opening this ${noun} took too long. Choose it again or try another one.`
           : caught instanceof Error && caught.message !== "Failed to fetch"
             ? caught.message
-            : "Sidekick couldn’t connect. Choose the photo again to retry.",
+            : `Sidekick couldn’t connect. Choose the ${noun} again to retry.`,
       );
     } finally {
       clearTimeout(timeout);
@@ -442,10 +448,6 @@ export function WorksheetReader() {
             alt="Sidekick"
           />
         </a>
-        <span className="header-note">
-          <Sparkles size={15} aria-hidden="true" />
-          Your learning sidekick
-        </span>
       </header>
       <main className={phase === "results" ? "main-results" : "main-upload"}>
         {phase === "results" && result ? (
@@ -470,12 +472,6 @@ export function WorksheetReader() {
                 ) : undefined
               }
             />
-            {uploadId && (
-              <p className="results-footnote">
-                Your work is saved privately for your family. A parent can
-                review or delete it from Student work.
-              </p>
-            )}
           </div>
         ) : (
           <>
@@ -499,9 +495,7 @@ export function WorksheetReader() {
               {phase === "reading" ? (
                 <div className="reading-state" role="status" aria-live="polite">
                   <div className="reading-picture">
-                    {preview && file?.type !== "application/pdf" && (
-                      <img src={preview} alt="Work being read" />
-                    )}
+                    {preview && <img src={preview} alt="Work being read" />}
                     <div className="scan-beam" />
                     <div className="reading-icon">
                       <ScanLine size={29} aria-hidden="true" />
@@ -555,7 +549,9 @@ export function WorksheetReader() {
                             <Check size={15} aria-hidden="true" />
                           )}
                           {preparing
-                            ? "Preparing photo"
+                            ? file.type === "application/pdf"
+                              ? "Preparing PDF"
+                              : "Preparing photo"
                             : file.type === "application/pdf"
                               ? "PDF ready"
                               : "Photo ready"}
@@ -579,18 +575,8 @@ export function WorksheetReader() {
                             className="spinner"
                             aria-hidden="true"
                           />
-                          <h2>Preparing your photo…</h2>
+                          <h2>{file.type === "application/pdf" ? "Preparing your PDF…" : "Preparing your photo…"}</h2>
                           <p>Your preview will be ready in a moment.</p>
-                        </div>
-                      ) : file.type === "application/pdf" ? (
-                        <div className="pdf-preview">
-                          <strong>PDF</strong>
-                          <p>
-                            {file.name}
-                            <br />
-                            Up to {limits.maxPages} pages. Questions will stay
-                            in page order.
-                          </p>
                         </div>
                       ) : preview ? (
                         <img
@@ -607,7 +593,9 @@ export function WorksheetReader() {
                         />
                       ) : null}
                       <p className="file-caption">
-                        {file.name} · {(file.size / 1024 / 1024).toFixed(1)} MB
+                        {file.name}
+                        {pdfPages ? ` · ${pdfPages} ${pdfPages === 1 ? "page" : "pages"}` : ""} ·{" "}
+                        {(file.size / 1024 / 1024).toFixed(1)} MB
                       </p>
                     </div>
                   ) : (

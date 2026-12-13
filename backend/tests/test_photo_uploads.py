@@ -97,6 +97,44 @@ def test_preview_is_png_without_storage_or_model_call(
     reader.assert_not_called()
 
 
+def pdf_with_pages(count, size=(612, 792)):
+    import pymupdf
+    document = pymupdf.open()
+    for number in range(count):
+        page = document.new_page(width=size[0], height=size[1])
+        page.insert_text((72, 72), f"Made-up worksheet, page {number + 1}")
+    return document.tobytes()
+
+
+def test_a_pdf_previews_as_its_first_page_with_its_page_count_and_nothing_stored(
+    kid_client, security_context, monkeypatch,
+):
+    reader = AsyncMock(side_effect=AssertionError("Choosing a PDF must not call a model"))
+    monkeypatch.setattr(main, "extract_with_vision", reader)
+    response = kid_client.post("/api/images/preview", files={"file": ("test.pdf", pdf_with_pages(3), "application/pdf")})
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/png" and response.headers["x-sidekick-pages"] == "3"
+    assert response.headers["cache-control"] == "no-store"
+    with Image.open(io.BytesIO(response.content)) as preview:
+        # The first page only, small enough for a preview: 1400 pixels on its long side at most.
+        assert preview.format == "PNG" and max(preview.size) <= 1400 and preview.size[1] > preview.size[0]
+    with security_context.db.transaction() as connection:
+        assert connection.execute("SELECT count(*) FROM homework_uploads").fetchone()[0] == 0
+    assert not (security_context.db.path.parent / "uploads").exists()
+    reader.assert_not_called()
+    # A photo's preview carries no page count.
+    photo = io.BytesIO()
+    Image.new("RGB", (40, 60), "white").save(photo, "PNG")
+    assert "x-sidekick-pages" not in kid_client.post("/api/images/preview", files={"file": ("p.png", photo.getvalue(), "image/png")}).headers
+
+
+def test_a_pdf_that_reading_would_turn_down_is_turned_down_at_preview(kid_client):
+    too_long = kid_client.post("/api/images/preview", files={"file": ("long.pdf", pdf_with_pages(7), "application/pdf")})
+    assert too_long.status_code == 413 and too_long.json()["error"]["code"] == "pdf_page_limit"
+    broken = kid_client.post("/api/images/preview", files={"file": ("broken.pdf", b"%PDF-1.7 not really", "application/pdf")})
+    assert broken.status_code == 400 and broken.json()["error"]["code"] == "invalid_pdf"
+
+
 def test_preview_keeps_image_upload_cap_instead_of_auth_json_cap(kid_client):
     # A legitimate uncompressed PNG larger than 64KiB must reach image decoding.
     image = Image.effect_noise((256, 256), 64).convert("RGB")

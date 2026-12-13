@@ -227,7 +227,8 @@ def readiness(request: Request):
 
 @app.post("/api/images/preview")
 async def image_preview(request: Request):
-    """Decode only in memory; selecting a photo never stores it or calls a model."""
+    """Decode only in memory; selecting a photo or PDF never stores it or calls a model. A PDF comes back as its first
+    page, with its page count in X-Sidekick-Pages."""
     kid_id, session_version = require_kid_context(request)
     if not request.headers.get("content-type", "").lower().startswith("multipart/form-data"):
         raise ExtractionError("invalid_upload", "Choose one photo and try again.", 400)
@@ -238,10 +239,15 @@ async def image_preview(request: Request):
         upload = entries[0][1]
         mime = (upload.content_type or "").lower()
         data = await upload.read(max_upload_bytes() + 1)
-        image = await run_in_threadpool(prepare_image, data, mime)
+        if mime == "application/pdf":
+            from .gap.storage import preview_pdf
+            image, pages = await run_in_threadpool(preview_pdf, data)
+        else:
+            image, pages = await run_in_threadpool(prepare_image, data, mime), None
     assert_kid_context(request, kid_id, session_version)
     return Response(image, media_type="image/png", headers={
         "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+        **({"X-Sidekick-Pages": str(pages)} if pages else {}),
     })
 
 

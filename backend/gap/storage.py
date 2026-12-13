@@ -122,11 +122,26 @@ def prepare_pages(data: bytes, mime: str):
     return _render_pdf_isolated(data,options,timeout)
 
 
-def _render_pdf_isolated(data,options,timeout):
+def preview_pdf(data: bytes):
+    """The first page of a PDF as a small PNG for the upload screen, and how many pages the PDF has. Rendered in
+    memory, in the same isolated worker as reading, under the same limits; nothing is stored and no model is called.
+    A PDF that reading would turn down (locked, too many pages, unreadable) is turned down here with the same message."""
+    if not data:
+        raise ExtractionError("empty_file", "Choose a worksheet photo or PDF.", 400)
+    if len(data) > max_upload_bytes():
+        raise ExtractionError("file_too_large", "This worksheet file is too large. Choose a smaller file.", 413)
+    if not data.startswith(b"%PDF-"):
+        raise ExtractionError("invalid_pdf", "Choose a readable PDF and try again.", 400)
+    timeout = setting_int("SIDEKICK_PDF_TIMEOUT_SECONDS",20,2,60)
+    options = (setting_int("SIDEKICK_MAX_PDF_PAGES",6,1,12),setting_int("SIDEKICK_MAX_PAGE_PIXELS",24_000_000,4096,24_000_000),setting_int("SIDEKICK_MAX_TOTAL_PIXELS",72_000_000,4096,144_000_000),setting_int("SIDEKICK_PDF_MEMORY_MB",1024,256,2048),timeout)
+    return _render_pdf_isolated(data,options,timeout,first_page=True)
+
+
+def _render_pdf_isolated(data,options,timeout,first_page=False):
     """Kill the native renderer on deadline; it never receives database or account data."""
     context=multiprocessing.get_context("spawn")
     receive,send=context.Pipe(duplex=False)
-    worker=context.Process(target=_pdf_worker,args=(send,data,options),daemon=True)
+    worker=context.Process(target=_pdf_worker,args=(send,data,options,first_page),daemon=True)
     worker.start(); send.close()
     try:
         if not receive.poll(timeout):
@@ -147,7 +162,7 @@ def _render_pdf_isolated(data,options,timeout):
             worker.kill(); worker.join(timeout=1)
 
 
-def _pdf_worker(connection,data,options):
+def _pdf_worker(connection,data,options,first_page=False):
     page_limit,pixel_limit,total_limit,memory_mb,timeout=options
     try:
         # Native PDF parser diagnostics may quote document tokens. Keep the isolated
@@ -163,7 +178,7 @@ def _pdf_worker(connection,data,options):
             resource.setrlimit(resource.RLIMIT_DATA if sys.platform == "darwin" else resource.RLIMIT_AS,(memory_mb*1024*1024,memory_mb*1024*1024))
         except (ImportError,ValueError,OSError):
             pass
-        pages=_render_pdf(data,page_limit,pixel_limit,total_limit)
+        pages=_render_pdf_preview(data,page_limit) if first_page else _render_pdf(data,page_limit,pixel_limit,total_limit)
         connection.send(("ok",pages))
     except ExtractionError as exc:
         connection.send(("error",(exc.code,exc.message,exc.status)))
@@ -204,6 +219,31 @@ def _render_pdf(data,page_limit,pixel_limit,total_limit):
     except Exception:
         raise ExtractionError("invalid_pdf", "This PDF could not be opened. Try a photo or another PDF.", 400) from None
     return pages
+
+
+def _render_pdf_preview(data,page_limit,long_side=1400):
+    """(PNG of page 1 no more than `long_side` pixels on its long side, page count). Runs inside the worker."""
+    try:
+        import pymupdf as fitz
+    except ImportError:
+        raise ExtractionError("pdf_not_configured","Install the backend requirements to enable PDF uploads.",503) from None
+    try:
+        with fitz.open(stream=data, filetype="pdf") as document:
+            if document.needs_pass:
+                raise ExtractionError("encrypted_pdf", "Unlock this PDF before uploading it.", 400)
+            if not 1 <= document.page_count <= page_limit:
+                raise ExtractionError("pdf_page_limit", f"Choose a PDF with no more than {page_limit} pages.", 413)
+            page = document[0]
+            width, height = page.rect.width, page.rect.height
+            if not 32 <= width <= 4000 or not 32 <= height <= 4000:
+                raise ExtractionError("invalid_pdf", "This PDF has unsupported page dimensions.", 400)
+            scale = min(2.0, long_side / max(width, height))
+            pixmap = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False, colorspace=fitz.csRGB)
+            return pixmap.tobytes("png"), document.page_count
+    except ExtractionError:
+        raise
+    except Exception:
+        raise ExtractionError("invalid_pdf", "This PDF could not be opened. Try a photo or another PDF.", 400) from None
 
 
 def content_hash(data):
