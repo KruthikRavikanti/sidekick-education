@@ -36,12 +36,13 @@ class LessonResult:
     outcome: str = 'not_verified'    # built | nothing_to_teach | kit_request | not_verified | voice_failed
     lesson: dict | None = None       # the checked script, with its clips and their timing
     bundle: str | None = None        # the kit pieces this lesson uses, frozen with it
-    audio: dict = field(default_factory=dict)
+    audio: dict | None = None        # {clip: mp3}; {} for a silent voice; None until recorded
     brief: dict | None = None
     report: dict | None = None
     review: dict | None = None
     kit_request: dict | None = None
     new_piece: str | None = None     # a piece built for this lesson and added to the kit
+    shipped: dict | None = None      # the lesson handed to `ship` before its polish; result.lesson is it, or the polished one that replaces it
     notes: list = field(default_factory=list)
     history: list = field(default_factory=list)   # what went off on each try, for people looking into a failed build
     model_calls: int = 0
@@ -92,14 +93,14 @@ def _shots(folder):
     return [file.read_bytes() for file in picked if file.stat().st_size < 3_000_000]
 
 
-def _keep(result, lesson, bundle, report, verdict):
-    result.lesson, result.bundle = lesson, bundle
+def _keep(result, lesson, bundle, report, verdict, audio=None):
+    result.lesson, result.bundle, result.audio = lesson, bundle, audio
     result.report = {'passed': True, 'checks': report.get('checks', []), 'runs': report.get('runs', [])}
     result.review = verdict.model_dump() if verdict is not None else None
 
 
 async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, lesson_id=None,
-                       max_repairs=MAX_REPAIRS, max_rewrites=MAX_REWRITES, max_fixes=MAX_FIXES, fresh_starts=FRESH_STARTS, new_pieces=False):
+                       max_repairs=MAX_REPAIRS, max_rewrites=MAX_REWRITES, max_fixes=MAX_FIXES, fresh_starts=FRESH_STARTS, new_pieces=False, ship=None):
     """Build one lesson from page findings (backend/lessons/findings.py). Returns a LessonResult.
 
     `adapter` is the model (key, write, repair, review, piece), `voice` records and listens back, `robot` plays the page.
@@ -107,6 +108,8 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
     A script gets `max_repairs` rewrites for the checks and the robot, `max_fixes` for the second reader's must-fix notes
     and `max_rewrites` for its polish notes. When one of those runs out, the writer starts once more from a blank page
     (`fresh_starts`), told what went off the first time, before the page goes without a lesson.
+    `ship` (an async function) gets a lesson that passed everything but polish as soon as it has its sound, so the child
+    can have it while the polish is written; the returned result then says whether the polished one replaces it.
     All three can be stand-ins, which is how the tests run this without a model, a browser or sound.
     """
     result = LessonResult(voice=getattr(voice, 'name', ''))
@@ -149,102 +152,151 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
     script = await ask(lambda kit: adapter.write(brief, kit))
     repairs = rewrites = fixes = fresh = 0
     piece_tried = False   # at most one new piece per lesson
-    # A lesson the second reader found true, right and kind, kept while one rewrite polishes it. If that rewrite
-    # comes back worse in any way, this one is the lesson.
+    # A lesson the second reader found true, right and kind, kept (with its sound) while one rewrite polishes it. When
+    # `ship` is given, it goes out at once and the polished one replaces it only if it passes everything too. If that
+    # rewrite comes back worse in any way, this one is the lesson.
     good_enough = None
-    while True:
-        if isinstance(script, dict) and script.get('kit_request') and 'parts' not in script:
-            if good_enough is not None:
-                # Asked to polish, the writer wanted a new piece instead. The lesson it already has is the lesson.
-                result.history.append({'stage': 'polish', 'problems': ['the writer asked for a new kit piece instead of polishing']})
+    # The voice runs while the second reader reads. Sentences already recorded and clips already heard right are kept
+    # across rewrites, so a rewrite records only the lines that changed.
+    voiced, heard, background = {}, set(), []
+
+    async def speak(lesson):
+        """Record a lesson and listen back. Returns {clip: mp3} ({} for a silent voice), or None when a line still came
+        back as other words after one more try (history says which). Raises VoiceError when the voice is unavailable."""
+        if background:
+            await asyncio.gather(*background, return_exceptions=True)   # earlier recordings finish filling the cache first
+            background.clear()
+        audio = await voice_lesson(lesson, voice, cache=voiced)
+        if not audio:
+            return audio
+        clips = lesson['clips']
+        sign = lambda clip: (clips[clip]['who'], tuple(sentence['t'] for sentence in clips[clip]['s']))
+        off = await listen_back(lesson, {clip: mp3 for clip, mp3 in audio.items() if sign(clip) not in heard}, voice)
+        if off:
+            for clip, _, _ in off:   # record those lines again, not from the cache
+                for sentence in clips[clip]['s']:
+                    voiced.pop((clips[clip]['who'], sentence['t']), None)
+            audio.update(await voice_lesson(lesson, voice, only={clip for clip, _, _ in off}, cache=voiced))
+            off = await listen_back(lesson, {clip: audio[clip] for clip, _, _ in off}, voice)
+        if off:
+            result.history.append({'stage': 'voice', 'problems': [f'{clip}: heard {score} of the script' for clip, score, _ in off][:10]})
+            return None
+        heard.update(sign(clip) for clip in audio)
+        return audio
+
+    async def spoken(task):
+        """The sound of a lesson that is going out. A voice that is not there at all ends the build, as it always has."""
+        try:
+            return await task
+        except VoiceError as error:
+            result.history.append({'stage': 'voice', 'problems': [f'{error.code}: {error.detail}'.rstrip(': ')]})
+            result.outcome = 'voice_failed'
+            error.result = result   # what was done before the voice gave out, for the log
+            raise
+
+    try:
+        while True:
+            if isinstance(script, dict) and script.get('kit_request') and 'parts' not in script:
+                if good_enough is not None:
+                    # Asked to polish, the writer wanted a new piece instead. The lesson it already has is the lesson.
+                    result.history.append({'stage': 'polish', 'problems': ['the writer asked for a new kit piece instead of polishing']})
+                    _keep(result, *good_enough)
+                    break
+                request = script['kit_request'] if isinstance(script['kit_request'], dict) else {'need': str(script['kit_request'])}
+                request = {str(k)[:40]: str(v)[:600] for k, v in list(request.items())[:8]}
+                if new_pieces and not piece_tried:
+                    # Build the piece the writer asked for, test it, add it to the kit, and ask the writer again with it.
+                    piece_tried = True
+                    made = await newpiece.make(request, brief, adapter)
+                    result.model_calls += made.model_calls
+                    result.history += made.history
+                    if made.name:
+                        result.new_piece = made.name
+                        result.notes.append(f'built a new kit piece "{made.name}" in {made.rounds} round(s) and {made.seconds:.0f} seconds')
+                        shown.insert(1, made.name)
+                        kit_md = catalog.kit_md(shown)
+                        brief['new_piece'] = {'name': made.name, 'built_for': request.get('need', '')}
+                        script = await ask(lambda kit: adapter.write(brief, kit))
+                        continue
+                result.outcome, result.kit_request = 'kit_request', request
+                return result
+            lesson, problems = check(script, brief)
+            stage, report, verdict, voicing = 'checks', None, None, None
+            if lesson:
+                checks.silent_timing(lesson)
+                bundle = kit_bundle(lesson)
+                with tempfile.TemporaryDirectory(prefix='sidekick-lesson-shots-') as folder:
+                    # The robot drives a real browser, so it must not block the server's event loop.
+                    report = await asyncio.to_thread(robot, lesson, bundle, shots_dir=folder if review else None)
+                    result.robot_runs += 1
+                    stage, problems = 'robot', failures(report) if not report.get('passed') else []
+                    if not problems and review:
+                        # Most lessons pass the second reader, so the voice starts now, not after it.
+                        voicing = asyncio.ensure_future(speak(lesson))
+                        verdict = await adapter.review(brief, script, _shots(folder))
+                        result.model_calls += 1
+                        must, polish = verdict.must_fix(), verdict.polish()
+                        if must:
+                            # Untrue, a wrong answer key, or discouraging: this never reaches a child.
+                            stage, problems = 'review', ['must fix: ' + item for item in must]
+                        elif polish and good_enough is None and rewrites + fixes < max_rewrites:   # polish gets a rewrite only while none has been spent
+                            stage, problems = 'polish', ['polish: ' + item for item in polish]
+                            audio = await spoken(voicing)
+                            good_enough = (lesson, bundle, report, verdict, audio)
+                            if ship is not None and audio is not None:
+                                # This lesson is true, right and kind already: the child gets it now, and the polish
+                                # replaces it later only if it passes everything too.
+                                first = copy.copy(result)
+                                first.history, first.notes = list(result.history), list(result.notes)
+                                _keep(first, lesson, bundle, report, verdict, audio)
+                                first.voice, first.outcome = getattr(voice, 'name', '') or first.voice, 'built'
+                                await ship(first)
+                                result.shipped = lesson
+                        else:
+                            # Polish notes left after the one rewrite do not hold a true, right and kind lesson back.
+                            stage, problems = 'review', []
+                if not problems:
+                    _keep(result, lesson, bundle, report, verdict, await spoken(voicing) if voicing is not None else None)
+                    break
+                if voicing is not None and stage != 'polish':
+                    background.append(voicing)   # its sentences still fill the cache for the rewrite
+            result.history.append({'stage': stage, 'problems': problems[:20]})
+            if good_enough is not None and stage != 'polish':
+                # The polishing rewrite went worse somewhere. The lesson from before it goes out instead.
                 _keep(result, *good_enough)
                 break
-            request = script['kit_request'] if isinstance(script['kit_request'], dict) else {'need': str(script['kit_request'])}
-            request = {str(k)[:40]: str(v)[:600] for k, v in list(request.items())[:8]}
-            if new_pieces and not piece_tried:
-                # Build the piece the writer asked for, test it, add it to the kit, and ask the writer again with it.
-                piece_tried = True
-                made = await newpiece.make(request, brief, adapter)
-                result.model_calls += made.model_calls
-                result.history += made.history
-                if made.name:
-                    result.new_piece = made.name
-                    result.notes.append(f'built a new kit piece "{made.name}" in {made.rounds} round(s) and {made.seconds:.0f} seconds')
-                    shown.insert(1, made.name)
-                    kit_md = catalog.kit_md(shown)
-                    brief['new_piece'] = {'name': made.name, 'built_for': request.get('need', '')}
-                    script = await ask(lambda kit: adapter.write(brief, kit))
-                    continue
-            result.outcome, result.kit_request = 'kit_request', request
-            return result
-        lesson, problems = check(script, brief)
-        stage, report, verdict = 'checks', None, None
-        if lesson:
-            checks.silent_timing(lesson)
-            bundle = kit_bundle(lesson)
-            with tempfile.TemporaryDirectory(prefix='sidekick-lesson-shots-') as folder:
-                # The robot drives a real browser, so it must not block the server's event loop.
-                report = await asyncio.to_thread(robot, lesson, bundle, shots_dir=folder if review else None)
-                result.robot_runs += 1
-                stage, problems = 'robot', failures(report) if not report.get('passed') else []
-                if not problems and review:
-                    verdict = await adapter.review(brief, script, _shots(folder))
-                    result.model_calls += 1
-                    must, polish = verdict.must_fix(), verdict.polish()
-                    if must:
-                        # Untrue, a wrong answer key, or discouraging: this never reaches a child.
-                        stage, problems = 'review', ['must fix: ' + item for item in must]
-                    elif polish and good_enough is None and rewrites + fixes < max_rewrites:   # polish gets a rewrite only while none has been spent
-                        stage, problems = 'polish', ['polish: ' + item for item in polish]
-                        good_enough = (lesson, bundle, report, verdict)
-                    else:
-                        # Polish notes left after the one rewrite do not hold a true, right and kind lesson back.
-                        stage, problems = 'review', []
-            if not problems:
-                _keep(result, lesson, bundle, report, verdict)
-                break
-        result.history.append({'stage': stage, 'problems': problems[:20]})
-        if good_enough is not None and stage != 'polish':
-            # The polishing rewrite went worse somewhere. The lesson from before it goes out instead.
-            _keep(result, *good_enough)
-            break
-        used, most = {'review': (fixes, max_fixes), 'polish': (rewrites, max_rewrites)}.get(stage, (repairs, max_repairs))
-        if used >= most:
-            if fresh >= fresh_starts:
-                return result
-            # Rewriting the same script has run its course. Start again from a blank page, told what went off.
-            fresh += 1
-            repairs = fixes = 0
-            result.history.append({'stage': 'fresh', 'problems': []})
-            again = {**brief, 'last_try_problems': [str(item)[:300] for item in problems[:10]]}
-            script = await ask(lambda kit: adapter.write(again, kit))
-            continue
-        fixes += stage == 'review'
-        rewrites += stage == 'polish'
-        repairs += stage not in {'review', 'polish'}
-        previous = script
-        script = await ask(lambda kit: adapter.repair(brief, kit, previous, problems, stage))
+            used, most = {'review': (fixes, max_fixes), 'polish': (rewrites, max_rewrites)}.get(stage, (repairs, max_repairs))
+            if used >= most:
+                if fresh >= fresh_starts:
+                    return result
+                # Rewriting the same script has run its course. Start again from a blank page, told what went off.
+                fresh += 1
+                repairs = fixes = 0
+                result.history.append({'stage': 'fresh', 'problems': []})
+                again = {**brief, 'last_try_problems': [str(item)[:300] for item in problems[:10]]}
+                script = await ask(lambda kit: adapter.write(again, kit))
+                continue
+            fixes += stage == 'review'
+            rewrites += stage == 'polish'
+            repairs += stage not in {'review', 'polish'}
+            previous = script
+            script = await ask(lambda kit: adapter.repair(brief, kit, previous, problems, stage))
 
-    # The voice. A line that comes back as different words is recorded again once; if it is still off, there is no lesson.
-    try:
-        result.audio = await voice_lesson(result.lesson, voice)
-        if result.audio:
-            off = await listen_back(result.lesson, result.audio, voice)
-            if off:
-                result.audio.update(await voice_lesson(result.lesson, voice, only={clip for clip, _, _ in off}))
-                off = await listen_back(result.lesson, {clip: result.audio[clip] for clip, _, _ in off}, voice)
-            if off:
-                result.history.append({'stage': 'voice', 'problems': [f'{clip}: heard {score} of the script' for clip, score, _ in off][:10]})
-                result.outcome = 'voice_failed'
-                return result
-    except VoiceError as error:
-        result.history.append({'stage': 'voice', 'problems': [f'{error.code}: {error.detail}'.rstrip(': ')]})
-        result.outcome = 'voice_failed'
-        error.result = result   # what was done before the voice gave out, for the log
-        raise
-    result.voice = getattr(voice, 'name', '') or result.voice   # the voices that were really used, once they have spoken
-    result.outcome = 'built'
-    return result
+        # The voice, for a lesson that has not been recorded yet (no second reader, or a polish that went worse).
+        # A line that comes back as different words is recorded again once; if it is still off, there is no lesson.
+        if result.audio is None:
+            result.audio = await spoken(asyncio.ensure_future(speak(result.lesson)))
+        if result.audio is None:
+            result.outcome = 'voice_failed'
+            return result
+        result.voice = getattr(voice, 'name', '') or result.voice   # the voices that were really used, once they have spoken
+        result.outcome = 'built'
+        return result
+    finally:
+        for task in background:
+            task.cancel()
+        if background:
+            await asyncio.gather(*background, return_exceptions=True)
 
 
 __all__ = ['LessonResult', 'RobotUnavailable', 'VoiceError', 'build_lesson', 'check', 'prepare']
