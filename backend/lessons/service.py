@@ -87,9 +87,10 @@ def request_build(security, kid_id, upload_id, active):
         if upload['state'] != 'completed' or not _can_build(conn, security, active, settings):
             return dict(queued=False, state='none', kick=False)
         if job is None:
-            # A page with nothing marked incorrect is settled here, from what is already stored: no build, no model call,
-            # and the child's page never says a lesson is coming when none can be.
-            found = findings.page_findings(conn, kid_id, upload_id, settings.subjects)
+            # A page with nothing to teach from (no clear miss, and no clear right answer to take further when that is on)
+            # is settled here, from what is already stored: no build, no model call, and the child's page never says a
+            # lesson is coming when none can be.
+            found = findings.page_findings(conn, kid_id, upload_id, settings.subjects, settings.when_all_right)
             if not found or not any(entry['ask'] for entry in found['items']):
                 library.record_none(conn, kid_id, upload_id, now, 'nothing_to_teach')
                 return dict(queued=False, state='none', kick=False)

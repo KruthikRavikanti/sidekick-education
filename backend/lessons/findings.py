@@ -5,6 +5,11 @@ and decides which problems a lesson may be taught from. A lesson shows a child t
 right one, so it is only ever built on a problem where two separate checks agree: the gap engine marked the
 answer incorrect, and (later, in build.py) an answer key that code re-worked differs from what the child wrote.
 Everything else on the page is kept as context or held back.
+
+A page with no such miss can still get a lesson that takes a problem the child got right one step further
+(use_right_answers). Then the two checks must agree the other way: the gap engine marked the answer correct, and
+an answer key that code re-worked matches what the child wrote. A lesson never tells a child they got right
+something the page shows as a miss, or the other way round.
 """
 import re
 
@@ -67,15 +72,39 @@ def item_from_row(conn, row, index, private, subjects):
     item['ask'] = bool(marked == 'not right' and not unsure and item['kid_answer'] and not row['teacher_conflict'])
     if item['ask'] and redact([item['problem'], item['kid_answer'], item['kid_work']], private) != [item['problem'], item['kid_answer'], item['kid_work']]:
         item['ask'] = False   # the problem itself holds the child's name or an email: it cannot go to the writer as written, so it is not taught from
+    # A problem the gap engine marked correct, read clearly and answered, that a "one step further" lesson may start from.
+    item['right_ok'] = bool(marked == 'right' and not unsure and item['kid_answer'] and not row['teacher_conflict']
+                            and redact([item['problem'], item['kid_answer'], item['kid_work']], private) == [item['problem'], item['kid_answer'], item['kid_work']])
     item['hold'] = not item['ask']
     return item
 
 
-def page_findings(conn, kid_id, upload_id, subjects=frozenset({'math'})):
+RIGHT_ANSWERS_ASKED = 8   # at most this many right answers get an answer key; one of them is picked
+
+
+def use_right_answers(found):
+    """When a page has no miss a lesson can be built on, let it start from what the child got right instead.
+
+    Marks up to RIGHT_ANSWERS_ASKED of the right answers (mode "got_it") so an answer key is asked for them, and the
+    page's mode as "got_it". Returns the refs newly asked about (none: there is nothing to start from, or the page
+    already has misses to teach from or is already in this mode)."""
+    if found.get('mode') == 'got_it':
+        return []
+    picked = [entry for entry in found['items'] if entry.get('right_ok') and not entry['ask']][:RIGHT_ANSWERS_ASKED]
+    if not picked:
+        return []
+    for entry in picked:
+        entry['ask'], entry['hold'], entry['mode'] = True, False, 'got_it'
+    found['mode'] = 'got_it'
+    return [entry['ref'] for entry in picked]
+
+
+def page_findings(conn, kid_id, upload_id, subjects=frozenset({'math'}), when_all_right=False):
     """Findings for one finished upload, or None when the upload is not this child's or is not read yet.
 
     Returns {'kid': {'grade'}, 'page': {'title', 'subject'}, 'items': [...], 'private': [...]}. Each item carries
     `ref` (the stored problem's id), `ask` (whether an answer key is wanted for it) and `hold` (it may not be taught from).
+    With `when_all_right`, a page where no problem can be taught from as a miss asks about its right answers instead.
     """
     upload = conn.execute("SELECT * FROM homework_uploads WHERE id=? AND kid_id=? AND state='completed'", (upload_id, kid_id)).fetchone()
     if not upload:
@@ -97,8 +126,11 @@ def page_findings(conn, kid_id, upload_id, subjects=frozenset({'math'})):
         elif isinstance(early, dict) and isinstance(early.get('pending'), (int, float)):
             pending[row['id']] = early['pending']
     subject = 'Math' if str(worksheet.get('subject')) == 'math' else 'Reading/ELA' if str(worksheet.get('subject')) == 'ela' else ''
-    return {'kid': {'grade': str(kid['grade']) if kid else ''}, 'page': {'title': _text(worksheet.get('title'))[:120], 'subject': subject},
-            'items': items, 'private': private, 'keys': keys, 'pending': pending}
+    found = {'kid': {'grade': str(kid['grade']) if kid else ''}, 'page': {'title': _text(worksheet.get('title'))[:120], 'subject': subject},
+             'items': items, 'private': private, 'keys': keys, 'pending': pending}
+    if when_all_right and not any(entry['ask'] for entry in items):
+        use_right_answers(found)
+    return found
 
 
 def scrub(value, private):
@@ -113,22 +145,24 @@ def scrub(value, private):
     return named(redact(value, private or ()))
 
 
-def key_request(findings):
-    """The problems an answer key is wanted for, with nothing about who the child is."""
+def key_request(findings, refs=None):
+    """The problems an answer key is wanted for (only those in `refs`, when given), with nothing about who the child is."""
     return scrub([{'id': item['ref'], 'problem': item['problem'], 'choices': item['choices'], 'directions': item['context'],
-                   'child_wrote': item['kid_answer'], 'child_steps': item['kid_work']} for item in findings['items'] if item['ask']], findings.get('private'))
+                   'child_wrote': item['kid_answer'], 'child_steps': item['kid_work']} for item in findings['items']
+                  if item['ask'] and (refs is None or item['ref'] in refs)], findings.get('private'))
 
 
 _NUMBER = r'-?\d+(?:\.\d+)?(?:\s+\d+/\d+|/\d+)?'
 
 
-def apply_key(findings, key_items):
-    """Put the answer key on the problems it was asked for. Returns notes on anything that did not fit.
+def apply_key(findings, key_items, refs=None):
+    """Put the answer key on the problems it was asked for (only those in `refs`, when given). Returns notes on anything that did not fit.
 
     A problem with no key, or no arithmetic to re-work, is held back: in math a lesson needs a miss that code confirmed.
     When the child's answer is a number with a unit or a word round it ("15 cm", "x = 15"), the number is what gets compared.
+    A right answer (mode "got_it") is kept only when the key agrees with what the child wrote.
     """
-    notes, by_ref = [], {item['ref']: item for item in findings['items'] if item['ask']}
+    notes, by_ref = [], {item['ref']: item for item in findings['items'] if item['ask'] and (refs is None or item['ref'] in refs)}
     for entry in key_items:
         item = by_ref.pop(getattr(entry, 'id', None) if not isinstance(entry, dict) else entry.get('id'), None)
         if item is None:
@@ -148,6 +182,17 @@ def apply_key(findings, key_items):
             item['hold'] = True
             notes.append(f"item {item['n']}: no answer key that code can re-work; held back")
             continue
+        if item.get('mode') == 'got_it':
+            # The page marked it right: code must agree, or this problem is not one a lesson may call right.
+            found = re.findall(_NUMBER, item['kid_answer'].replace(',', '')) if num(item['answer']) is not None and num(item['kid_answer']) is None else []
+            if same(item['kid_answer'], item['answer']):
+                continue
+            if len(found) == 1 and same(found[0], item['answer']) and len(re.sub(_NUMBER, '', item['kid_answer'].replace(',', '')).split()) <= 3:
+                item['kid_answer_as_written'], item['kid_answer'] = item['kid_answer'], found[0].strip()
+                continue
+            item['hold'] = True
+            notes.append(f"item {item['n']}: marked right on the page, but the answer key does not agree; held back")
+            continue
         if num(item['answer']) is not None and num(item['kid_answer']) is None:
             found = re.findall(_NUMBER, item['kid_answer'].replace(',', ''))
             if any(same(value, item['answer']) for value in found):
@@ -163,5 +208,8 @@ def apply_key(findings, key_items):
 
 def engine_findings(findings):
     """The findings as the lesson engine reads them: no private values, no bookkeeping fields."""
-    items = [{key: value for key, value in item.items() if key not in {'ask', 'choices', 'context', 'kid_answer_as_written'}} for item in findings['items']]
-    return scrub({'kid': findings['kid'], 'page': findings['page'], 'items': items, 'lesson_id': findings.get('lesson_id')}, findings.get('private'))
+    items = [{key: value for key, value in item.items() if key not in {'ask', 'choices', 'context', 'kid_answer_as_written', 'right_ok'}} for item in findings['items']]
+    out = {'kid': findings['kid'], 'page': findings['page'], 'items': items, 'lesson_id': findings.get('lesson_id')}
+    if findings.get('mode'):
+        out['mode'] = findings['mode']
+    return scrub(out, findings.get('private'))

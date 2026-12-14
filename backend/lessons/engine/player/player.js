@@ -551,7 +551,7 @@ window.addEventListener('resize', fit);
 function loadLesson(L, base) {
   S.L = L; S.base = base; S.started = S.ended = false; S.token++; S.beat = 0; URLS = {};
   $('board').classList.remove('started'); $('ptitle').textContent = L.title || 'Lesson'; $('psub').textContent = L.sub || '';
-  tg($('chip'), 'none', !L.source); if (L.source) { $('chiplab').textContent = L.source.label || ''; $('chipq').textContent = L.source.problem || ''; $('chipans').textContent = L.source.kid_answer || ''; $('sliplab').textContent = (L.source.title || '').toUpperCase(); $('slipq').textContent = L.source.problem || ''; $('slipans').textContent = L.source.kid_answer || ''; }
+  tg($('chip'), 'none', !L.source); tg(document.body, 'got', !!(L.source && L.source.right)); if (L.source) { $('chiplab').textContent = L.source.label || ''; $('chipq').textContent = L.source.problem || ''; $('chipans').textContent = L.source.kid_answer || ''; $('sliplab').textContent = (L.source.title || '').toUpperCase(); $('slipq').textContent = L.source.problem || ''; $('slipans').textContent = L.source.kid_answer || ''; }
   $('sticktext').textContent = L.trick || '';
   $('segs').innerHTML = ''; segs = L.parts.map((p, i) => { const b = document.createElement('button'); b.className = 'seg' + (p.kid ? ' kid' : ''); b.innerHTML = '<span class="bar"><i></i></span><span class="lb"></span>'; b.lastChild.textContent = p.name; b.setAttribute('aria-label', 'Go to part ' + (i + 1) + ': ' + p.name); b.addEventListener('click', () => { if (!S.started) start(i); else go(i); }); $('segs').appendChild(b); return b; });
   const dur = (id) => (L.clips[id] ? L.clips[id].d : 0);

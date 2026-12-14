@@ -108,7 +108,7 @@ class ToneVoice:
 def item(n, problem, wrote, marked, *, skill=SKILL, ask=None):
     ask = marked == 'not right' if ask is None else ask
     return {'n': n, 'ref': f'p{n}', 'problem': problem, 'choices': [], 'context': [], 'kid_answer': wrote, 'kid_work': '', 'answer': '', 'check': '', 'slip': '',
-            'subskill_id': skill, 'marked': marked, 'confidence': 'clear', 'unsure': '', 'ask': ask, 'hold': not ask}
+            'subskill_id': skill, 'marked': marked, 'confidence': 'clear', 'unsure': '', 'ask': ask, 'hold': not ask, 'right_ok': marked == 'right' and bool(wrote)}
 
 
 def page(*items):
@@ -872,7 +872,8 @@ def test_a_lesson_belongs_to_one_child_and_goes_when_the_upload_is_deleted(famil
             assert conn.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0] == 0, table
 
 
-def test_pages_with_nothing_sure_to_teach_get_no_lesson_and_cost_nothing(family, security_context, lessons_on):
+def test_pages_with_nothing_sure_to_teach_get_no_lesson_and_cost_nothing(family, security_context, lessons_on, monkeypatch):
+    monkeypatch.setenv('SIDEKICK_LESSONS_WHEN_ALL_RIGHT', 'false')   # the old way: a page with every answer right gets no lesson
     child, client = family
     adapter = stand_ins()
     all_right = upload(security_context, child, [('Area of a 2 by 4 rectangle =', '8', 'correct', SKILL)])
@@ -952,6 +953,7 @@ def test_a_build_the_provider_dropped_is_tried_again_later_but_not_forever(famil
 def test_a_family_gets_a_few_lesson_builds_a_day(family, security_context, lessons_on, monkeypatch, clock):
     child, client = family
     monkeypatch.setenv('SIDEKICK_LESSON_BUILDS_PER_DAY', '2')
+    monkeypatch.setenv('SIDEKICK_LESSONS_WHEN_ALL_RIGHT', 'false')
     stand_ins(FakeAdapter([script(), script(), script()]))
     uploads = [upload(security_context, child) for _ in range(3)]
     free = upload(security_context, child, [('Area of a 2 by 4 rectangle =', '8', 'correct', SKILL)])
@@ -1277,3 +1279,96 @@ def test_an_early_key_is_not_counted_against_the_familys_upload_allowance(family
             usage._family.reset(token)
     run(inside_an_upload())
     assert seen == [None]
+
+
+
+# ------------------------------------------------------------------ a page with every answer right: one step further
+
+class ByProblem(FakeAdapter):
+    """An answer key per problem: {problem text: (answer, check)}."""
+    def __init__(self, keys, **kwargs):
+        super().__init__(**kwargs)
+        self.keys = keys
+
+    async def key(self, problems):
+        self.calls.append('key'); self.sent.append(problems)
+        return LessonKey(items=[KeyItem(id=p['id'], answer=self.keys[p['problem']][0], check=self.keys[p['problem']][1], slip='') for p in problems])
+
+
+def test_a_page_with_every_answer_right_gets_a_lesson_that_takes_one_further():
+    right = page(item('5', 'Area of a 5 by 3 rectangle =', '15', 'right'), item('6', 'Area of a 2 by 4 rectangle =', '8', 'right'))
+    # Off, the old way: nothing to teach and no model call.
+    result, adapter = make(copy.deepcopy(right))
+    assert result.outcome == 'nothing_to_teach' and adapter.calls == []
+    # On: an answer key is asked for the right answers, and code must re-work each one to what the child wrote.
+    adapter = ByProblem({'Area of a 5 by 3 rectangle =': ('15', '5 × 3 = 15'), 'Area of a 2 by 4 rectangle =': ('8', '2 × 4 = 8')})
+    result, adapter = make(copy.deepcopy(right), adapter=adapter, when_all_right=True)
+    assert result.ok and adapter.calls == ['key', 'write', 'review']
+    brief = adapter.sent[1]['brief']
+    assert brief['mode'] == 'got_it' and brief['item']['kid_answer'] == brief['item']['answer']
+    assert brief['slip']['confirmed_by_code'] == [] and brief['slip']['reader_says'] == '' and brief['same_skill_misses'] == 0
+    assert brief['related_misses'] == [] and brief['also_missed'] == [] and brief['item']['n'] not in [entry['n'] for entry in brief['got_right']]
+    assert result.lesson['source']['kid_answer'] == result.lesson['source']['answer'] and result.lesson['source']['right'] is True
+    assert '.got .slip .q b' in (ENGINE / 'player' / 'app.css').read_text() and "tg(document.body, 'got'" in (ENGINE / 'player' / 'player.js').read_text()
+    # The writer and the second reader are told what such a lesson is.
+    assert 'When the brief has "mode": "got_it"' in (ENGINE / 'prompts' / 'writer.md').read_text()
+    assert 'When the brief has "mode": "got_it"' in (ENGINE / 'prompts' / 'review.md').read_text()
+
+
+def test_a_right_answer_the_key_does_not_agree_with_is_never_taught_from():
+    # Marked right on the page, but the re-worked answer differs: it is not called right, and it is never taught as a miss either.
+    result, adapter = make(page(item('5', 'Area of a 5 by 3 rectangle =', '16', 'right')), adapter=FakeAdapter(answer='15', check='5 × 3 = 15'), when_all_right=True)
+    assert result.outcome == 'nothing_to_teach' and adapter.calls == ['key']
+    assert any('marked right on the page, but the answer key does not agree' in note for note in result.notes)
+    # A key with no arithmetic to re-work is not enough to start from.
+    result, adapter = make(page(item('5', 'Area of a 5 by 3 rectangle =', '15', 'right')), adapter=FakeAdapter(answer='15', check=''), when_all_right=True)
+    assert result.outcome == 'nothing_to_teach' and adapter.calls == ['key']
+    # "15 squares" is the right number with a word after it: that counts as right.
+    result, adapter = make(page(item('5', 'Area of a 5 by 3 rectangle =', '15 squares', 'right')), when_all_right=True)
+    assert result.ok and result.brief['mode'] == 'got_it' and result.brief['item']['kid_answer'] == '15'
+
+
+def test_when_no_miss_holds_up_the_lesson_starts_from_a_right_answer_instead():
+    # Number 4 was marked incorrect, but its re-worked answer matches the child's: it is no miss. Number 5 was right.
+    found = page(item('4', 'Area of a 5 by 3 rectangle =', '15', 'not right'), item('5', 'Area of a 2 by 4 rectangle =', '8', 'right'))
+    keys = {'Area of a 5 by 3 rectangle =': ('15', '5 × 3 = 15'), 'Area of a 2 by 4 rectangle =': ('8', '2 × 4 = 8')}
+    result, adapter = make(copy.deepcopy(found), adapter=ByProblem(keys))
+    assert result.outcome == 'nothing_to_teach' and adapter.calls == ['key']
+    result, adapter = make(copy.deepcopy(found), adapter=ByProblem(keys), when_all_right=True)
+    assert result.ok and adapter.calls == ['key', 'key', 'write', 'review']
+    assert [entry['problem'] for entry in adapter.sent[1]] == ['Area of a 2 by 4 rectangle =']   # only the right answers are asked about the second time
+    assert result.brief['mode'] == 'got_it' and result.brief['item']['n'] == '5'
+
+
+def test_findings_ask_about_right_answers_only_when_nothing_was_missed(family, security_context):
+    child, _ = family
+    all_right = upload(security_context, child, [
+        ('Area of a 5 by 3 rectangle =', '15', 'correct', SKILL),
+        ('Area of a 2 by 4 rectangle =', '8', 'correct', SKILL, {'unsure': True}),
+        ('Area of a 4 by 4 rectangle =', '16', 'correct', SKILL, {'conflict': 1}),
+        ('Alex has a 4 by 2 garden. What is its area?', '8', 'correct', SKILL),
+        ('Area of a 6 by 2 rectangle =', None, 'ungraded', SKILL),
+    ])
+    with_a_miss = upload(security_context, child)
+    with security_context.db.transaction() as conn:
+        off = findings.page_findings(conn, child['id'], all_right)
+        on = findings.page_findings(conn, child['id'], all_right, when_all_right=True)
+        mixed = findings.page_findings(conn, child['id'], with_a_miss, when_all_right=True)
+    assert not any(entry['ask'] for entry in off['items']) and 'mode' not in off
+    # Only a clear, answered right answer with no teacher's mark against it and no name in it is asked about.
+    assert on['mode'] == 'got_it' and [entry['problem'] for entry in on['items'] if entry['ask']] == ['Area of a 5 by 3 rectangle =']
+    assert findings.engine_findings(on)['mode'] == 'got_it' and 'right_ok' not in findings.engine_findings(on)['items'][0]
+    # A page with a miss to teach from is taught from the miss, as before.
+    assert 'mode' not in mixed and [entry['marked'] for entry in mixed['items'] if entry['ask']] == ['not right']
+
+
+def test_a_child_whose_answers_were_all_right_still_gets_a_lesson(family, security_context, lessons_on, capsys):
+    child, client = family
+    adapter = stand_ins()   # its answer key says 15 for 5 × 3
+    all_right = upload(security_context, child, [('Area of a 5 by 3 rectangle =', '15', 'correct', SKILL)])
+    assert ask(client, all_right).json() == {'queued': True, 'state': 'building'}
+    assert adapter.calls == ['key', 'write', 'review'] and suggestion(client, all_right)['state'] == 'ready'
+    with security_context.db.transaction() as conn:
+        outcome = json.loads(conn.execute('SELECT outcome_json FROM lesson_jobs WHERE upload_id=?', (all_right,)).fetchone()[0])
+    assert outcome['code'] == 'built' and outcome['fromRightAnswer'] is True
+    assert 'from=right_answer' in capsys.readouterr().out

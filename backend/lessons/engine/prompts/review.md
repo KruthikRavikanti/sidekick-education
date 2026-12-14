@@ -18,4 +18,9 @@ Questions 3 to 9 are polish. Write a note only when the change would clearly hel
 9. In the screenshots: is anything crowded, tiny, cut off or overlapping? Is it clear what to tap?
 10. Is anything here discouraging to a child who got this problem wrong on their page?
 
+When the brief has "mode": "got_it", the child got this problem right on their page and the lesson takes it one step further. Read three questions this way:
+- 3. Does the lesson show why their answer works, rather than re-teach the skill from the start?
+- 7. Does the last part give the child a new problem like theirs, and does the child give its final step?
+- 10. Does anything suggest the child got their own problem wrong, or show their answer as a miss? Any doubt is a note.
+
 Return {"notes": [{"question": 4, "fix": "part 3: ..."}]}, or {"notes": []} when every answer is yes.

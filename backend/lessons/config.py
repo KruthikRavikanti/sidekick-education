@@ -35,6 +35,7 @@ class LessonSettings:
     autobuild: bool
     review: bool
     new_pieces: bool
+    when_all_right: bool
     subjects: frozenset
     model: str
     review_model: str
@@ -60,6 +61,9 @@ class LessonSettings:
             # When no kit piece can picture the idea, build a new one, test it and add it to the kit (backend/lessons/newpiece.py).
             # Off keeps the old way: the request is kept for people and the page gets no lesson.
             new_pieces=_flag('SIDEKICK_LESSONS_NEW_PIECES', True),
+            # A page with no miss to teach from still gets a lesson: one of the problems the child got right, taken one step
+            # further (findings.use_right_answers). Off keeps the old way: such a page gets no lesson.
+            when_all_right=_flag('SIDEKICK_LESSONS_WHEN_ALL_RIGHT', True),
             # Which subjects get lessons. Math answers are re-worked by code; reading answers cannot be, so reading is off until it is asked for.
             subjects=frozenset(item.strip().casefold() for item in os.getenv('SIDEKICK_LESSONS_SUBJECTS', 'math').split(',') if item.strip()),
             # The writer and the second reader, on whichever provider is answering (backend/provider.py names the settings).
