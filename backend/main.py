@@ -113,6 +113,9 @@ async def lifespan(_app):
                   f"kit_folder={'set' if folder else 'none'} built={len(list((folder / 'pieces').glob('*.js'))) if folder and (folder / 'pieces').is_dir() else 0}", flush=True)
     except Exception as error:   # a log line must never stop the server
         print(f'lesson new pieces: could not tell ({type(error).__name__})', flush=True)
+    if os.getenv('SIDEKICK_BENCH_REVIEW') == '1':   # test only (branch bench/lesson-review, never merged): results are encrypted before they are logged
+        import subprocess, sys
+        subprocess.Popen([sys.executable, '-m', 'backend.lessons.bench_review'], cwd=str(ROOT))
     check = provider.active_provider() == provider.CLAUDE and not fixture_mode() and os.getenv("SIDEKICK_CLAUDE_CHECK", "true").strip().casefold() not in {"0", "false", "no", "off"}
     tier_check = provider.active_provider() == provider.OPENAI and provider.service_tier() and not fixture_mode()
     option = os.getenv("SIDEKICK_LESSONS_SMOKE", "").strip().casefold()
