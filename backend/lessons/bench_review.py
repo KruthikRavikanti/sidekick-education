@@ -79,6 +79,11 @@ async def main():
     db = Database(os.environ['DATABASE_URL'])
     with db.transaction() as conn:
         job = conn.execute('SELECT * FROM lesson_jobs WHERE id LIKE ?', (JOB + '%',)).fetchone()
+        if not job:   # ids, statuses and times only
+            for row in conn.execute('SELECT id,status,created_at,updated_at FROM lesson_jobs ORDER BY created_at DESC LIMIT 6').fetchall():
+                print(f'BENCH recent job={str(row["id"])[:8]} status={row["status"]} created={row["created_at"]} updated={row["updated_at"]}', flush=True)
+            last = conn.execute('SELECT MAX(created_at) AS t, COUNT(*) AS n FROM homework_uploads').fetchone()
+            print(f'BENCH uploads={last["n"]} newest={last["t"]}', flush=True)
         found = findings.page_findings(conn, job['kid_id'], job['upload_id'], settings.subjects) if job else None
     print(f'BENCH job={JOB} found={bool(job)} items={len((found or {}).get("items", []))}', flush=True)
     if not found:
