@@ -118,9 +118,15 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
     if not wanted:
         result.outcome, result.notes = 'nothing_to_teach', ['nothing on this page was marked incorrect with a readable answer']
         return result
-    key = await adapter.key(wanted)
-    result.model_calls += 1
-    result.notes += page.apply_key(found, getattr(key, 'items', None) or (key.get('items') if isinstance(key, dict) else []) or [])
+    # Keys worked out while the upload was being checked (earlykey.py) are used as they are; only the rest are asked for.
+    kept = found.get('keys') or {}
+    items = [kept[want['id']] for want in wanted if want['id'] in kept]
+    missing = [want for want in wanted if want['id'] not in kept]
+    if missing:
+        key = await adapter.key(missing)
+        result.model_calls += 1
+        items += list(getattr(key, 'items', None) or (key.get('items') if isinstance(key, dict) else []) or [])
+    result.notes += page.apply_key(found, items)
     found['lesson_id'] = lesson_id or 'lesson'
     picked = intake.brief(page.engine_findings(found))
     result.notes += picked['notes']

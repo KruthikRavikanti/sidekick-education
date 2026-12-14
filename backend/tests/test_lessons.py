@@ -1168,3 +1168,74 @@ def test_the_child_gets_the_lesson_before_its_polish_and_then_the_polished_one(f
         assert conn.execute('SELECT COUNT(*) FROM lesson_audio WHERE lesson_id=?', (lesson['id'],)).fetchone()[0] == len(json.loads(row['lesson_json'])['clips'])
     out = capsys.readouterr().out
     assert 'lesson ready job=' in out and 'before=polish' in out and [line for line in out.splitlines() if line.startswith('lesson build')][-1].endswith('stages=polish early=yes polished=yes')
+
+
+# ------------------------------------------------------------------ speed: the answer key is worked out while the upload is checked
+
+def test_a_key_kept_from_the_upload_means_the_lesson_starts_at_the_writing_step():
+    found = page()
+    found['keys'] = {'p4': {'id': 'p4', 'answer': '15', 'check': '5 × 3 = 15', 'slip': ''}}
+    result, adapter = make(found=found)
+    assert result.ok and adapter.calls == ['write', 'review'] and result.model_calls == 2
+    # Without one, the lesson asks for the key itself, as before.
+    result, adapter = make()
+    assert result.ok and adapter.calls == ['key', 'write', 'review']
+
+
+def test_the_key_is_worked_out_in_the_background_kept_on_the_problem_and_used_by_the_lesson(family, security_context, lessons_on, capsys):
+    from backend.lessons import earlykey
+    child, client = family
+    upload_id = upload(security_context, child)
+    with security_context.db.transaction() as conn:
+        missed, right = [row['id'] for row in conn.execute('SELECT id FROM homework_problems WHERE upload_id=? ORDER BY problem_order', (upload_id,))]
+    keyer = FakeAdapter()
+    run(earlykey.work(security_context, child['id'], upload_id, missed, make=lambda: keyer))
+    run(earlykey.work(security_context, child['id'], upload_id, right, make=lambda: keyer))   # a problem the child got right needs no key
+    assert keyer.calls == ['key'] and [item['id'] for item in keyer.sent[0]] == [missed] and 'Alex' not in json.dumps(keyer.sent)
+    with security_context.db.transaction() as conn:
+        kept = json.loads(conn.execute('SELECT lesson_key_json FROM homework_problems WHERE id=?', (missed,)).fetchone()[0])
+        assert kept['item']['answer'] == '15' and kept['model'] == 'fake-model'
+        assert conn.execute('SELECT lesson_key_json FROM homework_problems WHERE id=?', (right,)).fetchone()[0] is None
+        found = findings.page_findings(conn, child['id'], upload_id)
+    assert found['keys'] == {missed: kept['item']} and found['pending'] == {}
+    # The lesson uses the kept key: it goes straight to writing.
+    adapter = stand_ins()
+    assert ask(client, upload_id).json() == {'queued': True, 'state': 'building'}
+    assert adapter.calls == ['write', 'review'] and suggestion(client, upload_id)['state'] == 'ready'
+    assert 'lesson key problem=' in capsys.readouterr().out
+
+
+def test_an_early_key_that_fails_leaves_the_problem_as_it_was(family, security_context, lessons_on, monkeypatch):
+    from backend.lessons import earlykey
+    child, _ = family
+    upload_id = upload(security_context, child)
+    with security_context.db.transaction() as conn:
+        missed = conn.execute('SELECT id FROM homework_problems WHERE upload_id=? ORDER BY problem_order', (upload_id,)).fetchone()['id']
+
+    class Down(FakeAdapter):
+        async def key(self, problems):
+            raise ExtractionError('provider_unavailable', 'down', 503)
+    run(earlykey.work(security_context, child['id'], upload_id, missed, make=Down))
+    with security_context.db.transaction() as conn:
+        assert conn.execute('SELECT lesson_key_json FROM homework_problems WHERE id=?', (missed,)).fetchone()[0] is None
+    # Off unless lessons build on their own for math with a model set: nothing is started.
+    monkeypatch.setenv('SIDEKICK_LESSONS_AUTOBUILD', 'false')
+    assert not earlykey.wanted() and run(_started(earlykey, security_context, child['id'], upload_id, missed)) is None
+
+
+async def _started(earlykey, *args):
+    return earlykey.start(*args)
+
+
+def test_a_lesson_waits_only_a_little_for_a_key_still_being_worked_out(family, security_context, lessons_on, monkeypatch):
+    from backend.lessons import earlykey
+    child, client = family
+    upload_id = upload(security_context, child)
+    with security_context.db.transaction() as conn:
+        missed = conn.execute('SELECT id FROM homework_problems WHERE upload_id=? ORDER BY problem_order', (upload_id,)).fetchone()['id']
+        conn.execute('UPDATE homework_problems SET lesson_key_json=? WHERE id=?', (json.dumps({'pending': security_context.clock.now()}), missed))
+    monkeypatch.setattr(earlykey, 'WAIT_SECONDS', 1)
+    adapter = stand_ins()
+    assert ask(client, upload_id).json() == {'queued': True, 'state': 'building'}
+    # The key never came, so after the short wait the lesson asked for it itself and was still made.
+    assert adapter.calls == ['key', 'write', 'review'] and suggestion(client, upload_id)['state'] == 'ready'

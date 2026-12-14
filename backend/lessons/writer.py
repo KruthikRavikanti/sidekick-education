@@ -77,20 +77,24 @@ class ModelLessonAdapter:
         self.settings = dataclasses.replace(writer, model=lessons.model or writer.model, timeout=lessons.timeout)
         self.review_settings = dataclasses.replace(reader, model=lessons.review_model or reader.model, timeout=lessons.timeout)
         self.model = self.settings.model
+        self.gate = None   # a semaphore in place of the shared limit on model calls at once (earlykey.py sets one)
+
+    def _gate(self):
+        return {'gate': self.gate} if self.gate is not None else {}
 
     async def _structured(self, response_model, task, system, user, images=None, settings=None):
         from backend.gap.vision import structured_call
         from backend.provider import ExtractionError
         settings = settings or self.settings
         try:
-            return await structured_call(response_model, task=task, system=system, user=user, images=images, settings=settings)
+            return await structured_call(response_model, task=task, system=system, user=user, images=images, settings=settings, **self._gate())
         except ExtractionError as error:
             # One more try when the answer came back malformed or the provider hiccuped. A timeout has already taken minutes.
             if error.code not in {'invalid_extraction', 'provider_unavailable'}:
                 raise
         # The second try goes without pictures: a model that cannot take them must not cost the child a lesson
         # that already passed the checker and the robot. The second reader then judges the script alone.
-        return await structured_call(response_model, task=task, system=system, user=user, images=None, settings=settings)
+        return await structured_call(response_model, task=task, system=system, user=user, images=None, settings=settings, **self._gate())
 
     async def _json(self, system, user):
         """One JSON object back. A lesson script has a different shape for every piece, so it cannot be a fixed schema."""

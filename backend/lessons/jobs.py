@@ -4,7 +4,7 @@ import sqlite3
 
 from backend.provider import ExtractionError
 
-from . import findings, library
+from . import earlykey, findings, library
 from .build import RobotUnavailable, VoiceError, build_lesson
 from .config import LessonSettings
 from .robot import run_robot
@@ -25,6 +25,13 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
     try:
         with db.transaction() as conn:
             found = findings.page_findings(conn, job['kid_id'], job['upload_id'], settings.subjects)
+        # An answer key still being worked out from the upload (earlykey.py) is waited for a little, not asked for twice.
+        waited = 0
+        while found and any(clock.now() - at < earlykey.PENDING_SECONDS for at in (found.get('pending') or {}).values()) and waited < earlykey.WAIT_SECONDS:
+            await asyncio.sleep(1)
+            waited += 1
+            with db.transaction() as conn:
+                found = findings.page_findings(conn, job['kid_id'], job['upload_id'], settings.subjects)
         if found is None:
             status, outcome = 'none', {'code': 'upload_gone'}
         else:
