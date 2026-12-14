@@ -118,11 +118,12 @@ def _strict_schema(schema):
     return schema
 
 
-async def structured_call(response_model: type[T], *, task: str, system: str, user, images: list[bytes] | None = None, settings=None) -> T:
+async def structured_call(response_model: type[T], *, task: str, system: str, user, images: list[bytes] | None = None, settings=None, gate=None) -> T:
     """One transport for extraction, mapping, grading, generation and verification.
 
     The settings say which provider answers (backend/provider.py). Claude calls go through backend/claude.py; the rest
     of this function is the OpenAI-compatible path. Both give back the same thing and raise the same errors.
+    `gate` is a semaphore to wait on in place of the shared limit, for calls that must not hold the upload's calls up.
     """
     # Lazy import permits provider.extract_with_vision to use this transport too.
     from backend.provider import CLAUDE, ExtractionError, VisionSettings
@@ -133,7 +134,7 @@ async def structured_call(response_model: type[T], *, task: str, system: str, us
     if settings.provider == CLAUDE:
         from backend import claude
         try:
-            async with _CONCURRENCY:
+            async with (gate or _CONCURRENCY):
                 return await claude.structured(response_model, task=task, system=system, user=user_content, images=images, settings=settings)
         except claude.Refused:
             # Claude turned the key down. This call, and the ones after it, go to the OpenAI settings if they are still there.
@@ -151,7 +152,7 @@ async def structured_call(response_model: type[T], *, task: str, system: str, us
     chunks = None
     try:
         while chunks is None:
-            async with _CONCURRENCY:
+            async with (gate or _CONCURRENCY):
                 async with httpx.AsyncClient(timeout=settings.timeout, follow_redirects=False) as client:
                     async with client.stream("POST", f"{settings.base_url}/chat/completions", json=payload, headers={"Authorization": f"Bearer {settings.api_key}"}) as response:
                         if response.status_code >= 400:

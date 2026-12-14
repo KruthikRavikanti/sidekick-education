@@ -34,6 +34,43 @@ def private_values(conn, kid_id):
     return [row['first_name'], row['email']] if row else []
 
 
+def item_from_row(conn, row, index, private, subjects):
+    """One stored problem as a lesson reads it, or None when it is not part of a lesson (another subject, or no skill
+    was reliably matched to it). Used for a whole page here, and for one problem at a time by earlykey.py."""
+    problem = _decode(row['extraction_json'], {}) or {}
+    question, work = problem.get('question') or {}, problem.get('student_work') or {}
+    mapping, grading = _decode(row['mapping_json'], None) or {}, _decode(row['grading_json'], None) or {}
+    sure_skill = isinstance(mapping.get('confidence'), (int, float)) and mapping['confidence'] >= CONFIG.mapping_confidence
+    subskill = get_subskill(conn, mapping.get('subskill_id')) if sure_skill and mapping.get('subskill_id') else None
+    if not subskill or not subskill['active'] or subject_for(subskill) not in subjects:
+        return None   # another subject, or a problem no skill was reliably matched to: not part of a lesson
+    final, choice = work.get('final_answer') or {}, work.get('selected_choice') or {}
+    answer = _text(final) or _text(choice)
+    unsure = []
+    if question.get('uncertain') or not _text(question):
+        unsure.append('the problem')
+    if work.get('status') == 'unclear' or final.get('uncertain') or choice.get('uncertain'):
+        unsure.append("the child's answer")
+    choices = [f"{_text(c.get('label'))} {_text(c.get('text'))}".strip() for c in problem.get('answer_choices') or []]
+    context = [_text((entry or {}).get('content')) for entry in _decode(row['context_json'], []) or []]
+    graded = grading.get('correctness')
+    marked = 'right' if graded == 'correct' else 'not right' if graded == 'incorrect' else ''
+    steps = [_text(step) for step in work.get('steps') or [] if _text(step) and not step.get('uncertain')]
+    item = {
+        'n': _text(problem.get('label')) or str(row['printed_id'] or index), 'ref': row['id'],
+        'problem': _text(question)[:600], 'choices': [c[:200] for c in choices if c][:8], 'context': [c[:600] for c in context if c][:3],
+        'kid_answer': '' if work.get('status') == 'blank' else answer[:200], 'kid_work': ' ; '.join(steps)[:600],
+        'answer': '', 'check': '', 'slip': '', 'subskill_id': subskill['subskill_id'], 'marked': marked,
+        'confidence': 'clear' if not unsure else 'partial', 'unsure': ' and '.join(unsure),
+    }
+    # Only a readable, answered problem that the gap engine marked incorrect (and no teacher's mark disputes) can be taught from.
+    item['ask'] = bool(marked == 'not right' and not unsure and item['kid_answer'] and not row['teacher_conflict'])
+    if item['ask'] and redact([item['problem'], item['kid_answer'], item['kid_work']], private) != [item['problem'], item['kid_answer'], item['kid_work']]:
+        item['ask'] = False   # the problem itself holds the child's name or an email: it cannot go to the writer as written, so it is not taught from
+    item['hold'] = not item['ask']
+    return item
+
+
 def page_findings(conn, kid_id, upload_id, subjects=frozenset({'math'})):
     """Findings for one finished upload, or None when the upload is not this child's or is not read yet.
 
@@ -46,44 +83,22 @@ def page_findings(conn, kid_id, upload_id, subjects=frozenset({'math'})):
     kid = conn.execute('SELECT grade FROM kid_profiles WHERE id=?', (kid_id,)).fetchone()
     private = private_values(conn, kid_id)
     worksheet = (_decode(upload['extraction_json'], {}) or {}).get('worksheet') or {}
-    items = []
+    items, keys, pending = [], {}, {}
     rows = conn.execute('SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order,id', (upload_id, kid_id)).fetchall()
     for index, row in enumerate(rows, 1):
-        problem = _decode(row['extraction_json'], {}) or {}
-        question, work = problem.get('question') or {}, problem.get('student_work') or {}
-        mapping, grading = _decode(row['mapping_json'], None) or {}, _decode(row['grading_json'], None) or {}
-        sure_skill = isinstance(mapping.get('confidence'), (int, float)) and mapping['confidence'] >= CONFIG.mapping_confidence
-        subskill = get_subskill(conn, mapping.get('subskill_id')) if sure_skill and mapping.get('subskill_id') else None
-        if not subskill or not subskill['active'] or subject_for(subskill) not in subjects:
-            continue   # another subject, or a problem no skill was reliably matched to: not part of a lesson
-        final, choice = work.get('final_answer') or {}, work.get('selected_choice') or {}
-        answer = _text(final) or _text(choice)
-        unsure = []
-        if question.get('uncertain') or not _text(question):
-            unsure.append('the problem')
-        if work.get('status') == 'unclear' or final.get('uncertain') or choice.get('uncertain'):
-            unsure.append("the child's answer")
-        choices = [f"{_text(c.get('label'))} {_text(c.get('text'))}".strip() for c in problem.get('answer_choices') or []]
-        context = [_text((entry or {}).get('content')) for entry in _decode(row['context_json'], []) or []]
-        graded = grading.get('correctness')
-        marked = 'right' if graded == 'correct' else 'not right' if graded == 'incorrect' else ''
-        steps = [_text(step) for step in work.get('steps') or [] if _text(step) and not step.get('uncertain')]
-        item = {
-            'n': _text(problem.get('label')) or str(row['printed_id'] or index), 'ref': row['id'],
-            'problem': _text(question)[:600], 'choices': [c[:200] for c in choices if c][:8], 'context': [c[:600] for c in context if c][:3],
-            'kid_answer': '' if work.get('status') == 'blank' else answer[:200], 'kid_work': ' ; '.join(steps)[:600],
-            'answer': '', 'check': '', 'slip': '', 'subskill_id': subskill['subskill_id'], 'marked': marked,
-            'confidence': 'clear' if not unsure else 'partial', 'unsure': ' and '.join(unsure),
-        }
-        # Only a readable, answered problem that the gap engine marked incorrect (and no teacher's mark disputes) can be taught from.
-        item['ask'] = bool(marked == 'not right' and not unsure and item['kid_answer'] and not row['teacher_conflict'])
-        if item['ask'] and redact([item['problem'], item['kid_answer'], item['kid_work']], private) != [item['problem'], item['kid_answer'], item['kid_work']]:
-            item['ask'] = False   # the problem itself holds the child's name or an email: it cannot go to the writer as written, so it is not taught from
-        item['hold'] = not item['ask']
+        item = item_from_row(conn, row, index, private, subjects)
+        if item is None:
+            continue
         items.append(item)
+        # An answer key worked out while the upload was being checked (earlykey.py), or one still being worked out.
+        early = _decode(row['lesson_key_json'], None) if 'lesson_key_json' in row.keys() else None
+        if isinstance(early, dict) and isinstance(early.get('item'), dict):
+            keys[row['id']] = early['item']
+        elif isinstance(early, dict) and isinstance(early.get('pending'), (int, float)):
+            pending[row['id']] = early['pending']
     subject = 'Math' if str(worksheet.get('subject')) == 'math' else 'Reading/ELA' if str(worksheet.get('subject')) == 'ela' else ''
     return {'kid': {'grade': str(kid['grade']) if kid else ''}, 'page': {'title': _text(worksheet.get('title'))[:120], 'subject': subject},
-            'items': items, 'private': private}
+            'items': items, 'private': private, 'keys': keys, 'pending': pending}
 
 
 def scrub(value, private):

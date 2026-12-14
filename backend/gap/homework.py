@@ -619,6 +619,11 @@ async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,
         mapping = await map_content(safe_problem,safe_context,grade,candidates,adapter)
         _save_decision(security,kid_id,upload_id,lease,stored["id"],"mapping_json",mapping,expected_session)
         _audit(security,"homework_map",stored["id"],mapping.subskill_id or "abstained",confidence=mapping.confidence,revision=revision,model=getattr(adapter,"model",""),kid_id=kid_id)
+    if decide_only and grading.correctness == "incorrect" and mapping.subskill_id:
+        # A missed problem's answer key, for the lesson, is worked out now in the background, beside the rest of this
+        # problem's checking, so the lesson can start straight at the writing step (backend/lessons/earlykey.py).
+        from backend.lessons import earlykey
+        earlykey.start(security, kid_id, upload_id, stored["id"])
     if stored["signature_json"]:
         signature = SignatureDecision.model_validate_json(stored["signature_json"])
     else:

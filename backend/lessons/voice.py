@@ -191,16 +191,20 @@ def _mp3(samples):
 SILENT_LINE_TRIES = 3
 
 
-async def voice_lesson(lesson, voice, only=None):
+async def voice_lesson(lesson, voice, only=None, cache=None):
     """Record the clips of a checked lesson (all of them, or just the ids in `only`). Fills in each sentence's
     timing and returns {clip id: mp3 bytes}. With a silent voice the lesson is timed for words only and no
-    sound is returned."""
+    sound is returned. `cache` ({(who, sentence): sound}) keeps what was recorded, so a rewrite of the same lesson
+    records only the sentences that changed."""
     import numpy as np
     clips = {clip_id: clip for clip_id, clip in lesson['clips'].items() if only is None or clip_id in only}
     wanted = {(clip['who'], sentence['t']) for clip in clips.values() for sentence in clip['s']}
     spoken = {}
 
     async def record(who, text):
+        if cache is not None and cache.get((who, text)) is not None:
+            spoken[(who, text)] = cache[(who, text)]
+            return
         # Now and then the speech model sends back a line with no sound in it (about one lesson in twenty had one).
         # Reading that line again nearly always works, so it is read up to three times before the lesson gives up.
         cleaned = None
@@ -212,6 +216,8 @@ async def voice_lesson(lesson, voice, only=None):
             if cleaned is not None:
                 break
         spoken[(who, text)] = cleaned
+        if cache is not None and cleaned is not None:
+            cache[(who, text)] = cleaned
 
     await asyncio.gather(*(record(who, text) for who, text in sorted(wanted)))
     if any(value is None for value in spoken.values()):

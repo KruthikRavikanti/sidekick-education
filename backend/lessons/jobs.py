@@ -4,7 +4,7 @@ import sqlite3
 
 from backend.provider import ExtractionError
 
-from . import findings, library
+from . import earlykey, findings, library
 from .build import RobotUnavailable, VoiceError, build_lesson
 from .config import LessonSettings
 from .robot import run_robot
@@ -21,9 +21,17 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
     """Run one claimed job to the end and record what happened. Returns (lesson id or None, outcome)."""
     settings = settings or LessonSettings.from_env()
     lesson_id, status, outcome, result = None, 'failed', {'code': 'processing_failed'}, None
+    shipped = {}   # the lesson that went out before its polish, if one did
     try:
         with db.transaction() as conn:
             found = findings.page_findings(conn, job['kid_id'], job['upload_id'], settings.subjects)
+        # An answer key still being worked out from the upload (earlykey.py) is waited for a little, not asked for twice.
+        waited = 0
+        while found and any(clock.now() - at < earlykey.PENDING_SECONDS for at in (found.get('pending') or {}).values()) and waited < earlykey.WAIT_SECONDS:
+            await asyncio.sleep(1)
+            waited += 1
+            with db.transaction() as conn:
+                found = findings.page_findings(conn, job['kid_id'], job['upload_id'], settings.subjects)
         if found is None:
             status, outcome = 'none', {'code': 'upload_gone'}
         else:
@@ -34,7 +42,17 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
                 from .voice import make_voice
                 voice = make_voice(settings)
             lesson_id = library.uid()
-            result = await build_lesson(found, adapter, voice, robot=robot or run_robot, review=settings.review, lesson_id=lesson_id, new_pieces=settings.new_pieces)
+
+            async def ship(first):
+                # The lesson passed everything but polish: the child gets it now, and the polish replaces it if it passes too.
+                with db.transaction() as conn:
+                    now = clock.now()
+                    library.save_lesson(conn, now, job['kid_id'], job['upload_id'], first, lesson_id=lesson_id, model=getattr(adapter, 'model', '') or 'unknown')
+                    library.close_job(conn, job['id'], now, 'done', lesson_id=lesson_id, outcome={'code': 'built', 'early': True, 'modelCalls': first.model_calls, 'robotRuns': first.robot_runs,
+                                                                                                'stages': [str(entry.get('stage', ''))[:12] for entry in first.history][:12]})
+                shipped['lesson'] = first.lesson
+                log('ready', job=job['id'][:8], before='polish', model_calls=first.model_calls, robot_runs=first.robot_runs)
+            result = await build_lesson(found, adapter, voice, robot=robot or run_robot, review=settings.review, lesson_id=lesson_id, new_pieces=settings.new_pieces, ship=ship)
             # The steps that sent the script back, in order (checks, robot, review, polish, voice): names only, never the reasons.
             outcome = {'code': result.outcome, 'modelCalls': result.model_calls, 'robotRuns': result.robot_runs,
                        'stages': [str(entry.get('stage', ''))[:12] for entry in result.history][:12]}
@@ -56,10 +74,20 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
         outcome = {'code': error.code, 'detail': error.detail, 'modelCalls': done.model_calls if done else 0, 'robotRuns': done.robot_runs if done else 0}
     except Exception as error:   # a build must never take the server down, and its text is never logged
         outcome = {'code': 'processing_failed', 'kind': type(error).__name__}
+    if shipped:
+        # A lesson already went out. The polish either replaces it (it passed everything too) or it stays as it is.
+        outcome['early'] = True
+        outcome['polished'] = bool(status == 'done' and result is not None and result.lesson is not shipped['lesson'])
+        if status != 'done':
+            outcome = {**outcome, 'code': 'built', 'polish': outcome.get('code')}
+        status = 'done'
     try:
         with db.transaction() as conn:
             now = clock.now()
-            if status == 'done':
+            if shipped:
+                if outcome['polished']:
+                    library.replace_lesson(conn, lesson_id, result, model=getattr(adapter, 'model', '') or 'unknown')
+            elif status == 'done':
                 library.save_lesson(conn, now, job['kid_id'], job['upload_id'], result, lesson_id=lesson_id, model=getattr(adapter, 'model', '') or 'unknown')
             elif result is not None and result.outcome == 'kit_request' and result.kit_request:
                 library.save_kit_request(conn, now, job['upload_id'], str((result.brief or {}).get('skill', {}).get('subskill_id') or ''), result.kit_request)
@@ -69,6 +97,7 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
         status, outcome, lesson_id = 'none', {'code': 'upload_gone'}, None
     log('build', job=job['id'][:8], status=status, code=outcome.get('code'), model_calls=outcome.get('modelCalls', 0), robot_runs=outcome.get('robotRuns', 0),
         stages=','.join(outcome.get('stages') or []) or '-', **({'new_piece': outcome['newPiece']} if outcome.get('newPiece') else {}),
+        **({'early': 'yes', 'polished': 'yes' if outcome.get('polished') else 'no'} if outcome.get('early') else {}),
         **({'detail': '"' + outcome['detail'] + '"'} if outcome.get('detail') else {}))
     return (lesson_id if status == 'done' else None), outcome
 
