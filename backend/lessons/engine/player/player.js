@@ -149,8 +149,32 @@ const WORDFIT = (() => {   // one name on the page, so a piece can never clash w
         if (past(t)) { if (box) grow(t); else fitToEdge(t); }
       } catch (e) { /* words that cannot be measured are left as they were drawn */ }
     });
+    // Words in a piece drawn with HTML (a label in a column of its own): a little smaller, then a box as wide as its
+    // longest word, so the words wrap between words and never spill over what is next to them.
+    // Boxes of the same kind (the label of every bar) get the same fix, so the bars still line up.
+    const kinds = new Map();
+    pi.querySelectorAll('*').forEach((e) => { if (spillsHtml(e)) kinds.set(e.tagName + '.' + (e.getAttribute('class') || ''), e); });
+    kinds.forEach((one) => {
+      const all = Array.from(pi.querySelectorAll(one.tagName)).filter((e) => (e.getAttribute('class') || '') === (one.getAttribute('class') || '') && !e.closest('svg'));
+      const fs = all.map((e) => parseFloat(getComputedStyle(e).fontSize) || 16), none = () => !all.some(spillsHtml);
+      const size = (k) => all.forEach((e, i) => { e.style.fontSize = k === 1 ? '' : Math.max(12, fs[i] * k).toFixed(1) + 'px'; });
+      const room = () => { all.forEach((e) => { e.style.minWidth = 'min-content'; }); const w = Math.max(...all.map((e) => e.offsetWidth)); all.forEach((e) => { e.style.minWidth = w + 'px'; }); };
+      for (const k of [.92, .85, .8]) { size(k); if (none()) return; }
+      size(1); room(); if (none()) return;
+      size(.8); room(); if (none()) return;
+      size(1); all.forEach((e) => { e.style.minWidth = ''; });
+    });
     const w = Array.from(pi.children).reduce((m, c) => Math.max(m, c.tagName === 'svg' ? parseFloat(c.getAttribute('width')) || 0 : 0), 0);
     if (w > parseFloat(pi.style.width || 0)) pi.style.width = Math.ceil(w) + 'px';
+  }
+  // An HTML box (not inline) whose own words are wider than it: they run over the box's edge, or under its neighbour.
+  // Only its own words count: a tag a piece hangs on a word (a label over it) may be wider than the word on purpose.
+  function spillsHtml(e) {
+    if (e.closest('svg')) return false;
+    const texts = Array.from(e.childNodes).filter((n) => n.nodeType === 3 && n.textContent.trim()); if (!texts.length) return false;
+    const c = getComputedStyle(e); if (c.display === 'inline' || c.display === 'none' || c.visibility === 'hidden' || !e.clientWidth) return false;
+    const b = e.getBoundingClientRect(), r = document.createRange();
+    return texts.some((n) => { r.selectNodeContents(n); return Array.from(r.getClientRects()).some((t) => t.width && (t.left < b.left - 1 || t.right > b.right + 1)); });
   }
   function out(i) {
     const found = [], who = i.id + ' (' + i.type + ')', said = (e) => '"' + e.textContent.replace(/\s+/g, ' ').trim().slice(0, 40) + '"';
@@ -160,6 +184,7 @@ const WORDFIT = (() => {   // one name on the page, so a piece can never clash w
       if (box && spills(t, box.b)) found.push(who + ': the words ' + said(t) + ' do not fit in their box, even made smaller, put on two lines or moved next to the box: use fewer words there');
       else if (past(t)) found.push(who + ': the words ' + said(t) + ' run past the edge of the drawing and are cut off: use fewer words there');
     });
+    i.pi.querySelectorAll('*').forEach((e) => { if (spillsHtml(e)) found.push(who + ': the words ' + said(e) + ' are wider than their box and run over what is next to them: use fewer words there'); });
     // Words in a piece drawn with HTML, inside something that hides what does not fit.
     i.pi.querySelectorAll('*').forEach((e) => {
       if (e.closest('svg') || !Array.from(e.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim())) return;
@@ -215,7 +240,7 @@ function act1(a) {
     inst.el.className = 'pc' + (S.instant || FAST ? '' : ' in'); inst.el.dataset.id = a.id; inst.pi.className = 'pi'; inst.el.appendChild(inst.pi);
     $(ZONES[a.at] || 'zR').appendChild(inst.el); INST[a.id] = inst; drawInst(inst, true); return;
   }
-  if (a.op === 'slip') { $('slip').className = 'slip fk ' + (a.show === 'big' ? 'big' : ''); tg($('chip'), 'has', a.show === 'pin' || a.show === 'fixed'); tg($('chip'), 'fixed', a.show === 'fixed'); if (a.show === 'fixed' && S.L.source) $('chipans').textContent = S.L.source.answer; return; }
+  if (a.op === 'slip') { $('slip').className = 'slip fk ' + (a.show === 'big' ? 'big' : ''); fitSlip(); tg($('chip'), 'has', a.show === 'pin' || a.show === 'fixed'); tg($('chip'), 'fixed', a.show === 'fixed'); if (a.show === 'fixed' && S.L.source) $('chipans').textContent = S.L.source.answer; return; }
   if (a.op === 'trick') {
     if (a.show === 'keep') { if (!S.instant) flySticker(); $('sticker').className = 'sticker fk kept'; S.tricks = 1; $('bookn').textContent = 1; $('booktext').textContent = S.L.trick || ''; tg($('scene'), 'dimmed', false); if (!S.instant) { flash($('book'), 'bump', 500); sfx.pop(); } }
     else { $('sticker').className = 'sticker fk ' + (a.show === false ? '' : 'show'); tg($('scene'), 'dimmed', a.show !== false); if (a.show !== false && !S.instant) sfx.slap(); }
@@ -482,8 +507,25 @@ function ui(now) {
   if (mode !== ppMode) { ppMode = mode; $('pp').innerHTML = ICON[mode]; $('pp').setAttribute('aria-label', LABEL[mode]); tg($('pp'), 'turn', mode === 'turn'); }
   requestAnimationFrame(ui);
 }
+/* The child's own problem, shown big on the board at the start. It wraps, and its words get smaller, until it fits
+   the board's width with room to spare; a long problem must never run off the sides. On a phone, where the board is
+   short until pieces arrive, the board grows to hold the banner while it shows, then goes back. */
+function fitSlip() {
+  const sl = $('slip'), sc = $('scene'), q = sl && sl.querySelector('.q'); if (!sl || !sc || !q || !sc.clientWidth) return;
+  const narrow = $('board').classList.contains('narrow'), big = sl.classList.contains('big'), had = sc.style.minHeight;
+  sc.style.minHeight = '';
+  sl.style.whiteSpace = 'normal'; sl.style.maxWidth = Math.floor(sc.clientWidth * .86) + 'px'; sl.style.width = 'max-content'; sl.style.textAlign = 'center';
+  const tall = narrow ? 420 : sc.clientHeight;
+  for (const px of [54, 48, 42, 38, 34, 30, 27, 24]) {
+    q.style.fontSize = px + 'px';
+    if (sl.offsetHeight <= tall * .82 && sl.scrollWidth <= sl.clientWidth + 1 && q.scrollWidth <= q.clientWidth + 1) break;
+  }
+  if (big && sl.offsetHeight > sc.clientHeight * .86) sc.style.minHeight = Math.ceil(sl.offsetHeight / .86) + 'px';
+  if (sc.style.minHeight !== had && narrow && S.L) layout();
+}
 function fit() {
   if ($('lessonview').hidden) return;
+  fitSlip();
   const narrow = $('board').clientWidth < 660, scene = $('scene'), box = $('box');
   tg($('board'), 'narrow', narrow);
   // The turn card: inside the board on a wide screen, under it at its real size on a narrow one.
@@ -578,6 +620,10 @@ window.__bot = {
     if (sc.bottom > bx.bottom + 3) out.push('the board runs ' + Math.round(sc.bottom - bx.bottom) + 'px under the caption');
     if (sc.left < bd.left - 3 || sc.right > bd.right + 3) out.push('the board is cut off at the side');
     if (c.classList.contains('on')) { const r = c.getBoundingClientRect(); if (r.bottom > tk.top + 3 && r.top < tk.bottom - 3) out.push('the turn card is under the caption'); if (r.left < bd.left - 3 || r.right > bd.right + 3) out.push('the turn card is cut off at the side'); if (r.height * 1 < 30) out.push('the turn card is too small to tap (' + Math.round(r.height) + 'px tall)'); }
+    // The big banner with the child's problem is shown only for a moment, so its size is measured whatever it is showing:
+    // its box does not change when it grows in, only how it is drawn.
+    { const sl = $('slip'), q = sl && sl.querySelector('.q'), scn = $('scene'), narrow = $('board').classList.contains('narrow');
+      if (sl && q && q.textContent.trim() && (sl.offsetWidth > scn.clientWidth * .95 || q.scrollWidth > q.clientWidth + 1 || sl.offsetHeight > (narrow ? 420 : scn.clientHeight) * .9)) out.push('the problem on the big banner does not fit on the board: keep source.problem to the numbers and a few words'); }
     document.querySelectorAll('#segs .lb').forEach((e) => { if (e.scrollWidth > e.clientWidth + 1) out.push('the part name "' + e.textContent + '" is cut off: use a shorter name'); });
     return out; },
   fits() { const out = []; Object.values(INST).forEach((i) => { out.push(...WORDFIT.out(i)); const a = i.pi.getBoundingClientRect(), b = $('scene').getBoundingClientRect(); if (a.left < b.left - 3 || a.right > b.right + 3 || a.top < b.top - 3 || a.bottom > b.bottom + 3) out.push(i.id + ' sticks out of the board'); if ((i.k || 1) < .5) out.push(i.id + ' (' + i.type + ') is drawn very small (' + (i.k || 0).toFixed(2) + '): give it more room, such as at full'); else { const m = smallText(i); if (m < 11) out.push(i.id + ' (' + i.type + ') has words too small to read (' + m.toFixed(1) + 'px): give it more room, such as at full'); } }); const c = $('card'), q = c.querySelector('.q'); if (c.scrollWidth > c.clientWidth + 4 || c.scrollHeight > c.clientHeight + 4) out.push('the turn card is too full'); if (q && !q.classList.contains('sr') && (q.scrollHeight > q.clientHeight + 3 || q.scrollWidth > q.clientWidth + 3)) out.push('the turn card text does not fit'); return out; }

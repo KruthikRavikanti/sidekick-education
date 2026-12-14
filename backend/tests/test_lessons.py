@@ -1239,3 +1239,17 @@ def test_words_past_the_edge_of_a_drawing_with_no_viewbox_are_brought_back_in(se
     verdict = gate.check('nobox', text, [{'name': 'draws', 'params': {'t': 'hi'}, 'has': ['hi']}], server_kit / 'work')
     assert verdict.ok, verdict.problems
     assert verdict.room['w'] > 400   # it grew to hold the long label
+
+
+def test_long_bar_labels_and_a_long_problem_on_the_banner_still_fit(tmp_path):
+    # A real lesson put "Small bow" and "Large bow" in the fraction bars' narrow label column, and a long problem on the
+    # big banner ran off both sides of the board. Both now fit, the bars still line up, and the robot passes it.
+    lesson = ribbon()
+    lesson['source']['problem'] = '12 1/2 ft ribbon; small bow 2 3/4 ft; large bow 1 5/8 ft more; how much ribbon is used for the wreath?'
+    lesson['parts'][0]['steps'][:0] = [{'do': [{'op': 'slip', 'show': 'big'}]}, {'wait': 700}]
+    put = lesson['parts'][0]['steps'][2]['say'][0]['do'][1]
+    put.clear(); put.update({'op': 'put', 'id': 'b', 'piece': 'bars', 'at': 'full', 'bars': [{'parts': 1, 'shaded': 0, 'label': 'Small bow'}, {'parts': 1, 'shaded': 1, 'label': 'Large bow'}]})
+    lesson['parts'][2]['steps'][1]['turn'].pop('then')
+    lesson = checked(lesson)
+    report = node_robot_or_skip(*frame.build_document(lesson, frame.kit_bundle(lesson), next_label='Keep going'), shots_dir=tmp_path)
+    assert report['passed'], lesson_robot.failures(report)
