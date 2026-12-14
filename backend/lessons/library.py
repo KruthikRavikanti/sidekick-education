@@ -113,6 +113,20 @@ def save_lesson(conn, now, kid_id, upload_id, result, *, lesson_id, model):
     return lesson_id
 
 
+def replace_lesson(conn, lesson_id, result, *, model):
+    """Swap a lesson that went out before its polish for the polished one, which passed every check too. It keeps its
+    id, its link and when it was made, so a child who has it open sees the new one next time they open it."""
+    if not result.ok or not result.lesson or not result.bundle:
+        raise ValueError('Only a lesson that passed every check can be stored')
+    lesson = result.lesson
+    conn.execute('UPDATE lessons SET title=?,lesson_json=?,kit_js=?,frame_version=?,model=?,voice=?,report_json=?,review_json=? WHERE id=?', (
+        str(lesson.get('title') or 'Your lesson')[:80], encode(lesson), result.bundle, FRAME_VERSION, str(model or 'unknown')[:120], str(result.voice or '')[:60],
+        encode({**slim_report(result.report), 'modelCalls': result.model_calls, 'robotRuns': result.robot_runs, 'notes': [str(note)[:300] for note in result.notes][:20]}),
+        encode(result.review) if result.review is not None else None, lesson_id))
+    conn.execute('DELETE FROM lesson_audio WHERE lesson_id=?', (lesson_id,))
+    conn.executemany('INSERT INTO lesson_audio VALUES (?,?,?)', [(lesson_id, clip, data) for clip, data in (result.audio or {}).items()])
+
+
 def audio(conn, lesson_id):
     return {row['clip']: bytes(row['mp3']) for row in conn.execute('SELECT clip,mp3 FROM lesson_audio WHERE lesson_id=?', (lesson_id,))}
 

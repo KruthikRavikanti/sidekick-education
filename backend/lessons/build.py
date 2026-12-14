@@ -160,12 +160,17 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
     # across rewrites, so a rewrite records only the lines that changed.
     voiced, heard, background = {}, set(), []
 
-    async def speak(lesson):
-        """Record a lesson and listen back. Returns {clip: mp3} ({} for a silent voice), or None when a line still came
-        back as other words after one more try (history says which). Raises VoiceError when the voice is unavailable."""
-        if background:
-            await asyncio.gather(*background, return_exceptions=True)   # earlier recordings finish filling the cache first
-            background.clear()
+    def speak(lesson):
+        """Start recording a lesson and listening back, after any earlier recording has finished filling the cache.
+        The task gives {clip: mp3} ({} for a silent voice), or None when a line still came back as other words after
+        one more try (history says which). It raises VoiceError when the voice is unavailable."""
+        earlier = list(background)
+        background.clear()
+        return asyncio.ensure_future(_speak(lesson, earlier))
+
+    async def _speak(lesson, earlier):
+        if earlier:
+            await asyncio.gather(*earlier, return_exceptions=True)
         audio = await voice_lesson(lesson, voice, cache=voiced)
         if not audio:
             return audio
@@ -232,7 +237,7 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
                     stage, problems = 'robot', failures(report) if not report.get('passed') else []
                     if not problems and review:
                         # Most lessons pass the second reader, so the voice starts now, not after it.
-                        voicing = asyncio.ensure_future(speak(lesson))
+                        voicing = speak(lesson)
                         verdict = await adapter.review(brief, script, _shots(folder))
                         result.model_calls += 1
                         must, polish = verdict.must_fix(), verdict.polish()
@@ -256,7 +261,11 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
                             # Polish notes left after the one rewrite do not hold a true, right and kind lesson back.
                             stage, problems = 'review', []
                 if not problems:
-                    _keep(result, lesson, bundle, report, verdict, await spoken(voicing) if voicing is not None else None)
+                    audio = await spoken(voicing) if voicing is not None else None
+                    _keep(result, lesson, bundle, report, verdict, audio)
+                    if voicing is not None and audio is None:
+                        result.outcome = 'voice_failed'   # a line still came back as other words: no lesson
+                        return result
                     break
                 if voicing is not None and stage != 'polish':
                     background.append(voicing)   # its sentences still fill the cache for the rewrite
@@ -285,7 +294,7 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
         # The voice, for a lesson that has not been recorded yet (no second reader, or a polish that went worse).
         # A line that comes back as different words is recorded again once; if it is still off, there is no lesson.
         if result.audio is None:
-            result.audio = await spoken(asyncio.ensure_future(speak(result.lesson)))
+            result.audio = await spoken(speak(result.lesson))
         if result.audio is None:
             result.outcome = 'voice_failed'
             return result
