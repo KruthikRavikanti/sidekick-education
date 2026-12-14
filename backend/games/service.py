@@ -88,7 +88,7 @@ def _pick(conn, security, kid_id, upload_id, active, settings):
         return main['target'], main['version'], None, since
     skill, now = main['target']['subskill_id'], security.clock.now()
     if since is not None:
-        if not library.open_job(conn, skill, now) and (library.recently_failed(conn, skill, now, since) or not _can_write(conn, security, active, settings)):
+        if settings.fallback and not library.open_job(conn, skill, now) and (library.recently_failed(conn, skill, now, since) or not _can_write(conn, security, active, settings)):
             main['version'] = library.playable(conn, skill, settings.require_approval, settings.premade)
     elif not _can_write(conn, security, active, settings):
         # Nothing can write the main skill's game, so offer the most central skill that has one.

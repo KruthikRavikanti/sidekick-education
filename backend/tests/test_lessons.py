@@ -1253,3 +1253,27 @@ def test_long_bar_labels_and_a_long_problem_on_the_banner_still_fit(tmp_path):
     lesson = checked(lesson)
     report = node_robot_or_skip(*frame.build_document(lesson, frame.kit_bundle(lesson), next_label='Keep going'), shots_dir=tmp_path)
     assert report['passed'], lesson_robot.failures(report)
+
+
+def test_an_early_key_is_not_counted_against_the_familys_upload_allowance(family, security_context, lessons_on):
+    from backend import usage
+    from backend.lessons import earlykey
+    child, _ = family
+    upload_id = upload(security_context, child)
+    with security_context.db.transaction() as conn:
+        missed = conn.execute('SELECT id FROM homework_problems WHERE upload_id=? ORDER BY problem_order', (upload_id,)).fetchone()['id']
+    seen = []
+
+    class Watch(FakeAdapter):
+        async def key(self, problems):
+            seen.append(usage._family.get())
+            return await super().key(problems)
+
+    async def inside_an_upload():
+        token = usage._family.set((security_context, 'some-account'))
+        try:
+            await earlykey.start(security_context, child['id'], upload_id, missed, make=Watch)
+        finally:
+            usage._family.reset(token)
+    run(inside_an_upload())
+    assert seen == [None]

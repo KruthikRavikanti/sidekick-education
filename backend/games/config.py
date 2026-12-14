@@ -23,6 +23,7 @@ class GameSettings:
     autogenerate: bool
     premade: bool
     new_every_upload: bool
+    fallback: bool
     playground: bool
     reviewers: frozenset
     model: str
@@ -48,6 +49,9 @@ class GameSettings:
             # the family's builds for today are used up), the skill's usual game is offered. Off reuses the game a skill
             # already has. It only means something while AUTOGENERATE is on and a model is configured.
             new_every_upload=_flag('SIDEKICK_GAMES_NEW_EVERY_UPLOAD', False),
+            # With homework games on: when no game can be written for an upload, offer the skill's stored game. Off means an
+            # upload only ever gets the game written from its own questions, and none when that build is turned down.
+            fallback=_flag('SIDEKICK_GAMES_FALLBACK', True),
             # Temporary: shows reviewers a page for trying any stored game. It adds no access of its own.
             playground=_flag('SIDEKICK_GAMES_PLAYGROUND', False),
             reviewers=frozenset(item.strip().casefold() for item in os.getenv('SIDEKICK_GAME_REVIEWERS', '').split(',') if item.strip()),
