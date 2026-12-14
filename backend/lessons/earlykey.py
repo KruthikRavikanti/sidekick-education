@@ -12,6 +12,7 @@ in which case the lesson asks for the key itself, as before. The request is exac
 the same problem, with the child's name and the family's email taken out.
 """
 import asyncio
+import contextvars
 import json
 import os
 
@@ -54,7 +55,12 @@ def start(security, kid_id, upload_id, problem_id, *, make=None):
         loop = asyncio.get_running_loop()
     except RuntimeError:
         return None   # nothing to run it beside
-    task = loop.create_task(work(security, kid_id, upload_id, problem_id, make=make or adapter))
+    # The upload's own model calls count toward the family's daily allowance. The key is lesson work, which never has,
+    # so it runs outside the upload's family scope (backend/usage.py).
+    from backend import usage
+    scope = contextvars.copy_context()
+    scope.run(usage._family.set, None)
+    task = loop.create_task(work(security, kid_id, upload_id, problem_id, make=make or adapter), context=scope)
     _TASKS.add(task)
     task.add_done_callback(_TASKS.discard)
     return task

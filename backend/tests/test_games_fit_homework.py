@@ -353,6 +353,29 @@ def test_when_no_game_can_be_written_for_an_upload_the_skills_usual_game_is_offe
     assert request(client, third) == {'queued': False, 'state': 'ready'}
 
 
+def test_with_the_fallback_off_an_upload_only_ever_gets_its_own_game(family, security_context, homework_games, monkeypatch):
+    from backend.tests.test_games import failing
+    monkeypatch.setenv('SIDEKICK_GAMES_FALLBACK', 'false')
+    child, client = family
+    store(security_context, status='approved', subskill='6.RP.A.3-1', code=FROG + '\n// shipped')
+    problems = [('6.RP.A.3-1', PROPORTION, '217.1')]
+    monkeypatch.setitem(main.app.state._state, 'game_adapter', Writer())
+    # The build is turned down: no stored game is offered in its place.
+    security_context.clock.advance(60)
+    first = page(security_context, child, problems)
+    monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: failing('fits_phone'))
+    assert request(client, first)['queued'] is True
+    view = suggestion(client, first)
+    assert view['state'] == 'none' and view['game'] is None and view['reason'] == 'build_failed'
+    # The next upload's build passes: it gets the game written for it.
+    security_context.clock.advance(60)
+    second = page(security_context, child, problems)
+    monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: PASSING)
+    assert request(client, second)['queued'] is True
+    view = suggestion(client, second)
+    assert view['state'] == 'ready' and view['forHomework'] is True
+
+
 def test_with_builds_used_up_a_skill_without_any_game_is_not_asked_for(family, security_context, writer_on, monkeypatch):
     monkeypatch.setenv('SIDEKICK_GAME_BUILDS_PER_DAY', '1')
     child, client = family
