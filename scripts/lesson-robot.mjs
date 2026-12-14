@@ -80,9 +80,11 @@ async function playThrough(mode) {
         await page.waitForTimeout(outDir && mode !== 'slip' ? 650 : 60);
         await measure();
         if (mode !== 'slip') await shot(page, `${mode === 'phone' ? 'phone-' : ''}turn${run.turns + 1}`);
+        // Only this same turn counts: a slip on a turn that takes any answer ends it, and the next turn may open at once.
+        const open = () => page.evaluate((n) => !!S.turn && S.turnN === n, info.turn.n);
         if (mode === 'slip') { await page.evaluate(() => { void __bot.wrong(); }); await page.waitForTimeout(120); }
-        if (await page.evaluate(() => !!S.turn)) { await page.evaluate(() => { void __bot.right(); }); await page.waitForTimeout(40); }
-        if ((await page.evaluate(() => !!S.turn)) && info.turn.type !== 'order') run.errors.push(`turn ${run.turns + 1} (${info.turn.type}) did not accept its own right answer`);
+        if (await open()) { await page.evaluate(() => { void __bot.right(); }); await page.waitForTimeout(40); }
+        if ((await open()) && info.turn.type !== 'order') run.errors.push(`turn ${run.turns + 1} (${info.turn.type}) did not accept its own right answer`);
         run.turns += 1;
         await page.waitForTimeout(80);
       } else await page.waitForTimeout(50);

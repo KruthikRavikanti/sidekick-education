@@ -524,16 +524,26 @@ def test_build_repairs_then_gives_up_and_keeps_the_reasons():
     stopped = {'passed': False, 'runs': [], 'checks': [{'name': 'right_path_fits', 'ok': False, 'detail': 'part 2: the grid is cut off'}]}
     result, adapter = make(adapter=FakeAdapter([script(), script()]), robot=FakeRobot([stopped]))
     assert result.ok and adapter.calls == ['key', 'write', 'repair:robot', 'review'] and 'cut off' in adapter.told[0][0] and result.robot_runs == 2
-    # A must-fix note from the second reader gets one rewrite. After that the lesson is dropped.
+    # A must-fix note from the second reader gets up to two rewrites.
     fix = must('part 3: the trick is only sometimes true')
     result, adapter = make(adapter=FakeAdapter([script(), script()], [fix]))
     assert result.ok and adapter.calls == ['key', 'write', 'review', 'repair:review', 'review']
     assert adapter.told[0] == ['must fix: part 3: the trick is only sometimes true']
-    result, adapter = make(adapter=FakeAdapter([script(), script()], [fix, fix]))
-    assert result.outcome == 'not_verified' and not result.ok and result.lesson is None and result.history[-1]['stage'] == 'review'
-    # A script that never passes the checks stops after three repairs.
-    result, adapter = make(adapter=FakeAdapter([bad] * 4))
-    assert result.outcome == 'not_verified' and adapter.calls == ['key', 'write'] + ['repair:checks'] * 3 and len(result.history) == 4
+    result, adapter = make(adapter=FakeAdapter([script()] * 3, [fix, fix]))
+    assert result.ok and adapter.calls == ['key', 'write'] + ['review', 'repair:review'] * 2 + ['review']
+    # Still there after those: the writer starts once more from a blank page, told what went off, and that lesson can go out.
+    result, adapter = make(adapter=FakeAdapter([script()] * 4, [fix] * 3))
+    assert result.ok and adapter.calls == ['key', 'write'] + ['review', 'repair:review'] * 2 + ['review', 'write', 'review']
+    assert [entry['stage'] for entry in result.history] == ['review'] * 3 + ['fresh']
+    assert adapter.sent[-1]['brief']['last_try_problems'] == ['must fix: part 3: the trick is only sometimes true'] and 'last_try_problems' not in adapter.sent[1]['brief']
+    # Only when the fresh start goes the same way is the lesson dropped.
+    result, adapter = make(adapter=FakeAdapter([script()] * 6, [fix] * 6))
+    assert result.outcome == 'not_verified' and not result.ok and result.lesson is None
+    assert [entry['stage'] for entry in result.history] == ['review'] * 3 + ['fresh'] + ['review'] * 3
+    # A script that never passes the checks gets three repairs, a fresh start and three more, then stops.
+    result, adapter = make(adapter=FakeAdapter([bad] * 8))
+    assert result.outcome == 'not_verified' and adapter.calls == ['key', 'write'] + ['repair:checks'] * 3 + ['write'] + ['repair:checks'] * 3
+    assert [entry['stage'] for entry in result.history] == ['checks'] * 4 + ['fresh'] + ['checks'] * 4
     # Something that is not a script at all is told so, not crashed on.
     result, adapter = make(adapter=FakeAdapter([{'hello': 1}, ['x'], script()]))
     assert result.ok and 'parts' in adapter.told[0][0]
@@ -586,9 +596,9 @@ def test_a_must_fix_comes_first_and_polish_after_it_does_not_stop_the_lesson():
     result, adapter = make(adapter=FakeAdapter([script(), tidier], [both, polish('part 2: shorter')]))
     assert result.ok and '1 + 1 = 2' in result.lesson['facts'] and adapter.told == [['must fix: part 1: the key is off']]
     assert adapter.calls == ['key', 'write', 'review', 'repair:review', 'review'] and [entry['stage'] for entry in result.history] == ['review']
-    # Discouraging words are a must-fix too, and a second one drops the lesson.
+    # Discouraging words are a must-fix too: a lesson that keeps them, through every rewrite and a fresh start, is dropped.
     unkind = must('part 2: "you got it wrong" would sting', question=10)
-    result, adapter = make(adapter=FakeAdapter([script(), tidier], [unkind, unkind]))
+    result, adapter = make(adapter=FakeAdapter([script()] * 6, [unkind] * 6))
     assert result.outcome == 'not_verified' and result.lesson is None
 
 
@@ -890,7 +900,7 @@ def test_a_kit_request_is_kept_and_a_turned_down_lesson_is_not_tried_again(famil
     assert suggestion(client, first) == {'enabled': True, 'state': 'none', 'reason': None, 'lesson': None, 'canRequest': False}
     second = upload(security_context, child)
     bad = script(facts=['2 + 2 = 5'])
-    stand_ins(FakeAdapter([bad] * 4))
+    stand_ins(FakeAdapter([bad] * 8))
     ask(client, second)
     clock.advance(3600)
     assert suggestion(client, second)['canRequest'] is False and ask(client, second).json() == {'queued': False, 'state': 'none'}
@@ -901,9 +911,9 @@ def test_a_kit_request_is_kept_and_a_turned_down_lesson_is_not_tried_again(famil
         outcome = json.loads(job['outcome_json'])
         assert job['status'] == 'failed' and outcome['code'] == 'not_verified' and outcome['history'][-1]['stage'] == 'checks'
         # The log and the record say which step sent the script back each time: names only, never the reasons.
-        assert outcome['stages'] == ['checks'] * 4
+        assert outcome['stages'] == ['checks'] * 4 + ['fresh'] + ['checks'] * 4
     lines = [line for line in capsys.readouterr().out.splitlines() if line.startswith('lesson build') and 'status=failed' in line]
-    assert lines and lines[-1].endswith('stages=checks,checks,checks,checks') and '2 + 2' not in lines[-1]
+    assert lines and lines[-1].endswith('stages=checks,checks,checks,checks,fresh,checks,checks,checks,checks') and '2 + 2' not in lines[-1]
 
 
 def test_a_build_the_provider_dropped_is_tried_again_later_but_not_forever(family, security_context, lessons_on, clock):
