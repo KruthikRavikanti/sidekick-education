@@ -5,6 +5,7 @@ import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
+import { gamePage, uploadPage } from "@/lib/kid-links";
 import type { GameRun, GameSuggestionData } from "@/lib/game-types";
 import type { LessonView } from "@/lib/lesson-types";
 import { RequireMode } from "./account-session";
@@ -91,7 +92,7 @@ function LessonContent({ lessonId }: { lessonId: string }) {
         body: { uploadId: lesson.uploadId, idempotencyKey: startKey.current },
         signal,
       });
-      if (!signal.aborted) router.push(`/kid/games/${encodeURIComponent(run.id)}`);
+      if (!signal.aborted) router.push(gamePage(run.id, lesson.uploadId));
     } catch (caught) {
       if (signal.aborted) return;
       setError(errorMessage(caught));
@@ -105,8 +106,13 @@ function LessonContent({ lessonId }: { lessonId: string }) {
     setAttempt((value) => value + 1);
   }
 
+  // Back goes to the page this lesson came from (what was read, its lesson and game), or home without one.
+  const myPage = uploadPage(lesson?.uploadId);
+  const back = myPage ?? "/kid";
+  const backLabel = myPage ? "Back to my page" : "Back home";
+
   return (
-    <AccountShell kind="kid" backHref="/kid">
+    <AccountShell kind="kid" backHref={back}>
       <section className="lesson-player">
         {!lesson && !error ? (
           <div className="game-waiting" role="status">
@@ -137,8 +143,8 @@ function LessonContent({ lessonId }: { lessonId: string }) {
                 >
                   Watch again
                 </button>
-                <Link className="text-button" href="/kid">
-                  Done for today
+                <Link className="text-button" href={back}>
+                  {myPage ? "Back to my page" : "Done for today"}
                 </Link>
               </div>
             </div>
@@ -153,8 +159,8 @@ function LessonContent({ lessonId }: { lessonId: string }) {
                 <button className="button primary" onClick={watchAgain}>
                   Start again
                 </button>
-                <Link className="text-button" href="/kid">
-                  Back home
+                <Link className="text-button" href={back}>
+                  {backLabel}
                 </Link>
               </div>
             </div>

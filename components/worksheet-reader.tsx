@@ -26,6 +26,7 @@ import {
   WORK_ACCEPT,
 } from "@/lib/upload-files";
 import { GameSuggestion, type GameSuggestionState } from "./game-suggestion";
+import { uploadPage } from "@/lib/kid-links";
 import { LessonSuggestion } from "./lesson-suggestion";
 
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -33,7 +34,7 @@ type Phase = "upload" | "reading" | "results";
 // How long the results wait for every answer to be checked before the page is shown anyway.
 const CHECK_WAIT_MS = 4 * 60_000;
 
-export function WorksheetReader() {
+export function WorksheetReader({ initialUploadId }: { initialUploadId?: string } = {}) {
   const { session, refresh } = useAccountSession();
   const [file, setFile] = useState<File | null>(null);
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
@@ -57,6 +58,8 @@ export function WorksheetReader() {
   // True once the answers were already checked before the results were shown, so the results screen has nothing to wait for.
   const checkedRef = useRef(false);
   const [gameState, setGameState] = useState<GameSuggestionState>(null);
+  // Opening the page for an upload that was already read (coming back from its lesson or game).
+  const [reopening, setReopening] = useState(!!initialUploadId);
   const [limits, setLimits] = useState({ maxBytes: MAX_BYTES, maxPages: 6 });
   const uploadRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
@@ -209,6 +212,38 @@ export function WorksheetReader() {
     }
   }
 
+  // /kid/homework?upload=ID shows that upload's page again, from what the server kept: what was read, the
+  // verdicts, and its lesson and game cards. An upload that cannot be opened leaves the plain upload screen.
+  useEffect(() => {
+    if (!initialUploadId) return;
+    const controller = new AbortController();
+    void (async () => {
+      try {
+        const response = await apiFetch(`/api/learning/kid/uploads/${encodeURIComponent(initialUploadId)}`, {
+          signal: controller.signal,
+        });
+        const record = (await response.json().catch(() => null)) as UploadRecord | null;
+        if (controller.signal.aborted) return;
+        const read = record?.extraction;
+        if (!response.ok || !read?.worksheet || !Array.isArray(read.problems) || !read.problems.length) {
+          showUploadAddress(null);
+          return;
+        }
+        checkedRef.current = record?.state === "completed" || record?.state === "failed";
+        setAnswers(Array.isArray(record?.answers) ? record.answers : undefined);
+        setWork(Array.isArray(record?.work) ? record.work : undefined);
+        setResult(read);
+        setUploadId(initialUploadId);
+        setPhase("results");
+      } catch {
+        if (!controller.signal.aborted) showUploadAddress(null);
+      } finally {
+        if (!controller.signal.aborted) setReopening(false);
+      }
+    })();
+    return () => controller.abort();
+  }, [initialUploadId]);
+
   // Checking runs on the server after the page is read. Ask for the verdicts until every answer has one,
   // the work fails, or a few minutes pass; demo pages are never checked.
   useEffect(() => {
@@ -249,7 +284,14 @@ export function WorksheetReader() {
     };
   }, [phase, uploadId, result]);
 
+  // The address names the upload on show, so leaving for its lesson or game and coming back lands here again.
+  function showUploadAddress(id: string | null) {
+    const target = uploadPage(id) ?? "/kid/homework";
+    if (window.location.pathname + window.location.search !== target) window.history.replaceState(null, "", target);
+  }
+
   function reset() {
+    showUploadAddress(null);
     selectionRef.current += 1;
     controllerRef.current?.abort();
     preparationRef.current?.abort();
@@ -416,6 +458,7 @@ export function WorksheetReader() {
       setResult(data as Extraction);
       setUploadId(savedId);
       setPhase("results");
+      if (savedId) showUploadAddress(savedId);
       window.scrollTo({ top: 0, behavior: "instant" });
     } catch (caught) {
       if (
@@ -478,6 +521,11 @@ export function WorksheetReader() {
                 ) : undefined
               }
             />
+          </div>
+        ) : reopening ? (
+          <div className="game-waiting" role="status">
+            <LoaderCircle className="spinner" size={26} aria-hidden="true" />
+            <p>Opening your page…</p>
           </div>
         ) : (
           <>

@@ -33,6 +33,7 @@ async function uploadWork(page: Page, pageName: string) {
   await expect(page.getByRole("heading", { name: "Nice work, Alex.", exact: true })).toBeVisible();
   const uploadId = response.headers()["x-sidekick-upload-id"];
   expect(uploadId).toBeTruthy();
+  await expect(page).toHaveURL(new RegExp(`/kid/homework\\?upload=${uploadId}$`));
   return uploadId;
 }
 
@@ -116,7 +117,7 @@ test("a lesson from the page shows up by itself, plays in a locked frame, and le
 
   // Back in the app: what next. Watching again brings the lesson back from its start.
   await expect(page.getByRole("heading", { name: "Nice work! What next?", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Done for today", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Back to my page", exact: true })).toHaveAttribute("href", `/kid/homework?upload=${uploadId}`);
   await page.getByRole("button", { name: "Watch again", exact: true }).click();
   await expect(page.locator("iframe.game-frame")).toBeVisible();
   let again: Frame | undefined;
@@ -134,8 +135,61 @@ test("a lesson from the page shows up by itself, plays in a locked frame, and le
   await again!.locator('#card button.ntile[data-v="15"]').click({ timeout: 60_000 });
   await again!.getByRole("button", { name: "Keep going", exact: true }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: "Play the game", exact: true }).click();
-  await expect(page).toHaveURL(/\/kid\/games\/[0-9a-f]+$/);
+  await expect(page).toHaveURL(new RegExp(`/kid/games/[0-9a-f]+\\?upload=${uploadId}$`));
   await expect(page.locator("iframe.game-frame")).toBeVisible();
+});
+
+test("the child comes back to their page from its lesson and its game", async ({ page, context }) => {
+  test.setTimeout(150_000);
+  const family = await createFamily(context);
+  const uploadId = await uploadWork(page, "game-math-work.png");
+  const stored = await readAndStoreLesson(family.kid.id, uploadId);
+  await execute("backend/.venv/bin/python", [
+    "tests/e2e/game_play_fixture.py",
+    process.env.SIDEKICK_E2E_DATABASE_URL!,
+    family.kid.id,
+    uploadId,
+    "approved",
+  ]);
+  const myPage = new RegExp(`/kid/homework\\?upload=${uploadId}$`);
+  const lessonCard = page.getByRole("region", { name: "A short lesson from your page", exact: true });
+  const gameCard = page.getByRole("region", { name: "A game for this skill", exact: true });
+  await expect(lessonCard).toBeVisible({ timeout: 30_000 });
+
+  // Into the lesson and back: the page is there again, with what was read and both cards.
+  await lessonCard.getByRole("link", { name: "Watch", exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`/kid/lessons/${stored.id}$`));
+  await expect(page.locator("iframe.game-frame")).toBeVisible();
+  await page.getByRole("link", { name: "Back", exact: true }).click();
+  await expect(page).toHaveURL(myPage);
+  await expect(page.getByRole("heading", { name: "Nice work, Alex.", exact: true })).toBeVisible();
+  await expect(lessonCard).toBeVisible();
+  await expect(gameCard).toBeVisible({ timeout: 20_000 });
+
+  // The browser's own back button works too, and so does opening the page again from its address.
+  await lessonCard.getByRole("link", { name: "Watch", exact: true }).click();
+  await expect(page.locator("iframe.game-frame")).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(myPage);
+  await expect(page.getByRole("heading", { name: "Nice work, Alex.", exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Nice work, Alex.", exact: true })).toBeVisible();
+  await expect(lessonCard).toBeVisible();
+
+  // Into the game and back.
+  await gameCard.getByRole("button", { name: /^(Play|Keep playing)$/ }).click();
+  await expect(page).toHaveURL(new RegExp(`/kid/games/[0-9a-f]+\\?upload=${uploadId}$`));
+  await expect(page.locator("iframe.game-frame")).toBeVisible();
+  await page.getByRole("link", { name: "Back", exact: true }).click();
+  await expect(page).toHaveURL(myPage);
+  await expect(page.getByRole("heading", { name: "Nice work, Alex.", exact: true })).toBeVisible();
+  await expect(gameCard).toBeVisible({ timeout: 20_000 });
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-back-to-my-page.png", fullPage: true });
+
+  // Upload another clears the address, and an upload that is not this child's opens the plain upload screen.
+  await page.goto("/kid/homework?upload=not-an-upload");
+  await expect(page.getByRole("heading", { name: "Upload any of your work", exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/kid\/homework$/);
 });
 
 test("a lesson cannot be opened by another child or without a child session", async ({ page, context }) => {

@@ -112,7 +112,7 @@ export function KidHome() {
   );
 }
 
-function HomeworkContent() {
+function HomeworkContent({ uploadId }: { uploadId?: string }) {
   const { session, toPicker } = useAccountSession();
   return (
     <>
@@ -129,14 +129,14 @@ function HomeworkContent() {
           Switch profile
         </button>
       </nav>
-      <WorksheetReader key={session!.activeKidProfileId} />
+      <WorksheetReader key={session!.activeKidProfileId} initialUploadId={uploadId} />
     </>
   );
 }
-export function KidHomework() {
+export function KidHomework({ uploadId }: { uploadId?: string }) {
   return (
     <RequireMode mode="kid">
-      <HomeworkContent />
+      <HomeworkContent uploadId={uploadId} />
     </RequireMode>
   );
 }

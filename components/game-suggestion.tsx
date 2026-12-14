@@ -4,6 +4,7 @@ import { ArrowRight, LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
+import { gamePage } from "@/lib/kid-links";
 import type { GameRun, GameSuggestionData } from "@/lib/game-types";
 import { useAccountSession } from "./account-session";
 import { FormError } from "./account-ui";
@@ -90,7 +91,7 @@ function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps)
     const signal = controller.current?.signal;
     if (!signal || signal.aborted || busy || !suggestion) return;
     if (suggestion.runId) {
-      router.push(`/kid/games/${encodeURIComponent(suggestion.runId)}`);
+      router.push(gamePage(suggestion.runId, uploadId));
       return;
     }
     setBusy(true);
@@ -102,7 +103,7 @@ function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps)
         body: { uploadId, idempotencyKey: startKey.current },
         signal,
       });
-      if (!signal.aborted) router.push(`/kid/games/${encodeURIComponent(run.id)}`);
+      if (!signal.aborted) router.push(gamePage(run.id, uploadId));
     } catch (caught) {
       if (!signal.aborted) setError(errorMessage(caught));
     } finally {

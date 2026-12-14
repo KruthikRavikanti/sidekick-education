@@ -1,6 +1,12 @@
 import { KidHomework } from "@/components/kid-pages";
 import { requireAccount } from "@/lib/server-account";
-export default async function HomeworkPage() {
+export default async function HomeworkPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
   await requireAccount("kid");
-  return <KidHomework />;
+  const { upload } = await searchParams;
+  // ?upload= opens the page for one upload again: what was read, its lesson and its game.
+  return <KidHomework uploadId={typeof upload === "string" ? upload : undefined} />;
 }
