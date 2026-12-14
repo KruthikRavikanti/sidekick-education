@@ -23,7 +23,7 @@ from pathlib import Path
 from backend.games.robot import RobotUnavailable
 
 from . import findings as page, newpiece
-from .config import MAX_ENTRY_ROUNDS, MAX_REPAIRS, MAX_REWRITES
+from .config import FRESH_STARTS, MAX_ENTRY_ROUNDS, MAX_FIXES, MAX_REPAIRS, MAX_REWRITES
 from .engine import checks, intake
 from .engine.kit import catalog
 from .frame import kit_bundle
@@ -99,11 +99,14 @@ def _keep(result, lesson, bundle, report, verdict):
 
 
 async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, lesson_id=None,
-                       max_repairs=MAX_REPAIRS, max_rewrites=MAX_REWRITES, new_pieces=False):
+                       max_repairs=MAX_REPAIRS, max_rewrites=MAX_REWRITES, max_fixes=MAX_FIXES, fresh_starts=FRESH_STARTS, new_pieces=False):
     """Build one lesson from page findings (backend/lessons/findings.py). Returns a LessonResult.
 
     `adapter` is the model (key, write, repair, review, piece), `voice` records and listens back, `robot` plays the page.
     `new_pieces` lets a kit request be answered with a new piece built on the spot; off, a kit request ends the build.
+    A script gets `max_repairs` rewrites for the checks and the robot, `max_fixes` for the second reader's must-fix notes
+    and `max_rewrites` for its polish notes. When one of those runs out, the writer starts once more from a blank page
+    (`fresh_starts`), told what went off the first time, before the page goes without a lesson.
     All three can be stand-ins, which is how the tests run this without a model, a browser or sound.
     """
     result = LessonResult(voice=getattr(voice, 'name', ''))
@@ -144,7 +147,7 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
         return answer
 
     script = await ask(lambda kit: adapter.write(brief, kit))
-    repairs = rewrites = 0
+    repairs = rewrites = fixes = fresh = 0
     piece_tried = False   # at most one new piece per lesson
     # A lesson the second reader found true, right and kind, kept while one rewrite polishes it. If that rewrite
     # comes back worse in any way, this one is the lesson.
@@ -191,7 +194,7 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
                     if must:
                         # Untrue, a wrong answer key, or discouraging: this never reaches a child.
                         stage, problems = 'review', ['must fix: ' + item for item in must]
-                    elif polish and good_enough is None and rewrites < max_rewrites:
+                    elif polish and good_enough is None and rewrites + fixes < max_rewrites:   # polish gets a rewrite only while none has been spent
                         stage, problems = 'polish', ['polish: ' + item for item in polish]
                         good_enough = (lesson, bundle, report, verdict)
                     else:
@@ -205,11 +208,20 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
             # The polishing rewrite went worse somewhere. The lesson from before it goes out instead.
             _keep(result, *good_enough)
             break
-        rewriting = stage in {'review', 'polish'}
-        if (rewrites if rewriting else repairs) >= (max_rewrites if rewriting else max_repairs):
-            return result
-        rewrites += rewriting
-        repairs += not rewriting
+        used, most = {'review': (fixes, max_fixes), 'polish': (rewrites, max_rewrites)}.get(stage, (repairs, max_repairs))
+        if used >= most:
+            if fresh >= fresh_starts:
+                return result
+            # Rewriting the same script has run its course. Start again from a blank page, told what went off.
+            fresh += 1
+            repairs = fixes = 0
+            result.history.append({'stage': 'fresh', 'problems': []})
+            again = {**brief, 'last_try_problems': [str(item)[:300] for item in problems[:10]]}
+            script = await ask(lambda kit: adapter.write(again, kit))
+            continue
+        fixes += stage == 'review'
+        rewrites += stage == 'polish'
+        repairs += stage not in {'review', 'polish'}
         previous = script
         script = await ask(lambda kit: adapter.repair(brief, kit, previous, problems, stage))
 

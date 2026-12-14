@@ -406,7 +406,7 @@ function applyRight(t) {
 function ask(t, tk) {
   if (tk !== S.token) return Promise.reject(CANCEL);
   return new Promise((res, rej) => {
-    S.turn = t; S.prompt = S.last; S.touched = false; t._tries = 0; t._typed = '';
+    S.turn = t; S.turnN = (S.turnN || 0) + 1; S.prompt = S.last; S.touched = false; t._tries = 0; t._typed = '';
     S.resolve = (v) => { S.turn = null; S.resolve = S.reject = null; cardHide(); res(v); };
     S.reject = rej; cardShow(t);
     if (!FAST) setTimeout(() => { if (tk === S.token && S.turn === t && !S.touched && !S.clip && S.playing) sayExtra('idle'); }, 11000);
@@ -568,7 +568,7 @@ document.querySelectorAll('[data-home]').forEach((b) => b.addEventListener('clic
 
 /* ---------- the robot's door (used by the pipeline's check, not by kids) ---------- */
 window.__bot = {
-  info() { const t = S.turn; return { started: S.started, ended: S.ended, part: S.beat, turn: t ? { type: t.type, must: !!t.must, tries: t._tries || 0 } : null, errors: window.__errors.slice(), pieces: Object.keys(INST) }; },
+  info() { const t = S.turn; return { started: S.started, ended: S.ended, part: S.beat, turn: t ? { type: t.type, must: !!t.must, tries: t._tries || 0, n: S.turnN } : null, errors: window.__errors.slice(), pieces: Object.keys(INST) }; },
   right() { const t = S.turn; if (!t) return; if (t.type === 'match') { applyRight(t); layout(); sfx.chime(); return done(true); } if (t.type === 'adjust') { applyRight(t); layout(); return checkAdjust(); } if (t.type === 'choose') return choose(t.right !== undefined ? t.right : t.options[0].id); if (t.type === 'number' || t.type === 'word') return submitNumber(t.right); if (t.type === 'pick') { t._on = {}; t.right.forEach((k) => { t._on[k] = true; }); return checkPick(); } if (t.type === 'order') return submitOrder(t.right.slice()); if (t.type === 'sort') { let n = 0; while (S.turn === t && INST[t.on].s.pool.length && n++ < 50) { const c = INST[t.on].s.pool[0]; submitSort(c, t.right[c]); } return; } if (t.type === 'tap') { applyRight(t); if (t.count) return done(true); return checkTap(); } },
   wrong() { const t = S.turn; if (!t) return; if (t.type === 'match') { const l = Object.keys(t.right)[0], n = INST[t.on].s.R.length; return matchTry(l, (+t.right[l] + 1) % n); } if (t.type === 'adjust') { const i = INST[t.on]; i.P.knobs(i.s)[0].f(); if (String(i.P.value(i.s)) === String(t.right)) i.P.knobs(i.s)[0].f(); drawInst(i); layout(); return checkAdjust(); } if (t.type === 'choose') { const o = t.options.filter((v) => v.id !== t.right)[0]; return o && choose(t.slip || o.id); } if (t.type === 'number') return submitNumber(t.slip !== undefined ? t.slip : Number(t.right) + 1); if (t.type === 'word') return submitNumber(t.tiles.filter((v) => String(v) !== String(t.right))[0]); if (t.type === 'pick') { t._on = {}; const o = t.options.filter((v) => t.right.map(String).indexOf(String(v.id)) < 0)[0]; t._on[o ? o.id : t.right[0]] = true; return checkPick(); } if (t.type === 'order') return submitOrder(t.right.slice().reverse()); if (t.type === 'sort') { const c = INST[t.on].s.pool[0]; return submitSort(c, (t.right[c] + 1) % INST[t.on].s.bins.length); } if (t.type === 'tap' && !t.count) { const i = INST[t.on], g = grpOf(t, i), want = rightSet(t, i) || []; const total = i.pi.querySelectorAll('[data-tap^="' + g + ':"]').length; for (let k = 0; k < total; k++) if (want.indexOf(k) < 0) { i.P.tap(i.s, g, k); break; } drawInst(i); layout(); return checkTap(); } },
   /* The smallest words on any piece, in real pixels on this screen. */
