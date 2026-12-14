@@ -22,6 +22,14 @@ What a good lesson does
 - One trick, short enough to remember, true in general and not only for this problem.
 - About two minutes: 6 parts, 3 kid turns, 14 to 22 spoken lines.
 
+When the brief has "mode": "got_it"
+The child got this problem right on their page, and nothing on the page was missed. There is no slip of theirs to fix. The lesson takes their problem one step further instead, and everything above still holds except where this says otherwise:
+- It opens on their problem with their right answer and says so in one short line. Show the page with slip "fixed" from the start: their answer is already right, so it is never shown as a miss.
+- The first kid turn has the child show a key step of how it works, before anything is explained.
+- The picture shows why the answer is right, and the trick names the idea so it works on any problem like this one. "slip.typical_for_skill" is what other children often get wrong here: the lesson may show it as a trap to watch for, never as something this child did.
+- The last part gives the child a new problem of the same kind, one step harder (bigger numbers or one more step), and the child finishes it. Its number sentences go in "facts" like every other, and its turns have a "proof".
+- The title says what the child gets to do ("Number 3, one step further"), never that something went wrong.
+
 Shape of the script
 
     {"id": "", "tag": "MATH · TOPIC", "title": "Number 3, together", "sub": "About 2 minutes. Turn your sound on.",

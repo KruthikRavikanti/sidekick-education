@@ -285,12 +285,26 @@ def brief(F):
     if blank: notes.append(f"{len(blank)} item(s) not attempted, so not counted as misses: {', '.join(str(i.get('n')) for i in blank)}")
     if unjudged: notes.append(f"{len(unjudged)} written answer(s) that code cannot compare and the page does not mark, set aside: {', '.join(str(i.get('n')) for i in unjudged)}")
     if held: notes.append(f"{len(held)} item(s) held back because their marking was not sure: {', '.join(str(i.get('n')) for i in held)}")
-    if not wrong: return {'target': None, 'notes': notes + ['nothing to teach: no answer that could be checked is a sure miss'], 'kit_md': None}
-    by_skill, by_parent = {}, {}
     parent = lambda sid: sid.rsplit('-', 1)[0]   # 5.NF.B.3-1 and 5.NF.B.3-2 are two steps of one skill, so a miss on each counts as two misses on that skill
-    for it in wrong: by_skill.setdefault(it['subskill_id'], []).append(it); by_parent.setdefault(parent(it['subskill_id']), []).append(it)
-    def score(it): return (3 if it['slips'] else 0) + len(by_parent[parent(it['subskill_id'])]) + (1 if it.get('confidence') == 'clear' else 0) + (1 if it['key'].startswith('worked') else 0)
-    wrong.sort(key=score, reverse=True); t = wrong[0]; row = t['row']
+    got_it = not wrong and F.get('mode') == 'got_it'
+    if got_it:
+        # Nothing on the page was missed: take one of the problems the child got right one step further. Only a right answer
+        # the page marked right and code re-worked to the same answer (findings.apply_key) is started from.
+        ok = [it for it in right if it.get('mode') == 'got_it' and it.get('key', '').startswith('worked') and rows.get(it.get('subskill_id') or '')]
+        if not ok: return {'target': None, 'notes': notes + ['nothing to teach: no miss, and no right answer that code re-worked to start from'], 'kit_md': None}
+        for it in ok: it['row'], it['slips'] = rows[it['subskill_id']], []
+        same_parent = {}
+        for it in right: same_parent[parent(it.get('subskill_id') or '')] = same_parent.get(parent(it.get('subskill_id') or ''), 0) + 1
+        steps = lambda it: len(re.findall(r'[+\-×x*÷/]', re.split('[=≈]', it.get('check') or '')[0]))   # more steps is more to take further
+        def score(it): return min(steps(it), 3) + same_parent.get(parent(it['subskill_id']), 0) + (1 if it.get('confidence') == 'clear' else 0) + (2 if it['key'] == 'worked again by code' else 0)
+        ok.sort(key=score, reverse=True); t = ok[0]; row = t['row']; wrong = []
+        by_skill, by_parent = {t['subskill_id']: []}, {parent(t['subskill_id']): [t]}
+    else:
+        if not wrong: return {'target': None, 'notes': notes + ['nothing to teach: no answer that could be checked is a sure miss'], 'kit_md': None}
+        by_skill, by_parent = {}, {}
+        for it in wrong: by_skill.setdefault(it['subskill_id'], []).append(it); by_parent.setdefault(parent(it['subskill_id']), []).append(it)
+        def score(it): return (3 if it['slips'] else 0) + len(by_parent[parent(it['subskill_id'])]) + (1 if it.get('confidence') == 'clear' else 0) + (1 if it['key'].startswith('worked') else 0)
+        wrong.sort(key=score, reverse=True); t = wrong[0]; row = t['row']
     ready, planned = coverage.suggest(row)
     prev = rows.get(row.get('builds_on_subskill') or '')
     lesson_id = F.get('lesson_id') or re.sub(r'[^a-z0-9]+', '-', f"{F['kid'].get('name') or 'lesson'}-{t.get('n', 'x')}-{row['subskill_id']}".lower()).strip('-')
@@ -304,11 +318,17 @@ def brief(F):
         'related_misses': [{'n': it.get('n'), 'problem': it['problem'], 'kid_answer': it['kid_answer'], 'subskill_id': it['subskill_id'], 'subskill': it['row'].get('subskill'), 'what_the_page_shows': it.get('slip', '')} for it in by_parent[parent(t['subskill_id'])] if it is not t],
         'not_attempted': [{'n': it.get('n'), 'problem': it['problem']} for it in blank],
         'set_aside': [{'n': it.get('n'), 'problem': it['problem'], 'kid_answer': it['kid_answer'], 'answer': it['answer']} for it in unjudged],
-        'got_right': [{'n': it.get('n'), 'problem': it['problem'], 'subskill_id': it.get('subskill_id')} for it in right],   # what the child can already do: the lesson can lean on it
+        'got_right': [{'n': it.get('n'), 'problem': it['problem'], 'subskill_id': it.get('subskill_id')} for it in right if it is not t],   # what the child can already do: the lesson can lean on it
         'pieces': {'suggested': {p: PIECES[p]['what'] for p in ready}, 'would_help_but_not_built': planned},
         'also_missed': [{'n': it.get('n'), 'problem': it['problem'], 'kid_answer': it['kid_answer'], 'answer': it['answer'], 'subskill_id': it['subskill_id'], 'what_the_page_shows': it.get('slip', ''), 'score': score(it)} for it in wrong[1:]],
         'notes': notes,
     }
+    if got_it:
+        # The child got this one right: there is no slip of theirs to fix. What other children often get wrong here is kept
+        # so the lesson can show it as a trap to watch for, never as something this child did.
+        out['mode'] = 'got_it'
+        out['slip'] = {'confirmed_by_code': [], 'reader_says': '', 'typical_for_skill': row.get('common_misconception', '')}
+        out['same_skill_misses'] = 0
     return {'target': out, 'notes': notes, 'kit_md': catalog.kit_md(['write'] + list(ready))}   # the kit slice: these pieces in full, the rest one line each
 
 def skill_list(grades, subject='Math'):
