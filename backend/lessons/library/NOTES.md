@@ -384,3 +384,11 @@
 - Six lessons: 5/4 × 20 is more than 20 (tape bars: 4 parts, then 5 parts); 1/2 × 8 < 8 and 4/4 × 9 = 9; 2 1/2 = 5/2 then half of it; 2/3 of 3/4 on fracarea (shade 3/4 first, so a = 3/4); 1/3 ÷ 4 = 1/12; 4 ÷ 1/5 = 20 with fracdivide.
 - To show a piece being cut up, keep the original bar and `add` a copy underneath, then split the copy. The cut-up part then lines up under what it came from.
 - tape `add` with segs of one color draws the scaled amount under the original, so a longer or shorter bar shows more or less without numbers.
+
+## Grade 5 math 8: division stories, grouping symbols, two patterns (5.NF.B.7-3 to 5.OA.B.3-3). Grade 5 math complete.
+
+- Eight lessons: 3 ÷ 1/4 bags of nuts and 1/2 gallon shared by 4; (4 + 6) × 3; 2 × [5 + (9 − 3)]; twice the sum of 8 and 7; 3 × (1,846 + 250) read without working it; patterns add 3 and add 6 in a table; pairs (A, B) on a graph; B is twice A.
+- `simplify` now groups with [ ] and { } as well as ( ), innermost first, and refuses a mismatched pair. Tests added. No older lesson used the simplify piece.
+- `coordgrid` takes `ystep`, so y can count by 2 while x counts by 1 (B = 2A fits a square grid instead of a tall thin one). Taps and ovals use it too. Tests added.
+- Don't light the next step (`simplify` hint) while the speech is still on the current one; the new row already shows the result in yellow.
+- A contrast the speech mentions ("without the parentheses it would be 22") goes on the board as a true equation (4 + 6 × 3 = 22). A left-to-right slip that isn't a true equation is not written; say a plain reminder instead.

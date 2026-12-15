@@ -1,0 +1,339 @@
+{
+ "id": "g5-oaa1-1",
+ "tag": "EXPRESSIONS · PARENTHESES",
+ "title": "Inside the brackets first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.OA.A.1-1",
+  "name": "Use parentheses, brackets, and braces",
+  "slip": "Ignores grouping symbols"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "(4 + 6) × 3",
+  "problem": "(4 + 6) x 3 = ? 20 - (8 + 5) = ?",
+  "kid_answer": "",
+  "answer": "30; 7",
+  "open": true
+ },
+ "facts": [
+  "4 + 6 = 10",
+  "10 × 3 = 30",
+  "8 + 5 = 13",
+  "20 - 13 = 7",
+  "6 × 3 = 18",
+  "4 + 18 = 22",
+  "20 - 8 = 12",
+  "12 + 5 = 17"
+ ],
+ "trick": "Parentheses say: do me first. Work out what's inside, then use that answer in the rest.",
+ "end": "Inside first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an expression.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "simplify",
+         "at": "full",
+         "expr": "( 4 + 6 ) × 3"
+        }
+       ]
+      },
+      "Where do you start? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which do you work out first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First",
+      "options": [
+       {
+        "id": "in",
+        "t": "4 + 6",
+        "hear": "4 + 6"
+       },
+       {
+        "id": "out",
+        "t": "6 × 3",
+        "hear": "6 × 3"
+       }
+      ],
+      "right": "in",
+      "hint": "Look at the parentheses.",
+      "reply": {
+       "out": [
+        "Lots of kids skip past the parentheses.",
+        "The parentheses hug 4 + 6. That part goes first."
+       ],
+       "in": "Yes! Inside first."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The parentheses go first: 4 plus 6 is 10.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then 10 times 3 is 30.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Without the parentheses, it would be 22. The parentheses change the answer.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "(4 + 6) × 3 = 30",
+          "4 + 6 × 3 = 22"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "simplify",
+       "at": "full",
+       "expr": "20 − ( 8 + 5 )"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 20 minus the sum of 8 and 5?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "20 − (8 + 5)",
+      "right": 7,
+      "proof": "20 - 13 = 7",
+      "tiles": [
+       7,
+       17,
+       33
+      ],
+      "slip": 17,
+      "then": [
+       {
+        "op": "all",
+        "id": "s2"
+       }
+      ],
+      "hint": "8 + 5 goes first.",
+      "not_yet": "Not quite yet. 17 skips the parentheses. 8 + 5 = 13 first, then 20 − 13 = 7.",
+      "after": "7!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Parentheses say: do me first. Work out what's inside, then use that answer in the rest!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "simplify",
+       "at": "full",
+       "expr": "( 4 + 6 ) × 3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is (4 + 6) × 3?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "(4 + 6) × 3",
+      "right": 30,
+      "proof": "10 × 3 = 30",
+      "tiles": [
+       30,
+       22,
+       13
+      ],
+      "slip": 22,
+      "then": [
+       {
+        "op": "all",
+        "id": "s3"
+       }
+      ],
+      "hint": "4 + 6 goes first.",
+      "not_yet": "Not quite yet. 22 does 6 × 3 first. Inside first: 10 × 3 = 30.",
+      "after": [
+       {
+        "t": "Inside first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Inside first."
+    }
+   ]
+  }
+ ]
+}

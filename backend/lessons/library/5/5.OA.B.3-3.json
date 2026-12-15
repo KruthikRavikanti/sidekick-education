@@ -1,0 +1,418 @@
+{
+ "id": "g5-oab3-3",
+ "tag": "PATTERNS · HOW THEY'RE RELATED",
+ "title": "Compare across the row",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.OA.B.3-3",
+  "name": "Describe how the terms are related",
+  "slip": "Notices only one pattern"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A and B side by side",
+  "problem": "How do the terms of B (add 6) compare to the terms of A (add 3)? A adds 2 and B adds 8. How are the terms related?",
+  "kid_answer": "",
+  "answer": "Each B term is twice the A term; B terms are 4 times the A terms",
+  "open": true
+ },
+ "facts": [
+  "3 × 2 = 6",
+  "6 × 2 = 12",
+  "9 × 2 = 18",
+  "2 × 4 = 8",
+  "4 × 4 = 16",
+  "6 × 4 = 24",
+  "8 ÷ 2 = 4",
+  "6 ÷ 3 = 2"
+ ],
+ "trick": "Look across each row, not just down. Ask: what do I do to A to get B? If it works for every row, that's how they're related.",
+ "end": "Look across the row!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two patterns side by side.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "A: add 3",
+          "B: add 6"
+         ],
+         "rows": [
+          [
+           "0",
+           "0"
+          ],
+          [
+           "3",
+           "6"
+          ],
+          [
+           "6",
+           "12"
+          ],
+          [
+           "9",
+           "18"
+          ]
+         ]
+        }
+       ]
+      },
+      "How are A and B connected? Let's look together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you compare down each column, or across each row?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Compare",
+      "options": [
+       {
+        "id": "across",
+        "t": "across each row",
+        "hear": "across each row"
+       },
+       {
+        "id": "down",
+        "t": "down a column",
+        "hear": "down a column"
+       }
+      ],
+      "right": "across",
+      "hint": "The rule links A to B.",
+      "reply": {
+       "down": [
+        "Lots of kids look at just one pattern.",
+        "Down a column shows one rule. Across a row shows how A and B connect."
+       ],
+       "across": "Yes! Across the row."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Row by row: 3 and 6, 6 and 12, 9 and 18.",
+       "do": []
+      },
+      {
+       "t": "Each B is A times 2.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3 × 2 = 6",
+          "6 × 2 = 12",
+          "9 × 2 = 18"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "B's rule adds twice as much, so every B term is twice its A term."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "A: add 2",
+        "B: add 8"
+       ],
+       "rows": [
+        [
+         "0",
+         "0"
+        ],
+        [
+         "2",
+         "8"
+        ],
+        [
+         "4",
+         "16"
+        ],
+        [
+         "6",
+         "24"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A adds 2 and B adds 8. Each B term is how many times its A term?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "B is ? times A",
+      "right": 4,
+      "proof": "8 ÷ 2 = 4",
+      "tiles": [
+       4,
+       6,
+       2
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "t2"
+       },
+       {
+        "op": "put",
+        "id": "w2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "2 × 4 = 8",
+         "4 × 4 = 16",
+         "6 × 4 = 24"
+        ],
+        "size": "big"
+       }
+      ],
+      "hint": "What times 2 is 8?",
+      "not_yet": "Not quite yet. 6 is the difference in one row. Across each row, B is A times 4: 2 × 4 = 8.",
+      "after": "4 times!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look across each row, not just down. Ask: what do I do to A to get B? If it works for every row, that's how they're related!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "A: add 3",
+        "B: add 6"
+       ],
+       "rows": [
+        [
+         "0",
+         "0"
+        ],
+        [
+         "3",
+         "6"
+        ],
+        [
+         "6",
+         "12"
+        ],
+        [
+         "9",
+         "18"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How are the terms of B related to the terms of A?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "B (add 6) and A (add 3)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B is twice A",
+        "hear": "B is twice A"
+       },
+       {
+        "id": "no",
+        "t": "B is 3 more than A",
+        "hear": "B is 3 more than A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look across each row.",
+      "not_yet": "Not quite yet. 9 and 18 differ by 9, not 3. Every B is A times 2.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "t3"
+       },
+       {
+        "op": "put",
+        "id": "w3",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "3 × 2 = 6",
+         "6 × 2 = 12",
+         "9 × 2 = 18"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Look across the row!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look across the row."
+    }
+   ]
+  }
+ ]
+}

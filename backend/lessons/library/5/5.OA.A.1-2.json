@@ -1,0 +1,334 @@
+{
+ "id": "g5-oaa1-2",
+ "tag": "EXPRESSIONS · BRACKETS INSIDE BRACKETS",
+ "title": "Innermost first, then work out",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.OA.A.1-2",
+  "name": "Evaluate expressions with grouping symbols",
+  "slip": "Works left to right regardless of grouping"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "2 × [5 + (9 − 3)]",
+  "problem": "2 x [5 + (9 - 3)] = ? 36 ÷ (4 + 2) + 5 = ?",
+  "kid_answer": "",
+  "answer": "22; 11",
+  "open": true
+ },
+ "facts": [
+  "9 - 3 = 6",
+  "5 + 6 = 11",
+  "2 × 11 = 22",
+  "4 + 2 = 6",
+  "36 ÷ 6 = 6",
+  "6 + 5 = 11",
+  "2 × 5 = 10",
+  "10 + 9 = 19",
+  "19 - 3 = 16",
+  "36 ÷ 4 = 9",
+  "9 + 2 = 11",
+  "11 + 5 = 16"
+ ],
+ "trick": "Find the innermost group and do it first. Then work outward, one group at a time. After the groups, multiply and divide, then add and subtract.",
+ "end": "Innermost first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an expression.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "simplify",
+         "at": "full",
+         "expr": "2 × [ 5 + ( 9 − 3 ) ]"
+        }
+       ]
+      },
+      "Where do you start? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where do you start?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Start with",
+      "options": [
+       {
+        "id": "in",
+        "t": "9 − 3",
+        "hear": "9 − 3"
+       },
+       {
+        "id": "left",
+        "t": "2 × 5",
+        "hear": "2 × 5"
+       }
+      ],
+      "right": "in",
+      "hint": "Find the group inside the other group.",
+      "reply": {
+       "left": [
+        "Lots of kids just go left to right.",
+        "The parentheses sit inside the brackets. Start in the middle: 9 − 3."
+       ],
+       "in": "Yes! The innermost group."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Innermost first: 9 minus 3 is 6.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then the brackets: 5 plus 6 is 11.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Last, 2 times 11 is 22.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      "Innermost group first, every time."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "simplify",
+       "at": "full",
+       "expr": "36 ÷ ( 4 + 2 ) + 5"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 36 divided by the sum of 4 and 2, plus 5?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "36 ÷ (4 + 2) + 5",
+      "right": 11,
+      "proof": "6 + 5 = 11",
+      "tiles": [
+       11,
+       16,
+       6
+      ],
+      "slip": 16,
+      "then": [
+       {
+        "op": "all",
+        "id": "s2"
+       }
+      ],
+      "hint": "4 + 2 goes first.",
+      "not_yet": "Not quite yet. 16 goes left to right. 4 + 2 = 6, then 36 ÷ 6 = 6, then 6 + 5 = 11.",
+      "after": "11!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the innermost group and do it first. Then work outward, one group at a time. After the groups, multiply and divide, then add and subtract!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "simplify",
+       "at": "full",
+       "expr": "2 × [ 5 + ( 9 − 3 ) ]"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 2 × [5 + (9 − 3)]?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "2 × [5 + (9 − 3)]",
+      "right": 22,
+      "proof": "2 × 11 = 22",
+      "tiles": [
+       22,
+       16,
+       20
+      ],
+      "slip": 16,
+      "then": [
+       {
+        "op": "all",
+        "id": "s3"
+       }
+      ],
+      "hint": "9 − 3 goes first.",
+      "not_yet": "Not quite yet. 16 goes left to right. 9 − 3 = 6, then 5 + 6 = 11, then 2 × 11 = 22.",
+      "after": [
+       {
+        "t": "Innermost first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Innermost first."
+    }
+   ]
+  }
+ ]
+}

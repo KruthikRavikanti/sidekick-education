@@ -1,0 +1,418 @@
+{
+ "id": "g5-oaa2-2",
+ "tag": "EXPRESSIONS · READ IT, DON'T WORK IT",
+ "title": "See the group as one amount",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.OA.A.2-2",
+  "name": "Interpret an expression without evaluating it",
+  "slip": "Must compute to compare"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3 × (1,846 + 250)",
+  "problem": "Without solving: how does 3 x (1,846 + 250) compare to 1,846 + 250? Is (56 + 12) ÷ 4 more or less than 56 + 12?",
+  "kid_answer": "",
+  "answer": "It is 3 times as large; less, one fourth as much",
+  "open": true
+ },
+ "facts": [
+  "1,846 + 250 = 2,096",
+  "3 × 2,096 = 6,288",
+  "56 + 12 = 68",
+  "68 ÷ 4 = 17"
+ ],
+ "trick": "Treat the group in parentheses as one amount. Times 3 makes it 3 times as much. Divided by 4 makes it a fourth as much.",
+ "end": "The group is one amount!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two expressions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3 × (1,846 + 250)",
+          "1,846 + 250"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do these compare? Let's see without working them out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do you need to work out 1,846 plus 250 to compare these?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Work it out?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Both have the same group.",
+      "reply": {
+       "yes": [
+        "Lots of kids think they have to compute.",
+        "Both have the same group. Just look at what happens to it."
+       ],
+       "no": "Right! Just read it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Call the group one amount.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "group",
+           "segs": [
+            {
+             "w": 1,
+             "t": "1,846 + 250"
+            }
+           ],
+           "total": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "3 times the group is 3 of those amounts.",
+       "do": [
+        {
+         "op": "add",
+         "id": "t",
+         "label": "3 × group",
+         "segs": [
+          {
+           "w": 1,
+           "t": "",
+           "color": "sun"
+          },
+          {
+           "w": 1,
+           "t": "",
+           "color": "sun"
+          },
+          {
+           "w": 1,
+           "t": "",
+           "color": "sun"
+          }
+         ],
+         "total": "3 times as large",
+         "when": 0.5
+        }
+       ]
+      },
+      "So it's 3 times as large. No adding needed."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "group",
+         "segs": [
+          {
+           "w": 4,
+           "t": "56 + 12"
+          }
+         ],
+         "total": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 56 plus 12, divided by 4, more or less than 56 plus 12?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(56 + 12) ÷ 4 is",
+      "must": true,
+      "options": [
+       {
+        "id": "less",
+        "t": "less: a fourth as much",
+        "hear": "less: a fourth as much"
+       },
+       {
+        "id": "more",
+        "t": "more",
+        "hear": "more"
+       }
+      ],
+      "right": "less",
+      "hint": "Dividing by 4 makes it smaller.",
+      "not_yet": "Not quite yet. Dividing the group by 4 gives a fourth of it. That's less.",
+      "then": [
+       {
+        "op": "add",
+        "id": "t2",
+        "label": "÷ 4",
+        "segs": [
+         {
+          "w": 1,
+          "t": "",
+          "color": "sun"
+         }
+        ],
+        "total": "a fourth"
+       }
+      ],
+      "after": "Less! A fourth as much."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Treat the group in parentheses as one amount. Times 3 makes it 3 times as much. Divided by 4 makes it a fourth as much!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "group",
+         "segs": [
+          {
+           "w": 1,
+           "t": "1,846 + 250"
+          }
+         ],
+         "total": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does 3 × (1,846 + 250) compare to 1,846 + 250?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 × (1,846 + 250) is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3 times as large",
+        "hear": "3 times as large"
+       },
+       {
+        "id": "no",
+        "t": "250 more",
+        "hear": "250 more"
+       }
+      ],
+      "right": "ok",
+      "hint": "What happens to the group?",
+      "not_yet": "Not quite yet. The whole group is multiplied by 3, so it's 3 times as large.",
+      "then": [
+       {
+        "op": "add",
+        "id": "t3",
+        "label": "3 × group",
+        "segs": [
+         {
+          "w": 1,
+          "t": "",
+          "color": "sun"
+         },
+         {
+          "w": 1,
+          "t": "",
+          "color": "sun"
+         },
+         {
+          "w": 1,
+          "t": "",
+          "color": "sun"
+         }
+        ],
+        "total": "3 times"
+       }
+      ],
+      "after": [
+       {
+        "t": "The group is one amount!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The group is one amount."
+    }
+   ]
+  }
+ ]
+}

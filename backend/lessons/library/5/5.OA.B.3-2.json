@@ -1,0 +1,504 @@
+{
+ "id": "g5-oab3-2",
+ "tag": "PATTERNS · PAIRS ON A GRAPH",
+ "title": "Same step, same pair",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.OA.B.3-2",
+  "name": "Form ordered pairs from corresponding terms and graph them",
+  "slip": "Mismatches terms"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pairs from patterns",
+  "problem": "Using patterns A (add 3) and B (add 6), write the first three ordered pairs (A, B). Graph those three points.",
+  "kid_answer": "",
+  "answer": "(0, 0), (3, 6), (6, 12); points on a straight line through the origin",
+  "open": true
+ },
+ "facts": [
+  "0 + 3 = 3",
+  "3 + 3 = 6",
+  "0 + 6 = 6",
+  "6 + 6 = 12"
+ ],
+ "trick": "A pair takes the terms from the same step: first with first, second with second. A goes first, B second. Then plot (A, B).",
+ "end": "Same step, same pair!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two patterns.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "Step",
+          "A: add 3",
+          "B: add 6"
+         ],
+         "rows": [
+          [
+           "1",
+           "0",
+           "0"
+          ],
+          [
+           "2",
+           "3",
+           "6"
+          ],
+          [
+           "3",
+           "6",
+           "12"
+          ]
+         ]
+        }
+       ]
+      },
+      "Let's make pairs and graph them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which pair goes with step 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Step 2 pair",
+      "options": [
+       {
+        "id": "ok",
+        "t": "(3, 6)",
+        "hear": "(3, 6)"
+       },
+       {
+        "id": "no",
+        "t": "(3, 12)",
+        "hear": "(3, 12)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read across the step 2 row.",
+      "reply": {
+       "no": [
+        "Lots of kids mix up the steps.",
+        "12 is from step 3. Step 2 has A = 3 and B = 6: (3, 6)."
+       ],
+       "ok": "Yes! Same row, same pair."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Read across each row: (0, 0), (3, 6), (6, 12).",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 9,
+         "ymin": 0,
+         "ymax": 18,
+         "big": true,
+         "step": 1,
+         "ystep": 2
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 0,
+         "y": 0,
+         "name": "a",
+         "label": "(0, 0)",
+         "when": 0.2
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 3,
+         "y": 6,
+         "name": "b",
+         "label": "(3, 6)",
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 6,
+         "y": 12,
+         "name": "c",
+         "label": "(6, 12)",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "They line up in a straight line from (0, 0).",
+       "do": [
+        {
+         "op": "line",
+         "id": "g",
+         "through": [
+          [
+           0,
+           0
+          ],
+          [
+           6,
+           12
+          ]
+         ],
+         "dashed": true,
+         "when": 0.5
+        }
+       ]
+      },
+      "Each pair uses terms from the same step."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "Step",
+        "A: add 3",
+        "B: add 6"
+       ],
+       "rows": [
+        [
+         "4",
+         "9",
+         "?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Step 4 has A = 9. Which pair goes with step 4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Step 4 pair",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(9, 18)",
+        "hear": "(9, 18)"
+       },
+       {
+        "id": "no",
+        "t": "(9, 12)",
+        "hear": "(9, 12)"
+       }
+      ],
+      "right": "ok",
+      "hint": "B adds 6 again after 12.",
+      "not_yet": "Not quite yet. B's step 4 term is 12 + 6 = 18. The pair is (9, 18).",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "t2"
+       },
+       {
+        "op": "put",
+        "id": "g2",
+        "piece": "coordgrid",
+        "at": "full",
+        "xmin": 0,
+        "xmax": 9,
+        "ymin": 0,
+        "ymax": 18,
+        "big": true,
+        "step": 1,
+        "ystep": 2
+       },
+       {
+        "op": "point",
+        "id": "g2",
+        "x": 0,
+        "y": 0,
+        "name": "a"
+       },
+       {
+        "op": "point",
+        "id": "g2",
+        "x": 3,
+        "y": 6,
+        "name": "b"
+       },
+       {
+        "op": "point",
+        "id": "g2",
+        "x": 6,
+        "y": 12,
+        "name": "c"
+       },
+       {
+        "op": "point",
+        "id": "g2",
+        "x": 9,
+        "y": 18,
+        "name": "d",
+        "label": "(9, 18)"
+       }
+      ],
+      "after": "(9, 18)! It's on the same line."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A pair takes the terms from the same step: first with first, second with second. A goes first, B second. Then plot (A, B)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "Step",
+        "A: add 3",
+        "B: add 6"
+       ],
+       "rows": [
+        [
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "2",
+         "3",
+         "6"
+        ],
+        [
+         "3",
+         "6",
+         "12"
+        ]
+       ]
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 9,
+       "ymin": 0,
+       "ymax": 18,
+       "big": true,
+       "step": 1,
+       "ystep": 2
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": 0,
+       "y": 0,
+       "name": "a"
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": 3,
+       "y": 6,
+       "name": "b"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which pair goes with step 3?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Step 3 pair",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(6, 12)",
+        "hear": "(6, 12)"
+       },
+       {
+        "id": "no",
+        "t": "(6, 6)",
+        "hear": "(6, 6)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read across the step 3 row.",
+      "not_yet": "Not quite yet. Step 3 has A = 6 and B = 12: (6, 12).",
+      "then": [
+       {
+        "op": "point",
+        "id": "g3",
+        "x": 6,
+        "y": 12,
+        "name": "c",
+        "label": "(6, 12)"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same step, same pair!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same step, same pair."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,474 @@
+{
+ "id": "g5-oab3-1",
+ "tag": "PATTERNS · TWO RULES",
+ "title": "Each pattern keeps its own rule",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.OA.B.3-1",
+  "name": "Generate two patterns from two rules",
+  "slip": "Applies one rule to both"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Add 3 and add 6",
+  "problem": "Pattern A: start at 0, add 3. Pattern B: start at 0, add 6. Write the first four terms of each. A: start at 0, add 2. B: start at 0, add 8. First four terms?",
+  "kid_answer": "",
+  "answer": "A: 0, 3, 6, 9. B: 0, 6, 12, 18; A: 0, 2, 4, 6. B: 0, 8, 16, 24",
+  "open": true
+ },
+ "facts": [
+  "0 + 3 = 3",
+  "3 + 3 = 6",
+  "6 + 3 = 9",
+  "0 + 6 = 6",
+  "6 + 6 = 12",
+  "12 + 6 = 18",
+  "0 + 8 = 8",
+  "8 + 8 = 16",
+  "16 + 8 = 24",
+  "0 + 2 = 2",
+  "2 + 2 = 4",
+  "4 + 2 = 6"
+ ],
+ "trick": "Each pattern follows its own rule. Keep them in separate columns, and check the rule at the top before each step.",
+ "end": "Its own rule!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two patterns.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "Step",
+          "A: add 3",
+          "B: add 6"
+         ],
+         "rows": [
+          [
+           "1",
+           "0",
+           "0"
+          ],
+          [
+           "2",
+           "[a1]",
+           "[b1]"
+          ],
+          [
+           "3",
+           "[a2]",
+           "[b2]"
+          ],
+          [
+           "4",
+           "[a3]",
+           "[b3]"
+          ]
+         ]
+        }
+       ]
+      },
+      "Two patterns, two rules. Let's fill them in."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Pattern B adds 6. After 0, is the next term 3 or 6?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "B after 0",
+      "options": [
+       {
+        "id": "6",
+        "t": "6",
+        "hear": "6"
+       },
+       {
+        "id": "3",
+        "t": "3",
+        "hear": "3"
+       }
+      ],
+      "right": "6",
+      "hint": "Read B's own rule.",
+      "reply": {
+       "3": [
+        "Lots of kids use one rule for both.",
+        "3 is A's rule. B adds 6: 0 + 6 = 6."
+       ],
+       "6": "Yes! B uses its own rule."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A adds 3: 0, 3, 6, 9.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "a1",
+         "value": 3,
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "a2",
+         "value": 6,
+         "when": 0.5
+        },
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "a3",
+         "value": 9,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "B adds 6: 0, 6, 12, 18.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "b1",
+         "value": 6,
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "b2",
+         "value": 12,
+         "when": 0.5
+        },
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "b3",
+         "value": 18,
+         "when": 0.7
+        }
+       ]
+      },
+      "Each column keeps its own rule."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "Step",
+        "A: add 2",
+        "B: add 8"
+       ],
+       "rows": [
+        [
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "2",
+         "2",
+         "[b1]"
+        ],
+        [
+         "3",
+         "4",
+         "[b2]"
+        ],
+        [
+         "4",
+         "6",
+         "[b3]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! B starts at 0 and adds 8. What are its first four terms?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Pattern B",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "0, 8, 16, 24",
+        "hear": "0, 8, 16, 24"
+       },
+       {
+        "id": "no",
+        "t": "0, 2, 4, 6",
+        "hear": "0, 2, 4, 6"
+       }
+      ],
+      "right": "ok",
+      "hint": "B adds 8 each time.",
+      "not_yet": "Not quite yet. 0, 2, 4, 6 is A's rule. B adds 8: 0, 8, 16, 24.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "t2",
+        "slot": "b1",
+        "value": 8
+       },
+       {
+        "op": "fill",
+        "id": "t2",
+        "slot": "b2",
+        "value": 16
+       },
+       {
+        "op": "fill",
+        "id": "t2",
+        "slot": "b3",
+        "value": 24
+       }
+      ],
+      "after": "0, 8, 16, 24!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each pattern follows its own rule. Keep them in separate columns, and check the rule at the top before each step!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "Step",
+        "A: add 3",
+        "B: add 6"
+       ],
+       "rows": [
+        [
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "2",
+         "3",
+         "[b1]"
+        ],
+        [
+         "3",
+         "6",
+         "[b2]"
+        ],
+        [
+         "4",
+         "9",
+         "[b3]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the first four terms of pattern B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Pattern B (add 6)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "0, 6, 12, 18",
+        "hear": "0, 6, 12, 18"
+       },
+       {
+        "id": "no",
+        "t": "0, 3, 6, 9",
+        "hear": "0, 3, 6, 9"
+       }
+      ],
+      "right": "ok",
+      "hint": "B adds 6.",
+      "not_yet": "Not quite yet. 0, 3, 6, 9 adds 3. B adds 6: 0, 6, 12, 18.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "t3",
+        "slot": "b1",
+        "value": 6
+       },
+       {
+        "op": "fill",
+        "id": "t3",
+        "slot": "b2",
+        "value": 12
+       },
+       {
+        "op": "fill",
+        "id": "t3",
+        "slot": "b3",
+        "value": 18
+       }
+      ],
+      "after": [
+       {
+        "t": "Its own rule!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Its own rule."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,414 @@
+{
+ "id": "g5-oaa2-1",
+ "tag": "EXPRESSIONS · WORDS TO MATH",
+ "title": "Group what comes first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.OA.A.2-1",
+  "name": "Write an expression for a calculation in words",
+  "slip": "Writes 2 x 8 + 7 for 'twice the sum of 8 and 7'"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Twice the sum",
+  "problem": "Write an expression for \"twice the sum of 8 and 7\". Write an expression for \"subtract 4 from 20, then divide by 2\".",
+  "kid_answer": "",
+  "answer": "2 x (8 + 7); (20 - 4) ÷ 2",
+  "open": true
+ },
+ "facts": [
+  "8 + 7 = 15",
+  "2 × 15 = 30",
+  "20 - 4 = 16",
+  "16 ÷ 2 = 8"
+ ],
+ "trick": "Find the part the words do first, like \"the sum of 8 and 7\". Put it in parentheses. Then write what happens to it.",
+ "end": "Group what comes first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "twice the sum of 8 and 7"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's turn these words into math together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In twice the sum of 8 and 7, what do you find first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First",
+      "options": [
+       {
+        "id": "sum",
+        "t": "the sum",
+        "hear": "the sum"
+       },
+       {
+        "id": "twice",
+        "t": "twice 8",
+        "hear": "twice 8"
+       }
+      ],
+      "right": "sum",
+      "hint": "Twice what?",
+      "reply": {
+       "twice": [
+        "Lots of kids double just the 8.",
+        "It's twice the sum. Find the sum first, then double it."
+       ],
+       "sum": "Yes! The sum, then twice it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The sum of 8 and 7.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "sum",
+           "segs": [
+            {
+             "w": 8,
+             "t": "8"
+            },
+            {
+             "w": 7,
+             "t": "7"
+            }
+           ],
+           "total": "8 + 7"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Twice the sum: two of them.",
+       "do": [
+        {
+         "op": "add",
+         "id": "t",
+         "label": "twice",
+         "segs": [
+          {
+           "w": 8,
+           "t": "8",
+           "color": "sun"
+          },
+          {
+           "w": 7,
+           "t": "7",
+           "color": "sun"
+          }
+         ],
+         "total": "8 + 7",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Put the sum in parentheses: 2 times the group 8 plus 7.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "2 × (8 + 7)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Without parentheses, only the 8 would be doubled."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "subtract 4 from 20,",
+        "then divide by 2"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which expression says this?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Expression",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(20 − 4) ÷ 2",
+        "hear": "(20 − 4) ÷ 2"
+       },
+       {
+        "id": "no",
+        "t": "20 − 4 ÷ 2",
+        "hear": "20 − 4 ÷ 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "The subtracting happens first.",
+      "not_yet": "Not quite yet. Without parentheses, 4 ÷ 2 goes first. Group the subtraction: (20 − 4) ÷ 2.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "(20 − 4) ÷ 2",
+         "16 ÷ 2 = 8"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "(20 − 4) ÷ 2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the part the words do first, like \"the sum of 8 and 7\". Put it in parentheses. Then write what happens to it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "twice the sum of 8 and 7"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which expression says twice the sum of 8 and 7?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Twice the sum of 8 and 7",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2 × (8 + 7)",
+        "hear": "2 × (8 + 7)"
+       },
+       {
+        "id": "no",
+        "t": "2 × 8 + 7",
+        "hear": "2 × 8 + 7"
+       }
+      ],
+      "right": "ok",
+      "hint": "Group the sum first.",
+      "not_yet": "Not quite yet. 2 × 8 + 7 doubles only the 8. Group the sum: 2 × (8 + 7).",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "2 × (8 + 7)",
+         "2 × 15 = 30"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Group what comes first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Group what comes first."
+    }
+   ]
+  }
+ ]
+}

@@ -248,3 +248,22 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   ok('fracdivide 6 ÷ 1/3 is 18', t.html.split('data-k="pc').length - 1 === 18);
   let bad = false; try { run('fracdivide', { a: '6', b: '1/5' }, []); } catch (e) { bad = true; }
   ok('fracdivide refuses 30 pieces', bad); }
+
+// simplify: square brackets work like parentheses
+{ const r = run('simplify', { expr: '2 × [ 5 + ( 9 − 3 ) ]' }, [{ op: 'all' }]);
+  ok('simplify brackets give 22', /22/.test(r.text)); }
+{ const r = run('simplify', { expr: '{ 2 + [ 3 × ( 4 − 1 ) ] } ÷ 11' }, [{ op: 'all' }]);
+  ok('simplify braces give 1', r.s.rows[r.s.rows.length - 1].join(' ') === '1', r.s.rows.map((x) => x.join(' ')));
+  ok('simplify brackets go in order', r.s.rows[1].join(' ') === '{ 2 + [ 3 × 3 ] } ÷ 11', r.s.rows[1].join(' '));
+  refuses('simplify refuses mixed brackets', () => run('simplify', { expr: '( 2 + 3 ] × 4' }, [{ op: 'all' }])); }
+{ const r = run('simplify', { expr: '( 4 + 6 ) × 3' }, [{ op: 'all' }]);
+  ok('simplify round brackets still work', r.s.rows.map((x) => x.join(' ')).join('|') === '( 4 + 6 ) × 3|10 × 3|30', r.s.rows.map((x) => x.join(' '))); }
+
+// coordgrid ystep: y counts by a bigger step than x
+{ const r = run('coordgrid', { xmin: 0, xmax: 9, ymin: 0, ymax: 18, step: 1, ystep: 2 }, [{ op: 'point', x: 6, y: 12, name: 'p' }]);
+  const g = P.coordgrid.geo(r.s);
+  ok('coordgrid ystep makes 9 by 9 cells', g.nx === 9 && g.ny === 9, [g.nx, g.ny]);
+  ok('coordgrid ystep puts (6, 12) in the right spot', Math.abs(g.X(6) - (40 + 6 * g.u)) < 0.2 && Math.abs(g.Y(12) - (12 + 3 * g.u)) < 0.2);
+  ok('coordgrid ystep labels 18', /18/.test(r.text));
+  const t = run('coordgrid', { xmax: 4, ymax: 4 }, []);
+  ok('coordgrid without ystep is unchanged', P.coordgrid.geo(t.s).ny === 4); }

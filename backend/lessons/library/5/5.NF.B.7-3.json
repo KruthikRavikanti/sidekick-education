@@ -1,0 +1,389 @@
+{
+ "id": "g5-nfb7-3",
+ "tag": "FRACTIONS · DIVIDING IN STORIES",
+ "title": "How many fit, or how much each?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NF.B.7-3",
+  "name": "Solve word problems with this division",
+  "slip": "Uses multiplication instead"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bags of nuts",
+  "problem": "You have 3 pounds of nuts and put 1/4 pound in each bag. How many bags? 1/2 gallon of juice is shared equally by 4 kids. How much does each get?",
+  "kid_answer": "",
+  "answer": "12; 1/8 gallon",
+  "open": true
+ },
+ "facts": [
+  "3 × 4 = 12",
+  "2 × 4 = 8",
+  "4 × 3 = 12"
+ ],
+ "trick": "Ask what the story wants. How many bags of 1/4 fit in 3? That's 3 ÷ 1/4. Sharing 1/2 among 4? That's 1/2 ÷ 4.",
+ "end": "What does the story ask?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3 pounds of nuts,",
+          "1/4 pound in each bag.",
+          "How many bags?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's think about the story together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To find how many bags, do you multiply 3 by 1/4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 × 1/4?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many 1/4s fit in 3?",
+      "reply": {
+       "yes": [
+        "Lots of kids multiply here.",
+        "3 × 1/4 is just 3/4 of a pound. The question is how many 1/4 pound bags fit in 3."
+       ],
+       "no": "Right! It's how many fit."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "How many 1/4 pounds fit in 3 pounds? Mark them off.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "fracdivide",
+         "at": "full",
+         "a": "3",
+         "b": "1/4"
+        },
+        {
+         "op": "cut",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Each pound makes 4 bags. Count them: 12.",
+       "do": [
+        {
+         "op": "count",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "3 divided by 1/4 is 12 bags.",
+       "do": [
+        {
+         "op": "write",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 2,
+         "shaded": 1,
+         "label": "1/2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 1/2 gallon of juice is shared by 4 kids. How much does each get?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Each kid gets",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1/8 gallon",
+        "hear": "1/8 gallon"
+       },
+       {
+        "id": "no",
+        "t": "2 gallons",
+        "hear": "2 gallons"
+       }
+      ],
+      "right": "ok",
+      "hint": "Share the half into 4 parts.",
+      "not_yet": "Not quite yet. 2 gallons multiplies. Sharing 1/2 among 4 gives each 1/8 gallon.",
+      "then": [
+       {
+        "op": "add",
+        "id": "b2",
+        "parts": 2,
+        "shaded": 1,
+        "label": "1/2"
+       },
+       {
+        "op": "split",
+        "id": "b2",
+        "bar": 1,
+        "times": 4
+       },
+       {
+        "op": "shade",
+        "id": "b2",
+        "bar": 1,
+        "n": 1
+       },
+       {
+        "op": "label",
+        "id": "b2",
+        "bar": 1,
+        "text": "1/8"
+       }
+      ],
+      "after": "1/8 gallon!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask what the story wants. How many bags of 1/4 fit in 3? That's 3 ÷ 1/4. Sharing 1/2 among 4? That's 1/2 ÷ 4!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "fracdivide",
+       "at": "full",
+       "a": "3",
+       "b": "1/4"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many bags of nuts can you fill?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many bags?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "12 bags",
+        "hear": "12 bags"
+       },
+       {
+        "id": "no",
+        "t": "3/4 bag",
+        "hear": "3/4 bag"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many 1/4s fit in 3?",
+      "not_yet": "Not quite yet. 3/4 multiplies. Count how many 1/4s fit in 3: 12.",
+      "then": [
+       {
+        "op": "cut",
+        "id": "d3"
+       },
+       {
+        "op": "count",
+        "id": "d3"
+       },
+       {
+        "op": "write",
+        "id": "d3"
+       }
+      ],
+      "after": [
+       {
+        "t": "What does the story ask?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "What does the story ask?"
+    }
+   ]
+  }
+ ]
+}
