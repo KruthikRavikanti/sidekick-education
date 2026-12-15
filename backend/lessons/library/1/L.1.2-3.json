@@ -1,0 +1,348 @@
+{
+ "id": "l-1-2-3",
+ "tag": "WRITING · COMMAS",
+ "title": "Commas split up a list",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.2-3",
+  "name": "Use commas in dates and lists",
+  "slip": "Leaves out commas"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Add commas",
+  "problem": "Add commas: I have a cat a dog and a fish.",
+  "kid_answer": "",
+  "answer": "I have a cat, a dog, and a fish.",
+  "open": true
+ },
+ "facts": [
+  "20 + 6 = 26",
+  "2000 + 26 = 2026"
+ ],
+ "trick": "A list of three or more? Put a comma after each thing, before and.",
+ "end": "I have a cat, a dog, and a fish.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a list.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "commas",
+         "at": "full",
+         "job": "list",
+         "before": "I have",
+         "parts": [
+          "a cat",
+          "a dog",
+          "a fish"
+         ]
+        }
+       ]
+      },
+      "I have a cat a dog and a fish. Let's add commas. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where do the commas go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Commas go...",
+      "options": [
+       {
+        "id": "none",
+        "t": "nowhere",
+        "hear": "nowhere, no commas"
+       },
+       {
+        "id": "after",
+        "t": "after cat and dog",
+        "hear": "after cat and after dog"
+       }
+      ],
+      "right": "after",
+      "hint": "There's a list of three things.",
+      "reply": {
+       "none": [
+        "Lots of kids leave the commas out.",
+        "But a list needs commas, so the reader can tell the things apart."
+       ],
+       "after": "Yes! Let's put them in."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Here's a list: a cat, a dog, a fish.",
+      {
+       "t": "A comma goes after each thing, before the and.",
+       "do": [
+        {
+         "op": "place",
+         "id": "c",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Commas help the reader pause between things.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "c",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "Dates need a comma too: between the day and the year."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "commas",
+       "at": "full",
+       "job": "date",
+       "parts": [
+        "May",
+        "5",
+        "2026"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! May 5 2026. Where does the comma go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Where's the comma?",
+      "must": true,
+      "options": [
+       {
+        "id": "right",
+        "t": "May 5, 2026",
+        "hear": "after the 5"
+       },
+       {
+        "id": "wrong",
+        "t": "May, 5 2026",
+        "hear": "after May"
+       }
+      ],
+      "right": "right",
+      "hint": "It goes between the day and the year.",
+      "not_yet": "Not quite yet. The comma goes between the day and the year.",
+      "then": [
+       {
+        "op": "place",
+        "id": "c2",
+        "show": true
+       }
+      ],
+      "after": "May 5, 2026. The comma splits the day from the year."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A list of three or more? Put a comma after each thing, before and!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "commas",
+       "at": "full",
+       "job": "list",
+       "before": "I have",
+       "parts": [
+        "a cat",
+        "a dog",
+        "a fish"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "I have a cat a dog and a fish. Where do the commas go?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Commas go...",
+      "must": true,
+      "options": [
+       {
+        "id": "after",
+        "t": "after cat and dog",
+        "hear": "after cat and after dog"
+       },
+       {
+        "id": "wrong",
+        "t": "after have and a",
+        "hear": "after have and after a"
+       }
+      ],
+      "right": "after",
+      "then": [
+       {
+        "op": "place",
+        "id": "c3",
+        "show": true
+       }
+      ],
+      "hint": "A comma after each thing in the list.",
+      "not_yet": "Not quite yet. The commas split the things in the list.",
+      "after": [
+       {
+        "t": "I have a cat, a dog, and a fish.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Commas help readers see each thing in a list."
+    }
+   ]
+  }
+ ]
+}

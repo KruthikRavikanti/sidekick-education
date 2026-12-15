@@ -1,0 +1,361 @@
+{
+ "id": "l-1-4-1",
+ "tag": "READING · WORD CLUES",
+ "title": "The sentence gives a clue",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.4-1",
+  "name": "Use sentence context as a clue",
+  "slip": "Guesses without using the sentence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Tiny",
+  "problem": "\"The puppy was so tiny it fit in my hand.\" What does tiny mean?",
+  "kid_answer": "",
+  "answer": "very small",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't know a word? Read the words around it. They give clues.",
+ "end": "Very small! It fit in a hand.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a new word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "The puppy was so tiny it fit in my hand.",
+         "word": "tiny",
+         "clues": [
+          [
+           5,
+           9
+          ]
+         ],
+         "kind": "hint",
+         "meaning": "?"
+        }
+       ]
+      },
+      "The puppy was so tiny it fit in my hand. What does tiny mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think tiny means?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tiny means...",
+      "options": [
+       {
+        "id": "loud",
+        "t": "very loud",
+        "hear": "very loud"
+       },
+       {
+        "id": "small",
+        "t": "very small",
+        "hear": "very small"
+       }
+      ],
+      "right": "small",
+      "hint": "What fits in your hand?",
+      "reply": {
+       "loud": [
+        "Lots of kids guess without looking at the sentence.",
+        "The sentence has a clue! Let's find it."
+       ],
+       "small": "Yes! Let's find the clue."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the word we don't know: tiny.",
+       "do": [
+        {
+         "op": "word",
+         "id": "c",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now look around it. It fit in my hand. That's a clue!",
+       "do": [
+        {
+         "op": "clue",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      },
+      "What fits in your hand? Something small.",
+      {
+       "t": "So tiny means very small.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "c",
+         "value": "very small",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "She was famished, so she ate three plates.",
+       "word": "famished,",
+       "clues": [
+        [
+         5,
+         7
+        ]
+       ],
+       "kind": "hint",
+       "meaning": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! She was famished, so she ate three plates. What does famished mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Famished means...",
+      "must": true,
+      "options": [
+       {
+        "id": "sleepy",
+        "t": "very sleepy",
+        "hear": "very sleepy"
+       },
+       {
+        "id": "hungry",
+        "t": "very hungry",
+        "hear": "very hungry"
+       }
+      ],
+      "right": "hungry",
+      "hint": "She ate three plates!",
+      "not_yet": "Not quite yet. Look at the clue: she ate three plates.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "c2"
+       },
+       {
+        "op": "fill",
+        "id": "c2",
+        "value": "very hungry"
+       }
+      ],
+      "after": "Very hungry! Three plates is a lot of food."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't know a word? Read the words around it. They give clues!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "The puppy was so tiny it fit in my hand.",
+       "word": "tiny",
+       "clues": [
+        [
+         5,
+         9
+        ]
+       ],
+       "kind": "hint",
+       "meaning": "?"
+      },
+      {
+       "op": "clue",
+       "id": "c3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does tiny mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Tiny means...",
+      "tiles": [
+       "very small",
+       "very loud",
+       "very fast"
+      ],
+      "right": "very small",
+      "into": {
+       "id": "c3",
+       "slot": "meaning"
+      },
+      "hint": "It fit in my hand.",
+      "not_yet": "Not quite yet. Use the clue: it fit in my hand.",
+      "after": [
+       {
+        "t": "Very small! It fit in a hand.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The words around a new word can tell you what it means."
+    }
+   ]
+  }
+ ]
+}

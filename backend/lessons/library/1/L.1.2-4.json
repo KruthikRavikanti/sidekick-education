@@ -1,0 +1,347 @@
+{
+ "id": "l-1-2-4",
+ "tag": "WRITING · TRICKY WORDS",
+ "title": "Said is a word to remember",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.2-4",
+  "name": "Spell common spelling patterns and irregular high-frequency words",
+  "slip": "Spells by sound only, like sed for said"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Spell said",
+  "problem": "Spell these words: said, they, ship, make.",
+  "kid_answer": "",
+  "answer": "said, they, ship, make",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Some words break the sound rules. Learn them by heart: said, they, was.",
+ "end": "s, a, i, d. Said!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with said in it.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "storypage",
+         "at": "full",
+         "lines": [
+          "She said hi."
+         ],
+         "icon": "person",
+         "bigpic": true
+        }
+       ]
+      },
+      "She said hi. How do we spell said? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which spelling is right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which spells said?",
+      "options": [
+       {
+        "id": "sed",
+        "t": "sed",
+        "hear": "s, e, d"
+       },
+       {
+        "id": "said",
+        "t": "said",
+        "hear": "s, a, i, d"
+       }
+      ],
+      "right": "said",
+      "hint": "It's a tricky word that doesn't match its sounds.",
+      "reply": {
+       "sed": [
+        "It sounds like s, e, d, so lots of kids spell it that way.",
+        "But said is a tricky word. It uses a, i for that sound."
+       ],
+       "said": "Yes! Let's look at it closely."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Said is spelled s, a, i, d.",
+       "do": [
+        {
+         "op": "light",
+         "id": "s",
+         "words": [
+          1
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      "The a and i together make the sound in the middle. That's the tricky part.",
+      "They is tricky too: t, h, e, y.",
+      "We learn tricky words by heart. Look, say, cover, write, check!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "They are here."
+       ]
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "tiles",
+       "at": "full",
+       "tiles": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "kind": "letter"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Spell they. Tap the letters in order: t, h, e, y."
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Spell they",
+      "items": [
+       "y",
+       "t",
+       "e",
+       "h"
+      ],
+      "right": [
+       1,
+       3,
+       2,
+       0
+      ],
+      "into": {
+       "id": "t"
+      },
+      "hint": "t, h first.",
+      "not_yet": "Not quite yet. They starts with t, h.",
+      "after": "t, h, e, y. They!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some words break the sound rules. Learn them by heart: said, they, was!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "She said hi."
+       ],
+       "icon": "person"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tiles",
+       "at": "full",
+       "tiles": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "kind": "letter"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Spell said. Tap the letters in order."
+     ]
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Spell said",
+      "items": [
+       "d",
+       "a",
+       "s",
+       "i"
+      ],
+      "right": [
+       2,
+       1,
+       3,
+       0
+      ],
+      "into": {
+       "id": "t2"
+      },
+      "hint": "s, then the tricky a, i, then d.",
+      "not_yet": "Not quite yet. s first, then a, i, then d.",
+      "after": [
+       {
+        "t": "s, a, i, d. Said!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tricky words: learn them by heart."
+    }
+   ]
+  }
+ ]
+}

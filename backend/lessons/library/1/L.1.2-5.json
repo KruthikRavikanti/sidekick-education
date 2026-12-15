@@ -1,0 +1,396 @@
+{
+ "id": "l-1-2-5",
+ "tag": "WRITING · SPELL BY SOUNDS",
+ "title": "Every sound gets a letter",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.2-5",
+  "name": "Spell untaught words phonetically",
+  "slip": "Leaves out the vowels"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Splash",
+  "problem": "Spell a word you have not learned: \"splash.\"",
+  "kid_answer": "",
+  "answer": "splash",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Say it slowly. Write a letter for every sound. Every word needs a vowel.",
+ "end": "s, p, l, a, sh. Splash!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are sound boxes, one for each sound.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "soundboxes",
+         "at": "full",
+         "n": 5
+        }
+       ]
+      },
+      "Splash. A new word! How do we spell it? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which spelling has every sound?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every sound?",
+      "options": [
+       {
+        "id": "no",
+        "t": "splsh",
+        "hear": "s, p, l, s, h"
+       },
+       {
+        "id": "yes",
+        "t": "splash",
+        "hear": "s, p, l, a, s, h"
+       }
+      ],
+      "right": "yes",
+      "hint": "Say it slowly. Do you hear a in the middle?",
+      "reply": {
+       "no": [
+        "Lots of kids skip the vowel in the middle.",
+        "But every word needs a vowel. Say it slowly: spl, a, sh."
+       ],
+       "yes": "Yes! Let's put each sound in a box."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Say it slowly and stretch it: s, p, l, a, sh.",
+      {
+       "t": "s, p, l.",
+       "do": [
+        {
+         "op": "letter",
+         "id": "b",
+         "i": 0,
+         "t": "s",
+         "when": 0.1
+        },
+        {
+         "op": "letter",
+         "id": "b",
+         "i": 1,
+         "t": "p",
+         "when": 0.4
+        },
+        {
+         "op": "letter",
+         "id": "b",
+         "i": 2,
+         "t": "l",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "The a in the middle is a vowel. Don't skip it!",
+       "do": [
+        {
+         "op": "letter",
+         "id": "b",
+         "i": 3,
+         "t": "a",
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "b",
+         "i": 3,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Then sh: two letters, one sound.",
+       "do": [
+        {
+         "op": "letter",
+         "id": "b",
+         "i": 4,
+         "t": "sh",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "soundboxes",
+       "at": "full",
+       "n": 5
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Crunch. Which spelling has every sound?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every sound?",
+      "must": true,
+      "options": [
+       {
+        "id": "no",
+        "t": "crnch",
+        "hear": "c, r, n, c, h"
+       },
+       {
+        "id": "yes",
+        "t": "crunch",
+        "hear": "c, r, u, n, c, h"
+       }
+      ],
+      "right": "yes",
+      "hint": "Say it slowly: cr, u, nch.",
+      "not_yet": "Not quite yet. Listen for the vowel in the middle: u.",
+      "then": [
+       {
+        "op": "letter",
+        "id": "b2",
+        "i": 0,
+        "t": "c"
+       },
+       {
+        "op": "letter",
+        "id": "b2",
+        "i": 1,
+        "t": "r"
+       },
+       {
+        "op": "letter",
+        "id": "b2",
+        "i": 2,
+        "t": "u"
+       },
+       {
+        "op": "letter",
+        "id": "b2",
+        "i": 3,
+        "t": "n"
+       },
+       {
+        "op": "letter",
+        "id": "b2",
+        "i": 4,
+        "t": "ch"
+       },
+       {
+        "op": "color",
+        "id": "b2",
+        "i": 2,
+        "style": "sun"
+       }
+      ],
+      "after": "c, r, u, n, ch. Crunch!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say it slowly. Write a letter for every sound. Every word needs a vowel!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "tiles",
+       "at": "full",
+       "tiles": [
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "kind": "letter"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Spell splash. Tap the sounds in order."
+     ]
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Spell splash",
+      "items": [
+       "a",
+       "s",
+       "sh",
+       "l",
+       "p"
+      ],
+      "right": [
+       1,
+       4,
+       3,
+       0,
+       2
+      ],
+      "into": {
+       "id": "t"
+      },
+      "hint": "s, p, l, then the vowel.",
+      "not_yet": "Not quite yet. Say it slowly: s, p, l, a, sh.",
+      "after": [
+       {
+        "t": "s, p, l, a, sh. Splash!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "When you don't know a word, write every sound you hear."
+    }
+   ]
+  }
+ ]
+}
