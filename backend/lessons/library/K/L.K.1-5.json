@@ -1,0 +1,75 @@
+{
+  "id": "l-k-1-5",
+  "tag": "READING · WHERE WORDS",
+  "title": "In, on, under",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.1-5", "name": "Use common prepositions (to, from, in, out, on, off)", "slip": "Leaves out the little word that tells where"},
+  "source": {"label": "A problem like yours", "title": "Where is it?", "problem": "The ball is ___ the box.", "kid_answer": "", "answer": "in", "open": true},
+  "facts": [],
+  "trick": "A little word like in, on or under tells where.",
+  "end": "In! The ball is in the box.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a ball and a box.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "sc", "piece": "scene", "at": "right", "icon": "ball", "where": "in", "word": false}, {"op": "put", "id": "w", "piece": "write", "at": "left", "lines": ["The ball is", "[a] the box."], "size": "small"}]},
+        "The ball is something the box. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which sentence tells where the ball is?"},
+      {"turn": {"type": "choose", "ask": "Which tells where?",
+        "options": [{"id": "none", "t": "The ball is the box.", "hear": "The ball is the box."}, {"id": "in", "t": "The ball is in the box.", "hear": "The ball is in the box."}],
+        "right": "in",
+        "hint": "Which one has a word that tells where?",
+        "reply": {
+          "none": ["Lots of kids leave out the little word.", "But then the ball sounds like it is the box! The little word tells where."],
+          "in": "Yes. That little word in tells where."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "Little words tell where things are.",
+        {"t": "The ball is on the box.", "do": [{"op": "move", "id": "sc", "to": "on", "when": 0.3}, {"op": "set", "id": "w", "lines": ["The ball is", "on the box."], "when": 0.3}]},
+        {"t": "The ball is in the box.", "do": [{"op": "move", "id": "sc", "to": "in", "when": 0.3}, {"op": "set", "id": "w", "lines": ["The ball is", "in the box."], "when": 0.3}]},
+        {"t": "The ball is under the box.", "do": [{"op": "move", "id": "sc", "to": "below", "when": 0.3}, {"op": "set", "id": "w", "lines": ["The ball is", "under the box."], "when": 0.3}]},
+        "Change the little word, and the ball moves."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sc"}, {"op": "put", "id": "sc2", "piece": "scene", "at": "right", "icon": "cat", "where": "on", "word": false}, {"op": "set", "id": "w", "lines": ["The cat is", "[b] the box."]}]},
+      {"say": "Your turn! Where is the cat? Pick the little word."},
+      {"turn": {"type": "word", "ask": "The cat is...", "tiles": ["on", "under"], "right": "on", "into": {"id": "w", "slot": "b"},
+        "hint": "Is the cat on top, or down below?",
+        "not_yet": "Not quite yet. Look: the cat is up on top.",
+        "after": "On! The cat is on the box."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "A little word like in, on or under tells where!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sc2"}, {"op": "put", "id": "sc3", "piece": "scene", "at": "right", "icon": "ball", "where": "in", "word": false}, {"op": "set", "id": "w", "lines": ["The ball is", "[a] the box."]}]},
+      {"say": ["Now back to the problem.", "The ball is something the box. Which little word?"]},
+      {"turn": {"type": "word", "ask": "The ball is...", "tiles": ["in", "on", "under"], "right": "in", "into": {"id": "w", "slot": "a"},
+        "hint": "Is the ball inside, on top, or below?",
+        "not_yet": "Not quite yet. Look: the ball is inside the box.",
+        "after": [{"t": "In! The ball is in the box.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Little words, big help. They tell where."}
+    ]}
+  ]
+}

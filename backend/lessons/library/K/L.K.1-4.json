@@ -1,0 +1,86 @@
+{
+  "id": "l-k-1-4",
+  "tag": "READING · QUESTION WORDS",
+  "title": "Where asks about a place",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.1-4", "name": "Understand question words (who, what, where, when, why, how)", "slip": "Answers where with a time"},
+  "source": {"label": "A problem like yours", "title": "Where?", "problem": "Where do you sleep? At night, or in my bed?", "kid_answer": "", "answer": "in my bed", "open": true},
+  "facts": [],
+  "trick": "Who is a person. Where is a place. When is a time.",
+  "end": "In my bed! Where asks about a place.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a question. Where do you sleep?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "full", "lines": ["Where do you sleep?"]}]},
+        "Let's find the right kind of answer together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which answer fits the question, where do you sleep?"},
+      {"turn": {"type": "choose", "ask": "Where do you sleep?",
+        "options": [{"id": "night", "t": "at night", "hear": "at night"}, {"id": "bed", "t": "in my bed", "hear": "in my bed"}],
+        "right": "bed",
+        "hint": "Where wants a place you could point to.",
+        "reply": {
+          "night": ["At night is true, but it tells when. Lots of kids mix up where and when.", "Let's look at what each question word wants."],
+          "bed": "Yes. Let's see why that one fits."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "put", "id": "q", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "person", "label": "who"}, {"n": 1, "icon": "house", "label": "where"}, {"n": 1, "icon": "moon", "label": "when"}], "count": false, "big": true}]},
+      {"say": [
+        {"t": "Who asks about a person.", "do": [{"op": "mark", "id": "q", "part": "g0", "style": "glow", "when": 0.3}]},
+        {"t": "Where asks about a place.", "do": [{"op": "mark", "id": "q", "part": "g0", "style": "off", "when": 0.05}, {"op": "mark", "id": "q", "part": "g1", "style": "glow", "when": 0.3}]},
+        {"t": "When asks about a time.", "do": [{"op": "mark", "id": "q", "part": "g1", "style": "off", "when": 0.05}, {"op": "mark", "id": "q", "part": "g2", "style": "glow", "when": 0.3}]},
+        "So where do you sleep? A place. In my bed."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "q", "part": "g2", "style": "off"}]},
+      {"say": "Your turn! When do you eat breakfast?"},
+      {"turn": {"type": "choose", "ask": "When do you eat breakfast?", "must": true,
+        "options": [{"id": "kitchen", "t": "in the kitchen", "hear": "in the kitchen"}, {"id": "morning", "t": "in the morning", "hear": "in the morning"}],
+        "right": "morning",
+        "hint": "When wants a time.",
+        "not_yet": "Not quite yet. The kitchen is a place. When wants a time.",
+        "after": "In the morning! When asks about a time."}},
+      {"say": "Who teaches your class?"},
+      {"turn": {"type": "choose", "ask": "Who teaches your class?", "must": true,
+        "options": [{"id": "school", "t": "at school", "hear": "at school"}, {"id": "teacher", "t": "my teacher", "hear": "my teacher"}],
+        "right": "teacher",
+        "hint": "Who wants a person.",
+        "not_yet": "Not quite yet. At school is a place. Who wants a person.",
+        "after": "My teacher! Who asks about a person."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Who is a person. Where is a place. When is a time!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "q"}, {"op": "put", "id": "w2", "piece": "write", "at": "full", "lines": ["Where do you sleep?"]}]},
+      {"say": ["Now back to the problem.", "Where do you sleep?"]},
+      {"turn": {"type": "choose", "ask": "Where do you sleep?", "must": true,
+        "options": [{"id": "night", "t": "at night", "hear": "at night"}, {"id": "bed", "t": "in my bed", "hear": "in my bed"}],
+        "right": "bed",
+        "hint": "Where wants a place.",
+        "not_yet": "Not quite yet. At night is a time. Where wants a place.",
+        "after": [{"t": "In my bed! Where asks about a place.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Listen for the question word. It tells you what to answer."}
+    ]}
+  ]
+}

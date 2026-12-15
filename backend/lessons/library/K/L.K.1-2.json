@@ -1,0 +1,77 @@
+{
+  "id": "l-k-1-2",
+  "tag": "READING · WORDS",
+  "title": "Naming words and doing words",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.1-2", "name": "Use common nouns and verbs", "slip": "Leaves out the doing word"},
+  "source": {"label": "A problem like yours", "title": "Doing word", "problem": "Which word is a doing word: dog or run?", "kid_answer": "", "answer": "run", "open": true},
+  "facts": [],
+  "trick": "A naming word tells who. A doing word tells what they do.",
+  "end": "Run! It's something you do.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are two words, dog and run.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "left", "lines": ["dog"]}, {"op": "put", "id": "wb", "piece": "write", "at": "right", "lines": ["run"]}]},
+        "Which one is a doing word? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "A doing word is something you can do. Which one do you think it is?"},
+      {"turn": {"type": "choose", "ask": "Which is a doing word?",
+        "options": [{"id": "dog", "t": "dog", "hear": "dog"}, {"id": "run", "t": "run", "hear": "run"}],
+        "right": "run",
+        "hint": "Can you do a dog? Can you do a run?",
+        "reply": {
+          "dog": ["A dog does lots of things, so lots of kids pick dog.", "But dog is the name of the animal. Let's see the difference."],
+          "run": "Let's see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "putaway", "id": "wb"}, {"op": "put", "id": "wj", "piece": "wordjobs", "at": "full", "text": "The dog runs", "jobs": ["article", "noun", "verb"]}]},
+      {"say": [
+        {"t": "Dog is a naming word. It names who.", "do": [{"op": "show", "id": "wj", "job": "noun", "when": 0.4}]},
+        {"t": "Runs is a doing word. It tells what the dog does.", "do": [{"op": "show", "id": "wj", "job": "verb", "when": 0.5}]},
+        "A sentence needs both.",
+        "The dog, all by itself, leaves us waiting. What does the dog do? It runs!"
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wj"}, {"op": "put", "id": "p", "piece": "pictures", "at": "right", "groups": [{"n": 1, "icon": "cat"}], "count": false, "big": true}, {"op": "put", "id": "w2", "piece": "write", "at": "left", "lines": ["The cat [a]"], "size": "small"}]},
+      {"say": "Your turn! The cat, something. Pick the doing word that finishes it."},
+      {"turn": {"type": "word", "ask": "The cat...", "tiles": ["sleeps", "hat"], "right": "sleeps", "into": {"id": "w2", "slot": "a"},
+        "hint": "Which one is something a cat can do?",
+        "not_yet": "Not quite yet. A hat is a thing. Which one is something to do?",
+        "after": "The cat sleeps. Now it's a whole sentence!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "A naming word tells who. A doing word tells what they do!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "putaway", "id": "w2"}, {"op": "put", "id": "w3", "piece": "write", "at": "left", "lines": ["dog"]}, {"op": "put", "id": "w3b", "piece": "write", "at": "right", "lines": ["run"]}]},
+      {"say": ["Now back to the problem.", "Dog or run. Which is a doing word?"]},
+      {"turn": {"type": "choose", "ask": "Which is a doing word?", "must": true,
+        "options": [{"id": "dog", "t": "dog", "hear": "dog"}, {"id": "run", "t": "run", "hear": "run"}],
+        "right": "run",
+        "hint": "Which one can you do right now?",
+        "not_yet": "Not quite yet. Dog names an animal. Which one can you do?",
+        "after": [{"t": "Run! It's something you do.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Who, then what they do. That's a sentence."}
+    ]}
+  ]
+}

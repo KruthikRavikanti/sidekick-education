@@ -1,0 +1,89 @@
+{
+  "id": "l-k-1-1",
+  "tag": "READING · LETTERS",
+  "title": "Small letters inside a word",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.1-1", "name": "Print many upper- and lowercase letters", "slip": "Mixes capital and small letters in a word"},
+  "source": {"label": "A problem like yours", "title": "Write it", "problem": "Write the word dog.", "kid_answer": "", "answer": "dog", "open": true},
+  "facts": [],
+  "trick": "Capitals start names and sentences. Inside a word, write small letters.",
+  "end": "dog! All small letters.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Someone wrote the word dog like this.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "wl", "piece": "writinglines", "at": "full", "text": "dOg"}]},
+        "Is that how we write dog? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Look at the middle letter. Does it look right to you?"},
+      {"turn": {"type": "choose", "ask": "Is the O right?",
+        "options": [{"id": "yes", "t": "yes", "hear": "yes, it's fine"}, {"id": "no", "t": "make it small", "hear": "no, make it small"}],
+        "right": "no",
+        "hint": "Is the O bigger than the letters next to it?",
+        "reply": {
+          "yes": ["It's the right letter, so lots of kids say it's fine.", "But it's a capital O, and capitals don't go in the middle of a word."],
+          "no": "Yes. Let's see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "wl"}, {"op": "put", "id": "lf", "piece": "letterform", "at": "left", "ch": "O", "shown": 1}, {"op": "put", "id": "lf2", "piece": "letterform", "at": "right", "ch": "o", "shown": 1}]},
+      {"say": [
+        "This is a capital O. It fills the space from the top line to the bottom.",
+        "This is a small o. It only fills the bottom half.",
+        "Capital letters start names and sentences. Inside a word, we write small letters."
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "lf"}, {"op": "putaway", "id": "lf2"}, {"op": "put", "id": "wl2", "piece": "writinglines", "at": "full", "text": "dog"}]},
+      {"say": "So dog is written with all small letters."},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wl2"}, {"op": "put", "id": "wl3", "piece": "writinglines", "at": "full", "text": "caT"}]},
+      {"say": "Your turn! Here is the word cat. Tap the letter that should be small."},
+      {"turn": {"type": "tap", "ask": "Tap the one to make small", "on": "wl3", "match": "capital",
+        "hint": "Look for the letter that's too tall.",
+        "not_yet": "Not quite yet. Find the capital letter hiding in the word.",
+        "then": [{"op": "set", "id": "wl3", "text": "cat"}],
+        "after": "The T! Now it's cat, all small."}},
+      {"wait": 300},
+      {"do": [{"op": "set", "id": "wl3", "text": "sam"}]},
+      {"say": "This is a name, Sam. Which letter should be a capital?"},
+      {"turn": {"type": "choose", "ask": "Make which one capital?", "must": true,
+        "options": [{"id": "s", "t": "s", "hear": "the s at the start"}, {"id": "m", "t": "m", "hear": "the m at the end"}],
+        "right": "s",
+        "hint": "Names start with a capital.",
+        "not_yet": "Not quite yet. The capital goes at the start of a name.",
+        "then": [{"op": "set", "id": "wl3", "text": "Sam"}],
+        "after": "The S! Names start with a capital."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Capitals start names and sentences. Inside a word, write small letters!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wl3"}, {"op": "put", "id": "wl4", "piece": "writinglines", "at": "full", "text": "dOg"}]},
+      {"say": ["Now back to the problem.", "Fix the word dog. Tap the letter that should be small."]},
+      {"turn": {"type": "tap", "ask": "Tap the one to make small", "on": "wl4", "match": "capital",
+        "hint": "Which letter is too tall?",
+        "not_yet": "Not quite yet. Find the capital in the middle.",
+        "then": [{"op": "set", "id": "wl4", "text": "dog"}],
+        "after": [{"t": "dog! All small letters.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Small letters inside, capitals at the start of names."}
+    ]}
+  ]
+}

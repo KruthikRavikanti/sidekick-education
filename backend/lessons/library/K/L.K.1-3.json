@@ -1,0 +1,86 @@
+{
+  "id": "l-k-1-3",
+  "tag": "READING · MORE THAN ONE",
+  "title": "Add s or es",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.1-3", "name": "Form regular plurals by adding s or es", "slip": "Leaves off the s for more than one"},
+  "source": {"label": "A problem like yours", "title": "More than one", "problem": "One box, two ___.", "kid_answer": "", "answer": "boxes", "open": true},
+  "facts": [],
+  "trick": "More than one? Add s. If you hear an extra beat, add es.",
+  "end": "Boxes! Two boxes.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is one box. Now here are two.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "pictures", "at": "right", "groups": [{"n": 1, "icon": "box", "label": "one"}, {"n": 2, "icon": "box", "label": "two"}], "count": false}, {"op": "put", "id": "w", "piece": "write", "at": "left", "lines": ["one box", "two [a]"], "size": "small"}]},
+        "Two what? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "One box, two what?"},
+      {"turn": {"type": "choose", "ask": "Two...",
+        "options": [{"id": "box", "t": "box", "hear": "two box"}, {"id": "boxes", "t": "boxes", "hear": "two boxes"}],
+        "right": "boxes",
+        "hint": "Say it out loud. Which one sounds right?",
+        "reply": {
+          "box": ["Lots of kids say two box.", "But when there's more than one, the word changes. Listen."],
+          "boxes": "Let's see how that word is made."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "putaway", "id": "w"}, {"op": "put", "id": "sc", "piece": "spellchange", "at": "full", "base": "dog", "ending": "s", "rule": "none"}]},
+      {"say": [
+        "When there's more than one, we usually add s.",
+        {"t": "Dog. Add s. Dogs.", "do": [{"op": "change", "id": "sc", "when": 0.3}, {"op": "change", "id": "sc", "when": 0.3}, {"op": "join", "id": "sc", "when": 0.6}]}
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "set", "id": "sc", "base": "box", "ending": "es", "rule": "none"}]},
+      {"say": [
+        "Some words end with a sound like x. Box.",
+        "For those, we add es. You can hear the extra beat.",
+        {"t": "Box. Box es. Boxes.", "do": [{"op": "change", "id": "sc", "when": 0.3}, {"op": "join", "id": "sc", "when": 0.6}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sc"}, {"op": "put", "id": "p2", "piece": "pictures", "at": "right", "groups": [{"n": 3, "icon": "cat"}], "count": false}, {"op": "put", "id": "w2", "piece": "write", "at": "left", "lines": ["three [a]"], "size": "small"}]},
+      {"say": "Your turn! One cat. Three what?"},
+      {"turn": {"type": "word", "ask": "Three...", "tiles": ["cat", "cats"], "right": "cats", "into": {"id": "w2", "slot": "a"},
+        "hint": "More than one cat. Add s.",
+        "not_yet": "Not quite yet. There are three, so the word gets an s.",
+        "after": "Three cats!"}},
+      {"do": [{"op": "putaway", "id": "p2"}, {"op": "set", "id": "w2", "lines": ["two [b]"]}, {"op": "put", "id": "p3", "piece": "pictures", "at": "right", "groups": [{"n": 2, "icon": "fox"}], "count": false}]},
+      {"say": "One fox. Two what?"},
+      {"turn": {"type": "word", "ask": "Two...", "tiles": ["fox", "foxes"], "right": "foxes", "into": {"id": "w2", "slot": "b"},
+        "hint": "Fox ends like box. Listen for the extra beat.",
+        "not_yet": "Not quite yet. Say it: two fox es.",
+        "after": "Two foxes! Fox ends like box, so it gets es."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "More than one? Add s. If you hear an extra beat, add es!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p3"}, {"op": "putaway", "id": "w2"}, {"op": "put", "id": "p4", "piece": "pictures", "at": "right", "groups": [{"n": 1, "icon": "box", "label": "one"}, {"n": 2, "icon": "box", "label": "two"}], "count": false}, {"op": "put", "id": "w3", "piece": "write", "at": "left", "lines": ["one box", "two [a]"], "size": "small"}]},
+      {"say": ["Now back to the problem.", "One box, two what?"]},
+      {"turn": {"type": "word", "ask": "Two...", "tiles": ["box", "boxes"], "right": "boxes", "into": {"id": "w3", "slot": "a"},
+        "hint": "Box gets the extra beat. Box es.",
+        "not_yet": "Not quite yet. Listen: box es. Which one shows that?",
+        "after": [{"t": "Boxes! Two boxes.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "One thing, or more than one. Now you can tell with the ending."}
+    ]}
+  ]
+}

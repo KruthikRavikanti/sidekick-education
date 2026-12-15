@@ -1,0 +1,84 @@
+{
+  "id": "l-k-1-6",
+  "tag": "READING · WHOLE SENTENCES",
+  "title": "Who, and what they do",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.1-6", "name": "Speak and write complete sentences in shared language activities", "slip": "Stops before the sentence is whole"},
+  "source": {"label": "A problem like yours", "title": "Whole sentence", "problem": "Which is a whole sentence: \"The big dog\" or \"The dog ran\"?", "kid_answer": "", "answer": "The dog ran", "open": true},
+  "facts": [],
+  "trick": "A whole sentence says who, and what they do.",
+  "end": "The dog ran! Who, and what they did.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "The big dog. The dog ran.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "full", "lines": ["The big dog", "The dog ran"]}]},
+        "Which one is a whole sentence? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which one do you think is a whole sentence?"},
+      {"turn": {"type": "choose", "ask": "Which is whole?",
+        "options": [{"id": "big", "t": "The big dog", "hear": "The big dog"}, {"id": "ran", "t": "The dog ran", "hear": "The dog ran"}],
+        "right": "ran",
+        "hint": "Does it tell what the dog did?",
+        "reply": {
+          "big": ["The big dog has more words, so lots of kids pick it.", "But it leaves us waiting. What did the big dog do?"],
+          "ran": "Let's see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "put", "id": "sc", "piece": "sentencecheck", "at": "full", "who": "The big dog", "does": "?"}]},
+      {"say": [
+        "A whole sentence needs two parts.",
+        {"t": "Who. The big dog. That part is here.", "do": [{"op": "mark", "id": "sc", "part": "who", "style": "glow", "when": 0.4}]},
+        {"t": "What they do. That part is empty!", "do": [{"op": "mark", "id": "sc", "part": "who", "style": "off", "when": 0.05}, {"op": "check", "id": "sc", "show": true, "when": 0.5}]},
+        "So the big dog isn't a whole sentence yet."
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "sc"}, {"op": "put", "id": "sc2", "piece": "sentencecheck", "at": "full", "who": "The dog", "does": "ran"}]},
+      {"say": [
+        "The dog ran. Who? The dog. What did it do? It ran.",
+        {"t": "Both parts. That's a whole sentence.", "do": [{"op": "check", "id": "sc2", "show": true, "when": 0.4}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sc2"}, {"op": "put", "id": "sc3", "piece": "sentencecheck", "at": "full", "who": "The red ball", "does": "?"}]},
+      {"say": "Your turn! The red ball, something. Pick the words that finish the sentence."},
+      {"turn": {"type": "word", "ask": "The red ball...", "tiles": ["rolled away", "and the hat"], "right": "rolled away", "into": {"id": "sc3", "slot": "does"},
+        "hint": "Which one tells what the ball did?",
+        "not_yet": "Not quite yet. And the hat doesn't say what happened.",
+        "then": [{"op": "check", "id": "sc3", "show": true}],
+        "after": "The red ball rolled away. Now it's whole!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "A whole sentence says who, and what they do!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sc3"}, {"op": "put", "id": "w2", "piece": "write", "at": "full", "lines": ["The big dog", "The dog ran"]}]},
+      {"say": ["Now back to the problem.", "The big dog, or the dog ran. Which is a whole sentence?"]},
+      {"turn": {"type": "choose", "ask": "Which is whole?", "must": true,
+        "options": [{"id": "big", "t": "The big dog", "hear": "The big dog"}, {"id": "ran", "t": "The dog ran", "hear": "The dog ran"}],
+        "right": "ran",
+        "hint": "Which one says what the dog did?",
+        "not_yet": "Not quite yet. The big dog doesn't say what the dog did.",
+        "after": [{"t": "The dog ran! Who, and what they did.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Say who, then what they do. Every time."}
+    ]}
+  ]
+}
