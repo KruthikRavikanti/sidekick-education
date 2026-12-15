@@ -1,0 +1,360 @@
+{
+ "id": "ri-1-8-1",
+ "tag": "READING · REASONS",
+ "title": "Why does the author say so?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.1.8-1",
+  "name": "Identify reasons that support points in a text",
+  "slip": "Says the point again instead of a reason"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ants are helpful",
+  "problem": "Read: \"Ants are helpful. They clean up crumbs. They help plants grow.\" What reasons does the author give?",
+  "kid_answer": "",
+  "answer": "They clean up crumbs. They help plants grow.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A reason answers why. Ask: why does the author say that?",
+ "end": "Ants clean up crumbs and help plants grow!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a page about ants.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Ants are helpful. They clean up crumbs. They help plants grow.",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "The author says ants are helpful. Why? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What reason does the author give?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What reason?",
+      "options": [
+       {
+        "id": "help",
+        "t": "they're helpful",
+        "hear": "they're helpful"
+       },
+       {
+        "id": "crumbs",
+        "t": "they clean crumbs",
+        "hear": "they clean crumbs"
+       }
+      ],
+      "right": "crumbs",
+      "hint": "A reason tells why.",
+      "reply": {
+       "help": [
+        "Lots of kids say the point again.",
+        "Ants are helpful is the point. A reason tells why ants are helpful."
+       ],
+       "crumbs": "Yes! Let's find all the reasons."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Ants are helpful. That's the author's point.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Ants are helpful.",
+         "style": "under"
+        }
+       ]
+      },
+      {
+       "t": "Why? They clean up crumbs.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "clean up crumbs.",
+         "style": "hl"
+        }
+       ]
+      },
+      {
+       "t": "And they help plants grow.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "help plants grow.",
+         "style": "hl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "web",
+       "at": "full",
+       "big": true,
+       "center": "Ants are helpful",
+       "spokes": [
+        "clean up crumbs",
+        "help plants grow"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "The point in the middle. The reasons around it."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "We should recycle. It keeps trash out of the sea.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Why should we recycle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why?",
+      "must": true,
+      "options": [
+       {
+        "id": "should",
+        "t": "we should recycle",
+        "hear": "we should recycle"
+       },
+       {
+        "id": "sea",
+        "t": "less trash in the sea",
+        "hear": "less trash in the sea"
+       }
+      ],
+      "right": "sea",
+      "hint": "Read the second sentence.",
+      "not_yet": "Not quite yet. That's the point. Which one tells why?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "trash out of the sea.",
+        "style": "hl"
+       }
+      ],
+      "after": "Less trash in the sea. That's the reason!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A reason answers why. Ask: why does the author say that!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "web",
+       "at": "full",
+       "big": true,
+       "center": "Ants are helpful",
+       "spokes": [
+        "clean up crumbs",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Add the other reason."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Another reason",
+      "tiles": [
+       "ants are small",
+       "help plants grow"
+      ],
+      "right": "help plants grow",
+      "into": {
+       "id": "w2",
+       "slot": "s1"
+      },
+      "hint": "Look back: they help plants grow.",
+      "not_yet": "Not quite yet. Which one tells why ants are helpful?",
+      "after": [
+       {
+        "t": "Ants clean up crumbs and help plants grow!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look for the reasons that tell why."
+    }
+   ]
+  }
+ ]
+}

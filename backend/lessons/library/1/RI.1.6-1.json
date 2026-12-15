@@ -1,0 +1,350 @@
+{
+ "id": "ri-1-6-1",
+ "tag": "READING · WORDS AND PICTURES",
+ "title": "What the picture shows",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.1.6-1",
+  "name": "Tell information from pictures apart from information in the words",
+  "slip": "Mixes up what the words say and what the picture shows"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ants page",
+  "problem": "The words say ants live in colonies. The picture shows an ant. Which told you ants live in colonies? Which showed what an ant looks like?",
+  "kid_answer": "",
+  "answer": "the words; the picture",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Ask: did I read it in the words, or see it in the picture?",
+ "end": "The words told the facts. The picture showed the ant!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a page about ants.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "sp",
+         "piece": "storypage",
+         "at": "full",
+         "lines": [
+          "Ants live in colonies."
+         ],
+         "icon": "ant",
+         "bigpic": true
+        }
+       ]
+      },
+      "This page has words and a picture. Which one tells what? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which told you ants live in colonies?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "options": [
+       {
+        "id": "words",
+        "t": "the words",
+        "hear": "the words"
+       },
+       {
+        "id": "pic",
+        "t": "the picture",
+        "hear": "the picture"
+       }
+      ],
+      "right": "words",
+      "hint": "Can a picture of one ant show a colony?",
+      "reply": {
+       "pic": [
+        "Lots of kids mix up the picture and the words.",
+        "The picture shows one ant. The words told us about colonies."
+       ],
+       "words": "Yes! Let's look at both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The words tell a fact. Ants live in colonies.",
+       "do": [
+        {
+         "op": "light",
+         "id": "sp",
+         "words": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The picture shows what an ant looks like.",
+       "do": [
+        {
+         "op": "light",
+         "id": "sp",
+         "words": [],
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "sp",
+         "part": "picture",
+         "when": 0.3
+        }
+       ]
+      },
+      "Each one tells you something different."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sp"
+      },
+      {
+       "op": "put",
+       "id": "sp2",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "Owls hunt at night."
+       ],
+       "icon": "owl",
+       "bigpic": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which showed you an owl has big round eyes?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "must": true,
+      "options": [
+       {
+        "id": "words",
+        "t": "the words",
+        "hear": "the words"
+       },
+       {
+        "id": "pic",
+        "t": "the picture",
+        "hear": "the picture"
+       }
+      ],
+      "right": "pic",
+      "hint": "Do the words say anything about eyes?",
+      "not_yet": "Not quite yet. The words only say owls hunt at night.",
+      "then": [
+       {
+        "op": "mark",
+        "id": "sp2",
+        "part": "picture"
+       }
+      ],
+      "after": "The picture! The words didn't say it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask: did I read it in the words, or see it in the picture!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sp2"
+      },
+      {
+       "op": "put",
+       "id": "sp3",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "Ants live in colonies."
+       ],
+       "icon": "ant",
+       "bigpic": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which showed what an ant looks like?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "must": true,
+      "options": [
+       {
+        "id": "words",
+        "t": "the words",
+        "hear": "the words"
+       },
+       {
+        "id": "pic",
+        "t": "the picture",
+        "hear": "the picture"
+       }
+      ],
+      "right": "pic",
+      "then": [
+       {
+        "op": "mark",
+        "id": "sp3",
+        "part": "picture"
+       }
+      ],
+      "hint": "Which part can you see?",
+      "not_yet": "Not quite yet. Do the words tell what an ant looks like?",
+      "after": [
+       {
+        "t": "The words told the facts. The picture showed the ant!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Words tell, pictures show."
+    }
+   ]
+  }
+ ]
+}

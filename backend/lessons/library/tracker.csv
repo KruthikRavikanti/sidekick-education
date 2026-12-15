@@ -140,7 +140,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 139,1.MD.B.3-1,1,Math,Measurement & Data,Tell time to the hour and half hour,Read the hour on an analog clock,done,1/1.MD.B.3-1.json,pass,pass,2026-12-15 00:16,short hand hour; clock hands markable
 140,1.MD.B.3-2,1,Math,Measurement & Data,Tell time to the hour and half hour,Read half past the hour,done,1/1.MD.B.3-2.json,pass,pass,2026-12-15 00:16,half past: hour it passed; sweep
 141,1.MD.B.3-3,1,Math,Measurement & Data,Tell time to the hour and half hour,Match analog and digital times,done,1/1.MD.B.3-3.json,pass,pass,2026-12-15 00:17,6 means 30 minutes; digital match
-142,1.MD.C.4-1,1,Math,Measurement & Data,Organize and read data with 3 categories,Sort data into up to 3 categories,done,1/1.MD.C.4-1.json,pass,pass,2026-12-15 01:29,bins sort: one home each
+142,1.MD.C.4-1,1,Math,Measurement & Data,Organize and read data with 3 categories,Sort data into up to 3 categories,done,1/1.MD.C.4-1.json,pass,pass,2026-12-15 01:42,bins sort: one home each
 143,1.MD.C.4-2,1,Math,Measurement & Data,Organize and read data with 3 categories,Answer how many in each and in all,done,1/1.MD.C.4-2.json,pass,pass,2026-12-15 00:19,picture graph: in all vs in each
 144,1.MD.C.4-3,1,Math,Measurement & Data,Organize and read data with 3 categories,Compare categories (how many more or less),done,1/1.MD.C.4-3.json,pass,pass,2026-12-15 00:19,matchrows extras = how many more
 145,1.NBT.A.1-1,1,Math,Number & Operations in Base Ten,"Count, read, and write to 120",Count to 120 from any starting number,done,1/1.NBT.A.1-1.json,pass,pass,2026-12-15 00:22,count past 100 and 109; hundredchart big
@@ -231,11 +231,11 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 230,RI.1.2-2,1,Reading/ELA,Reading: Informational Text,Main topic and key details,Retell key details,done,1/RI.1.2-2.json,pass,pass,2026-12-15 01:35,first next then; order into word tiles
 231,RI.1.3-1,1,Reading/ELA,Reading: Informational Text,Connections between events and ideas,"Describe the connection between two individuals, events, ideas, or pieces of information",done,1/RI.1.3-1.json,pass,pass,2026-12-15 01:36,so joins facts; big causeeffect
 232,RI.1.4-1,1,Reading/ELA,Reading: Informational Text,Clarify word meanings,Ask and answer questions to clarify words and phrases,done,1/RI.1.4-1.json,pass,pass,2026-12-15 01:36,clue after the comma: colony
-233,RI.1.5-1,1,Reading/ELA,Reading: Informational Text,Text features,"Know and use headings, tables of contents, glossaries, menus, icons",todo,1/RI.1.5-1.json,,,,
-234,RI.1.6-1,1,Reading/ELA,Reading: Informational Text,Pictures vs words,Tell information from pictures apart from information in the words,todo,1/RI.1.6-1.json,,,,
-235,RI.1.7-1,1,Reading/ELA,Reading: Informational Text,Use illustrations to describe key ideas,Use illustrations and details to describe key ideas,todo,1/RI.1.7-1.json,,,,
-236,RI.1.8-1,1,Reading/ELA,Reading: Informational Text,Reasons an author gives,Identify reasons that support points in a text,todo,1/RI.1.8-1.json,,,,
-237,RI.1.9-1,1,Reading/ELA,Reading: Informational Text,Compare two texts on a topic,Identify basic similarities and differences between two texts on the same topic,todo,1/RI.1.9-1.json,,,,
+233,RI.1.5-1,1,Reading/ELA,Reading: Informational Text,Text features,"Know and use headings, tables of contents, glossaries, menus, icons",done,1/RI.1.5-1.json,pass,pass,2026-12-15 01:38,contents and glossary; tap a row
+234,RI.1.6-1,1,Reading/ELA,Reading: Informational Text,Pictures vs words,Tell information from pictures apart from information in the words,done,1/RI.1.6-1.json,pass,pass,2026-12-15 01:41,"words tell, pictures show"
+235,RI.1.7-1,1,Reading/ELA,Reading: Informational Text,Use illustrations to describe key ideas,Use illustrations and details to describe key ideas,done,1/RI.1.7-1.json,pass,pass,2026-12-15 01:41,"diagram with big labels: ant parts, roots"
+236,RI.1.8-1,1,Reading/ELA,Reading: Informational Text,Reasons an author gives,Identify reasons that support points in a text,done,1/RI.1.8-1.json,pass,pass,2026-12-15 01:39,point vs reason; web
+237,RI.1.9-1,1,Reading/ELA,Reading: Informational Text,Compare two texts on a topic,Identify basic similarities and differences between two texts on the same topic,done,1/RI.1.9-1.json,pass,pass,2026-12-15 01:42,two books big; 3-bin sort
 238,RL.1.1-1,1,Reading/ELA,Reading: Literature,Ask and answer questions about key details,Answer questions using key details from the story,todo,1/RL.1.1-1.json,,,,
 239,RL.1.1-2,1,Reading/ELA,Reading: Literature,Ask and answer questions about key details,Ask questions about key details,todo,1/RL.1.1-2.json,,,,
 240,RL.1.10-1,1,Reading/ELA,Reading: Literature,Read grade 1 stories and poems,Read prose and poetry of appropriate complexity for grade 1 with support,todo,1/RL.1.10-1.json,,,,

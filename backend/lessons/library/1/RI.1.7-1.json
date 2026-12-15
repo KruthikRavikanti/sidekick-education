@@ -1,0 +1,343 @@
+{
+ "id": "ri-1-7-1",
+ "tag": "READING · DIAGRAMS",
+ "title": "A picture that teaches",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.1.7-1",
+  "name": "Use illustrations and details to describe key ideas",
+  "slip": "Describes the picture without the idea"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Parts of an ant",
+  "problem": "The words say an ant has a head, a thorax, and an abdomen. Use the diagram and the words to tell the parts of an ant.",
+  "kid_answer": "",
+  "answer": "head, thorax, abdomen, and six legs",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A diagram shows where the parts are. The words tell their names.",
+ "end": "Head, thorax, abdomen, and six legs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a diagram of an insect, like an ant.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "diagram",
+         "at": "full",
+         "kind": "insect",
+         "big": true
+        }
+       ]
+      },
+      "The words say an ant has a head, a thorax, and an abdomen.",
+      "What does this diagram help explain? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does this diagram help explain?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What?",
+      "options": [
+       {
+        "id": "live",
+        "t": "where ants live",
+        "hear": "where ants live"
+       },
+       {
+        "id": "parts",
+        "t": "an ant's parts",
+        "hear": "an ant's parts"
+       }
+      ],
+      "right": "parts",
+      "hint": "What do the dots point to?",
+      "reply": {
+       "live": [
+        "Lots of kids describe the picture or guess.",
+        "But a diagram shows an idea. This one shows an ant's parts."
+       ],
+       "parts": "Yes! Let's name them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The words said head.",
+       "do": [
+        {
+         "op": "label",
+         "id": "d",
+         "part": "head",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Thorax, in the middle.",
+       "do": [
+        {
+         "op": "label",
+         "id": "d",
+         "part": "thorax",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "And abdomen, at the back.",
+       "do": [
+        {
+         "op": "label",
+         "id": "d",
+         "part": "abdomen",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The diagram also shows the legs. Words and diagram work together.",
+       "do": [
+        {
+         "op": "label",
+         "id": "d",
+         "part": "legs",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "diagram",
+       "at": "full",
+       "kind": "plant",
+       "big": true,
+       "labels": [
+        "flower",
+        "leaf",
+        "stem"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The words say: roots drink water from the ground. Tap the roots."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the roots",
+      "on": "d2",
+      "value": "roots",
+      "hint": "Roots are under the ground.",
+      "not_yet": "Not quite yet. Look under the ground.",
+      "then": [
+       {
+        "op": "label",
+        "id": "d2",
+        "part": "roots"
+       }
+      ],
+      "after": "The roots! Under the ground."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A diagram shows where the parts are. The words tell their names!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "diagram",
+       "at": "full",
+       "kind": "insect",
+       "big": true,
+       "labels": [
+        "thorax",
+        "abdomen",
+        "legs"
+       ]
+      },
+      {
+       "op": "ask",
+       "id": "d3",
+       "part": "head"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which part goes in the blank?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Which part?",
+      "tiles": [
+       "wings",
+       "head"
+      ],
+      "right": "head",
+      "into": {
+       "id": "d3",
+       "slot": "head"
+      },
+      "hint": "It's at the front.",
+      "not_yet": "Not quite yet. The words said head, thorax, abdomen. Which is at the front?",
+      "after": [
+       {
+        "t": "Head, thorax, abdomen, and six legs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the words and the diagram together."
+    }
+   ]
+  }
+ ]
+}

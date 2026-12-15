@@ -1,0 +1,417 @@
+{
+ "id": "ri-1-5-1",
+ "tag": "READING · FIND IT FAST",
+ "title": "Let the book help you find it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.1.5-1",
+  "name": "Know and use headings, tables of contents, glossaries, menus, icons",
+  "slip": "Reads every page to find one fact"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What ants eat",
+  "problem": "Use the table of contents to find the page about \"What ants eat.\"",
+  "kid_answer": "",
+  "answer": "page 6",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The contents page tells you where to turn. The glossary tells you what words mean.",
+ "end": "Page 6! The contents page showed the way.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the contents page of an ant book.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "contents",
+         "at": "full",
+         "kind": "contents",
+         "title": "All About Ants",
+         "rows": [
+          [
+           "Where ants live",
+           2
+          ],
+          [
+           "What ants eat",
+           6
+          ],
+          [
+           "Ant babies",
+           10
+          ],
+          [
+           "Words to know",
+           14
+          ]
+         ]
+        }
+       ]
+      },
+      "You want to find out what ants eat. Where should you look? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How can you find the page about what ants eat?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How?",
+      "options": [
+       {
+        "id": "all",
+        "t": "read every page",
+        "hear": "read every page"
+       },
+       {
+        "id": "toc",
+        "t": "the contents",
+        "hear": "the contents"
+       }
+      ],
+      "right": "toc",
+      "hint": "This page lists every part of the book.",
+      "reply": {
+       "all": [
+        "Lots of kids read every page to find one fact. That takes a long time!",
+        "The contents page lists each part and tells you its page."
+       ],
+       "toc": "Yes! Let's use it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "This is the contents page. Each line is a part of the book.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "c",
+         "part": "r0",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What ants eat. Follow the line across: page 6.",
+       "do": [
+        {
+         "op": "color",
+         "id": "c",
+         "row": 1,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "contents",
+       "at": "full",
+       "kind": "glossary",
+       "title": "Words to know",
+       "rows": [
+        [
+         "colony",
+         "a big group of ants"
+        ],
+        [
+         "queen",
+         "the ant that lays eggs"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "At the back is the glossary. It tells what the bold words mean.",
+       "do": [
+        {
+         "op": "color",
+         "id": "g",
+         "row": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "contents",
+       "at": "full",
+       "kind": "contents",
+       "title": "All About Bees",
+       "rows": [
+        [
+         "Where bees live",
+         2
+        ],
+        [
+         "Making honey",
+         8
+        ],
+        [
+         "Bee babies",
+         12
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This is a bee book. Tap the part about making honey."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the part",
+      "on": "c2",
+      "value": "Making honey",
+      "hint": "Look for the word honey.",
+      "not_yet": "Not quite yet. Read each line. Which one says honey?",
+      "then": [
+       {
+        "op": "color",
+        "id": "c2",
+        "row": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "Making honey, page 8!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The contents page tells you where to turn. The glossary tells you what words mean!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "contents",
+       "at": "full",
+       "kind": "contents",
+       "title": "All About Ants",
+       "rows": [
+        [
+         "Where ants live",
+         2
+        ],
+        [
+         "What ants eat",
+         6
+        ],
+        [
+         "Ant babies",
+         10
+        ],
+        [
+         "Words to know",
+         14
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What page tells what ants eat?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which page?",
+      "must": true,
+      "options": [
+       {
+        "id": "2",
+        "t": "2",
+        "hear": "2"
+       },
+       {
+        "id": "6",
+        "t": "6",
+        "hear": "6"
+       },
+       {
+        "id": "10",
+        "t": "10",
+        "hear": "10"
+       }
+      ],
+      "right": "6",
+      "then": [
+       {
+        "op": "color",
+        "id": "c3",
+        "row": 1,
+        "style": "sun"
+       }
+      ],
+      "hint": "Find What ants eat, then follow the line.",
+      "not_yet": "Not quite yet. Find the line that says What ants eat.",
+      "after": [
+       {
+        "t": "Page 6! The contents page showed the way.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the contents page to find things fast."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,379 @@
+{
+ "id": "ri-1-9-1",
+ "tag": "READING · TWO BOOKS",
+ "title": "Same and different",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.1.9-1",
+  "name": "Identify basic similarities and differences between two texts on the same topic",
+  "slip": "Talks about only one text"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two ant books",
+  "problem": "Two ant books. Tell one thing both books said and one thing only one book said.",
+  "kid_answer": "",
+  "answer": "Both: ants have six legs. Only Book 2: ants can swim.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Check both books. Same in both? Or only in one?",
+ "end": "Both say six legs. Only Book 2 says ants swim!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two books about ants.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "twotexts",
+         "at": "full",
+         "big": true,
+         "left": {
+          "title": "Book 1",
+          "text": "Ants live in nests. Ants have six legs."
+         },
+         "right": {
+          "title": "Book 2",
+          "text": "Ants have six legs. Ants can swim."
+         }
+        }
+       ]
+      },
+      "Two books about ants. What is the same? What is different? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What did both books say?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Both said...",
+      "options": [
+       {
+        "id": "swim",
+        "t": "ants can swim",
+        "hear": "ants can swim"
+       },
+       {
+        "id": "legs",
+        "t": "six legs",
+        "hear": "six legs"
+       }
+      ],
+      "right": "legs",
+      "hint": "Look for it in Book 1 and in Book 2.",
+      "reply": {
+       "swim": [
+        "Lots of kids look at just one book.",
+        "Only Book 2 says ants can swim. Check both books."
+       ],
+       "legs": "Yes! Let's check both books."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Book 1 says ants have six legs.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "b",
+         "side": 0,
+         "match": "Ants have six legs",
+         "style": "lime"
+        }
+       ]
+      },
+      {
+       "t": "Book 2 says it too. Same!",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "b",
+         "side": 1,
+         "match": "Ants have six legs",
+         "style": "lime"
+        }
+       ]
+      },
+      {
+       "t": "Only Book 1 says ants live in nests.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "b",
+         "side": 0,
+         "match": "Ants live in nests",
+         "style": "sun"
+        }
+       ]
+      },
+      {
+       "t": "Only Book 2 says ants can swim. Different!",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "b",
+         "side": 1,
+         "match": "Ants can swim",
+         "style": "sun"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "bn",
+       "piece": "bins",
+       "at": "full",
+       "big": true,
+       "bins": [
+        "Book 1 only",
+        "Both",
+        "Book 2 only"
+       ],
+       "cards": [
+        "nests",
+        "six legs",
+        "swim"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort the facts. Book 1 only, both, or Book 2 only?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "bn",
+      "right": {
+       "nests": 0,
+       "six legs": 1,
+       "swim": 2
+      },
+      "hint": "Both books said six legs.",
+      "not_yet": "Not quite yet. Which book said each fact?",
+      "after": "Nests, Book 1. Six legs, both. Swim, Book 2."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Check both books. Same in both? Or only in one!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "bn"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "twotexts",
+       "at": "full",
+       "big": true,
+       "left": {
+        "title": "Book 1",
+        "text": "Ants live in nests. Ants have six legs."
+       },
+       "right": {
+        "title": "Book 2",
+        "text": "Ants have six legs. Ants can swim."
+       }
+      },
+      {
+       "op": "highlight",
+       "id": "b2",
+       "side": 0,
+       "match": "Ants have six legs",
+       "style": "lime"
+      },
+      {
+       "op": "highlight",
+       "id": "b2",
+       "side": 1,
+       "match": "Ants have six legs",
+       "style": "lime"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Now tell one thing only one book said."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only one said...",
+      "must": true,
+      "options": [
+       {
+        "id": "legs",
+        "t": "six legs",
+        "hear": "six legs"
+       },
+       {
+        "id": "swim",
+        "t": "ants can swim",
+        "hear": "ants can swim"
+       }
+      ],
+      "right": "swim",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "b2",
+        "side": 1,
+        "match": "Ants can swim",
+        "style": "sun"
+       }
+      ],
+      "hint": "Which fact is in just one book?",
+      "not_yet": "Not quite yet. Both books said six legs.",
+      "after": [
+       {
+        "t": "Both say six legs. Only Book 2 says ants swim!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Compare both books, not just one."
+    }
+   ]
+  }
+ ]
+}

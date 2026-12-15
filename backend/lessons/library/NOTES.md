@@ -92,3 +92,4 @@
 - text piece for grade 1 passages: size big with wide 560, so phones print it near 16px.
 - causeeffect: big: true for K to 2 (560 wide, 25px boxes).
 - An order turn into word tiles: start the tiles as "?" (empty strings draw as blobs), and keep items to one short word each.
+- diagram: big: true for K to 2 (21px labels, kept inside the frame). twotexts: big: true (25px). A 3-bin big sort stays in one row.
