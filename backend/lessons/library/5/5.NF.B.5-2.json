@@ -1,0 +1,388 @@
+{
+ "id": "g5-nfb5-2",
+ "tag": "FRACTIONS · TIMES LESS THAN 1",
+ "title": "Part of it is smaller",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NF.B.5-2",
+  "name": "Know multiplying by a fraction less than 1 makes it smaller",
+  "slip": "Is surprised that 1/2 x 8 < 8"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "1/2 times 8",
+  "problem": "Is 1/2 x 8 greater than, less than, or equal to 8? Is 4/4 x 9 greater than, less than, or equal to 9?",
+  "kid_answer": "",
+  "answer": "Less than (4); equal",
+  "open": true
+ },
+ "facts": [
+  "8 ÷ 2 = 4",
+  "4 < 8",
+  "4/4 = 1",
+  "1 × 9 = 9"
+ ],
+ "trick": "Times a fraction less than 1 means taking part of it, so it gets smaller. Times 1, like 4/4, keeps it the same.",
+ "end": "Part of it is smaller!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two amounts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "comparesign",
+         "at": "full",
+         "left": "1/2 × 8",
+         "right": "8",
+         "sign": "?"
+        }
+       ]
+      },
+      "Which is bigger? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can multiplying make 8 smaller?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Smaller?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "What is half of 8?",
+      "reply": {
+       "no": [
+        "Lots of kids are surprised by this.",
+        "1/2 times 8 means half of 8. Half is smaller."
+       ],
+       "yes": "Yes! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "1/2 times 8 means half of 8.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "fracset",
+         "at": "full",
+         "total": 8,
+         "num": 1,
+         "den": 2,
+         "icon": "apple"
+        },
+        {
+         "op": "split",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Take 1 of the 2 groups: 4.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "f",
+         "when": 0.4
+        },
+        {
+         "op": "write",
+         "id": "f",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "4 is less than 8. So 1/2 times 8 is less than 8.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "f"
+        },
+        {
+         "op": "put",
+         "id": "s1",
+         "piece": "comparesign",
+         "at": "full",
+         "left": "1/2 × 8",
+         "right": "8",
+         "sign": "?"
+        },
+        {
+         "op": "sign",
+         "id": "s1",
+         "to": "<",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s1"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "4/4 × 9",
+       "right": "9",
+       "sign": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sign goes between 4/4 times 9 and 9?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4/4 × 9 __ 9",
+      "must": true,
+      "options": [
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": ">"
+       },
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "<"
+       },
+       {
+        "id": "eq",
+        "t": "=",
+        "hear": "="
+       }
+      ],
+      "right": "eq",
+      "hint": "4/4 is one whole.",
+      "not_yet": "Not quite yet. 4/4 is 1, and 1 times 9 is 9. They're equal.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s2",
+        "to": "="
+       }
+      ],
+      "after": "Equal! 4/4 is 1."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Times a fraction less than 1 means taking part of it, so it gets smaller. Times 1, like 4/4, keeps it the same!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "1/2 × 8",
+       "right": "8",
+       "sign": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sign goes between 1/2 × 8 and 8?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1/2 × 8 __ 8",
+      "must": true,
+      "options": [
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": ">"
+       },
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "<"
+       },
+       {
+        "id": "eq",
+        "t": "=",
+        "hear": "="
+       }
+      ],
+      "right": "lt",
+      "hint": "Half of 8 is 4.",
+      "not_yet": "Not quite yet. 1/2 × 8 = 4, and 4 is less than 8.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s3",
+        "to": "<"
+       }
+      ],
+      "after": [
+       {
+        "t": "Part of it is smaller!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Part of it is smaller."
+    }
+   ]
+  }
+ ]
+}

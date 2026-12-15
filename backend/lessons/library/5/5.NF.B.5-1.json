@@ -1,0 +1,491 @@
+{
+ "id": "g5-nfb5-1",
+ "tag": "FRACTIONS · BIGGER OR SMALLER?",
+ "title": "More than 1 grows, less than 1 shrinks",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NF.B.5-1",
+  "name": "Compare product size to factor size without multiplying",
+  "slip": "Thinks multiplying always makes bigger"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "5/4 times 20",
+  "problem": "Without calculating: is 5/4 x 20 more or less than 20? Is 3/5 x 40 more or less than 40?",
+  "kid_answer": "",
+  "answer": "More; less",
+  "open": true
+ },
+ "facts": [
+  "20 ÷ 4 = 5",
+  "5 × 5 = 25",
+  "40 ÷ 5 = 8",
+  "8 × 3 = 24",
+  "5/4 > 1",
+  "3/5 < 1"
+ ],
+ "trick": "Look at the fraction. More than 1 makes the number bigger. Less than 1 makes it smaller. Exactly 1 keeps it the same.",
+ "end": "Compare the fraction to 1!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a product to think about.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "5/4 × 20",
+          "more or less than 20?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "You don't even have to multiply. Let's see why."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does multiplying always make a number bigger?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always bigger?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Think about half of something.",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "Half of 20 is 10, and that's multiplying by 1/2. Less than 1 makes it smaller."
+       ],
+       "no": "Right! It depends on the fraction."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's 20, cut into 4 equal parts.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "20",
+           "segs": [
+            {
+             "w": 1,
+             "t": ""
+            },
+            {
+             "w": 1,
+             "t": ""
+            },
+            {
+             "w": 1,
+             "t": ""
+            },
+            {
+             "w": 1,
+             "t": ""
+            }
+           ],
+           "total": "20"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "5/4 means 5 of those parts. That's 1 more than the whole bar.",
+       "do": [
+        {
+         "op": "add",
+         "id": "t",
+         "label": "5/4 × 20",
+         "segs": [
+          {
+           "w": 1,
+           "t": "",
+           "color": "sun"
+          },
+          {
+           "w": 1,
+           "t": "",
+           "color": "sun"
+          },
+          {
+           "w": 1,
+           "t": "",
+           "color": "sun"
+          },
+          {
+           "w": 1,
+           "t": "",
+           "color": "sun"
+          },
+          {
+           "w": 1,
+           "t": "",
+           "color": "sun"
+          }
+         ],
+         "total": "more",
+         "when": 0.5
+        }
+       ]
+      },
+      "5/4 is more than 1, so 5/4 times 20 is more than 20.",
+      "More than 1 grows. Less than 1 shrinks."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "40",
+         "segs": [
+          {
+           "w": 1,
+           "t": ""
+          },
+          {
+           "w": 1,
+           "t": ""
+          },
+          {
+           "w": 1,
+           "t": ""
+          },
+          {
+           "w": 1,
+           "t": ""
+          },
+          {
+           "w": 1,
+           "t": ""
+          }
+         ],
+         "total": "40"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 3/5 times 40 more or less than 40?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3/5 × 40 is",
+      "must": true,
+      "options": [
+       {
+        "id": "less",
+        "t": "less than 40",
+        "hear": "less than 40"
+       },
+       {
+        "id": "more",
+        "t": "more than 40",
+        "hear": "more than 40"
+       }
+      ],
+      "right": "less",
+      "hint": "Is 3/5 more or less than 1?",
+      "not_yet": "Not quite yet. 3/5 is less than 1, so it takes only part of 40. That's less.",
+      "then": [
+       {
+        "op": "add",
+        "id": "t2",
+        "label": "3/5 × 40",
+        "segs": [
+         {
+          "w": 1,
+          "t": "",
+          "color": "sun"
+         },
+         {
+          "w": 1,
+          "t": "",
+          "color": "sun"
+         },
+         {
+          "w": 1,
+          "t": "",
+          "color": "sun"
+         }
+        ],
+        "total": "less"
+       }
+      ],
+      "after": "Less! 3/5 is under 1."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look at the fraction. More than 1 makes the number bigger. Less than 1 makes it smaller. Exactly 1 keeps it the same!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "20",
+         "segs": [
+          {
+           "w": 1,
+           "t": ""
+          },
+          {
+           "w": 1,
+           "t": ""
+          },
+          {
+           "w": 1,
+           "t": ""
+          },
+          {
+           "w": 1,
+           "t": ""
+          }
+         ],
+         "total": "20"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 5/4 × 20 more or less than 20?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5/4 × 20 is",
+      "must": true,
+      "options": [
+       {
+        "id": "more",
+        "t": "more than 20",
+        "hear": "more than 20"
+       },
+       {
+        "id": "less",
+        "t": "less than 20",
+        "hear": "less than 20"
+       }
+      ],
+      "right": "more",
+      "hint": "Is 5/4 more or less than 1?",
+      "not_yet": "Not quite yet. 5/4 is more than 1, so the answer is more than 20.",
+      "then": [
+       {
+        "op": "add",
+        "id": "t3",
+        "label": "5/4 × 20",
+        "segs": [
+         {
+          "w": 1,
+          "t": "",
+          "color": "sun"
+         },
+         {
+          "w": 1,
+          "t": "",
+          "color": "sun"
+         },
+         {
+          "w": 1,
+          "t": "",
+          "color": "sun"
+         },
+         {
+          "w": 1,
+          "t": "",
+          "color": "sun"
+         },
+         {
+          "w": 1,
+          "t": "",
+          "color": "sun"
+         }
+        ],
+        "total": "more"
+       }
+      ],
+      "after": [
+       {
+        "t": "Compare the fraction to 1!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Compare the fraction to 1."
+    }
+   ]
+  }
+ ]
+}

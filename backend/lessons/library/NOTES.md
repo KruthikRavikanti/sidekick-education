@@ -378,3 +378,9 @@
 - share `dealt: 1` starts with a round already dealt, so the board matches "each friend has 1 so far".
 - `fracdivide` now takes up to 6 wholes and 24 pieces (was 4 and 16), for 4 ÷ 1/5 and 6 ÷ 1/3. Tests added.
 - Keep the factor order on fracarea the same as the problem (a is the first factor), so the label reads like the problem.
+
+## Grade 5 math 7: scaling and unit fraction division (5.NF.B.5-1 to 5.NF.B.7-2)
+
+- Six lessons: 5/4 × 20 is more than 20 (tape bars: 4 parts, then 5 parts); 1/2 × 8 < 8 and 4/4 × 9 = 9; 2 1/2 = 5/2 then half of it; 2/3 of 3/4 on fracarea (shade 3/4 first, so a = 3/4); 1/3 ÷ 4 = 1/12; 4 ÷ 1/5 = 20 with fracdivide.
+- To show a piece being cut up, keep the original bar and `add` a copy underneath, then split the copy. The cut-up part then lines up under what it came from.
+- tape `add` with segs of one color draws the scaled amount under the original, so a longer or shorter bar shows more or less without numbers.
