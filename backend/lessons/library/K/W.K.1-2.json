@@ -1,0 +1,77 @@
+{
+  "id": "w-k-1-2",
+  "tag": "WRITING · SAY WHY",
+  "title": "Add a reason with because",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "W.K.1-2", "name": "Give a reason for the opinion", "slip": "Gives no reason, or says because and stops"},
+  "source": {"label": "A problem like yours", "title": "Why I like it", "problem": "I like pizza best. Add why you like it.", "kid_answer": "", "answer": "because it is cheesy", "open": true},
+  "facts": [],
+  "trick": "Because opens the door. The why comes after it.",
+  "end": "I like pizza best because it is cheesy!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's some writing. I like pizza best.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "sp", "piece": "storypage", "at": "full", "lines": ["I like pizza best"], "icon": "pizza"}]},
+        "The page says, add why you like it. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which one tells why?"},
+      {"turn": {"type": "choose", "ask": "Which tells why?",
+        "options": [{"id": "bare", "t": "because.", "hear": "because."}, {"id": "why", "t": "because it is cheesy.", "hear": "because it is cheesy."}],
+        "right": "why",
+        "hint": "Does it say what is good about pizza?",
+        "reply": {
+          "bare": ["Lots of kids write because and stop.", "But because needs more words after it. Those words are the why."],
+          "why": "Yes! Let's see how it works."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "sp"}, {"op": "put", "id": "sp2", "piece": "storypage", "at": "full", "lines": ["I like pizza best", "because it is cheesy."], "icon": "pizza"}]},
+      {"say": [
+        {"t": "I like pizza best. That's what I think.", "do": [{"op": "light", "id": "sp2", "words": [0, 1, 2, 3], "when": 0.2}]},
+        {"t": "Because opens the door to the why.", "do": [{"op": "light", "id": "sp2", "words": [4], "when": 0.1}]},
+        {"t": "It is cheesy. That's the why! It's my reason.", "do": [{"op": "light", "id": "sp2", "words": [5, 6, 7], "when": 0.1}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sp2"}, {"op": "put", "id": "sp3", "piece": "storypage", "at": "full", "lines": ["I like dogs because"], "icon": "dog"}]},
+      {"say": "Your turn! I like dogs because. What words tell why?"},
+      {"turn": {"type": "choose", "ask": "Which is a reason?", "must": true,
+        "options": [{"id": "again", "t": "I like dogs.", "hear": "I like dogs."}, {"id": "soft", "t": "they are soft.", "hear": "they are soft."}],
+        "right": "soft",
+        "hint": "What is good about dogs?",
+        "not_yet": "Not quite yet. That doesn't tell why. What is good about dogs?",
+        "after": "I like dogs because they are soft. That's a reason!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Because opens the door. The why comes after it!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sp3"}, {"op": "put", "id": "sp4", "piece": "storypage", "at": "full", "lines": ["I like pizza best"], "icon": "pizza"}]},
+      {"say": ["Now back to the problem.", "Add the why. Tap the words in order: because it is cheesy."]},
+      {"turn": {"type": "order", "ask": "Add the why", "items": ["cheesy.", "because", "is", "it"], "right": [1, 3, 2, 0],
+        "hint": "Start with because.",
+        "not_yet": "Not quite yet. Start with because, then it.",
+        "then": [{"op": "putaway", "id": "sp4"}, {"op": "put", "id": "sp5", "piece": "storypage", "at": "full", "lines": ["I like pizza best", "because it is cheesy."], "icon": "pizza"}, {"op": "light", "id": "sp5", "words": [4, 5, 6, 7]}],
+        "after": [{"t": "I like pizza best because it is cheesy!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "An opinion and a reason. Great writing!"}
+    ]}
+  ]
+}

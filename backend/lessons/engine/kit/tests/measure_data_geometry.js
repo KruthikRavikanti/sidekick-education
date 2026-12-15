@@ -105,3 +105,6 @@ r = run('evidence', { question: 'What do frogs eat?', sentences: ['Frogs live ne
 r = run('bookparts', { title: 'Frogs', author: 'A. Reader', icon: 'frog' }); has('bookparts title', r, 'Frogs'); ok('bookparts no names at first', !/title page<\/b>/.test(r.html));
 r = run('bookparts', { title: 'Frogs' }, [{ op: 'names', show: true }]); ok('bookparts names', /front cover<\/b>/.test(r.html) && /back cover<\/b>/.test(r.html));
 r = run('storypage', { lines: ['Owls see well at night.'], icon: 'owl', bigpic: true }); ok('storypage big picture', /spic bp/.test(r.html));
+r = run('storypage', { lines: ['This is pizza.', 'I like pizza best!'], icon: 'pizza' }, [{ op: 'light', words: [3, 4, 6] }]); ok('storypage light three words', (r.html.match(/wd lit/g) || []).length === 3);
+r = run('storypage', { lines: ['I like pizza.'] }, [{ op: 'light', words: [0] }, { op: 'light', words: [] }]); ok('storypage light clears', !/wd lit/.test(r.html));
+refuses('storypage light no word', () => run('storypage', { lines: ['I like pizza.'] }, [{ op: 'light', words: [9] }]));

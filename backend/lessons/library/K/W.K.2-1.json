@@ -1,0 +1,78 @@
+{
+  "id": "w-k-2-1",
+  "tag": "WRITING · NAME YOUR TOPIC",
+  "title": "Say what you're writing about",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "W.K.2-1", "name": "Name what they are writing about", "slip": "Tells a made-up story instead of naming the topic"},
+  "source": {"label": "A problem like yours", "title": "An animal I know", "problem": "Draw and write about an animal you know. What is it?", "kid_answer": "", "answer": "This is a dog.", "open": true},
+  "facts": [],
+  "trick": "Start with This is. Name what you're writing about.",
+  "end": "This is a dog. Now everyone knows your topic!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "The page says, write about an animal you know. What is it?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "cat"}], "count": false, "big": true}]},
+        "Here's a drawing of a cat. What should the first words say? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which words should come first?"},
+      {"turn": {"type": "choose", "ask": "Start with...",
+        "options": [{"id": "story", "t": "A cat flew to the moon.", "hear": "A cat flew to the moon."}, {"id": "name", "t": "This is a cat.", "hear": "This is a cat."}],
+        "right": "name",
+        "hint": "The page asks: what is it?",
+        "reply": {
+          "story": ["That's a fun made-up story! Lots of kids start a story here.", "But this page wants real things about the animal. First, name it."],
+          "name": "Yes! You named the animal."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "sp", "piece": "storypage", "at": "full", "lines": ["This is a cat.", "Cats have soft fur."], "icon": "cat"}]},
+      {"say": [
+        {"t": "This is a cat. Those words name what I'm writing about.", "do": [{"op": "light", "id": "sp", "words": [0, 1, 2, 3], "when": 0.2}]},
+        "That's called the topic.",
+        {"t": "Then I tell real things about it. Cats have soft fur.", "do": [{"op": "light", "id": "sp", "words": [], "when": 0.1}, {"op": "point", "id": "sp", "i": 4, "when": 0.5}]},
+        {"t": "No flying to the moon. Just true things about cats!", "do": [{"op": "point", "id": "sp", "when": 0.1}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sp"}, {"op": "put", "id": "p2", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "fish"}], "count": false, "big": true}]},
+      {"say": "Your turn! Here's a drawing of a fish. Which words name the topic?"},
+      {"turn": {"type": "choose", "ask": "Which names it?", "must": true,
+        "options": [{"id": "space", "t": "A fish went to space.", "hear": "A fish went to space."}, {"id": "name", "t": "This is a fish.", "hear": "This is a fish."}],
+        "right": "name",
+        "hint": "Start with This is.",
+        "not_yet": "Not quite yet. That's make-believe. Which words just name the animal?",
+        "after": "This is a fish. That names the topic!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Start with This is. Name what you're writing about!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p2"}, {"op": "put", "id": "p3", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "dog"}], "count": false, "big": true}]},
+      {"say": ["Now back to the problem.", "Here's a dog you know. Name it. Tap the words in order: This is a dog."]},
+      {"turn": {"type": "order", "ask": "Name the topic", "items": ["dog.", "This", "a", "is"], "right": [1, 3, 2, 0],
+        "hint": "Start with This.",
+        "not_yet": "Not quite yet. Start with This, then is.",
+        "then": [{"op": "putaway", "id": "p3"}, {"op": "put", "id": "sp2", "piece": "storypage", "at": "full", "lines": ["This is a dog."], "icon": "dog", "bigpic": true}],
+        "after": [{"t": "This is a dog. Now everyone knows your topic!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Next, you can tell true things about dogs."}
+    ]}
+  ]
+}

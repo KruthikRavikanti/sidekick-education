@@ -115,9 +115,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 114,RL.K.6-1,K,Reading/ELA,Reading: Literature,Author and illustrator,Name the author and illustrator and what each does,done,K/RL.K.6-1.json,pass,pass,2026-12-14 23:42,book big print; tap author and illustrator
 115,RL.K.7-1,K,Reading/ELA,Reading: Literature,Illustrations and the story,Describe how pictures connect to the story,done,K/RL.K.7-1.json,pass,pass,2026-12-14 23:48,"picture to story part; Max with hat, Pip with heart"
 116,RL.K.9-1,K,Reading/ELA,Reading: Literature,Compare characters' adventures,Compare the adventures and experiences of characters in familiar stories,done,K/RL.K.9-1.json,pass,pass,2026-12-14 23:48,new storyrows piece: two stories lined up part by part
-117,W.K.1-1,K,Reading/ELA,Writing,"Opinion writing (drawing, dictating, writing)",State an opinion about a topic or book,todo,K/W.K.1-1.json,,,,
-118,W.K.1-2,K,Reading/ELA,Writing,"Opinion writing (drawing, dictating, writing)",Give a reason for the opinion,todo,K/W.K.1-2.json,,,,
-119,W.K.2-1,K,Reading/ELA,Writing,Informative writing,Name what they are writing about,todo,K/W.K.2-1.json,,,,
+117,W.K.1-1,K,Reading/ELA,Writing,"Opinion writing (drawing, dictating, writing)",State an opinion about a topic or book,done,K/W.K.1-1.json,pass,pass,2026-12-14 23:52,opinion; build I like pizza best
+118,W.K.1-2,K,Reading/ELA,Writing,"Opinion writing (drawing, dictating, writing)",Give a reason for the opinion,done,K/W.K.1-2.json,pass,pass,2026-12-14 23:53,because plus reason; build the why
+119,W.K.2-1,K,Reading/ELA,Writing,Informative writing,Name what they are writing about,done,K/W.K.2-1.json,pass,pass,2026-12-14 23:53,"name the topic, not a story"
 120,W.K.2-2,K,Reading/ELA,Writing,Informative writing,Supply some information about the topic,todo,K/W.K.2-2.json,,,,
 121,W.K.3-1,K,Reading/ELA,Writing,Narrative writing,Tell about one or more events in order,todo,K/W.K.3-1.json,,,,
 122,W.K.3-2,K,Reading/ELA,Writing,Narrative writing,React to what happened,todo,K/W.K.3-2.json,,,,

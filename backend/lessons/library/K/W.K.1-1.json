@@ -1,0 +1,78 @@
+{
+  "id": "w-k-1-1",
+  "tag": "WRITING · SAY WHAT YOU THINK",
+  "title": "Tell what you like best",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "W.K.1-1", "name": "State an opinion about a topic or book", "slip": "Names the topic without saying what they think"},
+  "source": {"label": "A problem like yours", "title": "My favorite food", "problem": "Draw and write: What is your favorite food?", "kid_answer": "", "answer": "I like pizza best!", "open": true},
+  "facts": [],
+  "trick": "Tell what you think! Use I like, I love, or the best.",
+  "end": "I like pizza best! That tells what you think.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "The page says, draw and write. What is your favorite food?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "pizza"}], "count": false, "big": true}]},
+        "Here's a drawing of pizza. What should the words say? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which words fit the question best?"},
+      {"turn": {"type": "choose", "ask": "The words say...",
+        "options": [{"id": "is", "t": "This is pizza.", "hear": "This is pizza."}, {"id": "like", "t": "I like pizza best!", "hear": "I like pizza best!"}],
+        "right": "like",
+        "hint": "The question asks what you like.",
+        "reply": {
+          "is": ["That names the food, and lots of kids stop there.", "But the page asks what you like. Let's say what you think."],
+          "like": "Yes! Let's see why that one fits."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "sp", "piece": "storypage", "at": "full", "lines": ["This is pizza.", "I like pizza best!"], "icon": "pizza"}]},
+      {"say": [
+        {"t": "This is pizza. That only names the food.", "do": [{"op": "light", "id": "sp", "words": [0, 1, 2], "when": 0.1}]},
+        {"t": "I like pizza best! That tells what I think.", "do": [{"op": "light", "id": "sp", "words": [3, 4, 6], "when": 0.4}]},
+        "What you think is called your opinion.",
+        "Words like I like, I love, and best tell your opinion."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sp"}, {"op": "put", "id": "p2", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "dog"}], "count": false, "big": true}]},
+      {"say": "Your turn! Here's a drawing of a dog. Which words tell an opinion?"},
+      {"turn": {"type": "choose", "ask": "Which is an opinion?", "must": true,
+        "options": [{"id": "see", "t": "I see a dog.", "hear": "I see a dog."}, {"id": "best", "t": "Dogs are best!", "hear": "Dogs are the best!"}],
+        "right": "best",
+        "hint": "Listen for a word like best.",
+        "not_yet": "Not quite yet. That tells what is there. Which tells what you think?",
+        "after": "Dogs are the best! That's an opinion."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Tell what you think! Use I like, I love, or the best."]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p2"}, {"op": "put", "id": "p3", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "pizza"}], "count": false, "big": true}]},
+      {"say": ["Now back to the problem.", "Build the words for the pizza drawing. Tap them in order: I like pizza best."]},
+      {"turn": {"type": "order", "ask": "Build the words", "items": ["pizza", "like", "I", "best!"], "right": [2, 1, 0, 3],
+        "hint": "Start with I.",
+        "not_yet": "Not quite yet. Start with I, then like.",
+        "then": [{"op": "putaway", "id": "p3"}, {"op": "put", "id": "sp2", "piece": "storypage", "at": "full", "lines": ["I like pizza best!"], "icon": "pizza", "bigpic": true}, {"op": "light", "id": "sp2", "words": [0, 1, 3]}],
+        "after": [{"t": "I like pizza best! That tells what you think.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Now your writing has an opinion."}
+    ]}
+  ]
+}

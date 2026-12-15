@@ -61,3 +61,5 @@
 - book piece: big: true gives readable bylines on small screens. Use it whenever a turn asks about the author or illustrator.
 - New piece storyrows: two stories as rows of picture panels lined up part by part. Columns tap, tagcol marks same or different. Good for RL.K.9, RL.1.9, RL.2.9 and any compare-two-versions lesson for young readers. twotexts is too wordy for K.
 - A "picture shows" lesson needs the picture to show the event, not just the character (Max plus the hat, not Max alone).
+- K choose turns with sentence-length options: use 2 options, not 3. Three sentence chips pass the robot but the card shrinks to tiny print on desktop.
+- K writing skills: make the finish an order turn that builds the sentence from word chips, then show the result on a storypage (light op colors key words). Checkable, and it feels like writing.
