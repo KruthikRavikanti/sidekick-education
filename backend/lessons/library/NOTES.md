@@ -83,3 +83,4 @@
 - Word indexes (proofread fix i, storypage light, agreement subject/verb) are not checked by anything: count from 0 and read the last frame's sentence before marking done. L.1.2-1 first capitalized came instead of sam.
 - write with no size draws big: a filled sentence over about 22 characters runs off a phone. Use size small for long sentences.
 - Icons on cream cards (bins, sort cards) can wash out (snow, rain, rock, bed). For K to 1 sorts with tricky icons, use short word cards.
+- vowelsound: use big: true for K to 2, and quiet: true whenever the board must not give the answer away (the sound name shows only after sign, set or a switch).

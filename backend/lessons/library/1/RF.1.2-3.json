@@ -1,0 +1,354 @@
+{
+ "id": "rf-1-2-3",
+ "tag": "READING · FIRST, MIDDLE, LAST",
+ "title": "Hear each sound in its place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.1.2-3",
+  "name": "Isolate and say initial, medial vowel, and final sounds",
+  "slip": "Skips the vowel, or says s for sh"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ship",
+  "problem": "In \"ship,\" what is the first sound? The middle sound? The last?",
+  "kid_answer": "",
+  "answer": "sh, i, p",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Stretch the word. Listen for the first, middle, and last sound.",
+ "end": "sh! Ship starts with sh.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three sound boxes for ship.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "soundboxes",
+         "at": "full",
+         "n": 3
+        }
+       ]
+      },
+      "Ship. What is the first sound? The middle? The last? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is the first sound in ship?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First sound?",
+      "options": [
+       {
+        "id": "s",
+        "t": "s",
+        "hear": "sss"
+       },
+       {
+        "id": "sh",
+        "t": "sh",
+        "hear": "shhh"
+       }
+      ],
+      "right": "sh",
+      "hint": "Say ship slowly. Is it sss, or shhh?",
+      "reply": {
+       "s": [
+        "Lots of kids hear just sss at the start.",
+        "But ship starts with shhh: two letters, s and h, making one sound."
+       ],
+       "sh": "Yes! Let's find all three."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Stretch it: shhh, ih, p.",
+      {
+       "t": "First sound: shhh.",
+       "do": [
+        {
+         "op": "letter",
+         "id": "s",
+         "i": 0,
+         "t": "sh",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Middle sound: ih. That's the vowel. Don't skip it!",
+       "do": [
+        {
+         "op": "letter",
+         "id": "s",
+         "i": 1,
+         "t": "i",
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "s",
+         "i": 1,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Last sound: p.",
+       "do": [
+        {
+         "op": "letter",
+         "id": "s",
+         "i": 2,
+         "t": "p",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "soundboxes",
+       "at": "full",
+       "n": 3,
+       "letters": [
+        "h",
+        "",
+        "p"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Hop. What is the middle sound?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Middle sound?",
+      "must": true,
+      "options": [
+       {
+        "id": "o",
+        "t": "o",
+        "hear": "ah, the o in hop"
+       },
+       {
+        "id": "p",
+        "t": "p",
+        "hear": "p"
+       }
+      ],
+      "right": "o",
+      "hint": "Say hop slowly: h, ah, p.",
+      "not_yet": "Not quite yet. P is the last sound. What's in the middle?",
+      "then": [
+       {
+        "op": "letter",
+        "id": "s2",
+        "i": 1,
+        "t": "o"
+       },
+       {
+        "op": "color",
+        "id": "s2",
+        "i": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "o! h, o, p."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Stretch the word. Listen for the first, middle, and last sound!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "soundboxes",
+       "at": "full",
+       "n": 3,
+       "letters": [
+        "",
+        "i",
+        "p"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "In ship, what is the first sound?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "First sound in ship?",
+      "tiles": [
+       "s",
+       "sh",
+       "h"
+      ],
+      "right": "sh",
+      "into": {
+       "id": "s3",
+       "slot": "b0"
+      },
+      "hint": "Shhh, like when it's quiet time.",
+      "not_yet": "Not quite yet. Ship starts with shhh.",
+      "after": [
+       {
+        "t": "sh! Ship starts with sh.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Every word has a first, a middle, and a last sound."
+    }
+   ]
+  }
+ ]
+}

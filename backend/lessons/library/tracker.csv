@@ -211,10 +211,10 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 210,L.1.5-4,1,Reading/ELA,Language,Word relationships,"Tell shades of meaning (look, peek, glance, stare)",done,1/L.1.5-4.json,pass,pass,2026-12-15 01:11,peek look stare shades
 211,L.1.6-1,1,Reading/ELA,Language,Use new words and conjunctions,"Use words learned from reading and conversation, including conjunctions like because",done,1/L.1.6-1.json,pass,pass,2026-12-15 01:11,because gives the reason
 212,RF.1.1-1,1,Reading/ELA,Reading: Foundational Skills,Features of a sentence,Know a sentence starts with a capital and ends with punctuation,done,1/RF.1.1-1.json,pass,pass,2026-12-15 01:12,sentence spans lines: capital to end mark
-213,RF.1.2-1,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,Tell long from short vowels in one-syllable words,todo,1/RF.1.2-1.json,,,,
-214,RF.1.2-2,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,"Blend sounds into words, including consonant blends",todo,1/RF.1.2-2.json,,,,
-215,RF.1.2-3,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,"Isolate and say initial, medial vowel, and final sounds",todo,1/RF.1.2-3.json,,,,
-216,RF.1.2-4,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,Segment words into each sound,todo,1/RF.1.2-4.json,,,,
+213,RF.1.2-1,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,Tell long from short vowels in one-syllable words,done,1/RF.1.2-1.json,pass,pass,2026-12-15 01:16,cap vs cape with quiet big vowelsound
+214,RF.1.2-2,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,"Blend sounds into words, including consonant blends",done,1/RF.1.2-2.json,pass,pass,2026-12-15 01:14,"keep both sounds of a blend: slip, frog"
+215,RF.1.2-3,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,"Isolate and say initial, medial vowel, and final sounds",done,1/RF.1.2-3.json,pass,pass,2026-12-15 01:15,first middle last sound; sh is one sound
+216,RF.1.2-4,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,Segment words into each sound,done,1/RF.1.2-4.json,pass,pass,2026-12-15 01:15,"one box per sound: frog 4, sheep 3"
 217,RF.1.3-1,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,"Know common consonant digraphs (sh, ch, th, wh, ck)",todo,1/RF.1.3-1.json,,,,
 218,RF.1.3-2,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,Decode regularly spelled one-syllable words,todo,1/RF.1.3-2.json,,,,
 219,RF.1.3-3,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,Know final -e and vowel team patterns for long vowels,todo,1/RF.1.3-3.json,,,,

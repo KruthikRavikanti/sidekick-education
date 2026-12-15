@@ -1,0 +1,367 @@
+{
+ "id": "rf-1-2-4",
+ "tag": "READING · EVERY SOUND",
+ "title": "One box for each sound",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.1.2-4",
+  "name": "Segment words into each sound",
+  "slip": "Breaks words into chunks instead of sounds"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Frog",
+  "problem": "Say each sound in \"frog.\"",
+  "kid_answer": "",
+  "answer": "f, r, o, g (4 sounds)",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Stretch the word like a rubber band. Each sound gets its own box.",
+ "end": "f, r, o, g. Four sounds in frog!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are sound boxes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "soundboxes",
+         "at": "full",
+         "n": 4
+        }
+       ]
+      },
+      "Frog. How many sounds? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many sounds are in frog?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many sounds?",
+      "options": [
+       {
+        "id": "two",
+        "t": "2",
+        "hear": "2"
+       },
+       {
+        "id": "four",
+        "t": "4",
+        "hear": "4"
+       }
+      ],
+      "right": "four",
+      "hint": "Stretch it: f, r, o, g.",
+      "reply": {
+       "two": [
+        "Fr and og are chunks, and lots of kids split words that way.",
+        "But each sound gets its own box. Let's stretch it."
+       ],
+       "four": "Yes! Let's put each one in a box."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Stretch frog slowly.",
+      {
+       "t": "f.",
+       "do": [
+        {
+         "op": "letter",
+         "id": "s",
+         "i": 0,
+         "t": "f",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "r.",
+       "do": [
+        {
+         "op": "letter",
+         "id": "s",
+         "i": 1,
+         "t": "r",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "aw.",
+       "do": [
+        {
+         "op": "letter",
+         "id": "s",
+         "i": 2,
+         "t": "o",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "g.",
+       "do": [
+        {
+         "op": "letter",
+         "id": "s",
+         "i": 3,
+         "t": "g",
+         "when": 0.2
+        }
+       ]
+      },
+      "Four sounds, four boxes. f and r are two sounds, even though they go together."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "soundboxes",
+       "at": "full",
+       "n": 3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sheep. Sh, ee, p. How many sounds?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sounds in sheep?",
+      "must": true,
+      "options": [
+       {
+        "id": "five",
+        "t": "5",
+        "hear": "5"
+       },
+       {
+        "id": "three",
+        "t": "3",
+        "hear": "3"
+       }
+      ],
+      "right": "three",
+      "hint": "Sh is one sound. Ee is one sound.",
+      "not_yet": "Not quite yet. Sheep has 5 letters, but count the sounds: sh, ee, p.",
+      "then": [
+       {
+        "op": "letter",
+        "id": "s2",
+        "i": 0,
+        "t": "sh"
+       },
+       {
+        "op": "letter",
+        "id": "s2",
+        "i": 1,
+        "t": "ee"
+       },
+       {
+        "op": "letter",
+        "id": "s2",
+        "i": 2,
+        "t": "p"
+       }
+      ],
+      "after": "3 sounds! sh, ee, p."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Stretch the word like a rubber band. Each sound gets its own box!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "tiles",
+       "at": "full",
+       "tiles": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "kind": "letter"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Frog. Tap the sounds in order."
+     ]
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Spell frog",
+      "items": [
+       "o",
+       "g",
+       "f",
+       "r"
+      ],
+      "right": [
+       2,
+       3,
+       0,
+       1
+      ],
+      "into": {
+       "id": "t"
+      },
+      "hint": "f first, then r.",
+      "not_yet": "Not quite yet. Stretch it: f, r, o, g.",
+      "after": [
+       {
+        "t": "f, r, o, g. Four sounds in frog!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count sounds, not letters or chunks."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "id": "rf-1-2-1",
+ "tag": "READING · LONG AND SHORT VOWELS",
+ "title": "Cap or cape?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.1.2-1",
+  "name": "Tell long from short vowels in one-syllable words",
+  "slip": "Hears all vowels as the same"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cap or cape",
+  "problem": "Which word has a long vowel sound: cap or cape?",
+  "kid_answer": "",
+  "answer": "cape",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A long vowel says its own name. A short vowel makes its quick sound.",
+ "end": "Cape! The a says its name.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the word cap.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "v",
+         "piece": "vowelsound",
+         "at": "full",
+         "word": "cap",
+         "spot": 1,
+         "sound": "short",
+         "big": true,
+         "quiet": true
+        }
+       ]
+      },
+      "Cap and cape. Which one has a long vowel? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word has the long vowel sound?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is long?",
+      "options": [
+       {
+        "id": "cap",
+        "t": "cap",
+        "hear": "cap"
+       },
+       {
+        "id": "cape",
+        "t": "cape",
+        "hear": "cape"
+       }
+      ],
+      "right": "cape",
+      "hint": "Which a says its name, like the letter A?",
+      "reply": {
+       "cap": [
+        "Lots of kids hear them as the same.",
+        "Listen: cap has a quick a. Cape has an a that says its name: A."
+       ],
+       "cape": "Yes! Let's hear why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Cap. The a is short, a quick sound, like in apple.",
+       "do": [
+        {
+         "op": "sign",
+         "id": "v",
+         "show": true,
+         "when": 0.4
+        },
+        {
+         "op": "key",
+         "id": "v",
+         "show": true,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Cape. Now the a says its own name: A.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "v",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "v2",
+         "piece": "vowelsound",
+         "at": "full",
+         "word": "cape",
+         "spot": 1,
+         "sound": "long",
+         "big": true,
+         "quiet": true
+        },
+        {
+         "op": "sign",
+         "id": "v2",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      },
+      "That's a long vowel. The e at the end is quiet. It helps the a say its name."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "v2"
+      },
+      {
+       "op": "put",
+       "id": "v3",
+       "piece": "vowelsound",
+       "at": "full",
+       "word": "bite",
+       "spot": 1,
+       "sound": "short",
+       "big": true,
+       "quiet": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Bite. Is the i short or long? Switch it to match the word."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Short or long?",
+      "on": "v3",
+      "right": "long",
+      "hint": "Does the i say its name, like I?",
+      "not_yet": "Not quite yet. In bite, the i says its name.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "v3",
+        "show": true
+       }
+      ],
+      "after": "Long! Bite, with an i that says its name. Bit has a short i."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A long vowel says its own name. A short vowel makes its quick sound!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "v3"
+      },
+      {
+       "op": "put",
+       "id": "v4",
+       "piece": "vowelsound",
+       "at": "full",
+       "word": "cape",
+       "spot": 1,
+       "sound": "long",
+       "big": true,
+       "quiet": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which word has a long vowel: cap or cape?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is long?",
+      "must": true,
+      "options": [
+       {
+        "id": "cape",
+        "t": "cape",
+        "hear": "cape"
+       },
+       {
+        "id": "cap",
+        "t": "cap",
+        "hear": "cap"
+       }
+      ],
+      "right": "cape",
+      "then": [
+       {
+        "op": "sign",
+        "id": "v4",
+        "show": true
+       },
+       {
+        "op": "key",
+        "id": "v4",
+        "show": true
+       }
+      ],
+      "hint": "Listen for a that says A.",
+      "not_yet": "Not quite yet. In cap, the a is quick. Which one says A?",
+      "after": [
+       {
+        "t": "Cape! The a says its name.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Long vowels say their name. Short vowels are quick."
+    }
+   ]
+  }
+ ]
+}

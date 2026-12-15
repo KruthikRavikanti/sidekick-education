@@ -42,3 +42,6 @@ refuses('storyrows text short', () => run('storyrows', { rows: [{ name: 'A', pan
 r = run('panels', { panels: [{ icons: ['bed'], t: 'I woke up.' }, { icons: [], t: '' }], big: true }, [{ op: 'pics', i: 1, icons: ['heart'] }, { op: 'words', i: 1, text: 'It was fun!' }]); ok('panels big class', /class="pnl big"/.test(r.html)); has('panels pics words', r, 'It was fun!'); ok('panels pics set', r.s.P[1].ic[0] === 'heart');
 r = run('web', { center: 'Bears', spokes: ['live in caves', '?'], big: true }); ok('web big class', /class="web big"/.test(r.html));
 r = run('tenses', { past: 'ran', present: 'runs', future: 'will run', sentence: 'I ? fast.' }, [{ op: 'point', time: 'future' }]); has('tenses point time', r, 'I will run fast.');
+r = run('vowelsound', { word: 'cape', spot: 1, sound: 'long', quiet: true }); ok('vowelsound quiet hides the sound name', !/it says its own name/.test(r.html) && !/long a/.test(r.html));
+r = run('vowelsound', { word: 'cape', spot: 1, sound: 'long', quiet: true, big: true }, [{ op: 'sign' }]); has('vowelsound quiet shows after sign', r, 'it says its own name'); ok('vowelsound big print', /font-size:74px/.test(r.html));
+r = run('vowelsound', { word: 'bite', spot: 1, quiet: true }, [{ op: 'set', sound: 'long' }]); has('vowelsound set shows the name', r, 'long i');

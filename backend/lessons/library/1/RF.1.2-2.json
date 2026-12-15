@@ -1,0 +1,385 @@
+{
+ "id": "rf-1-2-2",
+ "tag": "READING · BLEND SOUNDS",
+ "title": "Keep every sound in the blend",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.1.2-2",
+  "name": "Blend sounds into words, including consonant blends",
+  "slip": "Drops the second sound of a blend"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Slip",
+  "problem": "Blend these sounds: s, l, i, p.",
+  "kid_answer": "",
+  "answer": "slip",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Say every sound, then slide them together. Don't drop any!",
+ "end": "Slip! s, l, i, p.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are four sounds on tiles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "blend",
+         "at": "full",
+         "word": "slip",
+         "sounds": [
+          "s",
+          "l",
+          "i",
+          "p"
+         ]
+        }
+       ]
+      },
+      "Four sounds: s, l, i, p. What word do they make? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What word do the sounds make?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What word?",
+      "options": [
+       {
+        "id": "sip",
+        "t": "sip",
+        "hear": "sip"
+       },
+       {
+        "id": "slip",
+        "t": "slip",
+        "hear": "slip"
+       }
+      ],
+      "right": "slip",
+      "hint": "Did you hear the l?",
+      "reply": {
+       "sip": [
+        "Lots of kids drop the second sound in a blend.",
+        "But the l is there too! s, l, together: sl."
+       ],
+       "slip": "Yes! Let's blend it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "s.",
+       "do": [
+        {
+         "op": "sound",
+         "id": "b",
+         "i": 0,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "l.",
+       "do": [
+        {
+         "op": "sound",
+         "id": "b",
+         "i": 1,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "ih.",
+       "do": [
+        {
+         "op": "sound",
+         "id": "b",
+         "i": 2,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "p.",
+       "do": [
+        {
+         "op": "sound",
+         "id": "b",
+         "i": 3,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Now slide them together. Slip!",
+       "do": [
+        {
+         "op": "sound",
+         "id": "b",
+         "when": 0.05
+        },
+        {
+         "op": "slide",
+         "id": "b",
+         "when": 0.4
+        }
+       ]
+      },
+      "s and l stay together at the start: sl."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "blend",
+       "at": "full",
+       "word": "frog",
+       "sounds": [
+        "f",
+        "r",
+        "o",
+        "g"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! f, r, o, g. What word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What word?",
+      "must": true,
+      "options": [
+       {
+        "id": "fog",
+        "t": "fog",
+        "hear": "fog"
+       },
+       {
+        "id": "frog",
+        "t": "frog",
+        "hear": "frog"
+       }
+      ],
+      "right": "frog",
+      "hint": "Keep the r with the f: fr.",
+      "not_yet": "Not quite yet. Don't drop the r.",
+      "then": [
+       {
+        "op": "slide",
+        "id": "b2"
+       }
+      ],
+      "after": "Frog! f, r, o, g."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say every sound, then slide them together. Don't drop any!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "blend",
+       "at": "full",
+       "word": "slip",
+       "sounds": [
+        "s",
+        "l",
+        "i",
+        "p"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "s, l, i, p. What word?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What word?",
+      "must": true,
+      "options": [
+       {
+        "id": "lip",
+        "t": "lip",
+        "hear": "lip"
+       },
+       {
+        "id": "slip",
+        "t": "slip",
+        "hear": "slip"
+       },
+       {
+        "id": "sip",
+        "t": "sip",
+        "hear": "sip"
+       }
+      ],
+      "right": "slip",
+      "then": [
+       {
+        "op": "slide",
+        "id": "b3"
+       }
+      ],
+      "hint": "s and l together at the start.",
+      "not_yet": "Not quite yet. Use all four sounds: s, l, i, p.",
+      "after": [
+       {
+        "t": "Slip! s, l, i, p.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Blend every sound. The middle ones count too."
+    }
+   ]
+  }
+ ]
+}
