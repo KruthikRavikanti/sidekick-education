@@ -4,11 +4,11 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 3,K.CC.A.1-3,K,Math,Counting & Cardinality,Count to 100 by ones and tens,Count by tens to 100,done,K/K.CC.A.1-3.json,pass,pass,2026-12-14 21:38,blocks add a ten per count; chart column; slip 21
 4,K.CC.A.2-1,K,Math,Counting & Cardinality,Count forward from any number,Start counting forward from a given number instead of 1,done,K/K.CC.A.2-1.json,pass,pass,2026-12-14 21:40,count on from 14; dimmed 1-13 shows already counted
 5,K.CC.A.2-2,K,Math,Counting & Cardinality,Count forward from any number,Count forward across a decade from a given start (e.g. from 37 to 43),done,K/K.CC.A.2-2.json,pass,pass,2026-12-14 21:40,chart rows by tens 30-49; slip 30
-6,K.CC.A.3-1,K,Math,Counting & Cardinality,Read and write numerals 0 to 20,Recognize numerals 0 to 20,todo,K/K.CC.A.3-1.json,,,,
-7,K.CC.A.3-2,K,Math,Counting & Cardinality,Read and write numerals 0 to 20,Write numerals 0 to 20,todo,K/K.CC.A.3-2.json,,,,
-8,K.CC.A.3-3,K,Math,Counting & Cardinality,Read and write numerals 0 to 20,"Match a numeral to a set of objects, including 0 for an empty set",todo,K/K.CC.A.3-3.json,,,,
-9,K.CC.B.4-1,K,Math,Counting & Cardinality,Connect counting to how many (cardinality),Touch each object exactly once while saying one number name,todo,K/K.CC.B.4-1.json,,,,
-10,K.CC.B.4-2,K,Math,Counting & Cardinality,Connect counting to how many (cardinality),Know the last number said tells how many are in the set,todo,K/K.CC.B.4-2.json,,,,
+6,K.CC.A.3-1,K,Math,Counting & Cardinality,Read and write numerals 0 to 20,Recognize numerals 0 to 20,done,K/K.CC.A.3-1.json,pass,pass,2026-12-14 21:45,"number cards 21 12 2; blocks show 1 ten 2 ones; numberpath taps 19, 16"
+7,K.CC.A.3-2,K,Math,Counting & Cardinality,Read and write numerals 0 to 20,Write numerals 0 to 20,done,K/K.CC.A.3-2.json,pass,pass,2026-12-14 21:46,"blocks then keypad writes 13, 14; finish tiles 71 17 7"
+8,K.CC.A.3-3,K,Math,Counting & Cardinality,Read and write numerals 0 to 20,"Match a numeral to a set of objects, including 0 for an empty set",done,K/K.CC.A.3-3.json,pass,pass,2026-12-14 21:44,cookies eaten 3 to 0; tap apples to zero
+9,K.CC.B.4-1,K,Math,Counting & Cardinality,Connect counting to how many (cardinality),Touch each object exactly once while saying one number name,done,K/K.CC.B.4-1.json,pass,pass,2026-12-14 21:46,coins moved to counted one by one; tap 11 blocks
+10,K.CC.B.4-2,K,Math,Counting & Cardinality,Connect counting to how many (cardinality),Know the last number said tells how many are in the set,done,K/K.CC.B.4-2.json,pass,pass,2026-12-14 21:44,counters count up to 7; tap 9 crayons then how many
 11,K.CC.B.4-3,K,Math,Counting & Cardinality,Connect counting to how many (cardinality),Understand the count stays the same no matter the order or arrangement,todo,K/K.CC.B.4-3.json,,,,
 12,K.CC.B.4-4,K,Math,Counting & Cardinality,Connect counting to how many (cardinality),Know each next number is one more,todo,K/K.CC.B.4-4.json,,,,
 13,K.CC.B.5-1,K,Math,Counting & Cardinality,Count to answer 'how many?' up to 20,"Count up to 20 objects in a line, array, or circle",todo,K/K.CC.B.5-1.json,,,,

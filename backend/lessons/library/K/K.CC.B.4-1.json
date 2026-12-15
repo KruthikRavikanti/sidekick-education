@@ -1,0 +1,76 @@
+{
+  "id": "k-cc-b-4-1",
+  "tag": "MATH · COUNTING THINGS",
+  "title": "Touch each one once",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.B.4-1", "name": "Touch each object exactly once while saying one number name", "slip": "Counts the same thing twice, or skips one"},
+  "source": {"label": "A problem like yours", "title": "Count the pennies", "problem": "How many pennies?", "kid_answer": "", "answer": "8", "open": true},
+  "facts": ["4 + 4 = 8", "8 + 1 = 9", "10 + 1 = 11", "5 + 6 = 11"],
+  "trick": "Touch each one once. Say one number each time.",
+  "end": "8 pennies! Each one counted once.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "How many pennies are here?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "pictures", "at": "full", "groups": [{"n": 8, "icon": "coin", "label": "to count"}, {"n": 0, "icon": "coin", "label": "counted"}], "per": 4, "count": false}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": ["When we count fast, we can count one penny twice.", "Then we get nine. Do you think there are nine?"]},
+      {"turn": {"type": "choose", "ask": "Are there nine pennies?",
+        "options": [{"id": "yes", "t": "Yes, nine"}, {"id": "check", "t": "Let's check"}],
+        "right": "check",
+        "hint": "Counting fast can trick us. How could we be sure?",
+        "reply": {
+          "yes": ["Lots of kids count fast and get nine.", "Let's count slowly, one at a time, and see."],
+          "check": "Good idea. Let's count them slowly, one at a time."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Move each penny as you count it. One.", "do": [{"op": "move", "id": "c", "from": 0, "to": 1, "n": 1, "when": 0.75}]},
+        {"t": "Two. Three. Four.", "do": [{"op": "move", "id": "c", "from": 0, "to": 1, "n": 1, "when": 0.1}, {"op": "move", "id": "c", "from": 0, "to": 1, "n": 1, "when": 0.45}, {"op": "move", "id": "c", "from": 0, "to": 1, "n": 1, "when": 0.8}]},
+        {"t": "Five. Six. Seven. Eight.", "do": [{"op": "move", "id": "c", "from": 0, "to": 1, "n": 1, "when": 0.1}, {"op": "move", "id": "c", "from": 0, "to": 1, "n": 1, "when": 0.35}, {"op": "move", "id": "c", "from": 0, "to": 1, "n": 1, "when": 0.6}, {"op": "move", "id": "c", "from": 0, "to": 1, "n": 1, "when": 0.85}]},
+        {"t": "Each penny moved once, so it got one number.", "do": [{"op": "mark", "id": "c", "part": "g1", "style": "glow", "when": 0.4}]},
+        "Nothing was counted twice, and nothing was skipped."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "c", "part": "g1", "style": "off"}, {"op": "putaway", "id": "c"}, {"op": "put", "id": "s", "piece": "pictures", "at": "full", "groups": [{"n": 11, "icon": "block", "label": "blocks"}], "per": 6, "count": false}]},
+      {"say": "Your turn! Count these blocks. Tap each one once as you say its number."},
+      {"turn": {"type": "tap", "ask": "Tap each block once.", "on": "s", "count": 11,
+        "hint": "Start at the first block. Tap it and say one. Then move to the next.",
+        "not_yet": "Not quite yet. Tap every block, one at a time, until none are left.",
+        "after": "Eleven blocks! You touched each one just once."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Touch each one once, and say one number each time!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "s"}, {"op": "put", "id": "c2", "piece": "pictures", "at": "full", "groups": [{"n": 0, "icon": "coin", "label": "to count"}, {"n": 8, "icon": "coin", "label": "counted"}], "per": 4, "count": false}]},
+      {"say": ["Now back to the problem.", "We counted every penny once. How many pennies are there?"]},
+      {"turn": {"type": "number", "ask": "How many pennies?", "right": 8, "proof": "4 + 4 = 8", "tiles": [7, 8, 9], "slip": 9,
+        "hint": "The last number we said when we moved the last penny.",
+        "not_yet": "Not quite yet. We said one number for each penny. What was the last one?",
+        "then": [{"op": "label", "id": "c2", "group": 1, "text": "8 pennies"}],
+        "after": [{"t": "Eight pennies! Each one counted once.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Slow and steady, one touch for each one."}
+    ]}
+  ]
+}

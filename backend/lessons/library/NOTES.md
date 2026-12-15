@@ -7,3 +7,4 @@
 - Number words in a row get joined into one number: "thirty, one row" reads as 31, "ninety, one hundred" as 9100. Separate them with words.
 - hundredchart hop: times counts the jumps after from (from 70 by 10 times 3 reaches 100).
 - A tap turn leaves a ring on the tapped cells. Use the piece's clear before the next part so old rings don't confuse.
+- "easy" is a banned word, even in "it's easy to". A piece at full leaves no room at left: put wide pieces at right if something goes left.

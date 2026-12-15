@@ -1,0 +1,83 @@
+{
+  "id": "k-cc-b-4-2",
+  "tag": "MATH · HOW MANY",
+  "title": "The last number tells how many",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.B.4-2", "name": "Know the last number said tells how many are in the set", "slip": "Counts again from 1 when asked how many"},
+  "source": {"label": "A problem like yours", "title": "Count the buttons", "problem": "Count the buttons. How many?", "kid_answer": "", "answer": "7", "open": true},
+  "facts": ["3 + 4 = 7", "5 + 4 = 9", "4 + 2 = 6"],
+  "trick": "The last number you say is how many.",
+  "end": "7 buttons! The last number told us.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Count the buttons. How many are there?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "b", "piece": "pictures", "at": "full", "groups": [{"n": 7, "icon": "button", "label": "buttons"}], "per": 7, "count": false}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": ["Let's count them. One, two, three, four, five, six, seven.", "Now, how many buttons are there?"]},
+      {"turn": {"type": "choose", "ask": "How many buttons?",
+        "options": [{"id": "again", "t": "Count again", "hear": "Count them all again"}, {"id": "7", "t": "7", "hear": "seven"}],
+        "right": "7",
+        "hint": "Think about the very last number we said.",
+        "reply": {
+          "again": ["Lots of kids start counting all over again.", "But we already counted. Watch what the last number means."],
+          "7": "Yes. Watch why the last number tells us."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "c", "piece": "counters", "at": "full", "groups": [{"n": 0, "label": "buttons", "color": "sun"}]}]},
+      {"wait": 300},
+      {"say": [
+        {"t": "Watch the number under the buttons. One. Two. Three.", "do": [{"op": "add", "id": "c", "group": 0, "n": 1, "when": 0.55}, {"op": "add", "id": "c", "group": 0, "n": 1, "when": 0.75}, {"op": "add", "id": "c", "group": 0, "n": 1, "when": 0.92}]},
+        {"t": "Four. Five. Six. Seven.", "do": [{"op": "add", "id": "c", "group": 0, "n": 1, "when": 0.1}, {"op": "add", "id": "c", "group": 0, "n": 1, "when": 0.35}, {"op": "add", "id": "c", "group": 0, "n": 1, "when": 0.6}, {"op": "add", "id": "c", "group": 0, "n": 1, "when": 0.85}]},
+        {"t": "Each new number counts one more button.", "do": [{"op": "mark", "id": "c", "part": "count.g0", "style": "glow", "when": 0.4}]},
+        "So the last number, seven, counts all of them. Seven is how many."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "c", "part": "count.g0", "style": "off"}, {"op": "putaway", "id": "c"}, {"op": "put", "id": "p", "piece": "pictures", "at": "full", "groups": [{"n": 9, "icon": "pencil", "label": "crayons"}], "per": 9, "count": false}]},
+      {"say": "Your turn! Count the crayons. Tap each one to cross it off as you count it."},
+      {"turn": {"type": "tap", "ask": "Tap each crayon once.", "on": "p", "count": 9,
+        "hint": "Tap the first one and say one. Keep going to the end.",
+        "not_yet": "Not quite yet. Tap every crayon once.",
+        "after": "You crossed off each one as you counted. Nine."}},
+      {"wait": 300},
+      {"say": "The crayons are all still here. How many are there? No need to count again."},
+      {"turn": {"type": "number", "ask": "How many crayons?", "right": 9, "proof": "5 + 4 = 9", "tiles": [1, 8, 9],
+        "hint": "What was the last number you said?",
+        "not_yet": "Not quite yet. The last number you said tells how many.",
+        "after": "Nine crayons! The last number told you."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "The last number you say tells how many!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "b2", "piece": "pictures", "at": "full", "groups": [{"n": 7, "icon": "button", "label": "buttons"}], "per": 7, "count": false}]},
+      {"say": ["Now back to the problem.", "We counted one, two, three, four, five, six, seven. How many buttons are there?"]},
+      {"turn": {"type": "number", "ask": "How many buttons?", "right": 7, "proof": "3 + 4 = 7", "tiles": [1, 6, 7], "slip": 1,
+        "hint": "The last number we said was seven.",
+        "not_yet": "Not quite yet. The last number we said tells how many.",
+        "then": [{"op": "label", "id": "b2", "group": 0, "text": "7 buttons"}],
+        "after": [{"t": "Seven buttons! The last number told us.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Count once, then the last number is your answer."}
+    ]}
+  ]
+}

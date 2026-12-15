@@ -1,0 +1,79 @@
+{
+  "id": "k-cc-a-3-3",
+  "tag": "MATH · ZERO",
+  "title": "Zero means none",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.A.3-3", "name": "Match a numeral to a set of objects, including 0 for an empty set", "slip": "Thinks an empty plate has no number"},
+  "source": {"label": "A problem like yours", "title": "How many?", "problem": "How many cookies on the empty plate?", "kid_answer": "", "answer": "0", "open": true},
+  "facts": ["3 - 1 = 2", "2 - 1 = 1", "1 - 1 = 0", "3 - 3 = 0", "4 - 4 = 0"],
+  "trick": "None at all? Write 0.",
+  "end": "0! Zero cookies.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are two plates.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "pictures", "at": "right", "groups": [{"n": 3, "icon": "cookie", "label": "plate 1"}, {"n": 0, "icon": "cookie", "label": "plate 2"}], "count": false}]},
+        {"t": "The second plate is empty. How many cookies are on it?", "do": [{"op": "mark", "id": "c", "part": "g1", "style": "ring", "when": 0.3}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "There's nothing on that plate. What number tells how many?"},
+      {"turn": {"type": "choose", "ask": "How many on the empty plate?",
+        "options": [{"id": "none", "t": "No number", "hear": "There is no number"}, {"id": "zero", "t": "0", "hear": "zero"}],
+        "right": "zero",
+        "hint": "There is a number that means none at all.",
+        "reply": {
+          "none": ["Lots of kids think an empty plate gets no number.", "But there is a number for none. Let's watch."],
+          "zero": "Let's watch and see what zero means."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "mark", "id": "c", "part": "g1", "style": "off"}, {"op": "put", "id": "w", "piece": "write", "at": "left", "lines": ["3"], "size": "big"}]},
+      {"wait": 300},
+      {"say": [
+        {"t": "Plate one has three cookies.", "do": [{"op": "mark", "id": "c", "part": "g0", "style": "glow", "when": 0.5}]},
+        {"t": "Eat one. Two left.", "do": [{"op": "take", "id": "c", "group": 0, "n": 1, "when": 0.2}, {"op": "set", "id": "w", "lines": ["2"], "when": 0.6}]},
+        {"t": "Eat another. One left.", "do": [{"op": "take", "id": "c", "group": 0, "n": 1, "when": 0.2}, {"op": "set", "id": "w", "lines": ["1"], "when": 0.6}]},
+        {"t": "Eat the last one. None left.", "do": [{"op": "take", "id": "c", "group": 0, "n": 1, "when": 0.2}, {"op": "set", "id": "w", "lines": ["0"], "when": 0.6}]},
+        {"t": "None is a number. It's called zero.", "do": [{"op": "mark", "id": "w", "part": "l0", "style": "sun", "when": 0.4}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "c", "part": "g0", "style": "off"}, {"op": "putaway", "id": "c"}, {"op": "putaway", "id": "w"}, {"op": "put", "id": "a", "piece": "pictures", "at": "full", "groups": [{"n": 4, "icon": "apple", "label": "basket"}]}]},
+      {"say": "Your turn! Tap each apple to take it away, until there are zero."},
+      {"turn": {"type": "tap", "ask": "Take apples until there are 0.", "on": "a", "count": 4,
+        "hint": "Tap every apple. When none are left, that's zero.",
+        "not_yet": "Not quite yet. Keep tapping until no apples are left.",
+        "after": "Zero apples. The basket is empty, and zero tells us so."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "None at all? That's zero. Write a zero!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "a"}, {"op": "put", "id": "c2", "piece": "pictures", "at": "right", "groups": [{"n": 3, "icon": "cookie", "label": "plate 1"}, {"n": 0, "icon": "cookie", "label": "plate 2"}], "count": false}, {"op": "mark", "id": "c2", "part": "g1", "style": "ring"}]},
+      {"say": ["Now back to the problem.", "How many cookies are on the empty plate?"]},
+      {"turn": {"type": "number", "ask": "How many on plate 2?", "right": 0, "proof": "3 - 3 = 0", "tiles": [0, 1, 3],
+        "hint": "The plate has none at all. Which number means none?",
+        "not_yet": "Not quite yet. Look again. Are there any cookies on plate two?",
+        "then": [{"op": "label", "id": "c2", "group": 1, "text": "0 cookies"}],
+        "after": [{"t": "Zero! Zero cookies.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "An empty plate still gets a number. It's zero."}
+    ]}
+  ]
+}

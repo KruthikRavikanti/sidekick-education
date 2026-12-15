@@ -530,7 +530,7 @@ KIT.piece('blocks', {
     if (fresh.length) h += `<div class="ones fresh" data-k="fresh">${fresh.map((v) => one(v[0], v[1])).join('')}</div>`;
     if (rest.length) h += `<div class="ones" style="grid-template-columns:repeat(${Math.min(5, rest.length)},44px)">${rest.map((v) => one(v[0], v[1])).join('')}</div>`;
     h += '</div>';
-    if (s.chips) h += `<div class="chips">${s.H.length ? `<span data-part="count.hundreds">${live(s.H)} hundreds</span>` : ''}<span data-part="count.tens">${live(s.T)} tens</span><span data-part="count.ones">${live(s.O)} ones</span></div>`;
+    if (s.chips) h += `<div class="chips">${s.H.length ? `<span data-part="count.hundreds">${live(s.H)} ${live(s.H) === 1 ? 'hundred' : 'hundreds'}</span>` : ''}<span data-part="count.tens">${live(s.T)} ${live(s.T) === 1 ? 'ten' : 'tens'}</span><span data-part="count.ones">${live(s.O)} ${live(s.O) === 1 ? 'one' : 'ones'}</span></div>`;
     return h + '</div>';
   },
   ops: {

@@ -1,0 +1,85 @@
+{
+  "id": "k-cc-a-3-2",
+  "tag": "MATH · WRITING NUMBERS",
+  "title": "Writing seventeen",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.A.3-2", "name": "Write numerals 0 to 20", "slip": "Writes a teen number backward, like 71 for seventeen"},
+  "source": {"label": "A problem like yours", "title": "Write the number", "problem": "Write seventeen.", "kid_answer": "", "answer": "17", "open": true},
+  "facts": ["10 + 7 = 17", "70 + 1 = 71", "17 < 71", "10 + 3 = 13", "10 + 4 = 14"],
+  "trick": "Teen numbers: write the 1 first.",
+  "end": "17! The one first, then the seven.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Write the number seventeen.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "left", "lines": ["[t] [o]"], "size": "big"}]},
+        "Listen to it. Seven, teen. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "You hear the seven first. Which way do you think we write seventeen?"},
+      {"turn": {"type": "choose", "ask": "Which one is seventeen?",
+        "options": [{"id": "71", "t": "71"}, {"id": "17", "t": "17"}],
+        "right": "17",
+        "hint": "Think about the ten in seventeen. Where does it go?",
+        "reply": {
+          "71": ["You hear seven first, so lots of kids write the seven first.", "Let's build seventeen and see where each digit goes."],
+          "17": "Let's build it and see why the one comes first."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "put", "id": "b", "piece": "blocks", "at": "right", "tens": 1, "ones": 7}]},
+      {"wait": 300},
+      {"say": [
+        {"t": "Here is seventeen. One ten and seven more.", "do": [{"op": "mark", "id": "b", "part": "count.tens", "style": "glow", "when": 0.4}, {"op": "mark", "id": "b", "part": "count.ones", "style": "glow", "when": 0.75}]},
+        {"t": "The ten always goes first. So we write a one.", "do": [{"op": "fill", "id": "w", "slot": "t", "value": "1", "when": 0.6}]},
+        {"t": "Then the seven ones go next.", "do": [{"op": "fill", "id": "w", "slot": "o", "value": "7", "when": 0.5}]},
+        "Seventeen. A one, then a seven."
+      ]},
+      {"wait": 300},
+      {"say": "Seventy-one would be seven whole tens. That's way too many."},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "b", "part": "count.tens", "style": "off"}, {"op": "mark", "id": "b", "part": "count.ones", "style": "off"}, {"op": "putaway", "id": "b"}, {"op": "put", "id": "b3", "piece": "blocks", "at": "right", "tens": 1, "ones": 3}, {"op": "set", "id": "w", "lines": ["[a]"]}]},
+      {"say": ["Your turn! Here is thirteen. One ten and three more.", "Write thirteen with the keys. Ten first."]},
+      {"turn": {"type": "number", "ask": "Write thirteen.", "right": 13, "proof": "10 + 3 = 13", "into": {"id": "w", "slot": "a"},
+        "hint": "Press the one for the ten first. Then press the three.",
+        "not_yet": "Not quite yet. The ten goes first, so start with a one.",
+        "after": "Thirteen! A one for the ten, then a three."}},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "b3"}, {"op": "put", "id": "b4", "piece": "blocks", "at": "right", "tens": 1, "ones": 4}, {"op": "set", "id": "w", "lines": ["[a]"]}]},
+      {"say": "One more. Write fourteen."},
+      {"turn": {"type": "number", "ask": "Write fourteen.", "right": 14, "proof": "10 + 4 = 14", "into": {"id": "w", "slot": "a"},
+        "hint": "Ten first, so start with a one. Then the four.",
+        "not_yet": "Not quite yet. Start with the one for the ten.",
+        "after": "Fourteen! You wrote the ten first again."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "For a teen number, write the one first!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b4"}, {"op": "put", "id": "b5", "piece": "blocks", "at": "right", "tens": 1, "ones": 7}, {"op": "set", "id": "w", "lines": ["[a]"]}]},
+      {"say": ["Now back to the problem.", "Write seventeen."]},
+      {"turn": {"type": "number", "ask": "Write seventeen.", "right": 17, "proof": "10 + 7 = 17", "tiles": [71, 17, 7], "slip": 71, "into": {"id": "w", "slot": "a"},
+        "hint": "Seventeen is a teen number. The one comes first.",
+        "not_yet": "Not quite yet. One ten and seven more. Which digit goes first?",
+        "after": [{"t": "Seventeen! The one first, then the seven.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "You hear seven first, but you write the one first. Nice work."}
+    ]}
+  ]
+}

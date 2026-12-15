@@ -1,0 +1,93 @@
+{
+  "id": "k-cc-a-3-1",
+  "tag": "MATH · READING NUMBERS",
+  "title": "Spotting twelve",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.A.3-1", "name": "Recognize numerals 0 to 20", "slip": "Mixes up look-alike numbers, like 12 and 21"},
+  "source": {"label": "A problem like yours", "title": "Find the number", "problem": "Which one is twelve?", "kid_answer": "", "answer": "12", "open": true},
+  "facts": ["10 + 2 = 12", "20 + 1 = 21", "12 < 21", "10 + 9 = 19", "10 + 6 = 16"],
+  "trick": "Teen numbers start with a 1.",
+  "end": "12! One ten and two more.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Which number is twelve?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "tiles", "at": "full", "tiles": ["21", "12", "2"], "kind": "word"}]},
+        "Two of them look a lot alike. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Take a good look. Which one do you think says twelve?"},
+      {"turn": {"type": "choose", "ask": "Which one is twelve?",
+        "options": [{"id": "21", "t": "21"}, {"id": "12", "t": "12"}, {"id": "2", "t": "2"}],
+        "right": "12",
+        "hint": "Twelve is a teen number. Look for the one that starts with a one.",
+        "reply": {
+          "21": ["Twenty-one has the very same digits, just turned around. Lots of kids pick it.", "Let's build twelve and see."],
+          "12": "Let's build twelve and see why.",
+          "2": ["Two is part of twelve, but twelve is bigger.", "Let's build it and see."]
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "put", "id": "n", "piece": "write", "at": "left", "lines": ["1 2"], "size": "big"}, {"op": "put", "id": "b", "piece": "blocks", "at": "right", "tens": 1, "ones": 2}]},
+      {"wait": 300},
+      {"say": [
+        {"t": "Here is twelve. One ten and two more.", "do": [{"op": "mark", "id": "b", "part": "count.tens", "style": "glow", "when": 0.4}, {"op": "mark", "id": "b", "part": "count.ones", "style": "glow", "when": 0.75}]},
+        {"t": "The one is for the ten, so it comes first.", "do": [{"op": "mark", "id": "n", "part": "l0.t0", "style": "sun", "when": 0.3}]},
+        {"t": "The two is for the two ones, so it comes next.", "do": [{"op": "mark", "id": "n", "part": "l0.t1", "style": "sun", "when": 0.3}]}
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "mark", "id": "b", "part": "count.tens", "style": "off"}, {"op": "mark", "id": "b", "part": "count.ones", "style": "off"}, {"op": "putaway", "id": "b"}, {"op": "put", "id": "b2", "piece": "blocks", "at": "right", "tens": 2, "ones": 1}, {"op": "set", "id": "n", "lines": ["2 1"]}]},
+      {"say": [
+        {"t": "Turn the digits around and you get twenty-one.", "do": [{"op": "mark", "id": "b2", "part": "count.tens", "style": "glow", "when": 0.6}]},
+        "That's two tens and one more. A much bigger number."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b2"}, {"op": "putaway", "id": "n"}, {"op": "put", "id": "p", "piece": "numberpath", "at": "full", "to": 20, "on": 0}]},
+      {"say": "Your turn! Find nineteen on the path and tap it."},
+      {"turn": {"type": "tap", "ask": "Tap nineteen.", "on": "p", "value": 19,
+        "hint": "Nineteen is a teen number. It starts with a one and ends with a nine.",
+        "not_yet": "Not quite yet. Look for a one, then a nine.",
+        "then": [{"op": "color", "id": "p", "n": 19, "style": "lime"}],
+        "after": "Nineteen! A one for the ten, and a nine."}},
+      {"wait": 300},
+      {"say": "One more. Six and nine look alike too. Tap sixteen."},
+      {"turn": {"type": "tap", "ask": "Tap sixteen.", "on": "p", "value": 16,
+        "hint": "Sixteen starts with a one. Then look for the six, with its loop at the bottom.",
+        "not_yet": "Not quite yet. Find the one that starts with a one and ends with a six.",
+        "then": [{"op": "color", "id": "p", "n": 16, "style": "lime"}],
+        "after": "Sixteen! You spotted the six."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Teen numbers always start with a one!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "w2", "piece": "tiles", "at": "full", "tiles": ["21", "12", "2"], "kind": "word"}]},
+      {"say": ["Now back to the problem.", "Which number is twelve?"]},
+      {"turn": {"type": "choose", "ask": "Which one is twelve?", "must": true,
+        "options": [{"id": "21", "t": "21"}, {"id": "12", "t": "12"}, {"id": "2", "t": "2"}],
+        "right": "12",
+        "hint": "Twelve is a teen number, so it starts with a one.",
+        "not_yet": "Not quite yet. Look for the one that starts with a one.",
+        "then": [{"op": "style", "id": "w2", "tiles": [1], "style": "lime"}],
+        "after": [{"t": "Twelve! One ten and two more.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Twelve and twenty-one won't fool you now."}
+    ]}
+  ]
+}
