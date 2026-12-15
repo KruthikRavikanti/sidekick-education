@@ -1,0 +1,364 @@
+{
+ "id": "w-7-3-1",
+ "tag": "WRITING · OPEN THE STORY",
+ "title": "Start in the moment",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.3-1",
+  "name": "Engage the reader and establish point of view",
+  "slip": "Starts flat"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Camping",
+  "problem": "Open a story that establishes a point of view and context. Is the narrator clear?",
+  "kid_answer": "",
+  "answer": "Such as: \"The tent fell on us at midnight, and I was the one holding the pole.\"; yes, the narrator is I",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Open in a moment, not with \"this story is about\". Let the reader know where we are, and who is telling it.",
+ "end": "Start in the moment!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an opening.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "This story is about",
+          "when I went camping."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's how one story begins."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this opening pull you in?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Pulled in?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Do you know where you are, or what's happening?",
+      "reply": {
+       "yes": [
+        "Lots of stories start this way.",
+        "But it tells what the story is about without pulling you in."
+       ],
+       "no": "Right! Let's pull the reader in."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Drop the reader into a moment instead.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "revise",
+         "at": "full",
+         "before": "This story is about when I went camping.",
+         "after": "The tent fell on us at midnight, and I was the one holding the pole."
+        },
+        {
+         "op": "show",
+         "id": "r",
+         "what": "after",
+         "when": 0.5
+        }
+       ]
+      },
+      "Context: a tent, at midnight, falling down.",
+      {
+       "t": "Who's telling it? I, the one holding the pole.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r"
+        },
+        {
+         "op": "put",
+         "id": "v",
+         "piece": "pointofview",
+         "at": "full",
+         "text": "The tent fell on us at midnight, and I was the one holding the pole.",
+         "big": true
+        },
+        {
+         "op": "scan",
+         "id": "v",
+         "when": 0.3
+        },
+        {
+         "op": "verdict",
+         "id": "v",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "v"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "pointofview",
+       "at": "full",
+       "text": "Rain drummed on the roof. Maya counted the seconds between the flashes.",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Who is telling this story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Narrator",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "someone outside it",
+        "hear": "someone outside it"
+       },
+       {
+        "id": "no",
+        "t": "Maya, saying I",
+        "hear": "Maya, saying I"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look for I or me.",
+      "not_yet": "Not quite yet. There's no I or me. It says Maya, so someone outside the story tells it.",
+      "then": [
+       {
+        "op": "scan",
+        "id": "y"
+       },
+       {
+        "op": "verdict",
+        "id": "y"
+       }
+      ],
+      "after": "Someone outside the story!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Open in a moment, not with \"this story is about\". Let the reader know where we are, and who is telling it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "revise",
+       "at": "full",
+       "before": "This story is about when I went camping.",
+       "after": "The tent fell on us at midnight, and I was the one holding the pole."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does a strong opening give?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strong opening",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a moment, a narrator",
+        "hear": "a moment, a narrator"
+       },
+       {
+        "id": "no",
+        "t": "this story is about",
+        "hear": "this story is about"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one drops the reader in?",
+      "not_yet": "Not quite yet. This story is about is flat. A strong opening gives a moment and a clear narrator.",
+      "then": [
+       {
+        "op": "show",
+        "id": "f",
+        "what": "after"
+       }
+      ],
+      "after": [
+       {
+        "t": "Start in the moment!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Start in the moment."
+    }
+   ]
+  }
+ ]
+}

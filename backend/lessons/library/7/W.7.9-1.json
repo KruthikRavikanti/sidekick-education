@@ -1,0 +1,381 @@
+{
+ "id": "w-7-9-1",
+ "tag": "WRITING · EXPLAIN YOUR EVIDENCE",
+ "title": "Claim, evidence, explain",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.9-1",
+  "name": "Draw evidence from texts to support analysis",
+  "slip": "Gives no evidence, or leaves it unexplained"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Owen sings",
+  "problem": "Write an analysis paragraph with a claim and two cited pieces of evidence about Owen. Is each piece of evidence explained?",
+  "kid_answer": "",
+  "answer": "Such as: Owen finds courage. His \"hands shook,\" yet he \"took a breath and began to sing.\" Seeing his sister helps him face his fear; each quote is followed by what it shows",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Claim, evidence, explain. After each quote, add a sentence that says what it shows and how it proves your claim.",
+ "end": "Claim, evidence, explain!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "How does Owen change?",
+         "sentences": [
+          "Owen's hands shook as he held the microphone.",
+          "He glanced at the door twice.",
+          "Then he saw his sister in the front row, smiling.",
+          "He took a breath and began to sing."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Read about Owen at the talent show."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is dropping in a quote enough, with no explanation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does the reader know what the quote proves?",
+      "reply": {
+       "yes": [
+        "Lots of kids drop in a quote and move on.",
+        "Explain what the quote shows and how it proves your claim."
+       ],
+       "no": "Right! Let's explain it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Claim: Owen finds courage.",
+       "do": []
+      },
+      {
+       "t": "Evidence: his hands shook, but then he took a breath and began.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 0,
+         "when": 0.3
+        },
+        {
+         "op": "light",
+         "id": "e",
+         "i": 3,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Explain: seeing his sister smile helps him face his fear.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Claim, evidence, explain. That's an analysis paragraph.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Owen finds courage. His \"hands",
+          "shook,\" but he \"took a breath",
+          "and began to sing.\" His sister's",
+          "smile helps him face his fear."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Owen is brave. He \"took a",
+        "breath and began to sing.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What's missing from this paragraph?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Missing",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "an explanation",
+        "hear": "an explanation"
+       },
+       {
+        "id": "no",
+        "t": "a quote",
+        "hear": "a quote"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it say what the quote shows?",
+      "not_yet": "Not quite yet. It has a quote. It needs a sentence that explains what the quote shows.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "This shows he faces his fear."
+       }
+      ],
+      "after": "An explanation!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Claim, evidence, explain. After each quote, add a sentence that says what it shows and how it proves your claim!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "How does Owen change?",
+       "sentences": [
+        "Owen's hands shook as he held the microphone.",
+        "He glanced at the door twice.",
+        "Then he saw his sister in the front row, smiling.",
+        "He took a breath and began to sing."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What comes after each quote?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "After a quote",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "explain what it shows",
+        "hear": "explain what it shows"
+       },
+       {
+        "id": "no",
+        "t": "end the paragraph",
+        "hear": "end the paragraph"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does the reader need after the evidence?",
+      "not_yet": "Not quite yet. Ending right after a quote leaves the reader guessing. Explain what it shows.",
+      "then": [
+       {
+        "op": "light",
+        "id": "f",
+        "i": 0
+       },
+       {
+        "op": "light",
+        "id": "f",
+        "i": 3
+       }
+      ],
+      "after": [
+       {
+        "t": "Claim, evidence, explain!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Claim, evidence, explain."
+    }
+   ]
+  }
+ ]
+}

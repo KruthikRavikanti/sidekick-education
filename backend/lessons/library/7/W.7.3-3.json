@@ -1,0 +1,401 @@
+{
+ "id": "w-7-3-3",
+ "tag": "WRITING · JUMPS IN TIME AND PLACE",
+ "title": "Signal the jump",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.3-3",
+  "name": "Use transitions to show shifts in time or setting",
+  "slip": "Confusing jumps"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Grandma's letter",
+  "problem": "Add a transition showing a shift in time or place between two scenes. Did the reader know the scene changed?",
+  "kid_answer": "",
+  "answer": "Such as: \"Two weeks later, at home, Grandma's letter waited on my desk.\"; yes, with the transition",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When a story jumps in time or place, tell the reader. Start the new part with words like later that night or back at home.",
+ "end": "Signal the jump!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two scenes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "We waved goodbye to the farm.",
+          "Grandma's letter waited on my desk."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two lines from a story, one right after the other."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can the reader tell that time passed between these lines?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can they tell?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does anything say when or where?",
+      "reply": {
+       "yes": [
+        "Lots of writers jump without a signal.",
+        "Nothing tells the reader that time passed or the place changed."
+       ],
+       "no": "Right! Let's signal the jump."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Transitions can show a jump in time or in place.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "time",
+          "place"
+         ],
+         "cards": [
+          "Two weeks later",
+          "That night",
+          "Back in the city",
+          "At the station"
+         ],
+         "big": true
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "Two weeks later",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "That night",
+         "bin": 0,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "Back in the city",
+         "bin": 1,
+         "when": 0.7
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "At the station",
+         "bin": 1,
+         "when": 0.9
+        }
+       ]
+      },
+      {
+       "t": "Use both: two weeks later, back in the city.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "We waved goodbye to the farm.",
+          "Two weeks later, back in the city,",
+          "Grandma's letter waited on my desk."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The game ended at noon.",
+        "___, the team ate",
+        "pizza at Rosa's."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which transition shows the jump in time?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Transition",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "That evening",
+        "hear": "That evening"
+       },
+       {
+        "id": "no",
+        "t": "For example",
+        "hear": "For example"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one tells when?",
+      "not_yet": "Not quite yet. For example gives an example. That evening tells the reader time has passed.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "The game ended at noon.",
+         "That evening, the team ate",
+         "pizza at Rosa's."
+        ]
+       }
+      ],
+      "after": "That evening! It shows the time jump."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a story jumps in time or place, tell the reader. Start the new part with words like later that night or back at home!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We waved goodbye to the farm.",
+        "___, Grandma's letter",
+        "waited on my desk."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which transition shows the jump?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best transition",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Two weeks later, at home,",
+        "hear": "Two weeks later, at home,"
+       },
+       {
+        "id": "no",
+        "t": "And then,",
+        "hear": "And then,"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one tells when and where?",
+      "not_yet": "Not quite yet. And then doesn't say when or where. Two weeks later, at home, signals both.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "We waved goodbye to the farm.",
+         "Two weeks later, at home,",
+         "Grandma's letter waited on my desk."
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Signal the jump!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Signal the jump."
+    }
+   ]
+  }
+ ]
+}

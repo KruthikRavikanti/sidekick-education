@@ -1,0 +1,374 @@
+{
+ "id": "w-7-1-1",
+ "tag": "WRITING · THE OTHER SIDE",
+ "title": "Name it, then answer it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.1-1",
+  "name": "Introduce claims, acknowledge alternate or opposing claims, and organize logically",
+  "slip": "Ignores counterclaims"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "School start times",
+  "problem": "Write an introduction with a claim about school start times that acknowledges an opposing view. Does naming the other side weaken your argument?",
+  "kid_answer": "",
+  "answer": "Such as: \"Some families worry a later bell will crowd their mornings, but our school should start later so students arrive rested.\"; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Strong arguments name the other side, then answer it. It shows you thought it through, and it makes your claim harder to knock down.",
+ "end": "Name it, then answer it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an argument.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Our school should start later in the morning.",
+         "reasons": [
+          {
+           "t": "Students would be rested",
+           "ev": []
+          }
+         ]
+        }
+       ]
+      },
+      "Here's a claim with one reason."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does naming the other side weaken your argument?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Weaker?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is a claim that answers the other side harder to knock down?",
+      "reply": {
+       "yes": [
+        "Lots of kids skip the other side.",
+        "Naming it, then answering it, makes your argument stronger."
+       ],
+       "no": "Right! Let's add it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the claim and a reason. Now add the other side.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Our school should start later in the morning.",
+         "reasons": [
+          {
+           "t": "Students would be rested",
+           "ev": []
+          }
+         ],
+         "counter": "?",
+         "rebut": "?"
+        }
+       ]
+      },
+      {
+       "t": "Some families worry about busy mornings.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "counter",
+         "value": "A later bell could crowd busy mornings",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then answer it: rested students learn more, so it's worth it.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "rebut",
+         "value": "Rested students learn more, so it's worth it",
+         "when": 0.5
+        }
+       ]
+      },
+      "Naming the other side, then answering it, makes the claim stronger."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Later starts are great.",
+        "B: Some say later starts mean",
+        "later practices, but rested",
+        "players play better."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one names the other side?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Other side",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one mentions what someone else thinks?",
+      "not_yet": "Not quite yet. A only gives one side. B names what others say, then answers it.",
+      "then": [],
+      "after": "B! It names the other side."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Strong arguments name the other side, then answer it. It shows you thought it through, and it makes your claim harder to knock down!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "argument",
+       "at": "full",
+       "claim": "Our school should start later in the morning.",
+       "reasons": [
+        {
+         "t": "Students would be rested",
+         "ev": []
+        }
+       ],
+       "counter": "?",
+       "rebut": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What should the introduction include?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An intro has",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "claim and other side",
+        "hear": "claim and other side"
+       },
+       {
+        "id": "no",
+        "t": "only my side",
+        "hear": "only my side"
+       }
+      ],
+      "right": "ok",
+      "hint": "What did the strong introduction include?",
+      "not_yet": "Not quite yet. Only your side leaves it weak. Name the other side, then answer it.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "counter",
+        "value": "Some families worry about mornings"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "rebut",
+        "value": "But rested students learn more"
+       }
+      ],
+      "after": [
+       {
+        "t": "Name it, then answer it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Name it, then answer it."
+    }
+   ]
+  }
+ ]
+}

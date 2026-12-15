@@ -1,0 +1,386 @@
+{
+ "id": "w-7-8-1",
+ "tag": "WRITING · SEARCH AND CHECK",
+ "title": "Search sharp, then check it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.8-1",
+  "name": "Use search terms effectively and assess credibility and accuracy",
+  "slip": "Uses unreliable sources"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The Dust Bowl",
+  "problem": "Which search terms are better for the causes of the Dust Bowl: \"dust\" or \"Dust Bowl causes 1930s\"? Give two signs a source is credible.",
+  "kid_answer": "",
+  "answer": "The second; such as a named expert author and a recent date",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Search with exact words: the topic, what you want to know and the time. Then check each source: a named expert, a date, and facts other sources agree with.",
+ "end": "Search sharp, then check it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a search.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Search: dust"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "You're researching the Dust Bowl."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which search is better: dust, or Dust Bowl causes 1930s?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better search",
+      "options": [
+       {
+        "id": "a",
+        "t": "dust",
+        "hear": "dust"
+       },
+       {
+        "id": "b",
+        "t": "Dust Bowl causes 1930s",
+        "hear": "Dust Bowl causes 1930s"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one says exactly what you want?",
+      "reply": {
+       "a": [
+        "Lots of kids search one word.",
+        "Dust brings up everything dusty. Add the topic, the question and the time."
+       ],
+       "b": "Right! Exact words find exact answers."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Dust alone brings up vacuums and sneezing.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w",
+         "lines": [
+          "Search: dust",
+          "Results: vacuum deals,",
+          "why dust makes you sneeze"
+         ],
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Add the topic, what you want and the time.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w",
+         "lines": [
+          "Search: Dust Bowl causes 1930s",
+          "Results: What caused the Dust",
+          "Bowl? Farming and drought"
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now check a source: who made it, when, why, and do others agree?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "sourcecheck",
+         "at": "full",
+         "big": true,
+         "who": "a history professor",
+         "date": "?",
+         "why": "to teach",
+         "check": "?"
+        },
+        {
+         "op": "fill",
+         "id": "c",
+         "slot": "date",
+         "value": "updated this year",
+         "when": 0.4
+        },
+        {
+         "op": "fill",
+         "id": "c",
+         "slot": "check",
+         "value": "a museum site agrees",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Signs a source",
+        "is credible:"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is a sign a source is credible?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Credible",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a named expert",
+        "hear": "a named expert"
+       },
+       {
+        "id": "no",
+        "t": "lots of ads",
+        "hear": "lots of ads"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who wrote it?",
+      "not_yet": "Not quite yet. Ads tell you nothing about the facts. A named expert you can look up is a good sign.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "a named expert"
+       }
+      ],
+      "after": "A named expert!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Search with exact words: the topic, what you want to know and the time. Then check each source: a named expert, a date, and facts other sources agree with!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sourcecheck",
+       "at": "full",
+       "big": true,
+       "who": "?",
+       "date": "?",
+       "why": "to teach",
+       "check": "a museum site agrees"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which are signs of a credible source?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Two signs",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "expert, recent date",
+        "hear": "expert, recent date"
+       },
+       {
+        "id": "no",
+        "t": "bright colors, ads",
+        "hear": "bright colors, ads"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which ones tell you about the facts?",
+      "not_yet": "Not quite yet. Colors and ads don't make facts true. An expert author and a recent date are good signs.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "who",
+        "value": "a history professor"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "date",
+        "value": "updated this year"
+       }
+      ],
+      "after": [
+       {
+        "t": "Search sharp, then check it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Search sharp, then check it."
+    }
+   ]
+  }
+ ]
+}

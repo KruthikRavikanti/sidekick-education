@@ -1,0 +1,381 @@
+{
+ "id": "w-7-2-2",
+ "tag": "WRITING · RELEVANT FACTS",
+ "title": "Keep it on topic",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.2-2",
+  "name": "Develop with relevant facts and quotations",
+  "slip": "Thin or off topic support"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bats and food",
+  "problem": "Develop the topic of how bats find food with relevant facts and a quotation. Is every fact relevant?",
+  "kid_answer": "",
+  "answer": "Such as: bats send out high squeaks, echoes bounce back from bugs, and a scientist said, \"Bats see with their ears.\"; no, how bats sleep is not about finding food",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Every fact should help explain your topic. Keep the ones that do, add a quotation from an expert, and cut facts that wander off.",
+ "end": "Keep it on topic!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a topic.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Topic: how bats find",
+          "food in the dark"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a topic to develop."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is every true fact about bats relevant to how they find food?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every fact?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it help explain finding food?",
+      "reply": {
+       "yes": [
+        "Lots of kids add every fact they find.",
+        "A fact has to help explain the topic."
+       ],
+       "no": "Right! Let's sort them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sort: does each fact help explain how bats find food?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "relevant",
+          "not relevant"
+         ],
+         "cards": [
+          "Bats send out squeaks.",
+          "Echoes bounce off bugs.",
+          "\"Bats see with their ears.\"",
+          "Bats sleep upside down."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "High squeaks and echoes from bugs both explain it.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "Bats send out squeaks.",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "Echoes bounce off bugs.",
+         "bin": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "An expert's quotation backs it up too.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "\"Bats see with their ears.\"",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is how bats sleep relevant to finding food?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Relevant?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does sleeping help explain hunting?",
+      "not_yet": "Not quite yet. It's true, but it's about sleep, not finding food. Cut it.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "t",
+        "card": "Bats sleep upside down.",
+        "bin": 1
+       }
+      ],
+      "after": "No! Cut it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every fact should help explain your topic. Keep the ones that do, add a quotation from an expert, and cut facts that wander off!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "relevant",
+        "not relevant"
+       ],
+       "cards": [
+        "Bats send out squeaks.",
+        "Echoes bounce off bugs.",
+        "\"Bats see with their ears.\"",
+        "Bats sleep upside down."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which fact belongs?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Keep",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "echoes from bugs",
+        "hear": "echoes from bugs"
+       },
+       {
+        "id": "no",
+        "t": "sleeping upside down",
+        "hear": "sleeping upside down"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which fact explains finding food?",
+      "not_yet": "Not quite yet. Sleeping upside down is off topic. Echoes bouncing back from bugs explain how bats find food.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "Bats send out squeaks.",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "Echoes bounce off bugs.",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "\"Bats see with their ears.\"",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "Bats sleep upside down.",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Keep it on topic!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Keep it on topic."
+    }
+   ]
+  }
+ ]
+}

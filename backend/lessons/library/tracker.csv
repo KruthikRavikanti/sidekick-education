@@ -480,7 +480,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 479,L.3.4-3,3,Reading/ELA,Language,Figure out word meanings,Use known root words (company/companion),done,3/L.3.4-3.json,pass,pass,2026-12-15 05:30,"checked: speech, board, all three paths"
 480,L.3.4-4,3,Reading/ELA,Language,Figure out word meanings,Use glossaries and dictionaries,done,3/L.3.4-4.json,pass,pass,2026-12-15 05:31,"checked: speech, board, all three paths"
 481,L.3.5-1,3,Reading/ELA,Language,Word relationships and nuance,Tell literal and nonliteral meanings (take steps),done,3/L.3.5-1.json,pass,pass,2026-12-15 05:34,"checked: speech, board, all three paths"
-482,L.3.5-2,3,Reading/ELA,Language,Word relationships and nuance,Connect words to real-life use (people who are friendly),done,3/L.3.5-2.json,pass,pass,2026-12-15 05:36,"checked: speech, board, all three paths"
+482,L.3.5-2,3,Reading/ELA,Language,Word relationships and nuance,Connect words to real-life use (people who are friendly),done,3/L.3.5-2.json,pass,pass,2026-12-15 16:24,"checked: speech, board, all three paths"
 483,L.3.5-3,3,Reading/ELA,Language,Word relationships and nuance,"Tell shades of meaning among related words (knew, believed, suspected)",done,3/L.3.5-3.json,pass,pass,2026-12-15 05:35,"checked: speech, board, all three paths"
 484,L.3.6-1,3,Reading/ELA,Language,Academic and spatial/time words,"Use grade-appropriate academic words, including spatial and time relationships (after dinner that night)",done,3/L.3.6-1.json,pass,pass,2026-12-15 05:35,"checked: speech, board, all three paths"
 485,RF.3.3-1,3,Reading/ELA,Reading: Foundational Skills,Phonics: multisyllable words and affixes,Know meanings of common prefixes and derivational suffixes,done,3/RF.3.3-1.json,pass,pass,2026-12-15 05:38,"checked: speech, board, all three paths"
@@ -493,7 +493,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 492,RI.3.1-1,3,Reading/ELA,Reading: Informational Text,Refer to the text to answer questions,Ask and answer questions referring explicitly to the text,done,3/RI.3.1-1.json,pass,pass,2026-12-15 05:58,"checked: speech, board, all three paths"
 493,RI.3.10-1,3,Reading/ELA,Reading: Informational Text,Read grade 3 informational texts independently,Read informational texts at the high end of the grades 2-3 band independently,done,3/RI.3.10-1.json,pass,pass,2026-12-15 09:35,"checked: speech, board, all three paths"
 494,RI.3.2-1,3,Reading/ELA,Reading: Informational Text,Main idea and key details,Determine the main idea,done,3/RI.3.2-1.json,pass,pass,2026-12-15 05:59,"checked: speech, board, all three paths"
-495,RI.3.2-2,3,Reading/ELA,Reading: Informational Text,Main idea and key details,Recount key details and explain how they support the main idea,done,3/RI.3.2-2.json,pass,pass,2026-12-15 05:59,"checked: speech, board, all three paths"
+495,RI.3.2-2,3,Reading/ELA,Reading: Informational Text,Main idea and key details,Recount key details and explain how they support the main idea,done,3/RI.3.2-2.json,pass,pass,2026-12-15 16:24,"checked: speech, board, all three paths"
 496,RI.3.3-1,3,Reading/ELA,Reading: Informational Text,"Relationships: time, sequence, cause and effect","Describe relationships between events, ideas, or steps using time, sequence, cause and effect words",done,3/RI.3.3-1.json,pass,pass,2026-12-15 05:59,"checked: speech, board, all three paths"
 497,RI.3.4-1,3,Reading/ELA,Reading: Informational Text,Academic and topic words,Determine meanings of general academic and domain-specific words,done,3/RI.3.4-1.json,pass,pass,2026-12-15 06:00,"checked: speech, board, all three paths"
 498,RI.3.5-1,3,Reading/ELA,Reading: Informational Text,Text features and search tools,"Use text features and search tools (key words, sidebars, hyperlinks) to find information",done,3/RI.3.5-1.json,pass,pass,2026-12-15 06:00,"checked: speech, board, all three paths"
@@ -519,8 +519,8 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 518,W.3.1-2,3,Reading/ELA,Writing,Opinion pieces with reasons,Provide reasons that support the opinion,done,3/W.3.1-2.json,pass,pass,2026-12-15 06:25,"checked: speech, board, all three paths"
 519,W.3.1-3,3,Reading/ELA,Writing,Opinion pieces with reasons,"Use linking words (because, therefore, since)",done,3/W.3.1-3.json,pass,pass,2026-12-15 06:25,"checked: speech, board, all three paths"
 520,W.3.1-4,3,Reading/ELA,Writing,Opinion pieces with reasons,Provide a concluding statement,done,3/W.3.1-4.json,pass,pass,2026-12-15 06:30,"checked: speech, board, all three paths"
-521,W.3.2-1,3,Reading/ELA,Writing,Informative writing,Introduce a topic and group related information,done,3/W.3.2-1.json,pass,pass,2026-12-15 06:26,"checked: speech, board, all three paths"
-522,W.3.2-2,3,Reading/ELA,Writing,Informative writing,"Develop with facts, definitions, details",done,3/W.3.2-2.json,pass,pass,2026-12-15 09:36,"checked: speech, board, all three paths"
+521,W.3.2-1,3,Reading/ELA,Writing,Informative writing,Introduce a topic and group related information,done,3/W.3.2-1.json,pass,pass,2026-12-15 16:25,"checked: speech, board, all three paths"
+522,W.3.2-2,3,Reading/ELA,Writing,Informative writing,"Develop with facts, definitions, details",done,3/W.3.2-2.json,pass,pass,2026-12-15 16:25,"checked: speech, board, all three paths"
 523,W.3.2-3,3,Reading/ELA,Writing,Informative writing,"Use linking words (also, another, but)",done,3/W.3.2-3.json,pass,pass,2026-12-15 06:27,"checked: speech, board, all three paths"
 524,W.3.2-4,3,Reading/ELA,Writing,Informative writing,Provide a conclusion,done,3/W.3.2-4.json,pass,pass,2026-12-15 06:27,"checked: speech, board, all three paths"
 525,W.3.3-1,3,Reading/ELA,Writing,Narratives,Establish a situation and narrator or characters; order events naturally,done,3/W.3.3-1.json,pass,pass,2026-12-15 09:37,"checked: speech, board, all three paths"
@@ -531,7 +531,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 530,W.3.5-1,3,Reading/ELA,Writing,"Plan, revise, edit with help","Develop and strengthen writing by planning, revising, and editing",done,3/W.3.5-1.json,pass,pass,2026-12-15 06:29,"checked: speech, board, all three paths"
 531,W.3.6-1,3,Reading/ELA,Writing,Use technology to publish,Use technology to produce and publish writing; use keyboarding skills,done,3/W.3.6-1.json,pass,pass,2026-12-15 06:29,"checked: speech, board, all three paths"
 532,W.3.7-1,3,Reading/ELA,Writing,Short research projects,Conduct short research projects that build knowledge about a topic,done,3/W.3.7-1.json,pass,pass,2026-12-15 06:30,"checked: speech, board, all three paths"
-533,W.3.8-1,3,Reading/ELA,Writing,Gather and sort information,Recall or gather information from print and digital sources; take brief notes and sort into categories,done,3/W.3.8-1.json,pass,pass,2026-12-15 06:30,"checked: speech, board, all three paths"
+533,W.3.8-1,3,Reading/ELA,Writing,Gather and sort information,Recall or gather information from print and digital sources; take brief notes and sort into categories,done,3/W.3.8-1.json,pass,pass,2026-12-15 16:25,"checked: speech, board, all three paths"
 534,4.G.A.1-1,4,Math,Geometry,"Points, lines, rays, angles","Draw points, lines, segments, rays",done,4/4.G.A.1-1.json,pass,pass,2026-12-15 06:38,"checked: speech, board, all three paths"
 535,4.G.A.1-2,4,Math,Geometry,"Points, lines, rays, angles","Draw right, acute, obtuse angles",done,4/4.G.A.1-2.json,pass,pass,2026-12-15 06:35,"checked: speech, board, all three paths"
 536,4.G.A.1-3,4,Math,Geometry,"Points, lines, rays, angles",Draw perpendicular and parallel lines,done,4/4.G.A.1-3.json,pass,pass,2026-12-15 06:39,"checked: speech, board, all three paths"
@@ -654,7 +654,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 653,W.4.1-3,4,Reading/ELA,Writing,Opinion pieces,"Link opinion and reasons with words (for instance, in addition)",done,4/W.4.1-3.json,pass,pass,2026-12-15 09:43,r31: literature 2 and opinion writing 1; checked frame by frame
 654,W.4.1-4,4,Reading/ELA,Writing,Opinion pieces,Provide a related conclusion,done,4/W.4.1-4.json,pass,pass,2026-12-15 09:40,"r32: opinion, informative and narrative writing; checked frame by frame"
 655,W.4.2-1,4,Reading/ELA,Writing,Informative writing,Introduce a topic and group information in paragraphs and sections,done,4/W.4.2-1.json,pass,pass,2026-12-15 09:28,"r32: opinion, informative and narrative writing; checked frame by frame"
-656,W.4.2-2,4,Reading/ELA,Writing,Informative writing,"Develop with facts, definitions, details, quotations, examples",done,4/W.4.2-2.json,pass,pass,2026-12-15 09:43,"r32: opinion, informative and narrative writing; checked frame by frame"
+656,W.4.2-2,4,Reading/ELA,Writing,Informative writing,"Develop with facts, definitions, details, quotations, examples",done,4/W.4.2-2.json,pass,pass,2026-12-15 16:26,"r32: opinion, informative and narrative writing; checked frame by frame"
 657,W.4.2-3,4,Reading/ELA,Writing,Informative writing,"Link ideas with words (another, for example, because)",done,4/W.4.2-3.json,pass,pass,2026-12-15 09:40,"r32: opinion, informative and narrative writing; checked frame by frame"
 658,W.4.2-4,4,Reading/ELA,Writing,Informative writing,Use precise language and domain-specific vocabulary,done,4/W.4.2-4.json,pass,pass,2026-12-15 09:43,"r32: opinion, informative and narrative writing; checked frame by frame"
 659,W.4.2-5,4,Reading/ELA,Writing,Informative writing,Provide a conclusion,done,4/W.4.2-5.json,pass,pass,2026-12-15 09:41,"r32: opinion, informative and narrative writing; checked frame by frame"
@@ -767,7 +767,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 766,RL.5.1-1,5,Reading/ELA,Reading: Literature,Quote accurately to explain and infer,Quote accurately from the text when explaining and inferring,done,5/RL.5.1-1.json,pass,pass,2026-12-15 11:36,"r39: evidence to points, blending sources, exact quotes, a chapter, theme vs topic, summaries without opinions; checked frame by frame"
 767,RL.5.10-1,5,Reading/ELA,Reading: Literature,Read grades 4-5 literature independently,Read literature at the high end of grades 4-5 band independently,done,5/RL.5.10-1.json,pass,pass,2026-12-15 11:38,"r39: evidence to points, blending sources, exact quotes, a chapter, theme vs topic, summaries without opinions; checked frame by frame"
 768,RL.5.2-1,5,Reading/ELA,Reading: Literature,Theme and summary,Determine a theme from how characters respond to challenges or how a speaker reflects,done,5/RL.5.2-1.json,pass,pass,2026-12-15 11:36,"r39: evidence to points, blending sources, exact quotes, a chapter, theme vs topic, summaries without opinions; checked frame by frame"
-769,RL.5.2-2,5,Reading/ELA,Reading: Literature,Theme and summary,Summarize the text,done,5/RL.5.2-2.json,pass,pass,2026-12-15 11:36,"r39: evidence to points, blending sources, exact quotes, a chapter, theme vs topic, summaries without opinions; checked frame by frame"
+769,RL.5.2-2,5,Reading/ELA,Reading: Literature,Theme and summary,Summarize the text,done,5/RL.5.2-2.json,pass,pass,2026-12-15 16:26,"r39: evidence to points, blending sources, exact quotes, a chapter, theme vs topic, summaries without opinions; checked frame by frame"
 770,RL.5.3-1,5,Reading/ELA,Reading: Literature,"Compare characters, settings, events","Compare and contrast two or more characters, settings, or events using specific details",done,5/RL.5.3-1.json,pass,pass,2026-12-15 11:40,"compare two characters in a venn, then both/only sentence"
 771,RL.5.4-1,5,Reading/ELA,Reading: Literature,Figurative language in literature,"Determine meanings of words and phrases, including metaphors and similes",done,5/RL.5.4-1.json,pass,pass,2026-12-15 11:40,figure piece: says vs means for simile and metaphor
 772,RL.5.5-1,5,Reading/ELA,Reading: Literature,How parts fit together,"Explain how chapters, scenes, or stanzas fit together to provide structure",done,5/RL.5.5-1.json,pass,pass,2026-12-15 11:42,"poem stanzas: problem, change, payoff"
@@ -1013,7 +1013,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1012,RI.7.1-1,7,Reading/ELA,Reading: Informational Text,Cite several pieces of evidence,Cite several pieces of evidence for explicit statements and inferences,done,7/RI.7.1-1.json,pass,pass,2026-12-15 15:49,Grade 7 informational reading 1
 1013,RI.7.10-1,7,Reading/ELA,Reading: Informational Text,Read grades 6-8 informational texts,Read literary nonfiction in the grades 6-8 band proficiently,done,7/RI.7.10-1.json,pass,pass,2026-12-15 15:49,Grade 7 informational reading 1
 1014,RI.7.2-1,7,Reading/ELA,Reading: Informational Text,Two or more central ideas,Determine two or more central ideas and analyze their development,done,7/RI.7.2-1.json,pass,pass,2026-12-15 15:48,Grade 7 informational reading 1
-1015,RI.7.2-2,7,Reading/ELA,Reading: Informational Text,Two or more central ideas,Write an objective summary,done,7/RI.7.2-2.json,pass,pass,2026-12-15 15:48,Grade 7 informational reading 1
+1015,RI.7.2-2,7,Reading/ELA,Reading: Informational Text,Two or more central ideas,Write an objective summary,done,7/RI.7.2-2.json,pass,pass,2026-12-15 16:26,Grade 7 informational reading 1
 1016,RI.7.3-1,7,Reading/ELA,Reading: Informational Text,"Interactions between individuals, events, ideas","Analyze interactions between individuals, events, and ideas",done,7/RI.7.3-1.json,pass,pass,2026-12-15 15:48,Grade 7 informational reading 1
 1017,RI.7.4-1,7,Reading/ELA,Reading: Informational Text,Word choice and tone,Analyze the impact of a specific word choice on meaning and tone,done,7/RI.7.4-1.json,pass,pass,2026-12-15 15:51,Grade 7 informational reading 2
 1018,RI.7.5-1,7,Reading/ELA,Reading: Informational Text,Structure of a text,"Analyze the structure an author uses, including how sections contribute to the whole",done,7/RI.7.5-1.json,pass,pass,2026-12-15 15:53,Grade 7 informational reading 2
@@ -1024,31 +1024,31 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1023,RL.7.1-1,7,Reading/ELA,Reading: Literature,Cite several pieces of evidence,Cite several pieces of evidence for explicit statements and inferences,done,7/RL.7.1-1.json,pass,pass,2026-12-15 16:08,Grade 7 literature
 1024,RL.7.10-1,7,Reading/ELA,Reading: Literature,Read grades 6-8 literature,Read literature in the grades 6-8 band proficiently,done,7/RL.7.10-1.json,pass,pass,2026-12-15 16:08,Grade 7 literature
 1025,RL.7.2-1,7,Reading/ELA,Reading: Literature,Theme development and summary,Determine a theme and analyze its development over the text,done,7/RL.7.2-1.json,pass,pass,2026-12-15 16:08,Grade 7 literature
-1026,RL.7.2-2,7,Reading/ELA,Reading: Literature,Theme development and summary,Write an objective summary,done,7/RL.7.2-2.json,pass,pass,2026-12-15 16:08,Grade 7 literature
+1026,RL.7.2-2,7,Reading/ELA,Reading: Literature,Theme development and summary,Write an objective summary,done,7/RL.7.2-2.json,pass,pass,2026-12-15 16:27,Grade 7 literature
 1027,RL.7.3-1,7,Reading/ELA,Reading: Literature,How story elements interact,Analyze how setting shapes characters or plot,done,7/RL.7.3-1.json,pass,pass,2026-12-15 16:09,Grade 7 literature
 1028,RL.7.4-1,7,Reading/ELA,Reading: Literature,Sound devices and word choice,"Analyze the effect of rhymes and repetitions of sounds on a section of a story, poem, or drama",done,7/RL.7.4-1.json,pass,pass,2026-12-15 16:09,Grade 7 literature
 1029,RL.7.5-1,7,Reading/ELA,Reading: Literature,Form and structure contribute to meaning,Analyze how a drama's or poem's form or structure contributes to its meaning,done,7/RL.7.5-1.json,pass,pass,2026-12-15 16:12,Grade 7 literature
 1030,RL.7.6-1,7,Reading/ELA,Reading: Literature,Contrasting points of view,Analyze how an author develops and contrasts points of view of different characters,done,7/RL.7.6-1.json,pass,pass,2026-12-15 16:10,Grade 7 literature
 1031,RL.7.7-1,7,Reading/ELA,Reading: Literature,Compare text to film or staged version,"Compare a written story to its audio, filmed, staged, or multimedia version and analyze techniques",done,7/RL.7.7-1.json,pass,pass,2026-12-15 16:10,Grade 7 literature
 1032,RL.7.9-1,7,Reading/ELA,Reading: Literature,Fiction vs history,"Compare a fictional portrayal of a time, place, or character with a historical account",done,7/RL.7.9-1.json,pass,pass,2026-12-15 16:10,Grade 7 literature
-1033,W.7.1-1,7,Reading/ELA,Writing,Arguments that acknowledge alternate claims,"Introduce claims, acknowledge alternate or opposing claims, and organize logically",todo,7/W.7.1-1.json,,,,
-1034,W.7.1-2,7,Reading/ELA,Writing,Arguments that acknowledge alternate claims,Support claims with logical reasoning and credible evidence,todo,7/W.7.1-2.json,,,,
-1035,W.7.1-3,7,Reading/ELA,Writing,Arguments that acknowledge alternate claims,Provide a conclusion that follows from the argument,todo,7/W.7.1-3.json,,,,
-1036,W.7.2-1,7,Reading/ELA,Writing,Informative and explanatory texts,Introduce a topic clearly and preview what is to follow,todo,7/W.7.2-1.json,,,,
-1037,W.7.2-2,7,Reading/ELA,Writing,Informative and explanatory texts,Develop with relevant facts and quotations,todo,7/W.7.2-2.json,,,,
-1038,W.7.2-3,7,Reading/ELA,Writing,Informative and explanatory texts,Use transitions to create cohesion,todo,7/W.7.2-3.json,,,,
-1039,W.7.2-4,7,Reading/ELA,Writing,Informative and explanatory texts,Provide a conclusion,todo,7/W.7.2-4.json,,,,
-1040,W.7.3-1,7,Reading/ELA,Writing,Narratives,Engage the reader and establish point of view,todo,7/W.7.3-1.json,,,,
-1041,W.7.3-2,7,Reading/ELA,Writing,Narratives,"Use dialogue, pacing, description to develop",todo,7/W.7.3-2.json,,,,
-1042,W.7.3-3,7,Reading/ELA,Writing,Narratives,Use transitions to show shifts in time or setting,todo,7/W.7.3-3.json,,,,
-1043,W.7.3-4,7,Reading/ELA,Writing,Narratives,Provide a conclusion,todo,7/W.7.3-4.json,,,,
-1044,W.7.4-1,7,Reading/ELA,Writing,Clear and coherent writing,"Produce writing suited to task, purpose, audience",todo,7/W.7.4-1.json,,,,
-1045,W.7.5-1,7,Reading/ELA,Writing,"Plan, revise, edit, rewrite","Strengthen writing with planning, revising, editing, focusing on purpose and audience",todo,7/W.7.5-1.json,,,,
-1046,W.7.6-1,7,Reading/ELA,Writing,Technology and citations,"Use technology to produce, publish, link to and cite sources",todo,7/W.7.6-1.json,,,,
-1047,W.7.7-1,7,Reading/ELA,Writing,Short research projects,Conduct short research drawing on several sources and generating more focused questions,todo,7/W.7.7-1.json,,,,
-1048,W.7.8-1,7,Reading/ELA,Writing,Credible sources and citations,Use search terms effectively and assess credibility and accuracy,todo,7/W.7.8-1.json,,,,
-1049,W.7.8-2,7,Reading/ELA,Writing,Credible sources and citations,Quote or paraphrase while avoiding plagiarism and following a citation format,todo,7/W.7.8-2.json,,,,
-1050,W.7.9-1,7,Reading/ELA,Writing,Use evidence from texts,Draw evidence from texts to support analysis,todo,7/W.7.9-1.json,,,,
+1033,W.7.1-1,7,Reading/ELA,Writing,Arguments that acknowledge alternate claims,"Introduce claims, acknowledge alternate or opposing claims, and organize logically",done,7/W.7.1-1.json,pass,pass,2026-12-15 16:18,Grade 7 writing
+1034,W.7.1-2,7,Reading/ELA,Writing,Arguments that acknowledge alternate claims,Support claims with logical reasoning and credible evidence,done,7/W.7.1-2.json,pass,pass,2026-12-15 16:27,Grade 7 writing
+1035,W.7.1-3,7,Reading/ELA,Writing,Arguments that acknowledge alternate claims,Provide a conclusion that follows from the argument,done,7/W.7.1-3.json,pass,pass,2026-12-15 16:21,Grade 7 writing
+1036,W.7.2-1,7,Reading/ELA,Writing,Informative and explanatory texts,Introduce a topic clearly and preview what is to follow,done,7/W.7.2-1.json,pass,pass,2026-12-15 16:19,Grade 7 writing
+1037,W.7.2-2,7,Reading/ELA,Writing,Informative and explanatory texts,Develop with relevant facts and quotations,done,7/W.7.2-2.json,pass,pass,2026-12-15 16:23,Grade 7 writing
+1038,W.7.2-3,7,Reading/ELA,Writing,Informative and explanatory texts,Use transitions to create cohesion,done,7/W.7.2-3.json,pass,pass,2026-12-15 16:20,Grade 7 writing
+1039,W.7.2-4,7,Reading/ELA,Writing,Informative and explanatory texts,Provide a conclusion,done,7/W.7.2-4.json,pass,pass,2026-12-15 16:20,Grade 7 writing
+1040,W.7.3-1,7,Reading/ELA,Writing,Narratives,Engage the reader and establish point of view,done,7/W.7.3-1.json,pass,pass,2026-12-15 16:20,Grade 7 writing
+1041,W.7.3-2,7,Reading/ELA,Writing,Narratives,"Use dialogue, pacing, description to develop",done,7/W.7.3-2.json,pass,pass,2026-12-15 16:27,Grade 7 writing
+1042,W.7.3-3,7,Reading/ELA,Writing,Narratives,Use transitions to show shifts in time or setting,done,7/W.7.3-3.json,pass,pass,2026-12-15 16:28,Grade 7 writing
+1043,W.7.3-4,7,Reading/ELA,Writing,Narratives,Provide a conclusion,done,7/W.7.3-4.json,pass,pass,2026-12-15 16:23,Grade 7 writing
+1044,W.7.4-1,7,Reading/ELA,Writing,Clear and coherent writing,"Produce writing suited to task, purpose, audience",done,7/W.7.4-1.json,pass,pass,2026-12-15 16:29,Grade 7 writing
+1045,W.7.5-1,7,Reading/ELA,Writing,"Plan, revise, edit, rewrite","Strengthen writing with planning, revising, editing, focusing on purpose and audience",done,7/W.7.5-1.json,pass,pass,2026-12-15 16:29,Grade 7 writing
+1046,W.7.6-1,7,Reading/ELA,Writing,Technology and citations,"Use technology to produce, publish, link to and cite sources",done,7/W.7.6-1.json,pass,pass,2026-12-15 16:29,Grade 7 writing
+1047,W.7.7-1,7,Reading/ELA,Writing,Short research projects,Conduct short research drawing on several sources and generating more focused questions,done,7/W.7.7-1.json,pass,pass,2026-12-15 16:30,Grade 7 writing
+1048,W.7.8-1,7,Reading/ELA,Writing,Credible sources and citations,Use search terms effectively and assess credibility and accuracy,done,7/W.7.8-1.json,pass,pass,2026-12-15 16:31,Grade 7 writing
+1049,W.7.8-2,7,Reading/ELA,Writing,Credible sources and citations,Quote or paraphrase while avoiding plagiarism and following a citation format,done,7/W.7.8-2.json,pass,pass,2026-12-15 16:30,Grade 7 writing
+1050,W.7.9-1,7,Reading/ELA,Writing,Use evidence from texts,Draw evidence from texts to support analysis,done,7/W.7.9-1.json,pass,pass,2026-12-15 16:32,Grade 7 writing
 1051,8.EE.A.1-1,8,Math,Expressions & Equations,Integer exponent properties,Apply product and quotient rules,todo,8/8.EE.A.1-1.json,,,,
 1052,8.EE.A.1-2,8,Math,Expressions & Equations,Integer exponent properties,Use zero and negative exponents,todo,8/8.EE.A.1-2.json,,,,
 1053,8.EE.A.2-1,8,Math,Expressions & Equations,Square and cube roots,Solve x^2 = p and x^3 = p,todo,8/8.EE.A.2-1.json,,,,

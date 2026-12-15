@@ -1,0 +1,373 @@
+{
+ "id": "w-7-5-1",
+ "tag": "WRITING · REVISE FOR THE READER",
+ "title": "Reader first, then edits",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.5-1",
+  "name": "Strengthen writing with planning, revising, editing, focusing on purpose and audience",
+  "slip": "Only edits"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bat fact card",
+  "problem": "Revise a draft to better address its audience, then edit. Is revising about the reader?",
+  "kid_answer": "",
+  "answer": "Such as: change \"a biological sonar mechanism\" to \"bats shout, then listen for the echo\" for young readers, then fix spelling; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Revise first: make the ideas and words fit your reader. Then edit: fix spelling, capitals and commas. Revising is about the reader.",
+ "end": "Reader first, then edits!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a writing task.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "taskcard",
+         "at": "full",
+         "big": true,
+         "task": "a bat fact card",
+         "purpose": "teach how bats hunt",
+         "audience": "second graders",
+         "tone": "?"
+        }
+       ]
+      },
+      "You're writing for younger kids."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is revising about the reader?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About the reader?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Who are you changing the words for?",
+      "reply": {
+       "no": [
+        "Lots of kids think revising is fixing spelling.",
+        "Revising changes the words and ideas to fit the reader."
+       ],
+       "yes": "Right! It's about the reader."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Second graders need simple, friendly words.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "tone",
+         "value": "simple and friendly",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Revise for them: swap the hard words.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "revise",
+         "at": "full",
+         "before": "Bats use a biological sonar mechanism.",
+         "after": "Bats shout, then listen for the echo."
+        },
+        {
+         "op": "show",
+         "id": "r",
+         "what": "after",
+         "when": 0.5
+        }
+       ]
+      },
+      "Then edit: fix spelling and capitals last."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "revising",
+        "editing"
+       ],
+       "cards": [
+        "swap hard words for kids",
+        "add an example they know",
+        "fix a spelling",
+        "add a missing capital"
+       ]
+      },
+      {
+       "op": "drop",
+       "id": "y",
+       "card": "swap hard words for kids",
+       "bin": 0
+      },
+      {
+       "op": "drop",
+       "id": "y",
+       "card": "fix a spelling",
+       "bin": 1
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is revising for the reader?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Revising",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "add an example",
+        "hear": "add an example"
+       },
+       {
+        "id": "no",
+        "t": "add a capital",
+        "hear": "add a capital"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one changes the ideas?",
+      "not_yet": "Not quite yet. A capital is editing. An example they know changes the ideas, so it's revising.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "add an example they know",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "add a missing capital",
+        "bin": 1
+       }
+      ],
+      "after": "Yes! It's for the reader."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Revise first: make the ideas and words fit your reader. Then edit: fix spelling, capitals and commas. Revising is about the reader!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "revise",
+       "at": "full",
+       "before": "Bats use a biological sonar mechanism.",
+       "after": "Bats shout, then listen for the echo."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What should you do first?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Do first",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "revise for the reader",
+        "hear": "revise for the reader"
+       },
+       {
+        "id": "no",
+        "t": "fix the spelling",
+        "hear": "fix the spelling"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which comes first: ideas, or spelling?",
+      "not_yet": "Not quite yet. Spelling comes last. Revise for the reader first, then edit.",
+      "then": [
+       {
+        "op": "show",
+        "id": "f",
+        "what": "after"
+       }
+      ],
+      "after": [
+       {
+        "t": "Reader first, then edits!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Reader first, then edits."
+    }
+   ]
+  }
+ ]
+}

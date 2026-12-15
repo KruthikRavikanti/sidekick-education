@@ -1,0 +1,363 @@
+{
+ "id": "w-7-7-1",
+ "tag": "WRITING · SHARPER QUESTIONS",
+ "title": "Narrow it, then sharpen it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.7-1",
+  "name": "Conduct short research drawing on several sources and generating more focused questions",
+  "slip": "Unfocused questions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Space",
+  "problem": "Research a question and write two more focused follow-up questions. Is \"tell me about space\" focused?",
+  "kid_answer": "",
+  "answer": "Such as: \"Why does the moon have craters?\" then \"Do new craters still form?\" and \"How big is the biggest crater?\"; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Start broad, then narrow. After each source, ask a sharper question about one thing you just learned.",
+ "end": "Narrow it, then sharpen it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a question.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Tell me about space."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a research question."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is tell me about space a focused question?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Focused?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could you answer it in one report?",
+      "reply": {
+       "yes": [
+        "Lots of kids start this big.",
+        "Space is far too big. Narrow it to one part and one question."
+       ],
+       "no": "Right! Let's narrow it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Space is huge. Narrow it to one part: the moon.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "narrow",
+         "at": "full",
+         "big": true,
+         "broad": "space",
+         "part": "?",
+         "question": "?"
+        },
+        {
+         "op": "fill",
+         "id": "n",
+         "slot": "part",
+         "value": "the moon",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now ask one question: why does the moon have craters?",
+       "do": [
+        {
+         "op": "fill",
+         "id": "n",
+         "slot": "question",
+         "value": "Why does the moon have craters?",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A source says rocks from space made them. That sparks a sharper question.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "n"
+        },
+        {
+         "op": "put",
+         "id": "q",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Follow up:",
+          "Do new craters still form?"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which is another sharp follow-up question?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Follow up",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "How big is the biggest?",
+        "hear": "How big is the biggest?"
+       },
+       {
+        "id": "no",
+        "t": "What is space?",
+        "hear": "What is space?"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one is about craters?",
+      "not_yet": "Not quite yet. What is space? goes back to too big. How big is the biggest crater stays sharp.",
+      "then": [
+       {
+        "op": "line",
+        "id": "q",
+        "text": "How big is the biggest crater?"
+       }
+      ],
+      "after": "Yes! It stays on craters."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start broad, then narrow. After each source, ask a sharper question about one thing you just learned!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "narrow",
+       "at": "full",
+       "big": true,
+       "broad": "space",
+       "part": "?",
+       "question": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which topic is focused?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Focused",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "craters on the moon",
+        "hear": "craters on the moon"
+       },
+       {
+        "id": "no",
+        "t": "all about space",
+        "hear": "all about space"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one could you answer in a short report?",
+      "not_yet": "Not quite yet. All about space is too big. Craters on the moon is focused.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "part",
+        "value": "the moon"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "question",
+        "value": "Why does the moon have craters?"
+       }
+      ],
+      "after": [
+       {
+        "t": "Narrow it, then sharpen it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Narrow it, then sharpen it."
+    }
+   ]
+  }
+ ]
+}

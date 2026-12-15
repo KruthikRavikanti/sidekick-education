@@ -604,3 +604,11 @@
 - The speech before a turn is shown one sentence at a time, so a final "Why?" can show alone. Put the whole question in one sentence.
 - ideatrack shows its first stop from the start; stop n=2 adds the next.
 - Turn card fit can pass on one run and fail on the next when the choices are near the limit. Keep choices well inside it (about 25 letters each at most).
+
+## Grade 7 writing (W.7.1-1 to W.7.9-1). Grade 7 is complete.
+
+- bins in big print now widens to full width with medium cards when any card is over 18 letters. Before, sentence cards squeezed into narrow bins (13 lessons from grade 3 up had this; all recheck clean). Two tests.
+- For sorting whole sentences, tchart lays the cards out more cleanly than bins.
+- paraphrase now counts against the student's own words: "1 of my 8 key words is also in the text." (it said "1 of the 8 key words are in both"). Tests updated, one added.
+- argument takes counter and rebut as "?" blanks, so a lesson can name the other side, then answer it.
+- A list of search results written under the search line needs a "Results:" label, or it reads as more search words.

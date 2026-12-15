@@ -1,0 +1,370 @@
+{
+ "id": "w-7-2-4",
+ "tag": "WRITING · CONCLUDE AN EXPLANATION",
+ "title": "Pull it together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.2-4",
+  "name": "Provide a conclusion",
+  "slip": "Ends off topic"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bats report ending",
+  "problem": "Write a conclusion for an explanation of how bats find food in the dark. Does it support the explanation?",
+  "kid_answer": "",
+  "answer": "Such as: \"Echoes turn the dark into a map, so bats can hunt where we see nothing.\"; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A conclusion pulls the explanation together. Sum up the big idea, show why it matters, and stay on the topic you explained.",
+ "end": "Pull it together!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a report plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "essay",
+         "at": "full",
+         "hook": "Bats hunt in total darkness.",
+         "thesis": "They find food with sound.",
+         "points": [
+          "how echolocation works",
+          "why it is so exact",
+          "how scientists study it"
+         ],
+         "close": "?"
+        }
+       ]
+      },
+      "Here's the plan for a report. It needs an ending."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does any ending work, as long as it's about bats?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Any ending?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it sum up how bats find food?",
+      "reply": {
+       "yes": [
+        "Lots of kids add any bat fact.",
+        "The ending should pull the explanation together."
+       ],
+       "no": "Right! Let's write one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sum up the big idea.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "endings",
+         "at": "full",
+         "kinds": [
+          "restate",
+          "final thought"
+         ],
+         "cards": [
+          "Echoes turn the dark into a map for bats.",
+          "At dusk, picture the echoes a bat hears."
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "Echoes turn the dark into a map for bats.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Leave a final thought.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "At dusk, picture the echoes a bat hears.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      "Both support the explanation of how bats find food."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Some bats live",
+        "a very long time."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does this ending support the explanation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Supports it?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it about finding food?",
+      "not_yet": "Not quite yet. It's a bat fact, but it's not about finding food. It wanders off.",
+      "then": [],
+      "after": "No! It wanders off topic."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A conclusion pulls the explanation together. Sum up the big idea, show why it matters, and stay on the topic you explained!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f0",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Echoes turn the dark",
+        "into a map for bats.",
+        "B: Some bats live a long time."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the best conclusion?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best ending",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one pulls the explanation together?",
+      "not_yet": "Not quite yet. B is a fun fact, but it's off topic. A sums up how bats find food.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f0"
+       },
+       {
+        "op": "put",
+        "id": "f",
+        "piece": "essay",
+        "at": "full",
+        "hook": "Bats hunt in total darkness.",
+        "thesis": "They find food with sound.",
+        "points": [
+         "how echolocation works",
+         "why it is so exact",
+         "how scientists study it"
+        ],
+        "close": "Echoes turn the dark into a map."
+       }
+      ],
+      "after": [
+       {
+        "t": "Pull it together!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pull it together."
+    }
+   ]
+  }
+ ]
+}

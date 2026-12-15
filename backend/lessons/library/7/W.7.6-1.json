@@ -1,0 +1,424 @@
+{
+ "id": "w-7-6-1",
+ "tag": "WRITING · CITE AND LINK",
+ "title": "Credit it and link it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.6-1",
+  "name": "Use technology to produce, publish, link to and cite sources",
+  "slip": "Does not cite"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bat report online",
+  "problem": "Type a paragraph that cites and links to a source. Should you say where information came from?",
+  "kid_answer": "",
+  "answer": "A typed paragraph with a citation such as (Ruiz, 2024) and a link to the page; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When you publish online, give credit and a link. Name the author and the site, and link to the page so readers can check it.",
+ "end": "Credit it and link it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a report.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "sharedoc",
+         "at": "full",
+         "title": "Bat Report",
+         "lines": [
+          "Bats can eat many bugs in one night.",
+          "They find them with echoes."
+         ],
+         "big": true,
+         "comment": {
+          "who": "Sam",
+          "t": "Where did you find this?",
+          "line": 0
+         }
+        }
+       ]
+      },
+      "Here's a report in a shared document."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you say where information came from?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Say where?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "How would a reader check it?",
+      "reply": {
+       "no": [
+        "Lots of kids skip this.",
+        "Saying where it came from gives credit and lets readers check."
+       ],
+       "yes": "Right! Let's add it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the source card for that fact.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "d"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "citation",
+         "at": "full",
+         "kind": "website",
+         "author": "Ruiz, Ana",
+         "title": "How Bats Hunt",
+         "from": "Bat Science Center",
+         "year": "2024",
+         "url": "batscience.org/hunt"
+        }
+       ]
+      },
+      {
+       "t": "Build the citation: author, title, website, year, address.",
+       "do": [
+        {
+         "op": "add",
+         "id": "c",
+         "when": 0.15
+        },
+        {
+         "op": "add",
+         "id": "c",
+         "when": 0.35
+        },
+        {
+         "op": "add",
+         "id": "c",
+         "when": 0.55
+        },
+        {
+         "op": "add",
+         "id": "c",
+         "when": 0.75
+        },
+        {
+         "op": "add",
+         "id": "c",
+         "when": 0.95
+        }
+       ]
+      },
+      {
+       "t": "In the document, cite it and add the link so readers can check.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c"
+        },
+        {
+         "op": "put",
+         "id": "d2",
+         "piece": "sharedoc",
+         "at": "full",
+         "title": "Bat Report",
+         "lines": [
+          "Bats can eat many bugs in one night.",
+          "They find them with echoes."
+         ],
+         "big": true,
+         "comment": {
+          "who": "Sam",
+          "t": "Where did you find this?",
+          "line": 0
+         }
+        },
+        {
+         "op": "edit",
+         "id": "d2",
+         "i": 0,
+         "text": "Bats can eat many bugs in one night (Ruiz, 2024).",
+         "when": 0.3
+        },
+        {
+         "op": "add",
+         "id": "d2",
+         "text": "Source: batscience.org/hunt",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: I read it online somewhere.",
+        "B: Source: Ruiz, How Bats Hunt,",
+        "batscience.org/hunt"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one gives credit and a link?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Credit",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one could a reader check?",
+      "not_yet": "Not quite yet. Somewhere online can't be checked. B names the author and links the page.",
+      "then": [],
+      "after": "B! A reader can check it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When you publish online, give credit and a link. Name the author and the site, and link to the page so readers can check it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sharedoc",
+       "at": "full",
+       "title": "Bat Report",
+       "lines": [
+        "Bats can eat many bugs in one night.",
+        "They find them with echoes."
+       ],
+       "big": true,
+       "comment": {
+        "who": "Sam",
+        "t": "Where did you find this?",
+        "line": 0
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What should you add when you publish?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Online, give",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "credit and a link",
+        "hear": "credit and a link"
+       },
+       {
+        "id": "no",
+        "t": "just the facts",
+        "hear": "just the facts"
+       }
+      ],
+      "right": "ok",
+      "hint": "How can readers check your facts?",
+      "not_yet": "Not quite yet. Facts alone can't be checked. Give credit and a link.",
+      "then": [
+       {
+        "op": "edit",
+        "id": "f",
+        "i": 0,
+        "text": "Bats can eat many bugs in one night (Ruiz, 2024)."
+       },
+       {
+        "op": "add",
+        "id": "f",
+        "text": "Source: batscience.org/hunt"
+       },
+       {
+        "op": "reply",
+        "id": "f",
+        "text": "Added a citation and a link!"
+       }
+      ],
+      "after": [
+       {
+        "t": "Credit it and link it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Credit it and link it."
+    }
+   ]
+  }
+ ]
+}

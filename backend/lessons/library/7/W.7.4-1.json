@@ -1,0 +1,345 @@
+{
+ "id": "w-7-4-1",
+ "tag": "WRITING · FIT THE TASK",
+ "title": "Fit the task and the reader",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.4-1",
+  "name": "Produce writing suited to task, purpose, audience",
+  "slip": "Ignores the audience"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Lab report",
+  "problem": "A science lab report: personal stories or precise steps? Rewrite a casual sentence for a formal audience.",
+  "kid_answer": "",
+  "answer": "Precise steps; such as \"We heated the water and recorded its temperature each minute.\"",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Ask what you are writing, why, and who will read it. A lab report needs precise steps in a formal voice, not a story about your day.",
+ "end": "Fit the task!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a writing task.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "taskcard",
+         "at": "full",
+         "big": true,
+         "task": "a lab report",
+         "purpose": "explain the experiment",
+         "audience": "my science teacher",
+         "tone": "?"
+        }
+       ]
+      },
+      "You're writing up a science experiment."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a lab report need a story about your day?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A story?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does a science teacher need to know?",
+      "reply": {
+       "yes": [
+        "Lots of kids write it like a diary.",
+        "A lab report needs precise steps, so someone could repeat the test."
+       ],
+       "no": "Right! Precise steps."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A lab report for a teacher needs a formal, precise tone.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "tone",
+         "value": "formal and precise",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So rewrite the casual sentence.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "revise",
+         "at": "full",
+         "before": "So we kinda heated the water and it was super cool.",
+         "after": "We heated the water and recorded its temperature each minute."
+        },
+        {
+         "op": "show",
+         "id": "r",
+         "what": "after",
+         "when": 0.5
+        }
+       ]
+      },
+      "Kinda and super cool are gone. Each step is exact."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: First, we filled a cup",
+        "with 200 milliliters of water.",
+        "B: My best friend and I",
+        "had so much fun."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one belongs in a lab report?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Lab report",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one gives a precise step?",
+      "not_yet": "Not quite yet. B is about having fun. A gives a precise step someone could repeat.",
+      "then": [],
+      "after": "A! A precise step."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask what you are writing, why, and who will read it. A lab report needs precise steps in a formal voice, not a story about your day!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "revise",
+       "at": "full",
+       "before": "So we kinda heated the water and it was super cool.",
+       "after": "We heated the water and recorded its temperature each minute."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does a lab report need?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A lab report needs",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "precise steps",
+        "hear": "precise steps"
+       },
+       {
+        "id": "no",
+        "t": "personal stories",
+        "hear": "personal stories"
+       }
+      ],
+      "right": "ok",
+      "hint": "What would help someone repeat the test?",
+      "not_yet": "Not quite yet. Stories don't help someone repeat the test. Precise steps do.",
+      "then": [
+       {
+        "op": "show",
+        "id": "f",
+        "what": "after"
+       }
+      ],
+      "after": [
+       {
+        "t": "Fit the task!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Fit the task."
+    }
+   ]
+  }
+ ]
+}

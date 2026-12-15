@@ -1,0 +1,381 @@
+{
+ "id": "w-7-1-3",
+ "tag": "WRITING · CONCLUDE THE ARGUMENT",
+ "title": "New words, same point",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.1-3",
+  "name": "Provide a conclusion that follows from the argument",
+  "slip": "Repeats the introduction"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Later start ending",
+  "problem": "Write a conclusion that follows from the argument. Is copying your introduction a conclusion?",
+  "kid_answer": "",
+  "answer": "Such as: \"A later bell means rested, ready students, so let's ask the board to try it next fall.\"; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A conclusion follows from the argument. Say the claim again in new words. Then end with a final thought or a call to action.",
+ "end": "New words, same point!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an argument.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Our school should start later.",
+          "Rested students learn more."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's the introduction."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is copying your introduction a conclusion?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A conclusion?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would the reader get anything new?",
+      "reply": {
+       "yes": [
+        "Lots of kids copy their first lines.",
+        "A conclusion says it in new words and pulls it together."
+       ],
+       "no": "Right! Let's write a real one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Don't copy the first line. Say it in new words.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "revise",
+         "at": "full",
+         "before": "Our school should start later.",
+         "after": "A later bell means rested, ready students."
+        },
+        {
+         "op": "show",
+         "id": "r",
+         "what": "after",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then end with a call to action.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "endings",
+         "at": "full",
+         "cards": [
+          "A later bell means rested, ready students.",
+          "Let's ask the board to try it next fall."
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "A later bell means rested, ready students.",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "Let's ask the board to try it next fall.",
+         "bin": 2,
+         "when": 0.7
+        }
+       ]
+      },
+      "Same point, new words, and a next step."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Our school should start later.",
+        "Rested students learn more.",
+        "B: So let's give students the",
+        "rested mornings they need."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which ending follows without copying?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ending",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one uses new words?",
+      "not_yet": "Not quite yet. A copies the introduction word for word. B makes the same point in new words.",
+      "then": [],
+      "after": "B! New words, same point."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A conclusion follows from the argument. Say the claim again in new words. Then end with a final thought or a call to action!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Our school should start later.",
+        "Rested students learn more."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What makes a good conclusion?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A conclusion",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "follows, in new words",
+        "hear": "follows, in new words"
+       },
+       {
+        "id": "no",
+        "t": "copies the intro",
+        "hear": "copies the intro"
+       }
+      ],
+      "right": "ok",
+      "hint": "What did the strong ending do?",
+      "not_yet": "Not quite yet. Copying adds nothing. A conclusion follows from the argument, in new words.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "r3",
+        "piece": "revise",
+        "at": "full",
+        "before": "Our school should start later.",
+        "after": "A later bell means rested, ready students."
+       },
+       {
+        "op": "show",
+        "id": "r3",
+        "what": "after"
+       }
+      ],
+      "after": [
+       {
+        "t": "New words, same point!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "New words, same point."
+    }
+   ]
+  }
+ ]
+}

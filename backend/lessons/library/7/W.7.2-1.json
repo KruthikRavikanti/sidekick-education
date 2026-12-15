@@ -1,0 +1,390 @@
+{
+ "id": "w-7-2-1",
+ "tag": "WRITING · INTRODUCE AND PREVIEW",
+ "title": "Name it, then preview it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.2-1",
+  "name": "Introduce a topic clearly and preview what is to follow",
+  "slip": "No preview"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bats in the dark",
+  "problem": "Introduce the topic of how bats find food in the dark, and preview what will follow. Does the reader know what is coming?",
+  "kid_answer": "",
+  "answer": "Such as: \"Bats hunt in total darkness. They find food with sound. This report explains how echolocation works, why it is so exact and how scientists study it.\"; yes, with a preview",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An introduction names the topic clearly, then previews the main parts in order. The reader knows what is coming before it comes.",
+ "end": "Name it, then preview it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an introduction.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Bats are mammals.",
+          "They can fly."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's one student's introduction."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "After this introduction, do you know what's coming?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Know what's next?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it say what the report will explain?",
+      "reply": {
+       "yes": [
+        "Lots of introductions stop here.",
+        "It never says what the report will explain."
+       ],
+       "no": "Right! Let's add a preview."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Start with a hook and the topic.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "essay",
+         "at": "full",
+         "hook": "Bats hunt in total darkness.",
+         "thesis": "They find food with sound.",
+         "points": [
+          "?",
+          "?",
+          "?"
+         ],
+         "close": "?"
+        }
+       ]
+      },
+      {
+       "t": "Now preview the parts: how echolocation works, why it's so exact, and how scientists study it.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "p0",
+         "value": "how echolocation works",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "p1",
+         "value": "why it is so exact",
+         "when": 0.55
+        },
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "p2",
+         "value": "how scientists study it",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Now the reader knows what's coming.",
+       "do": [
+        {
+         "op": "link",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Bats are cool.",
+        "B: This report explains how",
+        "bats use sound to hunt."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence previews what's coming?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Preview",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one tells what the report will explain?",
+      "not_yet": "Not quite yet. A is an opinion. B tells the reader what the report will cover.",
+      "then": [],
+      "after": "B! It previews the report."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An introduction names the topic clearly, then previews the main parts in order. The reader knows what is coming before it comes!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "essay",
+       "at": "full",
+       "hook": "Bats hunt in total darkness.",
+       "thesis": "They find food with sound.",
+       "points": [
+        "?",
+        "?",
+        "?"
+       ],
+       "close": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does a preview tell the reader?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A preview tells",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "what's coming",
+        "hear": "what's coming"
+       },
+       {
+        "id": "no",
+        "t": "how it ends",
+        "hear": "how it ends"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does a preview give the reader?",
+      "not_yet": "Not quite yet. A preview isn't the ending. It tells the reader what's coming.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "p0",
+        "value": "how echolocation works"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "p1",
+        "value": "why it is so exact"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "p2",
+        "value": "how scientists study it"
+       },
+       {
+        "op": "link",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Name it, then preview it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Name it, then preview it."
+    }
+   ]
+  }
+ ]
+}

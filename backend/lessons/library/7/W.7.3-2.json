@@ -1,0 +1,383 @@
+{
+ "id": "w-7-3-2",
+ "tag": "WRITING · BUILD A SCENE",
+ "title": "Slow it into a scene",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.3-2",
+  "name": "Use dialogue, pacing, description to develop",
+  "slip": "Summarizes the big moment"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Lost on the hike",
+  "problem": "Turn the summary sentence \"We got lost on the hike.\" into a short scene with dialogue, pacing and description.",
+  "kid_answer": "",
+  "answer": "Such as: The trail split in two. \"Left or right?\" Leo whispered. Pine needles crunched under our boots as the sun slipped lower.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A summary rushes past the moment. A scene slows it down. Let characters talk, and add what you see and hear.",
+ "end": "Slow it into a scene!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a summary.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "We got lost on the hike."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a summary sentence from a story."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is one summary sentence enough to tell the big moment?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can you see or hear anything?",
+      "reply": {
+       "yes": [
+        "Lots of kids sum up the big moment.",
+        "A scene lets the reader see and hear it happen."
+       ],
+       "no": "Right! Let's build a scene."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Turn it into a scene. Here are three tools.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "dialogue",
+          "description",
+          "slow it down"
+         ],
+         "cards": [
+          "\"Left or right?\" Leo whispered.",
+          "Pine needles crunched under our boots.",
+          "I looked one way. Then the other. Nothing."
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "Dialogue: Leo whispers, left or right?",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "\"Left or right?\" Leo whispered.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Description: pine needles crunch under our boots.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "Pine needles crunched under our boots.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Slow it down: one way, then the other. Nothing.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "I looked one way. Then the other. Nothing.",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: We were lost.",
+        "B: The trail split in two,",
+        "and the sun slipped lower."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one shows the scene instead of summing it up?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A scene",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one helps you see it?",
+      "not_yet": "Not quite yet. A sums it up. B shows the trail and the setting sun.",
+      "then": [],
+      "after": "B! You can see it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A summary rushes past the moment. A scene slows it down. Let characters talk, and add what you see and hear!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f0",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We got lost on the hike."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does a scene use?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A scene uses",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "talk, details, slow time",
+        "hear": "talk, details, slow time"
+       },
+       {
+        "id": "no",
+        "t": "one quick sentence",
+        "hear": "one quick sentence"
+       }
+      ],
+      "right": "ok",
+      "hint": "What did the scene add?",
+      "not_yet": "Not quite yet. One quick sentence is a summary. A scene uses talk, details and slow time.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f0"
+       },
+       {
+        "op": "put",
+        "id": "f",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "The trail split in two.",
+         "\"Left or right?\" Leo whispered.",
+         "Pine needles crunched under our",
+         "boots as the sun slipped lower."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Slow it into a scene!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Slow it into a scene."
+    }
+   ]
+  }
+ ]
+}

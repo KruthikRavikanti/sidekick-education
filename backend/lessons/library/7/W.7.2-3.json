@@ -1,0 +1,403 @@
+{
+ "id": "w-7-2-3",
+ "tag": "WRITING · LINK THE PARAGRAPHS",
+ "title": "Show how the parts connect",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.2-3",
+  "name": "Use transitions to create cohesion",
+  "slip": "Choppy paragraphs"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bats and moths",
+  "problem": "Add a transition between two paragraphs: \"...Bats find insects by their echoes.\" / \"___, some moths can hear bats coming.\" Which shows contrast: \"similarly\" or \"however\"?",
+  "kid_answer": "",
+  "answer": "However; however",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A transition at the start of a paragraph tells how it connects to the last one. Similarly adds a match. However turns to a different side. As a result shows what came of it.",
+ "end": "Link the paragraphs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two paragraphs.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "...Bats find insects by their echoes.",
+          "___, some moths can hear bats coming."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "The end of one paragraph, and the start of the next."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word shows contrast: similarly, or however?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Contrast",
+      "options": [
+       {
+        "id": "sim",
+        "t": "similarly",
+        "hear": "similarly"
+       },
+       {
+        "id": "how",
+        "t": "however",
+        "hear": "however"
+       }
+      ],
+      "right": "how",
+      "hint": "Contrast means a different side.",
+      "reply": {
+       "sim": [
+        "Lots of kids mix these up.",
+        "Similarly shows a match. However shows a different side."
+       ],
+       "how": "Right! However shows contrast."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each transition does a different job.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "transitions",
+         "at": "full",
+         "kinds": [
+          "add",
+          "contrast",
+          "cause"
+         ],
+         "cards": [
+          "Similarly",
+          "However",
+          "As a result"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "Similarly",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "However",
+         "bin": 1,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "As a result",
+         "bin": 2,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Here, one paragraph is about bats, and the next is about dolphins.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "...Bats find food with echoes.",
+          "___, dolphins find fish",
+          "with echoes."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Dolphins do the same thing. It's a match: similarly.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w2",
+         "lines": [
+          "...Bats find food with echoes.",
+          "Similarly, dolphins find fish",
+          "with echoes."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "...Bats eat huge numbers of bugs.",
+        "___, farms have fewer pests."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which transition fits this blank?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Transition",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "As a result",
+        "hear": "As a result"
+       },
+       {
+        "id": "no",
+        "t": "Similarly",
+        "hear": "Similarly"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the second idea come from the first?",
+      "not_yet": "Not quite yet. Fewer pests isn't a match. It comes from bats eating bugs: as a result.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "...Bats eat huge numbers of bugs.",
+         "As a result, farms have fewer pests."
+        ]
+       }
+      ],
+      "after": "As a result! It shows what came of it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A transition at the start of a paragraph tells how it connects to the last one. Similarly adds a match. However turns to a different side. As a result shows what came of it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "...Bats find insects by their echoes.",
+        "___, some moths can hear bats coming."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which transition fits?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The blank",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "However",
+        "hear": "However"
+       },
+       {
+        "id": "no",
+        "t": "Similarly",
+        "hear": "Similarly"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do the moths match the bats, or push back?",
+      "not_yet": "Not quite yet. The moths fight back, so it's a different side: however.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "...Bats find insects by their echoes.",
+         "However, some moths can hear bats coming."
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Link the paragraphs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Link the paragraphs."
+    }
+   ]
+  }
+ ]
+}

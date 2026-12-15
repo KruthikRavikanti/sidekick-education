@@ -1,0 +1,344 @@
+{
+ "id": "w-7-8-2",
+ "tag": "WRITING · QUOTE OR PARAPHRASE",
+ "title": "Their words in quotes, or all yours",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.7.8-2",
+  "name": "Quote or paraphrase while avoiding plagiarism and following a citation format",
+  "slip": "Plagiarizes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bats and echoes",
+  "problem": "Quote one sentence with a citation and paraphrase another. Is changing a few words paraphrasing?",
+  "kid_answer": "",
+  "answer": "A quote in quotation marks with (Ruiz, 2024), and a paraphrase in new words and a new order; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Either quote it exactly, in quotation marks, with a citation. Or paraphrase it: new words and a new sentence, still with a citation. Swapping a few words is copying.",
+ "end": "Quote it or make it yours!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a source.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "paraphrase",
+         "at": "full",
+         "source": "Bats use echoes to locate insects, even in complete darkness.",
+         "mine": "Bats use echoes to find insects, even in total darkness."
+        }
+       ]
+      },
+      "Here's a sentence from a source, and a student's version."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is changing a few words paraphrasing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Paraphrasing?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How much of it is still the source's?",
+      "reply": {
+       "yes": [
+        "Lots of kids swap a few words.",
+        "Most of it is still the source's words. That's copying."
+       ],
+       "no": "Right! Let's check it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Light up the words that are the same.",
+       "do": [
+        {
+         "op": "compare",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Most are copied. Try new words and a new order.",
+       "do": [
+        {
+         "op": "count",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Here's a true paraphrase. Few words match now.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "mine": "Even when it is pitch black, a bat can track down a bug by listening to bouncing sound.",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Bats use echoes to locate insects.",
+        "B: Ruiz writes, \"Bats use echoes",
+        "to locate insects\" (Ruiz, 2024)."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one quotes the source the right way?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Quote",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one has quotation marks and a citation?",
+      "not_yet": "Not quite yet. A copies the words with no quotation marks or credit. B quotes and cites.",
+      "then": [],
+      "after": "B! Quotation marks and a citation."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Either quote it exactly, in quotation marks, with a citation. Or paraphrase it: new words and a new sentence, still with a citation. Swapping a few words is copying!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "paraphrase",
+       "at": "full",
+       "source": "Bats use echoes to locate insects, even in complete darkness.",
+       "mine": "Bats use echoes to find insects, even in total darkness."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What makes a true paraphrase?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A paraphrase",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "new words, new order",
+        "hear": "new words, new order"
+       },
+       {
+        "id": "no",
+        "t": "swap a few words",
+        "hear": "swap a few words"
+       }
+      ],
+      "right": "ok",
+      "hint": "How much should match the source?",
+      "not_yet": "Not quite yet. Swapping a few words is still copying. A paraphrase uses new words in a new order.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "mine": "Even when it is pitch black, a bat can track down a bug by listening to bouncing sound."
+       },
+       {
+        "op": "compare",
+        "id": "f"
+       },
+       {
+        "op": "count",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Quote it or make it yours!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Quote it or make it yours."
+    }
+   ]
+  }
+ ]
+}
