@@ -1,0 +1,360 @@
+{
+ "id": "l-3-2-4",
+ "tag": "WRITING · POSSESSIVES",
+ "title": "Apostrophes show who owns",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.2-4",
+  "name": "Form and use possessives",
+  "slip": "Uses apostrophes for plurals"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The dogs' toys",
+  "problem": "The toys that belong to the dogs are the ___ toys.",
+  "kid_answer": "",
+  "answer": "dogs'",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An apostrophe shows who owns something. A plain plural, more than one, gets no apostrophe.",
+ "end": "Dogs'!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's who owns the toys.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "the toys that belong",
+          "to the dogs"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do we write it the short way? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many dogs own the toys?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The owners",
+      "options": [
+       {
+        "id": "one",
+        "t": "one dog",
+        "hear": "one dog"
+       },
+       {
+        "id": "many",
+        "t": "more than one dog",
+        "hear": "more than one dog"
+       }
+      ],
+      "right": "many",
+      "hint": "Look at the end of dogs.",
+      "reply": {
+       "one": [
+        "Lots of kids miss the s on dogs.",
+        "Dogs means more than one dog, and they all own the toys."
+       ],
+       "many": "Yes! More than one dog. Let's see how to show that."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "possessive",
+       "at": "full",
+       "owner": "dog",
+       "thing": "bone",
+       "many": false,
+       "icon": "bone"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "One dog owns a bone: the dog's bone.",
+       "do": [
+        {
+         "op": "own",
+         "id": "p",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Many dogs own toys. Dogs already ends in s, so just add the apostrophe: the dogs' toys.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "owner": "dogs",
+         "thing": "toys",
+         "many": true,
+         "when": 0.2
+        },
+        {
+         "op": "own",
+         "id": "p",
+         "show": true,
+         "when": 0.6
+        },
+        {
+         "op": "why",
+         "id": "p",
+         "show": true,
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The [a] are barking."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The dogs aren't owning anything here. Which word fits?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "The ___ are barking.",
+      "tiles": [
+       "dog's",
+       "dogs"
+      ],
+      "right": "dogs",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Is anything owned?",
+      "not_yet": "Not quite yet. Nothing is owned. It's just more than one dog.",
+      "after": "Dogs! No apostrophe for a plain plural."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An apostrophe shows who owns something. A plain plural, more than one, gets no apostrophe!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "possessive",
+       "at": "full",
+       "owner": "dogs",
+       "thing": "toys",
+       "many": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The toys of the dogs are the blank toys."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The ___ toys",
+      "must": true,
+      "options": [
+       {
+        "id": "dogs'",
+        "t": "dogs'",
+        "hear": "dogs apostrophe"
+       },
+       {
+        "id": "dog's",
+        "t": "dog's",
+        "hear": "dog apostrophe s"
+       },
+       {
+        "id": "dogs",
+        "t": "dogs",
+        "hear": "dogs"
+       }
+      ],
+      "right": "dogs'",
+      "hint": "Many dogs own the toys.",
+      "not_yet": "Not quite yet. More than one dog owns them: dogs, then the apostrophe.",
+      "then": [
+       {
+        "op": "own",
+        "id": "p3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Dogs'!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Apostrophe for owning. None for a plain plural."
+    }
+   ]
+  }
+ ]
+}

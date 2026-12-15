@@ -1,0 +1,339 @@
+{
+ "id": "l-3-1-5",
+ "tag": "GRAMMAR · COMPARING",
+ "title": "er or more, not both",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.1-5",
+  "name": "Form and use comparative and superlative adjectives and adverbs",
+  "slip": "Writes \"more taller\""
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Tall, taller",
+  "problem": "tall, ___, ___",
+  "kid_answer": "",
+  "answer": "taller, tallest",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Add er to compare two, est for the most. Never use more with er. Some words change: good, better, best.",
+ "end": "Taller!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a comparing word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "degrees",
+         "at": "full",
+         "forms": [
+          "tall",
+          "?",
+          "?"
+         ],
+         "icon": "tree"
+        }
+       ]
+      },
+      "Tall, then what? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Compare two",
+      "options": [
+       {
+        "id": "more",
+        "t": "more taller",
+        "hear": "more taller"
+       },
+       {
+        "id": "er",
+        "t": "taller",
+        "hear": "taller"
+       }
+      ],
+      "right": "er",
+      "hint": "Er already means more.",
+      "reply": {
+       "more": [
+        "Lots of kids use more and er together.",
+        "Er already means more. You only need one."
+       ],
+       "er": "Yes! Let's fill them in."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "To compare two things, add er: taller.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "f1",
+         "value": "taller",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "For the most of all, add est: tallest.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "f2",
+         "value": "tallest",
+         "when": 0.4
+        }
+       ]
+      },
+      "Er already means more, so never say more taller."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "degrees",
+       "at": "full",
+       "forms": [
+        "good",
+        "?",
+        "best"
+       ],
+       "icon": "star"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Good, blank, best. Which word fits?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Good, ___, best",
+      "tiles": [
+       "gooder",
+       "better"
+      ],
+      "right": "better",
+      "into": {
+       "id": "d2",
+       "slot": "f1"
+      },
+      "hint": "Good changes its whole word.",
+      "not_yet": "Not quite yet. Good doesn't add er. It changes: good, better, best.",
+      "after": "Better! Good, better, best."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Add er to compare two, est for the most. Never use more with er. Some words change: good, better, best!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "degrees",
+       "at": "full",
+       "forms": [
+        "tall",
+        "?",
+        "?"
+       ],
+       "icon": "tree"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is right: more taller or taller?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Compare two",
+      "must": true,
+      "options": [
+       {
+        "id": "more",
+        "t": "more taller",
+        "hear": "more taller"
+       },
+       {
+        "id": "er",
+        "t": "taller",
+        "hear": "taller"
+       }
+      ],
+      "right": "er",
+      "hint": "Er means more.",
+      "not_yet": "Not quite yet. Use er by itself: taller.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "d3",
+        "slot": "f1",
+        "value": "taller"
+       },
+       {
+        "op": "fill",
+        "id": "d3",
+        "slot": "f2",
+        "value": "tallest"
+       }
+      ],
+      "after": [
+       {
+        "t": "Taller!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Er or more, never both."
+    }
+   ]
+  }
+ ]
+}

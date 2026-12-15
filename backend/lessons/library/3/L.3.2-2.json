@@ -1,0 +1,334 @@
+{
+ "id": "l-3-2-2",
+ "tag": "WRITING · ADDRESSES",
+ "title": "Commas between the parts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.2-2",
+  "name": "Use commas in addresses",
+  "slip": "Leaves out the commas"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "An address",
+  "problem": "Add commas: 12 Oak Street Atlanta GA",
+  "kid_answer": "",
+  "answer": "12 Oak Street, Atlanta, GA",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Put a comma between the street and the city, and between the city and the state.",
+ "end": "12 Oak Street, Atlanta, GA!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an address.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "12 Oak Street[a] Atlanta[b] GA"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Where do the commas go? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does an address need commas?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Commas?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes, between parts",
+        "hear": "yes, between parts"
+       },
+       {
+        "id": "no",
+        "t": "no commas",
+        "hear": "no commas"
+       }
+      ],
+      "right": "yes",
+      "hint": "Where does the city start?",
+      "reply": {
+       "no": [
+        "Lots of kids leave the commas out.",
+        "Commas separate the parts: street, city, state."
+       ],
+       "yes": "Yes! Let's put them in."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A comma after the street.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "a",
+         "value": ",",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A comma between the city and the state.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "b",
+         "value": ",",
+         "when": 0.4
+        }
+       ]
+      },
+      "Now each part stands out: street, city, state."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We live in Macon[a] Georgia."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which?",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "Macon, Georgia",
+        "hear": "Macon, Georgia"
+       },
+       {
+        "id": "w",
+        "t": "Macon Georgia",
+        "hear": "Macon Georgia"
+       }
+      ],
+      "right": "r",
+      "hint": "A comma between city and state.",
+      "not_yet": "Not quite yet. Put a comma between the city and the state.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "w2",
+        "slot": "a",
+        "value": ","
+       }
+      ],
+      "after": "Macon, Georgia!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Put a comma between the street and the city, and between the city and the state!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: 12 Oak Street, Atlanta, GA",
+        "B: 12 Oak Street Atlanta GA"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which address has its commas?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is right?",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Look for commas between the parts.",
+      "not_yet": "Not quite yet. A has commas between the street, city and state.",
+      "then": [],
+      "after": [
+       {
+        "t": "12 Oak Street, Atlanta, GA!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Comma between each part."
+    }
+   ]
+  }
+ ]
+}

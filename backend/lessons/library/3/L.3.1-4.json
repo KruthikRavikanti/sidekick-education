@@ -1,0 +1,341 @@
+{
+ "id": "l-3-1-4",
+ "tag": "GRAMMAR · AGREEMENT",
+ "title": "Match the verb to the subject",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.1-4",
+  "name": "Ensure subject-verb and pronoun-antecedent agreement",
+  "slip": "Writes \"the dogs runs\""
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The dogs",
+  "problem": "The dogs ___ fast. (run or runs)",
+  "kid_answer": "",
+  "answer": "run",
+  "open": true
+ },
+ "facts": [],
+ "trick": "One subject takes a verb with s (the dog runs). More than one takes no s (the dogs run).",
+ "end": "Run!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The dogs [a] fast."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Run or runs? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The dogs blank fast. Run or runs?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The dogs...",
+      "options": [
+       {
+        "id": "runs",
+        "t": "runs",
+        "hear": "runs"
+       },
+       {
+        "id": "run",
+        "t": "run",
+        "hear": "run"
+       }
+      ],
+      "right": "run",
+      "hint": "How many dogs?",
+      "reply": {
+       "runs": [
+        "Lots of kids put s on both words.",
+        "The s on dogs means more than one. Then the verb has no s."
+       ],
+       "run": "Yes! Let's check the rule."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "a",
+       "piece": "agreement",
+       "at": "full",
+       "text": "The dogs runs fast.",
+       "subject": 1,
+       "verb": 2,
+       "count": "many",
+       "fix": "run"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Find the subject and its verb.",
+       "do": [
+        {
+         "op": "link",
+         "id": "a",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Dogs is more than one. More than one takes run, with no s.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "a",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So it's: the dogs run fast.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "a",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Maya lost [a] hat."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The word must match Maya. Which fits?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Maya lost...",
+      "tiles": [
+       "her",
+       "their",
+       "its"
+      ],
+      "right": "her",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Maya is one girl.",
+      "not_yet": "Not quite yet. Maya is one girl. Use her.",
+      "after": "Her! It matches Maya."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "One subject takes a verb with s (the dog runs). More than one takes no s (the dogs run)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The dogs [a] fast."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The dogs blank fast. Run or runs?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "The dogs...",
+      "tiles": [
+       "runs",
+       "run"
+      ],
+      "right": "run",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "More than one dog.",
+      "not_yet": "Not quite yet. Dogs is more than one, so the verb has no s.",
+      "after": [
+       {
+        "t": "Run!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Match the verb to the subject."
+    }
+   ]
+  }
+ ]
+}

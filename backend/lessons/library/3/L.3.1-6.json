@@ -1,0 +1,363 @@
+{
+ "id": "l-3-1-6",
+ "tag": "GRAMMAR · SENTENCES",
+ "title": "Stop or join",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.1-6",
+  "name": "Write simple, compound, and complex sentences",
+  "slip": "Writes run-ons"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Run-on",
+  "problem": "Is this a run-on? \"I ran home I ate dinner I slept.\"",
+  "kid_answer": "",
+  "answer": "Yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Each complete thought needs an end mark, or a joining word like and, but or because.",
+ "end": "Yes! A run-on.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what someone wrote.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I ran home I ate dinner I slept."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Is this one sentence or more? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is this a run-on?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Run-on?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "How many complete thoughts?",
+      "reply": {
+       "no": [
+        "Lots of kids keep writing without stopping.",
+        "Count the complete thoughts. There are three, with nothing between them."
+       ],
+       "yes": "Yes! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "c",
+       "piece": "clauses",
+       "at": "full",
+       "parts": [
+        {
+         "t": "I ran home",
+         "kind": "main"
+        },
+        {
+         "t": "I ate dinner",
+         "kind": "main"
+        },
+        {
+         "t": "I slept.",
+         "kind": "main"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "There are three complete thoughts.",
+       "do": [
+        {
+         "op": "label",
+         "id": "c",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "Nothing joins them. That's a run-on.",
+      {
+       "t": "Fix it with end marks or joining words: I ran home. I ate dinner, and then I slept.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I ran home.",
+          "I ate dinner, and then I slept."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We stayed inside",
+        "[a] it rained."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Join them. Which word shows why?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Join with",
+      "tiles": [
+       "because",
+       "and",
+       "but"
+      ],
+      "right": "because",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "It rained is the reason.",
+      "not_yet": "Not quite yet. It rained is the reason we stayed in. Because shows why.",
+      "after": "Because! Now it's one complex sentence."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each complete thought needs an end mark, or a joining word like and, but or because!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I ran home I ate dinner I slept."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is this a run-on?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Run-on?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Count the complete thoughts.",
+      "not_yet": "Not quite yet. Three complete thoughts with no stops: a run-on.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "I ran home. I ate dinner. I slept."
+       }
+      ],
+      "after": [
+       {
+        "t": "Yes! A run-on.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "End mark or joining word between thoughts."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,356 @@
+{
+ "id": "l-3-2-3",
+ "tag": "WRITING · DIALOGUE",
+ "title": "Marks go inside",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.2-3",
+  "name": "Use commas and quotation marks in dialogue",
+  "slip": "Puts the end mark outside the quotation marks"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Mom's words",
+  "problem": "Punctuate: Mom said I am proud of you",
+  "kid_answer": "",
+  "answer": "Mom said, \"I am proud of you.\"",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Put quotation marks around the exact words. The end mark goes inside them, and a comma sets off the speaker.",
+ "end": "Inside!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what Mom said.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Mom said I am proud of you"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do we punctuate this? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where does the period go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The period goes",
+      "options": [
+       {
+        "id": "in",
+        "t": "inside the marks",
+        "hear": "inside the marks"
+       },
+       {
+        "id": "out",
+        "t": "outside the marks",
+        "hear": "outside the marks"
+       }
+      ],
+      "right": "in",
+      "hint": "The period belongs to Mom's words.",
+      "reply": {
+       "out": [
+        "Lots of kids put the period after the quotation marks.",
+        "The period ends Mom's words, so it goes inside the marks."
+       ],
+       "in": "Yes! Let's punctuate it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "dialogue",
+       "at": "full",
+       "speaker": "Mom",
+       "said": "said",
+       "words": "I am proud of you."
+      },
+      {
+       "op": "arrange",
+       "id": "d",
+       "tag": "first",
+       "when": 0.2
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Quotation marks go around Mom's exact words.",
+       "do": [
+        {
+         "op": "marks",
+         "id": "d",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "A comma comes after said.",
+      {
+       "t": "The period goes inside the closing marks.",
+       "do": [
+        {
+         "op": "rules",
+         "id": "d",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: “Stop now!” yelled Sam.",
+        "B: “Stop now”! yelled Sam."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is punctuated right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which?",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "w",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "r",
+      "hint": "The ! belongs to Sam's words.",
+      "not_yet": "Not quite yet. The ! is part of what Sam yelled, so it goes inside.",
+      "then": [],
+      "after": "A! The ! goes inside the marks."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Put quotation marks around the exact words. The end mark goes inside them, and a comma sets off the speaker!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Mom said I am proud of you"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does the period go?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The period goes",
+      "must": true,
+      "options": [
+       {
+        "id": "in",
+        "t": "inside the marks",
+        "hear": "inside the marks"
+       },
+       {
+        "id": "out",
+        "t": "outside the marks",
+        "hear": "outside the marks"
+       }
+      ],
+      "right": "in",
+      "hint": "It ends Mom's words.",
+      "not_yet": "Not quite yet. The period ends Mom's words. It goes inside.",
+      "then": [
+       {
+        "op": "set",
+        "id": "w3",
+        "lines": [
+         "Mom said, “I am proud of you.”"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Inside!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "End marks go inside the quotation marks."
+    }
+   ]
+  }
+ ]
+}

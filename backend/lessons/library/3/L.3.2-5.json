@@ -1,0 +1,386 @@
+{
+ "id": "l-3-2-5",
+ "tag": "SPELLING · ENDINGS",
+ "title": "Double, drop, or change",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.2-5",
+  "name": "Use conventional spelling for high-frequency words and added suffixes (sitting, smiled)",
+  "slip": "Forgets to double or drop letters"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sit plus ing",
+  "problem": "Add -ing: sit, smile, cry.",
+  "kid_answer": "",
+  "answer": "sitting, smiling, crying",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Short vowel and one last consonant? Double it. Silent e? Drop it. Then add the ending.",
+ "end": "Sitting!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word and an ending.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "sit + ing"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do we spell it? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Sit plus ing. Which spelling is right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's",
+      "options": [
+       {
+        "id": "one",
+        "t": "siting",
+        "hear": "siting"
+       },
+       {
+        "id": "two",
+        "t": "sitting",
+        "hear": "sitting"
+       }
+      ],
+      "right": "two",
+      "hint": "Short i, one t at the end.",
+      "reply": {
+       "one": [
+        "Lots of kids forget to double the letter.",
+        "Sit has a short i and ends in one t. Double the t, then add ing."
+       ],
+       "two": "Yes! Let's see the rules."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "spellchange",
+       "at": "full",
+       "base": "sit",
+       "ending": "ing",
+       "rule": "double"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Sit has a short vowel and one t at the end. Double the t.",
+       "do": [
+        {
+         "op": "change",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Then add ing: sitting.",
+       "do": [
+        {
+         "op": "join",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Smile ends in a silent e. Drop the e, then add ing: smiling.",
+       "do": [
+        {
+         "op": "set",
+         "id": "s",
+         "base": "smile",
+         "ending": "ing",
+         "rule": "drop",
+         "when": 0.1
+        },
+        {
+         "op": "change",
+         "id": "s",
+         "when": 0.5
+        },
+        {
+         "op": "join",
+         "id": "s",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Cry just adds ing: crying.",
+       "do": [
+        {
+         "op": "set",
+         "id": "s",
+         "base": "cry",
+         "ending": "ing",
+         "rule": "none",
+         "when": 0.1
+        },
+        {
+         "op": "change",
+         "id": "s",
+         "when": 0.4
+        },
+        {
+         "op": "join",
+         "id": "s",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "stop + ed = [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Stop plus ed. Which spelling is right?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Stop + ed",
+      "tiles": [
+       "stoped",
+       "stopped"
+      ],
+      "right": "stopped",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Short o, one p at the end.",
+      "not_yet": "Not quite yet. Short vowel, one last consonant: double the p.",
+      "after": "Stopped!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Short vowel and one last consonant? Double it. Silent e? Drop it. Then add the ending!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "spellchange",
+       "at": "full",
+       "base": "sit",
+       "ending": "ing",
+       "rule": "double"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Sit plus ing. Which spelling is right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's",
+      "must": true,
+      "options": [
+       {
+        "id": "one",
+        "t": "siting",
+        "hear": "siting"
+       },
+       {
+        "id": "two",
+        "t": "sitting",
+        "hear": "sitting"
+       }
+      ],
+      "right": "two",
+      "hint": "Double the t.",
+      "not_yet": "Not quite yet. Short i and one t: double it.",
+      "then": [
+       {
+        "op": "change",
+        "id": "s3"
+       },
+       {
+        "op": "join",
+        "id": "s3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Sitting!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Double, drop, or just add."
+    }
+   ]
+  }
+ ]
+}

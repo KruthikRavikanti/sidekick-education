@@ -1,0 +1,368 @@
+{
+ "id": "l-3-2-6",
+ "tag": "SPELLING · CHECK IT",
+ "title": "Not sure? Look it up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.2-6",
+  "name": "Consult dictionaries to check spelling",
+  "slip": "Never checks a spelling"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Necessary",
+  "problem": "Which is correct: neccesary or necessary?",
+  "kid_answer": "",
+  "answer": "necessary",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When a spelling looks odd, check a dictionary. Guide words at the top help you find the page.",
+ "end": "Necessary!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two spellings.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "neccesary?",
+          "necessary?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which spelling is right? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which spelling is right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spelling",
+      "options": [
+       {
+        "id": "cc",
+        "t": "neccesary",
+        "hear": "neccesary"
+       },
+       {
+        "id": "ss",
+        "t": "necessary",
+        "hear": "necessary"
+       }
+      ],
+      "right": "ss",
+      "hint": "Let's check a dictionary.",
+      "reply": {
+       "cc": [
+        "Lots of kids guess and never check.",
+        "When you're not sure, look it up in a dictionary."
+       ],
+       "ss": "Yes! Let's check it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "necessary",
+       "say": "NES-uh-sair-ee",
+       "kind": "adjective",
+       "meanings": [
+        "needed; something you must have"
+       ],
+       "guides": [
+        "neat",
+        "neck"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Find the page with guide words. Necessary fits between neat and neck.",
+       "do": [
+        {
+         "op": "guides",
+         "id": "d",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The dictionary spells it with one c, then a double s.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "meaning": 1,
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      "Now you know for sure. Checking beats guessing."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "a",
+       "piece": "abcorder",
+       "at": "full",
+       "words": [
+        "jump",
+        "jungle",
+        "just"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does jungle come between jump and just?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Between?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Compare the third letters: m, n, s.",
+      "not_yet": "Not quite yet. Jum, jun, jus: n comes between m and s.",
+      "then": [
+       {
+        "op": "sort",
+        "id": "a"
+       }
+      ],
+      "after": "Yes! M, n, s."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a spelling looks odd, check a dictionary. Guide words at the top help you find the page!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "necessary",
+       "say": "NES-uh-sair-ee",
+       "kind": "adjective",
+       "meanings": [
+        "needed; something you must have"
+       ],
+       "guides": [
+        "neat",
+        "neck"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which spelling is right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spelling",
+      "must": true,
+      "options": [
+       {
+        "id": "cc",
+        "t": "neccesary",
+        "hear": "neccesary"
+       },
+       {
+        "id": "ss",
+        "t": "necessary",
+        "hear": "necessary"
+       }
+      ],
+      "right": "ss",
+      "hint": "Check the dictionary.",
+      "not_yet": "Not quite yet. The dictionary shows one c and a double s.",
+      "then": [
+       {
+        "op": "guides",
+        "id": "d3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Necessary!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Not sure? Look it up."
+    }
+   ]
+  }
+ ]
+}

@@ -171,3 +171,10 @@
 - New piece: symlines (a shape with lines through the middle; fold shows whether halves match; all draws every line of symmetry and counts them). Use it for diagonals, which mirror can't do.
 - Pick shapes so the picture can't contradict the words: a "scalene" triangle can look right angled; use obtuse when the point is "no right angle".
 - Grade 3 math done (75). Number words with commas (6,208) are read as two numbers by the checker; back both parts with facts.
+
+## Grade 3 language (L.3.1, L.3.2)
+- A Watch line that names a new example needs its own board step (cry + ing got a spellchange `set` with rule none).
+- The finish board must not show the answer. A dialogue piece prints the full punctuation, so the finish uses a write piece and `set` swaps in the punctuated line after the right answer.
+- A You try board and its question must be about the same thing. "Which is a plural?" over a board about the dogs' toys became "How many dogs own the toys?"
+- The commas `place` piece draws a stray blank before a period; a write piece with a glued blank (`Macon[a] Georgia.`) reads cleaner.
+- Answer chips stay short: "went (not go)" instead of the whole fixed sentence.

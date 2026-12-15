@@ -1,0 +1,384 @@
+{
+ "id": "l-3-2-1",
+ "tag": "WRITING · TITLES",
+ "title": "Big words get capitals",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.2-1",
+  "name": "Capitalize words in titles",
+  "slip": "Capitalizes every word, or none"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A book title",
+  "problem": "Write this title correctly: the cat in the hat",
+  "kid_answer": "",
+  "answer": "The Cat in the Hat",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Capitalize the first word and the important words. Small words like in, the, and and stay small.",
+ "end": "The Cat in the Hat!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a book title.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "proofread",
+         "at": "full",
+         "text": "the cat in the hat",
+         "big": true
+        }
+       ]
+      },
+      "How should this title look? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which title is written right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The title",
+      "options": [
+       {
+        "id": "some",
+        "t": "The Cat in the Hat",
+        "hear": "The Cat in the Hat"
+       },
+       {
+        "id": "all",
+        "t": "The Cat In The Hat",
+        "hear": "The Cat In The Hat"
+       }
+      ],
+      "right": "some",
+      "hint": "Small words stay small.",
+      "reply": {
+       "all": [
+        "Lots of kids capitalize every word.",
+        "Small words like in and the stay small, unless they come first."
+       ],
+       "some": "Yes! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The first word always gets a capital: The.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 0,
+         "kind": "capital",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Important words get capitals: Cat and Hat.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 1,
+         "kind": "capital",
+         "when": 0.3
+        },
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 4,
+         "kind": "capital",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Small words in the middle stay small: in and the.",
+       "do": [
+        {
+         "op": "clean",
+         "id": "p",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "proofread",
+       "at": "full",
+       "text": "charlotte's web",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which way is the title written right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The title",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "Charlotte's Web",
+        "hear": "Charlotte's Web"
+       },
+       {
+        "id": "w",
+        "t": "charlotte's Web",
+        "hear": "charlotte's Web"
+       }
+      ],
+      "right": "r",
+      "hint": "The first word always gets a capital.",
+      "not_yet": "Not quite yet. The first word always gets a capital, and so does Charlotte, a name.",
+      "then": [
+       {
+        "op": "fix",
+        "id": "p2",
+        "i": 0,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p2",
+        "i": 1,
+        "kind": "capital"
+       },
+       {
+        "op": "clean",
+        "id": "p2",
+        "show": true
+       }
+      ],
+      "after": "Charlotte's Web!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Capitalize the first word and the important words. Small words like in, the, and and stay small!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "proofread",
+       "at": "full",
+       "text": "the cat in the hat",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which title is written right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The title",
+      "must": true,
+      "options": [
+       {
+        "id": "all",
+        "t": "The Cat In The Hat",
+        "hear": "The Cat In The Hat"
+       },
+       {
+        "id": "some",
+        "t": "The Cat in the Hat",
+        "hear": "The Cat in the Hat"
+       },
+       {
+        "id": "none",
+        "t": "the cat in the hat",
+        "hear": "the cat in the hat"
+       }
+      ],
+      "right": "some",
+      "hint": "Small words stay small.",
+      "not_yet": "Not quite yet. Capitals for the first word and important words only.",
+      "then": [
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 0,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 1,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 4,
+        "kind": "capital"
+       },
+       {
+        "op": "clean",
+        "id": "p3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "The Cat in the Hat!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "First word and important words."
+    }
+   ]
+  }
+ ]
+}

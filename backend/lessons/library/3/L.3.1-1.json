@@ -1,0 +1,392 @@
+{
+ "id": "l-3-1-1",
+ "tag": "GRAMMAR · WORD JOBS",
+ "title": "What is the word doing?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.1-1",
+  "name": "Explain the function of nouns, pronouns, verbs, adjectives, adverbs",
+  "slip": "Names a word by where it sits, not by its job"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The small dog",
+  "problem": "In \"The small dog barked loudly,\" which word is the adverb?",
+  "kid_answer": "",
+  "answer": "loudly",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Ask what the word does: names it (noun), acts (verb), describes a noun (adjective), tells how (adverb).",
+ "end": "Loudly!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "j",
+         "piece": "wordjobs",
+         "at": "full",
+         "text": "The small dog barked loudly.",
+         "jobs": [
+          "article",
+          "adjective",
+          "noun",
+          "verb",
+          "adverb"
+         ]
+        }
+       ]
+      },
+      "Which word tells how the dog barked? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word tells how the dog barked?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tells how",
+      "options": [
+       {
+        "id": "small",
+        "t": "small",
+        "hear": "small"
+       },
+       {
+        "id": "loudly",
+        "t": "loudly",
+        "hear": "loudly"
+       }
+      ],
+      "right": "loudly",
+      "hint": "How did it bark?",
+      "reply": {
+       "small": [
+        "Lots of kids pick a word by where it sits.",
+        "Small describes the dog, not the barking. Ask: how did it bark?"
+       ],
+       "loudly": "Yes! Let's find every job."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Dog names an animal. It's a noun.",
+       "do": [
+        {
+         "op": "show",
+         "id": "j",
+         "job": "noun",
+         "when": 0.3
+        },
+        {
+         "op": "tip",
+         "id": "j",
+         "job": "noun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Barked is what the dog did. It's a verb.",
+       "do": [
+        {
+         "op": "show",
+         "id": "j",
+         "job": "verb",
+         "when": 0.3
+        },
+        {
+         "op": "tip",
+         "id": "j",
+         "job": "verb",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Small describes the dog. It's an adjective.",
+       "do": [
+        {
+         "op": "show",
+         "id": "j",
+         "job": "adjective",
+         "when": 0.3
+        },
+        {
+         "op": "tip",
+         "id": "j",
+         "job": "adjective",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Loudly tells how it barked. It's an adverb.",
+       "do": [
+        {
+         "op": "show",
+         "id": "j",
+         "job": "adverb",
+         "when": 0.3
+        },
+        {
+         "op": "tip",
+         "id": "j",
+         "job": "adverb",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "j"
+      },
+      {
+       "op": "put",
+       "id": "j2",
+       "piece": "wordjobs",
+       "at": "full",
+       "text": "The cat slept quietly.",
+       "jobs": [
+        "article",
+        "noun",
+        "verb",
+        "adverb"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the adverb, the word that tells how."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the adverb",
+      "on": "j2",
+      "right": [
+       3
+      ],
+      "hint": "How did the cat sleep?",
+      "not_yet": "Not quite yet. Which word tells how the cat slept?",
+      "then": [
+       {
+        "op": "show",
+        "id": "j2",
+        "job": "adverb"
+       }
+      ],
+      "after": "Quietly! It tells how the cat slept."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask what the word does: names it (noun), acts (verb), describes a noun (adjective), tells how (adverb)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "j2"
+      },
+      {
+       "op": "put",
+       "id": "j3",
+       "piece": "wordjobs",
+       "at": "full",
+       "text": "The small dog barked loudly.",
+       "jobs": [
+        "article",
+        "adjective",
+        "noun",
+        "verb",
+        "adverb"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which word is the adverb?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The adverb",
+      "must": true,
+      "options": [
+       {
+        "id": "small",
+        "t": "small",
+        "hear": "small"
+       },
+       {
+        "id": "barked",
+        "t": "barked",
+        "hear": "barked"
+       },
+       {
+        "id": "loudly",
+        "t": "loudly",
+        "hear": "loudly"
+       }
+      ],
+      "right": "loudly",
+      "hint": "Which word tells how it barked?",
+      "not_yet": "Not quite yet. Small describes the dog. Loudly tells how it barked.",
+      "then": [
+       {
+        "op": "show",
+        "id": "j3",
+        "job": "adverb"
+       },
+       {
+        "op": "tip",
+        "id": "j3",
+        "job": "adverb"
+       }
+      ],
+      "after": [
+       {
+        "t": "Loudly!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask what the word does."
+    }
+   ]
+  }
+ ]
+}

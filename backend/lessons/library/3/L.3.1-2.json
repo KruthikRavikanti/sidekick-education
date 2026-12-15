@@ -1,0 +1,373 @@
+{
+ "id": "l-3-1-2",
+ "tag": "GRAMMAR · PLURALS",
+ "title": "Not every plural adds s",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.1-2",
+  "name": "Form and use regular and irregular plural nouns",
+  "slip": "Adds s to every word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "One mouse, two...",
+  "problem": "One mouse, two ___. One leaf, two ___. One story, two ___.",
+  "kid_answer": "",
+  "answer": "mice, leaves, stories",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Some plurals change inside (mice). Some change f to v (leaves) or y to i (stories).",
+ "end": "Leaves!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a plural to make.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "one mouse,",
+          "two [a]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "One mouse, two what? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "One mouse, two what?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Two...",
+      "options": [
+       {
+        "id": "mouses",
+        "t": "mouses",
+        "hear": "mouses"
+       },
+       {
+        "id": "mice",
+        "t": "mice",
+        "hear": "mice"
+       }
+      ],
+      "right": "mice",
+      "hint": "This plural changes inside.",
+      "reply": {
+       "mouses": [
+        "Lots of kids add s to every word.",
+        "Some plurals change inside instead. One mouse, two mice."
+       ],
+       "mice": "Yes! Let's see more plurals."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Some words change inside: one mouse, two mice.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "a",
+         "value": "mice",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Leaf ends in f. Change f to v, then add es: leaves.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "spellchange",
+         "at": "full",
+         "base": "leaf",
+         "ending": "es",
+         "rule": "ftov"
+        },
+        {
+         "op": "change",
+         "id": "s",
+         "when": 0.5
+        },
+        {
+         "op": "join",
+         "id": "s",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Story ends in y. Change y to i, then add es: stories.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "s2",
+         "piece": "spellchange",
+         "at": "full",
+         "base": "story",
+         "ending": "es",
+         "rule": "ytoi"
+        },
+        {
+         "op": "change",
+         "id": "s2",
+         "when": 0.5
+        },
+        {
+         "op": "join",
+         "id": "s2",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "one woman,",
+        "two [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! One woman, two what?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Two...",
+      "tiles": [
+       "womans",
+       "women"
+      ],
+      "right": "women",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "It changes inside, like man and men.",
+      "not_yet": "Not quite yet. Like man and men: woman and women.",
+      "after": "Women!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some plurals change inside (mice). Some change f to v (leaves) or y to i (stories)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "spellchange",
+       "at": "full",
+       "base": "leaf",
+       "ending": "es",
+       "rule": "ftov"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "One leaf, two what?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Two...",
+      "must": true,
+      "options": [
+       {
+        "id": "leafs",
+        "t": "leafs",
+        "hear": "leafs"
+       },
+       {
+        "id": "leaves",
+        "t": "leaves",
+        "hear": "leaves"
+       }
+      ],
+      "right": "leaves",
+      "hint": "f changes to v.",
+      "not_yet": "Not quite yet. Leaf changes f to v: leaves.",
+      "then": [
+       {
+        "op": "change",
+        "id": "s3"
+       },
+       {
+        "op": "join",
+        "id": "s3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Leaves!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check: does it change inside, f to v, or y to i?"
+    }
+   ]
+  }
+ ]
+}
