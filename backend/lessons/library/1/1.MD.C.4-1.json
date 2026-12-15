@@ -1,0 +1,77 @@
+{
+  "id": "1-md-c-4-1",
+  "tag": "MATH · SORT INTO GROUPS",
+  "title": "Every thing goes in one group",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.MD.C.4-1", "name": "Sort data into up to 3 categories", "slip": "Puts one thing in two groups or leaves some out"},
+  "source": {"label": "A problem like yours", "title": "Pets, toys, foods", "problem": "Sort into pets, toys, and foods: dog, ball, apple, cat, kite, bread. How many pets?", "kid_answer": "", "answer": "2", "open": true},
+  "facts": [],
+  "trick": "Each thing gets one home. When the pile is empty, you're done.",
+  "end": "2 pets: the dog and the cat!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are six things to sort into pets, toys, and foods.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "b", "piece": "bins", "at": "full", "bins": ["Pets", "Toys", "Foods"], "cards": ["icon:dog", "icon:ball", "icon:apple", "icon:cat", "icon:kite", "icon:bread"]}]},
+        "Then we'll count the pets. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Someone put the ball in Toys, and in Pets too. Is that okay?"},
+      {"turn": {"type": "choose", "ask": "Is that okay?",
+        "options": [{"id": "yes", "t": "Yes", "hear": "Yes"}, {"id": "no", "t": "No, one group", "hear": "No, it goes in one group"}],
+        "right": "no",
+        "hint": "Is a ball a pet?",
+        "reply": {
+          "yes": ["Lots of kids put a thing in two groups.", "But each thing gets just one home. A ball is a toy, not a pet."],
+          "no": "Right! One thing, one group."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "b2", "piece": "bins", "at": "full", "bins": ["Pets", "Toys", "Foods"], "cards": ["icon:bird", "icon:yoyo", "icon:cheese", "icon:rabbit", "icon:banana"]}]},
+      {"say": [
+        "Watch me sort a new pile. I take one thing at a time.",
+        {"t": "A bird is a pet.", "do": [{"op": "drop", "id": "b2", "card": "icon:bird", "bin": 0, "when": 0.4}]},
+        {"t": "A yoyo is a toy.", "do": [{"op": "drop", "id": "b2", "card": "icon:yoyo", "bin": 1, "when": 0.4}]},
+        {"t": "Cheese is a food. A rabbit is a pet. A banana is a food.", "do": [{"op": "drop", "id": "b2", "card": "icon:cheese", "bin": 2, "when": 0.2}, {"op": "drop", "id": "b2", "card": "icon:rabbit", "bin": 0, "when": 0.5}, {"op": "drop", "id": "b2", "card": "icon:banana", "bin": 2, "when": 0.8}]},
+        "The pile is empty. Each thing is in one box, and nothing is left out."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b2"}, {"op": "put", "id": "b3", "piece": "bins", "at": "full", "bins": ["Pets", "Toys", "Foods"], "cards": ["icon:dog", "icon:ball", "icon:apple", "icon:cat", "icon:kite", "icon:bread"]}]},
+      {"say": "Your turn! Sort these six things. Each one goes in one box."},
+      {"turn": {"type": "sort", "ask": "Pet, toy, or food?", "on": "b3", "right": {"icon:dog": 0, "icon:ball": 1, "icon:apple": 2, "icon:cat": 0, "icon:kite": 1, "icon:bread": 2},
+        "hint": "Is it an animal you keep, a thing you play with, or something you eat?",
+        "not_yet": "Not quite yet. Check each one: pet, toy, or food?",
+        "after": "Every thing has one home!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Each thing gets one home. When the pile is empty, you're done!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"say": ["Now back to the problem.", "Look at the Pets box. How many pets are there?"]},
+      {"turn": {"type": "choose", "ask": "How many pets?", "must": true,
+        "options": [{"id": "two", "t": "2", "hear": "2"}, {"id": "three", "t": "3", "hear": "3"}],
+        "right": "two",
+        "hint": "Count just the Pets box.",
+        "not_yet": "Not quite yet. Count only what's in the Pets box.",
+        "after": [{"t": "2 pets: the dog and the cat!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Sort first, then count each group."}
+    ]}
+  ]
+}

@@ -140,9 +140,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 139,1.MD.B.3-1,1,Math,Measurement & Data,Tell time to the hour and half hour,Read the hour on an analog clock,done,1/1.MD.B.3-1.json,pass,pass,2026-12-15 00:16,short hand hour; clock hands markable
 140,1.MD.B.3-2,1,Math,Measurement & Data,Tell time to the hour and half hour,Read half past the hour,done,1/1.MD.B.3-2.json,pass,pass,2026-12-15 00:16,half past: hour it passed; sweep
 141,1.MD.B.3-3,1,Math,Measurement & Data,Tell time to the hour and half hour,Match analog and digital times,done,1/1.MD.B.3-3.json,pass,pass,2026-12-15 00:17,6 means 30 minutes; digital match
-142,1.MD.C.4-1,1,Math,Measurement & Data,Organize and read data with 3 categories,Sort data into up to 3 categories,todo,1/1.MD.C.4-1.json,,,,
-143,1.MD.C.4-2,1,Math,Measurement & Data,Organize and read data with 3 categories,Answer how many in each and in all,todo,1/1.MD.C.4-2.json,,,,
-144,1.MD.C.4-3,1,Math,Measurement & Data,Organize and read data with 3 categories,Compare categories (how many more or less),todo,1/1.MD.C.4-3.json,,,,
+142,1.MD.C.4-1,1,Math,Measurement & Data,Organize and read data with 3 categories,Sort data into up to 3 categories,done,1/1.MD.C.4-1.json,pass,pass,2026-12-15 00:18,bins sort: one home each
+143,1.MD.C.4-2,1,Math,Measurement & Data,Organize and read data with 3 categories,Answer how many in each and in all,done,1/1.MD.C.4-2.json,pass,pass,2026-12-15 00:19,picture graph: in all vs in each
+144,1.MD.C.4-3,1,Math,Measurement & Data,Organize and read data with 3 categories,Compare categories (how many more or less),done,1/1.MD.C.4-3.json,pass,pass,2026-12-15 00:19,matchrows extras = how many more
 145,1.NBT.A.1-1,1,Math,Number & Operations in Base Ten,"Count, read, and write to 120",Count to 120 from any starting number,todo,1/1.NBT.A.1-1.json,,,,
 146,1.NBT.A.1-2,1,Math,Number & Operations in Base Ten,"Count, read, and write to 120",Read and write numerals to 120,todo,1/1.NBT.A.1-2.json,,,,
 147,1.NBT.A.1-3,1,Math,Number & Operations in Base Ten,"Count, read, and write to 120",Represent a number of objects with a numeral,todo,1/1.NBT.A.1-3.json,,,,

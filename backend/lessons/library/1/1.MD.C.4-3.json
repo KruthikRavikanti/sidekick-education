@@ -1,0 +1,80 @@
+{
+  "id": "1-md-c-4-3",
+  "tag": "MATH · HOW MANY MORE",
+  "title": "How many more is the extras",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.MD.C.4-3", "name": "Compare categories (how many more or less)", "slip": "Answers with the bigger count, or adds"},
+  "source": {"label": "A problem like yours", "title": "Apples and bananas", "problem": "5 kids like apples and 3 like bananas. How many more like apples than bananas?", "kid_answer": "", "answer": "2", "open": true},
+  "facts": ["5 - 3 = 2"],
+  "trick": "Match them up. The ones with no partner are how many more.",
+  "end": "2 more kids like apples!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "5 kids like apples. 3 kids like bananas.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "m", "piece": "matchrows", "at": "full", "rows": [{"n": 5, "icon": "apple", "label": "apples", "big": true}, {"n": 3, "icon": "banana", "label": "bananas", "big": true}]}]},
+        "How many more like apples than bananas? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "How many more do you think like apples?"},
+      {"turn": {"type": "choose", "ask": "How many more?",
+        "options": [{"id": "five", "t": "5", "hear": "5"}, {"id": "two", "t": "2", "hear": "2"}],
+        "right": "two",
+        "hint": "Match each banana with an apple. Count what's left.",
+        "reply": {
+          "five": ["5 is how many like apples, so lots of kids pick it.", "But how many more means how many extra. Let's match them up."],
+          "two": "Yes! Let's match them to see."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Give each banana an apple partner. One, two, three.", "do": [{"op": "line", "id": "m", "when": 0.1}, {"op": "pair", "id": "m", "when": 0.4}]},
+        {"t": "These apples have no partner. One, two.", "do": [{"op": "extra", "id": "m", "show": true, "when": 0.4}]},
+        "So 2 more kids like apples than bananas.",
+        "Not 5, and not 8. How many more is the extras."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "m"}, {"op": "put", "id": "m2", "piece": "matchrows", "at": "full", "rows": [{"n": 4, "icon": "pear", "label": "pears", "big": true}, {"n": 3, "icon": "banana", "label": "bananas", "big": true}]}]},
+      {"say": "Your turn! 4 kids like pears and 3 like bananas. How many fewer like bananas?"},
+      {"turn": {"type": "choose", "ask": "How many fewer?", "must": true,
+        "options": [{"id": "three", "t": "3", "hear": "3"}, {"id": "one", "t": "1", "hear": "1"}],
+        "right": "one",
+        "hint": "Match them up. How many pears have no partner?",
+        "not_yet": "Not quite yet. That's how many like bananas. Match them and count the extras.",
+        "then": [{"op": "line", "id": "m2"}, {"op": "pair", "id": "m2"}, {"op": "extra", "id": "m2", "show": true}],
+        "after": "1 fewer! One pear has no partner."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Match them up. The ones with no partner are how many more!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "m2"}, {"op": "put", "id": "m3", "piece": "matchrows", "at": "full", "rows": [{"n": 5, "icon": "apple", "label": "apples", "big": true}, {"n": 3, "icon": "banana", "label": "bananas", "big": true}]}]},
+      {"say": ["Now back to the problem.", "How many more kids like apples than bananas?"]},
+      {"turn": {"type": "choose", "ask": "How many more?", "must": true,
+        "options": [{"id": "eight", "t": "8", "hear": "8"}, {"id": "five", "t": "5", "hear": "5"}, {"id": "two", "t": "2", "hear": "2"}],
+        "right": "two",
+        "hint": "Match each banana with an apple. Count the apples left over.",
+        "not_yet": "Not quite yet. Match them up and count only the extras.",
+        "then": [{"op": "line", "id": "m3"}, {"op": "pair", "id": "m3"}, {"op": "extra", "id": "m3", "show": true}],
+        "after": [{"t": "2 more kids like apples!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "How many more is the difference: 5 take away 3 is 2."}
+    ]}
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "1-md-c-4-2",
+  "tag": "MATH · HOW MANY IN ALL",
+  "title": "In all means every group",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.MD.C.4-2", "name": "Answer how many in each and in all", "slip": "Gives the biggest group for how many in all"},
+  "source": {"label": "A problem like yours", "title": "Favorite fruit", "problem": "A chart shows 5 kids like apples, 3 like bananas, 4 like pears. How many kids in all?", "kid_answer": "", "answer": "12", "open": true},
+  "facts": ["5 + 3 = 8", "8 + 4 = 12"],
+  "trick": "In all means add every group together.",
+  "end": "12 kids in all!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a chart. 5 kids like apples, 3 like bananas, 4 like pears.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "g", "piece": "pictures", "at": "full", "graph": true, "per": 1, "groups": [{"n": 5, "icon": "apple", "label": "apples"}, {"n": 3, "icon": "banana", "label": "bananas"}, {"n": 4, "icon": "pear", "label": "pears"}]}]},
+        "How many kids in all? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "How many kids do you think there are in all?"},
+      {"turn": {"type": "choose", "ask": "How many in all?",
+        "options": [{"id": "five", "t": "5", "hear": "5"}, {"id": "twelve", "t": "12", "hear": "12"}],
+        "right": "twelve",
+        "hint": "Count every picture in the chart.",
+        "reply": {
+          "five": ["5 is the biggest group, so lots of kids pick it.", "But in all means every kid, from every group. Let's add them up."],
+          "twelve": "Yes! Let's add them up to check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Start with apples: 5.", "do": [{"op": "mark", "id": "g", "part": "g0", "style": "glow", "when": 0.4}]},
+        {"t": "Add the bananas: 5 and 3 more is 8.", "do": [{"op": "mark", "id": "g", "part": "g1", "style": "glow", "when": 0.3}]},
+        {"t": "Add the pears: 8 and 4 more is 12.", "do": [{"op": "mark", "id": "g", "part": "g2", "style": "glow", "when": 0.3}]},
+        {"t": "Every group counted. 12 kids in all.", "do": [{"op": "mark", "id": "g", "part": "g0", "style": "off", "when": 0.8}, {"op": "mark", "id": "g", "part": "g1", "style": "off", "when": 0.8}, {"op": "mark", "id": "g", "part": "g2", "style": "off", "when": 0.8}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"say": "Your turn! Look at the same chart. How many kids like bananas?"},
+      {"turn": {"type": "choose", "ask": "Like bananas?", "must": true,
+        "options": [{"id": "twelve", "t": "12", "hear": "12"}, {"id": "three", "t": "3", "hear": "3"}],
+        "right": "three",
+        "hint": "Count just the banana column.",
+        "not_yet": "Not quite yet. That's everyone. Count just the bananas.",
+        "then": [{"op": "mark", "id": "g", "part": "g1", "style": "glow"}],
+        "after": "3 kids like bananas. That's how many in one group."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "In all means add every group together!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "g", "part": "g1", "style": "off"}]},
+      {"say": ["Now back to the problem.", "How many kids in all?"]},
+      {"turn": {"type": "choose", "ask": "How many in all?", "must": true,
+        "options": [{"id": "five", "t": "5", "hear": "5"}, {"id": "twelve", "t": "12", "hear": "12"}, {"id": "four", "t": "4", "hear": "4"}],
+        "right": "twelve",
+        "hint": "5 and 3 is 8. Then add 4.",
+        "not_yet": "Not quite yet. That's one group. Add all three groups.",
+        "after": [{"t": "12 kids in all!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "How many in each: count one group. How many in all: add them all."}
+    ]}
+  ]
+}
