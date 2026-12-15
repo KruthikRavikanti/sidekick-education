@@ -1,0 +1,383 @@
+{
+ "id": "2-g-a-1-1",
+ "tag": "MATH · NAME SHAPES",
+ "title": "Count the sides to name it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.G.A.1-1",
+  "name": "Identify triangles, quadrilaterals, pentagons, hexagons, and cubes",
+  "slip": "Names shapes by how they look"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Five sides",
+  "problem": "A shape has 5 sides and 5 angles. What is it called?",
+  "kid_answer": "",
+  "answer": "a pentagon",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 + 1 + 1 + 1 = 5",
+  "5 + 1 = 6"
+ ],
+ "trick": "Count the sides. 3 is a triangle, 4 a quadrilateral, 5 a pentagon, 6 a hexagon.",
+ "end": "A pentagon! 5 sides, 5 angles.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a shape.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "polygon",
+         "at": "full",
+         "big": true,
+         "shapes": [
+          {
+           "kind": "pentagon",
+           "turn": 36
+          }
+         ]
+        }
+       ]
+      },
+      "This shape is turned a funny way. What is it called? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "It has 5 sides and 5 angles. What is it called?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What shape?",
+      "options": [
+       {
+        "id": "hex",
+        "t": "hexagon",
+        "hear": "hexagon"
+       },
+       {
+        "id": "pent",
+        "t": "pentagon",
+        "hear": "pentagon"
+       }
+      ],
+      "right": "pent",
+      "hint": "Pent means five.",
+      "reply": {
+       "hex": [
+        "Lots of kids name a shape by how it looks.",
+        "Count the sides instead. A hexagon has 6. This one has 5."
+       ],
+       "pent": "Yes! Let's count to check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Count the sides: 1, 2, 3, 4, 5.",
+       "do": [
+        {
+         "op": "sides",
+         "id": "p",
+         "i": 0,
+         "labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "And the corners, the angles: 5.",
+       "do": [
+        {
+         "op": "corners",
+         "id": "p",
+         "i": 0,
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "5 sides makes a pentagon, even when it's turned.",
+       "do": [
+        {
+         "op": "label",
+         "id": "p",
+         "i": 0,
+         "text": "pentagon",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "polygon",
+       "at": "full",
+       "big": true,
+       "shapes": [
+        "pentagon",
+        "hexagon",
+        "square"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the hexagon. It has 6 sides."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the hexagon",
+      "on": "p2",
+      "right": [
+       1
+      ],
+      "hint": "Count the sides of each one.",
+      "not_yet": "Not quite yet. Count the sides. Which one has 6?",
+      "then": [
+       {
+        "op": "sides",
+        "id": "p2",
+        "i": 1,
+        "labels": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ]
+       },
+       {
+        "op": "label",
+        "id": "p2",
+        "i": 1,
+        "text": "hexagon"
+       }
+      ],
+      "after": "The hexagon! 6 sides."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Count the sides. 3 is a triangle, 4 a quadrilateral, 5 a pentagon, 6 a hexagon!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "polygon",
+       "at": "full",
+       "big": true,
+       "shapes": [
+        {
+         "kind": "pentagon",
+         "turn": 36,
+         "sides": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A shape with 5 sides and 5 angles. What is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What shape?",
+      "must": true,
+      "options": [
+       {
+        "id": "square",
+        "t": "square",
+        "hear": "square"
+       },
+       {
+        "id": "pent",
+        "t": "pentagon",
+        "hear": "pentagon"
+       },
+       {
+        "id": "hex",
+        "t": "hexagon",
+        "hear": "hexagon"
+       }
+      ],
+      "right": "pent",
+      "then": [
+       {
+        "op": "label",
+        "id": "p3",
+        "i": 0,
+        "text": "pentagon"
+       }
+      ],
+      "hint": "Count: 5 sides.",
+      "not_yet": "Not quite yet. Count the sides again.",
+      "after": [
+       {
+        "t": "A pentagon! 5 sides, 5 angles.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count sides to name a shape."
+    }
+   ]
+  }
+ ]
+}

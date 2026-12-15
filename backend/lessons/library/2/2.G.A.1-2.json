@@ -1,0 +1,336 @@
+{
+ "id": "2-g-a-1-2",
+ "tag": "MATH · SIDES AND ANGLES",
+ "title": "Four sides, not a square",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.G.A.1-2",
+  "name": "Draw shapes with a given number of angles or faces",
+  "slip": "Miscounts the angles"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Not a square",
+  "problem": "Find a shape with 4 sides and 4 angles that is not a square.",
+  "kid_answer": "",
+  "answer": "a trapezoid (or a rectangle, a rhombus)",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 + 1 + 1 = 4",
+  "3 + 3 = 6"
+ ],
+ "trick": "Touch each corner as you count, so you never count one twice.",
+ "end": "A trapezoid! 4 sides, 4 angles, not a square.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some shapes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "polygon",
+         "at": "full",
+         "big": true,
+         "shapes": [
+          "triangle",
+          "trapezoid",
+          "pentagon"
+         ]
+        }
+       ]
+      },
+      "Which one has 4 sides and 4 angles, but is not a square? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one has 4 angles?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4 angles?",
+      "options": [
+       {
+        "id": "tri",
+        "t": "the triangle",
+        "hear": "the triangle"
+       },
+       {
+        "id": "trap",
+        "t": "the middle one",
+        "hear": "the middle one"
+       }
+      ],
+      "right": "trap",
+      "hint": "Touch each corner as you count.",
+      "reply": {
+       "tri": [
+        "Lots of kids count a corner twice.",
+        "A triangle has just 3 angles. Touch each one as you count."
+       ],
+       "trap": "Yes! Let's count to check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Touch each corner: 1, 2, 3, 4.",
+       "do": [
+        {
+         "op": "corners",
+         "id": "p",
+         "i": 1,
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "4 angles and 4 sides. It's a trapezoid. Not a square, but still 4 sides!",
+       "do": [
+        {
+         "op": "label",
+         "id": "p",
+         "i": 1,
+         "text": "4 angles",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The triangle has only 3.",
+       "do": [
+        {
+         "op": "corners",
+         "id": "p",
+         "i": 0,
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "solidstack",
+       "at": "full",
+       "parts": [
+        "cube"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A cube. How many faces does it have? You can see 3. Some are hiding."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Faces on a cube",
+      "right": 6,
+      "proof": "3 + 3 = 6",
+      "tiles": [
+       3,
+       4,
+       6
+      ],
+      "slip": 3,
+      "then": [],
+      "hint": "Top and bottom, front and back, two sides.",
+      "not_yet": "Not quite yet. 3 show, and 3 more are hiding out of sight."
+     }
+    },
+    {
+     "say": "6 faces: top, bottom, front, back, and two sides!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Touch each corner as you count, so you never count one twice!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "polygon",
+       "at": "full",
+       "big": true,
+       "shapes": [
+        "square",
+        "pentagon",
+        "trapezoid"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Tap a shape with 4 sides and 4 angles that is not a square."
+     ]
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap one",
+      "on": "p2",
+      "right": [
+       2
+      ],
+      "hint": "4 corners, and the sides are not all the same.",
+      "not_yet": "Not quite yet. That's a square, or it doesn't have 4 angles.",
+      "then": [
+       {
+        "op": "corners",
+        "id": "p2",
+        "i": 2,
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "A trapezoid! 4 sides, 4 angles, not a square.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count each corner once."
+    }
+   ]
+  }
+ ]
+}

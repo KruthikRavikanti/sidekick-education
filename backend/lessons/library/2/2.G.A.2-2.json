@@ -1,0 +1,336 @@
+{
+ "id": "2-g-a-2-2",
+ "tag": "MATH · COUNT THE SQUARES",
+ "title": "Count every square",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.G.A.2-2",
+  "name": "Count to find the total number of squares",
+  "slip": "Adds rows and columns"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3 rows, 4 columns",
+  "problem": "A rectangle has 3 rows and 4 columns of squares. How many squares?",
+  "kid_answer": "",
+  "answer": "12",
+  "open": true
+ },
+ "facts": [
+  "4 + 4 + 4 = 12",
+  "3 + 4 = 7",
+  "5 + 5 = 10",
+  "4 + 4 = 8"
+ ],
+ "trick": "Count each row and add the rows together. Don't just add rows plus columns.",
+ "end": "12 squares!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a rectangle of squares.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "grid",
+         "at": "full",
+         "rows": 3,
+         "cols": 4
+        }
+       ]
+      },
+      "3 rows and 4 columns. How many squares? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many squares are there?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many?",
+      "options": [
+       {
+        "id": "seven",
+        "t": "7",
+        "hear": "7"
+       },
+       {
+        "id": "twelve",
+        "t": "12",
+        "hear": "12"
+       }
+      ],
+      "right": "twelve",
+      "hint": "How many are in one row?",
+      "reply": {
+       "seven": [
+        "3 plus 4 is 7, and lots of kids add rows plus columns.",
+        "But that counts the edge, not the squares inside. Let's count."
+       ],
+       "twelve": "Yes! Let's count to check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "One row has 4 squares.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "rows": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Two rows: 4 plus 4 is 8.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "rows": 2,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Three rows: 8 plus 4 is 12.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "rows": 3,
+         "when": 0.3
+        }
+       ]
+      },
+      "4 + 4 + 4 = 12 squares."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "grid",
+       "at": "full",
+       "rows": 2,
+       "cols": 5
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 2 rows and 5 columns. How many squares?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many squares?",
+      "right": 10,
+      "proof": "5 + 5 = 10",
+      "tiles": [
+       7,
+       10,
+       12
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "shade",
+        "id": "g2",
+        "all": true
+       }
+      ],
+      "hint": "5 in each row, 2 rows.",
+      "not_yet": "Not quite yet. That adds rows and columns. Count each row: 5 and 5."
+     }
+    },
+    {
+     "say": "10 squares! 5 + 5."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Count each row and add the rows together. Don't just add rows plus columns!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "grid",
+       "at": "full",
+       "rows": 3,
+       "cols": 4
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "3 rows and 4 columns. How many squares?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many squares?",
+      "right": 12,
+      "proof": "4 + 4 + 4 = 12",
+      "tiles": [
+       7,
+       12,
+       8
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "shade",
+        "id": "g3",
+        "all": true
+       }
+      ],
+      "hint": "4 in each of 3 rows.",
+      "not_yet": "Not quite yet. Add the rows: 4, 4, and 4.",
+      "after": [
+       {
+        "t": "12 squares!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Add the rows to count every square."
+    }
+   ]
+  }
+ ]
+}

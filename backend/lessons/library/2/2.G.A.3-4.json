@@ -1,0 +1,605 @@
+{
+ "id": "2-g-a-3-4",
+ "tag": "MATH · SAME AMOUNT",
+ "title": "Different shapes, same share",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.G.A.3-4",
+  "name": "Know equal shares of the same whole can look different",
+  "slip": "Thinks equal shares must be the same shape"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two halves",
+  "problem": "One square is cut into two triangles. A same-size square is cut into two rectangles. Is half of the first the same amount as half of the second?",
+  "kid_answer": "",
+  "answer": "Yes. Each half is half of the same-size square.",
+  "open": true
+ },
+ "facts": [
+  "2 + 2 = 4",
+  "4 + 4 = 8"
+ ],
+ "trick": "Halves of the same whole are the same amount, even if they look different.",
+ "end": "Yes! Both are half of the same square.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two same-size squares on a peg board.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "geoboard",
+         "at": "full",
+         "size": 6,
+         "big": true,
+         "bands": [
+          {
+           "pts": [
+            [
+             0,
+             1
+            ],
+            [
+             2,
+             1
+            ],
+            [
+             2,
+             3
+            ],
+            [
+             0,
+             3
+            ]
+           ],
+           "color": "sun",
+           "name": "A"
+          },
+          {
+           "pts": [
+            [
+             0,
+             1
+            ],
+            [
+             2,
+             1
+            ],
+            [
+             2,
+             3
+            ]
+           ],
+           "color": "orange",
+           "name": "t"
+          },
+          {
+           "pts": [
+            [
+             3,
+             1
+            ],
+            [
+             5,
+             1
+            ],
+            [
+             5,
+             3
+            ],
+            [
+             3,
+             3
+            ]
+           ],
+           "color": "sun",
+           "name": "B"
+          },
+          {
+           "pts": [
+            [
+             3,
+             1
+            ],
+            [
+             4,
+             1
+            ],
+            [
+             4,
+             3
+            ],
+            [
+             3,
+             3
+            ]
+           ],
+           "color": "lime",
+           "name": "r"
+          }
+         ]
+        }
+       ]
+      },
+      "Two same-size squares, cut in half two ways. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the orange half the same amount as the green half?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same amount?",
+      "options": [
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "yes",
+      "hint": "Both are half of the same-size square.",
+      "reply": {
+       "no": [
+        "Lots of kids think equal shares must be the same shape.",
+        "But both are half of the same-size square. Let's measure."
+       ],
+       "yes": "Yes! Let's measure them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The orange triangle covers 2 squares.",
+       "do": [
+        {
+         "op": "area",
+         "id": "g",
+         "name": "t",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The green rectangle covers 2 squares too.",
+       "do": [
+        {
+         "op": "area",
+         "id": "g",
+         "name": "r",
+         "when": 0.4
+        }
+       ]
+      },
+      "Different shapes, same amount. Both are halves."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "geoboard",
+       "at": "full",
+       "size": 6,
+       "big": true,
+       "bands": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           0
+          ],
+          [
+           4,
+           2
+          ],
+          [
+           0,
+           2
+          ]
+         ],
+         "color": "sun",
+         "name": "A"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           0
+          ],
+          [
+           2,
+           2
+          ],
+          [
+           0,
+           2
+          ]
+         ],
+         "color": "orange",
+         "name": "x"
+        },
+        {
+         "pts": [
+          [
+           0,
+           3
+          ],
+          [
+           4,
+           3
+          ],
+          [
+           4,
+           5
+          ],
+          [
+           0,
+           5
+          ]
+         ],
+         "color": "sun",
+         "name": "B"
+        },
+        {
+         "pts": [
+          [
+           0,
+           3
+          ],
+          [
+           4,
+           3
+          ],
+          [
+           4,
+           4
+          ],
+          [
+           0,
+           4
+          ]
+         ],
+         "color": "lime",
+         "name": "y"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Two same-size rectangles, cut in half two ways. Same amount?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same amount?",
+      "must": true,
+      "options": [
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "yes",
+      "hint": "Both are half of the same-size rectangle.",
+      "not_yet": "Not quite yet. Each is half of the same-size rectangle.",
+      "then": [
+       {
+        "op": "area",
+        "id": "g2",
+        "name": "x"
+       },
+       {
+        "op": "area",
+        "id": "g2",
+        "name": "y"
+       }
+      ],
+      "after": "Yes! 4 squares each."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Halves of the same whole are the same amount, even if they look different!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "geoboard",
+       "at": "full",
+       "size": 6,
+       "big": true,
+       "bands": [
+        {
+         "pts": [
+          [
+           0,
+           1
+          ],
+          [
+           2,
+           1
+          ],
+          [
+           2,
+           3
+          ],
+          [
+           0,
+           3
+          ]
+         ],
+         "color": "sun",
+         "name": "A"
+        },
+        {
+         "pts": [
+          [
+           0,
+           1
+          ],
+          [
+           2,
+           1
+          ],
+          [
+           2,
+           3
+          ]
+         ],
+         "color": "orange",
+         "name": "t"
+        },
+        {
+         "pts": [
+          [
+           3,
+           1
+          ],
+          [
+           5,
+           1
+          ],
+          [
+           5,
+           3
+          ],
+          [
+           3,
+           3
+          ]
+         ],
+         "color": "sun",
+         "name": "B"
+        },
+        {
+         "pts": [
+          [
+           3,
+           1
+          ],
+          [
+           4,
+           1
+          ],
+          [
+           4,
+           3
+          ],
+          [
+           3,
+           3
+          ]
+         ],
+         "color": "lime",
+         "name": "r"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Half of the first square, half of the second. Same amount?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same amount?",
+      "must": true,
+      "options": [
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "yes",
+      "then": [
+       {
+        "op": "area",
+        "id": "g3",
+        "name": "t"
+       },
+       {
+        "op": "area",
+        "id": "g3",
+        "name": "r"
+       }
+      ],
+      "hint": "Each is half of the same-size square.",
+      "not_yet": "Not quite yet. Shape doesn't matter. Each is half of the same square.",
+      "after": [
+       {
+        "t": "Yes! Both are half of the same square.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Halves of the same whole are equal, whatever the shape."
+    }
+   ]
+  }
+ ]
+}

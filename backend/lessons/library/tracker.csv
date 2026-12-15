@@ -258,14 +258,14 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 257,W.1.6-1,1,Reading/ELA,Writing,Digital tools with help,Use digital tools to produce and publish writing,done,1/W.1.6-1.json,pass,pass,2026-12-15 02:00,shift and period keys
 258,W.1.7-1,1,Reading/ELA,Writing,Shared research,Take part in shared research (read books on a topic and record observations),done,1/W.1.7-1.json,pass,pass,2026-12-15 02:01,"what the books taught, and which book"
 259,W.1.8-1,1,Reading/ELA,Writing,Gather information to answer a question,Recall or gather information from sources to answer a question,done,1/W.1.8-1.json,pass,pass,2026-12-15 02:03,"find the source, answer the question"
-260,2.G.A.1-1,2,Math,Geometry,Recognize and draw shapes by attributes,"Identify triangles, quadrilaterals, pentagons, hexagons, and cubes",todo,2/2.G.A.1-1.json,,,,
-261,2.G.A.1-2,2,Math,Geometry,Recognize and draw shapes by attributes,Draw shapes with a given number of angles or faces,todo,2/2.G.A.1-2.json,,,,
-262,2.G.A.2-1,2,Math,Geometry,Rows and columns of squares,Partition a rectangle into rows and columns of same-size squares,todo,2/2.G.A.2-1.json,,,,
-263,2.G.A.2-2,2,Math,Geometry,Rows and columns of squares,Count to find the total number of squares,todo,2/2.G.A.2-2.json,,,,
-264,2.G.A.3-1,2,Math,Geometry,"Halves, thirds, and fourths","Split circles and rectangles into 2, 3, or 4 equal shares",todo,2/2.G.A.3-1.json,,,,
-265,2.G.A.3-2,2,Math,Geometry,"Halves, thirds, and fourths","Describe shares with halves, thirds, fourths, a third of",todo,2/2.G.A.3-2.json,,,,
-266,2.G.A.3-3,2,Math,Geometry,"Halves, thirds, and fourths","Know a whole is 2 halves, 3 thirds, 4 fourths",todo,2/2.G.A.3-3.json,,,,
-267,2.G.A.3-4,2,Math,Geometry,"Halves, thirds, and fourths",Know equal shares of the same whole can look different,todo,2/2.G.A.3-4.json,,,,
+260,2.G.A.1-1,2,Math,Geometry,Recognize and draw shapes by attributes,"Identify triangles, quadrilaterals, pentagons, hexagons, and cubes",done,2/2.G.A.1-1.json,pass,pass,2026-12-15 02:09,count sides to name; turned pentagon
+261,2.G.A.1-2,2,Math,Geometry,Recognize and draw shapes by attributes,Draw shapes with a given number of angles or faces,done,2/2.G.A.1-2.json,pass,pass,2026-12-15 02:09,4 angles not a square; cube faces
+262,2.G.A.2-1,2,Math,Geometry,Rows and columns of squares,Partition a rectangle into rows and columns of same-size squares,done,2/2.G.A.2-1.json,pass,pass,2026-12-15 02:10,same-size squares; geoboard then grid
+263,2.G.A.2-2,2,Math,Geometry,Rows and columns of squares,Count to find the total number of squares,done,2/2.G.A.2-2.json,pass,pass,2026-12-15 02:06,"rows added, not rows plus columns"
+264,2.G.A.3-1,2,Math,Geometry,"Halves, thirds, and fourths","Split circles and rectangles into 2, 3, or 4 equal shares",done,2/2.G.A.3-1.json,pass,pass,2026-12-15 02:07,unequal thirds; pie sizes
+265,2.G.A.3-2,2,Math,Geometry,"Halves, thirds, and fourths","Describe shares with halves, thirds, fourths, a third of",done,2/2.G.A.3-2.json,pass,pass,2026-12-15 02:07,a third is one share
+266,2.G.A.3-3,2,Math,Geometry,"Halves, thirds, and fourths","Know a whole is 2 halves, 3 thirds, 4 fourths",done,2/2.G.A.3-3.json,pass,pass,2026-12-15 02:07,3 thirds make a whole
+267,2.G.A.3-4,2,Math,Geometry,"Halves, thirds, and fourths",Know equal shares of the same whole can look different,done,2/2.G.A.3-4.json,pass,pass,2026-12-15 02:10,"halves of the same whole, different shapes; geoboard areas"
 268,2.MD.A.1-1,2,Math,Measurement & Data,Measure length with tools,"Choose a ruler, yardstick, meter stick, or tape",todo,2/2.MD.A.1-1.json,,,,
 269,2.MD.A.1-2,2,Math,Measurement & Data,Measure length with tools,Start measuring at 0,todo,2/2.MD.A.1-2.json,,,,
 270,2.MD.A.2-1,2,Math,Measurement & Data,Measure with two different units,Measure the same object in two units,todo,2/2.MD.A.2-1.json,,,,

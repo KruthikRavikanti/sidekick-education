@@ -125,3 +125,5 @@ r = run('unitline', { name: 'book', len: 6, lay: 'spaces' }, [{ op: 'lay', how: 
 refuses('unitline len range', () => run('unitline', { len: 20 }));
 r = run('balance', { left: [4, 5], right: ['x', 3], x: 6, big: true, box: '?' }); ok('balance big box shows ?', />\?</.test(r.html) && /width="60"/.test(r.html));
 r = run('balance', { left: [4, 5], right: ['x', 3], x: 6, big: true, box: '?' }, [{ op: 'reveal' }]); ok('balance big reveal', />6</.test(r.html));
+r = run('polygon', { shapes: ['pentagon'], big: true }, [{ op: 'label', i: 0, text: 'pentagon' }]); ok('polygon big label', /font-size:22px/.test(r.html)); has('polygon big text', r, 'pentagon');
+r = run('geoboard', { size: 6, big: true, bands: [{ pts: [[0, 0], [2, 0], [2, 2], [0, 2]], color: 'sun', name: 'a' }] }, [{ op: 'area', name: 'a' }]); has('geoboard big area', r, '4 square units'); ok('geoboard big width', P.geoboard.width(r.state || { n: 6, big: true, ar: { a: true } }) > 6 * 44 + 14 + 250);

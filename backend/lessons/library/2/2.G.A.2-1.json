@@ -1,0 +1,429 @@
+{
+ "id": "2-g-a-2-1",
+ "tag": "MATH · ROWS AND COLUMNS",
+ "title": "Same-size squares",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.G.A.2-1",
+  "name": "Partition a rectangle into rows and columns of same-size squares",
+  "slip": "Draws squares of different sizes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Split a rectangle",
+  "problem": "Split a rectangle into 2 rows and 3 columns of same-size squares. How many squares?",
+  "kid_answer": "",
+  "answer": "6 same-size squares",
+  "open": true
+ },
+ "facts": [
+  "3 + 3 = 6",
+  "2 + 2 + 2 = 6",
+  "3 + 3 + 3 = 9",
+  "2 + 1 + 1 = 4"
+ ],
+ "trick": "Every square the same size: same number in each row, lined up in columns.",
+ "end": "6 same-size squares!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a rectangle on a peg board.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "geoboard",
+         "at": "full",
+         "size": 5,
+         "big": true,
+         "bands": [
+          {
+           "pts": [
+            [
+             0,
+             1
+            ],
+            [
+             2,
+             1
+            ],
+            [
+             2,
+             3
+            ],
+            [
+             0,
+             3
+            ]
+           ],
+           "color": "orange",
+           "name": "a"
+          },
+          {
+           "pts": [
+            [
+             2,
+             1
+            ],
+            [
+             3,
+             1
+            ],
+            [
+             3,
+             2
+            ],
+            [
+             2,
+             2
+            ]
+           ],
+           "color": "sun",
+           "name": "b"
+          },
+          {
+           "pts": [
+            [
+             2,
+             2
+            ],
+            [
+             3,
+             2
+            ],
+            [
+             3,
+             3
+            ],
+            [
+             2,
+             3
+            ]
+           ],
+           "color": "lime",
+           "name": "c"
+          }
+         ]
+        }
+       ]
+      },
+      "Someone split this rectangle into squares. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are these squares all the same size?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same size?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at the big orange one.",
+      "reply": {
+       "yes": [
+        "Lots of kids draw squares of different sizes.",
+        "The orange one is as big as 4 little ones!"
+       ],
+       "no": "Yes! Let's make them all the same."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The orange square holds 4 little squares. The others hold 1.",
+       "do": [
+        {
+         "op": "area",
+         "id": "g",
+         "name": "a",
+         "when": 0.3
+        },
+        {
+         "op": "area",
+         "id": "g",
+         "name": "b",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "grid",
+       "at": "full",
+       "rows": 2,
+       "cols": 3
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Same-size squares: 3 in the top row.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "s",
+         "rows": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "3 in the bottom row. 2 rows, 3 columns, 6 squares.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "s",
+         "rows": 2,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "grid",
+       "at": "full",
+       "rows": 3,
+       "cols": 3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 3 rows and 3 columns. How many same-size squares?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many squares?",
+      "right": 9,
+      "proof": "3 + 3 + 3 = 9",
+      "tiles": [
+       6,
+       9,
+       12
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "shade",
+        "id": "s2",
+        "all": true
+       }
+      ],
+      "hint": "3 in each row, 3 rows.",
+      "not_yet": "Not quite yet. Count each row: 3, then 3 more, then 3 more."
+     }
+    },
+    {
+     "say": "9 same-size squares!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every square the same size: same number in each row, lined up in columns!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "grid",
+       "at": "full",
+       "rows": 2,
+       "cols": 3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "2 rows and 3 columns. How many same-size squares?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many squares?",
+      "right": 6,
+      "proof": "3 + 3 = 6",
+      "tiles": [
+       5,
+       6,
+       4
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "shade",
+        "id": "s3",
+        "all": true
+       }
+      ],
+      "hint": "3 in each of 2 rows.",
+      "not_yet": "Not quite yet. Count the squares row by row.",
+      "after": [
+       {
+        "t": "6 same-size squares!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Make every square the same size."
+    }
+   ]
+  }
+ ]
+}

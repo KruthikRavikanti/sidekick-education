@@ -1,0 +1,350 @@
+{
+ "id": "2-g-a-3-3",
+ "tag": "MATH · THE WHOLE",
+ "title": "Three thirds make a whole",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.G.A.3-3",
+  "name": "Know a whole is 2 halves, 3 thirds, 4 fourths",
+  "slip": "Thinks the whole is one piece"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Thirds in a whole",
+  "problem": "How many thirds make one whole?",
+  "kid_answer": "",
+  "answer": "3",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 + 1 = 3",
+  "1 + 1 + 1 + 1 = 4"
+ ],
+ "trick": "The whole has as many shares as its name: 2 halves, 3 thirds, 4 fourths.",
+ "end": "3 thirds make one whole!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a bar cut into thirds.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bars",
+         "at": "full",
+         "bars": [
+          {
+           "parts": 3,
+           "shaded": 0
+          }
+         ]
+        }
+       ]
+      },
+      "How many thirds make the whole bar? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many thirds make one whole?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many?",
+      "options": [
+       {
+        "id": "one",
+        "t": "1",
+        "hear": "1"
+       },
+       {
+        "id": "three",
+        "t": "3",
+        "hear": "3"
+       }
+      ],
+      "right": "three",
+      "hint": "Count the shares in the whole bar.",
+      "reply": {
+       "one": [
+        "Lots of kids think the whole is one piece.",
+        "But the whole bar is all the shares together. Let's count them."
+       ],
+       "three": "Yes! Let's count them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "One third.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "b",
+         "bar": 0,
+         "n": 1,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Two thirds.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "b",
+         "bar": 0,
+         "n": 2,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Three thirds. That's the whole bar!",
+       "do": [
+        {
+         "op": "shade",
+         "id": "b",
+         "bar": 0,
+         "n": 3,
+         "when": 0.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pie",
+       "at": "full",
+       "pies": [
+        {
+         "parts": 4,
+         "shaded": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many fourths make one whole circle?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Fourths in a whole",
+      "right": 4,
+      "proof": "1 + 1 + 1 + 1 = 4",
+      "tiles": [
+       1,
+       4,
+       2
+      ],
+      "slip": 1,
+      "then": [
+       {
+        "op": "shade",
+        "id": "p",
+        "pie": 0,
+        "n": 4
+       }
+      ],
+      "hint": "Count the shares in the whole circle.",
+      "not_yet": "Not quite yet. The whole is all the shares together."
+     }
+    },
+    {
+     "say": "4 fourths make the whole!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The whole has as many shares as its name: 2 halves, 3 thirds, 4 fourths!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 3,
+         "shaded": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many thirds make one whole?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Thirds in a whole",
+      "right": 3,
+      "proof": "1 + 1 + 1 = 3",
+      "tiles": [
+       1,
+       2,
+       3
+      ],
+      "slip": 1,
+      "then": [
+       {
+        "op": "shade",
+        "id": "b2",
+        "bar": 0,
+        "n": 3
+       }
+      ],
+      "hint": "Count the shares in the whole bar.",
+      "not_yet": "Not quite yet. Count every share in the whole bar.",
+      "after": [
+       {
+        "t": "3 thirds make one whole!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count the shares to make the whole."
+    }
+   ]
+  }
+ ]
+}
