@@ -1,0 +1,408 @@
+{
+ "id": "g8-eea1-2",
+ "tag": "EXPONENTS · ZERO AND NEGATIVE",
+ "title": "Each step down divides",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.A.1-2",
+  "name": "Use zero and negative exponents",
+  "slip": "Thinks a negative exponent makes a negative number"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Down the ladder",
+  "problem": "5⁰ = ? 3⁻² = ?",
+  "kid_answer": "",
+  "answer": "1; 1/9",
+  "open": true
+ },
+ "facts": [
+  "27 ÷ 3 = 9",
+  "9 ÷ 3 = 3",
+  "3 ÷ 3 = 1",
+  "1 ÷ 3 = 1/3",
+  "1/3 ÷ 3 = 1/9",
+  "3 × 3 = 9",
+  "5 ÷ 5 = 1",
+  "5 × 5 = 25"
+ ],
+ "trick": "Each step down the exponents divides by the base. Any base to the 0 is 1. A negative exponent means 1 over the power, a fraction, not a negative number.",
+ "end": "Each step down divides!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3⁻² = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a power with a negative exponent."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 3 to the negative 2 a negative number?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Negative?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Watch what happens as the exponent goes down.",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "A negative exponent makes a fraction, not a negative number."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here are powers of 3. Start at 3 squared: 9.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "l",
+         "piece": "powerladder",
+         "at": "full",
+         "base": 3,
+         "top": 2,
+         "bottom": -2,
+         "shown": 1
+        }
+       ]
+      },
+      {
+       "t": "Each step down divides by 3. 3 to the 1st is 3.",
+       "do": [
+        {
+         "op": "steps",
+         "id": "l"
+        },
+        {
+         "op": "down",
+         "id": "l",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Divide again: 3 to the 0 is 1.",
+       "do": [
+        {
+         "op": "down",
+         "id": "l",
+         "when": 0.4
+        },
+        {
+         "op": "color",
+         "id": "l",
+         "exp": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Keep going: one third, then one ninth. Fractions, not negatives.",
+       "do": [
+        {
+         "op": "color",
+         "id": "l",
+         "exp": 0,
+         "style": "none",
+         "when": 0.1
+        },
+        {
+         "op": "down",
+         "id": "l",
+         "when": 0.3
+        },
+        {
+         "op": "down",
+         "id": "l",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "l"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "powerladder",
+       "at": "full",
+       "base": 5,
+       "top": 2,
+       "bottom": 0,
+       "shown": 2
+      },
+      {
+       "op": "steps",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Step down one more. What is 5 to the 0?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "5 to the 0",
+      "right": 1,
+      "proof": "5 ÷ 5 = 1",
+      "tiles": [
+       1,
+       0,
+       5
+      ],
+      "slip": 0,
+      "then": [
+       {
+        "op": "down",
+        "id": "y"
+       },
+       {
+        "op": "color",
+        "id": "y",
+        "exp": 0
+       }
+      ],
+      "hint": "Divide 5 by 5.",
+      "not_yet": "Not quite yet. Each step down divides by 5, so 5 ÷ 5 = 1. Not 0.",
+      "after": "1! Any base to the 0 is 1."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each step down the exponents divides by the base. Any base to the 0 is 1. A negative exponent means 1 over the power, a fraction, not a negative number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "powerladder",
+       "at": "full",
+       "base": 3,
+       "top": 2,
+       "bottom": -2,
+       "shown": 3
+      },
+      {
+       "op": "steps",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 3 to the negative 2?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3⁻²",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1/9",
+        "hear": "one ninth"
+       },
+       {
+        "id": "no",
+        "t": "−9",
+        "hear": "negative 9"
+       }
+      ],
+      "right": "ok",
+      "hint": "Keep dividing by 3 past 3 to the 0.",
+      "not_yet": "Not quite yet. Past 1, dividing by 3 makes fractions: one third, then one ninth.",
+      "then": [
+       {
+        "op": "all",
+        "id": "f"
+       },
+       {
+        "op": "why",
+        "id": "f",
+        "exp": -2
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "exp": -2
+       }
+      ],
+      "after": [
+       {
+        "t": "Each step down divides!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Each step down divides."
+    }
+   ]
+  }
+ ]
+}

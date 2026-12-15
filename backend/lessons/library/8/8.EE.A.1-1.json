@@ -1,0 +1,362 @@
+{
+ "id": "g8-eea1-1",
+ "tag": "EXPONENTS · SAME BASE",
+ "title": "Multiply, add. Divide, subtract",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.A.1-1",
+  "name": "Apply product and quotient rules",
+  "slip": "Multiplies exponents when it should add"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Powers of 3",
+  "problem": "Simplify 3² × 3⁴ as a power of 3. Simplify 5⁷ ÷ 5³.",
+  "kid_answer": "",
+  "answer": "3⁶; 5⁴",
+  "open": true
+ },
+ "facts": [
+  "2 + 4 = 6",
+  "2 × 4 = 8",
+  "7 − 3 = 4",
+  "7 + 3 = 10",
+  "7 × 3 = 21",
+  "3 × 3 = 9"
+ ],
+ "trick": "Same base, multiplying? Add the exponents. Same base, dividing? Subtract them. If you forget why, open the powers up and count.",
+ "end": "Multiply, add. Divide, subtract!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "powerrule",
+         "at": "full",
+         "base": 3,
+         "a": 2,
+         "b": 4,
+         "kind": "times"
+        }
+       ]
+      },
+      "Two powers of 3, multiplied."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 3 squared times 3 to the 4th the same as 3 to the 8th?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 to the 8th?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Count the 3s.",
+      "reply": {
+       "yes": [
+        "Lots of kids multiply the exponents.",
+        "Count the 3s: 2 of them, then 4 more. That's 6, not 8."
+       ],
+       "no": "Right! Let's count them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Open them up: two 3s, then four more 3s.",
+       "do": [
+        {
+         "op": "open",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "That's 6 threes in a row. The exponents add: 2 plus 4 is 6.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So it's 3 to the 6th.",
+       "do": [
+        {
+         "op": "result",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "powerrule",
+       "at": "full",
+       "base": 5,
+       "a": 7,
+       "b": 3,
+       "kind": "divide"
+      },
+      {
+       "op": "open",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 5 to the 7th divided by 5 cubed. Matching 5s cancel. What exponent is left?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "5 to the",
+      "right": 4,
+      "proof": "7 − 3 = 4",
+      "tiles": [
+       4,
+       10,
+       21
+      ],
+      "slip": 21,
+      "then": [
+       {
+        "op": "cancel",
+        "id": "y"
+       },
+       {
+        "op": "rule",
+        "id": "y"
+       },
+       {
+        "op": "result",
+        "id": "y"
+       }
+      ],
+      "hint": "Cross out 3 fives on top and 3 on the bottom. How many are left?",
+      "not_yet": "Not quite yet. Dividing doesn't multiply the exponents. 3 fives cancel, so 7 − 3 = 4 are left.",
+      "after": "5 to the 4th!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Same base, multiplying? Add the exponents. Same base, dividing? Subtract them. If you forget why, open the powers up and count!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "powerrule",
+       "at": "full",
+       "base": 3,
+       "a": 2,
+       "b": 4,
+       "kind": "times"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 3 squared times 3 to the 4th?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "As a power",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3⁶",
+        "hear": "3 to the 6th"
+       },
+       {
+        "id": "no",
+        "t": "3⁸",
+        "hear": "3 to the 8th"
+       }
+      ],
+      "right": "ok",
+      "hint": "Count the 3s: 2, then 4 more.",
+      "not_yet": "Not quite yet. Multiplying the exponents gives 8, but there are only 6 threes. Add the exponents: 3 to the 6th.",
+      "then": [
+       {
+        "op": "open",
+        "id": "f"
+       },
+       {
+        "op": "rule",
+        "id": "f"
+       },
+       {
+        "op": "result",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Multiply, add. Divide, subtract!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Multiply, add. Divide, subtract."
+    }
+   ]
+  }
+ ]
+}

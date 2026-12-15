@@ -612,3 +612,14 @@
 - paraphrase now counts against the student's own words: "1 of my 8 key words is also in the text." (it said "1 of the 8 key words are in both"). Tests updated, one added.
 - argument takes counter and rebut as "?" blanks, so a lesson can name the other side, then answer it.
 - A list of search results written under the search line needs a "Results:" label, or it reads as more search words.
+
+## Grade 8 math 1: exponents and scientific notation (8.EE.A.1-1 to 8.EE.A.4-3)
+
+- Lessons for grade 8 live in library/8/ (new folder).
+- New piece powerrule: two powers of one base, multiplied or divided, opened into factor tiles. Multiplying puts the factors in one row (exponents add); dividing puts them over and under a bar and cancels matching pairs (exponents subtract, down to a negative exponent shown as 1 over a power). Ops open, cancel, rule, result, value. Five tests.
+- New piece powerladder: powers of one base in a column, each step down marked ÷ base, past 0 into negative exponents shown as fractions. Ops down, all, steps, color, why. Keep it to about five rows; six rows shrink on the board. Three tests.
+- powers now puts a negative base in brackets with a true minus: (−3) × (−3) × (−3) = −27. One test.
+- New helper SUPIFY: in write lines, raised characters (² ⁻³) are drawn as real raised numbers, so a raised minus no longer falls back to another font. Three older lessons use raised characters in write lines; all recheck clean.
+- radical's working lines are now 20px and shorter (two lines each) instead of long 15px lines. Tests updated.
+- Speech must not carry raised characters: say "10 to the 6th", "3 squared". Check after-lines and tricks too.
+- A proof must end in the answer: for x³ = 27 use 27 ÷ 3 ÷ 3 = 3, not 3 × 3 × 3 = 27.

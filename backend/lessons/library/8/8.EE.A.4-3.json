@@ -1,0 +1,366 @@
+{
+ "id": "g8-eea4-3",
+ "tag": "EXPONENTS · CALCULATOR E",
+ "title": "E means times 10 to the",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.A.4-3",
+  "name": "Read calculator scientific notation (E notation)",
+  "slip": "Misreads 2.5E6"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Calculator screen",
+  "problem": "A calculator shows 2.5E6. What number is that? A calculator shows 4E-3. What number?",
+  "kid_answer": "",
+  "answer": "2,500,000; 0.004",
+  "open": true
+ },
+ "facts": [
+  "2.5 × 1000000 = 2500000",
+  "2.5 × 6 = 15",
+  "4 ÷ 1000 = 0.004",
+  "4 × 1000 = 4000"
+ ],
+ "trick": "On a calculator, E means times 10 to the. The number after E is the exponent. 2.5E6 is 2.5 times 10 to the 6th. A minus sign after E means a small number.",
+ "end": "E means times 10 to the!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a calculator screen.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "2.5E6"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A calculator shows this."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does 2.5E6 mean 2.5 times 6?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2.5 × 6?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "E stands for an exponent.",
+      "reply": {
+       "yes": [
+        "Lots of kids read it as times 6.",
+        "E means times 10 to the. So it's 2.5 times 10 to the 6th."
+       ],
+       "no": "Right! Let's read it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "E means times 10 to the. So 2.5E6 is 2.5 times 10 to the 6th.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= 2.5 × 10⁶",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Here it is in scientific notation.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "scinote",
+         "at": "full",
+         "n": "2500000"
+        },
+        {
+         "op": "all",
+         "id": "s",
+         "when": 0.1
+        },
+        {
+         "op": "write",
+         "id": "s",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Hop the point back 6 places: 2,500,000.",
+       "do": [
+        {
+         "op": "write",
+         "id": "s",
+         "show": false,
+         "when": 0.2
+        },
+        {
+         "op": "back",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "4E-3",
+        "= 4 × 10⁻³"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A calculator shows 4E negative 3. What number is that?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "4E-3",
+      "right": 0.004,
+      "proof": "4 ÷ 1000 = 0.004",
+      "tiles": [
+       0.004,
+       4000,
+       0.04
+      ],
+      "slip": 4000,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= 0.004"
+       }
+      ],
+      "hint": "A negative exponent makes a small number: divide by 1,000.",
+      "not_yet": "Not quite yet. 4,000 would be 4E3. The minus sign means a small number: 4 ÷ 1,000 = 0.004.",
+      "after": "0.004!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "On a calculator, E means times 10 to the. The number after E is the exponent. 2.5E6 is 2.5 times 10 to the 6th. A minus sign after E means a small number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "2.5E6"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What number is 2.5E6?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2.5E6",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2,500,000",
+        "hear": "2 million 500 thousand"
+       },
+       {
+        "id": "no",
+        "t": "15",
+        "hear": "15"
+       }
+      ],
+      "right": "ok",
+      "hint": "E means times 10 to the.",
+      "not_yet": "Not quite yet. 15 is 2.5 × 6. E means times 10 to the 6th, so it's 2,500,000.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "= 2.5 × 10⁶ = 2,500,000"
+       }
+      ],
+      "after": [
+       {
+        "t": "E means times 10 to the!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "E means times 10 to the."
+    }
+   ]
+  }
+ ]
+}

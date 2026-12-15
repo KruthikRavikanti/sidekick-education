@@ -60,6 +60,8 @@ const LINEEQ = (m, b) => { const ms = m[0] === 0 ? '' : (m[1] === 1 ? (m[0] === 
 const ROOT = (n) => { if (n === 0) return [0, 1]; let k = 1; for (let i = 2; i * i <= n; i++) while (n % (i * i) === 0) { k *= i; n /= i * i; } return [k, n]; };
 const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const sup = (n) => (n < 0 ? '⁻' : '') + String(Math.abs(n)).split('').map((c) => SUPS[+c]).join('');
+/* Turns runs of raised characters (², ⁻³) in drawn text into a real raised number, so a raised minus sign draws in the board's own font. */
+const SUPIFY = (h) => String(h).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m) => '<sup class="ksup">' + m.split('').map((c) => (c === '⁻' ? '−' : SUPS.indexOf(c))).join('') + '</sup>');
 /* A base with a raised power, as SVG text. */
 const POW = (x, y, base, exp, cls) => `<text x="${x}" y="${y}" text-anchor="middle" class="kt ${cls || ''}">${esc(base)}<tspan dy="-0.5em" font-size="62%">${esc(exp)}</tspan></text>`;
 /* Algebra text: one term, a sum of terms with proper minus signs, and SVG text that can raise a power or lower a base number. */

@@ -61,6 +61,8 @@ const LINEEQ = (m, b) => { const ms = m[0] === 0 ? '' : (m[1] === 1 ? (m[0] === 
 const ROOT = (n) => { if (n === 0) return [0, 1]; let k = 1; for (let i = 2; i * i <= n; i++) while (n % (i * i) === 0) { k *= i; n /= i * i; } return [k, n]; };
 const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const sup = (n) => (n < 0 ? '⁻' : '') + String(Math.abs(n)).split('').map((c) => SUPS[+c]).join('');
+/* Turns runs of raised characters (², ⁻³) in drawn text into a real raised number, so a raised minus sign draws in the board's own font. */
+const SUPIFY = (h) => String(h).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m) => '<sup class="ksup">' + m.split('').map((c) => (c === '⁻' ? '−' : SUPS.indexOf(c))).join('') + '</sup>');
 /* A base with a raised power, as SVG text. */
 const POW = (x, y, base, exp, cls) => `<text x="${x}" y="${y}" text-anchor="middle" class="kt ${cls || ''}">${esc(base)}<tspan dy="-0.5em" font-size="62%">${esc(exp)}</tspan></text>`;
 /* Algebra text: one term, a sum of terms with proper minus signs, and SVG text that can raise a power or lower a base number. */
@@ -163,7 +165,7 @@ KIT.css.push(`.kt{font:600 20px Fredoka,sans-serif;fill:#f3ecdb}.kt.s{font-size:
 .knote{font:600 17px/1.25 Fredoka,sans-serif;color:var(--lime);text-align:center}.kline{font:600 26px/1.3 Fredoka,sans-serif;color:var(--cream);text-align:center}.kline em{font-style:normal;color:var(--sun)}.kstack{display:flex;flex-direction:column;gap:14px;align-items:center}
 .ktag{font:600 15px Fredoka,sans-serif;background:var(--orange);color:var(--forest);border-radius:8px;padding:1px 8px;white-space:nowrap}.kpage{background:var(--cream);color:var(--forest);border-radius:14px;padding:12px 16px;font:700 16px/1.3 Nunito,sans-serif}.khot{background:var(--sun);border-radius:6px}.kprt{position:relative;display:block;border-radius:6px;background:none;color:inherit;font:inherit;text-align:inherit;padding:0 3px}.kprt.khot{background:var(--sun)}.kprt.kprn{margin-top:22px}.kprt>.ktag{position:absolute;left:0;top:-21px;z-index:2}`);
 
-[rng, esc, need, num, frac, PLACES, BK, SENTS, TOK, slotOf, bare, COIN, ICE, UID, C, COL, SVG, TX, PT, LN, fnum, fnum4, lim, list, CARD, ICOAT, LAB, PICK, gcd, lcm, isPrime, commas, money, cents, RAT, LINEEQ, ROOT, SUPS, sup, POW, neg, TERM, POLY, RICH, ATERM, AXES, PLOT, ARROW, SORT, ORG, CAP, LOW1, ENDED, FORM, NAMED, CALC, MATHTXT, VALUE, HOLDS, WORDS, AAN, SERIES, KBW, KINDS, KSPEC].forEach((o) => ICE(o)); Object.freeze(KIT);
+[rng, esc, need, num, frac, PLACES, BK, SENTS, TOK, slotOf, bare, COIN, ICE, UID, C, COL, SVG, TX, PT, LN, fnum, fnum4, lim, list, CARD, ICOAT, LAB, PICK, gcd, lcm, isPrime, commas, money, cents, RAT, LINEEQ, ROOT, SUPS, sup, SUPIFY, POW, neg, TERM, POLY, RICH, ATERM, AXES, PLOT, ARROW, SORT, ORG, CAP, LOW1, ENDED, FORM, NAMED, CALC, MATHTXT, VALUE, HOLDS, WORDS, AAN, SERIES, KBW, KINDS, KSPEC].forEach((o) => ICE(o)); Object.freeze(KIT);
 KIT.piece('abacus', {
   spec: { what: 'A place value abacus: one rod for each place, with beads pushed on. Ten beads on a rod trade for one bead on the next rod.', use: 'Reading and building numbers to 9,999, what each digit is worth, zero as an empty rod, adding and taking away with regrouping.', params: { n: 'the number at the start (0 to 9999)', rods: 'how many rods, 2 to 4 (default: enough for the number, at least 3)' }, ops: { add: 'place (ones | tens | hundreds | thousands), n: push beads on; a rod holds 19 at most', take: 'place, n: slide beads off', trade: 'place: swap ten beads on this rod for one bead on the next rod', untrade: 'place: swap one bead on this rod for ten on the rod to its right', set: 'n: show another number' }, knobs: 'one more, one less, ten more, ten less; the value is the number', taps: 'rods (ones first)', parts: 'ones, tens, hundreds, thousands, number', sample: { params: { n: 247 }, ops: [{ op: 'add', place: 'ones', n: 5 }, { op: 'trade', place: 'ones' }, { op: 'add', place: 'tens', n: 6 }, { op: 'trade', place: 'tens' }] }, group: 'Place value', version: 1 },
   digits(n, rods) { return rng(rods).map((i) => Math.floor(n / Math.pow(10, i)) % 10); },
@@ -3547,6 +3549,73 @@ KIT.piece('possessive', {
   tap: PICK.tap, picked: PICK.picked
 });
 
+KIT.piece('powerladder', {
+  spec: { what: 'Powers of one number in a column, from a high exponent down past zero into negative exponents. Each step down divides by the base, so the pattern shows why a zero exponent gives 1 and a negative exponent gives a fraction, not a negative number.', use: 'Zero and negative exponents, why 3⁰ = 1, why 3⁻² = 1/9 and not −9, powers of ten smaller than one.', params: { base: 'a whole number 2 to 10', top: 'the highest exponent, 1 to 5', bottom: 'the lowest exponent, −4 to 0', shown: 'how many rows show at the start, counting from the top (default all)' }, ops: { down: 'n: show this many more rows (default 1)', all: 'show every row', steps: 'show: write ÷ base beside each step down', color: 'exp, style: sun | none: light the row with this exponent', why: 'exp: write a negative power also as 1 over a positive power' }, parts: 'r<exp>, steps', sample: { params: { base: 3, top: 3, bottom: -2, shown: 3 }, ops: [{ op: 'steps' }, { op: 'down', n: 2 }, { op: 'color', exp: 0 }, { op: 'all' }, { op: 'why', exp: -2 }] }, group: 'Algebra and functions', version: 1 },
+  css: `.pld{display:flex;flex-direction:column;align-items:center;gap:2px;font:600 40px/1.15 Fredoka,sans-serif;color:var(--sand)}.pld sup{font-size:.6em;color:var(--sun)}.pldr{display:flex;align-items:center;border-radius:14px;padding:0 14px;position:relative;min-height:46px}.pldp{width:120px;text-align:right}.plde{width:54px;text-align:center}.pldv{width:160px;text-align:left;white-space:nowrap}.pldo{background:var(--sun);color:var(--forest)}.pldo sup{color:var(--forest)}.pldh{visibility:hidden}.plds{position:absolute;left:100%;bottom:-17px;margin-left:8px;font-size:28px;color:var(--lime);white-space:nowrap}.pldw{font-size:30px}`,
+  init(p) {
+    const b = p.base === undefined ? 3 : +p.base, top = p.top === undefined ? 3 : +p.top, bot = p.bottom === undefined ? -2 : +p.bottom;
+    need(Number.isInteger(b) && b >= 2 && b <= 10, 'powerladder: a base from 2 to 10');
+    need(Number.isInteger(top) && top >= 1 && top <= 5 && Number.isInteger(bot) && bot >= -4 && bot <= 0 && Math.pow(b, top) <= 100000 && Math.pow(b, -bot) <= 10000, 'powerladder: top 1 to 5, bottom −4 to 0, and values that fit');
+    const n = top - bot + 1, shown = p.shown === undefined ? n : Math.max(1, Math.min(n, +p.shown));
+    return { b, top, bot, n, shown, st: false, on: {}, why: {} };
+  },
+  exps(s) { return rng(s.n).map((i) => s.top - i); },
+  val(s, e) { return e >= 0 ? Math.pow(s.b, e).toLocaleString('en-US') : '1/' + Math.pow(s.b, -e); },
+  width() { return 560; },
+  pw(s, e) { return `${s.b}<sup>${e < 0 ? '−' + -e : e}</sup>`; },
+  draw(s) {
+    const P = this;
+    return '<div class="pld">' + P.exps(s).map((e, i) => {
+      const hid = i >= s.shown, step = s.st && i < s.n - 1 && i + 1 < s.shown;
+      return `<div class="pldr${s.on[e] ? ' pldo' : ''}${hid ? ' pldh' : ''}" data-part="r${e}"><span class="pldp">${P.pw(s, e)}</span><span class="plde">=</span><span class="pldv">${frac(P.val(s, e))}${s.why[e] && e < 0 ? ` <span class="pldw">= <span class="fr"><b>1</b><b>${P.pw(s, -e)}</b></span></span>` : ''}</span>${step ? `<span class="plds" data-part="steps">÷ ${s.b}</span>` : ''}</div>`;
+    }).join('') + '</div>';
+  },
+  ops: {
+    down(s, a) { need(s.shown < s.n, 'powerladder.down: every row is showing'); s.shown = Math.min(s.n, s.shown + Math.max(1, a.n || 1)); },
+    all(s) { s.shown = s.n; },
+    steps(s, a) { s.st = a.show !== false; },
+    color(s, a) { need(PIECES.powerladder.exps(s).indexOf(a.exp) >= 0, 'powerladder.color: no row with exponent ' + a.exp); if (a.style === 'none') delete s.on[a.exp]; else s.on[a.exp] = true; },
+    why(s, a) { need(a.exp < 0 && a.exp >= s.bot, 'powerladder.why: a negative exponent on the ladder'); s.why[a.exp] = a.show !== false; }
+  }
+});
+
+KIT.piece('powerrule', {
+  spec: { what: 'Two powers of the same base, multiplied or divided, opened up into their factors. Multiplying puts every factor in one row, so the exponents add. Dividing puts the factors over and under a bar, where matching factors cancel, so the exponents subtract.', use: 'The product and quotient rules for exponents, why exponents add when powers are multiplied and subtract when they are divided, a quotient that leaves a negative exponent, the mistake of multiplying the exponents.', params: { base: 'a whole number 2 to 12, or one letter like "x"', a: 'the first exponent, 0 to 8', b: 'the second exponent, 0 to 8', kind: 'times (default) | divide' }, ops: { open: 'show: write each power as its factors', cancel: 'show: cross out matching factors over and under the bar (divide only)', rule: 'show: the exponent rule with these numbers, like 2 + 4 = 6', result: 'show: the answer as one power', value: 'show: what the answer equals (number bases only)' }, parts: 'expr, factors, rule, result, value', sample: { params: { base: 3, a: 2, b: 4 }, ops: [{ op: 'open' }, { op: 'rule' }, { op: 'result' }] }, group: 'Algebra and functions', version: 1 },
+  css: `.prw{display:flex;flex-direction:column;align-items:center;gap:12px;font:600 40px/1.2 Fredoka,sans-serif;color:var(--sand)}.prw sup{font-size:.6em;color:var(--sun)}.prx{font-size:52px}.prrow{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:nowrap}.prt{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:44px;padding:0 6px;border-radius:10px;font:600 28px/1 Fredoka,sans-serif;color:var(--forest);position:relative}.prA{background:var(--sun)}.prB{background:var(--lime)}.prx2{font-size:20px;color:var(--sand);opacity:.8;margin:0 1px}.prc{opacity:.45}.prc::after{content:'';position:absolute;left:4px;right:4px;top:50%;border-top:4px solid var(--orange);transform:rotate(-35deg)}.prfr{display:flex;flex-direction:column;align-items:center;gap:8px}.prbar{align-self:stretch;border-top:4px solid var(--sand);border-radius:2px}.prl{font-size:26px;color:var(--sand)}.prl b{color:var(--sun);font-weight:600}.prr{font-size:44px;color:var(--sun)}.prr .fr b{font-size:.9em}.prv{font-size:34px;color:var(--sun)}`,
+  init(p) {
+    const B = p.base === undefined ? 3 : p.base, L = typeof B === 'string' && /^[a-z]$/.test(B);
+    need(L || (Number.isInteger(B) && B >= 2 && B <= 12), 'powerrule: a base from 2 to 12, or one letter');
+    const a = p.a === undefined ? 2 : p.a, b = p.b === undefined ? 3 : p.b, kind = p.kind === 'divide' ? 'divide' : 'times';
+    need([a, b].every((e) => Number.isInteger(e) && e >= 0 && e <= 8), 'powerrule: exponents from 0 to 8');
+    need(kind === 'divide' || a + b <= 10, 'powerrule: when multiplying, the exponents add to 10 at most');
+    return { B: L ? B : +B, L, a, b, kind, op: false, cx: false, rl: false, rs: false, vl: false };
+  },
+  res(s) { return s.kind === 'times' ? s.a + s.b : s.a - s.b; },
+  pw(s, e) { return `${esc(s.B)}<sup>${e < 0 ? '−' + -e : e}</sup>`; },
+  value(s) { const r = this.res(s); if (r >= 0) return Math.pow(s.B, r).toLocaleString('en-US'); return '1/' + Math.pow(s.B, -r); },
+  width(s) { const n = s.kind === 'times' ? s.a + s.b : Math.max(s.a, s.b); return Math.min(640, Math.max(360, n * 60 + 80)); },
+  tiles(s, n, cls, from, crossed) { return rng(n).map((i) => `<b class="prt ${cls}${crossed > i ? ' prc' : ''}" data-k="${from}${i}">${esc(s.B)}</b>`).join('<span class="prx2">×</span>'); },
+  draw(s) {
+    const P = this, r = P.res(s), sym = s.kind === 'times' ? '×' : '÷';
+    let h = `<div class="prw"><div class="prx" data-part="expr">${P.pw(s, s.a)} ${sym} ${P.pw(s, s.b)}</div>`;
+    if (s.op) {
+      if (s.kind === 'times') { const one = (n, c, k) => (n ? P.tiles(s, n, c, k, 0) : `<b class="prt ${c}" data-k="${k}0">1</b>`); h += `<div class="prrow" data-part="factors">${one(s.a, 'prA', 'a')}<span class="prx2">×</span>${one(s.b, 'prB', 'b')}</div>`; }
+      else { const c = s.cx ? Math.min(s.a, s.b) : 0, row = (n, cl, k) => `<div class="prrow">${n ? P.tiles(s, n, cl, k, c) : `<b class="prt ${cl}" data-k="${k}0">1</b>`}</div>`; h += `<div class="prfr" data-part="factors">${row(s.a, 'prA', 'a')}<div class="prbar"></div>${row(s.b, 'prB', 'b')}</div>`; }
+    }
+    if (s.rl) h += `<div class="prl" data-part="rule">${s.kind === 'times' ? `add the exponents: <b>${s.a} + ${s.b} = ${r}</b>` : `subtract the exponents: <b>${s.a} − ${s.b} = ${r < 0 ? '−' + -r : r}</b>`}</div>`;
+    if (s.rs) h += `<div class="prr" data-part="result">= ${P.pw(s, r)}${r < 0 ? ` = <span class="fr"><b>1</b><b>${P.pw(s, -r)}</b></span>` : ''}</div>`;
+    if (s.vl) h += `<div class="prv" data-part="value">= ${frac(P.value(s))}</div>`;
+    return h + '</div>';
+  },
+  ops: {
+    open(s, a) { s.op = a.show !== false; },
+    cancel(s, a) { need(s.kind === 'divide', 'powerrule.cancel: only when dividing'); need(a.show === false || s.op, 'powerrule.cancel: open the powers first'); s.cx = a.show !== false; },
+    rule(s, a) { s.rl = a.show !== false; },
+    result(s, a) { s.rs = a.show !== false; },
+    value(s, a) { need(!s.L, 'powerrule.value: a letter base has no number value'); need(Math.pow(s.B, Math.abs(PIECES.powerrule.res(s))) <= 1e9, 'powerrule.value: too big to write out'); s.vl = a.show !== false; }
+  }
+});
+
 KIT.piece('powers', {
   spec: { what: 'A power written out as repeated multiplying, with its value.', use: 'What an exponent means, squares and cubes, powers of ten, multiplying powers of the same base.', params: { base: 'a whole number up to 20, or a fraction like "1/2" (top and bottom up to 12)', exp: 'the exponent, 0 to 8', open: 'true shows the repeated multiplying', value: 'true shows what it equals' }, ops: { open: 'show', value: 'show', set: 'base, exp', times: 'exp: multiply by another power of the same base (the exponents add)' }, knobs: 'exponent up one, down one; the value is the number it equals', parts: 'power, factors, value', sample: { params: { base: 2, exp: 3 }, ops: [{ op: 'open' }, { op: 'value' }, { op: 'times', exp: 2 }, { op: 'set', base: 10, exp: 4 }] }, group: 'Algebra and functions', version: 1 },
   css: `.pw{display:flex;flex-direction:column;gap:8px;align-items:center;font:600 40px/1.2 Fredoka,sans-serif;color:var(--sand)}.pw sup{font-size:.6em;color:var(--sun)}.pw .f{font-size:28px}.pw .f b{background:var(--forest2);border-radius:8px;padding:0 8px;margin:0 2px;font-weight:600}.pw .f b.g1{background:#1b7044}.pw .v{color:var(--sun)}.pw .big{font-size:64px}`,
@@ -3555,7 +3624,7 @@ KIT.piece('powers', {
   init(p) { const b = p.base === undefined ? 2 : p.base, e = p.exp === undefined ? 2 : p.exp; this.ok(b, e); return { b, exps: [e], open: !!p.open, val: !!p.value }; },
   tot(s) { return s.exps.reduce((a, b) => a + b, 0); },
   width(s) { return Math.max(320, this.tot(s) * 64 + 90); },
-  draw(s) { const tot = this.tot(s), f = this.fr(s.b), B = f ? frac(s.b) : s.b, PB = f ? `(${B})` : B; return '<div class="pw"><div class="big" data-part="power">' + s.exps.map((e) => `${PB}<sup>${e}</sup>`).join(' × ') + (s.exps.length > 1 ? ` = ${PB}<sup>${tot}</sup>` : '') + '</div>' + (s.open ? `<div class="f" data-part="factors">= ${tot === 0 ? '1' : s.exps.map((e, gi) => rng(e).map((i) => `<b class="g${gi % 2}" data-k="f${gi}_${i}">${B}</b>`).join(' × ')).filter(Boolean).join(' × ')}</div>` : '') + (s.val ? `<div class="v" data-part="value">= ${f ? frac(this.vtext(s)) : this.value(s).toLocaleString('en-US')}</div>` : '') + '</div>'; },
+  draw(s) { const tot = this.tot(s), f = this.fr(s.b), neg = !f && s.b < 0, B = f ? frac(s.b) : neg ? '(−' + -s.b + ')' : s.b, PB = f ? `(${B})` : B; return '<div class="pw"><div class="big" data-part="power">' + s.exps.map((e) => `${PB}<sup>${e}</sup>`).join(' × ') + (s.exps.length > 1 ? ` = ${PB}<sup>${tot}</sup>` : '') + '</div>' + (s.open ? `<div class="f" data-part="factors">= ${tot === 0 ? '1' : s.exps.map((e, gi) => rng(e).map((i) => `<b class="g${gi % 2}" data-k="f${gi}_${i}">${B}</b>`).join(' × ')).filter(Boolean).join(' × ')}</div>` : '') + (s.val ? `<div class="v" data-part="value">= ${f ? frac(this.vtext(s)) : this.value(s).toLocaleString('en-US').replace(/^-/, '−')}</div>` : '') + '</div>'; },
   ops: { open(s, a) { s.open = a.show !== false; }, value(s, a) { s.val = a.show !== false; }, set(s, a) { const b = a.base === undefined ? s.b : a.base, e = a.exp === undefined ? s.exps[0] : a.exp; PIECES.powers.ok(b, e); s.b = b; s.exps = [e]; }, times(s, a) { need(a.exp >= 0 && PIECES.powers.tot(s) + a.exp <= 8 && s.exps.length < 3, 'powers.times: the exponents may add to 8 at most'); PIECES.powers.ok(s.b, PIECES.powers.tot(s) + a.exp); s.exps.push(a.exp); } },
   knobs(s) { const P = this; return [{ t: 'Exponent +1', f() { if (P.tot(s) < 8) { s.exps[s.exps.length - 1]++; try { P.ok(s.b, P.tot(s)); } catch (e) { s.exps[s.exps.length - 1]--; } } } }, { t: 'Exponent −1', f() { if (s.exps[s.exps.length - 1] > 0) s.exps[s.exps.length - 1]--; } }]; },
   value(s) { const f = this.fr(s.b), t = this.tot(s); return f ? Math.pow(f[0], t) / Math.pow(f[1], t) : Math.pow(s.b, t); },
@@ -3837,10 +3906,10 @@ KIT.piece('radical', {
   width() { return 660; },
   draw(s) { const n = s.n, k = Math.floor(Math.sqrt(n) + 1e-9), exact = k * k === n, u = 190 / (k + 1), sq = (side, fill, op, part) => `<rect data-part="${part}" x="30" y="${(236 - side * u).toFixed(1)}" width="${(side * u).toFixed(1)}" height="${(side * u).toFixed(1)}" rx="4" fill="${fill}" fill-opacity="${op}"/>`;
     let h = (s.up && !exact ? sq(k + 1, C.soft, 1, 'upper') + TX((30 + (k + 1) * u / 2).toFixed(1), (230 - (k + 1) * u).toFixed(1), 'area ' + (k + 1) * (k + 1), 's') : '') + sq(Math.sqrt(n), C.orange, 1, 'square') + (s.lo && !exact ? sq(k, C.lime, 1, 'lower') + TX((30 + k * u / 2).toFixed(1), (236 - k * u / 2 + 6).toFixed(1), 'area ' + k * k, 's dk') : '') + TX((30 + Math.sqrt(n) * u / 2).toFixed(1), (236 - Math.sqrt(n) * u + 20).toFixed(1), 'area ' + n, 's dk') + TX((30 + Math.sqrt(n) * u / 2).toFixed(1), 258, 'side √' + n, 's or');
-    const L = [['√' + n + ' is the side of a square with area ' + n, 'sun']]; if (exact) L.push([k + ' × ' + k + ' = ' + n + ', so √' + n + ' = ' + k, '']); else { if (s.lo) L.push([k + ' × ' + k + ' = ' + k * k + ', so √' + n + ' is more than ' + k, '']); if (s.up) L.push([(k + 1) + ' × ' + (k + 1) + ' = ' + (k + 1) * (k + 1) + ', so √' + n + ' is less than ' + (k + 1), '']); if (s.est) L.push(['√' + n + ' ≈ ' + Math.sqrt(n).toFixed(1) + ', closer to ' + (n - k * k < (k + 1) * (k + 1) - n ? k : k + 1), 'sun']); }
-    if (s.simp && !exact) { let f = 1; for (let i = 2; i * i <= n; i++) if (n % (i * i) === 0) f = i; L.push([f > 1 ? '√' + n + ' = √(' + f * f + ' × ' + n / (f * f) + ') = ' + f + '√' + n / (f * f) : '√' + n + ' has no perfect square inside, so it stays as it is', f > 1 ? 'sun' : '']); }
-    h += '<g data-part="lines">' + L.map((q, i) => `<text x="270" y="${54 + i * 36}" class="kt s l ${q[1]}">${esc(q[0])}</text>`).join('') + '</g>';
-    return SVG(660, 268, h); },
+    const L = [['side = √' + n, 'sun']]; if (exact) L.push([k + ' × ' + k + ' = ' + n + ',', ''], ['so √' + n + ' = ' + k, 'sun']); else { if (s.lo) L.push([k + ' × ' + k + ' = ' + k * k + ',', ''], ['so √' + n + ' is more than ' + k, '']); if (s.up) L.push([(k + 1) + ' × ' + (k + 1) + ' = ' + (k + 1) * (k + 1) + ',', ''], ['so √' + n + ' is less than ' + (k + 1), '']); if (s.est) L.push(['√' + n + ' ≈ ' + Math.sqrt(n).toFixed(1) + ',', 'sun'], ['closer to ' + (n - k * k < (k + 1) * (k + 1) - n ? k : k + 1), 'sun']); }
+    if (s.simp && !exact) { let f = 1; for (let i = 2; i * i <= n; i++) if (n % (i * i) === 0) f = i; if (f > 1) L.push(['√' + n + ' = √(' + f * f + ' × ' + n / (f * f) + ')', ''], ['= ' + f + '√' + n / (f * f), 'sun']); else L.push(['√' + n + ' has no perfect', ''], ['square inside, so it stays', '']); }
+    h += '<g data-part="lines">' + L.map((q, i) => `<text x="270" y="${48 + i * 30}" class="kt l ${q[1]}">${esc(q[0])}</text>`).join('') + '</g>';
+    return SVG(660, Math.max(268, 40 + L.length * 30), h); },
   ops: { lower(s, a) { s.lo = a.show !== false; }, upper(s, a) { s.up = a.show !== false; }, estimate(s, a) { s.est = a.show !== false; }, simplify(s, a) { s.simp = a.show !== false; }, set(s, a) { need(a.n >= 2 && a.n <= 400, 'radical.set: 2 to 400'); s.n = Math.round(a.n); } },
   knobs(s) { return [{ t: 'One more', f() { if (s.n < 400) s.n++; } }, { t: 'One less', f() { if (s.n > 2) s.n--; } }]; },
   value(s) { return s.n; }
@@ -5817,7 +5886,7 @@ KIT.piece('wordproblem', {
 });
 
 KIT.piece('write', {
-  css: `.wglue{display:inline-flex;align-items:center;gap:.04em}`,
+  css: `.wglue{display:inline-flex;align-items:center;gap:.04em}.ksup{font-size:.6em;line-height:0;vertical-align:.75em;margin-left:.03em}`,
   spec: {"what": "Lines of written math or words, with blanks to fill.", "use": "Number sentences, equations, steps of working, anything a teacher would write on the board. A token like [a] or ? is a blank. A token like 3/4 is drawn as a stacked fraction.", "params": {"lines": "list of strings; put spaces between tokens", "size": "big | small", "empty": "true draws blanks as empty boxes with no ? inside (use when the answer is itself a ? mark)"}, "ops": {"line": {"text": "add a line"}, "fill": {"slot": "blank name", "value": ""}, "erase": {"line": "index"}, "set": {"lines": "replace everything"}}, "slots": "the name inside [ ], or q<line>_<token> for a bare ?. A named blank may sit inside a word or next to a mark, like b[a]l or [a].", "parts": "l<line>, l<line>.t<token>", "sample": {"params": {"lines": ["3 × 6 = [p]"]}, "ops": [{"op": "line", "text": "3 × 5 + 3 × 1 = [q]"}, {"op": "fill", "slot": "q", "value": 18}, {"op": "fill", "slot": "p", "value": 18}]}, "group": "General", "version": 1},
   init(p) { const s = { lines: (p.lines || []).map((t, i) => ({ k: i, t: String(t) })), fills: {}, nk: 100, size: p.size || 'big', empty: !!p.empty }; this.fits(s); return s; },
   /* a line longer than the board can hold runs off both edges, so refuse it */
@@ -5836,7 +5905,7 @@ KIT.piece('write', {
       if (g) { const n = g[1], box = s.fills[n] !== undefined ? `<span class="wb set" data-k="f${n}" data-slot="${n}">${PIECES.write.show(s.fills[n])}</span>` : `<span class="wb" data-slot="${n}">${s.empty ? '' : '?'}</span>`; return `<span class="wglue" data-part="l${li}.t${i}">${g[0] ? '<span>' + esc(g[0]) + '</span>' : ''}${box}${g[2] ? '<span>' + esc(g[2]) + '</span>' : ''}</span>`; }
       const n = slotOf(t, i, li);
       if (n) return s.fills[n] !== undefined ? `<span class="wb set" data-k="f${n}" data-slot="${n}">${PIECES.write.show(s.fills[n])}</span>` : `<span class="wb" data-slot="${n}">${s.empty ? '' : '?'}</span>`;
-      return `<span data-part="l${li}.t${i}">${frac(t)}</span>`;
+      return `<span data-part="l${li}.t${i}">${SUPIFY(frac(t))}</span>`;
     }).join('') + '</div>').join('') + '</div>';
   },
   ops: {

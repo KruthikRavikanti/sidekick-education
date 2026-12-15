@@ -1,0 +1,362 @@
+{
+ "id": "g8-eea2-2",
+ "tag": "EXPONENTS · SQUARE AND CUBE ROOTS",
+ "title": "The side of the square",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.A.2-2",
+  "name": "Know perfect squares and cubes",
+  "slip": "Confuses squaring with doubling"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Roots",
+  "problem": "√144 = ? The cube root of 64 = ?",
+  "kid_answer": "",
+  "answer": "12; 4",
+  "open": true
+ },
+ "facts": [
+  "12 × 12 = 144",
+  "144 ÷ 2 = 72",
+  "3 × 3 × 3 = 27",
+  "4 × 4 × 4 = 64",
+  "8 × 8 = 64",
+  "4 × 4 = 16",
+  "16 × 4 = 64",
+  "64 ÷ 2 = 32",
+  "64 ÷ 4 ÷ 4 = 4"
+ ],
+ "trick": "A square root is the side of a square with that area. A cube root is the edge of a cube with that many little cubes. It is never just half.",
+ "end": "The side of the square!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "√144 = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a square root."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the square root of 144 equal to 72, half of it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "72?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What number times itself is 144?",
+      "reply": {
+       "yes": [
+        "Lots of kids take half.",
+        "A root times itself makes the number. 72 times 72 is far more than 144."
+       ],
+       "no": "Right! Let's find the side."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Think of a square with area 144. How long is its side?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "radical",
+         "at": "full",
+         "n": 144
+        }
+       ]
+      },
+      "12 times 12 is 144, so the square root of 144 is 12.",
+      "A cube root is the edge of a cube.",
+      {
+       "t": "27 little cubes make a cube 3 on each edge.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "solid",
+         "at": "full",
+         "l": 3,
+         "w": 3,
+         "h": 3
+        },
+        {
+         "op": "count",
+         "id": "c",
+         "when": 0.6
+        }
+       ]
+      },
+      "3 times 3 times 3 is 27, so the cube root of 27 is 3."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "solid",
+       "at": "full",
+       "l": 4,
+       "w": 4,
+       "h": 4
+      },
+      {
+       "op": "count",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This cube has 64 little cubes. What is the cube root of 64?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Cube root",
+      "right": 4,
+      "proof": "64 ÷ 4 ÷ 4 = 4",
+      "tiles": [
+       4,
+       8,
+       32
+      ],
+      "slip": 8,
+      "then": [],
+      "hint": "Count the cubes along one edge.",
+      "not_yet": "Not quite yet. 8 times 8 is 64, but that's a square. 4 × 4 × 4 = 64.",
+      "after": "4! Each edge is 4."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A square root is the side of a square with that area. A cube root is the edge of a cube with that many little cubes. It is never just half!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "√144 = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the square root of 144?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "√144",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "12",
+        "hear": "12"
+       },
+       {
+        "id": "no",
+        "t": "72",
+        "hear": "72"
+       }
+      ],
+      "right": "ok",
+      "hint": "What number times itself is 144?",
+      "not_yet": "Not quite yet. 72 is half of 144. 12 × 12 = 144, so the root is 12.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "radical",
+        "at": "full",
+        "n": 144
+       }
+      ],
+      "after": [
+       {
+        "t": "The side of the square!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The side of the square."
+    }
+   ]
+  }
+ ]
+}

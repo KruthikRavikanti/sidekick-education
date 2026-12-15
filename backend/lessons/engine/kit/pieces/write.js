@@ -1,5 +1,5 @@
 KIT.piece('write', {
-  css: `.wglue{display:inline-flex;align-items:center;gap:.04em}`,
+  css: `.wglue{display:inline-flex;align-items:center;gap:.04em}.ksup{font-size:.6em;line-height:0;vertical-align:.75em;margin-left:.03em}`,
   spec: {"what": "Lines of written math or words, with blanks to fill.", "use": "Number sentences, equations, steps of working, anything a teacher would write on the board. A token like [a] or ? is a blank. A token like 3/4 is drawn as a stacked fraction.", "params": {"lines": "list of strings; put spaces between tokens", "size": "big | small", "empty": "true draws blanks as empty boxes with no ? inside (use when the answer is itself a ? mark)"}, "ops": {"line": {"text": "add a line"}, "fill": {"slot": "blank name", "value": ""}, "erase": {"line": "index"}, "set": {"lines": "replace everything"}}, "slots": "the name inside [ ], or q<line>_<token> for a bare ?. A named blank may sit inside a word or next to a mark, like b[a]l or [a].", "parts": "l<line>, l<line>.t<token>", "sample": {"params": {"lines": ["3 × 6 = [p]"]}, "ops": [{"op": "line", "text": "3 × 5 + 3 × 1 = [q]"}, {"op": "fill", "slot": "q", "value": 18}, {"op": "fill", "slot": "p", "value": 18}]}, "group": "General", "version": 1},
   init(p) { const s = { lines: (p.lines || []).map((t, i) => ({ k: i, t: String(t) })), fills: {}, nk: 100, size: p.size || 'big', empty: !!p.empty }; this.fits(s); return s; },
   /* a line longer than the board can hold runs off both edges, so refuse it */
@@ -18,7 +18,7 @@ KIT.piece('write', {
       if (g) { const n = g[1], box = s.fills[n] !== undefined ? `<span class="wb set" data-k="f${n}" data-slot="${n}">${PIECES.write.show(s.fills[n])}</span>` : `<span class="wb" data-slot="${n}">${s.empty ? '' : '?'}</span>`; return `<span class="wglue" data-part="l${li}.t${i}">${g[0] ? '<span>' + esc(g[0]) + '</span>' : ''}${box}${g[2] ? '<span>' + esc(g[2]) + '</span>' : ''}</span>`; }
       const n = slotOf(t, i, li);
       if (n) return s.fills[n] !== undefined ? `<span class="wb set" data-k="f${n}" data-slot="${n}">${PIECES.write.show(s.fills[n])}</span>` : `<span class="wb" data-slot="${n}">${s.empty ? '' : '?'}</span>`;
-      return `<span data-part="l${li}.t${i}">${frac(t)}</span>`;
+      return `<span data-part="l${li}.t${i}">${SUPIFY(frac(t))}</span>`;
     }).join('') + '</div>').join('') + '</div>';
   },
   ops: {

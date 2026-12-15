@@ -1,0 +1,365 @@
+{
+ "id": "g8-eea2-1",
+ "tag": "EXPONENTS · SOLVE WITH ROOTS",
+ "title": "Squares have two roots",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.A.2-1",
+  "name": "Solve x² = p and x³ = p",
+  "slip": "Forgets the negative square root"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Square and cube",
+  "problem": "Solve x² = 49. Solve x³ = 27.",
+  "kid_answer": "",
+  "answer": "7 and −7; 3",
+  "open": true
+ },
+ "facts": [
+  "7 × 7 = 49",
+  "(−7) × (−7) = 49",
+  "27 ÷ 3 ÷ 3 = 3",
+  "3 × 3 × 3 = 27",
+  "(−3) × (−3) × (−3) = −27",
+  "27 ÷ 3 = 9"
+ ],
+ "trick": "When x squared is a number, two numbers work: the positive root and the negative root. When x cubed is a number, only one works.",
+ "end": "Squares have two roots!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "x² = 49"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's an equation with a square."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 7 the only number that squares to 49?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only 7?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What about a negative number?",
+      "reply": {
+       "yes": [
+        "Lots of kids forget the negative.",
+        "Negative 7 times negative 7 is 49 too."
+       ],
+       "no": "Right! Let's check both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "7 times 7 is 49.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "powers",
+         "at": "full",
+         "base": 7,
+         "exp": 2,
+         "open": true,
+         "value": true
+        }
+       ]
+      },
+      {
+       "t": "Negative 7 times negative 7 is also 49.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "base": -7,
+         "exp": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So x squared equals 49 has two answers: 7 and negative 7.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "x² = 49",
+          "x = 7 or x = −7"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "x³ = 27"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve x cubed equals 27."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 3,
+      "proof": "27 ÷ 3 ÷ 3 = 3",
+      "tiles": [
+       3,
+       9,
+       -3
+      ],
+      "slip": 9,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "x = 3"
+       }
+      ],
+      "hint": "What number times itself, three times, makes 27?",
+      "not_yet": "Not quite yet. 9 is 27 ÷ 3. Try 3 × 3 × 3 = 27.",
+      "after": "3! Only 3: negative 3 cubed is negative 27."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When x squared is a number, two numbers work: the positive root and the negative root. When x cubed is a number, only one works!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "x² = 49"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Solve x squared equals 49."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "x² = 49",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "7 and −7",
+        "hear": "7 and negative 7"
+       },
+       {
+        "id": "no",
+        "t": "only 7",
+        "hear": "only 7"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does negative 7 squared make 49 too?",
+      "not_yet": "Not quite yet. Negative 7 times negative 7 is 49 too, so there are two answers.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "x = 7 or x = −7"
+       }
+      ],
+      "after": [
+       {
+        "t": "Squares have two roots!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Squares have two roots."
+    }
+   ]
+  }
+ ]
+}

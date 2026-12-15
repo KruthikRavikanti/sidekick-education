@@ -1,0 +1,344 @@
+{
+ "id": "g8-eea4-1",
+ "tag": "EXPONENTS · MULTIPLY AND DIVIDE",
+ "title": "Numbers with numbers, powers with powers",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.A.4-1",
+  "name": "Multiply and divide in scientific notation",
+  "slip": "Adds the first factors"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Times and divide",
+  "problem": "(3 × 10⁴)(2 × 10⁵) = ? (8 × 10⁷) ÷ (2 × 10³) = ?",
+  "kid_answer": "",
+  "answer": "6 × 10⁹; 4 × 10⁴",
+  "open": true
+ },
+ "facts": [
+  "3 × 2 = 6",
+  "4 + 5 = 9",
+  "3 + 2 = 5",
+  "8 ÷ 2 = 4",
+  "7 − 3 = 4",
+  "7 + 3 = 10",
+  "7 × 3 = 21"
+ ],
+ "trick": "Group the numbers and group the powers of 10. Multiply the numbers and add the exponents, or divide the numbers and subtract the exponents.",
+ "end": "Numbers with numbers, powers with powers!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "(3 × 10⁴)(2 × 10⁵)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two numbers in scientific notation, multiplied."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you add 3 and 2 here?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add them?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is anything being added?",
+      "reply": {
+       "yes": [
+        "Lots of kids add the first numbers.",
+        "Everything here is multiplied, so multiply 3 × 2."
+       ],
+       "no": "Right! Let's group them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Group the numbers and the powers of 10.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= (3 × 2) × (10⁴ × 10⁵)",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "3 times 2 is 6. Same base 10, so add the exponents: 4 plus 5 is 9.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= 6 × 10⁹",
+         "when": 0.6
+        }
+       ]
+      },
+      "6 times 10 to the 9th."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "(8 × 10⁷) ÷ (2 × 10³)",
+        "= (8 ÷ 2) × (10⁷ ÷ 10³)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 8 divided by 2 is 4. What power of 10 is left?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "10 to the",
+      "right": 4,
+      "proof": "7 − 3 = 4",
+      "tiles": [
+       4,
+       10,
+       21
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= 4 × 10⁴"
+       }
+      ],
+      "hint": "Dividing powers of the same base: subtract the exponents.",
+      "not_yet": "Not quite yet. When you divide, subtract the exponents: 7 − 3 = 4.",
+      "after": "10 to the 4th! So it's 4 times 10 to the 4th."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Group the numbers and group the powers of 10. Multiply the numbers and add the exponents, or divide the numbers and subtract the exponents!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "(3 × 10⁴)(2 × 10⁵)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the product?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The product",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "6 × 10⁹",
+        "hear": "6 times 10 to the 9th"
+       },
+       {
+        "id": "no",
+        "t": "5 × 10⁹",
+        "hear": "5 times 10 to the 9th"
+       }
+      ],
+      "right": "ok",
+      "hint": "Multiply 3 and 2. Don't add them.",
+      "not_yet": "Not quite yet. 5 comes from adding 3 and 2. They're multiplied: 3 × 2 = 6.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "= (3 × 2) × (10⁴ × 10⁵)"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "text": "= 6 × 10⁹"
+       }
+      ],
+      "after": [
+       {
+        "t": "Numbers with numbers, powers with powers!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Numbers with numbers, powers with powers."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "id": "g8-eea3-1",
+ "tag": "EXPONENTS · SCIENTIFIC NOTATION",
+ "title": "One digit before the point",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.A.3-1",
+  "name": "Write very large and small numbers in scientific notation",
+  "slip": "Uses a first factor of 10 or more"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Big and small",
+  "problem": "Write 45,000,000 in scientific notation. Write 0.00032 in scientific notation.",
+  "kid_answer": "",
+  "answer": "4.5 × 10⁷; 3.2 × 10⁻⁴",
+  "open": true
+ },
+ "facts": [
+  "4.5 × 10000000 = 45000000",
+  "45 × 1000000 = 45000000",
+  "3.2 ÷ 10000 = 0.00032",
+  "3.2 × 10000 = 32000"
+ ],
+ "trick": "Hop the decimal point until exactly one digit, not zero, is in front of it. Count the hops: big numbers get a positive power of 10, small numbers a negative one.",
+ "end": "One digit before the point!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a big number.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "scinote",
+         "at": "full",
+         "n": "45000000"
+        }
+       ]
+      },
+      "Here's a big number: 45 million."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 45 times 10 to the 6th in scientific notation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Scientific?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many digits are in front of the point?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at 45.",
+        "The first number must be at least 1 and less than 10. 45 is too big."
+       ],
+       "no": "Right! Let's hop the point."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Hop the point left until one digit is in front: 4.5.",
+       "do": [
+        {
+         "op": "all",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "It hopped 7 places, so it's times 10 to the 7th.",
+       "do": [
+        {
+         "op": "write",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      "4.5 times 10 to the 7th. One digit before the point."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "scinote",
+       "at": "full",
+       "n": "0.00032"
+      },
+      {
+       "op": "all",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The point hopped right, 4 places, to make 3.2. Which is 0.00032?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.00032",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3.2 × 10⁻⁴",
+        "hear": "3.2 times 10 to the negative 4th"
+       },
+       {
+        "id": "no",
+        "t": "3.2 × 10⁴",
+        "hear": "3.2 times 10 to the 4th"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 0.00032 big or small?",
+      "not_yet": "Not quite yet. 3.2 × 10 to the 4th is 32,000. A small number gets a negative power: 10 to the negative 4th.",
+      "then": [
+       {
+        "op": "write",
+        "id": "y"
+       }
+      ],
+      "after": "Yes! Small numbers get a negative power."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Hop the decimal point until exactly one digit, not zero, is in front of it. Count the hops: big numbers get a positive power of 10, small numbers a negative one!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "scinote",
+       "at": "full",
+       "n": "45000000"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is 45,000,000 in scientific notation?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "45,000,000",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4.5 × 10⁷",
+        "hear": "4.5 times 10 to the 7th"
+       },
+       {
+        "id": "no",
+        "t": "45 × 10⁶",
+        "hear": "45 times 10 to the 6th"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many digits go in front of the point?",
+      "not_yet": "Not quite yet. 45 has two digits in front. Move the point once more: 4.5 times 10 to the 7th.",
+      "then": [
+       {
+        "op": "all",
+        "id": "f"
+       },
+       {
+        "op": "write",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "One digit before the point!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One digit before the point."
+    }
+   ]
+  }
+ ]
+}

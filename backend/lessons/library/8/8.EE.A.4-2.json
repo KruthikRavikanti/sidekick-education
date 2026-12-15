@@ -1,0 +1,355 @@
+{
+ "id": "g8-eea4-2",
+ "tag": "EXPONENTS · ADD AND SUBTRACT",
+ "title": "Match the powers first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.A.4-2",
+  "name": "Add and subtract in scientific notation",
+  "slip": "Adds without matching powers"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Adding big numbers",
+  "problem": "3 × 10⁴ + 2 × 10³ = ? 5 × 10⁶ − 4 × 10⁵ = ?",
+  "kid_answer": "",
+  "answer": "3.2 × 10⁴; 4.6 × 10⁶",
+  "open": true
+ },
+ "facts": [
+  "30000 + 2000 = 32000",
+  "3 + 0.2 = 3.2",
+  "2 ÷ 10 = 0.2",
+  "4 ÷ 10 = 0.4",
+  "5 − 0.4 = 4.6",
+  "5000000 − 400000 = 4600000",
+  "3 + 2 = 5",
+  "5 − 4 = 1"
+ ],
+ "trick": "To add or subtract, the powers of 10 must match. Rewrite one number with the other's power, then add or subtract the first numbers.",
+ "end": "Match the powers first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3 × 10⁴ + 2 × 10³"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two numbers in scientific notation, added."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you just add 3 and 2 here, to get 5 times 10 to the 4th?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5 × 10⁴?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Are the powers of 10 the same?",
+      "reply": {
+       "yes": [
+        "Lots of kids add without matching the powers.",
+        "2 × 10 cubed is only 2,000, but 3 × 10 to the 4th is 30,000."
+       ],
+       "no": "Right! Let's match them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Write them out: 30,000 plus 2,000 is 32,000.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= 30,000 + 2,000 = 32,000",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Or match the powers: 2 times 10 cubed is 0.2 times 10 to the 4th.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= 3 × 10⁴ + 0.2 × 10⁴",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now add 3 and 0.2: 3.2 times 10 to the 4th.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= 3.2 × 10⁴",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "5 × 10⁶ − 4 × 10⁵",
+        "= 5 × 10⁶ − 0.4 × 10⁶"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The powers match now. What is 5 minus 0.4?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "5 − 0.4",
+      "right": 4.6,
+      "proof": "5 − 0.4 = 4.6",
+      "tiles": [
+       4.6,
+       1,
+       4.96
+      ],
+      "slip": 1,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= 4.6 × 10⁶"
+       }
+      ],
+      "hint": "Take 0.4 away from 5.",
+      "not_yet": "Not quite yet. 1 is 5 − 4, but the powers didn't match. 5 − 0.4 = 4.6.",
+      "after": "4.6! So it's 4.6 times 10 to the 6th."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To add or subtract, the powers of 10 must match. Rewrite one number with the other's power, then add or subtract the first numbers!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "3 × 10⁴ + 2 × 10³"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the sum?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The sum",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3.2 × 10⁴",
+        "hear": "3.2 times 10 to the 4th"
+       },
+       {
+        "id": "no",
+        "t": "5 × 10⁴",
+        "hear": "5 times 10 to the 4th"
+       }
+      ],
+      "right": "ok",
+      "hint": "Match the powers before you add.",
+      "not_yet": "Not quite yet. 5 comes from adding without matching. 2 × 10 cubed is 0.2 × 10 to the 4th, so the sum is 3.2.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "= 3 × 10⁴ + 0.2 × 10⁴"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "text": "= 3.2 × 10⁴"
+       }
+      ],
+      "after": [
+       {
+        "t": "Match the powers first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Match the powers first."
+    }
+   ]
+  }
+ ]
+}

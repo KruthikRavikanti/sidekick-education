@@ -505,3 +505,15 @@ r = run('twotexts', { left: { title: 'A', text: 'Dr. Lee came. He left.' }, righ
 r = run('paraphrase', { source: 'Bats use echoes to locate insects, even in complete darkness.', mine: 'Even when it is pitch black, a bat can track down a bug by listening to bouncing sound.' }, [{ op: 'count' }]); has('paraphrase one word', r, '1 of my 8 key words is also in the text.');
 r = run('bins', { bins: ['relevant', 'not relevant'], cards: ['Echoes bounce off the bugs.', 'Bats sleep.'], big: true }); ok('bins long cards widen', r.s.long === true && P.bins.width(r.s) === 620 && r.html.includes('bnlong'));
 r = run('bins', { bins: ['odd', 'even'], cards: ['3', '4'], big: true }); ok('bins short cards stay narrow', r.s.long === false && P.bins.width(r.s) === 460);
+// powerrule: product and quotient rules
+r = run('powerrule', { base: 3, a: 2, b: 4 }, [{ op: 'open' }, { op: 'rule' }, { op: 'result' }, { op: 'value' }]); ok('powerrule times', P.powerrule.res(r.s) === 6 && r.text.includes('2 + 4 = 6') && r.text.includes('= 729') && (r.html.match(/class="prt/g) || []).length === 6);
+r = run('powerrule', { base: 5, a: 7, b: 3, kind: 'divide' }, [{ op: 'open' }, { op: 'cancel' }, { op: 'result' }, { op: 'value' }]); ok('powerrule divide', P.powerrule.res(r.s) === 4 && r.text.includes('= 625') && (r.html.match(/prc"/g) || []).length === 6);
+r = run('powerrule', { base: 2, a: 2, b: 5, kind: 'divide' }, [{ op: 'rule' }, { op: 'value' }]); ok('powerrule negative', P.powerrule.res(r.s) === -3 && r.text.includes('2 − 5 = −3') && P.powerrule.value(r.s) === '1/8');
+refuses('powerrule cancel when multiplying', () => run('powerrule', { base: 2, a: 1, b: 1 }, [{ op: 'open' }, { op: 'cancel' }]));
+refuses('powerrule letter value', () => run('powerrule', { base: 'x', a: 1, b: 1 }, [{ op: 'value' }]));
+// powerladder: zero and negative exponents
+r = run('powerladder', { base: 3, top: 3, bottom: -2 }); ok('powerladder values', P.powerladder.val(r.s, 0) === '1' && P.powerladder.val(r.s, -2) === '1/9' && P.powerladder.val(r.s, 3) === '27');
+r = run('powerladder', { base: 10, top: 2, bottom: -3, shown: 2 }, [{ op: 'down', n: 2 }]); ok('powerladder shown', r.s.shown === 4 && P.powerladder.val(r.s, -3) === '1/1000');
+refuses('powerladder too far', () => run('powerladder', { base: 10, top: 3, bottom: -5 }));
+// powers: a negative base gets brackets
+r = run('powers', { base: -3, exp: 3, open: true, value: true }); has('powers negative base', r, '(−3) × (−3) × (−3) = −27');

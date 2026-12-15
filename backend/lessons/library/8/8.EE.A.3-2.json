@@ -1,0 +1,393 @@
+{
+ "id": "g8-eea3-2",
+ "tag": "EXPONENTS · COMPARE BIG NUMBERS",
+ "title": "Powers of 10 first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.A.3-2",
+  "name": "Compare quantities as multiples of powers of 10",
+  "slip": "Compares only the first factor"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How many times?",
+  "problem": "About how many times as large is 8 × 10⁹ as 2 × 10⁶? Which is larger: 3 × 10⁸ or 9 × 10⁷?",
+  "kid_answer": "",
+  "answer": "4,000 times; 3 × 10⁸",
+  "open": true
+ },
+ "facts": [
+  "3 × 100000000 = 300000000",
+  "9 × 10000000 = 90000000",
+  "8 ÷ 2 = 4",
+  "4 × 1000 = 4000",
+  "6 ÷ 2 = 3",
+  "3 × 1000 = 3000",
+  "9 − 6 = 3",
+  "8 − 5 = 3",
+  "10 × 10 × 10 = 1000"
+ ],
+ "trick": "Compare the powers of 10 first: a bigger power wins. To find how many times as large, divide the first numbers, then subtract the exponents.",
+ "end": "Powers of 10 first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two numbers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "q",
+         "piece": "comparesign",
+         "at": "full",
+         "left": "3 × 10⁸",
+         "right": "9 × 10⁷"
+        }
+       ]
+      },
+      "Two big numbers."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "9 is bigger than 3. So is 9 times 10 to the 7th the bigger one?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bigger?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Compare the powers of 10 first.",
+      "reply": {
+       "yes": [
+        "Lots of kids compare only the first numbers.",
+        "10 to the 8th is 10 times as big as 10 to the 7th. That matters more."
+       ],
+       "no": "Right! Let's write them out."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Write them out: 300 million and 90 million.",
+       "do": [
+        {
+         "op": "set",
+         "id": "q",
+         "left": "300,000,000",
+         "right": "90,000,000",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "300 million is bigger.",
+       "do": [
+        {
+         "op": "sign",
+         "id": "q",
+         "to": ">",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now, how many times as large is 6 times 10 to the 8th?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "q"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "(6 × 10⁸) ÷ (2 × 10⁵)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Compare it to 2 times 10 to the 5th.",
+      {
+       "t": "Divide the numbers: 6 ÷ 2 is 3.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "6 ÷ 2 = 3",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then 10 to the 8th over 10 to the 5th is 10 cubed, 1,000. So 3,000 times.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "10⁸ ÷ 10⁵ = 10³ = 1,000",
+         "when": 0.3
+        },
+        {
+         "op": "line",
+         "id": "w",
+         "text": "3 × 1,000 = 3,000 times",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "(8 × 10⁹) ÷ (2 × 10⁶)",
+        "8 ÷ 2 = 4",
+        "10⁹ ÷ 10⁶ = 10³ = 1,000"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! About how many times as large is the first number?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Times as large",
+      "right": 4000,
+      "proof": "4 × 1000 = 4000",
+      "tiles": [
+       4000,
+       4,
+       400
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "4 × 1,000 = 4,000 times"
+       }
+      ],
+      "hint": "Multiply 4 by 1,000.",
+      "not_yet": "Not quite yet. 4 is only 8 ÷ 2. The powers of 10 add 1,000 more: 4 × 1,000 = 4,000.",
+      "after": "4,000 times!",
+      "commas": true
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Compare the powers of 10 first: a bigger power wins. To find how many times as large, divide the first numbers, then subtract the exponents!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "3 × 10⁸",
+       "right": "9 × 10⁷"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is larger?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Larger",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3 × 10⁸",
+        "hear": "3 times 10 to the 8th"
+       },
+       {
+        "id": "no",
+        "t": "9 × 10⁷",
+        "hear": "9 times 10 to the 7th"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which power of 10 is bigger?",
+      "not_yet": "Not quite yet. 9 × 10 to the 7th is 90 million. 3 × 10 to the 8th is 300 million.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "left": "300,000,000",
+        "right": "90,000,000"
+       },
+       {
+        "op": "sign",
+        "id": "f",
+        "to": ">"
+       }
+      ],
+      "after": [
+       {
+        "t": "Powers of 10 first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Powers of 10 first."
+    }
+   ]
+  }
+ ]
+}

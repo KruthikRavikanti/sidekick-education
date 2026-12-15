@@ -685,7 +685,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 684,5.MD.C.3-1,5,Math,Measurement & Data,What volume is,Know a unit cube has one cubic unit of volume,done,5/5.MD.C.3-1.json,pass,pass,2026-12-15 10:15,"g26: conversions, fraction line plots, volume; checked frame by frame"
 685,5.MD.C.3-2,5,Math,Measurement & Data,What volume is,Know volume is the number of unit cubes that fill a solid,done,5/5.MD.C.3-2.json,pass,pass,2026-12-15 10:16,"g26: conversions, fraction line plots, volume; checked frame by frame"
 686,5.MD.C.4-1,5,Math,Measurement & Data,Measure volume by counting cubes,Count unit cubes to find volume,done,5/5.MD.C.4-1.json,pass,pass,2026-12-15 10:16,"g26: conversions, fraction line plots, volume; checked frame by frame"
-687,5.MD.C.4-2,5,Math,Measurement & Data,Measure volume by counting cubes,"Use cubic cm, in, ft",done,5/5.MD.C.4-2.json,pass,pass,2026-12-15 10:16,"g26: conversions, fraction line plots, volume; checked frame by frame"
+687,5.MD.C.4-2,5,Math,Measurement & Data,Measure volume by counting cubes,"Use cubic cm, in, ft",done,5/5.MD.C.4-2.json,pass,pass,2026-12-15 16:50,"g26: conversions, fraction line plots, volume; checked frame by frame"
 688,5.MD.C.5-1,5,Math,Measurement & Data,Volume formulas,Pack a prism and show V = l x w x h,done,5/5.MD.C.5-1.json,pass,pass,2026-12-15 10:17,"g26: conversions, fraction line plots, volume; checked frame by frame"
 689,5.MD.C.5-2,5,Math,Measurement & Data,Volume formulas,Apply V = l x w x h and V = B x h,done,5/5.MD.C.5-2.json,pass,pass,2026-12-15 10:17,"g26: conversions, fraction line plots, volume; checked frame by frame"
 690,5.MD.C.5-3,5,Math,Measurement & Data,Volume formulas,Find volume of figures made of two prisms,done,5/5.MD.C.5-3.json,pass,pass,2026-12-15 10:24,"g27: two-box volume (new twobox piece), place value tenfold, powers of ten; checked frame by frame"
@@ -693,7 +693,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 692,5.NBT.A.1-2,5,Math,Number & Operations in Base Ten,Place value: 10 times and 1/10,Know a digit is 1/10 of the place to its left,done,5/5.NBT.A.1-2.json,pass,pass,2026-12-15 10:20,"g27: two-box volume (new twobox piece), place value tenfold, powers of ten; checked frame by frame"
 693,5.NBT.A.2-1,5,Math,Number & Operations in Base Ten,Powers of 10,Explain zeros in products when multiplying by powers of 10,done,5/5.NBT.A.2-1.json,pass,pass,2026-12-15 10:29,"g27: two-box volume (new twobox piece), place value tenfold, powers of ten; checked frame by frame"
 694,5.NBT.A.2-2,5,Math,Number & Operations in Base Ten,Powers of 10,Explain how the decimal point moves when multiplying or dividing by powers of 10,done,5/5.NBT.A.2-2.json,pass,pass,2026-12-15 10:26,"g27: two-box volume (new twobox piece), place value tenfold, powers of ten; checked frame by frame"
-695,5.NBT.A.2-3,5,Math,Number & Operations in Base Ten,Powers of 10,Use whole-number exponents for powers of 10,done,5/5.NBT.A.2-3.json,pass,pass,2026-12-15 10:33,"g28: exponents, decimal forms, comparing and rounding decimals; checked frame by frame"
+695,5.NBT.A.2-3,5,Math,Number & Operations in Base Ten,Powers of 10,Use whole-number exponents for powers of 10,done,5/5.NBT.A.2-3.json,pass,pass,2026-12-15 16:49,"g28: exponents, decimal forms, comparing and rounding decimals; checked frame by frame"
 696,5.NBT.A.3-1,5,Math,Number & Operations in Base Ten,"Read, write, compare decimals to thousandths","Read and write decimals in standard, word, and expanded form",done,5/5.NBT.A.3-1.json,pass,pass,2026-12-15 10:31,"g28: exponents, decimal forms, comparing and rounding decimals; checked frame by frame"
 697,5.NBT.A.3-2,5,Math,Number & Operations in Base Ten,"Read, write, compare decimals to thousandths",Compare decimals to thousandths,done,5/5.NBT.A.3-2.json,pass,pass,2026-12-15 10:33,"g28: exponents, decimal forms, comparing and rounding decimals; checked frame by frame"
 698,5.NBT.A.4-1,5,Math,Number & Operations in Base Ten,Round decimals,Round decimals to any place,done,5/5.NBT.A.4-1.json,pass,pass,2026-12-15 10:32,"g28: exponents, decimal forms, comparing and rounding decimals; checked frame by frame"
@@ -799,7 +799,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 798,6.EE.A.2-1,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables",Write expressions from words ('5 less than y' = y - 5),done,6/6.EE.A.2-1.json,pass,pass,2026-12-15 12:11,new wordmath piece: lines cross for less than
 799,6.EE.A.2-2,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables","Name parts of an expression: term, factor, coefficient",done,6/6.EE.A.2-2.json,pass,pass,2026-12-15 12:10,"exprparts: term, variable, coefficient, constant"
 800,6.EE.A.2-3,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables",Evaluate expressions and formulas for given values,done,6/6.EE.A.2-3.json,pass,pass,2026-12-15 12:10,"formula: 3x = 3 × x, then A = s squared"
-801,6.EE.A.2-4,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables","Use order of operations, including exponents",done,6/6.EE.A.2-4.json,pass,pass,2026-12-15 12:11,"simplify after swapping in, square only the x"
+801,6.EE.A.2-4,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables","Use order of operations, including exponents",done,6/6.EE.A.2-4.json,pass,pass,2026-12-15 16:49,"simplify after swapping in, square only the x"
 802,6.EE.A.3-1,6,Math,Expressions & Equations,Equivalent expressions with properties,Apply the distributive property (3(2 + x) = 6 + 3x),done,6/6.EE.A.3-1.json,pass,pass,2026-12-15 12:16,"distribute arcs to every term, check with x = 1"
 803,6.EE.A.3-2,6,Math,Expressions & Equations,Equivalent expressions with properties,Combine like terms (y + y + y = 3y),done,6/6.EE.A.3-2.json,pass,pass,2026-12-15 12:17,"liketerms: y + y + y, then 4a + 3 + 2a"
 804,6.EE.A.4-1,6,Math,Expressions & Equations,Tell when expressions are equivalent,Test expressions with values to see if they are equivalent,done,6/6.EE.A.4-1.json,pass,pass,2026-12-15 12:17,table tests at two values; one miss means not equivalent
@@ -1049,15 +1049,15 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1048,W.7.8-1,7,Reading/ELA,Writing,Credible sources and citations,Use search terms effectively and assess credibility and accuracy,done,7/W.7.8-1.json,pass,pass,2026-12-15 16:31,Grade 7 writing
 1049,W.7.8-2,7,Reading/ELA,Writing,Credible sources and citations,Quote or paraphrase while avoiding plagiarism and following a citation format,done,7/W.7.8-2.json,pass,pass,2026-12-15 16:30,Grade 7 writing
 1050,W.7.9-1,7,Reading/ELA,Writing,Use evidence from texts,Draw evidence from texts to support analysis,done,7/W.7.9-1.json,pass,pass,2026-12-15 16:32,Grade 7 writing
-1051,8.EE.A.1-1,8,Math,Expressions & Equations,Integer exponent properties,Apply product and quotient rules,todo,8/8.EE.A.1-1.json,,,,
-1052,8.EE.A.1-2,8,Math,Expressions & Equations,Integer exponent properties,Use zero and negative exponents,todo,8/8.EE.A.1-2.json,,,,
-1053,8.EE.A.2-1,8,Math,Expressions & Equations,Square and cube roots,Solve x^2 = p and x^3 = p,todo,8/8.EE.A.2-1.json,,,,
-1054,8.EE.A.2-2,8,Math,Expressions & Equations,Square and cube roots,Know perfect squares and cubes,todo,8/8.EE.A.2-2.json,,,,
-1055,8.EE.A.3-1,8,Math,Expressions & Equations,Scientific notation estimates,Write very large and small numbers in scientific notation,todo,8/8.EE.A.3-1.json,,,,
-1056,8.EE.A.3-2,8,Math,Expressions & Equations,Scientific notation estimates,Compare quantities as multiples of powers of 10,todo,8/8.EE.A.3-2.json,,,,
-1057,8.EE.A.4-1,8,Math,Expressions & Equations,Operations in scientific notation,Multiply and divide in scientific notation,todo,8/8.EE.A.4-1.json,,,,
-1058,8.EE.A.4-2,8,Math,Expressions & Equations,Operations in scientific notation,Add and subtract in scientific notation,todo,8/8.EE.A.4-2.json,,,,
-1059,8.EE.A.4-3,8,Math,Expressions & Equations,Operations in scientific notation,Read calculator scientific notation (E notation),todo,8/8.EE.A.4-3.json,,,,
+1051,8.EE.A.1-1,8,Math,Expressions & Equations,Integer exponent properties,Apply product and quotient rules,done,8/8.EE.A.1-1.json,pass,pass,2026-12-15 16:46,Grade 8 exponents
+1052,8.EE.A.1-2,8,Math,Expressions & Equations,Integer exponent properties,Use zero and negative exponents,done,8/8.EE.A.1-2.json,pass,pass,2026-12-15 16:46,Grade 8 exponents
+1053,8.EE.A.2-1,8,Math,Expressions & Equations,Square and cube roots,Solve x^2 = p and x^3 = p,done,8/8.EE.A.2-1.json,pass,pass,2026-12-15 16:46,Grade 8 exponents
+1054,8.EE.A.2-2,8,Math,Expressions & Equations,Square and cube roots,Know perfect squares and cubes,done,8/8.EE.A.2-2.json,pass,pass,2026-12-15 16:47,Grade 8 exponents
+1055,8.EE.A.3-1,8,Math,Expressions & Equations,Scientific notation estimates,Write very large and small numbers in scientific notation,done,8/8.EE.A.3-1.json,pass,pass,2026-12-15 16:47,Grade 8 exponents
+1056,8.EE.A.3-2,8,Math,Expressions & Equations,Scientific notation estimates,Compare quantities as multiples of powers of 10,done,8/8.EE.A.3-2.json,pass,pass,2026-12-15 16:47,Grade 8 exponents
+1057,8.EE.A.4-1,8,Math,Expressions & Equations,Operations in scientific notation,Multiply and divide in scientific notation,done,8/8.EE.A.4-1.json,pass,pass,2026-12-15 16:48,Grade 8 exponents
+1058,8.EE.A.4-2,8,Math,Expressions & Equations,Operations in scientific notation,Add and subtract in scientific notation,done,8/8.EE.A.4-2.json,pass,pass,2026-12-15 16:48,Grade 8 exponents
+1059,8.EE.A.4-3,8,Math,Expressions & Equations,Operations in scientific notation,Read calculator scientific notation (E notation),done,8/8.EE.A.4-3.json,pass,pass,2026-12-15 16:48,Grade 8 exponents
 1060,8.EE.B.5-1,8,Math,Expressions & Equations,Graph proportional relationships; slope,Graph proportional relationships and read the unit rate as slope,todo,8/8.EE.B.5-1.json,,,,
 1061,8.EE.B.5-2,8,Math,Expressions & Equations,Graph proportional relationships; slope,Compare proportional relationships given in different forms,todo,8/8.EE.B.5-2.json,,,,
 1062,8.EE.B.6-1,8,Math,Expressions & Equations,Why slope is constant; y = mx + b,Use similar triangles to show slope is constant,todo,8/8.EE.B.6-1.json,,,,

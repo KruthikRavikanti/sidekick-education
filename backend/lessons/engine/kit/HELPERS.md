@@ -83,6 +83,10 @@ Made by `python -m backend.lessons kit` from `kit/helpers.js`. Do not edit by ha
 - `SUPS`
 - `sup(n)`
 
+**Turns runs of raised characters (², ⁻³) in drawn text into a real raised number, so a raised minus sign draws in the board's own font.**
+
+- `SUPIFY(h)`
+
 **A base with a raised power, as SVG text.**
 
 - `POW(x, y, base, exp, cls)`
