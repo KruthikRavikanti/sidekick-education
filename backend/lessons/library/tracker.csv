@@ -1058,11 +1058,11 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1057,8.EE.A.4-1,8,Math,Expressions & Equations,Operations in scientific notation,Multiply and divide in scientific notation,done,8/8.EE.A.4-1.json,pass,pass,2026-12-15 16:48,Grade 8 exponents
 1058,8.EE.A.4-2,8,Math,Expressions & Equations,Operations in scientific notation,Add and subtract in scientific notation,done,8/8.EE.A.4-2.json,pass,pass,2026-12-15 16:48,Grade 8 exponents
 1059,8.EE.A.4-3,8,Math,Expressions & Equations,Operations in scientific notation,Read calculator scientific notation (E notation),done,8/8.EE.A.4-3.json,pass,pass,2026-12-15 16:48,Grade 8 exponents
-1060,8.EE.B.5-1,8,Math,Expressions & Equations,Graph proportional relationships; slope,Graph proportional relationships and read the unit rate as slope,todo,8/8.EE.B.5-1.json,,,,
-1061,8.EE.B.5-2,8,Math,Expressions & Equations,Graph proportional relationships; slope,Compare proportional relationships given in different forms,todo,8/8.EE.B.5-2.json,,,,
-1062,8.EE.B.6-1,8,Math,Expressions & Equations,Why slope is constant; y = mx + b,Use similar triangles to show slope is constant,todo,8/8.EE.B.6-1.json,,,,
-1063,8.EE.B.6-2,8,Math,Expressions & Equations,Why slope is constant; y = mx + b,Derive y = mx for lines through the origin,todo,8/8.EE.B.6-2.json,,,,
-1064,8.EE.B.6-3,8,Math,Expressions & Equations,Why slope is constant; y = mx + b,Derive y = mx + b for lines with intercept b,todo,8/8.EE.B.6-3.json,,,,
+1060,8.EE.B.5-1,8,Math,Expressions & Equations,Graph proportional relationships; slope,Graph proportional relationships and read the unit rate as slope,done,8/8.EE.B.5-1.json,pass,pass,2026-12-15 16:54,Grade 8 slope
+1061,8.EE.B.5-2,8,Math,Expressions & Equations,Graph proportional relationships; slope,Compare proportional relationships given in different forms,done,8/8.EE.B.5-2.json,pass,pass,2026-12-15 16:52,Grade 8 slope
+1062,8.EE.B.6-1,8,Math,Expressions & Equations,Why slope is constant; y = mx + b,Use similar triangles to show slope is constant,done,8/8.EE.B.6-1.json,pass,pass,2026-12-15 16:54,Grade 8 slope
+1063,8.EE.B.6-2,8,Math,Expressions & Equations,Why slope is constant; y = mx + b,Derive y = mx for lines through the origin,done,8/8.EE.B.6-2.json,pass,pass,2026-12-15 16:55,Grade 8 slope
+1064,8.EE.B.6-3,8,Math,Expressions & Equations,Why slope is constant; y = mx + b,Derive y = mx + b for lines with intercept b,done,8/8.EE.B.6-3.json,pass,pass,2026-12-15 16:55,Grade 8 slope
 1065,8.EE.C.7-1,8,Math,Expressions & Equations,Solve linear equations in one variable,"Know equations can have one, infinitely many, or no solutions",todo,8/8.EE.C.7-1.json,,,,
 1066,8.EE.C.7-2,8,Math,Expressions & Equations,Solve linear equations in one variable,Solve equations with variables on both sides,todo,8/8.EE.C.7-2.json,,,,
 1067,8.EE.C.7-3,8,Math,Expressions & Equations,Solve linear equations in one variable,Solve equations needing distribution and combining like terms,todo,8/8.EE.C.7-3.json,,,,

@@ -1,0 +1,478 @@
+{
+ "id": "g8-eeb6-1",
+ "tag": "LINES · SAME SLOPE EVERYWHERE",
+ "title": "Bigger triangle, same slope",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.B.6-1",
+  "name": "Use similar triangles to show slope is constant",
+  "slip": "Thinks slope changes along a line"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Slope triangles",
+  "problem": "The slope between (1, 2) and (3, 6) is 2. What is the slope between (3, 6) and (7, 14) on the same line? Does the slope of a straight line change as you move along it?",
+  "kid_answer": "",
+  "answer": "2; no",
+  "open": true
+ },
+ "facts": [
+  "4 ÷ 2 = 2",
+  "8 ÷ 4 = 2",
+  "2 ÷ 1 = 2",
+  "6 − 2 = 4",
+  "3 − 1 = 2",
+  "14 − 6 = 8",
+  "7 − 3 = 4",
+  "10 − 8 = 2",
+  "5 − 4 = 1"
+ ],
+ "trick": "Any two points on a straight line make a slope triangle. The triangles have the same shape, just bigger or smaller, so rise over run is always the same.",
+ "end": "Bigger triangle, same slope!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 8,
+         "ymin": 0,
+         "ymax": 14,
+         "ystep": 2,
+         "big": true
+        },
+        {
+         "op": "line",
+         "id": "g",
+         "through": [
+          [
+           0,
+           0
+          ],
+          [
+           7,
+           14
+          ]
+         ]
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 1,
+         "y": 2,
+         "label": "(1, 2)"
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 3,
+         "y": 6,
+         "label": "(3, 6)"
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 7,
+         "y": 14,
+         "label": "(7, 14)"
+        }
+       ]
+      },
+      "A straight line with three points."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the line steeper from (3, 6) to (7, 14), because that triangle is bigger?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Steeper?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It's one straight line.",
+      "reply": {
+       "yes": [
+        "Lots of kids think a bigger triangle means more slope.",
+        "A straight line is equally steep everywhere. The triangle grows, but its shape stays the same."
+       ],
+       "no": "Right! Let's check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "From (1, 2) to (3, 6): run 2, rise 4. Slope 4 ÷ 2 is 2.",
+       "do": [
+        {
+         "op": "rise",
+         "id": "g",
+         "from": [
+          1,
+          2
+         ],
+         "to": [
+          3,
+          6
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "From (4, 8) one step right to (5, 10): run 1, rise 2. Still 2.",
+       "do": [
+        {
+         "op": "rise",
+         "id": "g",
+         "from": [
+          4,
+          8
+         ],
+         "to": [
+          5,
+          10
+         ],
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "The triangles have the same shape. Only their size changes."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 8,
+       "ymin": 0,
+       "ymax": 14,
+       "ystep": 2,
+       "big": true
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "through": [
+        [
+         0,
+         0
+        ],
+        [
+         7,
+         14
+        ]
+       ]
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 3,
+       "y": 6,
+       "label": "(3, 6)"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 7,
+       "y": 14,
+       "label": "(7, 14)"
+      },
+      {
+       "op": "rise",
+       "id": "y",
+       "from": [
+        3,
+        6
+       ],
+       "to": [
+        7,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! From (3, 6) to (7, 14): run 4, rise 8. What is the slope?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Slope",
+      "right": 2,
+      "proof": "8 ÷ 4 = 2",
+      "tiles": [
+       2,
+       8,
+       4
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "rise",
+        "id": "y",
+        "from": [
+         1,
+         2
+        ],
+        "to": [
+         3,
+         6
+        ],
+        "color": "sun"
+       }
+      ],
+      "hint": "Rise over run: 8 over 4.",
+      "not_yet": "Not quite yet. 8 is the rise only. 8 ÷ 4 = 2, the same as before.",
+      "after": "2! The same slope."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Any two points on a straight line make a slope triangle. The triangles have the same shape, just bigger or smaller, so rise over run is always the same!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 8,
+       "ymin": 0,
+       "ymax": 14,
+       "ystep": 2,
+       "big": true
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "through": [
+        [
+         0,
+         0
+        ],
+        [
+         7,
+         14
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does the slope change along the line?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Does it change?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it stays 2",
+        "hear": "no, it stays 2"
+       },
+       {
+        "id": "no",
+        "t": "yes, it grows",
+        "hear": "yes, it grows"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it one straight line?",
+      "not_yet": "Not quite yet. The triangles grow, but rise over run stays 2 all along the line.",
+      "then": [
+       {
+        "op": "rise",
+        "id": "f",
+        "from": [
+         1,
+         2
+        ],
+        "to": [
+         3,
+         6
+        ]
+       },
+       {
+        "op": "rise",
+        "id": "f",
+        "from": [
+         3,
+         6
+        ],
+        "to": [
+         7,
+         14
+        ],
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Bigger triangle, same slope!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Bigger triangle, same slope."
+    }
+   ]
+  }
+ ]
+}

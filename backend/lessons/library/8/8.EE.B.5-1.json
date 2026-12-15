@@ -1,0 +1,441 @@
+{
+ "id": "g8-eeb5-1",
+ "tag": "LINES · SLOPE AND UNIT RATE",
+ "title": "Slope is the unit rate",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.B.5-1",
+  "name": "Graph proportional relationships and read the unit rate as slope",
+  "slip": "Uses the y-value at x = 0"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A proportional line",
+  "problem": "A line goes through (0, 0) and (4, 10). What is its slope, and what is the unit rate? A proportional graph passes through (3, 12). What is its slope?",
+  "kid_answer": "",
+  "answer": "2.5, and the unit rate is 2.5 per 1; 4",
+  "open": true
+ },
+ "facts": [
+  "10 ÷ 4 = 2.5",
+  "12 ÷ 3 = 4",
+  "2.5 × 4 = 10",
+  "4 × 3 = 12"
+ ],
+ "trick": "For a line through (0, 0), slope is rise over run. It is also the unit rate: how much y grows when x grows by 1.",
+ "end": "Slope is the unit rate!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 6,
+         "ymin": 0,
+         "ymax": 12,
+         "ystep": 2,
+         "big": true
+        },
+        {
+         "op": "line",
+         "id": "g",
+         "through": [
+          [
+           0,
+           0
+          ],
+          [
+           4.8,
+           12
+          ]
+         ]
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 4,
+         "y": 10,
+         "label": "(4, 10)"
+        }
+       ]
+      },
+      "A line through (0, 0) and (4, 10)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the slope 0, because the line starts at y equals 0?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Slope 0?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Slope is how steep the line is.",
+      "reply": {
+       "yes": [
+        "Lots of kids read the y value at the start.",
+        "Starting at 0 tells where the line starts, not how steep it is."
+       ],
+       "no": "Right! Let's measure it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "From (0, 0) to (4, 10): run 4, rise 10.",
+       "do": [
+        {
+         "op": "rise",
+         "id": "g",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          4,
+          10
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      "Slope is rise over run: 10 ÷ 4 is 2.5.",
+      {
+       "t": "At x = 1, y is 2.5. That's the unit rate: 2.5 for every 1.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "x": 1,
+         "y": 2.5,
+         "label": "(1, 2.5)",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 14,
+       "ystep": 2,
+       "big": true
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "through": [
+        [
+         0,
+         0
+        ],
+        [
+         3.5,
+         14
+        ]
+       ]
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 3,
+       "y": 12,
+       "label": "(3, 12)"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This proportional line passes through (3, 12). What is its slope?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Slope",
+      "right": 4,
+      "proof": "12 ÷ 3 = 4",
+      "tiles": [
+       4,
+       12,
+       3
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "rise",
+        "id": "y",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         3,
+         12
+        ]
+       },
+       {
+        "op": "point",
+        "id": "y",
+        "x": 1,
+        "y": 4,
+        "label": "(1, 4)"
+       }
+      ],
+      "hint": "Rise over run: rise 12, run 3.",
+      "not_yet": "Not quite yet. 12 is the rise only. Divide by the run: 12 ÷ 3 = 4.",
+      "after": "4! It goes up 4 for every 1."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "For a line through (0, 0), slope is rise over run. It is also the unit rate: how much y grows when x grows by 1!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 12,
+       "ystep": 2,
+       "big": true
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "through": [
+        [
+         0,
+         0
+        ],
+        [
+         4.8,
+         12
+        ]
+       ]
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 4,
+       "y": 10,
+       "label": "(4, 10)"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the slope, and the unit rate?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Slope",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2.5",
+        "hear": "2.5"
+       },
+       {
+        "id": "no",
+        "t": "0",
+        "hear": "0"
+       }
+      ],
+      "right": "ok",
+      "hint": "Divide the rise by the run.",
+      "not_yet": "Not quite yet. 0 is only where it starts. Rise 10 over run 4 is 2.5.",
+      "then": [
+       {
+        "op": "rise",
+        "id": "f",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         4,
+         10
+        ]
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 1,
+        "y": 2.5,
+        "label": "(1, 2.5)"
+       }
+      ],
+      "after": [
+       {
+        "t": "Slope is the unit rate!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Slope is the unit rate."
+    }
+   ]
+  }
+ ]
+}

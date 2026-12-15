@@ -1,0 +1,387 @@
+{
+ "id": "g8-eeb5-2",
+ "tag": "LINES · COMPARE RATES",
+ "title": "Same unit first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.B.5-2",
+  "name": "Compare proportional relationships given in different forms",
+  "slip": "Compares numbers without units"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Which car is faster?",
+  "problem": "Car A's graph is y = 55x (miles per hour). Car B goes 120 miles in 2 hours. Which is faster? Plan A costs $3 per pound. Plan B's table shows 4 pounds for $10. Which is cheaper per pound?",
+  "kid_answer": "",
+  "answer": "Car B (60 miles per hour); Plan B ($2.50 per pound)",
+  "open": true
+ },
+ "facts": [
+  "120 ÷ 2 = 60",
+  "10 ÷ 4 = 2.5",
+  "60 − 55 = 5",
+  "3 − 2.5 = 0.5"
+ ],
+ "trick": "To compare rates, put them in the same unit: how much for 1 hour, or 1 pound. In y = mx, the rate is m, the number in front of x.",
+ "end": "Same unit first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two cars.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Car A: y = 55x",
+          "Car B: 120 miles in 2 hours"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two cars, written two ways."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you compare 120 and 55 just as they are?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "As they are?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "One is for 1 hour, one is for 2 hours.",
+      "reply": {
+       "yes": [
+        "Lots of kids compare the numbers as they are.",
+        "55 is miles in 1 hour, but 120 is miles in 2 hours. Make both per hour."
+       ],
+       "no": "Right! Same unit first."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Car A: y = 55x. The rate is the number in front of x: 55 miles per hour.",
+       "do": []
+      },
+      {
+       "t": "Car B goes 120 miles in 2 hours. How far in 1 hour?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "doubleline",
+         "at": "full",
+         "top": {
+          "label": "miles",
+          "values": [
+           0,
+           "?",
+           120
+          ]
+         },
+         "bottom": {
+          "label": "hours",
+          "values": [
+           0,
+           1,
+           2
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "t": "120 ÷ 2 is 60 miles per hour.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "t1",
+         "value": 60,
+         "when": 0.5
+        }
+       ]
+      },
+      "60 is more than 55, so Car B is faster."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "dollars",
+        "values": [
+         0,
+         "?",
+         10
+        ]
+       },
+       "bottom": {
+        "label": "pounds",
+        "values": [
+         0,
+         1,
+         4
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Plan B is 4 pounds for 10 dollars. What is the price for 1 pound?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Dollars per pound",
+      "right": 2.5,
+      "proof": "10 ÷ 4 = 2.5",
+      "tiles": [
+       2.5,
+       4,
+       40
+      ],
+      "slip": 40,
+      "then": [
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "t1",
+        "value": 2.5
+       }
+      ],
+      "hint": "Divide the dollars by the pounds.",
+      "not_yet": "Not quite yet. That multiplies. For 1 pound, divide: 10 ÷ 4 = 2.5.",
+      "after": "$2.50 a pound. Plan A is $3, so Plan B is cheaper!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To compare rates, put them in the same unit: how much for 1 hour, or 1 pound. In y = mx, the rate is m, the number in front of x!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "miles",
+        "values": [
+         0,
+         "?",
+         120
+        ]
+       },
+       "bottom": {
+        "label": "hours",
+        "values": [
+         0,
+         1,
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which car is faster?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Faster",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Car B, 60 per hour",
+        "hear": "Car B, 60 per hour"
+       },
+       {
+        "id": "no",
+        "t": "Car A, 55 per hour",
+        "hear": "Car A, 55 per hour"
+       }
+      ],
+      "right": "ok",
+      "hint": "How far does Car B go in 1 hour?",
+      "not_yet": "Not quite yet. Car B goes 120 ÷ 2 = 60 miles each hour. That beats 55.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "t1",
+        "value": 60
+       }
+      ],
+      "after": [
+       {
+        "t": "Same unit first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same unit first."
+    }
+   ]
+  }
+ ]
+}

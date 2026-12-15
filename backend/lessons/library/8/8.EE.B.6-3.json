@@ -1,0 +1,429 @@
+{
+ "id": "g8-eeb6-3",
+ "tag": "LINES · Y = MX + B",
+ "title": "m is the slope, b is the start",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.B.6-3",
+  "name": "Derive y = mx + b for lines with intercept b",
+  "slip": "Thinks b is the slope"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Slope and start",
+  "problem": "A line has slope 2 and crosses the y-axis at 5. Write its equation. In y = 4x − 3, which number is the slope?",
+  "kid_answer": "",
+  "answer": "y = 2x + 5; 4",
+  "open": true
+ },
+ "facts": [
+  "5 + 2 = 7",
+  "7 + 2 = 9",
+  "9 + 2 = 11",
+  "11 + 2 = 13",
+  "2 × 1 + 5 = 7",
+  "2 × 2 + 5 = 9"
+ ],
+ "trick": "In y = mx + b, m is the slope, the number in front of x. b is where the line crosses the y-axis, the number on its own.",
+ "end": "m is the slope, b is the start!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 8,
+         "ymin": 0,
+         "ymax": 16,
+         "ystep": 2,
+         "big": true
+        },
+        {
+         "op": "line",
+         "id": "g",
+         "through": [
+          [
+           0,
+           5
+          ],
+          [
+           5.5,
+           16
+          ]
+         ]
+        }
+       ]
+      },
+      "A line with slope 2 that crosses the y-axis at 5."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In y = 4x minus 3, is the slope negative 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Slope −3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which number is in front of x?",
+      "reply": {
+       "yes": [
+        "Lots of kids pick the number on its own.",
+        "The number on its own is where the line crosses. The slope is the number in front of x."
+       ],
+       "no": "Right! Let's see each part."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "It crosses the y-axis at 5. That's b.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "x": 0,
+         "y": 5,
+         "label": "b = 5",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Each step right, it rises 2. That's m, the slope.",
+       "do": [
+        {
+         "op": "rise",
+         "id": "g",
+         "from": [
+          2,
+          9
+         ],
+         "to": [
+          3,
+          11
+         ],
+         "when": 0.3
+        },
+        {
+         "op": "rise",
+         "id": "g",
+         "from": [
+          3,
+          11
+         ],
+         "to": [
+          4,
+          13
+         ],
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "So the equation is y = 2x + 5.",
+       "do": [
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "y = 2x + 5"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "y = 4x − 3"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In y = 4x minus 3, which number is the slope?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Slope",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4",
+        "hear": "4"
+       },
+       {
+        "id": "no",
+        "t": "−3",
+        "hear": "negative 3"
+       }
+      ],
+      "right": "ok",
+      "hint": "The slope is the number in front of x.",
+      "not_yet": "Not quite yet. Negative 3 is where the line crosses the y-axis. The slope is 4.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "slope 4, crosses at −3"
+       }
+      ],
+      "after": "4! It's in front of x."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In y = mx + b, m is the slope, the number in front of x. b is where the line crosses the y-axis, the number on its own!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 8,
+       "ymin": 0,
+       "ymax": 16,
+       "ystep": 2,
+       "big": true
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "through": [
+        [
+         0,
+         5
+        ],
+        [
+         5.5,
+         16
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the equation?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "y = 2x + 5",
+        "hear": "y = 2x + 5"
+       },
+       {
+        "id": "no",
+        "t": "y = 5x + 2",
+        "hear": "y = 5x + 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which number goes in front of x?",
+      "not_yet": "Not quite yet. That swaps them. The slope 2 goes in front of x, and 5 is where it crosses.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 0,
+        "y": 5,
+        "label": "b = 5"
+       },
+       {
+        "op": "rise",
+        "id": "f",
+        "from": [
+         2,
+         9
+        ],
+        "to": [
+         3,
+         11
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "m is the slope, b is the start!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "m is the slope, b is the start."
+    }
+   ]
+  }
+ ]
+}
