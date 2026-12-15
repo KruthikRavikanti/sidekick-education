@@ -1,0 +1,355 @@
+{
+ "id": "1-nbt-c-5-2",
+ "tag": "MATH · TEN LESS",
+ "title": "Ten less: take away a ten",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.NBT.C.5-2",
+  "name": "Find 10 less than a two-digit number",
+  "slip": "Changes the ones digit instead of the tens digit"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ten less",
+  "problem": "What is 10 less than 62?",
+  "kid_answer": "",
+  "answer": "52",
+  "open": true
+ },
+ "facts": [
+  "62 - 10 = 52",
+  "62 - 1 = 61",
+  "35 - 10 = 25",
+  "60 - 10 = 50"
+ ],
+ "trick": "Ten less? Take away one ten. The ones stay the same.",
+ "end": "52! 10 less than 62.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 62 in blocks.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "blocks",
+         "at": "full",
+         "tens": 6,
+         "ones": 2
+        }
+       ]
+      },
+      "What is 10 less than 62? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think is 10 less than 62?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "10 less than 62?",
+      "options": [
+       {
+        "id": "one",
+        "t": "61",
+        "hear": "61"
+       },
+       {
+        "id": "ten",
+        "t": "52",
+        "hear": "52"
+       }
+      ],
+      "right": "ten",
+      "hint": "Which digit counts the tens?",
+      "reply": {
+       "one": [
+        "61 is 1 less, and lots of kids change the ones digit.",
+        "But 10 less means one whole ten goes away."
+       ],
+       "ten": "Yes! Let's take a ten away."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "62 is 6 tens and 2 ones. Take away one ten rod.",
+       "do": [
+        {
+         "op": "take",
+         "id": "b",
+         "what": "tens",
+         "n": 1,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Now there are 5 tens.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "count.tens",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The 2 ones didn't move. So it's 52.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "count.tens",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "count.ones",
+         "style": "glow",
+         "when": 0.3
+        },
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "count.ones",
+         "style": "off",
+         "when": 0.95
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "h",
+       "piece": "hundredchart",
+       "at": "full",
+       "from": 21,
+       "to": 60,
+       "big": true
+      },
+      {
+       "op": "color",
+       "id": "h",
+       "n": 35,
+       "style": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 10 less than 35? Each row is ten. Tap it."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap 10 less than 35",
+      "on": "h",
+      "value": [
+       25
+      ],
+      "hint": "Go one row straight up from 35.",
+      "not_yet": "Not quite yet. 10 less is one row up, right above 35.",
+      "then": [
+       {
+        "op": "color",
+        "id": "h",
+        "n": 25,
+        "style": "lime"
+       }
+      ],
+      "after": "25! 3 tens became 2 tens."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ten less? Take away one ten. The ones stay the same!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "blocks",
+       "at": "full",
+       "tens": 6,
+       "ones": 2
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 10 less than 62?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "10 less than 62",
+      "right": 52,
+      "proof": "62 - 10 = 52",
+      "tiles": [
+       61,
+       52,
+       72
+      ],
+      "slip": 61,
+      "then": [
+       {
+        "op": "take",
+        "id": "b2",
+        "what": "tens",
+        "n": 1
+       }
+      ],
+      "hint": "Take one ten away: 6 tens becomes 5 tens.",
+      "not_yet": "Not quite yet. That's 1 less. Take away a whole ten.",
+      "after": [
+       {
+        "t": "52! 10 less than 62.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ten less changes the tens digit, one smaller."
+    }
+   ]
+  }
+ ]
+}

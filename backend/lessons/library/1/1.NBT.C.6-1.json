@@ -1,0 +1,344 @@
+{
+ "id": "1-nbt-c-6-1",
+ "tag": "MATH · SUBTRACT TENS",
+ "title": "7 tens take away 3 tens",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.NBT.C.6-1",
+  "name": "Subtract tens from tens (70 - 30)",
+  "slip": "Answers 4 instead of 40"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Subtract tens",
+  "problem": "70 - 30 = ?",
+  "kid_answer": "",
+  "answer": "40",
+  "open": true
+ },
+ "facts": [
+  "70 - 30 = 40",
+  "7 - 3 = 4",
+  "90 - 50 = 40",
+  "10 + 10 = 20",
+  "20 + 10 = 30",
+  "30 + 10 = 40"
+ ],
+ "trick": "Tens take away tens leaves tens. Keep the zero!",
+ "end": "40! 4 tens.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 70 in blocks: 7 tens.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "blocks",
+         "at": "full",
+         "tens": 7,
+         "ones": 0,
+         "chips": false
+        }
+       ]
+      },
+      "What's 70 take away 30? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think 70 minus 30 is?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "70 - 30 = ?",
+      "options": [
+       {
+        "id": "four",
+        "t": "4",
+        "hear": "4"
+       },
+       {
+        "id": "forty",
+        "t": "40",
+        "hear": "40"
+       }
+      ],
+      "right": "forty",
+      "hint": "Are these tens or ones?",
+      "reply": {
+       "four": [
+        "7 take away 3 is 4, so lots of kids say 4.",
+        "But these are tens! 4 tens is a lot more than 4."
+       ],
+       "forty": "Yes! Let's see the tens."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "70 is 7 tens.",
+      {
+       "t": "Take away 3 tens.",
+       "do": [
+        {
+         "op": "take",
+         "id": "b",
+         "what": "tens",
+         "n": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "4 tens are left. 10, 20, 30, 40.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "count.tens",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "4 tens is 40, not 4. Keep the zero!",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "count.tens",
+         "style": "off",
+         "when": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "blocks",
+       "at": "full",
+       "tens": 9,
+       "ones": 0,
+       "chips": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 90 minus 50. That's 9 tens take away 5 tens."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "90 - 50 = ?",
+      "right": 40,
+      "proof": "90 - 50 = 40",
+      "tiles": [
+       4,
+       40,
+       140
+      ],
+      "slip": 4,
+      "hint": "9 tens take away 5 tens leaves 4 tens.",
+      "not_yet": "Not quite yet. The answer is tens. How much is 4 tens?",
+      "then": [
+       {
+        "op": "take",
+        "id": "b2",
+        "what": "tens",
+        "n": 5
+       }
+      ],
+      "after": "40! 4 tens left."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Tens take away tens leaves tens. Keep the zero!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "blocks",
+       "at": "full",
+       "tens": 7,
+       "ones": 0,
+       "chips": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "70 minus 30. What is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "70 - 30 = ?",
+      "right": 40,
+      "proof": "70 - 30 = 40",
+      "tiles": [
+       4,
+       40,
+       100
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "take",
+        "id": "b3",
+        "what": "tens",
+        "n": 3
+       }
+      ],
+      "hint": "7 tens take away 3 tens is 4 tens.",
+      "not_yet": "Not quite yet. 4 tens is how much?",
+      "after": [
+       {
+        "t": "40! 4 tens.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "When you subtract tens, the answer is tens too."
+    }
+   ]
+  }
+ ]
+}

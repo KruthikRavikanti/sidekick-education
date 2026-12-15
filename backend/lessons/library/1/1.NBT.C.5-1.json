@@ -1,0 +1,337 @@
+{
+ "id": "1-nbt-c-5-1",
+ "tag": "MATH · TEN MORE",
+ "title": "Ten more: one row down",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.NBT.C.5-1",
+  "name": "Find 10 more than a two-digit number without counting",
+  "slip": "Adds 1 instead of 10"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ten more",
+  "problem": "What is 10 more than 47?",
+  "kid_answer": "",
+  "answer": "57",
+  "open": true
+ },
+ "facts": [
+  "47 + 10 = 57",
+  "47 + 1 = 48",
+  "83 + 10 = 93",
+  "40 + 10 = 50"
+ ],
+ "trick": "Ten more? The tens digit goes up by one. The ones stay the same.",
+ "end": "57! 10 more than 47.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 47 on a number chart.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "h",
+         "piece": "hundredchart",
+         "at": "full",
+         "from": 41,
+         "to": 80,
+         "big": true
+        },
+        {
+         "op": "color",
+         "id": "h",
+         "n": 47,
+         "style": "sun"
+        }
+       ]
+      },
+      "What is 10 more than 47? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think is 10 more than 47?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "10 more than 47?",
+      "options": [
+       {
+        "id": "one",
+        "t": "48",
+        "hear": "48"
+       },
+       {
+        "id": "ten",
+        "t": "57",
+        "hear": "57"
+       }
+      ],
+      "right": "ten",
+      "hint": "Is it 1 more, or 10 more?",
+      "reply": {
+       "one": [
+        "48 is just 1 more, and lots of kids add 1.",
+        "10 more is a much bigger step. Let's see it on the chart."
+       ],
+       "ten": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "On this chart, each row is ten numbers.",
+      {
+       "t": "So 10 more is one row straight down. 47, then 57.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "h",
+         "from": 47,
+         "by": 10,
+         "times": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      "Look at the digits. 4 tens became 5 tens. The 7 ones stayed 7.",
+      "No counting by ones. Just change the tens digit."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "h2",
+       "piece": "hundredchart",
+       "at": "full",
+       "from": 61,
+       "to": 100,
+       "big": true
+      },
+      {
+       "op": "color",
+       "id": "h2",
+       "n": 83,
+       "style": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 10 more than 83? Tap it."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap 10 more than 83",
+      "on": "h2",
+      "value": [
+       93
+      ],
+      "hint": "Go one row straight down from 83.",
+      "not_yet": "Not quite yet. 10 more is one row down, right under 83.",
+      "then": [
+       {
+        "op": "hop",
+        "id": "h2",
+        "from": 83,
+        "by": 10,
+        "times": 1
+       }
+      ],
+      "after": "93! 8 tens became 9 tens."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ten more? The tens digit goes up by one. The ones stay the same!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h2"
+      },
+      {
+       "op": "put",
+       "id": "h3",
+       "piece": "hundredchart",
+       "at": "full",
+       "from": 41,
+       "to": 80,
+       "big": true
+      },
+      {
+       "op": "color",
+       "id": "h3",
+       "n": 47,
+       "style": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 10 more than 47?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "10 more than 47",
+      "right": 57,
+      "proof": "47 + 10 = 57",
+      "tiles": [
+       48,
+       57,
+       147
+      ],
+      "slip": 48,
+      "then": [
+       {
+        "op": "hop",
+        "id": "h3",
+        "from": 47,
+        "by": 10,
+        "times": 1
+       }
+      ],
+      "hint": "Change the tens digit: 4 tens becomes 5 tens.",
+      "not_yet": "Not quite yet. That's 1 more. Go a whole ten more.",
+      "after": [
+       {
+        "t": "57! 10 more than 47.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ten more changes the tens digit. The ones stay put."
+    }
+   ]
+  }
+ ]
+}

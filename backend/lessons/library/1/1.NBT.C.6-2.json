@@ -1,0 +1,347 @@
+{
+ "id": "1-nbt-c-6-2",
+ "tag": "MATH · USE A SMALL FACT",
+ "title": "8 minus 5 helps with 80 minus 50",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.NBT.C.6-2",
+  "name": "Relate tens subtraction to single-digit facts",
+  "slip": "Doesn't see the small fact inside the tens fact"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Use a fact",
+  "problem": "8 - 5 = 3. So what is 80 - 50?",
+  "kid_answer": "",
+  "answer": "30",
+  "open": true
+ },
+ "facts": [
+  "8 - 5 = 3",
+  "80 - 50 = 30",
+  "6 - 2 = 4",
+  "60 - 20 = 40",
+  "10 + 10 + 10 = 30"
+ ],
+ "trick": "Same fact, just tens. 8 minus 5 is 3, so 8 tens minus 5 tens is 3 tens.",
+ "end": "30! 3 tens.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are 8 ones.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "blocks",
+         "at": "full",
+         "tens": 0,
+         "ones": 8,
+         "chips": false
+        }
+       ]
+      },
+      "8 minus 5 is 3. So what is 80 minus 50? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think 80 minus 50 is?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "80 - 50 = ?",
+      "options": [
+       {
+        "id": "three",
+        "t": "3",
+        "hear": "3"
+       },
+       {
+        "id": "thirty",
+        "t": "30",
+        "hear": "30"
+       }
+      ],
+      "right": "thirty",
+      "hint": "80 is 8 tens.",
+      "reply": {
+       "three": [
+        "8 minus 5 is 3, so lots of kids say 3.",
+        "But 80 and 50 are tens. The answer is 3 tens!"
+       ],
+       "thirty": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "8 ones take away 5 ones leaves 3 ones.",
+       "do": [
+        {
+         "op": "take",
+         "id": "b",
+         "what": "ones",
+         "n": 5,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now do the same with tens. 8 tens take away 5 tens.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "b2",
+         "piece": "blocks",
+         "at": "full",
+         "tens": 8,
+         "ones": 0,
+         "chips": false,
+         "when": 0.1
+        },
+        {
+         "op": "take",
+         "id": "b2",
+         "what": "tens",
+         "n": 5,
+         "when": 0.7
+        }
+       ]
+      },
+      "3 tens left. That's 30.",
+      "Same fact, 8 minus 5 is 3. Just in tens."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "blocks",
+       "at": "full",
+       "tens": 6,
+       "ones": 0,
+       "chips": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 6 minus 2 is 4. So what is 60 minus 20?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "60 - 20 = ?",
+      "right": 40,
+      "proof": "60 - 20 = 40",
+      "tiles": [
+       4,
+       40,
+       80
+      ],
+      "slip": 4,
+      "hint": "6 tens take away 2 tens is 4 tens.",
+      "not_yet": "Not quite yet. The answer is tens. 4 tens is how much?",
+      "then": [
+       {
+        "op": "take",
+        "id": "b3",
+        "what": "tens",
+        "n": 2
+       }
+      ],
+      "after": "40! 6 minus 2 is 4, so 6 tens minus 2 tens is 4 tens."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Same fact, just tens. 8 minus 5 is 3, so 8 tens minus 5 tens is 3 tens!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b3"
+      },
+      {
+       "op": "put",
+       "id": "b4",
+       "piece": "blocks",
+       "at": "full",
+       "tens": 8,
+       "ones": 0,
+       "chips": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "8 minus 5 is 3. So what is 80 minus 50?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "80 - 50 = ?",
+      "right": 30,
+      "proof": "80 - 50 = 30",
+      "tiles": [
+       3,
+       30,
+       130
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "take",
+        "id": "b4",
+        "what": "tens",
+        "n": 5
+       }
+      ],
+      "hint": "8 minus 5 is 3. So 3 tens.",
+      "not_yet": "Not quite yet. Use 8 minus 5, then make it tens.",
+      "after": [
+       {
+        "t": "30! 3 tens.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A small fact you know can solve a big tens problem."
+    }
+   ]
+  }
+ ]
+}

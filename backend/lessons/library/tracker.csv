@@ -156,10 +156,10 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 155,1.NBT.C.4-2,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Add a two-digit number and a multiple of 10,done,1/1.NBT.C.4-2.json,pass,pass,2026-12-15 00:30,tens with tens; hundredchart jump rows
 156,1.NBT.C.4-3,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Compose a new ten when ones add to 10 or more,done,1/1.NBT.C.4-3.json,pass,pass,2026-12-15 00:30,make a new ten; column note
 157,1.NBT.C.4-4,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Explain the strategy with models or drawings,done,1/1.NBT.C.4-4.json,pass,pass,2026-12-15 00:31,drawing shows the trade
-158,1.NBT.C.5-1,1,Math,Number & Operations in Base Ten,Find 10 more and 10 less mentally,Find 10 more than a two-digit number without counting,todo,1/1.NBT.C.5-1.json,,,,
-159,1.NBT.C.5-2,1,Math,Number & Operations in Base Ten,Find 10 more and 10 less mentally,Find 10 less than a two-digit number,todo,1/1.NBT.C.5-2.json,,,,
-160,1.NBT.C.6-1,1,Math,Number & Operations in Base Ten,Subtract multiples of 10,Subtract tens from tens (70 - 30),todo,1/1.NBT.C.6-1.json,,,,
-161,1.NBT.C.6-2,1,Math,Number & Operations in Base Ten,Subtract multiples of 10,Relate tens subtraction to single-digit facts,todo,1/1.NBT.C.6-2.json,,,,
+158,1.NBT.C.5-1,1,Math,Number & Operations in Base Ten,Find 10 more and 10 less mentally,Find 10 more than a two-digit number without counting,done,1/1.NBT.C.5-1.json,pass,pass,2026-12-15 00:35,ten more: one row down
+159,1.NBT.C.5-2,1,Math,Number & Operations in Base Ten,Find 10 more and 10 less mentally,Find 10 less than a two-digit number,done,1/1.NBT.C.5-2.json,pass,pass,2026-12-15 00:35,ten less: take a ten
+160,1.NBT.C.6-1,1,Math,Number & Operations in Base Ten,Subtract multiples of 10,Subtract tens from tens (70 - 30),done,1/1.NBT.C.6-1.json,pass,pass,2026-12-15 00:36,tens minus tens keeps the zero
+161,1.NBT.C.6-2,1,Math,Number & Operations in Base Ten,Subtract multiples of 10,Relate tens subtraction to single-digit facts,done,1/1.NBT.C.6-2.json,pass,pass,2026-12-15 00:36,small fact inside tens fact
 162,1.OA.A.1-1,1,Math,Operations & Algebraic Thinking,Word problems within 20,Solve add-to and take-from problems with the result unknown,todo,1/1.OA.A.1-1.json,,,,
 163,1.OA.A.1-2,1,Math,Operations & Algebraic Thinking,Word problems within 20,Solve problems with the change or start unknown (5 + ? = 12),todo,1/1.OA.A.1-2.json,,,,
 164,1.OA.A.1-3,1,Math,Operations & Algebraic Thinking,Word problems within 20,"Solve compare problems (how many more, how many fewer)",todo,1/1.OA.A.1-3.json,,,,
