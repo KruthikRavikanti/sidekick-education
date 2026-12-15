@@ -1,0 +1,88 @@
+{
+  "id": "k-md-a-1-2",
+  "tag": "MATH · MEASURING WORDS",
+  "title": "Many ways to measure one thing",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.MD.A.1-2", "name": "Describe several attributes of one object", "slip": "Names color or shape, which we don't measure"},
+  "source": {"label": "A problem like yours", "title": "Measure a jar", "problem": "Name two things you could measure about a jar.", "kid_answer": "", "answer": "how tall, how heavy", "open": true},
+  "facts": [],
+  "trick": "Measure how tall, how heavy, or how much it holds.",
+  "end": "How tall and how heavy! Two ways to measure.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a jar.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "j", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "jar", "label": "jar"}], "count": false, "big": true}]},
+        "What could you measure about it? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Think of one thing you could measure about this jar."},
+      {"turn": {"type": "choose", "ask": "What could you measure?",
+        "options": [{"id": "color", "t": "its color", "hear": "its color"}, {"id": "tall", "t": "how tall", "hear": "how tall it is"}],
+        "right": "tall",
+        "hint": "Measuring means finding out how much. How much of what?",
+        "reply": {
+          "color": ["Color is a fine way to describe it, and lots of kids say it first.", "But we can't measure color with cubes or a scale. Let's see what we can measure."],
+          "tall": "Yes. Let's see that, and more."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "j"}, {"op": "put", "id": "t", "piece": "towers", "at": "full", "towers": [{"n": 6, "color": "sun", "label": "jar"}]}]},
+      {"say": [
+        {"t": "We can measure how tall it is. Six cubes tall.", "do": [{"op": "mark", "id": "t", "part": "t0", "style": "glow", "when": 0.5}]}
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "t"}, {"op": "put", "id": "w", "piece": "weighpans", "at": "full", "left": {"icon": "jar", "weight": 4, "label": "jar"}, "right": {"icon": "block", "n": 2, "weight": 1, "label": "blocks"}, "held": true}]},
+      {"say": [
+        {"t": "We can measure how heavy it is.", "do": [{"op": "release", "id": "w", "when": 0.5}]},
+        "The jar is heavier than two blocks."
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "put", "id": "b", "piece": "beaker", "at": "full", "max": 10, "step": 2, "value": 0, "unit": "cups"}]},
+      {"say": [
+        {"t": "And we can measure how much it holds.", "do": [{"op": "pour", "id": "b", "to": 6, "when": 0.4}]},
+        "How tall, how heavy, and how much it holds. Three ways to measure one jar."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "p", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "bag", "label": "backpack"}], "count": false, "big": true}]},
+      {"say": "Your turn! Here is a backpack. Heavy, tall, color, or wide. Tap every one you could measure."},
+      {"turn": {"type": "pick", "ask": "What could you measure?",
+        "options": [{"id": "heavy", "t": "how heavy"}, {"id": "tall", "t": "how tall"}, {"id": "color", "t": "its color"}, {"id": "wide", "t": "how wide"}],
+        "right": ["heavy", "tall", "wide"],
+        "hint": "You can measure it with cubes or a scale. Color you can only look at.",
+        "not_yet": "Not quite yet. Pick every one you could measure, and leave out color.",
+        "after": "How heavy, how tall, and how wide. Three things to measure!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "You can measure how tall, how heavy, or how much it holds!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "j2", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "jar", "label": "jar"}], "count": false, "big": true}]},
+      {"say": ["Now back to the problem.", "Tap two things you could measure about the jar."]},
+      {"turn": {"type": "pick", "ask": "Tap 2 things to measure.",
+        "options": [{"id": "tall", "t": "how tall"}, {"id": "color", "t": "its color"}, {"id": "heavy", "t": "how heavy"}],
+        "right": ["tall", "heavy"],
+        "hint": "We measured the jar with cubes and with the balance.",
+        "not_yet": "Not quite yet. Pick the two you could measure. Leave out color.",
+        "after": [{"t": "How tall and how heavy! Two ways to measure.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "One thing can be measured in lots of ways."}
+    ]}
+  ]
+}

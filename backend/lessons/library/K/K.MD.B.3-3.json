@@ -1,0 +1,468 @@
+{
+ "id": "k-md-b-3-3",
+ "tag": "MATH · MOST AND FEWEST",
+ "title": "Big pictures aren't more",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "K.MD.B.3-3",
+  "name": "Order categories by count (most to fewest)",
+  "slip": "Picks the group that looks biggest"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Which has the most?",
+  "problem": "Cats, dogs and fish. Which group has the most?",
+  "kid_answer": "",
+  "answer": "dogs",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Count each group. The biggest number is the most.",
+ "end": "Dogs! Five dogs is the most.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three groups: cats, dogs and fish.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pictures",
+         "at": "full",
+         "groups": [
+          {
+           "n": 3,
+           "icon": "cat",
+           "label": "cats",
+           "big": true
+          },
+          {
+           "n": 5,
+           "icon": "dog",
+           "label": "dogs"
+          },
+          {
+           "n": 1,
+           "icon": "fish",
+           "label": "fish"
+          }
+         ],
+         "count": false
+        }
+       ]
+      },
+      "Which group has the most? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which group do you think has the most?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which has the most?",
+      "options": [
+       {
+        "id": "cats",
+        "t": "icon:cat",
+        "hear": "the cats"
+       },
+       {
+        "id": "dogs",
+        "t": "icon:dog",
+        "hear": "the dogs"
+       },
+       {
+        "id": "fish",
+        "t": "icon:fish",
+        "hear": "the fish"
+       }
+      ],
+      "right": "dogs",
+      "hint": "Count how many are in each group.",
+      "reply": {
+       "cats": [
+        "The cats take up the most room, so lots of kids pick them.",
+        "But big pictures don't mean more. Let's count."
+       ],
+       "fish": [
+        "There's just one fish. Let's count the others too.",
+        "Then we can see which group has the most."
+       ],
+       "dogs": "Let's count to check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The cats are drawn big. That's a trick! Size doesn't count.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "g0",
+         "style": "ring",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Let's make each group a tower, one cube for each animal.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "g0",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "putaway",
+         "id": "p",
+         "when": 0.6
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "towers",
+         "at": "full",
+         "towers": [
+          {
+           "n": 3,
+           "color": "orange",
+           "label": "cats"
+          },
+          {
+           "n": 5,
+           "color": "sun",
+           "label": "dogs"
+          },
+          {
+           "n": 1,
+           "color": "lime",
+           "label": "fish"
+          }
+         ],
+         "when": 0.7
+        }
+       ]
+      },
+      "Three cats, five dogs, one fish.",
+      {
+       "t": "The tallest tower is the dogs. Dogs have the most.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "t1",
+         "style": "glow",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Most to fewest: dogs, cats, fish.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "t1",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "t2",
+         "style": "dim",
+         "when": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 2,
+         "icon": "whale",
+         "label": "whales",
+         "big": true
+        },
+        {
+         "n": 4,
+         "icon": "ant",
+         "label": "ants"
+        },
+        {
+         "n": 3,
+         "icon": "bee",
+         "label": "bees"
+        }
+       ],
+       "count": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Count each group. Then tap them in order, from the most to the fewest."
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Most to fewest",
+      "items": [
+       "icon:whale",
+       "icon:ant",
+       "icon:bee"
+      ],
+      "right": [
+       1,
+       2,
+       0
+      ],
+      "hint": "Count each group first. Big whales don't count extra.",
+      "not_yet": "Not quite yet. Count each group, then start with the biggest number.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "p2"
+       },
+       {
+        "op": "put",
+        "id": "t2",
+        "piece": "towers",
+        "at": "full",
+        "towers": [
+         {
+          "n": 4,
+          "color": "sun",
+          "label": "ants"
+         },
+         {
+          "n": 3,
+          "color": "lime",
+          "label": "bees"
+         },
+         {
+          "n": 2,
+          "color": "orange",
+          "label": "whales"
+         }
+        ]
+       }
+      ],
+      "after": "Ants, bees, whales. Four, three, two!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Count each group. The biggest number is the most!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 3,
+         "icon": "cat",
+         "label": "cats",
+         "big": true
+        },
+        {
+         "n": 5,
+         "icon": "dog",
+         "label": "dogs"
+        },
+        {
+         "n": 1,
+         "icon": "fish",
+         "label": "fish"
+        }
+       ],
+       "count": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Cats, dogs and fish. Which group has the most?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which has the most?",
+      "must": true,
+      "options": [
+       {
+        "id": "cats",
+        "t": "icon:cat",
+        "hear": "the cats"
+       },
+       {
+        "id": "dogs",
+        "t": "icon:dog",
+        "hear": "the dogs"
+       },
+       {
+        "id": "fish",
+        "t": "icon:fish",
+        "hear": "the fish"
+       }
+      ],
+      "right": "dogs",
+      "hint": "Count each group. Big pictures don't count extra.",
+      "not_yet": "Not quite yet. Count them. Three cats, five dogs, one fish.",
+      "after": [
+       {
+        "t": "Dogs! Five dogs is the most.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count, don't guess by size."
+    }
+   ]
+  }
+ ]
+}

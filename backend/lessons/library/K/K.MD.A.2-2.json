@@ -1,0 +1,79 @@
+{
+  "id": "k-md-a-2-2",
+  "tag": "MATH · HEAVIER AND LIGHTER",
+  "title": "Bigger isn't always heavier",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.MD.A.2-2", "name": "Compare weights by holding or using a balance", "slip": "Thinks the bigger thing is always heavier"},
+  "source": {"label": "A problem like yours", "title": "Which is heavier?", "problem": "A big balloon or a small rock: which is heavier?", "kid_answer": "", "answer": "rock", "open": true},
+  "facts": [],
+  "trick": "Bigger isn't always heavier. The side that goes down is heavier.",
+  "end": "The rock! Small but heavy.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a big balloon and a small rock.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "weighpans", "at": "full", "left": {"icon": "balloon", "weight": 1, "big": true, "label": "balloon"}, "right": {"icon": "rock", "weight": 6, "label": "rock"}, "held": true}]},
+        "Which one is heavier? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "The balloon is much bigger. Which one do you think is heavier?"},
+      {"turn": {"type": "choose", "ask": "Which is heavier?",
+        "options": [{"id": "balloon", "t": "icon:balloon", "hear": "the balloon"}, {"id": "rock", "t": "icon:rock", "hear": "the rock"}],
+        "right": "rock",
+        "hint": "Think about holding each one. Which would pull your hand down?",
+        "reply": {
+          "balloon": ["The balloon is bigger, so lots of kids pick it.", "Let's let the balance decide."],
+          "rock": "Let's let the balance show us."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Someone is holding the balance level. Now let go!", "do": [{"op": "release", "id": "w", "when": 0.7}]},
+        {"t": "The rock's side goes down. The heavier side goes down.", "do": [{"op": "mark", "id": "w", "part": "right", "style": "glow", "when": 0.3}]},
+        "The balloon is big, but it's full of air. The rock is small, but it's heavy."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "w", "part": "right", "style": "off"}, {"op": "putaway", "id": "w"}, {"op": "put", "id": "w2", "piece": "weighpans", "at": "full", "left": {"icon": "leaf", "weight": 1, "big": true, "label": "big leaf"}, "right": {"icon": "block", "weight": 5, "label": "brick"}, "held": true}]},
+      {"say": "Your turn! A big leaf and a small brick. Which one is heavier?"},
+      {"turn": {"type": "choose", "ask": "Which is heavier?", "must": true,
+        "options": [{"id": "leaf", "t": "icon:leaf", "hear": "the big leaf"}, {"id": "brick", "t": "icon:block", "hear": "the brick"}],
+        "right": "brick",
+        "hint": "Which one would feel heavy in your hand?",
+        "not_yet": "Not quite yet. Big isn't always heavy. A leaf is light as a feather.",
+        "then": [{"op": "release", "id": "w2"}],
+        "after": "The brick! Its side goes down."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Bigger isn't always heavier. The side that goes down is heavier!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "w2"}, {"op": "put", "id": "w3", "piece": "weighpans", "at": "full", "left": {"icon": "balloon", "weight": 1, "big": true, "label": "balloon"}, "right": {"icon": "rock", "weight": 6, "label": "rock"}, "held": true}]},
+      {"say": ["Now back to the problem.", "A big balloon or a small rock. Which is heavier?"]},
+      {"turn": {"type": "choose", "ask": "Which is heavier?", "must": true,
+        "options": [{"id": "balloon", "t": "icon:balloon", "hear": "the balloon"}, {"id": "rock", "t": "icon:rock", "hear": "the rock"}],
+        "right": "rock",
+        "hint": "Remember which side went down.",
+        "not_yet": "Not quite yet. The balloon is big, but it's light. Which side went down?",
+        "then": [{"op": "release", "id": "w3"}],
+        "after": [{"t": "The rock! Small but heavy.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Size can fool you. A balance never does."}
+    ]}
+  ]
+}

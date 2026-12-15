@@ -1,0 +1,82 @@
+{
+  "id": "k-md-a-2-1",
+  "tag": "MATH · COMPARING LENGTHS",
+  "title": "Line up the ends first",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.MD.A.2-1", "name": "Line up ends to compare which is longer or taller", "slip": "Compares without lining up the starting ends"},
+  "source": {"label": "A problem like yours", "title": "Which is longer?", "problem": "Which is longer, the crayon or the marker?", "kid_answer": "", "answer": "marker", "open": true},
+  "facts": ["7 > 5", "7 - 5 = 2", "9 > 8", "8 > 6"],
+  "trick": "Line up the ends first, then compare.",
+  "end": "The marker! Lined up, it reaches farther.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are a crayon and a marker.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "l", "piece": "lengths", "at": "full", "items": [{"name": "crayon", "len": 5, "color": "orange", "start": 4}, {"name": "marker", "len": 7, "color": "lime", "start": 0}], "aligned": false}]},
+        "Which one is longer? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Look at where each one ends on the right. Which do you think is longer?"},
+      {"turn": {"type": "choose", "ask": "Which is longer?",
+        "options": [{"id": "crayon", "t": "Crayon", "hear": "the crayon"}, {"id": "marker", "t": "Marker", "hear": "the marker"}],
+        "right": "marker",
+        "hint": "Do they start at the same place on the left?",
+        "reply": {
+          "crayon": ["The crayon sticks out farther, so lots of kids pick it.", "But it starts farther over too. Let's be fair."],
+          "marker": "Let's line them up and check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "They don't start at the same place. That's not fair.", "do": [{"op": "mark", "id": "l", "part": "i0", "style": "ring", "when": 0.5}]},
+        {"t": "Line up the left ends, side by side.", "do": [{"op": "mark", "id": "l", "part": "i0", "style": "off", "when": 0.05}, {"op": "align", "id": "l", "show": true, "when": 0.5}]},
+        {"t": "Now look at the right ends. The marker reaches farther.", "do": [{"op": "mark", "id": "l", "part": "i1", "style": "glow", "when": 0.6}]},
+        {"t": "Cubes show it too. Five cubes and seven cubes.", "do": [{"op": "mark", "id": "l", "part": "i1", "style": "off", "when": 0.05}, {"op": "measure", "id": "l", "show": true, "when": 0.4}]},
+        "The marker is longer."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "l"}, {"op": "put", "id": "m", "piece": "lengths", "at": "full", "items": [{"name": "ribbon", "len": 9, "color": "sun", "start": 0}, {"name": "string", "len": 6, "color": "orange", "start": 5}, {"name": "stick", "len": 8, "color": "lime", "start": 2}], "aligned": false}]},
+      {"say": [
+        {"t": "Here are three more. First, line up the ends.", "do": [{"op": "align", "id": "m", "show": true, "when": 0.7}]},
+        "Your turn! Tap the longest one."
+      ]},
+      {"turn": {"type": "tap", "ask": "Tap the longest one.", "on": "m", "right": [0],
+        "hint": "The ends are lined up. Which one reaches farthest on the right?",
+        "not_yet": "Not quite yet. Look at the right ends. Which one goes farthest?",
+        "then": [{"op": "measure", "id": "m", "show": true}],
+        "after": "The ribbon! Nine cubes long."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Line up the ends first, then compare!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "m"}, {"op": "put", "id": "l2", "piece": "lengths", "at": "full", "items": [{"name": "crayon", "len": 5, "color": "orange", "start": 4}, {"name": "marker", "len": 7, "color": "lime", "start": 0}], "aligned": false}, {"op": "align", "id": "l2", "show": true}]},
+      {"say": ["Now back to the problem.", "The ends are lined up. Which is longer, the crayon or the marker?"]},
+      {"turn": {"type": "choose", "ask": "Which is longer?", "must": true,
+        "options": [{"id": "crayon", "t": "Crayon"}, {"id": "marker", "t": "Marker"}],
+        "right": "marker",
+        "hint": "With the ends lined up, which reaches farther?",
+        "not_yet": "Not quite yet. Look at the right ends now that they're lined up.",
+        "then": [{"op": "measure", "id": "l2", "show": true}],
+        "after": [{"t": "The marker! Lined up, it reaches farther.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "A fair compare starts with the ends lined up."}
+    ]}
+  ]
+}

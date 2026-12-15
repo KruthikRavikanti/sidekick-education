@@ -1,0 +1,92 @@
+{
+  "id": "k-md-a-1-1",
+  "tag": "MATH · MEASURING WORDS",
+  "title": "Length, height, and weight",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.MD.A.1-1", "name": "Name attributes like length, height, and weight", "slip": "Uses big for everything"},
+  "source": {"label": "A problem like yours", "title": "Measuring words", "problem": "Which word tells how long a pencil is?", "kid_answer": "", "answer": "length", "open": true},
+  "facts": [],
+  "trick": "How long? Length. How tall? Height. How heavy? Weight.",
+  "end": "Length! It tells how long.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a pencil.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "l", "piece": "lengths", "at": "full", "items": [{"name": "pencil", "len": 8, "color": "sun"}]}]},
+        "Which word tells how long it is? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which word do you think tells how long the pencil is?"},
+      {"turn": {"type": "choose", "ask": "Which word tells how long?",
+        "options": [{"id": "big", "t": "big", "hear": "big"}, {"id": "length", "t": "length", "hear": "length"}, {"id": "color", "t": "color", "hear": "color"}],
+        "right": "length",
+        "hint": "Long and length sound alike.",
+        "reply": {
+          "big": ["Lots of kids say big for everything.", "But there are better words that tell exactly what we mean."],
+          "color": ["Color tells what it looks like, not how long it is.", "Let's find the right word."],
+          "length": "Let's see what length means."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Length tells how long something is, from one end to the other.", "do": [{"op": "measure", "id": "l", "show": true, "when": 0.5}]},
+        "Height tells how tall something stands."
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "l"}, {"op": "put", "id": "w", "piece": "weighpans", "at": "full", "left": {"icon": "leaf", "weight": 1, "label": "leaf"}, "right": {"icon": "rock", "weight": 6, "label": "rock"}, "held": true}]},
+      {"say": [
+        {"t": "Weight tells how heavy something is.", "do": [{"op": "release", "id": "w", "when": 0.5}]},
+        "The rock is heavy. Its side goes down."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"say": "Your turn! Which word tells how heavy the rock is?"},
+      {"turn": {"type": "choose", "ask": "Which word tells how heavy?", "must": true,
+        "options": [{"id": "weight", "t": "weight", "hear": "weight"}, {"id": "length", "t": "length", "hear": "length"}],
+        "right": "weight",
+        "hint": "Heavy goes with weight.",
+        "not_yet": "Not quite yet. Length tells how long. Which word tells how heavy?",
+        "after": "Weight! It tells how heavy."}},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "put", "id": "t", "piece": "towers", "at": "full", "towers": [{"n": 9, "color": "lime", "label": "tree"}], "numbers": false}]},
+      {"say": "Here is a tree. Which word tells how tall it is?"},
+      {"turn": {"type": "choose", "ask": "Which word tells how tall?", "must": true,
+        "options": [{"id": "height", "t": "height", "hear": "height"}, {"id": "weight", "t": "weight", "hear": "weight"}],
+        "right": "height",
+        "hint": "Tall goes with height.",
+        "not_yet": "Not quite yet. Weight tells how heavy. Which word tells how tall?",
+        "after": "Height! It tells how tall."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "How long? Length. How tall? Height. How heavy? Weight!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "t"}, {"op": "put", "id": "l2", "piece": "lengths", "at": "full", "items": [{"name": "pencil", "len": 8, "color": "sun"}]}]},
+      {"say": ["Now back to the problem.", "Which word tells how long a pencil is?"]},
+      {"turn": {"type": "choose", "ask": "Which word tells how long?", "must": true,
+        "options": [{"id": "color", "t": "color", "hear": "color"}, {"id": "length", "t": "length", "hear": "length"}],
+        "right": "length",
+        "hint": "Long and length go together.",
+        "not_yet": "Not quite yet. Color tells what it looks like. Which word tells how long?",
+        "then": [{"op": "measure", "id": "l2", "show": true}],
+        "after": [{"t": "Length! It tells how long.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Now you have the right word for each way to measure."}
+    ]}
+  ]
+}

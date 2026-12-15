@@ -24,3 +24,12 @@
 - The checker allows "behind" only as a position word ("behind the box", "behind it").
 - "gap" is banned too: say "opening" or "empty space" (avoid "gaps" as well, the checker misses the plural).
 - New piece `sticks`: shape triangle|square|rectangle|pentagon|hexagon; placed, gap, bent, clay, guide; place, take, close, bend, straighten; knobs add/take a stick (value = sticks down).
+
+## Measurement (K.MD)
+- New piece `weighpans`: pictures in two pans, `held: true` starts level, `release` drops the heavier side. Each side has its own `weight`, so a `big: true` balloon can be light. Its change op is `load` (`put` is a board op and can't be a piece op).
+- `lengths` now takes one thing, and each thing can have `start` (units over when not lined up). Use start to make the shorter thing stick out farther, so the "line up the ends" slip is real on screen.
+- `beaker` level changes with `pour` (`to`), not `set`.
+- `towers` with a label like "tree": set `numbers: false` when the count isn't the point.
+- `pictures` groups can each be `big: true` (just that group). Good for "the big pictures aren't more".
+- `bins` cards can repeat ("icon:cat" three times) as long as all copies go to the same box in a sort turn.
+- Number turns take no `reply` or `must`. In You try, use a choose turn with number options when each answer needs its own reply. Order turns take no `must`.

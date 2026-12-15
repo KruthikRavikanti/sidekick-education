@@ -1,0 +1,79 @@
+{
+  "id": "k-md-a-2-3",
+  "tag": "MATH · COMPARING WORDS",
+  "title": "Longer, shorter, heavier, lighter",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.MD.A.2-3", "name": "Use comparison words: longer, shorter, heavier, lighter", "slip": "Mixes up opposite words, like longer and shorter"},
+  "source": {"label": "A problem like yours", "title": "Comparing words", "problem": "The spoon is ___ than the fork.", "kid_answer": "", "answer": "shorter", "open": true},
+  "facts": ["8 > 5"],
+  "trick": "Switch which thing you talk about, and switch the word.",
+  "end": "Shorter! The spoon is shorter than the fork.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are a fork and a spoon, lined up at the ends.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "l", "piece": "lengths", "at": "right", "items": [{"name": "fork", "len": 8, "color": "lime"}, {"name": "spoon", "len": 5, "color": "sun"}]}, {"op": "put", "id": "w", "piece": "write", "at": "left", "lines": ["The spoon is", "[a] than the fork."], "size": "small"}]},
+        "Is the spoon longer or shorter than the fork? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Listen closely. We're talking about the spoon. Is the spoon longer or shorter?"},
+      {"turn": {"type": "choose", "ask": "The spoon is...",
+        "options": [{"id": "longer", "t": "longer", "hear": "longer"}, {"id": "shorter", "t": "shorter", "hear": "shorter"}],
+        "right": "shorter",
+        "hint": "Which one stops sooner, the spoon or the fork?",
+        "reply": {
+          "longer": ["Lots of kids mix up longer and shorter.", "Let's look at each one closely."],
+          "shorter": "Let's look closely and check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "The fork reaches farther. So the fork is longer.", "do": [{"op": "mark", "id": "l", "part": "i0", "style": "glow", "when": 0.4}]},
+        {"t": "The spoon stops sooner. So the spoon is shorter.", "do": [{"op": "mark", "id": "l", "part": "i0", "style": "off", "when": 0.05}, {"op": "mark", "id": "l", "part": "i1", "style": "glow", "when": 0.4}]},
+        "Longer and shorter are opposites. Which word you use depends on which thing you talk about."
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "mark", "id": "l", "part": "i1", "style": "off"}, {"op": "putaway", "id": "l"}, {"op": "put", "id": "p", "piece": "weighpans", "at": "right", "left": {"icon": "book", "weight": 5, "label": "book"}, "right": {"icon": "pencil", "weight": 1, "label": "pencil"}}, {"op": "set", "id": "w", "lines": ["The book is", "heavier than the pencil."]}]},
+      {"say": [
+        "Heavier and lighter are opposites too.",
+        {"t": "The book is heavier than the pencil.", "do": [{"op": "mark", "id": "p", "part": "left", "style": "glow", "when": 0.4}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "p", "part": "left", "style": "off"}, {"op": "set", "id": "w", "lines": ["The pencil is", "[b] than the book."]}]},
+      {"say": "Your turn! Now we talk about the pencil. Drag the right word into the blank."},
+      {"turn": {"type": "word", "ask": "The pencil is...", "tiles": ["heavier", "lighter"], "right": "lighter", "into": {"id": "w", "slot": "b"},
+        "hint": "The book is heavier. So the pencil is the opposite.",
+        "not_yet": "Not quite yet. The pencil's side went up. It weighs less.",
+        "after": "Lighter! The pencil is lighter than the book."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Switch which thing you talk about, and switch the word!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "l2", "piece": "lengths", "at": "right", "items": [{"name": "fork", "len": 8, "color": "lime"}, {"name": "spoon", "len": 5, "color": "sun"}]}, {"op": "set", "id": "w", "lines": ["The spoon is", "[a] than the fork."]}]},
+      {"say": ["Now back to the problem.", "The spoon is something than the fork. Which word fits?"]},
+      {"turn": {"type": "word", "ask": "The spoon is...", "tiles": ["longer", "shorter"], "right": "shorter", "into": {"id": "w", "slot": "a"},
+        "hint": "We're talking about the spoon. It stops sooner.",
+        "not_yet": "Not quite yet. The fork is longer, so the spoon is the opposite.",
+        "after": [{"t": "Shorter! The spoon is shorter than the fork.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Longer and shorter, heavier and lighter. You know which one to use."}
+    ]}
+  ]
+}

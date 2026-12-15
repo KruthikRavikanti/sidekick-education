@@ -1,0 +1,79 @@
+{
+  "id": "k-md-b-3-1",
+  "tag": "MATH · SORTING",
+  "title": "One rule for every card",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.MD.B.3-1", "name": "Sort objects into given categories", "slip": "Changes the sorting rule partway through"},
+  "source": {"label": "A problem like yours", "title": "Sort it", "problem": "Sort into food and toys. Where does the orange car go?", "kid_answer": "", "answer": "toys", "open": true},
+  "facts": [],
+  "trick": "Pick one rule, and keep it for every card.",
+  "end": "Toys! A car is a toy, even an orange one.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "We're sorting into two boxes, food and toys.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "b", "piece": "bins", "at": "full", "bins": ["food", "toys"], "cards": ["icon:apple", "icon:orange", "icon:ball", "icon:car", "icon:kite"]}]},
+        {"t": "The apple, the orange and the ball are already in.", "do": [{"op": "drop", "id": "b", "card": "icon:apple", "bin": 0, "when": 0.2}, {"op": "drop", "id": "b", "card": "icon:orange", "bin": 0, "when": 0.5}, {"op": "drop", "id": "b", "card": "icon:ball", "bin": 1, "when": 0.8}]},
+        "Where does the orange car go? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "The car is orange, just like the apple and the orange. Where do you think it goes?"},
+      {"turn": {"type": "choose", "ask": "Where does the car go?",
+        "options": [{"id": "food", "t": "food", "hear": "with the food"}, {"id": "toys", "t": "toys", "hear": "with the toys"}],
+        "right": "toys",
+        "hint": "Our boxes are food and toys. Can you eat a car?",
+        "reply": {
+          "food": ["The car matches the orange color, so lots of kids put it there.", "But our rule isn't color. Let's look at the rule."],
+          "toys": "Let's see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Our rule is food or toys.", "do": [{"op": "mark", "id": "b", "part": "bin0", "style": "glow", "when": 0.4}, {"op": "mark", "id": "b", "part": "bin1", "style": "glow", "when": 0.7}]},
+        "Color doesn't matter for this rule.",
+        {"t": "Can you eat a car? No. Can you play with it? Yes. It's a toy.", "do": [{"op": "mark", "id": "b", "part": "bin0", "style": "off", "when": 0.05}, {"op": "mark", "id": "b", "part": "bin1", "style": "off", "when": 0.05}, {"op": "drop", "id": "b", "card": "icon:car", "bin": 1, "when": 0.8}]},
+        {"t": "A kite? You play with it too. It's a toy.", "do": [{"op": "drop", "id": "b", "card": "icon:kite", "bin": 1, "when": 0.7}]},
+        "Every card followed the same rule."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "b2", "piece": "bins", "at": "full", "bins": ["animals", "food"], "cards": ["icon:cat", "icon:banana", "icon:dog", "icon:cookie", "icon:duck", "icon:lemon"]}]},
+      {"say": "Your turn! New boxes, animals and food. Sort each card. Keep the same rule the whole time."},
+      {"turn": {"type": "sort", "ask": "Animal or food?", "on": "b2", "right": {"icon:cat": 0, "icon:banana": 1, "icon:dog": 0, "icon:cookie": 1, "icon:duck": 0, "icon:lemon": 1},
+        "hint": "Is it alive, or do you eat it?",
+        "not_yet": "Not quite yet. Look at the boxes again: animals or food.",
+        "after": "Three animals and three foods. You kept the rule!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Pick one rule, and keep it for every card!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b2"}, {"op": "put", "id": "b3", "piece": "bins", "at": "full", "bins": ["food", "toys"], "cards": ["icon:apple", "icon:orange", "icon:ball", "icon:car"]}, {"op": "drop", "id": "b3", "card": "icon:apple", "bin": 0}, {"op": "drop", "id": "b3", "card": "icon:orange", "bin": 0}, {"op": "drop", "id": "b3", "card": "icon:ball", "bin": 1}]},
+      {"say": ["Now back to the problem.", "Food or toys. Where does the orange car go?"]},
+      {"turn": {"type": "choose", "ask": "Where does the car go?", "must": true,
+        "options": [{"id": "food", "t": "food"}, {"id": "toys", "t": "toys"}],
+        "right": "toys",
+        "hint": "The rule is food or toys, not color.",
+        "not_yet": "Not quite yet. You can't eat a car. Which box fits?",
+        "then": [{"op": "drop", "id": "b3", "card": "icon:car", "bin": 1}],
+        "after": [{"t": "Toys! A car is a toy, even an orange one.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "One rule, the whole way through."}
+    ]}
+  ]
+}

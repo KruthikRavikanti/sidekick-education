@@ -76,3 +76,12 @@ r = run('sticks', { shape: 'triangle', gap: true }, [{ op: 'close' }]); ok('stic
 r = run('sticks', { shape: 'rectangle', bent: [1] }); ok('sticks bent side is a curve', r.html.indexOf('<path data-part="s1"') >= 0); r = run('sticks', { shape: 'rectangle', bent: [1] }, [{ op: 'straighten' }]); ok('sticks straighten', r.html.indexOf('<path') < 0);
 r = run('sticks', { shape: 'square', placed: 0 }); const kb = P.sticks.knobs(r.s); kb[0].f(); kb[0].f(); kb[1].f(); ok('sticks knobs', P.sticks.value(r.s) === 1);
 refuses('sticks too many', () => run('sticks', { shape: 'triangle' }, [{ op: 'place', n: 1 }]));
+// weighpans
+r = run('weighpans', { left: { icon: 'balloon', weight: 1, big: true }, right: { icon: 'rock', weight: 5 }, held: true }); ok('weighpans held is level', P.weighpans.tilt(r.s) === 0); has('weighpans says held', r, 'held level');
+r = run('weighpans', { left: { icon: 'balloon', weight: 1, big: true }, right: { icon: 'rock', weight: 5 }, held: true }, [{ op: 'release' }]); ok('weighpans heavier right drops', P.weighpans.tilt(r.s) > 0);
+r = run('weighpans', { left: { icon: 'block', n: 2, weight: 3 }, right: { icon: 'block', n: 3, weight: 2 } }); ok('weighpans same weight level', P.weighpans.tilt(r.s) === 0);
+r = run('weighpans', { left: { icon: 'book', weight: 4 }, right: { icon: 'pencil', weight: 1 } }, [{ op: 'load', side: 'right', icon: 'book', weight: 4 }]); ok('weighpans load', P.weighpans.tilt(r.s) === 0);
+refuses('weighpans five in a pan', () => run('weighpans', { left: { n: 5 } }));
+// lengths start shift and one thing
+r = run('lengths', { items: [{ name: 'crayon', len: 5, start: 4 }, { name: 'marker', len: 7, start: 0 }], aligned: false }); ok('lengths start shift kept', r.s.it[0].st === 4 && r.s.it[1].st === 0);
+r = run('lengths', { items: [{ name: 'pencil', len: 8 }] }); ok('lengths one thing', r.s.it.length === 1);

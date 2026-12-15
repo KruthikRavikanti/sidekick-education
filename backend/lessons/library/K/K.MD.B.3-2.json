@@ -1,0 +1,554 @@
+{
+ "id": "k-md-b-3-2",
+ "tag": "MATH · SORTING",
+ "title": "Count just one box",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "K.MD.B.3-2",
+  "name": "Count how many are in each category",
+  "slip": "Counts every box together"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How many squares?",
+  "problem": "Circles and squares are sorted. How many squares?",
+  "kid_answer": "",
+  "answer": "5",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find the box the question asks about. Count only that box.",
+ "end": "Five squares! Just the squares box.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Someone sorted circles and squares into two boxes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "circles",
+          "squares"
+         ],
+         "cards": [
+          "icon:flatcircle",
+          "icon:flatsquare",
+          "icon:flatcircle",
+          "icon:flatsquare",
+          "icon:flatcircle",
+          "icon:flatsquare",
+          "icon:flatcircle",
+          "icon:flatsquare",
+          "icon:flatsquare"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "icon:flatcircle",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "icon:flatsquare",
+         "bin": 1,
+         "when": 0.35
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "icon:flatcircle",
+         "bin": 0,
+         "when": 0.4
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "icon:flatsquare",
+         "bin": 1,
+         "when": 0.45
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "icon:flatcircle",
+         "bin": 0,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "icon:flatsquare",
+         "bin": 1,
+         "when": 0.55
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "icon:flatcircle",
+         "bin": 0,
+         "when": 0.6
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "icon:flatsquare",
+         "bin": 1,
+         "when": 0.65
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "icon:flatsquare",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      },
+      "How many squares are there? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many squares do you think there are?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many squares?",
+      "hint": "Look only in the squares box.",
+      "options": [
+       {
+        "id": "4",
+        "t": "4",
+        "hear": "four"
+       },
+       {
+        "id": "5",
+        "t": "5",
+        "hear": "five"
+       },
+       {
+        "id": "9",
+        "t": "9",
+        "hear": "nine"
+       }
+      ],
+      "right": "5",
+      "reply": {
+       "9": [
+        "Nine is every shape in both boxes. Lots of kids count them all.",
+        "But the question only asks about squares."
+       ],
+       "4": [
+        "Four is how many circles there are.",
+        "The question asks about squares. Let's look in that box."
+       ],
+       "5": "Let's count them together and check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The question says squares. So find the squares box.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "bin1",
+         "style": "glow",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "mark",
+       "id": "b",
+       "part": "bin1",
+       "style": "off"
+      },
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "c",
+       "piece": "countboard",
+       "at": "left",
+       "n": 4,
+       "icon": "flatcircle",
+       "layout": "rows"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "countboard",
+       "at": "right",
+       "n": 5,
+       "icon": "flatsquare"
+      },
+      {
+       "op": "mark",
+       "id": "c",
+       "part": "i0",
+       "style": "dim"
+      },
+      {
+       "op": "mark",
+       "id": "c",
+       "part": "i1",
+       "style": "dim"
+      },
+      {
+       "op": "mark",
+       "id": "c",
+       "part": "i2",
+       "style": "dim"
+      },
+      {
+       "op": "mark",
+       "id": "c",
+       "part": "i3",
+       "style": "dim"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Leave the circles out. Count only the squares.",
+      {
+       "t": "One, two, three, four, five.",
+       "do": [
+        {
+         "op": "count",
+         "id": "s",
+         "n": 5,
+         "when": 0.05
+        }
+       ]
+      },
+      {
+       "t": "Five squares.",
+       "do": [
+        {
+         "op": "total",
+         "id": "s",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "cats",
+        "dogs"
+       ],
+       "cards": [
+        "icon:cat",
+        "icon:dog",
+        "icon:cat",
+        "icon:dog",
+        "icon:cat",
+        "icon:dog",
+        "icon:dog"
+       ]
+      },
+      {
+       "op": "drop",
+       "id": "b2",
+       "card": "icon:cat",
+       "bin": 0
+      },
+      {
+       "op": "drop",
+       "id": "b2",
+       "card": "icon:cat",
+       "bin": 0
+      },
+      {
+       "op": "drop",
+       "id": "b2",
+       "card": "icon:cat",
+       "bin": 0
+      },
+      {
+       "op": "drop",
+       "id": "b2",
+       "card": "icon:dog",
+       "bin": 1
+      },
+      {
+       "op": "drop",
+       "id": "b2",
+       "card": "icon:dog",
+       "bin": 1
+      },
+      {
+       "op": "drop",
+       "id": "b2",
+       "card": "icon:dog",
+       "bin": 1
+      },
+      {
+       "op": "drop",
+       "id": "b2",
+       "card": "icon:dog",
+       "bin": 1
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Cats and dogs are sorted. How many dogs are there?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many dogs?",
+      "right": 4,
+      "tiles": [
+       3,
+       4,
+       7
+      ],
+      "slip": 7,
+      "hint": "Find the dogs box. Count only the dogs.",
+      "not_yet": "Not quite yet. Leave the cats out. Count just the dogs box.",
+      "then": [
+       {
+        "op": "mark",
+        "id": "b2",
+        "part": "bin1",
+        "style": "glow"
+       }
+      ],
+      "after": "Four dogs! You counted just one box.",
+      "proof": "2 + 2 = 4"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "mark",
+       "id": "b2",
+       "part": "bin1",
+       "style": "off"
+      }
+     ]
+    },
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the box the question asks about. Count only that box!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "countboard",
+       "at": "left",
+       "n": 4,
+       "icon": "flatcircle",
+       "layout": "rows"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "countboard",
+       "at": "right",
+       "n": 5,
+       "icon": "flatsquare"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Circles and squares are sorted. How many squares?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many squares?",
+      "right": 5,
+      "tiles": [
+       4,
+       5,
+       9
+      ],
+      "slip": 9,
+      "hint": "Count only the squares.",
+      "not_yet": "Not quite yet. Leave the circles out. Count just the squares.",
+      "then": [
+       {
+        "op": "count",
+        "id": "s2",
+        "n": 5
+       }
+      ],
+      "after": [
+       {
+        "t": "Five squares! Just the squares box.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ],
+      "proof": "2 + 3 = 5"
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The question tells you which box to count."
+    }
+   ]
+  }
+ ]
+}
