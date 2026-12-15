@@ -1,0 +1,352 @@
+{
+ "id": "alg1-sse1-2",
+ "tag": "EXPRESSIONS · GROWTH FORMULA",
+ "title": "Read each part of the formula",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-SSE.A.1-2",
+  "name": "Interpret parts of complicated expressions (P(1 + r)^n)",
+  "slip": "Treats (1 + r)ⁿ as 1 + rⁿ"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Growth formula",
+  "problem": "In P(1 + r)ⁿ, what does the factor (1 + r) represent? In 500(1.04)ᵗ, what is the growth rate?",
+  "kid_answer": "",
+  "answer": "The growth multiplier each period; 4% per period",
+  "open": true
+ },
+ "facts": [
+  "1.04 − 1 = 0.04",
+  "0.04 × 100 = 4",
+  "1 + 0.04 = 1.04",
+  "500 × 1.04 = 520"
+ ],
+ "trick": "In P(1 + r)ⁿ, P is the start and n is how many periods. 1 + r is what you multiply by each period, so the rate r is the part after the 1.",
+ "end": "Read each part of the formula!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a formula.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "P (1 + r)ⁿ"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A growth formula."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is P(1 + r) to the n the same as P plus r to the n?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The power belongs to the whole bracket.",
+      "reply": {
+       "yes": [
+        "Lots of kids split it up.",
+        "The power applies to the whole bracket, 1 + r, not just r."
+       ],
+       "no": "Right! The bracket stays together."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "P is where you start.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "P: the starting amount",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "1 + r is what you multiply by each period: the growth multiplier.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "1 + r: the multiplier each period",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "n is how many periods pass.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "n: the number of periods",
+         "when": 0.5
+        }
+       ]
+      },
+      "So 500 times 1.04 means 500 grows to 520 after one period."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "500 (1.04)ᵗ"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In 500 times 1.04 to the t, what is the growth rate?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Growth rate",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4% per period",
+        "hear": "4% per period"
+       },
+       {
+        "id": "no",
+        "t": "1.04% per period",
+        "hear": "1.04% per period"
+       }
+      ],
+      "right": "ok",
+      "hint": "1.04 is 1 plus the rate.",
+      "not_yet": "Not quite yet. 1.04 is the multiplier, 1 + r. The rate is the part after the 1: 0.04, which is 4%.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "1.04 = 1 + 0.04  →  4%"
+       }
+      ],
+      "after": "4% per period!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In P(1 + r)ⁿ, P is the start and n is how many periods. 1 + r is what you multiply by each period, so the rate r is the part after the 1!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "P (1 + r)ⁿ"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does (1 + r) represent in P(1 + r)ⁿ?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(1 + r) is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the growth multiplier",
+        "hear": "the growth multiplier"
+       },
+       {
+        "id": "no",
+        "t": "the starting amount",
+        "hear": "the starting amount"
+       }
+      ],
+      "right": "ok",
+      "hint": "What gets multiplied each period?",
+      "not_yet": "Not quite yet. P is the starting amount. 1 + r is the multiplier each period.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "1 + r: the multiplier each period"
+       }
+      ],
+      "after": [
+       {
+        "t": "Read each part of the formula!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The growth multiplier."
+    }
+   ]
+  }
+ ]
+}

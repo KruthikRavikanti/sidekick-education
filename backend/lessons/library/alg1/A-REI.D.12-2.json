@@ -1,0 +1,358 @@
+{
+ "id": "alg1-rei12-2",
+ "tag": "INEQUALITIES · BOUNDARY LINES",
+ "title": "Equal means solid",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.D.12-2",
+  "name": "Use dashed and solid boundaries correctly",
+  "slip": "Draws a solid line for < or >"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Solid or dashed?",
+  "problem": "For y ≤ −x + 4, is the boundary line solid or dashed? For y < 3? Is a point on the line y = 3 a solution of y < 3?",
+  "kid_answer": "",
+  "answer": "Solid; dashed; no",
+  "open": true
+ },
+ "facts": [
+  "0 × 0 + 3 = 3"
+ ],
+ "trick": "With ≤ or ≥, points on the line count, so draw it solid. With < or >, they don't count, so draw it dashed.",
+ "end": "Equal means solid!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an inequality.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "halfplane",
+         "at": "full",
+         "m": -1,
+         "b": 4,
+         "sign": "≤",
+         "points": [
+          [
+           0,
+           0
+          ]
+         ]
+        }
+       ]
+      },
+      "The inequality y ≤ −x + 4."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does ≤ include points where the two sides are equal?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Includes equal?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "≤ means less than or equal to.",
+      "reply": {
+       "no": [
+        "It does!",
+        "≤ means less than or equal, so points on the line count."
+       ],
+       "yes": "Right! So the line counts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "y ≤ −x + 4 has an equals bar. Points on the line count, so it's solid.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "y < 3 has no equals bar. Points on the line don't count, so it's dashed.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "halfplane",
+         "at": "full",
+         "m": 0,
+         "b": 3,
+         "sign": "<",
+         "points": [
+          [
+           0,
+           3
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        {
+         "op": "shade",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "shade",
+       "id": "w",
+       "show": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is a point on the line y = 3 a solution of y < 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "On the line?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 3 less than 3?",
+      "not_yet": "Not quite yet. 3 is not less than 3, so points on the line don't work. That's why it's dashed.",
+      "then": [
+       {
+        "op": "test",
+        "id": "w",
+        "i": 0
+       }
+      ],
+      "after": "No! 3 is not less than 3."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "With ≤ or ≥, points on the line count, so draw it solid. With < or >, they don't count, so draw it dashed!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "halfplane",
+       "at": "full",
+       "m": 0,
+       "b": 3,
+       "sign": "<",
+       "points": [
+        [
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the boundary of y < 3 solid or dashed?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "y < 3 line",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "dashed",
+        "hear": "dashed"
+       },
+       {
+        "id": "no",
+        "t": "solid",
+        "hear": "solid"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does < include equal?",
+      "not_yet": "Not quite yet. < has no equals bar, so points on the line don't count. Draw it dashed.",
+      "then": [
+       {
+        "op": "shade",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Equal means solid!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Dashed. Equal means solid."
+    }
+   ]
+  }
+ ]
+}

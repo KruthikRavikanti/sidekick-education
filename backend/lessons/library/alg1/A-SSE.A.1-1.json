@@ -1,0 +1,326 @@
+{
+ "id": "alg1-sse1-1",
+ "tag": "EXPRESSIONS · PARTS",
+ "title": "Name each part, say what it means",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-SSE.A.1-1",
+  "name": "Name terms, factors, and coefficients in context",
+  "slip": "Mixes up the fixed fee and the cost per guest"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Party cost",
+  "problem": "The cost of a party is 50 + 12n dollars for n guests. What do 50 and 12 mean? In 3x² + 5x − 7, what is the coefficient of x?",
+  "kid_answer": "",
+  "answer": "50 is the fixed fee; 12 is the cost per guest; 5",
+  "open": true
+ },
+ "facts": [
+  "12 × 1 = 12",
+  "50 + 12 = 62",
+  "50 + 24 = 74",
+  "12 × 2 = 24"
+ ],
+ "trick": "A term on its own, like 50, is a fixed amount. A coefficient multiplies the variable, so it's the amount for each one.",
+ "end": "Name each part, say what it means!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an expression.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "exprparts",
+         "at": "full",
+         "expr": "50 + 12n"
+        }
+       ]
+      },
+      "The cost of a party: 50 + 12n dollars."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 50 the cost for each guest?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Per guest?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does the 50 change when n changes?",
+      "reply": {
+       "yes": [
+        "Lots of kids mix them up.",
+        "50 stays the same no matter how many guests. It's a fixed fee."
+       ],
+       "no": "Right! Let's name the parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "50 is a constant. It doesn't change with n: a fixed fee.",
+       "do": [
+        {
+         "op": "name",
+         "id": "p",
+         "kind": "constant",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "12 is the coefficient of n. It multiplies the number of guests.",
+       "do": [
+        {
+         "op": "name",
+         "id": "p",
+         "kind": "coefficient",
+         "when": 0.5
+        }
+       ]
+      },
+      "So each guest adds 12 dollars. 1 guest costs 62. 2 guests cost 74."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "exprparts",
+       "at": "full",
+       "expr": "3x^2 + 5x − 7"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In 3x squared plus 5x minus 7, what is the coefficient of x?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Coefficient of x",
+      "right": 5,
+      "proof": "5 × 1 = 5",
+      "tiles": [
+       5,
+       3,
+       7
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "name",
+        "id": "y",
+        "kind": "coefficient"
+       }
+      ],
+      "hint": "Which number multiplies x, not x squared?",
+      "not_yet": "Not quite yet. 3 multiplies x squared. The number in front of x is 5.",
+      "after": "5!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A term on its own, like 50, is a fixed amount. A coefficient multiplies the variable, so it's the amount for each one!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "exprparts",
+       "at": "full",
+       "expr": "50 + 12n"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the 12 mean in 50 + 12n?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "12 means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "cost per guest",
+        "hear": "cost per guest"
+       },
+       {
+        "id": "no",
+        "t": "the fixed fee",
+        "hear": "the fixed fee"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does 12 change the total when n changes?",
+      "not_yet": "Not quite yet. 50 is the fixed fee. 12 multiplies n, so it's the cost for each guest.",
+      "then": [
+       {
+        "op": "name",
+        "id": "f",
+        "kind": "coefficient"
+       }
+      ],
+      "after": [
+       {
+        "t": "Name each part, say what it means!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The cost per guest."
+    }
+   ]
+  }
+ ]
+}

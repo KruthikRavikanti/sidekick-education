@@ -1,0 +1,353 @@
+{
+ "id": "alg1-rei10-1",
+ "tag": "GRAPHS · SOLUTIONS",
+ "title": "Every point on the line works",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.D.10-1",
+  "name": "Know every point on the graph is a solution",
+  "slip": "Thinks only the intercepts are solutions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "On the line?",
+  "problem": "Is (2, 7) on the graph of y = 3x + 1? Is (1, 5)? How many points on the line y = 3x + 1 are solutions of the equation?",
+  "kid_answer": "",
+  "answer": "Yes; no; all of them, infinitely many",
+  "open": true
+ },
+ "facts": [
+  "3 × 2 + 1 = 7",
+  "3 × 1 + 1 = 4",
+  "3 × 0 + 1 = 1"
+ ],
+ "trick": "A graph is a picture of every solution. Each point on the line makes the equation true, and each point off it doesn't.",
+ "end": "Every point on the line works!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 5,
+         "ymin": 0,
+         "ymax": 15,
+         "ystep": 3,
+         "big": true
+        },
+        {
+         "op": "line",
+         "id": "t",
+         "m": 3,
+         "b": 1,
+         "color": "sun"
+        }
+       ]
+      },
+      "The line y = 3x + 1."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are the points where the line crosses an axis the only solutions?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only those?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Try any point on the line.",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "Every point on the line is a solution, not just where it crosses an axis."
+       ],
+       "no": "Right! Let's test some."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Try (2, 7). 3 times 2 plus 1 is 7. True, and it's on the line.",
+       "do": [
+        {
+         "op": "point",
+         "id": "t",
+         "x": 2,
+         "y": 7,
+         "label": "(2, 7)",
+         "color": "sun"
+        }
+       ]
+      },
+      {
+       "t": "Try (1, 5). 3 times 1 plus 1 is 4, not 5. Off the line.",
+       "do": [
+        {
+         "op": "point",
+         "id": "t",
+         "x": 1,
+         "y": 5,
+         "label": "(1, 5)",
+         "color": "orange"
+        }
+       ]
+      },
+      "Every point on the line makes the equation true. There are infinitely many."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! How many points on the line y = 3x + 1 are solutions?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "all of them",
+        "hear": "all of them"
+       },
+       {
+        "id": "no",
+        "t": "only the intercepts",
+        "hear": "only the intercepts"
+       }
+      ],
+      "right": "ok",
+      "hint": "Try (3, 10).",
+      "not_yet": "Not quite yet. (3, 10) works too: 3 × 3 + 1 = 10. Every point on the line is a solution.",
+      "then": [
+       {
+        "op": "point",
+        "id": "t",
+        "x": 3,
+        "y": 10,
+        "label": "(3, 10)",
+        "color": "sun"
+       }
+      ],
+      "after": "All of them!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A graph is a picture of every solution. Each point on the line makes the equation true, and each point off it doesn't!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 5,
+       "ymin": 0,
+       "ymax": 15,
+       "ystep": 3,
+       "big": true
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 3,
+       "b": 1,
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is (1, 5) a solution of y = 3x + 1?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(1, 5)?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it gives 4",
+        "hear": "no, it gives 4"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find 3 × 1 + 1.",
+      "not_yet": "Not quite yet. 3 × 1 + 1 = 4, not 5, so (1, 5) is off the line.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 1,
+        "y": 5,
+        "label": "(1, 5)",
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Every point on the line works!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Every point on the line works, and only those."
+    }
+   ]
+  }
+ ]
+}

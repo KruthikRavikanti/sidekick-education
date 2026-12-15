@@ -1,0 +1,376 @@
+{
+ "id": "alg1-bf1-2",
+ "tag": "FUNCTIONS · COMBINE",
+ "title": "Add the parts together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-BF.A.1-2",
+  "name": "Combine functions with arithmetic operations",
+  "slip": "Leaves out the constant part"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cooling drink",
+  "problem": "A cooling drink's temperature is a decaying exponential plus room temperature of 70. Which form fits: T(t) = 70 + 110(0.9)ᵗ or T(t) = 110(0.9)ᵗ? If f(x) = 2x and g(x) = x + 3, find (f + g)(x).",
+  "kid_answer": "",
+  "answer": "70 + 110(0.9)ᵗ; 3x + 3",
+  "open": true
+ },
+ "facts": [
+  "70 + 110 = 180",
+  "2 + 1 = 3"
+ ],
+ "trick": "Some functions are two simpler functions added together. Find each part: here, a part that fades away, plus a part that stays.",
+ "end": "Add the parts together!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a grid.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 20,
+         "ymin": 0,
+         "ymax": 200,
+         "step": 2,
+         "ystep": 20,
+         "xlabel": "minutes",
+         "ylabel": "°F",
+         "big": true
+        }
+       ]
+      },
+      "A hot drink cooling in a 70 degree room."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Will the drink cool all the way down to 0 degrees?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Down to 0?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How warm is the room?",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "It can't get colder than the room. It levels off at 70."
+       ],
+       "no": "Right! It stops at room temperature."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "110 times 0.9 to the t fades toward 0.",
+       "do": [
+        {
+         "op": "graph",
+         "id": "t",
+         "rule": "110*0.9^x",
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Add 70, the room temperature, and the whole curve lifts up.",
+       "do": [
+        {
+         "op": "graph",
+         "id": "t",
+         "rule": "70+110*0.9^x",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "It starts at 70 plus 110, which is 180, and levels off at 70.",
+       "do": [
+        {
+         "op": "line",
+         "id": "t",
+         "through": [
+          [
+           0,
+           70
+          ],
+          [
+           20,
+           70
+          ]
+         ],
+         "dashed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "f(x) = 2x",
+        "g(x) = x + 3",
+        "(f + g)(x) = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! f(x) is 2x and g(x) is x plus 3. What is f plus g?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(f + g)(x)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3x + 3",
+        "hear": "3x + 3"
+       },
+       {
+        "id": "no",
+        "t": "2x + 3",
+        "hear": "2x + 3"
+       }
+      ],
+      "right": "ok",
+      "hint": "Add the two functions term by term.",
+      "not_yet": "Not quite yet. 2x + 3 leaves out g's x. 2x + x is 3x, so it's 3x + 3.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "(f + g)(x) = 2x + x + 3",
+         "= 3x + 3"
+        ]
+       }
+      ],
+      "after": "3x + 3!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some functions are two simpler functions added together. Find each part: here, a part that fades away, plus a part that stays!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 20,
+       "ymin": 0,
+       "ymax": 200,
+       "step": 2,
+       "ystep": 20,
+       "xlabel": "minutes",
+       "ylabel": "°F",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which form fits the cooling drink?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits the drink",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "70 + 110(0.9)ᵗ",
+        "hear": "70 + 110(0.9)ᵗ"
+       },
+       {
+        "id": "no",
+        "t": "110(0.9)ᵗ",
+        "hear": "110(0.9)ᵗ"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one levels off at room temperature?",
+      "not_yet": "Not quite yet. 110(0.9)ᵗ cools toward 0. Adding 70 makes it level off at room temperature.",
+      "then": [
+       {
+        "op": "graph",
+        "id": "f",
+        "rule": "70+110*0.9^x",
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Add the parts together!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "70 + 110(0.9)ᵗ. Add the parts."
+    }
+   ]
+  }
+ ]
+}

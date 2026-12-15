@@ -1,0 +1,353 @@
+{
+ "id": "alg1-rei12-1",
+ "tag": "INEQUALITIES · HALF-PLANES",
+ "title": "Test a point, then shade",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.D.12-1",
+  "name": "Graph a linear inequality as a half-plane",
+  "slip": "Shades the side that doesn't work"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Which side?",
+  "problem": "For y > 2x + 1, is (0, 0) in the solution region? Which side do you shade? Is (0, 5) a solution of y > 2x + 1?",
+  "kid_answer": "",
+  "answer": "No; shade above the line; yes",
+  "open": true
+ },
+ "facts": [
+  "2 × 0 + 1 = 1"
+ ],
+ "trick": "Pick a test point not on the line, like (0, 0). Put it in. If it's true, shade its side. If not, shade the other side.",
+ "end": "Test a point, then shade!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an inequality.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "halfplane",
+         "at": "full",
+         "m": 2,
+         "b": 1,
+         "sign": ">",
+         "points": [
+          [
+           0,
+           0
+          ],
+          [
+           0,
+           5
+          ]
+         ]
+        }
+       ]
+      },
+      "The inequality y > 2x + 1."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you always shade below the line?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always below?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A test point decides.",
+      "reply": {
+       "yes": [
+        "Lots of kids shade below every time.",
+        "A test point tells you which side. Sometimes it's above."
+       ],
+       "no": "Right! Test a point."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Test (0, 0). Is 0 greater than 2 times 0 plus 1? 0 is not more than 1.",
+       "do": [
+        {
+         "op": "test",
+         "id": "p",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      "False. So (0, 0) is not a solution, and its side doesn't get shaded.",
+      {
+       "t": "Shade the other side: above the line.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "clear",
+       "id": "p"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is (0, 5) a solution of y > 2x + 1?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(0, 5)?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 5 more than 2 × 0 + 1?",
+      "not_yet": "Not quite yet. 5 is more than 1, so (0, 5) works. It's in the shaded region.",
+      "then": [
+       {
+        "op": "test",
+        "id": "p",
+        "i": 1
+       },
+       {
+        "op": "shade",
+        "id": "p"
+       }
+      ],
+      "after": "Yes! 5 > 1."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Pick a test point not on the line, like (0, 0). Put it in. If it's true, shade its side. If not, shade the other side!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "halfplane",
+       "at": "full",
+       "m": 2,
+       "b": 1,
+       "sign": ">",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         5
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which side of y = 2x + 1 do you shade for y > 2x + 1?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shade",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "above the line",
+        "hear": "above the line"
+       },
+       {
+        "id": "no",
+        "t": "below the line",
+        "hear": "below the line"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where is (0, 0), and did it work?",
+      "not_yet": "Not quite yet. (0, 0) is below, and it didn't work. So shade above.",
+      "then": [
+       {
+        "op": "test",
+        "id": "f",
+        "i": 0
+       },
+       {
+        "op": "shade",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Test a point, then shade!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Above. Test a point, then shade."
+    }
+   ]
+  }
+ ]
+}

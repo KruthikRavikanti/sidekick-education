@@ -1,0 +1,358 @@
+{
+ "id": "alg1-sse3-3",
+ "tag": "EXPONENTS · REWRITE GROWTH",
+ "title": "Powers of powers multiply",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-SSE.B.3-3",
+  "name": "Rewrite exponential expressions (1.15^t = (1.15^(1/12))^(12t))",
+  "slip": "Multiplies the base instead of the power"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Yearly to monthly",
+  "problem": "Rewrite 1.15ᵗ to show the approximate monthly rate. 2³ᵗ is the same as what base to the t?",
+  "kid_answer": "",
+  "answer": "(¹²√1.15)¹²ᵗ, about 1.0117¹²ᵗ; 8ᵗ",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 × 2 = 8",
+  "2 × 3 = 6",
+  "1.15 × 12 = 13.8"
+ ],
+ "trick": "A power of a power multiplies the exponents. So you can split one exponent into two parts, like 3t into 3 times t, or t into 1/12 times 12t.",
+ "end": "Powers of powers multiply!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an expression.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "2³ᵗ = (2³)ᵗ"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "2 to the 3t."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 2 to the 3t the same as 6 to the t?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "6 to the t?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "2 to the 3 is 2 × 2 × 2.",
+      "reply": {
+       "yes": [
+        "Lots of kids multiply the base.",
+        "2 to the 3 is 8, not 6. So it's 8 to the t."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "2 to the 3t is 2 cubed, to the t. Powers of powers multiply.",
+       "do": []
+      },
+      {
+       "t": "2 cubed is 2 times 2 times 2: 8. So it's 8 to the t.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "= 8ᵗ",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now yearly growth: 1.15 to the t. Split t into one twelfth, times 12t.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "1.15ᵗ = (¹²√1.15)¹²ᵗ"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "The twelfth root of 1.15 is about 1.0117: about 1.2 percent a month.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "≈ 1.0117¹²ᵗ: about 1.2% a month",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "2³ᵗ = ?ᵗ"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 2 to the 3t equals what base to the t?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Base",
+      "right": 8,
+      "proof": "2 × 2 × 2 = 8",
+      "tiles": [
+       8,
+       6,
+       5
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "2³ᵗ = (2³)ᵗ = 8ᵗ"
+        ]
+       }
+      ],
+      "hint": "Work out 2 to the 3.",
+      "not_yet": "Not quite yet. 6 is 2 × 3. The base is 2 to the 3: 2 × 2 × 2 = 8.",
+      "after": "8!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A power of a power multiplies the exponents. So you can split one exponent into two parts, like 3t into 3 times t, or t into 1/12 times 12t!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "1.15ᵗ = (¹²√1.15)¹²ᵗ"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which rewrite shows the monthly rate?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Monthly form",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "≈ 1.0117¹²ᵗ",
+        "hear": "≈ 1.0117¹²ᵗ"
+       },
+       {
+        "id": "no",
+        "t": "(1.15 × 12)ᵗ",
+        "hear": "(1.15 × 12)ᵗ"
+       }
+      ],
+      "right": "ok",
+      "hint": "Split the exponent, don't multiply the base.",
+      "not_yet": "Not quite yet. Multiplying the base by 12 makes it grow far too fast. Split the exponent instead: t is 1/12 of 12t.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "≈ 1.0117¹²ᵗ: about 1.2% a month"
+       }
+      ],
+      "after": [
+       {
+        "t": "Powers of powers multiply!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "About 1.0117 to the 12t."
+    }
+   ]
+  }
+ ]
+}

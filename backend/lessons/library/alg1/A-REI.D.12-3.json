@@ -1,0 +1,395 @@
+{
+ "id": "alg1-rei12-3",
+ "tag": "INEQUALITIES · SYSTEMS",
+ "title": "Only the overlap counts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.D.12-3",
+  "name": "Graph systems of inequalities",
+  "slip": "Counts everything that's shaded at all"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two at once",
+  "problem": "For the system y ≥ x and y ≤ 4, is (1, 3) a solution? Is (5, 3)? Is the solution where the shadings overlap, or everything shaded?",
+  "kid_answer": "",
+  "answer": "Yes; no; where they overlap",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A system needs both inequalities to be true. Shade each one; the answer is only where the shadings overlap.",
+ "end": "Only the overlap counts!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a system.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 6,
+         "ymin": 0,
+         "ymax": 6,
+         "big": true
+        }
+       ]
+      },
+      "The system y ≥ x and y ≤ 4."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is every shaded point a solution of the system?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every shaded?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The point has to work in both.",
+      "reply": {
+       "yes": [
+        "Lots of kids count all of it.",
+        "A point shaded by only one inequality fails the other."
+       ],
+       "no": "Right! Only the overlap."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Shade y ≥ x: above the line y = x.",
+       "do": [
+        {
+         "op": "region",
+         "id": "p",
+         "m": 1,
+         "b": 0,
+         "side": "above",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Shade y ≤ 4: below the line y = 4.",
+       "do": [
+        {
+         "op": "region",
+         "id": "p",
+         "m": 0,
+         "b": 4,
+         "side": "below",
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The answer is where both shadings overlap. (1, 3) is in it.",
+       "do": [
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           4
+          ],
+          [
+           0,
+           4
+          ]
+         ],
+         "color": "lime",
+         "name": "both",
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 1,
+         "y": 3,
+         "label": "(1, 3)",
+         "color": "sun"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is the solution where the shadings overlap, or everything shaded?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solution",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "where they overlap",
+        "hear": "where they overlap"
+       },
+       {
+        "id": "no",
+        "t": "everything shaded",
+        "hear": "everything shaded"
+       }
+      ],
+      "right": "ok",
+      "hint": "The point has to work in both.",
+      "not_yet": "Not quite yet. A point in only one shading fails the other inequality. Only the overlap works.",
+      "then": [],
+      "after": "Where they overlap!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A system needs both inequalities to be true. Shade each one; the answer is only where the shadings overlap!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 6,
+       "big": true
+      },
+      {
+       "op": "region",
+       "id": "f",
+       "m": 1,
+       "b": 0,
+       "side": "above",
+       "color": "sun"
+      },
+      {
+       "op": "region",
+       "id": "f",
+       "m": 0,
+       "b": 4,
+       "side": "below",
+       "color": "orange"
+      },
+      {
+       "op": "shape",
+       "id": "f",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         4,
+         4
+        ],
+        [
+         0,
+         4
+        ]
+       ],
+       "color": "lime",
+       "name": "both"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is (5, 3) a solution of the system?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(5, 3)?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, 3 is less than 5",
+        "hear": "no, 3 is less than 5"
+       },
+       {
+        "id": "no",
+        "t": "yes, it's shaded",
+        "hear": "yes, it's shaded"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is y ≥ x true for (5, 3)?",
+      "not_yet": "Not quite yet. (5, 3) is under y ≤ 4, but 3 is not at least 5. It's not in the overlap.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 5,
+        "y": 3,
+        "label": "(5, 3)",
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Only the overlap counts!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Only the overlap counts."
+    }
+   ]
+  }
+ ]
+}

@@ -709,3 +709,12 @@
 - Write the equation piece's sides with a true minus (−3x), or the board shows a hyphen.
 - "behind" is banned even as "left behind at school"; "can't fit everyone" works.
 - Keep points off the edges of a coordgrid (pizza grid goes to 6 and 30, not 5 and 25), and keep two labelled points at least two squares apart.
+
+## Algebra 1, part 2: systems, inequalities, expressions (A-REI.C to F-BF.A.1)
+
+- New piece `diffsquares`: an a by a square with a b by b corner cut out, split into two strips, and one strip slid round into an (a + b) by (a − b) rectangle. Labels that are not a single letter or number get brackets before squaring, so 3a shows as (3a)² and x² as (x²)².
+- Two `coordgrid` regions in the same color make the overlap hard to see. Color them sun and orange, then lay a lime `shape` over the overlap when you say "only the overlap counts".
+- `system` with a fraction slope prints "(−2/3)x". When checking a point in a standard-form system, a `write` with "2(3) + 3(2) = 12 ✓" lines reads better.
+- `write` raises superscript digits (¹²) and the font raises ᵗ, so "(¹²√1.15)¹²ᵗ" and "1.0117¹²ᵗ" look right. Avoid caret notation like 1.15^(1/12) on the board.
+- `halfplane` draws the boundary solid or dashed from the sign, and its `test` op prints the substituted check, so test, then shade, is the whole picture.
+- `coordgrid` `graph` with a rule like "70+110*0.9^x" plus a dashed `line` at 70 shows a function as a sum of a decaying part and a constant.

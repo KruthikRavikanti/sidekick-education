@@ -1,0 +1,373 @@
+{
+ "id": "alg1-sse2-1",
+ "tag": "FACTORING · DIFFERENCE OF SQUARES",
+ "title": "Spot the two squares",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-SSE.A.2-1",
+  "name": "See x^4 - y^4 as a difference of squares",
+  "slip": "Sees no pattern to start from"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two squares",
+  "problem": "Factor x⁴ − y⁴ completely. Factor 9a² − 16.",
+  "kid_answer": "",
+  "answer": "(x² + y²)(x + y)(x − y); (3a + 4)(3a − 4)",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "4 × 4 = 16"
+ ],
+ "trick": "A square minus a square always factors: a² − b² = (a + b)(a − b). Look for hidden squares, like x⁴ = (x²)² and 9a² = (3a)².",
+ "end": "Spot the two squares!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a square.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "diffsquares",
+         "at": "full",
+         "a": 6,
+         "b": 2,
+         "la": "a",
+         "lb": "b"
+        }
+       ]
+      },
+      "A square with side a."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a square minus a square always be factored?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Watch what happens when we cut and slide.",
+      "reply": {
+       "no": [
+        "It always can!",
+        "Watch: the leftover piece rearranges into a rectangle."
+       ],
+       "yes": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Cut a small square, b by b, from the corner. What's left is a squared minus b squared.",
+       "do": [
+        {
+         "op": "cut",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Split the L-shape into two strips.",
+       "do": [
+        {
+         "op": "split",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Slide one strip round. Now it's a rectangle: a plus b long, a minus b tall.",
+       "do": [
+        {
+         "op": "move",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So a squared minus b squared is (a + b) times (a − b).",
+       "do": [
+        {
+         "op": "write",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "diffsquares",
+       "at": "full",
+       "a": 6,
+       "b": 4,
+       "la": "3a",
+       "lb": "4"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 9a squared is 3a, squared. 16 is 4 squared. Factor 9a squared minus 16."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Factors",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(3a + 4)(3a − 4)",
+        "hear": "(3a + 4)(3a − 4)"
+       },
+       {
+        "id": "no",
+        "t": "(3a − 4)²",
+        "hear": "(3a − 4)²"
+       }
+      ],
+      "right": "ok",
+      "hint": "Use a² − b² = (a + b)(a − b).",
+      "not_yet": "Not quite yet. (3a − 4)² gives a middle term. A difference of squares gives (3a + 4)(3a − 4).",
+      "then": [
+       {
+        "op": "move",
+        "id": "y"
+       },
+       {
+        "op": "write",
+        "id": "y"
+       }
+      ],
+      "after": "(3a + 4)(3a − 4)!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A square minus a square always factors: a² − b² = (a + b)(a − b). Look for hidden squares, like x⁴ = (x²)² and 9a² = (3a)²!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "diffsquares",
+       "at": "full",
+       "a": 6,
+       "b": 2,
+       "la": "x²",
+       "lb": "y²"
+      },
+      {
+       "op": "write",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is x⁴ − y⁴ factored completely?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Completely",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(x² + y²)(x + y)(x − y)",
+        "hear": "(x² + y²)(x + y)(x − y)"
+       },
+       {
+        "id": "no",
+        "t": "(x² + y²)(x² − y²)",
+        "hear": "(x² + y²)(x² − y²)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is x² − y² still a difference of squares?",
+      "not_yet": "Not quite yet. x² − y² is another difference of squares, so factor it again: (x + y)(x − y).",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "x⁴ − y⁴ = (x² + y²)(x² − y²)",
+         "= (x² + y²)(x + y)(x − y)"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Spot the two squares!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "(x² + y²)(x + y)(x − y)."
+    }
+   ]
+  }
+ ]
+}

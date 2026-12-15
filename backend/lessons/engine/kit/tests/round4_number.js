@@ -543,3 +543,8 @@ r = run('verbals', { text: 'The barking dog woke the baby.', verbal: 'barking', 
 refuses('verbals infinitive without to', () => run('verbals', { text: 'I love reading.', verbal: 'reading', kind: 'infinitive' }));
 refuses('verbals missing', () => run('verbals', { text: 'I love to read.', verbal: 'to swim', kind: 'infinitive' }));
 r = run('moods', { kinds: ['indicative', 'imperative', 'subjunctive'], cards: ['Close the door.'] }, [{ op: 'drop', card: 'Close the door.', bin: 1 }]); ok('moods sort', r.text.includes('gives a command') && r.text.includes('Close the door.'));
+// diffsquares: a² − b² as a picture
+r = run('diffsquares', { a: 6, b: 2, la: 'a', lb: 'b' }, [{ op: 'move' }, { op: 'write' }]); ok('diffsquares letters', r.text.includes('a² − b² = (a + b)(a − b)') && r.html.includes('data-part="rect"'));
+r = run('diffsquares', { a: 6, b: 4, la: '3a', lb: '4' }, [{ op: 'write' }]); ok('diffsquares 9a² − 16', r.text.includes('(3a)² − 4² = (3a + 4)(3a − 4)'));
+r = run('diffsquares', { a: 6, b: 2, la: 'x²', lb: 'y²' }, [{ op: 'write' }]); ok('diffsquares x⁴', r.text.includes('(x²)² − (y²)² = (x² + y²)(x² − y²)'));
+refuses('diffsquares b too big', () => run('diffsquares', { a: 4, b: 4 }));

@@ -1,0 +1,371 @@
+{
+ "id": "alg1-rei6-2",
+ "tag": "SYSTEMS · GRAPHING",
+ "title": "Where they cross is the answer",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.C.6-2",
+  "name": "Solve approximately by graphing",
+  "slip": "Reads the crossing point backwards"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Graph them",
+  "problem": "Graph y = 2x − 1 and y = −x + 5. Estimate where they cross. Lines y = x + 2 and y = x − 3: how many solutions?",
+  "kid_answer": "",
+  "answer": "(2, 3); none",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 − 1 = 3",
+  "5 − 2 = 3"
+ ],
+ "trick": "Graph both lines. The point where they cross works in both equations. Read it across first, then up: (x, y).",
+ "end": "Where they cross is the answer!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two lines.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "system",
+         "at": "full",
+         "a": {
+          "m": 2,
+          "b": -1
+         },
+         "b": {
+          "m": -1,
+          "b": 5
+         },
+         "range": 6
+        }
+       ]
+      },
+      "Two lines to graph."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the crossing point written as (across, up)?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Across first?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "x comes first.",
+      "reply": {
+       "no": [
+        "Lots of kids flip it.",
+        "x is across and comes first, then y is up."
+       ],
+       "yes": "Right! Across, then up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Draw both lines.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "They cross at 2 across, 3 up: (2, 3).",
+       "do": [
+        {
+         "op": "meet",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Check it in both: 2 times 2 minus 1 is 3, and 5 minus 2 is 3.",
+       "do": [
+        {
+         "op": "check",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "system",
+       "at": "full",
+       "a": {
+        "m": 1,
+        "b": 2
+       },
+       "b": {
+        "m": 1,
+        "b": -3
+       },
+       "range": 6
+      },
+      {
+       "op": "line",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! y = x + 2 and y = x − 3. How many solutions?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solutions",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "none",
+        "hear": "none"
+       },
+       {
+        "id": "no",
+        "t": "one",
+        "hear": "one"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do these lines ever cross?",
+      "not_yet": "Not quite yet. Both have slope 1, so they're parallel. They never cross: no solution.",
+      "then": [
+       {
+        "op": "meet",
+        "id": "y"
+       }
+      ],
+      "after": "None! They're parallel."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Graph both lines. The point where they cross works in both equations. Read it across first, then up: (x, y)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "system",
+       "at": "full",
+       "a": {
+        "m": 2,
+        "b": -1
+       },
+       "b": {
+        "m": -1,
+        "b": 5
+       },
+       "range": 6
+      },
+      {
+       "op": "line",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where do y = 2x − 1 and y = −x + 5 cross?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "They cross at",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(2, 3)",
+        "hear": "(2, 3)"
+       },
+       {
+        "id": "no",
+        "t": "(3, 2)",
+        "hear": "(3, 2)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read across first.",
+      "not_yet": "Not quite yet. (3, 2) reads it backwards. It's 2 across and 3 up: (2, 3).",
+      "then": [
+       {
+        "op": "meet",
+        "id": "f"
+       },
+       {
+        "op": "check",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Where they cross is the answer!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "(2, 3). Where they cross is the answer."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,351 @@
+{
+ "id": "alg1-sse3-2",
+ "tag": "QUADRATICS · MINIMUM",
+ "title": "Add it, then take it back",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-SSE.B.3-2",
+  "name": "Complete the square to find the max or min",
+  "slip": "Adds 9 without taking it back out"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Lowest point",
+  "problem": "Complete the square: x² + 6x + 5. What is the minimum value? Complete the square: x² − 4x + 1.",
+  "kid_answer": "",
+  "answer": "(x + 3)² − 4, minimum −4; (x − 2)² − 3",
+  "open": true
+ },
+ "facts": [
+  "6 ÷ 2 = 3",
+  "3 × 3 = 9",
+  "9 − 5 = 4",
+  "4 ÷ 2 = 2",
+  "2 × 2 = 4",
+  "4 − 1 = 3"
+ ],
+ "trick": "Add the number that makes a perfect square, then take the same number away, so the value doesn't change. A square is never below 0, so the number left is the lowest value.",
+ "end": "Add it, then take it back!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a quadratic.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "completesquare",
+         "at": "full",
+         "b": 6,
+         "c": 5
+        }
+       ]
+      },
+      "x² + 6x + 5 as a picture."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If you add 9 to make a perfect square, must you also take 9 away?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Take it away?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "The expression can't change its value.",
+      "reply": {
+       "no": [
+        "Lots of kids just add it.",
+        "Adding 9 changes the value. Take 9 back out so it stays the same."
+       ],
+       "yes": "Right! Add it, then take it back."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Half of 6 is 3, and 3 squared is 9. Add 9 and take 9 away.",
+       "do": [
+        {
+         "op": "next",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "next",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "So it's (x + 3) squared, minus 9, plus 5: (x + 3) squared minus 4.",
+       "do": [
+        {
+         "op": "all",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A square is never below 0, so the lowest value is negative 4, when x is negative 3.",
+       "do": [
+        {
+         "op": "low",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "completesquare",
+       "at": "full",
+       "b": -4,
+       "c": 1
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Complete the square for x squared minus 4x plus 1."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Squared form",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(x − 2)² − 3",
+        "hear": "(x − 2)² − 3"
+       },
+       {
+        "id": "no",
+        "t": "(x − 2)² + 1",
+        "hear": "(x − 2)² + 1"
+       }
+      ],
+      "right": "ok",
+      "hint": "Add 4, then take 4 away.",
+      "not_yet": "Not quite yet. (x − 2)² + 1 forgets to take the 4 back. 1 − 4 = −3.",
+      "then": [
+       {
+        "op": "all",
+        "id": "y"
+       }
+      ],
+      "after": "(x − 2)² − 3!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Add the number that makes a perfect square, then take the same number away, so the value doesn't change. A square is never below 0, so the number left is the lowest value!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "completesquare",
+       "at": "full",
+       "b": 6,
+       "c": 5
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is x² + 6x + 5 with the square completed?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Squared form",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(x + 3)² − 4",
+        "hear": "(x + 3)² − 4"
+       },
+       {
+        "id": "no",
+        "t": "(x + 3)² + 5",
+        "hear": "(x + 3)² + 5"
+       }
+      ],
+      "right": "ok",
+      "hint": "Did the 9 get taken back out?",
+      "not_yet": "Not quite yet. (x + 3)² + 5 adds 9 without taking it back. 5 − 9 = −4.",
+      "then": [
+       {
+        "op": "all",
+        "id": "f"
+       },
+       {
+        "op": "low",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Add it, then take it back!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "(x + 3)² − 4. Add it, then take it back."
+    }
+   ]
+  }
+ ]
+}
