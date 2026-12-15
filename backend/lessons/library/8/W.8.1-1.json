@@ -1,0 +1,396 @@
+{
+ "id": "w-8-1-1",
+ "tag": "WRITING · CLAIM AND COUNTERCLAIM",
+ "title": "Set your claim apart from theirs",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.1-1",
+  "name": "Introduce claims, acknowledge and distinguish them from alternate claims",
+  "slip": "Ignores the other side"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Phones in class",
+  "problem": "Write an introduction with a claim and distinguish it from an opposing claim. Does a strong argument ignore the other side?",
+  "kid_answer": "",
+  "answer": "Such as: \"Some say phones help with research, but phones should stay in lockers during class so students can focus.\"; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Name the other side fairly, then show how your claim is different and why it holds up. Words like while, although and but help.",
+ "end": "Set your claim apart from theirs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an argument.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Phones should stay in lockers during class.",
+         "reasons": [
+          {
+           "t": "Students focus better",
+           "ev": []
+          }
+         ]
+        }
+       ]
+      },
+      "Here's a claim with one reason."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a strong argument ignore the other side?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ignore it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would a reader trust you more if you face it?",
+      "reply": {
+       "yes": [
+        "Lots of kids leave it out.",
+        "Facing the other side, then setting your claim apart, makes you more convincing."
+       ],
+       "no": "Right! Let's add it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's our claim. Now name what the other side says.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Phones should stay in lockers during class.",
+         "reasons": [
+          {
+           "t": "Students focus better",
+           "ev": []
+          }
+         ],
+         "counter": "?",
+         "rebut": "?"
+        }
+       ]
+      },
+      {
+       "t": "Some say phones help with research.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "counter",
+         "value": "Phones help with research",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then set your claim apart: class laptops can do that, without the distractions.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "rebut",
+         "value": "Class laptops do that without distractions",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "In an introduction: Although some say phones help, they belong in lockers during class.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Although some say phones help with",
+          "research, they belong in lockers",
+          "during class so students can focus."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Phones should be banned. They are bad."
+       },
+       "right": {
+        "title": "B",
+        "text": "Some say phones help with research, but class laptops do that without the distractions."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one sets the claim apart from the other side?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sets it apart",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one mentions what others think?",
+      "not_yet": "Not quite yet. A only gives one side. B names the other side, then shows how the claim is different.",
+      "then": [],
+      "after": "B! It faces the other side."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Name the other side fairly, then show how your claim is different and why it holds up. Words like while, although and but help!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "argument",
+       "at": "full",
+       "claim": "Phones should stay in lockers during class.",
+       "reasons": [
+        {
+         "t": "Students focus better",
+         "ev": []
+        }
+       ],
+       "counter": "?",
+       "rebut": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What should the introduction include?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An intro has",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "claim and other side",
+        "hear": "claim and other side"
+       },
+       {
+        "id": "no",
+        "t": "only my side",
+        "hear": "only my side"
+       }
+      ],
+      "right": "ok",
+      "hint": "What made the strong introduction strong?",
+      "not_yet": "Not quite yet. Only your side leaves it weak. Name the other side, then set your claim apart.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "counter",
+        "value": "Phones help with research"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "rebut",
+        "value": "Class laptops do that without distractions"
+       }
+      ],
+      "after": [
+       {
+        "t": "Set your claim apart from theirs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Set your claim apart from theirs."
+    }
+   ]
+  }
+ ]
+}

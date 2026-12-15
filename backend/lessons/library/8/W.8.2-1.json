@@ -1,0 +1,415 @@
+{
+ "id": "w-8-2-1",
+ "tag": "WRITING · ORGANIZE BY CATEGORY",
+ "title": "Sort facts into groups",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.2-1",
+  "name": "Introduce a topic and organize ideas into broader categories",
+  "slip": "Lists facts in no order"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Surviving winter",
+  "problem": "Introduce the topic of how animals survive winter and organize your facts into broader categories. Sort six facts into three categories.",
+  "kid_answer": "",
+  "answer": "Such as: \"Animals survive winter in three main ways: migrating, hibernating and adapting.\" Geese and monarchs migrate; bears and chipmunks hibernate; hares and foxes adapt",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Before you write, sort your facts into a few big groups. Each group becomes a section, and your introduction names the groups.",
+ "end": "Sort facts into groups!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two introductions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Geese fly south.  Bears sleep for months.",
+          "Hares turn white.  Foxes grow thick fur."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Some facts about animals in winter."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you write these facts down in any order?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Any order?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Do some facts go together?",
+      "reply": {
+       "yes": [
+        "Lots of kids list facts as they find them.",
+        "Group facts that go together. Then each group becomes a section."
+       ],
+       "no": "Right! Let's group them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Some animals leave. Some sleep. Some change. Three groups.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "Migrate",
+          "Hibernate",
+          "Adapt"
+         ],
+         "cards": [
+          "Geese fly south",
+          "Bears sleep for months",
+          "Hares turn white",
+          "Monarchs fly to Mexico",
+          "Chipmunks sleep deeply",
+          "Foxes grow thick fur"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Geese and monarchs travel away: migrate.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Geese fly south",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Monarchs fly to Mexico",
+         "bin": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Bears and chipmunks sleep through it: hibernate.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Bears sleep for months",
+         "bin": 1,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Chipmunks sleep deeply",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Hares and foxes change their bodies: adapt.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Hares turn white",
+         "bin": 2,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Foxes grow thick fur",
+         "bin": 2,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "essay",
+       "at": "full",
+       "hook": "How does a tiny chipmunk live through a frozen winter?",
+       "thesis": "Animals survive winter in three main ways.",
+       "points": [
+        "?",
+        "?",
+        "?"
+       ],
+       "close": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The introduction names the groups. What are the three body sections?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sections",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "migrate, hibernate, adapt",
+        "hear": "migrate, hibernate, adapt"
+       },
+       {
+        "id": "no",
+        "t": "geese, bears, hares",
+        "hear": "geese, bears, hares"
+       }
+      ],
+      "right": "ok",
+      "hint": "Use the big groups, not single animals.",
+      "not_yet": "Not quite yet. Geese, bears and hares are single facts. The sections are the big groups: migrate, hibernate, adapt.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "p0",
+        "value": "Some migrate"
+       },
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "p1",
+        "value": "Some hibernate"
+       },
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "p2",
+        "value": "Some adapt"
+       }
+      ],
+      "after": "The three groups!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Before you write, sort your facts into a few big groups. Each group becomes a section, and your introduction names the groups!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Winter is hard on animals, and they survive it in three ways: migrating, hibernating and adapting."
+       },
+       "right": {
+        "title": "B",
+        "text": "Geese fly. Bears sleep. Hares are white. Foxes are furry."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which introduction names the topic and its categories, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best intro",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one names the topic and the groups?",
+      "not_yet": "Not quite yet. B just lists animals. A names the topic and previews the three groups.",
+      "then": [],
+      "after": [
+       {
+        "t": "Sort facts into groups!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Sort facts into groups."
+    }
+   ]
+  }
+ ]
+}

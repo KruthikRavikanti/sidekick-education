@@ -1,0 +1,340 @@
+{
+ "id": "w-8-2-4",
+ "tag": "WRITING · REPORT CONCLUSION",
+ "title": "Pull the groups together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.2-4",
+  "name": "Provide a conclusion",
+  "slip": "Stops without a conclusion"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Surviving winter",
+  "problem": "Write a conclusion for the report on how animals survive winter. Does it support the explanation?",
+  "kid_answer": "",
+  "answer": "Such as: \"Whether they leave, sleep or change, animals have clever ways to make it to spring.\"; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An informative conclusion pulls the main groups together in new words. Then it leaves the reader with a final thought.",
+ "end": "Pull the groups together!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two conclusions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "essay",
+         "at": "full",
+         "hook": "How does a tiny chipmunk live through a frozen winter?",
+         "thesis": "Animals survive winter in three main ways.",
+         "points": [
+          "Some migrate",
+          "Some hibernate",
+          "Some adapt"
+         ],
+         "close": "?"
+        }
+       ]
+      },
+      "Here's the report plan."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a report just stop after the last fact?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just stop?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The reader needs a sense of the whole.",
+      "reply": {
+       "yes": [
+        "Lots of kids stop there.",
+        "A conclusion pulls everything together so the report feels finished."
+       ],
+       "no": "Right! Let's pull it together."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The conclusion goes at the end of the plan.",
+       "do": [
+        {
+         "op": "color",
+         "id": "a",
+         "slot": "close",
+         "when": 0.5
+        }
+       ]
+      },
+      "First, pull the three groups together in new words: whether they leave, sleep or change.",
+      {
+       "t": "Then a final thought: animals have clever ways to make it to spring.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "close",
+         "value": "Leave, sleep or change: they make it to spring",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"Some animals are cute.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does this conclusion support the report's explanation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Supports it?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it mention the three ways?",
+      "not_yet": "Not quite yet. Cute has nothing to do with surviving winter. A conclusion should pull the three ways together.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "pull the three ways together"
+       }
+      ],
+      "after": "No! It misses the point."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An informative conclusion pulls the main groups together in new words. Then it leaves the reader with a final thought!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Whether they leave, sleep or change, animals have clever ways to make it to spring."
+       },
+       "right": {
+        "title": "B",
+        "text": "Bears sleep a lot."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which conclusion pulls the report together, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best conclusion",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one pulls the three groups together?",
+      "not_yet": "Not quite yet. B only talks about bears. A pulls all three groups together and ends with a thought.",
+      "then": [],
+      "after": [
+       {
+        "t": "Pull the groups together!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pull the groups together."
+    }
+   ]
+  }
+ ]
+}

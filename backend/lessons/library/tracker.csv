@@ -1153,24 +1153,24 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1152,RL.8.6-1,8,Reading/ELA,Reading: Literature,Dramatic irony and point of view,Analyze how differences in point of view of characters and audience create suspense or humor,done,8/RL.8.6-1.json,pass,pass,2026-12-15 18:16,Grade 8 literature
 1153,RL.8.7-1,8,Reading/ELA,Reading: Literature,Film or production vs script,Analyze how a filmed or live production stays faithful to or departs from the text,done,8/RL.8.7-1.json,pass,pass,2026-12-15 18:14,Grade 8 literature
 1154,RL.8.9-1,8,Reading/ELA,Reading: Literature,Modern work and traditional sources,"Analyze how a modern work draws on themes, events, or character types from myths and traditional stories",done,8/RL.8.9-1.json,pass,pass,2026-12-15 18:14,Grade 8 literature
-1155,W.8.1-1,8,Reading/ELA,Writing,Arguments that distinguish counterclaims,"Introduce claims, acknowledge and distinguish them from alternate claims",todo,8/W.8.1-1.json,,,,
-1156,W.8.1-2,8,Reading/ELA,Writing,Arguments that distinguish counterclaims,Support claims with logical reasoning and credible evidence,todo,8/W.8.1-2.json,,,,
-1157,W.8.1-3,8,Reading/ELA,Writing,Arguments that distinguish counterclaims,"Use transitions to clarify relationships among claims, counterclaims, reasons, evidence",todo,8/W.8.1-3.json,,,,
-1158,W.8.1-4,8,Reading/ELA,Writing,Arguments that distinguish counterclaims,Provide a conclusion,todo,8/W.8.1-4.json,,,,
-1159,W.8.2-1,8,Reading/ELA,Writing,Informative and explanatory texts,Introduce a topic and organize ideas into broader categories,todo,8/W.8.2-1.json,,,,
-1160,W.8.2-2,8,Reading/ELA,Writing,Informative and explanatory texts,"Develop with well-chosen facts, definitions, details, quotations",todo,8/W.8.2-2.json,,,,
-1161,W.8.2-3,8,Reading/ELA,Writing,Informative and explanatory texts,Establish and keep a formal style,todo,8/W.8.2-3.json,,,,
-1162,W.8.2-4,8,Reading/ELA,Writing,Informative and explanatory texts,Provide a conclusion,todo,8/W.8.2-4.json,,,,
-1163,W.8.3-1,8,Reading/ELA,Writing,Narratives,Engage and orient the reader with context and point of view,todo,8/W.8.3-1.json,,,,
-1164,W.8.3-2,8,Reading/ELA,Writing,Narratives,"Use dialogue, pacing, description, reflection",todo,8/W.8.3-2.json,,,,
-1165,W.8.3-3,8,Reading/ELA,Writing,Narratives,Use transitions to show shifts in time or setting and relationships among experiences,todo,8/W.8.3-3.json,,,,
-1166,W.8.3-4,8,Reading/ELA,Writing,Narratives,Provide a conclusion that reflects on the experiences,todo,8/W.8.3-4.json,,,,
-1167,W.8.4-1,8,Reading/ELA,Writing,Clear and coherent writing,"Produce writing suited to task, purpose, audience",todo,8/W.8.4-1.json,,,,
-1168,W.8.5-1,8,Reading/ELA,Writing,"Plan, revise, edit, rewrite","Strengthen writing with planning, revising, editing, rewriting",todo,8/W.8.5-1.json,,,,
-1169,W.8.6-1,8,Reading/ELA,Writing,Technology and collaboration,"Use technology to produce, publish, and present relationships between information and ideas",todo,8/W.8.6-1.json,,,,
-1170,W.8.7-1,8,Reading/ELA,Writing,Short research projects,Conduct short research projects using several sources and generating related focused questions,todo,8/W.8.7-1.json,,,,
-1171,W.8.8-1,8,Reading/ELA,Writing,Credible sources and citations,Use advanced searches; assess credibility; quote or paraphrase avoiding plagiarism with citations,todo,8/W.8.8-1.json,,,,
-1172,W.8.9-1,8,Reading/ELA,Writing,Use evidence from texts,"Draw evidence from texts to support analysis, reflection, research",todo,8/W.8.9-1.json,,,,
+1155,W.8.1-1,8,Reading/ELA,Writing,Arguments that distinguish counterclaims,"Introduce claims, acknowledge and distinguish them from alternate claims",done,8/W.8.1-1.json,pass,pass,2026-12-15 18:22,Grade 8 writing
+1156,W.8.1-2,8,Reading/ELA,Writing,Arguments that distinguish counterclaims,Support claims with logical reasoning and credible evidence,done,8/W.8.1-2.json,pass,pass,2026-12-15 18:22,Grade 8 writing
+1157,W.8.1-3,8,Reading/ELA,Writing,Arguments that distinguish counterclaims,"Use transitions to clarify relationships among claims, counterclaims, reasons, evidence",done,8/W.8.1-3.json,pass,pass,2026-12-15 18:22,Grade 8 writing
+1158,W.8.1-4,8,Reading/ELA,Writing,Arguments that distinguish counterclaims,Provide a conclusion,done,8/W.8.1-4.json,pass,pass,2026-12-15 18:23,Grade 8 writing
+1159,W.8.2-1,8,Reading/ELA,Writing,Informative and explanatory texts,Introduce a topic and organize ideas into broader categories,done,8/W.8.2-1.json,pass,pass,2026-12-15 18:23,Grade 8 writing
+1160,W.8.2-2,8,Reading/ELA,Writing,Informative and explanatory texts,"Develop with well-chosen facts, definitions, details, quotations",done,8/W.8.2-2.json,pass,pass,2026-12-15 18:23,Grade 8 writing
+1161,W.8.2-3,8,Reading/ELA,Writing,Informative and explanatory texts,Establish and keep a formal style,done,8/W.8.2-3.json,pass,pass,2026-12-15 18:24,Grade 8 writing
+1162,W.8.2-4,8,Reading/ELA,Writing,Informative and explanatory texts,Provide a conclusion,done,8/W.8.2-4.json,pass,pass,2026-12-15 18:26,Grade 8 writing
+1163,W.8.3-1,8,Reading/ELA,Writing,Narratives,Engage and orient the reader with context and point of view,done,8/W.8.3-1.json,pass,pass,2026-12-15 18:27,Grade 8 writing
+1164,W.8.3-2,8,Reading/ELA,Writing,Narratives,"Use dialogue, pacing, description, reflection",done,8/W.8.3-2.json,pass,pass,2026-12-15 18:27,Grade 8 writing
+1165,W.8.3-3,8,Reading/ELA,Writing,Narratives,Use transitions to show shifts in time or setting and relationships among experiences,done,8/W.8.3-3.json,pass,pass,2026-12-15 18:24,Grade 8 writing
+1166,W.8.3-4,8,Reading/ELA,Writing,Narratives,Provide a conclusion that reflects on the experiences,done,8/W.8.3-4.json,pass,pass,2026-12-15 18:25,Grade 8 writing
+1167,W.8.4-1,8,Reading/ELA,Writing,Clear and coherent writing,"Produce writing suited to task, purpose, audience",done,8/W.8.4-1.json,pass,pass,2026-12-15 18:25,Grade 8 writing
+1168,W.8.5-1,8,Reading/ELA,Writing,"Plan, revise, edit, rewrite","Strengthen writing with planning, revising, editing, rewriting",done,8/W.8.5-1.json,pass,pass,2026-12-15 18:25,Grade 8 writing
+1169,W.8.6-1,8,Reading/ELA,Writing,Technology and collaboration,"Use technology to produce, publish, and present relationships between information and ideas",done,8/W.8.6-1.json,pass,pass,2026-12-15 18:29,Grade 8 writing
+1170,W.8.7-1,8,Reading/ELA,Writing,Short research projects,Conduct short research projects using several sources and generating related focused questions,done,8/W.8.7-1.json,pass,pass,2026-12-15 18:27,Grade 8 writing
+1171,W.8.8-1,8,Reading/ELA,Writing,Credible sources and citations,Use advanced searches; assess credibility; quote or paraphrase avoiding plagiarism with citations,done,8/W.8.8-1.json,pass,pass,2026-12-15 18:28,Grade 8 writing
+1172,W.8.9-1,8,Reading/ELA,Writing,Use evidence from texts,"Draw evidence from texts to support analysis, reflection, research",done,8/W.8.9-1.json,pass,pass,2026-12-15 18:28,Grade 8 writing
 1173,A-APR.A.1-1,Algebra 1,Math,Polynomials & Rational Expressions,"Add, subtract, multiply polynomials",Add and subtract polynomials,todo,alg1/A-APR.A.1-1.json,,,,
 1174,A-APR.A.1-2,Algebra 1,Math,Polynomials & Rational Expressions,"Add, subtract, multiply polynomials",Multiply polynomials,todo,alg1/A-APR.A.1-2.json,,,,
 1175,A-APR.A.1-3,Algebra 1,Math,Polynomials & Rational Expressions,"Add, subtract, multiply polynomials",Know polynomials are closed under these operations,todo,alg1/A-APR.A.1-3.json,,,,

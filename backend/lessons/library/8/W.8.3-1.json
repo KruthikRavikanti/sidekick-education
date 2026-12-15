@@ -1,0 +1,372 @@
+{
+ "id": "w-8-3-1",
+ "tag": "WRITING · STORY OPENING",
+ "title": "Drop the reader into the moment",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.3-1",
+  "name": "Engage and orient the reader with context and point of view",
+  "slip": "Starts flat, with no context"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Start the story",
+  "problem": "Open a story with context and a clear point of view. Is the point of view clear?",
+  "kid_answer": "",
+  "answer": "Such as: \"The night before the science fair, I stared at my volcano. It had just collapsed into a muddy puddle.\"; yes, it is first person",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A strong opening hooks the reader. It shows when and where we are, what's at stake, and who is telling it.",
+ "end": "Drop the reader into the moment!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two openings.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "This is a story about",
+          "my science project."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A flat opening."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this opening make you want to read on?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Hooked?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it show a moment, or just announce the topic?",
+      "reply": {
+       "yes": [
+        "Hmm, look again.",
+        "It only announces the topic. There's no moment and no problem yet."
+       ],
+       "no": "Right! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Start in a moment, with when and where.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The night before the science fair,",
+          "I stared at my volcano."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Add what's at stake: it had just collapsed into a muddy puddle.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "It had just collapsed into mud.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Who's telling it? I and my show it's first person.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "pointofview",
+         "at": "full",
+         "text": "The night before the science fair, I stared at my volcano. It had just collapsed into mud.",
+         "big": true
+        },
+        {
+         "op": "scan",
+         "id": "w2",
+         "when": 0.4
+        },
+        {
+         "op": "verdict",
+         "id": "w2",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "pointofview",
+       "at": "full",
+       "text": "Ty grabbed his poster and ran. He was late, again.",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is the point of view in this opening clear?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Clear?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, third person",
+        "hear": "yes, third person"
+       },
+       {
+        "id": "no",
+        "t": "no, can't tell",
+        "hear": "no, can't tell"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look for he or I.",
+      "not_yet": "Not quite yet. He and his show someone outside the story is telling it: third person.",
+      "then": [
+       {
+        "op": "scan",
+        "id": "y"
+       },
+       {
+        "op": "verdict",
+        "id": "y"
+       }
+      ],
+      "after": "Yes! Third person."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A strong opening hooks the reader. It shows when and where we are, what's at stake, and who is telling it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "The night before the science fair, I stared at my volcano. It had just collapsed into mud."
+       },
+       "right": {
+        "title": "B",
+        "text": "This is a story about my science project."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which opening orients and hooks the reader, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best opening",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one shows a moment and what's at stake?",
+      "not_yet": "Not quite yet. B only announces the topic. A drops us into a moment with a problem.",
+      "then": [],
+      "after": [
+       {
+        "t": "Drop the reader into the moment!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Drop the reader into the moment."
+    }
+   ]
+  }
+ ]
+}

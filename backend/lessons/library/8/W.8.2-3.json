@@ -1,0 +1,401 @@
+{
+ "id": "w-8-2-3",
+ "tag": "WRITING · FORMAL STYLE",
+ "title": "Write it like a report",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.2-3",
+  "name": "Establish and keep a formal style",
+  "slip": "Slips into a casual tone"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Make it formal",
+  "problem": "Make formal: \"Lots of kids think the rule is super unfair.\" Is \"gonna\" formal?",
+  "kid_answer": "",
+  "answer": "Many students consider the rule unfair; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "In formal writing, use complete words and exact vocabulary. Leave out slang, like gonna and super, and keep that style all the way through.",
+ "end": "Write it like a report!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two versions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "text",
+         "at": "full",
+         "text": "Lots of kids think the rule is super unfair.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Lots of kids think the rule is super unfair."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is this sentence formal enough for a report?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Formal?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would a news report say lots of kids?",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "Lots of kids and super sound like talking with friends."
+       ],
+       "no": "Right! Let's make it formal."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Lots of kids is casual. Many students is formal.",
+       "do": [
+        {
+         "op": "replace",
+         "id": "p",
+         "match": "Lots",
+         "with": "Many",
+         "when": 0.5
+        },
+        {
+         "op": "replace",
+         "id": "p",
+         "match": "kids",
+         "with": "students",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Think the rule is super unfair becomes consider the rule unfair.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "text",
+         "at": "full",
+         "text": "Many students consider the rule unfair.",
+         "size": "big",
+         "wide": 640
+        },
+        {
+         "op": "highlight",
+         "id": "w",
+         "match": "consider",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Let's sort a few more.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "register",
+         "at": "full",
+         "cards": [
+          "We're gonna test it.",
+          "We will test the idea.",
+          "The results were awesome."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Gonna and awesome are casual. We will test the idea is formal.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w2",
+         "card": "We will test the idea.",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w2",
+         "card": "We're gonna test it.",
+         "bin": 1,
+         "when": 0.6
+        },
+        {
+         "op": "drop",
+         "id": "w2",
+         "card": "The results were awesome.",
+         "bin": 1,
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"gonna\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is gonna formal?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Formal?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Would you see it in a report?",
+      "not_yet": "Not quite yet. Gonna is casual talk. In formal writing, write going to.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "formal: going to"
+       }
+      ],
+      "after": "No! Write going to."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In formal writing, use complete words and exact vocabulary. Leave out slang, like gonna and super, and keep that style all the way through!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Many students consider the rule unfair."
+       },
+       "right": {
+        "title": "B",
+        "text": "Lots of kids think the rule is super unfair."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which version is formal, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Formal",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one sounds like a report?",
+      "not_yet": "Not quite yet. B uses lots of kids and super. A uses formal words: many students consider.",
+      "then": [],
+      "after": [
+       {
+        "t": "Write it like a report!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Write it like a report."
+    }
+   ]
+  }
+ ]
+}

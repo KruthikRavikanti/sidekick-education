@@ -1,0 +1,367 @@
+{
+ "id": "w-8-4-1",
+ "tag": "WRITING · AUDIENCE",
+ "title": "Write for who's reading",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.4-1",
+  "name": "Produce writing suited to task, purpose, audience",
+  "slip": "Writes the same way for every reader"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Who's reading?",
+  "problem": "A cover letter for a job at a summer camp: formal or casual? Adjust a paragraph for a younger audience.",
+  "kid_answer": "",
+  "answer": "Formal; such as using shorter sentences and simpler words for younger readers",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Before you write, name the task, the purpose and the reader. Then choose the words and tone that fit that reader.",
+ "end": "Write for who's reading!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "taskcard",
+         "at": "full",
+         "big": true,
+         "task": "a cover letter",
+         "purpose": "to get a camp job",
+         "audience": "?",
+         "tone": "?"
+        }
+       ]
+      },
+      "Planning a cover letter."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a cover letter sound like a text to a friend?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Like a text?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who will read it?",
+      "reply": {
+       "yes": [
+        "Lots of kids write the way they talk.",
+        "A camp director you don't know will read it, so it should be formal."
+       ],
+       "no": "Right! It should be formal."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Who reads it? The camp director, someone you don't know.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "audience",
+         "value": "the camp director",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So the tone is formal and polite.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "tone",
+         "value": "formal and polite",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now a different reader: second graders. Here's a sentence for adults.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "revise",
+         "at": "full",
+         "before": "Bats use echolocation to navigate in darkness.",
+         "after": "Bats find their way in the dark by listening to echoes."
+        }
+       ]
+      },
+      {
+       "t": "For young readers, use simpler words and explain the idea.",
+       "do": [
+        {
+         "op": "show",
+         "id": "w",
+         "what": "after",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Hey! I'm super into camps lol."
+       },
+       "right": {
+        "title": "B",
+        "text": "Dear Ms. Reyes, I am writing to apply for a camp counselor job."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which opening fits a cover letter, A or B?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one sounds formal and polite?",
+      "not_yet": "Not quite yet. A sounds like a text to a friend. B is formal and polite, right for a camp director.",
+      "then": [],
+      "after": "B! Formal and polite."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Before you write, name the task, the purpose and the reader. Then choose the words and tone that fit that reader!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "taskcard",
+       "at": "full",
+       "big": true,
+       "task": "a cover letter",
+       "purpose": "to get a camp job",
+       "audience": "the camp director",
+       "tone": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Should a cover letter be formal or casual?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cover letter",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "formal",
+        "hear": "formal"
+       },
+       {
+        "id": "no",
+        "t": "casual",
+        "hear": "casual"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who will read it?",
+      "not_yet": "Not quite yet. A camp director you don't know will read it, so it should be formal.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "tone",
+        "value": "formal and polite"
+       }
+      ],
+      "after": [
+       {
+        "t": "Write for who's reading!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Formal. Write for who's reading."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,393 @@
+{
+ "id": "w-8-1-3",
+ "tag": "WRITING · TRANSITIONS IN AN ARGUMENT",
+ "title": "Signal the turn",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.1-3",
+  "name": "Use transitions to clarify relationships among claims, counterclaims, reasons, evidence",
+  "slip": "Writes choppy arguments with no signals"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Linking the parts",
+  "problem": "Add a transition that links a counterclaim to your response. Use three transitions in an argument.",
+  "kid_answer": "",
+  "answer": "Such as: \"However,\" or \"Even so,\"; for example: First, For example, However",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Transitions tell the reader how ideas connect. However and even so turn from the other side to your answer. For example brings in evidence.",
+ "end": "Signal the turn!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Some say phones help with research.",
+          "___ , class laptops do that job."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two sentences that need a link."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can any linking word go in that blank?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Any word?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The second sentence turns against the first.",
+      "reply": {
+       "yes": [
+        "Lots of kids grab any linking word.",
+        "Each one has a job. Here we need one that turns to the other side."
+       ],
+       "no": "Right! Pick by job."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Linking words do different jobs. Let's sort them.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "transitions",
+         "at": "full",
+         "kinds": [
+          "add",
+          "contrast",
+          "example",
+          "conclude"
+         ],
+         "cards": [
+          "also",
+          "however",
+          "for example",
+          "in the end"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Also adds a reason. However turns to a different side.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "also",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "however",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "For example brings in evidence. In the end wraps up.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "for example",
+         "bin": 2,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "in the end",
+         "bin": 3,
+         "when": 0.7
+        }
+       ]
+      },
+      "To answer the other side, use a contrast word like however or even so."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Some say phones help with research.",
+        "___ , class laptops do that job."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which transition links the other side to the answer?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Transition",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "However",
+        "hear": "However"
+       },
+       {
+        "id": "no",
+        "t": "For example",
+        "hear": "For example"
+       },
+       {
+        "id": "no2",
+        "t": "Also",
+        "hear": "Also"
+       }
+      ],
+      "right": "ok",
+      "hint": "The second sentence pushes back.",
+      "not_yet": "Not quite yet. The second sentence pushes back against the first, so it needs a contrast word: However.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "Some say phones help with research.",
+         "However, class laptops do that job."
+        ]
+       }
+      ],
+      "after": "However!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Transitions tell the reader how ideas connect. However and even so turn from the other side to your answer. For example brings in evidence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Students focus better.",
+        "___ , one class's grades rose."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which transition brings in evidence?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Brings in evidence",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "For example,",
+        "hear": "For example,"
+       },
+       {
+        "id": "no",
+        "t": "However,",
+        "hear": "However,"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one introduces a case that shows it?",
+      "not_yet": "Not quite yet. However turns to the other side. For example brings in evidence.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "Students focus better.",
+         "For example, one class's grades rose."
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Signal the turn!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "For example. Signal the turn."
+    }
+   ]
+  }
+ ]
+}

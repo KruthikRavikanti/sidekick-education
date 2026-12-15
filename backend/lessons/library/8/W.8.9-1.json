@@ -1,0 +1,371 @@
+{
+ "id": "w-8-9-1",
+ "tag": "WRITING · ANALYSIS PARAGRAPH",
+ "title": "Claim, quote, explain",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.9-1",
+  "name": "Draw evidence from texts to support analysis, reflection, research",
+  "slip": "Drops in a quote without explaining it"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The last bus",
+  "problem": "Write an analysis paragraph about Maya with a claim, cited evidence and an explanation. Did you explain the evidence?",
+  "kid_answer": "",
+  "answer": "Such as: Maya changes from proud to open. At first she says, \"I don't need anyone.\" By the end, accepting help \"didn't feel weak,\" which shows she has changed; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An analysis paragraph has three parts: a claim, a quote from the text, and an explanation. The explanation shows how the quote proves the claim.",
+ "end": "Claim, quote, explain!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "o",
+         "piece": "outline",
+         "at": "full",
+         "layers": [
+          {
+           "label": "Claim",
+           "t": "?"
+          },
+          {
+           "label": "Evidence",
+           "t": "?"
+          },
+          {
+           "label": "Explanation",
+           "t": "?"
+          }
+         ]
+        }
+       ]
+      },
+      "A plan for an analysis paragraph about Maya."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a quote enough without explaining it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Quote only?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does the reader know why you chose it?",
+      "reply": {
+       "yes": [
+        "Lots of kids drop in a quote and move on.",
+        "Explain how the quote proves your claim."
+       ],
+       "no": "Right! Explain it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Claim: Maya changes from proud to open.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l0",
+         "value": "Maya changes from proud to open.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Evidence: at first she says, I don't need anyone.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l1",
+         "value": "She says, \"I don't need anyone.\"",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Explanation: by the end, help doesn't feel weak, so she has changed.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l2",
+         "value": "Later, help \"didn't feel weak,\" so she changed.",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Maya is proud.",
+        "She says, \"I don't need anyone.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does this paragraph explain the evidence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Explained?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it say how the quote proves the claim?",
+      "not_yet": "Not quite yet. It has a claim and a quote, but no explanation of what the quote shows.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "This shows she won't ask for help."
+       }
+      ],
+      "after": "No! Add the why."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An analysis paragraph has three parts: a claim, a quote from the text, and an explanation. The explanation shows how the quote proves the claim!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "outline",
+       "at": "full",
+       "layers": [
+        {
+         "label": "Claim",
+         "t": "Maya changes from proud to open."
+        },
+        {
+         "label": "Evidence",
+         "t": "She says, \"I don't need anyone.\""
+        },
+        {
+         "label": "Explanation",
+         "t": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which explanation finishes the paragraph?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Explain",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "she has changed",
+        "hear": "she has changed"
+       },
+       {
+        "id": "no",
+        "t": "the bus was late",
+        "hear": "the bus was late"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one connects the evidence to the claim?",
+      "not_yet": "Not quite yet. The bus being late doesn't prove anything about Maya. So she has changed links the quote to the claim.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "l2",
+        "value": "Later, help \"didn't feel weak,\" so she changed."
+       }
+      ],
+      "after": [
+       {
+        "t": "Claim, quote, explain!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "So she has changed. Claim, quote, explain."
+    }
+   ]
+  }
+ ]
+}

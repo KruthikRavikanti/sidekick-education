@@ -1,0 +1,344 @@
+{
+ "id": "w-8-5-1",
+ "tag": "WRITING · REWRITE",
+ "title": "Try a new approach",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.5-1",
+  "name": "Strengthen writing with planning, revising, editing, rewriting",
+  "slip": "Only fixes spelling and calls it done"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A weak start",
+  "problem": "Rewrite a weak paragraph with a new approach, then edit it. Is rewriting part of good writing?",
+  "kid_answer": "",
+  "answer": "Such as: starting with a scene instead of a plain statement, then fixing spelling and commas; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Editing fixes small things like spelling. Rewriting tries a whole new approach, like a new opening or a new order. Strong writers do both.",
+ "end": "Try a new approach!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a paragraph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "revise",
+         "at": "full",
+         "before": "Recycling is good. It is good for the earth. We should recycle.",
+         "after": "Recycling is good. It is good for the earth. We should recycle."
+        }
+       ]
+      },
+      "A weak paragraph."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is fixing the spelling enough to make a weak paragraph strong?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would the ideas be any stronger?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at spelling.",
+        "Spelling fixes are small. A weak paragraph may need a new approach."
+       ],
+       "no": "Right! Let's rewrite."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "This paragraph says good twice and gives no reason.",
+      {
+       "t": "Rewrite it with a new approach: start with a picture.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r"
+        },
+        {
+         "op": "put",
+         "id": "r2",
+         "piece": "revise",
+         "at": "full",
+         "before": "Recycling is good. It is good for the earth.",
+         "after": "One plastic bottle can last for centuries in a landfill."
+        }
+       ]
+      },
+      {
+       "t": "See what changed: a whole new opening, not just a fix.",
+       "do": [
+        {
+         "op": "show",
+         "id": "r2",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      },
+      "After rewriting, edit: check spelling, commas and capitals."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Rewriting is part of",
+        "good writing?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is rewriting part of good writing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Part of it?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do strong writers try new approaches?",
+      "not_yet": "Not quite yet. Strong writers often rewrite, trying a new opening or order, before they edit.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "Plan, draft, rewrite,",
+         "then edit."
+        ]
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Editing fixes small things like spelling. Rewriting tries a whole new approach, like a new opening or a new order. Strong writers do both!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Recycling is good. It is good for the earth."
+       },
+       "right": {
+        "title": "B",
+        "text": "One plastic bottle can last for centuries. Recycling keeps it out of the ground."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is a real rewrite, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A real rewrite",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one tries a new approach?",
+      "not_yet": "Not quite yet. A only fixes the spelling. B rewrites the opening with a new approach.",
+      "then": [],
+      "after": [
+       {
+        "t": "Try a new approach!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Try a new approach."
+    }
+   ]
+  }
+ ]
+}

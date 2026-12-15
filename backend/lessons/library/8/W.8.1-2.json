@@ -1,0 +1,395 @@
+{
+ "id": "w-8-1-2",
+ "tag": "WRITING · CREDIBLE EVIDENCE",
+ "title": "Check who's behind it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.1-2",
+  "name": "Support claims with logical reasoning and credible evidence",
+  "slip": "Uses weak or one-sided sources"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Phones in class",
+  "problem": "Support the claim with logical reasoning and credible evidence. Is a phone maker's ad a credible source on whether phones distract students?",
+  "kid_answer": "",
+  "answer": "Such as: a university study found students remember less when phones are nearby, so lockers help them learn; no, the company wants to sell phones",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Ask who made a source and why. A source that wants to sell you something can lean one way. Then explain how the evidence proves your claim.",
+ "end": "Check who's behind it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a claim.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Phones should stay in lockers during class.",
+         "reasons": [
+          {
+           "t": "Students focus better",
+           "ev": [
+            "?"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "This reason needs evidence."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a phone maker's ad a good source on whether phones distract students?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Good source?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does a phone maker want?",
+      "reply": {
+       "yes": [
+        "Lots of kids trust any source with facts.",
+        "A phone maker wants to sell phones, so its ad leans one way."
+       ],
+       "no": "Right! It has a reason to lean."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sort these sources. Which can we trust on this question?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "credible",
+          "not credible"
+         ],
+         "cards": [
+          "a university study",
+          "a phone maker's ad",
+          "a school district report",
+          "an anonymous post"
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "A university study and a school district report are made to inform, and they can be checked.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "a university study",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "a school district report",
+         "bin": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "A phone maker's ad wants to sell. An anonymous post can't be checked.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "a phone maker's ad",
+         "bin": 1,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "an anonymous post",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Evidence: students remember less",
+        "when a phone is nearby.",
+        "Reasoning: ..."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which reasoning links the evidence to the claim?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reasoning",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "so lockers help them learn",
+        "hear": "so lockers help them learn"
+       },
+       {
+        "id": "no",
+        "t": "phones cost a lot",
+        "hear": "phones cost a lot"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one explains why the evidence matters?",
+      "not_yet": "Not quite yet. Cost has nothing to do with focus. If phones hurt memory, lockers help students learn.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "Evidence: students remember less",
+         "when a phone is nearby.",
+         "Reasoning: so lockers help",
+         "them learn."
+        ]
+       }
+      ],
+      "after": "Yes! That links them."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask who made a source and why. A source that wants to sell you something can lean one way. Then explain how the evidence proves your claim!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "argument",
+       "at": "full",
+       "claim": "Phones should stay in lockers during class.",
+       "reasons": [
+        {
+         "t": "Students focus better",
+         "ev": [
+          "?"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which source is most credible here?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best source",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a university study",
+        "hear": "a university study"
+       },
+       {
+        "id": "no",
+        "t": "a phone maker's ad",
+        "hear": "a phone maker's ad"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one has no reason to lean?",
+      "not_yet": "Not quite yet. The phone maker wants to sell phones. A university study is made to inform.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "e0_0",
+        "value": "A university study on phones and memory"
+       }
+      ],
+      "after": [
+       {
+        "t": "Check who's behind it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check who's behind it."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,373 @@
+{
+ "id": "w-8-3-4",
+ "tag": "WRITING · REFLECTIVE ENDING",
+ "title": "End with what changed",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.3-4",
+  "name": "Provide a conclusion that reflects on the experiences",
+  "slip": "Ends the story abruptly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The race",
+  "problem": "Write a conclusion that reflects on the experience. Does it show what changed?",
+  "kid_answer": "",
+  "answer": "Such as: \"I didn't win, but I finished. The girl who fell two years ago would never have believed it.\"; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A reflective ending looks back. Show how the narrator has changed, or what they learned, so the story feels complete.",
+ "end": "End with what changed!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two endings.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I crossed the finish line. The end."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "An abrupt ending."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does \"The end\" show what the experience meant?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows meaning?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What changed for the narrator?",
+      "reply": {
+       "yes": [
+        "Hmm, look again.",
+        "It just stops. We don't know what it meant."
+       ],
+       "no": "Right! Let's reflect."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Endings can do different jobs. Let's sort some.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "endings",
+         "at": "full",
+         "kinds": [
+          "lesson",
+          "feeling",
+          "circle back"
+         ],
+         "cards": [
+          "Falling isn't the end.",
+          "I felt light as air.",
+          "Same line, different girl."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Falling isn't the end shares what was learned: lesson.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Falling isn't the end.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "I felt light as air tells the feeling.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "I felt light as air.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Same line, different girl circles back to the start and shows the change.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Same line, different girl.",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"Then I went home and ate.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does this ending show what changed?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows change?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it say how the narrator is different?",
+      "not_yet": "Not quite yet. It just tells the next event. A reflective ending shows what changed.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "add what it meant to you"
+       }
+      ],
+      "after": "No! It just stops."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A reflective ending looks back. Show how the narrator has changed, or what they learned, so the story feels complete!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "I didn't win, but I finished. The girl who fell two years ago would never have believed it."
+       },
+       "right": {
+        "title": "B",
+        "text": "I finished at 3:15. Then we left."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which ending reflects on the experience, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best ending",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one looks back and shows change?",
+      "not_yet": "Not quite yet. B just reports the time. A looks back and shows how the narrator changed.",
+      "then": [],
+      "after": [
+       {
+        "t": "End with what changed!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "End with what changed."
+    }
+   ]
+  }
+ ]
+}

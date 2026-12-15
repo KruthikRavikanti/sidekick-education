@@ -1,0 +1,373 @@
+{
+ "id": "w-8-6-1",
+ "tag": "WRITING · SHARE ONLINE",
+ "title": "Show how ideas connect",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.6-1",
+  "name": "Use technology to produce, publish, and present relationships between information and ideas",
+  "slip": "Lists ideas without showing how they connect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A shared slide",
+  "problem": "Create a short shared document or slide that shows how two ideas relate. Respond to a classmate's comment.",
+  "kid_answer": "",
+  "answer": "Such as: a line that says late-night phone use cuts sleep, so students feel tired; a reply that answers the comment and makes the change",
+  "open": true
+ },
+ "facts": [],
+ "trick": "On a slide or a shared doc, show how ideas connect, with words like because and so. When a classmate comments, reply and fix it.",
+ "end": "Show how ideas connect!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a slide.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "sharedoc",
+         "at": "full",
+         "title": "Phones and Sleep",
+         "lines": [
+          "Teens use phones late at night.",
+          "Many teens feel tired at school."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A shared slide with two ideas."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this slide show how the two ideas connect?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Connected?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is there a word like because or so?",
+      "reply": {
+       "yes": [
+        "Look again.",
+        "They sit side by side, but nothing says how one leads to the other."
+       ],
+       "no": "Right! Let's connect them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A classmate comments: how are these related?",
+       "do": [
+        {
+         "op": "comment",
+         "id": "d",
+         "who": "Jo",
+         "t": "How are these two ideas related?",
+         "line": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Add a line that shows the link: late phone use cuts sleep, so teens feel tired.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "text": "Late phone use cuts sleep, so teens feel tired.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then reply to the comment and resolve it.",
+       "do": [
+        {
+         "op": "reply",
+         "id": "d",
+         "text": "Good point! I added the link.",
+         "when": 0.3
+        },
+        {
+         "op": "resolve",
+         "id": "d",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "sharedoc",
+       "at": "full",
+       "title": "Phones and Sleep",
+       "lines": [
+        "Teens use phones late at night.",
+        "Late phone use cuts sleep, so teens feel tired."
+       ],
+       "big": true,
+       "comment": {
+        "who": "Sam",
+        "t": "Can you add a fact to back this up?",
+        "line": 1
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which reply to Sam's comment helps most?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best reply",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Added a study, thanks!",
+        "hear": "Added a study, thanks!"
+       },
+       {
+        "id": "no",
+        "t": "It's fine already.",
+        "hear": "It's fine already."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which reply answers the comment?",
+      "not_yet": "Not quite yet. It's fine already ignores the idea. Adding a fact answers the comment.",
+      "then": [
+       {
+        "op": "add",
+        "id": "y",
+        "text": "One study: phones at night cut sleep."
+       },
+       {
+        "op": "reply",
+        "id": "y",
+        "text": "Added a study, thanks!"
+       },
+       {
+        "op": "resolve",
+        "id": "y"
+       }
+      ],
+      "after": "Added a study!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "On a slide or a shared doc, show how ideas connect, with words like because and so. When a classmate comments, reply and fix it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sharedoc",
+       "at": "full",
+       "title": "Phones and Sleep",
+       "lines": [
+        "Teens use phones late at night.",
+        "Many teens feel tired at school."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What shows how the two ideas connect?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows the link",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "so teens feel tired",
+        "hear": "so teens feel tired"
+       },
+       {
+        "id": "no",
+        "t": "two separate lines",
+        "hear": "two separate lines"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says how the ideas connect?",
+      "not_yet": "Not quite yet. Two separate lines don't connect. So shows one idea leads to the other.",
+      "then": [
+       {
+        "op": "add",
+        "id": "f",
+        "text": "Late phone use cuts sleep, so teens feel tired."
+       }
+      ],
+      "after": [
+       {
+        "t": "Show how ideas connect!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A link word like so."
+    }
+   ]
+  }
+ ]
+}

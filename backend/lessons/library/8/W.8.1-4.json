@@ -1,0 +1,377 @@
+{
+ "id": "w-8-1-4",
+ "tag": "WRITING · ARGUMENT CONCLUSION",
+ "title": "End where the argument leads",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.1-4",
+  "name": "Provide a conclusion",
+  "slip": "Ends abruptly or wanders to a new topic"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Phones in class",
+  "problem": "Write a conclusion for the argument that phones should stay in lockers during class. Does your conclusion follow from the argument?",
+  "kid_answer": "",
+  "answer": "Such as: \"Phone-free classes help students focus, so let's give our full attention back to learning.\"; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A strong conclusion follows from the argument. Restate the claim in new words, then leave a final thought or a call to action.",
+ "end": "End where the argument leads!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two conclusions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Phones should stay in lockers during class.",
+         "reasons": [
+          {
+           "t": "Students focus better",
+           "ev": []
+          }
+         ]
+        }
+       ]
+      },
+      "Here's the argument so far."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a conclusion bring up a brand new topic?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New topic?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It should follow from what came before.",
+      "reply": {
+       "yes": [
+        "Lots of kids end on something new.",
+        "A new topic leaves the reader confused. Stay with the argument."
+       ],
+       "no": "Right! Stay with the argument."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Closings can do different jobs. Let's sort some.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "endings",
+         "at": "full",
+         "kinds": [
+          "restate",
+          "final thought",
+          "call to action"
+         ],
+         "cards": [
+          "Class time works best without phones.",
+          "Imagine a class where everyone is listening.",
+          "Ask your teacher about a locker plan."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "The first says the claim again in new words: restate.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Class time works best without phones.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Imagine a class where everyone listens leaves a picture: a final thought.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Imagine a class where everyone is listening.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Ask your teacher about a plan asks the reader to act.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Ask your teacher about a locker plan.",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"And the cafeteria food",
+        "needs work too.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does this conclusion follow from the argument about phones?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Follows?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, new topic",
+        "hear": "no, new topic"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is the argument about cafeteria food?",
+      "not_yet": "Not quite yet. The argument is about phones and focus. Cafeteria food is a new topic.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "stay with phones and focus"
+       }
+      ],
+      "after": "No! It wanders off."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A strong conclusion follows from the argument. Restate the claim in new words, then leave a final thought or a call to action!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Phone-free classes help students focus, so let's give our attention back to learning."
+       },
+       "right": {
+        "title": "B",
+        "text": "Also, recess should be longer, and lunch should be later."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which conclusion follows from the argument, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best conclusion",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one restates the claim and leaves a thought?",
+      "not_yet": "Not quite yet. B wanders to a new topic. A restates the claim and leaves a final thought.",
+      "then": [],
+      "after": [
+       {
+        "t": "End where the argument leads!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "End where the argument leads."
+    }
+   ]
+  }
+ ]
+}

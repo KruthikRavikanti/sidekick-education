@@ -1,0 +1,379 @@
+{
+ "id": "w-8-3-3",
+ "tag": "WRITING · STORY TRANSITIONS",
+ "title": "Show the jump in time or place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.3-3",
+  "name": "Use transitions to show shifts in time or setting and relationships among experiences",
+  "slip": "Jumps in time or place without telling the reader"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two races",
+  "problem": "Add transitions that show how two experiences are related. Are the time shifts clear?",
+  "kid_answer": "",
+  "answer": "Such as: \"Two years later,\" and \"Just like that first race,\"; yes, when each jump is signaled",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When a story jumps in time or place, tell the reader with a transition. To connect two moments, use words like just like or this time.",
+ "end": "Show the jump in time or place!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two moments.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I fell in my first race.",
+          "I stood at the same starting line."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two moments, years apart."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can the reader tell how much time passed between these sentences?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can tell?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is there a word that says when?",
+      "reply": {
+       "yes": [
+        "Look again.",
+        "Nothing tells us. It could be a minute or years."
+       ],
+       "no": "Right! It needs a transition."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Story transitions do different jobs. Let's sort them.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "time jump",
+          "place jump",
+          "links moments"
+         ],
+         "cards": [
+          "Two years later,",
+          "Back at the track,",
+          "Just like that first race,",
+          "This time,"
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "Two years later jumps in time. Back at the track moves the place.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Two years later,",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Back at the track,",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Just like that first race and This time link the two moments.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Just like that first race,",
+         "bin": 2,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "This time,",
+         "bin": 2,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I fell in my first race.",
+        "___ I stood at the same line."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which transition makes the time jump clear?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Time jump",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Two years later,",
+        "hear": "Two years later,"
+       },
+       {
+        "id": "no",
+        "t": "Suddenly,",
+        "hear": "Suddenly,"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one tells how much time passed?",
+      "not_yet": "Not quite yet. Suddenly means right away. Two years later tells the reader time has passed.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "I fell in my first race.",
+         "Two years later, I stood at the same line."
+        ]
+       }
+      ],
+      "after": "Two years later!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a story jumps in time or place, tell the reader with a transition. To connect two moments, use words like just like or this time!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I fell in my first race.",
+        "Two years later, I stood at the same line.",
+        "___ my legs shook."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which transition links the two races?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Links the races",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Just like before,",
+        "hear": "Just like before,"
+       },
+       {
+        "id": "no",
+        "t": "Next,",
+        "hear": "Next,"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one connects the new moment to the old one?",
+      "not_yet": "Not quite yet. Next only shows order. Just like before connects this race to the first one.",
+      "then": [],
+      "after": [
+       {
+        "t": "Show the jump in time or place!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Just like before. Show the jump."
+    }
+   ]
+  }
+ ]
+}

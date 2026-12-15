@@ -1,0 +1,377 @@
+{
+ "id": "w-8-2-2",
+ "tag": "WRITING · DEVELOP THE TOPIC",
+ "title": "Choose support that fits the point",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.2-2",
+  "name": "Develop with well-chosen facts, definitions, details, quotations",
+  "slip": "Uses thin or off-point details"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Hibernation",
+  "problem": "Develop the point \"Hibernation helps animals save energy\" with well-chosen facts, definitions and quotations. Is each fact the best one for the point?",
+  "kid_answer": "",
+  "answer": "Such as: a definition of hibernation, the fact that a bear's heartbeat slows way down, and a quote from a scientist; each should connect to saving energy",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Develop each point with different kinds of support: a definition, a fact, an example or an expert's words. Keep only what fits the point.",
+ "end": "Choose support that fits the point!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a point.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Point: Hibernation helps",
+          "animals save energy."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a point to develop."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is every true fact about bears useful for this point?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every fact?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The point is about saving energy.",
+      "reply": {
+       "yes": [
+        "Lots of kids pack in every fact.",
+        "A fact can be true and still not fit the point."
+       ],
+       "no": "Right! Choose what fits."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Different kinds of support can build the point.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "evidencetypes",
+         "at": "full",
+         "kinds": [
+          "fact",
+          "quote",
+          "example"
+         ],
+         "cards": [
+          "A bear's heartbeat slows way down.",
+          "\"It's like a pilot light,\" a scientist says.",
+          "Chipmunks wake to snack, then sleep."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "A slow heartbeat is a fact you can check.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "A bear's heartbeat slows way down.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A scientist's exact words are a quote.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "\"It's like a pilot light,\" a scientist says.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Chipmunks are one case that shows it: an example.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Chipmunks wake to snack, then sleep.",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Point: Hibernation helps",
+        "animals save energy."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which fact best supports this point?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best fact",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "its heartbeat slows",
+        "hear": "its heartbeat slows"
+       },
+       {
+        "id": "no",
+        "t": "bears are brown or black",
+        "hear": "bears are brown or black"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one is about saving energy?",
+      "not_yet": "Not quite yet. Fur color is true, but it's not about energy. A slower heartbeat saves energy.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "A bear's heartbeat slows way down."
+       }
+      ],
+      "after": "Its heartbeat slows!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Develop each point with different kinds of support: a definition, a fact, an example or an expert's words. Keep only what fits the point!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Point: Hibernation helps",
+        "animals save energy."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one defines hibernation?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A definition",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a deep sleep that saves energy",
+        "hear": "a deep sleep that saves energy"
+       },
+       {
+        "id": "no",
+        "t": "bears like honey",
+        "hear": "bears like honey"
+       }
+      ],
+      "right": "ok",
+      "hint": "A definition tells what a word means.",
+      "not_yet": "Not quite yet. Liking honey doesn't define anything. A definition says what hibernation is.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "Hibernation is a deep sleep that saves energy."
+       }
+      ],
+      "after": [
+       {
+        "t": "Choose support that fits the point!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A deep sleep that saves energy."
+    }
+   ]
+  }
+ ]
+}

@@ -689,3 +689,12 @@
 - A poem typed into `twotexts` loses its line breaks. For structure lessons, put a `poem` piece beside a `text` piece with `wide: 300` so they sit side by side.
 - "gap" is banned in speech even for "the gap between what we know and what they know"; say "difference".
 - `twoversions` with `labels` for text, other and both makes a clean three-box frame: reader knows / character thinks / so we feel, and book / film / why change it.
+
+## Grade 8 writing (W.8.1-1 to W.8.9-1); Grade 8 complete
+
+- Argument topic is phones in lockers during class (grade 7 used school start times), so the two grades don't repeat. The informative topic is how animals survive winter (migrate, hibernate, adapt); the narrative is two races, two years apart.
+- `sharedoc` needs 2 to 6 lines. Its comment, add, reply and resolve ops make a clear picture of answering a classmate.
+- `paraphrase` with `set` swaps in a better paraphrase and recounts the shared words: the clearest picture of "changing a few words isn't enough".
+- `revise` with the same before and after makes a plain "weak paragraph" card; then a second `revise` shows the rewrite with marks.
+- Tricks with a colon and a list of three almost always run past 22 words: split them into two sentences.
+- The brief's "dumb" is a banned word; the formal-style lesson uses "super unfair" instead.

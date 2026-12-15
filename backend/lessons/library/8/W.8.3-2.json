@@ -1,0 +1,369 @@
+{
+ "id": "w-8-3-2",
+ "tag": "WRITING · BUILD THE SCENE",
+ "title": "Show it, then think about it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.3-2",
+  "name": "Use dialogue, pacing, description, reflection",
+  "slip": "Summarizes instead of building a scene"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The speech",
+  "problem": "Develop \"I was nervous before my speech, but it went fine\" with dialogue, pacing, description and reflection. Add one sentence of reflection.",
+  "kid_answer": "",
+  "answer": "Such as: \"My hands shook as I gripped my cards. 'You've got this,' Ms. Park whispered...\" and a reflection like \"Now I know being scared doesn't mean I can't do it.\"",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Turn a summary into a scene. Describe details, add a line someone says, and slow down the key moment. Then reflect on what it meant.",
+ "end": "Show it, then think about it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a summary.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I was nervous before my speech,",
+          "but it went fine."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A summary of a moment."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this sentence let the reader feel the moment?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Feel it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It just tells us what happened.",
+      "reply": {
+       "yes": [
+        "Hmm, look again.",
+        "It sums things up. We can't see or hear the moment."
+       ],
+       "no": "Right! Let's build a scene."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Description: my hands shook as I gripped my cards.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "My hands shook as I gripped my cards."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Dialogue: You've got this, Ms. Park whispered.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "\"You've got this,\" Ms. Park whispered.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Pacing: slow the key moment. I stepped up. I breathed. I began.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "I stepped up. I breathed. I began.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Reflection: what it meant to me.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "Being scared didn't stop me.",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I stepped up. I breathed. I began.",
+        "___"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence adds reflection?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reflection",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Fear didn't stop me.",
+        "hear": "Fear didn't stop me."
+       },
+       {
+        "id": "no",
+        "t": "Then I sat down.",
+        "hear": "Then I sat down."
+       }
+      ],
+      "right": "ok",
+      "hint": "Reflection says what it meant.",
+      "not_yet": "Not quite yet. Then I sat down only tells what happened next. Reflection says what it meant.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "I stepped up. I breathed. I began.",
+         "Now I know fear didn't stop me."
+        ]
+       }
+      ],
+      "after": "Yes! That's reflection."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Turn a summary into a scene. Describe details, add a line someone says, and slow down the key moment. Then reflect on what it meant!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "My hands shook as I gripped my cards."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What technique is \"My hands shook as I gripped my cards\"?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "My hands shook",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "description",
+        "hear": "description"
+       },
+       {
+        "id": "no",
+        "t": "dialogue",
+        "hear": "dialogue"
+       },
+       {
+        "id": "no2",
+        "t": "reflection",
+        "hear": "reflection"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it show what the reader would see?",
+      "not_yet": "Not quite yet. No one is speaking, and it isn't about meaning. It shows what we'd see: description.",
+      "then": [],
+      "after": [
+       {
+        "t": "Show it, then think about it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Description. Show it, then think about it."
+    }
+   ]
+  }
+ ]
+}

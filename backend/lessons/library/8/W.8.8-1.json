@@ -1,0 +1,379 @@
+{
+ "id": "w-8-8-1",
+ "tag": "WRITING · USE SOURCES HONESTLY",
+ "title": "Your words, their credit",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.8-1",
+  "name": "Use advanced searches; assess credibility; quote or paraphrase avoiding plagiarism with citations",
+  "slip": "Copies text and calls it research"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Using sources",
+  "problem": "Find two credible sources, quote one and paraphrase one, and cite both. Is copying a paragraph with a link okay?",
+  "kid_answer": "",
+  "answer": "Two credible sources, one quoted in marks and one paraphrased, both cited; no, that is still copying",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A quote uses the exact words in quotation marks. A paraphrase uses your own words and sentence shape. Either way, cite the source.",
+ "end": "Your words, their credit!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a source.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "paraphrase",
+         "at": "full",
+         "source": "Honeybees use the position of the sun to guide them back to the hive.",
+         "mine": "Honeybees use the sun's position to guide them back to their hive."
+        }
+       ]
+      },
+      "A source sentence, and a try at paraphrasing."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is changing one or two words enough to paraphrase?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many words still match?",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "If most words match, it's still copying. Say it in your own words."
+       ],
+       "no": "Right! Let's check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Compare them. Most of the key words are the same.",
+       "do": [
+        {
+         "op": "compare",
+         "id": "p",
+         "when": 0.4
+        },
+        {
+         "op": "count",
+         "id": "p",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Try again in your own words: bees steer home by the sun.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "mine": "Bees steer home by watching where the sun is.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Far fewer words match now. That's a paraphrase.",
+       "do": [
+        {
+         "op": "compare",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "count",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Then give credit with a citation.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "citation",
+         "at": "full",
+         "author": "Lee, Ana",
+         "title": "Ocean Tricks",
+         "from": "Blue Wave Press",
+         "year": "2021",
+         "shown": 0
+        },
+        {
+         "op": "all",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Copy a paragraph",
+        "+ paste the link"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is copying a paragraph and pasting the link okay?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Okay?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, still copying",
+        "hear": "no, still copying"
+       },
+       {
+        "id": "no",
+        "t": "yes, it has a link",
+        "hear": "yes, it has a link"
+       }
+      ],
+      "right": "ok",
+      "hint": "Are those your words?",
+      "not_yet": "Not quite yet. A link gives credit, but the words are still copied. Quote a short part, or paraphrase.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "quote it or paraphrase it"
+       }
+      ],
+      "after": "No! Still copying."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A quote uses the exact words in quotation marks. A paraphrase uses your own words and sentence shape. Either way, cite the source!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "paraphrase",
+       "at": "full",
+       "source": "Honeybees use the position of the sun to guide them back to the hive.",
+       "mine": "Bees steer home by watching where the sun is."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is a real paraphrase?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Paraphrase",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "steer home by the sun",
+        "hear": "steer home by the sun"
+       },
+       {
+        "id": "no",
+        "t": "the sun's position",
+        "hear": "the sun's position"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one uses new words?",
+      "not_yet": "Not quite yet. Use the sun's position copies the source. Steer home by the sun says it in new words.",
+      "then": [
+       {
+        "op": "compare",
+        "id": "f"
+       },
+       {
+        "op": "count",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Your words, their credit!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Steer home by the sun."
+    }
+   ]
+  }
+ ]
+}

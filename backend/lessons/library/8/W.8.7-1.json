@@ -1,0 +1,362 @@
+{
+ "id": "w-8-7-1",
+ "tag": "WRITING · RESEARCH QUESTIONS",
+ "title": "Narrow it, then dig in",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.8.7-1",
+  "name": "Conduct short research projects using several sources and generating related focused questions",
+  "slip": "Researches too broadly from one source"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Research plan",
+  "problem": "Research a question using several sources and write related follow-up questions. Is one source enough?",
+  "kid_answer": "",
+  "answer": "Such as: \"How do bees find their way home?\" with sources from a science museum, a book and a scientist interview; follow-ups like \"Do clouds confuse them?\"; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Narrow a big topic to one question you can answer. Use several sources, and let what you learn lead to sharper follow-up questions.",
+ "end": "Narrow it, then dig in!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a topic.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "narrow",
+         "at": "full",
+         "big": true,
+         "broad": "bees",
+         "part": "?",
+         "question": "?"
+        }
+       ]
+      },
+      "A big topic: bees."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is \"bees\" a topic you can research well in a week?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Small enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many books are there about bees?",
+      "reply": {
+       "yes": [
+        "Lots of kids start too big.",
+        "Bees is huge. Narrow it to one part and one question."
+       ],
+       "no": "Right! Let's narrow it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pick one part of the topic: how bees find their way.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "n",
+         "slot": "part",
+         "value": "how bees find their way",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Turn it into a question: how do bees find their way home?",
+       "do": [
+        {
+         "op": "fill",
+         "id": "n",
+         "slot": "question",
+         "value": "How do bees find their way home?",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then plan what you know, want to know, and learn.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "n"
+        },
+        {
+         "op": "put",
+         "id": "k",
+         "piece": "kwl",
+         "at": "full",
+         "big": true,
+         "know": "bees fly far from the hive",
+         "want": "do they use the sun?",
+         "learned": "?"
+        }
+       ]
+      },
+      {
+       "t": "What you learn leads to a sharper follow-up: do clouds confuse them?",
+       "do": [
+        {
+         "op": "fill",
+         "id": "k",
+         "slot": "learned",
+         "value": "they use the sun; clouds next?",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "k"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "One website about bees."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is one source enough for your research?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, use several",
+        "hear": "no, use several"
+       },
+       {
+        "id": "no",
+        "t": "yes, one is fine",
+        "hear": "yes, one is fine"
+       }
+      ],
+      "right": "ok",
+      "hint": "What if that one source is off?",
+      "not_yet": "Not quite yet. One source could be off or one-sided. Check several, like a book and an expert.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "+ a book, + an expert"
+       }
+      ],
+      "after": "No! Use several."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Narrow a big topic to one question you can answer. Use several sources, and let what you learn lead to sharper follow-up questions!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "kwl",
+       "at": "full",
+       "big": true,
+       "know": "bees fly far from the hive",
+       "want": "do they use the sun?",
+       "learned": "they use the sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which follow-up question is focused?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Follow-up",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Do clouds confuse bees?",
+        "hear": "Do clouds confuse bees?"
+       },
+       {
+        "id": "no",
+        "t": "What are bugs?",
+        "hear": "What are bugs?"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one grows from what you learned?",
+      "not_yet": "Not quite yet. What are bugs is too broad. Do clouds confuse bees follows from learning that they use the sun.",
+      "then": [],
+      "after": [
+       {
+        "t": "Narrow it, then dig in!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Do clouds confuse bees?"
+    }
+   ]
+  }
+ ]
+}
