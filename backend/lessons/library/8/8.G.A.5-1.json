@@ -1,0 +1,413 @@
+{
+ "id": "g8-ga5-1",
+ "tag": "ANGLES · TRIANGLE SUM",
+ "title": "Always 180",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.A.5-1",
+  "name": "Explain the triangle angle sum",
+  "slip": "Thinks larger triangles have larger angle sums"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Missing angle",
+  "problem": "A triangle has angles of 50 and 60 degrees. What is the third angle? A triangle has angles 90 and 35. What is the third angle?",
+  "kid_answer": "",
+  "answer": "70; 55",
+  "open": true
+ },
+ "facts": [
+  "50 + 60 = 110",
+  "180 − 110 = 70",
+  "180 − 90 − 35 = 55",
+  "90 + 35 = 125",
+  "180 − 50 − 60 = 70"
+ ],
+ "trick": "The three angles of any triangle add to 180 degrees, big or small. The three corners fit together into a straight line.",
+ "end": "Always 180!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          50,
+          60,
+          70
+         ],
+         "labels": {
+          "A": "deg",
+          "B": "deg",
+          "C": "?"
+         }
+        }
+       ]
+      },
+      "A triangle with two angles known."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a bigger triangle have a bigger angle sum?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bigger sum?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does stretching the sides change the angles?",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "A bigger triangle has longer sides, but its angles still add to 180."
+       ],
+       "no": "Right! Always 180."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Every triangle's three angles add to 180 degrees.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "polyangles",
+         "at": "full",
+         "n": 3
+        },
+        {
+         "op": "cut",
+         "id": "w",
+         "when": 0.3
+        },
+        {
+         "op": "sum",
+         "id": "w",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "So 50 plus 60 plus the third angle is 180.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "t2",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          50,
+          60,
+          70
+         ],
+         "labels": {
+          "A": "deg",
+          "B": "deg",
+          "C": "?"
+         }
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "50 + 60 + ? = 180"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "50 plus 60 is 110, and 180 minus 110 is 70.",
+       "do": [
+        {
+         "op": "line",
+         "id": "e",
+         "text": "? = 70",
+         "when": 0.5
+        },
+        {
+         "op": "label",
+         "id": "t2",
+         "C": "deg",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        90,
+        35,
+        55
+       ],
+       "labels": {
+        "A": "deg",
+        "B": "deg",
+        "C": "?"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Angles 90 and 35. What is the third angle?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Third angle",
+      "right": 55,
+      "proof": "180 − 90 − 35 = 55",
+      "tiles": [
+       55,
+       125,
+       65
+      ],
+      "slip": 125,
+      "then": [
+       {
+        "op": "label",
+        "id": "y",
+        "C": "deg"
+       }
+      ],
+      "hint": "Subtract both angles from 180.",
+      "not_yet": "Not quite yet. 125 is 90 + 35. The third angle is 180 − 125 = 55.",
+      "after": "55 degrees!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The three angles of any triangle add to 180 degrees, big or small. The three corners fit together into a straight line!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        50,
+        60,
+        70
+       ],
+       "labels": {
+        "A": "deg",
+        "B": "deg",
+        "C": "?"
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the third angle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Third angle",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "70°",
+        "hear": "70°"
+       },
+       {
+        "id": "no",
+        "t": "110°",
+        "hear": "110°"
+       }
+      ],
+      "right": "ok",
+      "hint": "All three add to 180.",
+      "not_yet": "Not quite yet. 110 is 50 + 60. The third angle is 180 − 110 = 70.",
+      "then": [
+       {
+        "op": "label",
+        "id": "f",
+        "C": "deg"
+       }
+      ],
+      "after": [
+       {
+        "t": "Always 180!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Always 180."
+    }
+   ]
+  }
+ ]
+}

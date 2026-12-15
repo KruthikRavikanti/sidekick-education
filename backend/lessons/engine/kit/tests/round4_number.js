@@ -517,3 +517,8 @@ r = run('powerladder', { base: 10, top: 2, bottom: -3, shown: 2 }, [{ op: 'down'
 refuses('powerladder too far', () => run('powerladder', { base: 10, top: 3, bottom: -5 }));
 // powers: a negative base gets brackets
 r = run('powers', { base: -3, exp: 3, open: true, value: true }); has('powers negative base', r, '(−3) × (−3) × (−3) = −27');
+// transversal: angles from one acute angle
+r = run('transversal', { deg: 70, known: 3 }, [{ op: 'pair', kind: 'alternate', n: 3 }, { op: 'size', n: 6 }]); ok('transversal alternate', P.transversal.size(r.s, 3) === 110 && P.transversal.size(r.s, 6) === 110 && r.text.includes('alternate interior angles are equal') && r.text.includes('110°'));
+r = run('transversal', { deg: 70 }, [{ op: 'pair', kind: 'sameside', n: 4 }]); ok('transversal same side', r.text.includes('same-side interior angles add to 180°') && P.transversal.size(r.s, 4) + P.transversal.size(r.s, 6) === 180);
+r = run('transversal', { deg: 65 }, [{ op: 'pair', kind: 'corresponding', n: 2 }]); ok('transversal corresponding', r.s.pair.ns.join() === '2,6' && P.transversal.size(r.s, 2) === 115);
+refuses('transversal no partner', () => run('transversal', { deg: 70 }, [{ op: 'pair', kind: 'alternate', n: 1 }]));

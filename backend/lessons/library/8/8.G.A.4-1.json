@@ -1,0 +1,367 @@
+{
+ "id": "g8-ga4-1",
+ "tag": "TRANSFORMATIONS · SIMILAR",
+ "title": "Same shape, any size",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.A.4-1",
+  "name": "Show figures are similar with rigid motions and dilations",
+  "slip": "Thinks similar means same size"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Enlarged triangle",
+  "problem": "Triangle B is Triangle A enlarged by 2 and then rotated. Are they similar? Congruent? Are all squares similar?",
+  "kid_answer": "",
+  "answer": "Similar, not congruent; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Similar figures have the same shape. You can get one from the other with a dilation plus slides, flips or turns. Congruent ones also have the same size.",
+ "end": "Same shape, any size!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "transform",
+         "at": "full",
+         "points": [
+          [
+           1,
+           1
+          ],
+          [
+           3,
+           1
+          ],
+          [
+           1,
+           3
+          ]
+         ]
+        }
+       ]
+      },
+      "Triangle A."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does similar mean the same size?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same size?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Think of a photo and its enlargement.",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "Similar means the same shape. The size can change."
+       ],
+       "no": "Right! Same shape."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Enlarge A by 2.",
+       "do": [
+        {
+         "op": "grow",
+         "id": "t",
+         "k": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then turn it. That's B.",
+       "do": [
+        {
+         "op": "turn",
+         "id": "t",
+         "deg": 90,
+         "when": 0.5
+        }
+       ]
+      },
+      "Same shape, twice the size: similar, but not congruent."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "similar",
+       "at": "full",
+       "shape": "rectangle",
+       "sides": [
+        2,
+        2
+       ],
+       "k": 2.5
+      },
+      {
+       "op": "sides",
+       "id": "y",
+       "show": "both"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Are all squares similar?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Similar?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do all squares have the same shape?",
+      "not_yet": "Not quite yet. Every square has four equal sides and square corners. A dilation turns any square into any other.",
+      "then": [
+       {
+        "op": "scale",
+        "id": "y"
+       }
+      ],
+      "after": "Yes! All squares are similar."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Similar figures have the same shape. You can get one from the other with a dilation plus slides, flips or turns. Congruent ones also have the same size!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "transform",
+       "at": "full",
+       "points": [
+        [
+         1,
+         1
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Are A and B similar or congruent?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A and B",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "similar, not congruent",
+        "hear": "similar, not congruent"
+       },
+       {
+        "id": "no",
+        "t": "congruent",
+        "hear": "congruent"
+       }
+      ],
+      "right": "ok",
+      "hint": "Did the size change?",
+      "not_yet": "Not quite yet. Enlarging by 2 changed the size, so they're not congruent. Same shape: similar.",
+      "then": [
+       {
+        "op": "grow",
+        "id": "f",
+        "k": 2
+       },
+       {
+        "op": "turn",
+        "id": "f",
+        "deg": 90
+       }
+      ],
+      "after": [
+       {
+        "t": "Same shape, any size!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same shape, any size."
+    }
+   ]
+  }
+ ]
+}

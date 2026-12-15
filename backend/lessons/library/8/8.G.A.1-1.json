@@ -1,0 +1,375 @@
+{
+ "id": "g8-ga1-1",
+ "tag": "TRANSFORMATIONS · SAME LENGTHS",
+ "title": "Moved, not stretched",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.A.1-1",
+  "name": "Know rigid motions keep lines and lengths",
+  "slip": "Thinks rotations change lengths"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Turn it",
+  "problem": "A segment 5 cm long is rotated 90 degrees. How long is the image? A triangle is reflected. Do its side lengths change?",
+  "kid_answer": "",
+  "answer": "5 cm; no",
+  "open": true
+ },
+ "facts": [
+  "4 − 1 = 3",
+  "5 − 1 = 4",
+  "4 − 1 = 3"
+ ],
+ "trick": "Slides, flips and turns are rigid motions. They move a shape without stretching it, so every length stays the same.",
+ "end": "Moved, not stretched!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "transform",
+         "at": "full",
+         "points": [
+          [
+           1,
+           1
+          ],
+          [
+           4,
+           1
+          ],
+          [
+           1,
+           5
+          ]
+         ]
+        }
+       ]
+      },
+      "A triangle with sides 3, 4 and 5."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does turning a shape make its sides longer or shorter?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Change size?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does a turn stretch anything?",
+      "reply": {
+       "yes": [
+        "Lots of kids think a turn changes the sides.",
+        "A turn only moves the shape. Every side keeps its length."
+       ],
+       "no": "Right! Let's turn it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Turn it 90 degrees about the origin.",
+       "do": [
+        {
+         "op": "turn",
+         "id": "t",
+         "deg": 90,
+         "when": 0.5
+        },
+        {
+         "op": "table",
+         "id": "t",
+         "when": 0.8
+        }
+       ]
+      },
+      "The side from (1, 1) to (4, 1) was 3 long. Now it runs from (−1, 1) to (−1, 4): still 3.",
+      {
+       "t": "Flip it instead. The sides are still 3, 4 and 5.",
+       "do": [
+        {
+         "op": "reset",
+         "id": "t",
+         "when": 0.2
+        },
+        {
+         "op": "flip",
+         "id": "t",
+         "over": "y",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A segment is 5 cm long.",
+        "Turn it 90°."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A segment 5 cm long is turned 90 degrees. How long is it now?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Length",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "5 cm",
+        "hear": "5 cm"
+       },
+       {
+        "id": "no",
+        "t": "more than 5 cm",
+        "hear": "more than 5 cm"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does a turn stretch it?",
+      "not_yet": "Not quite yet. A turn moves the segment but doesn't stretch it. It's still 5 cm.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "still 5 cm"
+       }
+      ],
+      "after": "5 cm! Same length."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Slides, flips and turns are rigid motions. They move a shape without stretching it, so every length stays the same!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "transform",
+       "at": "full",
+       "points": [
+        [
+         1,
+         1
+        ],
+        [
+         4,
+         1
+        ],
+        [
+         1,
+         5
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Do the side lengths change after a flip?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sides change?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does a flip stretch the triangle?",
+      "not_yet": "Not quite yet. A flip makes a mirror image, but every side keeps its length.",
+      "then": [
+       {
+        "op": "flip",
+        "id": "f",
+        "over": "y"
+       },
+       {
+        "op": "table",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Moved, not stretched!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Moved, not stretched."
+    }
+   ]
+  }
+ ]
+}

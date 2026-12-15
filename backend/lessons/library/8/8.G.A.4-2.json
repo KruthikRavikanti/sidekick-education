@@ -1,0 +1,344 @@
+{
+ "id": "g8-ga4-2",
+ "tag": "TRANSFORMATIONS · INCLUDE THE DILATION",
+ "title": "Scale it, then move it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.A.4-2",
+  "name": "Describe the sequence of transformations",
+  "slip": "Leaves out the dilation"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Rectangles",
+  "problem": "Rectangle A is 2 by 3. Rectangle B is 6 by 9 and shifted right. Describe a sequence taking A to B. If sides go from 4 to 10, what is the scale factor?",
+  "kid_answer": "",
+  "answer": "Dilate by scale factor 3, then translate right; 2.5",
+  "open": true
+ },
+ "facts": [
+  "2 × 3 = 6",
+  "3 × 3 = 9",
+  "6 ÷ 2 = 3",
+  "10 ÷ 4 = 2.5",
+  "10 − 4 = 6"
+ ],
+ "trick": "When the size changes, a slide alone can't do it. Divide a new side by the old side to get the scale factor. Dilate, then slide or turn into place.",
+ "end": "Scale it, then move it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two rectangles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "similar",
+         "at": "full",
+         "shape": "rectangle",
+         "sides": [
+          2,
+          3
+         ],
+         "k": 3
+        }
+       ]
+      },
+      "A 2 by 3 rectangle and a 6 by 9 one."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a slide alone turn a 2 by 3 rectangle into a 6 by 9 one?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Slide alone?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does a slide change the size?",
+      "reply": {
+       "yes": [
+        "Lots of kids leave out the size change.",
+        "A slide keeps the size. You need a dilation first."
+       ],
+       "no": "Right! Scale it first."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Compare the sides: 2 becomes 6, and 3 becomes 9.",
+       "do": [
+        {
+         "op": "sides",
+         "id": "s",
+         "show": "both",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "6 ÷ 2 is 3, so dilate by a scale factor of 3.",
+       "do": [
+        {
+         "op": "scale",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      "Then slide it right into place. Dilate by 3, then slide right."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A side of 4",
+        "becomes 10."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A side of 4 becomes 10. What is the scale factor?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Scale factor",
+      "right": 2.5,
+      "proof": "10 ÷ 4 = 2.5",
+      "tiles": [
+       2.5,
+       6,
+       0.4
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "10 ÷ 4 = 2.5"
+       }
+      ],
+      "hint": "Divide the new side by the old side.",
+      "not_yet": "Not quite yet. 6 is how much longer it got. The scale factor divides: 10 ÷ 4 = 2.5.",
+      "after": "2.5!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When the size changes, a slide alone can't do it. Divide a new side by the old side to get the scale factor. Dilate, then slide or turn into place!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "similar",
+       "at": "full",
+       "shape": "rectangle",
+       "sides": [
+        2,
+        3
+       ],
+       "k": 3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sequence takes A to B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A to B",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "dilate by 3, then slide",
+        "hear": "dilate by 3, then slide"
+       },
+       {
+        "id": "no",
+        "t": "just slide right",
+        "hear": "just slide right"
+       }
+      ],
+      "right": "ok",
+      "hint": "Did the size change?",
+      "not_yet": "Not quite yet. A slide can't change 2 by 3 into 6 by 9. Dilate by 3 first, then slide.",
+      "then": [
+       {
+        "op": "sides",
+        "id": "f",
+        "show": "both"
+       },
+       {
+        "op": "scale",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Scale it, then move it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Scale it, then move it."
+    }
+   ]
+  }
+ ]
+}

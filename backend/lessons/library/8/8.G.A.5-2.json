@@ -1,0 +1,364 @@
+{
+ "id": "g8-ga5-2",
+ "tag": "ANGLES · PARALLEL LINES",
+ "title": "Equal, or adds to 180",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.A.5-2",
+  "name": "Use angles formed by parallel lines and a transversal",
+  "slip": "Mixes up the angle pairs"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cut by a line",
+  "problem": "Parallel lines are cut by a transversal. One angle is 110 degrees. What is its alternate interior angle? What is the same-side interior angle? A corresponding angle to 65 degrees measures?",
+  "kid_answer": "",
+  "answer": "110; 70; 65",
+  "open": true
+ },
+ "facts": [
+  "180 − 110 = 70",
+  "180 − 65 = 115",
+  "180 − 115 = 65"
+ ],
+ "trick": "When a line cuts two parallel lines, corresponding and alternate angles are equal. Same-side interior angles add to 180.",
+ "end": "Equal, or adds to 180!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are parallel lines.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "transversal",
+         "at": "full",
+         "deg": 70,
+         "known": 3
+        }
+       ]
+      },
+      "Parallel lines cut by a line. Angle 3 is 110 degrees."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Angle 3 is 110 degrees. Is angle 5 also 110?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Also 110?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Angles 3 and 5 are on the same side, between the lines.",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up the pairs.",
+        "Angles 3 and 5 are same-side interior angles. They add to 180, so angle 5 is 70."
+       ],
+       "no": "Right! Let's sort the pairs."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Angles 3 and 6 sit between the lines, on opposite sides: alternate interior.",
+       "do": [
+        {
+         "op": "pair",
+         "id": "t",
+         "kind": "alternate",
+         "n": 3,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Alternate interior angles are equal, so angle 6 is 110.",
+       "do": [
+        {
+         "op": "size",
+         "id": "t",
+         "n": 6,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Angles 3 and 5 are on the same side, between the lines.",
+       "do": [
+        {
+         "op": "pair",
+         "id": "t",
+         "kind": "sameside",
+         "n": 3,
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "They add to 180, so angle 5 is 180 minus 110: 70.",
+       "do": [
+        {
+         "op": "size",
+         "id": "t",
+         "n": 5,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "transversal",
+       "at": "full",
+       "deg": 65,
+       "known": 4
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Angle 4 is 65 degrees. What is angle 8, its corresponding angle?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Angle 8",
+      "right": 65,
+      "proof": "180 − 115 = 65",
+      "tiles": [
+       65,
+       115,
+       25
+      ],
+      "slip": 115,
+      "then": [
+       {
+        "op": "pair",
+        "id": "y",
+        "kind": "corresponding",
+        "n": 4
+       },
+       {
+        "op": "size",
+        "id": "y",
+        "n": 8
+       }
+      ],
+      "hint": "Corresponding angles sit in the same spot at each crossing.",
+      "not_yet": "Not quite yet. 115 would add to 180 with it. Corresponding angles are equal: 65.",
+      "after": "65! Corresponding angles are equal."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a line cuts two parallel lines, corresponding and alternate angles are equal. Same-side interior angles add to 180!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "transversal",
+       "at": "full",
+       "deg": 70,
+       "known": 3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the alternate interior angle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Angle 6",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "110°",
+        "hear": "110°"
+       },
+       {
+        "id": "no",
+        "t": "70°",
+        "hear": "70°"
+       }
+      ],
+      "right": "ok",
+      "hint": "Angles 3 and 6 are alternate interior angles.",
+      "not_yet": "Not quite yet. 70 is for same-side angles. Alternate interior angles are equal: 110.",
+      "then": [
+       {
+        "op": "pair",
+        "id": "f",
+        "kind": "alternate",
+        "n": 3
+       },
+       {
+        "op": "size",
+        "id": "f",
+        "n": 6
+       }
+      ],
+      "after": [
+       {
+        "t": "Equal, or adds to 180!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Equal, or adds to 180."
+    }
+   ]
+  }
+ ]
+}

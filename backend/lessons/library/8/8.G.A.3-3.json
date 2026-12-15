@@ -1,0 +1,362 @@
+{
+ "id": "g8-ga3-3",
+ "tag": "TRANSFORMATIONS · DILATE POINTS",
+ "title": "Multiply, don't add",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.A.3-3",
+  "name": "Find coordinates after dilations",
+  "slip": "Adds the scale factor"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Grow and shrink",
+  "problem": "Dilate (2, 5) by a scale factor of 3 from the origin. Dilate (8, −4) by a scale factor of 1/2.",
+  "kid_answer": "",
+  "answer": "(6, 15); (4, −2)",
+  "open": true
+ },
+ "facts": [
+  "2 × 3 = 6",
+  "5 × 3 = 15",
+  "2 + 3 = 5",
+  "5 + 3 = 8",
+  "8 ÷ 2 = 4",
+  "−4 ÷ 2 = −2",
+  "1 × 3 = 3",
+  "2 × 3 = 6"
+ ],
+ "trick": "A dilation from the origin multiplies both coordinates by the scale factor. Bigger than 1 grows the figure; between 0 and 1 shrinks it.",
+ "end": "Multiply, don't add!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a point.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "transform",
+         "at": "full",
+         "points": [
+          [
+           1,
+           1
+          ],
+          [
+           2,
+           1
+          ],
+          [
+           1,
+           2
+          ]
+         ]
+        }
+       ]
+      },
+      "A small triangle."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To dilate by 3, do you add 3 to each coordinate?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Dilate means scale.",
+      "reply": {
+       "yes": [
+        "Lots of kids add.",
+        "Adding slides the shape. Dilating multiplies each coordinate by 3."
+       ],
+       "no": "Right! Multiply."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Dilate by 3: multiply every coordinate by 3.",
+       "do": [
+        {
+         "op": "grow",
+         "id": "t",
+         "k": 3,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "(1, 1) goes to (3, 3). (2, 1) goes to (6, 3).",
+       "do": [
+        {
+         "op": "table",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      },
+      "Same shape, 3 times as big."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "transform",
+       "at": "full",
+       "points": [
+        [
+         8,
+         -4
+        ],
+        [
+         4,
+         -4
+        ],
+        [
+         8,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Dilate (8, −4) by one half. Where does it land?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New point",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(4, −2)",
+        "hear": "(4, −2)"
+       },
+       {
+        "id": "no",
+        "t": "(8.5, −3.5)",
+        "hear": "(8.5, −3.5)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Multiply each coordinate by one half.",
+      "not_yet": "Not quite yet. That adds one half. Multiply: 8 × one half is 4, and −4 × one half is −2.",
+      "then": [
+       {
+        "op": "grow",
+        "id": "y",
+        "k": 0.5
+       },
+       {
+        "op": "table",
+        "id": "y"
+       }
+      ],
+      "after": "Yes! (4, −2)."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A dilation from the origin multiplies both coordinates by the scale factor. Bigger than 1 grows the figure; between 0 and 1 shrinks it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "(2, 5), scale factor 3"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does (2, 5) go?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(2, 5) × 3",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(6, 15)",
+        "hear": "(6, 15)"
+       },
+       {
+        "id": "no",
+        "t": "(5, 8)",
+        "hear": "(5, 8)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Multiply each coordinate by 3.",
+      "not_yet": "Not quite yet. (5, 8) adds 3. Multiply: 2 × 3 = 6 and 5 × 3 = 15.",
+      "then": [],
+      "after": [
+       {
+        "t": "Multiply, don't add!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Multiply, don't add."
+    }
+   ]
+  }
+ ]
+}

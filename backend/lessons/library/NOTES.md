@@ -640,3 +640,10 @@
 - When two graphs share a grid, give each its own color, and match the colors of their points.
 - functiontest starts with its line at x = −6, reading "crosses nowhere". That shows on the page before any sweep; it does no harm, but sweep early if the page asks a question about the graph.
 - segment draws one piece of a story graph; drawing it again with a color lights that piece.
+
+## Grade 8 math 5: transformations and angles (8.G.A.1-1 to 8.G.A.5-3)
+
+- New piece `transversal`: two parallel lines cut by a third at `deg` (30 to 80). Angles 1 to 4 sit at the top crossing, 5 to 8 at the bottom (1 top left, 2 top right, 3 bottom left, 4 bottom right). Angles 1, 4, 5 and 8 equal `deg`; the rest are 180 minus `deg`. `pair` lights two angles and writes the rule under the drawing.
+- coordgrid axis numbers now use a true minus, and a big grid with more than 10 squares across labels every other line so the numbers never touch.
+- Keep "wrong" out of skill slips as well as kid text: "changes the other coordinate", "turns clockwise instead", "mixes up the angle pairs".
+- Say "about the origin" for a turn around (0, 0); "about the center" leaves the kid asking which center.

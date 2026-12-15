@@ -1,0 +1,356 @@
+{
+ "id": "g8-ga1-2",
+ "tag": "TRANSFORMATIONS · SAME ANGLES",
+ "title": "Angles keep their size",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.A.1-2",
+  "name": "Know rigid motions keep angle measures",
+  "slip": "Thinks reflections change angles"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Flip an angle",
+  "problem": "A 40-degree angle is reflected over a line. What is the measure of its image? Does a translation change angle measures?",
+  "kid_answer": "",
+  "answer": "40 degrees; no",
+  "open": true
+ },
+ "facts": [
+  "180 − 40 = 140",
+  "90 + 90 = 180"
+ ],
+ "trick": "Slides, flips and turns keep every angle the same size. A flipped angle may face the other way, but it opens just as wide.",
+ "end": "Angles keep their size!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an angle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "angle",
+         "at": "full",
+         "deg": 40
+        }
+       ]
+      },
+      "Here's a 40 degree angle."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If you flip a 40 degree angle, does it change size?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Change size?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does a mirror image open wider?",
+      "reply": {
+       "yes": [
+        "Lots of kids think the flipped angle is different.",
+        "It faces the other way, but it opens just as wide: still 40 degrees."
+       ],
+       "no": "Right! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "This triangle has a square corner at (1, 1): 90 degrees.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "transform",
+         "at": "full",
+         "points": [
+          [
+           1,
+           1
+          ],
+          [
+           4,
+           1
+          ],
+          [
+           1,
+           5
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Flip it over the y-axis. The corner is now at (−1, 1), still a square corner.",
+       "do": [
+        {
+         "op": "flip",
+         "id": "t",
+         "over": "y",
+         "when": 0.5
+        }
+       ]
+      },
+      "It faces the other way, but every angle keeps its size."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "transform",
+       "at": "full",
+       "points": [
+        [
+         1,
+         1
+        ],
+        [
+         4,
+         1
+        ],
+        [
+         1,
+         5
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does a slide change the angles?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Angles change?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does sliding turn or stretch anything?",
+      "not_yet": "Not quite yet. A slide moves every point the same way, so the angles stay the same.",
+      "then": [
+       {
+        "op": "slide",
+        "id": "y",
+        "dx": 3,
+        "dy": 2
+       }
+      ],
+      "after": "No! Same angles."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Slides, flips and turns keep every angle the same size. A flipped angle may face the other way, but it opens just as wide!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "angle",
+       "at": "full",
+       "deg": 40
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the 40 degree angle measure after a flip?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The flipped angle",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "40°",
+        "hear": "40°"
+       },
+       {
+        "id": "no",
+        "t": "140°",
+        "hear": "140°"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does a mirror image open wider?",
+      "not_yet": "Not quite yet. 140 would be 180 − 40. A flip keeps the angle at 40 degrees.",
+      "then": [],
+      "after": [
+       {
+        "t": "Angles keep their size!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Angles keep their size."
+    }
+   ]
+  }
+ ]
+}

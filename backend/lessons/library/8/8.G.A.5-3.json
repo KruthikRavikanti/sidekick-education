@@ -1,0 +1,428 @@
+{
+ "id": "g8-ga5-3",
+ "tag": "ANGLES · ANGLE ANGLE",
+ "title": "Two angles match: similar",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.A.5-3",
+  "name": "Use AA to show triangles are similar",
+  "slip": "Uses only one angle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two triangles",
+  "problem": "Triangle 1 has angles 40 and 60. Triangle 2 has angles 40 and 80. Are they similar? Two triangles each have a 50 degree angle. Is that enough to say they are similar?",
+  "kid_answer": "",
+  "answer": "Yes, both have angles 40, 60, 80; no, two pairs of angles are needed",
+  "open": true
+ },
+ "facts": [
+  "180 − 40 − 60 = 80",
+  "180 − 40 − 80 = 60",
+  "180 − 30 − 90 = 60",
+  "180 − 30 − 70 = 80"
+ ],
+ "trick": "If two angles of one triangle match two angles of another, the third angles match too. So the triangles are similar. One angle is not enough.",
+ "end": "Two angles match: similar!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two triangles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          40,
+          60,
+          80
+         ],
+         "labels": {
+          "A": "deg",
+          "B": "deg",
+          "C": "?"
+         },
+         "size": 0.7
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          40,
+          80,
+          60
+         ],
+         "labels": {
+          "A": "deg",
+          "B": "deg",
+          "C": "?"
+         }
+        }
+       ]
+      },
+      "Two triangles, two angles each."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Two triangles each have a 50 degree angle. Is that enough to say they're similar?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many angles need to match?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at one angle.",
+        "One angle isn't enough. The other angles could be very different. Two pairs must match."
+       ],
+       "no": "Right! Two pairs."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Find each third angle. 180 minus 40 minus 60 is 80.",
+       "do": [
+        {
+         "op": "label",
+         "id": "a",
+         "C": "deg",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "180 minus 40 minus 80 is 60.",
+       "do": [
+        {
+         "op": "label",
+         "id": "b",
+         "C": "deg",
+         "when": 0.5
+        }
+       ]
+      },
+      "Both triangles have 40, 60 and 80 degrees. Two pairs match, so they're similar."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "y1",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        30,
+        90,
+        60
+       ],
+       "labels": {
+        "A": "deg",
+        "B": "deg",
+        "C": "?"
+       },
+       "size": 0.7
+      },
+      {
+       "op": "put",
+       "id": "y2",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        30,
+        70,
+        80
+       ],
+       "labels": {
+        "A": "deg",
+        "B": "deg",
+        "C": "?"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 30 and 90 in one triangle, 30 and 70 in the other. Are they similar?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Similar?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find each third angle. Do two pairs match?",
+      "not_yet": "Not quite yet. Only the 30 matches. The others are 90 and 60, then 70 and 80: not similar.",
+      "then": [
+       {
+        "op": "label",
+        "id": "y1",
+        "C": "deg"
+       },
+       {
+        "op": "label",
+        "id": "y2",
+        "C": "deg"
+       }
+      ],
+      "after": "No! Only one angle matches."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "If two angles of one triangle match two angles of another, the third angles match too. So the triangles are similar. One angle is not enough!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y1"
+      },
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f1",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        40,
+        60,
+        80
+       ],
+       "labels": {
+        "A": "deg",
+        "B": "deg",
+        "C": "?"
+       },
+       "size": 0.7
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        40,
+        80,
+        60
+       ],
+       "labels": {
+        "A": "deg",
+        "B": "deg",
+        "C": "?"
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Are the triangles similar?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Similar?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find each third angle.",
+      "not_yet": "Not quite yet. Both triangles have 40, 60 and 80 degrees. Two pairs match, so they're similar.",
+      "then": [
+       {
+        "op": "label",
+        "id": "f1",
+        "C": "deg"
+       },
+       {
+        "op": "label",
+        "id": "f2",
+        "C": "deg"
+       }
+      ],
+      "after": [
+       {
+        "t": "Two angles match: similar!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Two angles match: similar."
+    }
+   ]
+  }
+ ]
+}

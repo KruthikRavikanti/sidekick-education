@@ -1,0 +1,417 @@
+{
+ "id": "g8-ga3-1",
+ "tag": "TRANSFORMATIONS · SLIDE AND FLIP POINTS",
+ "title": "Left and right change x",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.A.3-1",
+  "name": "Find coordinates after translations and reflections",
+  "slip": "Changes the other coordinate"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Move a point",
+  "problem": "Translate (3, −2) left 5 and up 4. Reflect (3, −2) over the y-axis.",
+  "kid_answer": "",
+  "answer": "(−2, 2); (−3, −2)",
+  "open": true
+ },
+ "facts": [
+  "3 − 5 = −2",
+  "−2 + 4 = 2"
+ ],
+ "trick": "Left and right change x. Up and down change y. Flipping over the y-axis changes the sign of x; over the x-axis, the sign of y.",
+ "end": "Left and right change x!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a point.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": -6,
+         "xmax": 6,
+         "ymin": -6,
+         "ymax": 6,
+         "big": true
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 3,
+         "y": -2,
+         "label": "(3, −2)"
+        }
+       ]
+      },
+      "The point (3, −2)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does moving left 5 change the y-coordinate?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Change y?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which coordinate tells left and right?",
+      "reply": {
+       "yes": [
+        "Lots of kids change the other coordinate.",
+        "Left and right change x. Up and down change y."
+       ],
+       "no": "Right! Let's move it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Left 5: x goes from 3 to −2.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          3,
+          -2
+         ],
+         "to": [
+          -2,
+          -2
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Up 4: y goes from −2 to 2.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          -2,
+          -2
+         ],
+         "to": [
+          -2,
+          2
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The new point is (−2, 2).",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "x": -2,
+         "y": 2,
+         "label": "(−2, 2)",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": -6,
+       "xmax": 6,
+       "ymin": -6,
+       "ymax": 6,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 3,
+       "y": -2,
+       "label": "(3, −2)"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Flip (3, −2) over the y-axis. Where does it land?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New point",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(−3, −2)",
+        "hear": "(−3, −2)"
+       },
+       {
+        "id": "no",
+        "t": "(3, 2)",
+        "hear": "(3, 2)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Over the y-axis, which sign changes?",
+      "not_yet": "Not quite yet. (3, 2) is a flip over the x-axis. Over the y-axis, x changes sign: (−3, −2).",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "x": -3,
+        "y": -2,
+        "label": "(−3, −2)"
+       }
+      ],
+      "after": "Yes! x changes sign."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Left and right change x. Up and down change y. Flipping over the y-axis changes the sign of x; over the x-axis, the sign of y!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": -6,
+       "xmax": 6,
+       "ymin": -6,
+       "ymax": 6,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 3,
+       "y": -2,
+       "label": "(3, −2)"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does (3, −2) go?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New point",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(−2, 2)",
+        "hear": "(−2, 2)"
+       },
+       {
+        "id": "no",
+        "t": "(7, −7)",
+        "hear": "(7, −7)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Left changes x. Up changes y.",
+      "not_yet": "Not quite yet. (7, −7) mixes up x and y. Left 5 makes x = −2; up 4 makes y = 2.",
+      "then": [
+       {
+        "op": "vector",
+        "id": "f",
+        "from": [
+         3,
+         -2
+        ],
+        "to": [
+         -2,
+         -2
+        ]
+       },
+       {
+        "op": "vector",
+        "id": "f",
+        "from": [
+         -2,
+         -2
+        ],
+        "to": [
+         -2,
+         2
+        ]
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": -2,
+        "y": 2,
+        "label": "(−2, 2)"
+       }
+      ],
+      "after": [
+       {
+        "t": "Left and right change x!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Left and right change x."
+    }
+   ]
+  }
+ ]
+}

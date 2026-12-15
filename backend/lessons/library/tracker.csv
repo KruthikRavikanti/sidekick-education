@@ -1082,19 +1082,19 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1081,8.F.B.4-3,8,Math,Functions,Model with linear functions,Interpret rate and initial value in context,done,8/8.F.B.4-3.json,pass,pass,2026-12-15 17:09,Grade 8 functions
 1082,8.F.B.5-1,8,Math,Functions,Describe graphs qualitatively,"Describe where a graph increases, decreases, or stays constant",done,8/8.F.B.5-1.json,pass,pass,2026-12-15 17:11,Grade 8 functions
 1083,8.F.B.5-2,8,Math,Functions,Describe graphs qualitatively,Sketch a graph from a story,done,8/8.F.B.5-2.json,pass,pass,2026-12-15 17:09,Grade 8 functions
-1084,8.G.A.1-1,8,Math,Geometry,Properties of rigid motions,Know rigid motions keep lines and lengths,todo,8/8.G.A.1-1.json,,,,
-1085,8.G.A.1-2,8,Math,Geometry,Properties of rigid motions,Know rigid motions keep angle measures,todo,8/8.G.A.1-2.json,,,,
-1086,8.G.A.1-3,8,Math,Geometry,Properties of rigid motions,Know parallel lines stay parallel,todo,8/8.G.A.1-3.json,,,,
-1087,8.G.A.2-1,8,Math,Geometry,Congruence through rigid motions,Show two figures are congruent with a sequence of rigid motions,todo,8/8.G.A.2-1.json,,,,
-1088,8.G.A.2-2,8,Math,Geometry,Congruence through rigid motions,Describe the sequence precisely,todo,8/8.G.A.2-2.json,,,,
-1089,8.G.A.3-1,8,Math,Geometry,Effects of transformations on coordinates,Find coordinates after translations and reflections,todo,8/8.G.A.3-1.json,,,,
-1090,8.G.A.3-2,8,Math,Geometry,Effects of transformations on coordinates,Find coordinates after rotations,todo,8/8.G.A.3-2.json,,,,
-1091,8.G.A.3-3,8,Math,Geometry,Effects of transformations on coordinates,Find coordinates after dilations,todo,8/8.G.A.3-3.json,,,,
-1092,8.G.A.4-1,8,Math,Geometry,Similarity through transformations,Show figures are similar with rigid motions and dilations,todo,8/8.G.A.4-1.json,,,,
-1093,8.G.A.4-2,8,Math,Geometry,Similarity through transformations,Describe the sequence of transformations,todo,8/8.G.A.4-2.json,,,,
-1094,8.G.A.5-1,8,Math,Geometry,"Angle facts: triangles, transversals, AA",Explain the triangle angle sum,todo,8/8.G.A.5-1.json,,,,
-1095,8.G.A.5-2,8,Math,Geometry,"Angle facts: triangles, transversals, AA",Use angles formed by parallel lines and a transversal,todo,8/8.G.A.5-2.json,,,,
-1096,8.G.A.5-3,8,Math,Geometry,"Angle facts: triangles, transversals, AA",Use AA to show triangles are similar,todo,8/8.G.A.5-3.json,,,,
+1084,8.G.A.1-1,8,Math,Geometry,Properties of rigid motions,Know rigid motions keep lines and lengths,done,8/8.G.A.1-1.json,pass,pass,2026-12-15 17:21,Grade 8 transformations and angles
+1085,8.G.A.1-2,8,Math,Geometry,Properties of rigid motions,Know rigid motions keep angle measures,done,8/8.G.A.1-2.json,pass,pass,2026-12-15 17:22,Grade 8 transformations and angles
+1086,8.G.A.1-3,8,Math,Geometry,Properties of rigid motions,Know parallel lines stay parallel,done,8/8.G.A.1-3.json,pass,pass,2026-12-15 17:23,Grade 8 transformations and angles
+1087,8.G.A.2-1,8,Math,Geometry,Congruence through rigid motions,Show two figures are congruent with a sequence of rigid motions,done,8/8.G.A.2-1.json,pass,pass,2026-12-15 17:23,Grade 8 transformations and angles
+1088,8.G.A.2-2,8,Math,Geometry,Congruence through rigid motions,Describe the sequence precisely,done,8/8.G.A.2-2.json,pass,pass,2026-12-15 17:23,Grade 8 transformations and angles
+1089,8.G.A.3-1,8,Math,Geometry,Effects of transformations on coordinates,Find coordinates after translations and reflections,done,8/8.G.A.3-1.json,pass,pass,2026-12-15 17:22,Grade 8 transformations and angles
+1090,8.G.A.3-2,8,Math,Geometry,Effects of transformations on coordinates,Find coordinates after rotations,done,8/8.G.A.3-2.json,pass,pass,2026-12-15 17:24,Grade 8 transformations and angles
+1091,8.G.A.3-3,8,Math,Geometry,Effects of transformations on coordinates,Find coordinates after dilations,done,8/8.G.A.3-3.json,pass,pass,2026-12-15 17:24,Grade 8 transformations and angles
+1092,8.G.A.4-1,8,Math,Geometry,Similarity through transformations,Show figures are similar with rigid motions and dilations,done,8/8.G.A.4-1.json,pass,pass,2026-12-15 17:24,Grade 8 transformations and angles
+1093,8.G.A.4-2,8,Math,Geometry,Similarity through transformations,Describe the sequence of transformations,done,8/8.G.A.4-2.json,pass,pass,2026-12-15 17:24,Grade 8 transformations and angles
+1094,8.G.A.5-1,8,Math,Geometry,"Angle facts: triangles, transversals, AA",Explain the triangle angle sum,done,8/8.G.A.5-1.json,pass,pass,2026-12-15 17:22,Grade 8 transformations and angles
+1095,8.G.A.5-2,8,Math,Geometry,"Angle facts: triangles, transversals, AA",Use angles formed by parallel lines and a transversal,done,8/8.G.A.5-2.json,pass,pass,2026-12-15 17:25,Grade 8 transformations and angles
+1096,8.G.A.5-3,8,Math,Geometry,"Angle facts: triangles, transversals, AA",Use AA to show triangles are similar,done,8/8.G.A.5-3.json,pass,pass,2026-12-15 17:25,Grade 8 transformations and angles
 1097,8.G.B.6-1,8,Math,Geometry,Explain the Pythagorean Theorem,Explain a proof of the Pythagorean Theorem,todo,8/8.G.B.6-1.json,,,,
 1098,8.G.B.6-2,8,Math,Geometry,Explain the Pythagorean Theorem,Explain the converse,todo,8/8.G.B.6-2.json,,,,
 1099,8.G.B.7-1,8,Math,Geometry,Use the Pythagorean Theorem,Find a missing side of a right triangle,todo,8/8.G.B.7-1.json,,,,

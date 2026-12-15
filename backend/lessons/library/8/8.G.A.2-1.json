@@ -1,0 +1,398 @@
+{
+ "id": "g8-ga2-1",
+ "tag": "TRANSFORMATIONS · CONGRUENT",
+ "title": "Same size, same shape",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.A.2-1",
+  "name": "Show two figures are congruent with a sequence of rigid motions",
+  "slip": "Describes the motions vaguely"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Slide and flip",
+  "problem": "Triangle B is Triangle A slid right and then flipped. Are they congruent? A shape is doubled in size. Is it congruent to the original?",
+  "kid_answer": "",
+  "answer": "Yes; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Two figures are congruent if slides, flips and turns can move one exactly onto the other. Changing the size breaks it.",
+ "end": "Same size, same shape!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "transform",
+         "at": "full",
+         "points": [
+          [
+           1,
+           1
+          ],
+          [
+           3,
+           1
+          ],
+          [
+           1,
+           4
+          ]
+         ]
+        }
+       ]
+      },
+      "Triangle A."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If a shape is doubled in size, is it congruent to the original?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Congruent?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Congruent means same size and shape.",
+      "reply": {
+       "yes": [
+        "Lots of kids think the same shape is enough.",
+        "Congruent needs the same size too. Doubling changes the size."
+       ],
+       "no": "Right! Same size and shape."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Slide it right 4.",
+       "do": [
+        {
+         "op": "slide",
+         "id": "t",
+         "dx": 4,
+         "dy": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then flip it over the x-axis.",
+       "do": [
+        {
+         "op": "flip",
+         "id": "t",
+         "over": "x",
+         "when": 0.5
+        },
+        {
+         "op": "table",
+         "id": "t",
+         "when": 0.8
+        }
+       ]
+      },
+      "Same size, same shape. A and B are congruent.",
+      {
+       "t": "Now double it instead. It's bigger: not congruent.",
+       "do": [
+        {
+         "op": "reset",
+         "id": "t",
+         "when": 0.2
+        },
+        {
+         "op": "grow",
+         "id": "t",
+         "k": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "transform",
+       "at": "full",
+       "points": [
+        [
+         1,
+         1
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         1,
+         4
+        ]
+       ]
+      },
+      {
+       "op": "turn",
+       "id": "y",
+       "deg": 180
+      }
+     ]
+    },
+    {
+     "say": "Your turn! B is A turned halfway around. Are they congruent?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Congruent?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Did the turn change the size?",
+      "not_yet": "Not quite yet. A turn is a rigid motion. Same size and shape: congruent.",
+      "then": [
+       {
+        "op": "table",
+        "id": "y"
+       }
+      ],
+      "after": "Yes! A turn keeps size and shape."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Two figures are congruent if slides, flips and turns can move one exactly onto the other. Changing the size breaks it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "transform",
+       "at": "full",
+       "points": [
+        [
+         1,
+         1
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         1,
+         4
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Are A and B congruent?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Congruent?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do a slide and a flip change the size?",
+      "not_yet": "Not quite yet. A slide and then a flip are rigid motions. B fits exactly on A: congruent.",
+      "then": [
+       {
+        "op": "slide",
+        "id": "f",
+        "dx": 4,
+        "dy": 0
+       },
+       {
+        "op": "flip",
+        "id": "f",
+        "over": "x"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same size, same shape!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same size, same shape."
+    }
+   ]
+  }
+ ]
+}
