@@ -1,0 +1,398 @@
+{
+ "id": "g7-nsa1-5",
+ "tag": "RATIONAL NUMBERS · ADD AND SUBTRACT",
+ "title": "Add the opposite, then combine",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.NS.A.1-5",
+  "name": "Add and subtract rational numbers fluently",
+  "slip": "Uses \"two negatives make a positive\" when adding"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Signed fractions",
+  "problem": "-2.5 + 1.75 - (-3) = ? -1/2 - 3/4 = ?",
+  "kid_answer": "",
+  "answer": "2.25; -5/4",
+  "open": true
+ },
+ "facts": [
+  "-2.5 + 1.75 = -0.75",
+  "-0.75 + 3 = 2.25",
+  "-1/4 - 1/2 = -3/4",
+  "-1/2 - 3/4 = -5/4",
+  "1/2 = 2/4"
+ ],
+ "trick": "Turn each subtraction into adding the opposite. Then move left for negatives and right for positives.",
+ "end": "Add the opposite, then combine!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "−1/2 − 3/4"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Negative one half minus three fourths."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Two negatives make a positive. Does that make this answer positive?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Positive?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Two negatives make a positive only when you multiply.",
+      "reply": {
+       "yes": [
+        "Lots of kids use the multiplying rule here.",
+        "Here you add two negatives, so you go further below zero."
+       ],
+       "no": "Right! Let's see where it lands."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try negative one fourth minus one half.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "numberline",
+         "at": "full",
+         "min": -2,
+         "max": 1,
+         "step": "1/4",
+         "den": 4
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "v": "-1/4",
+         "k": "p-1_4",
+         "when": 0.6
+        }
+       ]
+      },
+      "Minus one half is the same as adding negative one half.",
+      {
+       "t": "One half is two fourths, so move 2 fourths to the left.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "w",
+         "from": "-1/4",
+         "to": "-3/4",
+         "label": "−2/4",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "You land on negative three fourths.",
+       "do": [
+        {
+         "op": "point",
+         "id": "w",
+         "v": "-3/4",
+         "k": "p-3_4",
+         "color": "lime",
+         "when": 0.4
+        }
+       ]
+      },
+      "Two negatives make a positive only when you multiply.",
+      "Here you're adding, so you go further below zero."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "−2.5 + 1.75 − (−3)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Negative 2.5 plus 1.75 minus negative 3. What is it?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Answer",
+      "right": 2.25,
+      "proof": "-0.75 + 3 = 2.25",
+      "tiles": [
+       2.25,
+       -3.75,
+       -7.25
+      ],
+      "slip": -3.75,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= −2.5 + 1.75 + 3"
+       },
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= −0.75 + 3"
+       },
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= 2.25"
+       }
+      ],
+      "hint": "Subtracting negative 3 is adding 3.",
+      "not_yet": "Not quite yet. Negative 2.5 plus 1.75 is negative 0.75. Then add 3 to get 2.25.",
+      "after": "2.25!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Turn each subtraction into adding the opposite. Then move left for negatives and right for positives!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "numberline",
+       "at": "full",
+       "min": -2,
+       "max": 1,
+       "step": "1/4",
+       "den": 4
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "v": "-1/2",
+       "k": "p-1_2"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Negative one half minus three fourths. Where do you land?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "−1/2 − 3/4",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "−5/4",
+        "hear": "negative five fourths"
+       },
+       {
+        "id": "a",
+        "t": "−1/4",
+        "hear": "negative one fourth"
+       },
+       {
+        "id": "b",
+        "t": "1/4",
+        "hear": "one fourth"
+       }
+      ],
+      "right": "ok",
+      "hint": "Both parts push you left of zero.",
+      "not_yet": "Not quite yet. Start at negative two fourths and move 3 fourths left. You land on negative five fourths.",
+      "then": [
+       {
+        "op": "hop",
+        "id": "f",
+        "from": "-1/2",
+        "to": "-5/4",
+        "label": "−3/4"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "v": "-5/4",
+        "k": "p-5_4",
+        "color": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Add the opposite, then combine!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Add the opposite, then combine."
+    }
+   ]
+  }
+ ]
+}

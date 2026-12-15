@@ -1,0 +1,397 @@
+{
+ "id": "g7-nsa1-1",
+ "tag": "INTEGERS · OPPOSITES",
+ "title": "Opposites make zero",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.NS.A.1-1",
+  "name": "Know opposites combine to 0",
+  "slip": "Thinks -5 + 5 = -10"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Chips",
+  "problem": "-5 + 5 = ? 7 + (-7) = ?",
+  "kid_answer": "",
+  "answer": "0; 0",
+  "open": true
+ },
+ "facts": [
+  "-3 + 3 = 0",
+  "7 + (-7) = 0",
+  "-5 + 5 = 0",
+  "-5 + (-5) = -10"
+ ],
+ "trick": "A number plus its opposite is always 0. Each plus chip cancels a minus chip.",
+ "end": "Opposites make zero!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some chips.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "z",
+         "piece": "zeropairs",
+         "at": "full",
+         "pos": 0,
+         "neg": 5
+        }
+       ]
+      },
+      "Negative 5 is 5 minus chips."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is negative 5 plus 5 equal to negative 10?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "−10?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A plus chip and a minus chip cancel.",
+      "reply": {
+       "yes": [
+        "Lots of kids add the 5s and keep the minus.",
+        "Each plus chip cancels a minus chip, so nothing is left."
+       ],
+       "no": "Right! Let's see what's left."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try negative 3 plus 3. Here's negative 3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "z"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "zeropairs",
+         "at": "full",
+         "pos": 0,
+         "neg": 3
+        }
+       ]
+      },
+      {
+       "t": "Add 3 plus chips.",
+       "do": [
+        {
+         "op": "add",
+         "id": "w",
+         "pos": 3,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Each plus chip and minus chip make a zero pair.",
+       "do": [
+        {
+         "op": "pair",
+         "id": "w",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Nothing is left. Negative 3 plus 3 is 0.",
+       "do": [
+        {
+         "op": "total",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "On a number line, 3 steps right from negative 3 lands on 0.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": -5,
+         "max": 5,
+         "step": 1
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": -3,
+         "k": "p-3",
+         "when": 0.1
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": -3,
+         "to": 0,
+         "label": "+3",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "zeropairs",
+       "at": "full",
+       "pos": 7,
+       "neg": 0
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 7 plus negative 7. What do you get?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "7 + (−7)",
+      "right": 0,
+      "proof": "7 + (-7) = 0",
+      "tiles": [
+       0,
+       14,
+       -14
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "add",
+        "id": "y",
+        "neg": 7
+       },
+       {
+        "op": "pair",
+        "id": "y"
+       },
+       {
+        "op": "total",
+        "id": "y"
+       }
+      ],
+      "hint": "Each plus chip pairs with a minus chip.",
+      "not_yet": "Not quite yet. 7 plus chips and 7 minus chips make 7 zero pairs. That's 0.",
+      "after": "0!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A number plus its opposite is always 0. Each plus chip cancels a minus chip!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "zeropairs",
+       "at": "full",
+       "pos": 0,
+       "neg": 5
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is negative 5 plus 5?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "−5 + 5",
+      "right": 0,
+      "proof": "-5 + 5 = 0",
+      "tiles": [
+       0,
+       -10,
+       10
+      ],
+      "slip": -10,
+      "then": [
+       {
+        "op": "add",
+        "id": "f",
+        "pos": 5
+       },
+       {
+        "op": "pair",
+        "id": "f"
+       },
+       {
+        "op": "total",
+        "id": "f"
+       }
+      ],
+      "hint": "Each plus chip cancels a minus chip.",
+      "not_yet": "Not quite yet. 5 minus chips and 5 plus chips make 5 zero pairs. That's 0.",
+      "after": [
+       {
+        "t": "Opposites make zero!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A number plus its opposite is 0."
+    }
+   ]
+  }
+ ]
+}

@@ -840,14 +840,14 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 839,6.NS.C.5-1,6,Math,The Number System,Positive and negative numbers in context,"Use signed numbers for real situations (temperature, elevation, money)",done,6/6.NS.C.5-1.json,pass,pass,2026-12-15 12:51,"thermometer sea level, below is negative; owing on a line"
 840,6.NS.C.5-2,6,Math,The Number System,Positive and negative numbers in context,Explain what 0 means in each situation,done,6/6.NS.C.5-2.json,pass,pass,2026-12-15 12:51,0 °C is where water freezes; balance 0 is even
 841,6.NS.C.6-1,6,Math,The Number System,Rational numbers on the number line and coordinate plane,Know opposite numbers are on opposite sides of 0; -(-3) = 3,done,6/6.NS.C.6-1.json,pass,pass,2026-12-15 12:48,"absvalue opposite, −(−3) as the opposite of −3"
-842,6.NS.C.6-2,6,Math,The Number System,Rational numbers on the number line and coordinate plane,Use signs of coordinates to name quadrants,done,6/6.NS.C.6-2.json,pass,pass,2026-12-15 12:52,"quadrants signs, then point (−2, 5)"
+842,6.NS.C.6-2,6,Math,The Number System,Rational numbers on the number line and coordinate plane,Use signs of coordinates to name quadrants,done,6/6.NS.C.6-2.json,pass,pass,2026-12-15 15:02,"quadrants signs, then point (−2, 5)"
 843,6.NS.C.6-3,6,Math,The Number System,Rational numbers on the number line and coordinate plane,Place integers and rational numbers on horizontal and vertical number lines,done,6/6.NS.C.6-3.json,pass,pass,2026-12-15 12:46,−3.5 past −3 toward −4; −1/2 left of 0
 844,6.NS.C.6-4,6,Math,The Number System,Rational numbers on the number line and coordinate plane,Plot rational-number pairs on the coordinate plane,done,6/6.NS.C.6-4.json,pass,pass,2026-12-15 12:47,vectors across then up or down in all four quadrants
 845,6.NS.C.7-1,6,Math,The Number System,Order and absolute value,Read inequalities as positions on a number line,done,6/6.NS.C.7-1.json,pass,pass,2026-12-15 12:53,"number line: −7 farther left, so less"
 846,6.NS.C.7-2,6,Math,The Number System,Order and absolute value,Write and explain order statements in context,done,6/6.NS.C.7-2.json,pass,pass,2026-12-15 12:54,thermometer: lower is colder is less
 847,6.NS.C.7-3,6,Math,The Number System,Order and absolute value,Know absolute value is distance from 0,done,6/6.NS.C.7-3.json,pass,pass,2026-12-15 12:54,absvalue distance; −6 farther than 4
 848,6.NS.C.7-4,6,Math,The Number System,Order and absolute value,Tell absolute value comparisons from order,done,6/6.NS.C.7-4.json,pass,pass,2026-12-15 12:54,debt size 30 > 20 but −30 < −20
-849,6.NS.C.8-1,6,Math,The Number System,Graph in all four quadrants,Graph points in all four quadrants to solve problems,done,6/6.NS.C.8-1.json,pass,pass,2026-12-15 12:55,"plot three points, square corner, quadrant IV"
+849,6.NS.C.8-1,6,Math,The Number System,Graph in all four quadrants,Graph points in all four quadrants to solve problems,done,6/6.NS.C.8-1.json,pass,pass,2026-12-15 15:02,"plot three points, square corner, quadrant IV"
 850,6.NS.C.8-2,6,Math,The Number System,Graph in all four quadrants,Find distances between points with the same x or y,done,6/6.NS.C.8-2.json,pass,pass,2026-12-15 12:55,distance across 0: 4 + 2
 851,6.RP.A.1-1,6,Math,Ratios & Proportional Relationships,Ratios and ratio language,"Describe a ratio relationship in words (3 to 2, 3 for every 2)",done,6/6.RP.A.1-1.json,pass,pass,2026-12-15 12:59,"ratio lesson, checked frame by frame"
 852,6.RP.A.1-2,6,Math,Ratios & Proportional Relationships,Ratios and ratio language,Tell part-to-part from part-to-whole ratios,done,6/6.RP.A.1-2.json,pass,pass,2026-12-15 12:59,"ratio lesson, checked frame by frame"
@@ -959,17 +959,17 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 958,7.G.B.6-1,7,Math,Geometry,"Area, volume, and surface area problems",Find area of composite 2D figures,done,7/7.G.B.6-1.json,pass,pass,2026-12-15 14:49,"Grade 7 geometry: round slices, circles, angles, area, prisms"
 959,7.G.B.6-2,7,Math,Geometry,"Area, volume, and surface area problems",Find volume of right prisms,done,7/7.G.B.6-2.json,pass,pass,2026-12-15 14:47,"Grade 7 geometry: round slices, circles, angles, area, prisms"
 960,7.G.B.6-3,7,Math,Geometry,"Area, volume, and surface area problems",Find surface area of prisms and cylinders,done,7/7.G.B.6-3.json,pass,pass,2026-12-15 14:47,"Grade 7 geometry: round slices, circles, angles, area, prisms"
-961,7.NS.A.1-1,7,Math,The Number System,Add and subtract rational numbers,Know opposites combine to 0,todo,7/7.NS.A.1-1.json,,,,
-962,7.NS.A.1-2,7,Math,The Number System,Add and subtract rational numbers,Show p + q as moving |q| from p on a number line,todo,7/7.NS.A.1-2.json,,,,
-963,7.NS.A.1-3,7,Math,The Number System,Add and subtract rational numbers,Rewrite subtraction as adding the opposite,todo,7/7.NS.A.1-3.json,,,,
-964,7.NS.A.1-4,7,Math,The Number System,Add and subtract rational numbers,Find distance as absolute value of the difference,todo,7/7.NS.A.1-4.json,,,,
-965,7.NS.A.1-5,7,Math,The Number System,Add and subtract rational numbers,Add and subtract rational numbers fluently,todo,7/7.NS.A.1-5.json,,,,
-966,7.NS.A.2-1,7,Math,The Number System,Multiply and divide rational numbers,Know the sign rules for multiplication,todo,7/7.NS.A.2-1.json,,,,
-967,7.NS.A.2-2,7,Math,The Number System,Multiply and divide rational numbers,Divide integers and know the quotient is rational,todo,7/7.NS.A.2-2.json,,,,
-968,7.NS.A.2-3,7,Math,The Number System,Multiply and divide rational numbers,Use properties to multiply and divide rational numbers,todo,7/7.NS.A.2-3.json,,,,
-969,7.NS.A.2-4,7,Math,The Number System,Multiply and divide rational numbers,Convert fractions to decimals with long division; terminating or repeating,todo,7/7.NS.A.2-4.json,,,,
-970,7.NS.A.3-1,7,Math,The Number System,Problems with rational numbers,Solve real problems with all four operations on rational numbers,todo,7/7.NS.A.3-1.json,,,,
-971,7.NS.A.3-2,7,Math,The Number System,Problems with rational numbers,Use estimation to check,todo,7/7.NS.A.3-2.json,,,,
+961,7.NS.A.1-1,7,Math,The Number System,Add and subtract rational numbers,Know opposites combine to 0,done,7/7.NS.A.1-1.json,pass,pass,2026-12-15 14:57,Grade 7 number system: signed numbers
+962,7.NS.A.1-2,7,Math,The Number System,Add and subtract rational numbers,Show p + q as moving |q| from p on a number line,done,7/7.NS.A.1-2.json,pass,pass,2026-12-15 14:56,Grade 7 number system: signed numbers
+963,7.NS.A.1-3,7,Math,The Number System,Add and subtract rational numbers,Rewrite subtraction as adding the opposite,done,7/7.NS.A.1-3.json,pass,pass,2026-12-15 14:55,Grade 7 number system: signed numbers
+964,7.NS.A.1-4,7,Math,The Number System,Add and subtract rational numbers,Find distance as absolute value of the difference,done,7/7.NS.A.1-4.json,pass,pass,2026-12-15 14:57,Grade 7 number system: signed numbers
+965,7.NS.A.1-5,7,Math,The Number System,Add and subtract rational numbers,Add and subtract rational numbers fluently,done,7/7.NS.A.1-5.json,pass,pass,2026-12-15 14:57,Grade 7 number system: signed numbers
+966,7.NS.A.2-1,7,Math,The Number System,Multiply and divide rational numbers,Know the sign rules for multiplication,done,7/7.NS.A.2-1.json,pass,pass,2026-12-15 15:02,Grade 7 number system: signed numbers
+967,7.NS.A.2-2,7,Math,The Number System,Multiply and divide rational numbers,Divide integers and know the quotient is rational,done,7/7.NS.A.2-2.json,pass,pass,2026-12-15 15:03,Grade 7 number system: signed numbers
+968,7.NS.A.2-3,7,Math,The Number System,Multiply and divide rational numbers,Use properties to multiply and divide rational numbers,done,7/7.NS.A.2-3.json,pass,pass,2026-12-15 15:04,Grade 7 number system: signed numbers
+969,7.NS.A.2-4,7,Math,The Number System,Multiply and divide rational numbers,Convert fractions to decimals with long division; terminating or repeating,done,7/7.NS.A.2-4.json,pass,pass,2026-12-15 15:03,Grade 7 number system: signed numbers
+970,7.NS.A.3-1,7,Math,The Number System,Problems with rational numbers,Solve real problems with all four operations on rational numbers,done,7/7.NS.A.3-1.json,pass,pass,2026-12-15 15:04,Grade 7 number system: signed numbers
+971,7.NS.A.3-2,7,Math,The Number System,Problems with rational numbers,Use estimation to check,done,7/7.NS.A.3-2.json,pass,pass,2026-12-15 15:01,Grade 7 number system: signed numbers
 972,7.RP.A.1-1,7,Math,Ratios & Proportional Relationships,Unit rates with fractions,Compute unit rates from ratios of fractions,todo,7/7.RP.A.1-1.json,,,,
 973,7.RP.A.1-2,7,Math,Ratios & Proportional Relationships,Unit rates with fractions,Interpret the unit rate in context,todo,7/7.RP.A.1-2.json,,,,
 974,7.RP.A.2-1,7,Math,Ratios & Proportional Relationships,Proportional relationships,Decide if a relationship is proportional from a table or graph,todo,7/7.RP.A.2-1.json,,,,

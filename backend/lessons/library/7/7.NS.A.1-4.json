@@ -1,0 +1,431 @@
+{
+ "id": "g7-nsa1-4",
+ "tag": "INTEGERS · DISTANCE",
+ "title": "Distance is never negative",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.NS.A.1-4",
+  "name": "Find distance as absolute value of the difference",
+  "slip": "Forgets the steps on the other side of zero"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How far apart?",
+  "problem": "What is the distance between -4 and 9 on a number line? Distance between -7 and -2?",
+  "kid_answer": "",
+  "answer": "13; 5",
+  "open": true
+ },
+ "facts": [
+  "3 + 5 = 8",
+  "5 - (-3) = 8",
+  "-2 - (-7) = 5",
+  "9 - (-4) = 13",
+  "4 + 9 = 13",
+  "9 - 4 = 5",
+  "7 + 2 = 9"
+ ],
+ "trick": "Distance is never negative. Count the steps between the numbers, or subtract them and drop the sign.",
+ "end": "Subtract, then drop the sign!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "numberline",
+         "at": "full",
+         "min": -10,
+         "max": 10,
+         "step": 1
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "v": -4,
+         "k": "p-4"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "v": 9,
+         "k": "p9"
+        }
+       ]
+      },
+      "Two points: negative 4 and 9."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the distance from negative 4 to 9 just 9 minus 4, which is 5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Count the steps across zero.",
+      "reply": {
+       "yes": [
+        "Lots of kids forget the steps below zero.",
+        "From negative 4 to 0 is 4 steps, then 9 more."
+       ],
+       "no": "Right! Let's count."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try negative 3 and 5.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "numberline",
+         "at": "full",
+         "min": -10,
+         "max": 10,
+         "step": 1
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "v": -3,
+         "k": "p-3",
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "v": 5,
+         "k": "p5",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "From negative 3 to 0 is 3 steps.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "w",
+         "from": -3,
+         "to": 0,
+         "label": "3",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "From 0 to 5 is 5 more. That's 8 in all.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "w",
+         "from": 0,
+         "to": 5,
+         "label": "5",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Or subtract: 5 minus negative 3 is 5 + 3 = 8.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "5 − (−3) = 5 + 3 = 8"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Distance is never negative."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "numberline",
+       "at": "full",
+       "min": -10,
+       "max": 10,
+       "step": 1
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "v": -7,
+       "k": "p-7"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "v": -2,
+       "k": "p-2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How far apart are negative 7 and negative 2?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Distance",
+      "right": 5,
+      "proof": "-2 - (-7) = 5",
+      "tiles": [
+       5,
+       -5,
+       9
+      ],
+      "slip": 9,
+      "then": [
+       {
+        "op": "hop",
+        "id": "y",
+        "from": -7,
+        "to": -2,
+        "label": "5"
+       }
+      ],
+      "hint": "Count the steps from negative 7 up to negative 2.",
+      "not_yet": "Not quite yet. From negative 7 to negative 2 is 5 steps. Distance is never negative.",
+      "after": "5 steps!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Distance is never negative. Count the steps between the numbers, or subtract them and drop the sign!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "numberline",
+       "at": "full",
+       "min": -10,
+       "max": 10,
+       "step": 1
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "v": -4,
+       "k": "p-4"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "v": 9,
+       "k": "p9"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How far apart are negative 4 and 9?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Distance",
+      "right": 13,
+      "proof": "9 - (-4) = 13",
+      "tiles": [
+       13,
+       5,
+       -13
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "hop",
+        "id": "f",
+        "from": -4,
+        "to": 0,
+        "label": "4"
+       },
+       {
+        "op": "hop",
+        "id": "f",
+        "from": 0,
+        "to": 9,
+        "label": "9"
+       }
+      ],
+      "hint": "Count to 0, then on to 9.",
+      "not_yet": "Not quite yet. Negative 4 to 0 is 4 steps, then 9 more. 4 + 9 = 13.",
+      "after": [
+       {
+        "t": "Subtract, then drop the sign!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Subtract, then drop the sign."
+    }
+   ]
+  }
+ ]
+}

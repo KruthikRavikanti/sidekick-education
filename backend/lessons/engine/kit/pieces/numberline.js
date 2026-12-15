@@ -12,7 +12,7 @@ KIT.piece('numberline', {
     rng(n + 1).forEach((i) => {
       const v = s.min + i * s.step, x = this.x(s, v), big = s.labels === 'wholes' ? Math.abs(v - Math.round(v)) < 1e-9 : i % every === 0;
       h += `<line x1="${x}" y1="${big ? 104 : 110}" x2="${x}" y2="${big ? 136 : 130}" stroke="#f3ecdb" stroke-width="4" stroke-linecap="round"/>`;
-      if (big) { const t = this.lab(s, v), m = t.match(/^(\d+)\/(\d+)$/); h += m ? `<text class="nlt" x="${x}" y="158" text-anchor="middle">${m[1]}</text><line x1="${x - 10}" y1="163" x2="${x + 10}" y2="163" stroke="#f3ecdb" stroke-width="2.5"/><text class="nlt" x="${x}" y="184" text-anchor="middle">${m[2]}</text>` : `<text class="nlt" x="${x}" y="164" text-anchor="middle">${esc(t)}</text>`; }
+      if (big) { const t = this.lab(s, v), m = t.match(/^(-?)(\d+)\/(\d+)$/); h += m ? (m[1] ? `<text class="nlt" x="${x - 14}" y="170" text-anchor="end">−</text>` : '') + `<text class="nlt" x="${x}" y="158" text-anchor="middle">${m[2]}</text><line x1="${x - 10}" y1="163" x2="${x + 10}" y2="163" stroke="#f3ecdb" stroke-width="2.5"/><text class="nlt" x="${x}" y="184" text-anchor="middle">${m[3]}</text>` : `<text class="nlt" x="${x}" y="164" text-anchor="middle">${esc(t.replace(/^-/, '−'))}</text>`; }
       h += `<rect class="nlhit${s.sel === i ? ' on' : ''}" data-tap="ticks:${i}" x="${x - Math.max(9, 290 / n)}" y="88" width="${Math.max(18, 580 / n)}" height="64" rx="10"/>`;
       if (s.sel === i) h += `<circle data-k="sel" cx="${x}" cy="120" r="11" fill="#ffd45c"/>`;
     });

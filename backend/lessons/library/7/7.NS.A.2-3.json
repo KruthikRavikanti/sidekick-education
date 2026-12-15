@@ -1,0 +1,400 @@
+{
+ "id": "g7-nsa2-3",
+ "tag": "RATIONAL NUMBERS · PROPERTIES",
+ "title": "The negative reaches every term",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.NS.A.2-3",
+  "name": "Use properties to multiply and divide rational numbers",
+  "slip": "Loses a sign when sharing out a negative"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Groups and signs",
+  "problem": "-2(3 - 5) = ? (-1/2)(-8)(3) = ?",
+  "kid_answer": "",
+  "answer": "4; 12",
+  "open": true
+ },
+ "facts": [
+  "4 - 6 = -2",
+  "-3 × -2 = 6",
+  "-3 × 4 = -12",
+  "-3 × -6 = 18",
+  "-12 + 18 = 6",
+  "-1/2 × -8 = 4",
+  "4 × 3 = 12",
+  "3 - 5 = -2",
+  "-2 × -2 = 4",
+  "-2 × -5 = 10",
+  "-6 - 10 = -16"
+ ],
+ "trick": "When a negative multiplies a group, it reaches every number inside, signs and all. Or work out the group first.",
+ "end": "The negative reaches every term!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "−2(3 − 5)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Negative 2 times the group 3 minus 5."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Share negative 2 with both numbers. Does minus 5 become plus 10?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Plus 10?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Negative 2 times negative 5.",
+      "reply": {
+       "no": [
+        "Lots of kids lose a sign here.",
+        "Negative 2 times negative 5 is positive 10."
+       ],
+       "yes": "Right! The negative reaches both numbers."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try negative 3 times the group 4 minus 6.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "−3(4 − 6)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "One way: do the group first. 4 minus 6 is negative 2.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= −3 × (−2)",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Negative 3 times negative 2 is 6.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= 6",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Or share the negative 3 with both numbers.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "−3 × 4 + (−3) × (−6)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "That's negative 12 plus 18, which is 6 again.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w2",
+         "text": "= −12 + 18",
+         "when": 0.3
+        },
+        {
+         "op": "line",
+         "id": "w2",
+         "text": "= 6",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "(−1/2) × (−8) × 3"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Negative one half times negative 8 times 3. What is it?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Answer",
+      "right": 12,
+      "proof": "4 × 3 = 12",
+      "tiles": [
+       12,
+       -12,
+       4
+      ],
+      "slip": -12,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= 4 × 3"
+       },
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= 12"
+       }
+      ],
+      "hint": "Do two at a time. Negative times negative is positive.",
+      "not_yet": "Not quite yet. Negative one half times negative 8 is 4. Then 4 times 3 is 12.",
+      "after": "12!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a negative multiplies a group, it reaches every number inside, signs and all. Or work out the group first!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "−2(3 − 5)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is negative 2 times the group 3 minus 5?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Answer",
+      "right": 4,
+      "proof": "-2 × -2 = 4",
+      "tiles": [
+       4,
+       -16,
+       -4
+      ],
+      "slip": -16,
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "= −2 × (−2)"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "text": "= 4"
+       }
+      ],
+      "hint": "Do the group first: 3 minus 5.",
+      "not_yet": "Not quite yet. 3 minus 5 is negative 2. Then negative 2 times negative 2 is 4.",
+      "after": [
+       {
+        "t": "The negative reaches every term!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The negative reaches every term."
+    }
+   ]
+  }
+ ]
+}

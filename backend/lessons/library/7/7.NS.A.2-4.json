@@ -1,0 +1,386 @@
+{
+ "id": "g7-nsa2-4",
+ "tag": "DECIMALS · END OR REPEAT",
+ "title": "Remainder back? It repeats",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.NS.A.2-4",
+  "name": "Convert fractions to decimals with long division; terminating or repeating",
+  "slip": "Thinks 1/3 = 0.3 exactly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Fraction to decimal",
+  "problem": "Write 1/3 as a decimal. Does it end or repeat? Write 3/8 as a decimal.",
+  "kid_answer": "",
+  "answer": "0.333..., it repeats; 0.375, it ends",
+  "open": true
+ },
+ "facts": [
+  "0.3 × 3 = 0.9",
+  "1 ÷ 4 = 0.25",
+  "3 ÷ 8 = 0.375",
+  "3 × 6 + 2 = 20"
+ ],
+ "trick": "Divide the top by the bottom. If a remainder comes back, the digits repeat forever. If nothing is left, the decimal ends.",
+ "end": "Remainder back? It repeats!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fraction.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "repeating",
+         "at": "full",
+         "n": 1,
+         "d": 3
+        }
+       ]
+      },
+      "One third as a decimal."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is one third exactly 0.3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exactly 0.3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is 0.3 times 3 a whole 1?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop after one digit.",
+        "0.3 times 3 is only 0.9, not 1. One third keeps going."
+       ],
+       "no": "Right! Let's divide."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try two thirds. Divide 2 by 3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "repeating",
+         "at": "full",
+         "n": 2,
+         "d": 3
+        }
+       ]
+      },
+      {
+       "t": "20 divided by 3 is 6, with 2 left.",
+       "do": [
+        {
+         "op": "step",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "That 2 left is where we started, so the 6 repeats forever.",
+       "do": [
+        {
+         "op": "bar",
+         "id": "w",
+         "when": 0.5
+        },
+        {
+         "op": "kind",
+         "id": "w",
+         "when": 0.8
+        }
+       ]
+      },
+      "So two thirds is zero point six six six, on and on.",
+      {
+       "t": "A decimal can also end. One fourth is 0.25 exactly.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "repeating",
+         "at": "full",
+         "n": 1,
+         "d": 4
+        },
+        {
+         "op": "all",
+         "id": "w2",
+         "when": 0.4
+        },
+        {
+         "op": "kind",
+         "id": "w2",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "repeating",
+       "at": "full",
+       "n": 3,
+       "d": 8
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Write three eighths as a decimal."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3/8 =",
+      "right": 0.375,
+      "proof": "3 ÷ 8 = 0.375",
+      "tiles": [
+       0.375,
+       0.38,
+       3.8
+      ],
+      "slip": 0.38,
+      "then": [
+       {
+        "op": "all",
+        "id": "y"
+       },
+       {
+        "op": "kind",
+        "id": "y"
+       }
+      ],
+      "hint": "Divide 3 by 8, one digit at a time.",
+      "not_yet": "Not quite yet. 3 divided by 8 is 0.375, and then nothing is left, so it ends.",
+      "after": "0.375. It ends!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Divide the top by the bottom. If a remainder comes back, the digits repeat forever. If nothing is left, the decimal ends!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "repeating",
+       "at": "full",
+       "n": 1,
+       "d": 3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Write one third as a decimal. Does it end or repeat?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1/3 =",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "0.333... forever",
+        "hear": "zero point three three three, forever"
+       },
+       {
+        "id": "no",
+        "t": "0.3 exactly",
+        "hear": "zero point three, exactly"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 0.3 times 3 a whole 1?",
+      "not_yet": "Not quite yet. The remainder 1 keeps coming back, so the 3s never stop.",
+      "then": [
+       {
+        "op": "all",
+        "id": "f"
+       },
+       {
+        "op": "bar",
+        "id": "f"
+       },
+       {
+        "op": "kind",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Remainder back? It repeats!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Remainder back? It repeats."
+    }
+   ]
+  }
+ ]
+}

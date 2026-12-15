@@ -1,0 +1,379 @@
+{
+ "id": "g7-nsa2-2",
+ "tag": "INTEGERS · DIVIDING",
+ "title": "Same rule as times",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.NS.A.2-2",
+  "name": "Divide integers and know the quotient is rational",
+  "slip": "Thinks a negative number cannot be divided"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Share it",
+  "problem": "-36 ÷ 9 = ? -48 ÷ -6 = ?",
+  "kid_answer": "",
+  "answer": "-4; 8",
+  "open": true
+ },
+ "facts": [
+  "-20 ÷ 4 = -5",
+  "-5 × 4 = -20",
+  "-15 ÷ -3 = 5",
+  "-48 ÷ -6 = 8",
+  "48 ÷ 6 = 8",
+  "-36 ÷ 9 = -4",
+  "-4 × 9 = -36",
+  "36 ÷ 9 = 4"
+ ],
+ "trick": "Dividing uses the same sign rule as multiplying. Same signs give a positive, and different signs give a negative.",
+ "end": "Same rule as times!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "signs",
+         "at": "full",
+         "a": -36,
+         "b": 9,
+         "sign": "÷"
+        }
+       ]
+      },
+      "Negative 36 divided by 9."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you divide a negative number?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can you?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Division undoes multiplication.",
+      "reply": {
+       "no": [
+        "Lots of kids think negatives can't be divided.",
+        "You can. Division undoes multiplication, so the same sign rule works."
+       ],
+       "yes": "Right! Let's see how."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try negative 20 divided by 4.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "signs",
+         "at": "full",
+         "a": -20,
+         "b": 4,
+         "sign": "÷"
+        }
+       ]
+      },
+      {
+       "t": "Think: what times 4 makes negative 20? Negative 5.",
+       "do": [
+        {
+         "op": "pattern",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Different signs give a negative, just like times.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "w",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Negative 15 divided by negative 3: same signs, so 5.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "signs",
+         "at": "full",
+         "a": -15,
+         "b": -3,
+         "sign": "÷"
+        },
+        {
+         "op": "rule",
+         "id": "w2",
+         "when": 0.5
+        },
+        {
+         "op": "answer",
+         "id": "w2",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "signs",
+       "at": "full",
+       "a": -48,
+       "b": -6,
+       "sign": "÷"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Negative 48 divided by negative 6. What is it?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "−48 ÷ −6",
+      "right": 8,
+      "proof": "-48 ÷ -6 = 8",
+      "tiles": [
+       8,
+       -8,
+       -42
+      ],
+      "slip": -8,
+      "then": [
+       {
+        "op": "pattern",
+        "id": "y"
+       },
+       {
+        "op": "rule",
+        "id": "y"
+       }
+      ],
+      "hint": "Both are negative: same signs.",
+      "not_yet": "Not quite yet. Same signs give a positive. 48 ÷ 6 = 8.",
+      "after": "8!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Dividing uses the same sign rule as multiplying. Same signs give a positive, and different signs give a negative!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "signs",
+       "at": "full",
+       "a": -36,
+       "b": 9,
+       "sign": "÷"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is negative 36 divided by 9?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "−36 ÷ 9",
+      "right": -4,
+      "proof": "-36 ÷ 9 = -4",
+      "tiles": [
+       -4,
+       4,
+       -45
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "pattern",
+        "id": "f"
+       },
+       {
+        "op": "rule",
+        "id": "f"
+       }
+      ],
+      "hint": "Different signs give a negative.",
+      "not_yet": "Not quite yet. Negative 4 times 9 is negative 36, so the answer is negative 4.",
+      "after": [
+       {
+        "t": "Same rule as times!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same rule as times."
+    }
+   ]
+  }
+ ]
+}

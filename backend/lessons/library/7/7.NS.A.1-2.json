@@ -1,0 +1,436 @@
+{
+ "id": "g7-nsa1-2",
+ "tag": "INTEGERS · ADDING ON A LINE",
+ "title": "Positive right, negative left",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.NS.A.1-2",
+  "name": "Show p + q as moving |q| from p on a number line",
+  "slip": "Moves the opposite way when adding"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Hop it",
+  "problem": "-3 + 7 = ? 2 + (-6) = ?",
+  "kid_answer": "",
+  "answer": "4; -4",
+  "open": true
+ },
+ "facts": [
+  "1 + (-4) = -3",
+  "-2 + 5 = 3",
+  "2 + (-6) = -4",
+  "-3 + 7 = 4",
+  "-3 - 7 = -10"
+ ],
+ "trick": "Start at the first number. Adding a positive moves right, and adding a negative moves left.",
+ "end": "Positive right, negative left!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "numberline",
+         "at": "full",
+         "min": -8,
+         "max": 8,
+         "step": 1
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "v": -3,
+         "k": "p-3"
+        }
+       ]
+      },
+      "Negative 3 plus 7. Start at negative 3."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "For negative 3 plus 7, do you move left?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Move left?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Adding a positive number moves which way?",
+      "reply": {
+       "yes": [
+        "Lots of kids see the minus and move left.",
+        "You start at negative 3. Adding 7, a positive, moves right."
+       ],
+       "no": "Right! Let's move."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try 1 plus negative 4. Start at 1.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "numberline",
+         "at": "full",
+         "min": -8,
+         "max": 8,
+         "step": 1
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "v": 1,
+         "k": "p1",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Adding a negative moves left. Move 4 to the left.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "w",
+         "from": 1,
+         "to": -3,
+         "label": "−4",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "You land on negative 3.",
+       "do": [
+        {
+         "op": "point",
+         "id": "w",
+         "v": -3,
+         "k": "p-3",
+         "color": "lime",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Adding a positive moves right. Try negative 2 plus 5.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "w",
+         "what": "hops",
+         "when": 0.4
+        },
+        {
+         "op": "clear",
+         "id": "w",
+         "what": "points",
+         "when": 0.45
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "v": -2,
+         "k": "p-2",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Move 5 to the right. You land on 3.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "w",
+         "from": -2,
+         "to": 3,
+         "label": "+5",
+         "when": 0.2
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "v": 3,
+         "k": "p3",
+         "color": "lime",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "numberline",
+       "at": "full",
+       "min": -8,
+       "max": 8,
+       "step": 1
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "v": 2,
+       "k": "p2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 2 plus negative 6. Where do you land?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "2 + (−6)",
+      "right": -4,
+      "proof": "2 + (-6) = -4",
+      "tiles": [
+       -4,
+       4,
+       8
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "hop",
+        "id": "y",
+        "from": 2,
+        "to": -4,
+        "label": "−6"
+       },
+       {
+        "op": "point",
+        "id": "y",
+        "v": -4,
+        "k": "p-4",
+        "color": "lime"
+       }
+      ],
+      "hint": "Adding a negative moves left.",
+      "not_yet": "Not quite yet. Start at 2 and move 6 to the left. You land on negative 4.",
+      "after": "Negative 4!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start at the first number. Adding a positive moves right, and adding a negative moves left!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "numberline",
+       "at": "full",
+       "min": -8,
+       "max": 8,
+       "step": 1
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "v": -3,
+       "k": "p-3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is negative 3 plus 7?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "−3 + 7",
+      "right": 4,
+      "proof": "-3 + 7 = 4",
+      "tiles": [
+       4,
+       -10,
+       10
+      ],
+      "slip": -10,
+      "then": [
+       {
+        "op": "hop",
+        "id": "f",
+        "from": -3,
+        "to": 4,
+        "label": "+7"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "v": 4,
+        "k": "p4",
+        "color": "lime"
+       }
+      ],
+      "hint": "Adding a positive moves right.",
+      "not_yet": "Not quite yet. Start at negative 3 and move 7 to the right. You land on 4.",
+      "after": [
+       {
+        "t": "Positive right, negative left!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Positive right, negative left."
+    }
+   ]
+  }
+ ]
+}

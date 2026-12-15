@@ -1,0 +1,405 @@
+{
+ "id": "g7-nsa3-1",
+ "tag": "RATIONAL NUMBERS · REAL PROBLEMS",
+ "title": "Down is negative. Keep the sign",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.NS.A.3-1",
+  "name": "Solve real problems with all four operations on rational numbers",
+  "slip": "Drops a negative sign partway through"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The diver",
+  "problem": "A diver is at -40 feet and goes down 15 feet 3 more times. Where is the diver now? The temperature is 6 degrees and falls 2.5 degrees per hour for 4 hours. What is it now?",
+  "kid_answer": "",
+  "answer": "-85 feet; -4 degrees",
+  "open": true
+ },
+ "facts": [
+  "2 × 20 = 40",
+  "2 × -20 = -40",
+  "-10 + (-40) = -50",
+  "4 × 2.5 = 10",
+  "6 - 10 = -4",
+  "3 × 15 = 45",
+  "3 × -15 = -45",
+  "-40 + (-45) = -85",
+  "-40 + 45 = 5"
+ ],
+ "trick": "Write going down as a negative and keep every minus sign as you go. Then check that going down landed lower.",
+ "end": "Down is negative. Keep the sign!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a dive.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "numberline",
+         "at": "full",
+         "min": -100,
+         "max": 0,
+         "step": 10
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "v": -40,
+         "k": "p-40"
+        }
+       ]
+      },
+      "The diver starts at negative 40 feet."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The diver goes down from negative 40. Will the answer be deeper than negative 40?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Deeper?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Going down makes the number more negative.",
+      "reply": {
+       "no": [
+        "Lots of kids lose the minus sign partway.",
+        "Going down from negative 40 makes the number more negative."
+       ],
+       "yes": "Right! Going down means more negative."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try a diver at negative 10 feet. She goes down 20 feet, 2 more times.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "numberline",
+         "at": "full",
+         "min": -100,
+         "max": 0,
+         "step": 10
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "v": -10,
+         "k": "p-10",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Going down is negative. 2 times negative 20 is negative 40.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "w",
+         "from": -10,
+         "to": -30,
+         "label": "−20",
+         "when": 0.3
+        },
+        {
+         "op": "hop",
+         "id": "w",
+         "from": -30,
+         "to": -50,
+         "label": "−20",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Negative 10 plus negative 40 is negative 50 feet.",
+       "do": [
+        {
+         "op": "point",
+         "id": "w",
+         "v": -50,
+         "k": "p-50",
+         "color": "lime",
+         "when": 0.6
+        }
+       ]
+      },
+      "Keep the minus sign all the way through."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "thermometer",
+       "at": "full",
+       "min": -10,
+       "max": 10,
+       "step": 5,
+       "value": 6,
+       "unit": "degrees"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! It's 6 degrees. It falls 2.5 degrees an hour for 4 hours. What is it now?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Degrees",
+      "right": -4,
+      "proof": "6 - 10 = -4",
+      "tiles": [
+       -4,
+       16,
+       4
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "v": -4
+       }
+      ],
+      "hint": "It falls 4 × 2.5 = 10 degrees in all.",
+      "not_yet": "Not quite yet. It falls 4 × 2.5 = 10 degrees. 6 minus 10 is negative 4.",
+      "after": "Negative 4 degrees!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Write going down as a negative and keep every minus sign as you go. Then check that going down landed lower!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "numberline",
+       "at": "full",
+       "min": -100,
+       "max": 0,
+       "step": 10
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "v": -40,
+       "k": "p-40"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The diver starts at negative 40 and goes down 15 feet, 3 more times. Where is the diver?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Feet",
+      "right": -85,
+      "proof": "-40 + (-45) = -85",
+      "tiles": [
+       -85,
+       -5,
+       5
+      ],
+      "slip": -5,
+      "then": [
+       {
+        "op": "hop",
+        "id": "f",
+        "from": -40,
+        "to": -55,
+        "label": "−15"
+       },
+       {
+        "op": "hop",
+        "id": "f",
+        "from": -55,
+        "to": -70,
+        "label": "−15"
+       },
+       {
+        "op": "hop",
+        "id": "f",
+        "from": -70,
+        "to": -85,
+        "label": "−15"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "v": -85,
+        "k": "p-85",
+        "color": "lime"
+       }
+      ],
+      "hint": "Down 15, three times, is 3 times negative 15.",
+      "not_yet": "Not quite yet. 3 times negative 15 is negative 45. Negative 40 plus negative 45 is negative 85.",
+      "after": [
+       {
+        "t": "Down is negative. Keep the sign!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Down is negative. Keep the sign."
+    }
+   ]
+  }
+ ]
+}

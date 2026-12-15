@@ -6,7 +6,7 @@ const rng = (n) => Array.from({ length: Math.max(0, n | 0) }, (_, i) => i);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const need = (ok, msg) => { if (!ok) throw new Error(msg); };
 const num = (v) => { if (typeof v === 'number') return v; const m = String(v).match(/^\s*(-?\d+)\s*\/\s*(\d+)\s*$/); return m ? (+m[1]) / (+m[2]) : parseFloat(v); };
-const frac = (t) => { const m = String(t).match(/^(\d+)\/(\d+)([,.;:!?)]*)$/); return m ? `<span class="fr"><b>${m[1]}</b><b>${m[2]}</b></span>${esc(m[3])}` : esc(t); };   // a mark after it, like 1/2, stays outside
+const frac = (t) => { const m = String(t).match(/^([(−-]{0,2})(\d+)\/(\d+)([,.;:!?)]*)$/); return m ? `${esc(m[1])}<span class="fr"><b>${m[2]}</b><b>${m[3]}</b></span>${esc(m[4])}` : esc(t); };   // a mark after it, like 1/2, stays outside
 const PLACES = ['ones', 'tens', 'hundreds', 'thousands', 'ten-thousands'];
 const PIECES = {};
 const BK = { ones: 'O', tens: 'T', hundreds: 'H' };
@@ -2857,7 +2857,7 @@ KIT.piece('numberline', {
     rng(n + 1).forEach((i) => {
       const v = s.min + i * s.step, x = this.x(s, v), big = s.labels === 'wholes' ? Math.abs(v - Math.round(v)) < 1e-9 : i % every === 0;
       h += `<line x1="${x}" y1="${big ? 104 : 110}" x2="${x}" y2="${big ? 136 : 130}" stroke="#f3ecdb" stroke-width="4" stroke-linecap="round"/>`;
-      if (big) { const t = this.lab(s, v), m = t.match(/^(\d+)\/(\d+)$/); h += m ? `<text class="nlt" x="${x}" y="158" text-anchor="middle">${m[1]}</text><line x1="${x - 10}" y1="163" x2="${x + 10}" y2="163" stroke="#f3ecdb" stroke-width="2.5"/><text class="nlt" x="${x}" y="184" text-anchor="middle">${m[2]}</text>` : `<text class="nlt" x="${x}" y="164" text-anchor="middle">${esc(t)}</text>`; }
+      if (big) { const t = this.lab(s, v), m = t.match(/^(-?)(\d+)\/(\d+)$/); h += m ? (m[1] ? `<text class="nlt" x="${x - 14}" y="170" text-anchor="end">−</text>` : '') + `<text class="nlt" x="${x}" y="158" text-anchor="middle">${m[2]}</text><line x1="${x - 10}" y1="163" x2="${x + 10}" y2="163" stroke="#f3ecdb" stroke-width="2.5"/><text class="nlt" x="${x}" y="184" text-anchor="middle">${m[3]}</text>` : `<text class="nlt" x="${x}" y="164" text-anchor="middle">${esc(t.replace(/^-/, '−'))}</text>`; }
       h += `<rect class="nlhit${s.sel === i ? ' on' : ''}" data-tap="ticks:${i}" x="${x - Math.max(9, 290 / n)}" y="88" width="${Math.max(18, 580 / n)}" height="64" rx="10"/>`;
       if (s.sel === i) h += `<circle data-k="sel" cx="${x}" cy="120" r="11" fill="#ffd45c"/>`;
     });
@@ -3967,9 +3967,9 @@ KIT.piece('repeating', {
   draw(s) { const W = s.W, x0 = 250, dw = 30, done = s.k >= W.digs.length; let h = TX(110, 36, s.n, 'b') + LN(84, 46, 136, 46, C.sand, 4) + TX(110, 76, s.d, 'b') + TX(174, 58, '=', 'b') + `<g data-part="digits">${TX(x0 - 26, 58, W.whole + '.', 'b')}`;
     rng(s.k).forEach((i) => { h += `<g data-k="g${i}">${TX(x0 + i * dw, 58, W.digs[i], 'b' + (W.start >= 0 && i >= W.start && s.br ? ' sun' : ''))}</g>`; }); if (!done || W.start >= 0) h += TX(x0 + s.k * dw + 6, 58, '…', 'b'); h += '</g>';
     if (s.br && W.start >= 0 && s.k >= W.digs.length) h += `<g data-part="bar" data-k="bar">${LN(x0 + W.start * dw - 10, 26, x0 + (W.digs.length - 1) * dw + 10, 26, C.sun, 4)}</g>`;
-    h += '<g data-part="rems">'; rng(s.k).forEach((i) => { const y = 112 + i * 26, r = W.rems[i], next = i + 1 < W.rems.length ? W.rems[i + 1] : W.back; if (i < 7) h += `<text data-k="r${i}" x="60" y="${y}" class="kt s l${W.start >= 0 && (i === W.start || (i === W.digs.length - 1)) && done ? ' sun' : ''}">${r}0 ÷ ${s.d} = ${W.digs[i]}, with ${next} left${i === W.digs.length - 1 && done && W.start >= 0 ? ' (seen before)' : ''}</text>`; }); h += '</g>';
-    if (s.kd && done) h += `<g data-part="kind" data-k="kind"><text x="380" y="150" class="kt l lm">${W.start < 0 ? 'nothing is left, so it stops' : 'the same remainder is back,'}</text>${W.start >= 0 ? `<text x="380" y="178" class="kt l lm">so the digits repeat</text>` : ''}</g>`;
-    return SVG(640, Math.max(190, 100 + Math.min(s.k, 7) * 26 + 16), h); },
+    h += '<g data-part="rems">'; rng(s.k).forEach((i) => { const y = 114 + i * 30, r = W.rems[i], next = i + 1 < W.rems.length ? W.rems[i + 1] : W.back; if (i < 7) h += `<text data-k="r${i}" x="60" y="${y}" class="kt l${W.start >= 0 && (i === W.start || (i === W.digs.length - 1)) && done ? ' sun' : ''}">${r}0 ÷ ${s.d} = ${W.digs[i]}, with ${next} left${i === W.digs.length - 1 && done && W.start >= 0 ? ' (seen before)' : ''}</text>`; }); h += '</g>';
+    const ky = 114 + Math.min(s.k, 7) * 30 + 12; if (s.kd && done) h += `<g data-part="kind" data-k="kind"><text x="60" y="${ky}" class="kt l lm">${W.start < 0 ? 'nothing is left, so it stops' : 'the same remainder is back, so the digits repeat'}</text></g>`;
+    return SVG(640, Math.max(190, 100 + Math.min(s.k, 7) * 30 + (s.kd && done ? 48 : 16)), h); },
   ops: { step(s, a) { const n = Math.max(1, Math.round(a.n || 1)); need(s.k < s.W.digs.length, 'repeating.step: every digit is showing'); s.k = Math.min(s.W.digs.length, s.k + n); }, all(s) { s.k = s.W.digs.length; }, bar(s, a) { need(a.show === false || s.W.start >= 0, 'repeating.bar: this decimal stops, so there is nothing to put a bar over'); if (a.show !== false) s.k = s.W.digs.length; s.br = a.show !== false; }, kind(s, a) { if (a.show !== false) s.k = s.W.digs.length; s.kd = a.show !== false; }, reset(s) { s.k = 0; s.br = false; s.kd = false; } }
 });
 
@@ -4391,9 +4391,9 @@ KIT.piece('signs', {
     h += `<g data-part="fact"><text x="372" y="${y}" class="kt h r">${esc(`${P.n(s.a)} ${sg} ${P.n(s.b)} =`)}</text>` + (s.ask && s.got === null ? `<g data-slot="answer"><rect x="388" y="${y - 40}" width="96" height="52" rx="12" fill="none" stroke="${C.sun}" stroke-width="3" stroke-dasharray="8 6"/>${TX(436, y - 2, '?', 'b sun')}</g>` : ans !== null ? `<text x="390" y="${y}" class="kt h l sun" data-k="ans">${esc(ans)}</text>` : '') + '</g>'; y += 30;
     if (s.pt) { h += '<g data-part="pattern" data-k="pat">';
       if (s.div) h += TX(300, y + 28, `because ${P.n(s.v)} × ${P.n(s.b)} = ${neg(s.a)}`, '');
-      else { const top = s.b < 0 ? s.b + 4 : s.b + 2; rng(5).forEach((i) => { const k = top - i; h += TX(300, y + 26 + i * 28, `${P.n(s.a)} × ${P.n(k)} = ${neg(s.a * k)}`, 's' + (k === s.b ? ' sun' : '')); }); if (s.a) h += TX(520, y + 82, (s.a < 0 ? 'up ' : 'down ') + Math.abs(s.a) + ' each time', 's lm'); }
-      h += '</g>'; y += s.div ? 44 : 150; }
-    if (s.ru) { const same = (s.a < 0) === (s.b < 0), z = s.a === 0 || s.b === 0; h += `<g data-part="rule" data-k="rule"><rect x="150" y="${y}" width="56" height="40" rx="12" fill="${C.soft}"/>${TX(178, y + 28, sign(s.a), 'b')}${TX(226, y + 28, sg, '')}<rect x="246" y="${y}" width="56" height="40" rx="12" fill="${C.soft}"/>${TX(274, y + 28, sign(s.b), 'b')}${TX(324, y + 28, '→', '')}<rect x="346" y="${y}" width="56" height="40" rx="12" fill="${C.sun}"/>${TX(374, y + 28, sign(s.v), 'b dk')}${TX(300, y + 66, z ? 'anything times zero is zero' : same ? 'same signs give a positive' : 'different signs give a negative', 's lm')}</g>`; y += 78; }
+      else { const top = s.b < 0 ? s.b + 4 : s.b + 2; rng(5).forEach((i) => { const k = top - i; h += TX(300, y + 28 + i * 30, `${P.n(s.a)} × ${P.n(k)} = ${neg(s.a * k)}`, k === s.b ? 'sun' : ''); }); if (s.a) h += TX(520, y + 88, (s.a < 0 ? 'up ' : 'down ') + Math.abs(s.a) + ' each time', 'lm'); }
+      h += '</g>'; y += s.div ? 44 : 160; }
+    if (s.ru) { const same = (s.a < 0) === (s.b < 0), z = s.a === 0 || s.b === 0; h += `<g data-part="rule" data-k="rule"><rect x="150" y="${y}" width="56" height="40" rx="12" fill="${C.soft}"/>${TX(178, y + 28, sign(s.a), 'b')}${TX(226, y + 28, sg, '')}<rect x="246" y="${y}" width="56" height="40" rx="12" fill="${C.soft}"/>${TX(274, y + 28, sign(s.b), 'b')}${TX(324, y + 28, '→', '')}<rect x="346" y="${y}" width="56" height="40" rx="12" fill="${C.sun}"/>${TX(374, y + 28, sign(s.v), 'b dk')}${TX(300, y + 70, z ? 'anything times zero is zero' : same ? 'same signs give a positive' : 'different signs give a negative', 'lm')}</g>`; y += 84; }
     return SVG(600, y + 6, h); },
   ops: { pattern(s, a) { s.pt = a.show !== false; }, rule(s, a) { s.ru = a.show !== false; }, answer(s, a) { s.an = a.show !== false; if (s.an) { s.ask = false; s.got = null; } }, ask(s, a) { s.ask = a.show !== false; s.got = null; if (s.ask) s.an = false; } },
   fill(s, slot, v) { need(slot === 'answer' && s.ask, 'signs.fill: no blank is showing'); s.got = v; }

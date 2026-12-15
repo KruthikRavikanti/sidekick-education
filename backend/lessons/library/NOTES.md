@@ -553,3 +553,12 @@
 - circlemeasure can show the radius and the diameter together (diameter with radius: true), labelled r = and d =; its small labels are bigger.
 - net writes face areas at normal size when the faces are big enough.
 - Spoken pi is written "pi" in speech; the board shows π. A choice that shows π has its own spoken words (hear).
+
+## Grade 7 math 4: signed numbers (7.NS.A.1-1 to 7.NS.A.3-2). 7.NS is complete.
+
+- Player fix (engine/player/player.js, one line): number tiles now show a negative answer with a true minus sign (−4, not -4). The value checked is unchanged. This is the second player change on this branch; it should move with the library.
+- A stacked fraction can now carry a sign or an opening bracket in front, like −1/4 or (−2/4), in write and anywhere else that stacks fractions.
+- numberline writes negative labels with a true minus, and stacks negative fractions (−3/4) the same way as positive ones.
+- numberline dots without a key "k" replace each other. Give each dot its own k when more than one should stay up (the generator now does this for you).
+- signs and repeating write their working at normal size; repeating says "repeats" or "stops" under the working instead of beside it, so long lines no longer run into it.
+- Speech says "negative 5" for a value and "minus" for taking away; the board shows the symbols.

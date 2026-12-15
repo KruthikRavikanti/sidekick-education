@@ -1,0 +1,384 @@
+{
+ "id": "g7-nsa3-2",
+ "tag": "RATIONAL NUMBERS · CHECKING",
+ "title": "Check the sign, then the size",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.NS.A.3-2",
+  "name": "Use estimation to check",
+  "slip": "Accepts an answer with the wrong sign or size"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Does it make sense?",
+  "problem": "Is -85 feet reasonable for a diver at -40 going down 45 more? A student says -3.9 x 5.2 is about 20. Reasonable?",
+  "kid_answer": "",
+  "answer": "Yes; no, about -20",
+  "open": true
+ },
+ "facts": [
+  "-6 × 3 = -18",
+  "-40 - 50 = -90",
+  "-4 × 5 = -20",
+  "-40 - 45 = -85"
+ ],
+ "trick": "Round to friendly numbers and check two things: the sign and the size.",
+ "end": "Check the sign, then the size!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a claim.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "−3.9 × 5.2 ≈ 20?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A student says this is about 20."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a negative times a positive be about 20?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About 20?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What sign does a negative times a positive give?",
+      "reply": {
+       "yes": [
+        "Lots of kids check only the size.",
+        "Different signs give a negative, so it can't be 20."
+       ],
+       "no": "Right! Check the sign first."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's check negative 6.1 times 2.9.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "−6.1 × 2.9"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Round to friendly numbers: negative 6 times 3.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "≈ −6 × 3",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Different signs give a negative, so it's about negative 18.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "≈ −18",
+         "when": 0.6
+        }
+       ]
+      },
+      "Check two things: the sign and the size."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "numberline",
+       "at": "full",
+       "min": -100,
+       "max": 0,
+       "step": 10
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "v": -40,
+       "k": "p-40"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A diver at negative 40 goes down 45 more. Is negative 85 feet reasonable?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "−85?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Going down 45 is about 50. Where does that land?",
+      "not_yet": "Not quite yet. Negative 40 minus about 50 is about negative 90. Negative 85 is close, so yes.",
+      "then": [
+       {
+        "op": "hop",
+        "id": "y",
+        "from": -40,
+        "to": -85,
+        "label": "−45"
+       },
+       {
+        "op": "point",
+        "id": "y",
+        "v": -85,
+        "k": "p-85",
+        "color": "lime"
+       }
+      ],
+      "after": "Yes, it's close!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Round to friendly numbers and check two things: the sign and the size!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "−3.9 × 5.2"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A student says negative 3.9 times 5.2 is about 20. What is it about?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "about −20",
+        "hear": "about negative 20"
+       },
+       {
+        "id": "no",
+        "t": "about 20",
+        "hear": "about 20"
+       },
+       {
+        "id": "x",
+        "t": "about −2",
+        "hear": "about negative 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Round each number, then check the sign.",
+      "not_yet": "Not quite yet. Negative 4 times 5 is negative 20. Different signs give a negative.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "≈ −4 × 5"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "text": "≈ −20"
+       }
+      ],
+      "after": [
+       {
+        "t": "Check the sign, then the size!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check the sign, then the size."
+    }
+   ]
+  }
+ ]
+}

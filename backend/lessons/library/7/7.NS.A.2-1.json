@@ -1,0 +1,355 @@
+{
+ "id": "g7-nsa2-1",
+ "tag": "INTEGERS · MULTIPLYING",
+ "title": "Same signs, positive",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.NS.A.2-1",
+  "name": "Know the sign rules for multiplication",
+  "slip": "Thinks a negative times a negative is negative"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Signs",
+  "problem": "-4 x -6 = ? -7 x 3 = ?",
+  "kid_answer": "",
+  "answer": "24; -21",
+  "open": true
+ },
+ "facts": [
+  "-3 × -2 = 6",
+  "-3 × 2 = -6",
+  "-7 × 3 = -21",
+  "7 × 3 = 21",
+  "-4 × -6 = 24",
+  "4 × 6 = 24"
+ ],
+ "trick": "Same signs give a positive. Different signs give a negative.",
+ "end": "Same signs, positive!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "signs",
+         "at": "full",
+         "a": -4,
+         "b": -6,
+         "sign": "×"
+        }
+       ]
+      },
+      "Negative 4 times negative 6."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is negative 4 times negative 6 a negative number?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Negative?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Watch the pattern as you count down.",
+      "reply": {
+       "yes": [
+        "Lots of kids think two negatives stay negative.",
+        "When you multiply, two negatives make a positive."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try negative 3 times negative 2. Start with negative 3 times 2.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "signs",
+         "at": "full",
+         "a": -3,
+         "b": -2,
+         "sign": "×"
+        },
+        {
+         "op": "pattern",
+         "id": "w",
+         "when": 0.6
+        }
+       ]
+      },
+      "Each time the second number drops by 1, the answer goes up 3.",
+      {
+       "t": "Keep going past zero. Negative 3 times negative 2 is 6.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "w",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Same signs give a positive. Different signs give a negative.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "w",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "signs",
+       "at": "full",
+       "a": -7,
+       "b": 3,
+       "sign": "×"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Negative 7 times 3. What is it?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "−7 × 3",
+      "right": -21,
+      "proof": "-7 × 3 = -21",
+      "tiles": [
+       -21,
+       21,
+       -10
+      ],
+      "slip": 21,
+      "then": [
+       {
+        "op": "rule",
+        "id": "y"
+       },
+       {
+        "op": "answer",
+        "id": "y"
+       }
+      ],
+      "hint": "One negative and one positive: different signs.",
+      "not_yet": "Not quite yet. Different signs give a negative. 7 × 3 = 21, so it's negative 21.",
+      "after": "Negative 21!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Same signs give a positive. Different signs give a negative!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "signs",
+       "at": "full",
+       "a": -4,
+       "b": -6,
+       "sign": "×"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is negative 4 times negative 6?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "−4 × −6",
+      "right": 24,
+      "proof": "-4 × -6 = 24",
+      "tiles": [
+       24,
+       -24,
+       -10
+      ],
+      "slip": -24,
+      "then": [
+       {
+        "op": "rule",
+        "id": "f"
+       },
+       {
+        "op": "answer",
+        "id": "f"
+       }
+      ],
+      "hint": "Both numbers are negative: same signs.",
+      "not_yet": "Not quite yet. Same signs give a positive. 4 × 6 = 24.",
+      "after": [
+       {
+        "t": "Same signs, positive!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same signs, positive."
+    }
+   ]
+  }
+ ]
+}
