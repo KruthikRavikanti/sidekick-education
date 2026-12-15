@@ -1,0 +1,409 @@
+{
+ "id": "rl-2-9-1",
+ "tag": "READING · TWO VERSIONS",
+ "title": "Alike and different",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.2.9-1",
+  "name": "Compare two or more versions of the same story (Cinderella from different cultures)",
+  "slip": "Retells both stories without comparing them"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Red hood stories",
+  "problem": "Tell one way these versions are alike and one way they are different.",
+  "kid_answer": "",
+  "answer": "same trick, new ending",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Line up the two versions. What's the same? What changed?",
+ "end": "The wolf tricks her in both!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two versions of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "tt",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Version 1",
+          "text": "A girl in a red hood visits Grandma. A wolf tricks her. A hunter saves them."
+         },
+         "right": {
+          "title": "Version 2",
+          "text": "A girl in a red hood visits Grandma. A wolf tricks her. Grandma scares the wolf away."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two versions of one story. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What's the same in both?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same in both",
+      "options": [
+       {
+        "id": "end",
+        "t": "the ending",
+        "hear": "the ending"
+       },
+       {
+        "id": "trick",
+        "t": "the wolf's trick",
+        "hear": "the wolf's trick"
+       }
+      ],
+      "right": "trick",
+      "hint": "Check both versions.",
+      "reply": {
+       "end": [
+        "Lots of kids retell each one without comparing.",
+        "Look closely. The endings are different! What's the same?"
+       ],
+       "trick": "Yes! Let's compare."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Both start the same: a girl in a red hood visits Grandma.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 0,
+         "match": "visits Grandma",
+         "style": "lime",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 1,
+         "match": "visits Grandma",
+         "style": "lime",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "In both, a wolf tricks her.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 0,
+         "match": "A wolf tricks her",
+         "style": "lime",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 1,
+         "match": "A wolf tricks her",
+         "style": "lime",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "The endings are different. A hunter saves them, or Grandma scares the wolf away.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 0,
+         "match": "A hunter saves them",
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 1,
+         "match": "Grandma scares the wolf",
+         "style": "sun",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tt"
+      },
+      {
+       "op": "put",
+       "id": "tt2",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Version 1",
+        "text": "A girl in a red hood visits Grandma. A wolf tricks her. A hunter saves them."
+       },
+       "right": {
+        "title": "Version 2",
+        "text": "A girl in a red hood visits Grandma. A wolf tricks her. Grandma scares the wolf away."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Was the ending the same in both?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same ending?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Read the last sentence of each.",
+      "not_yet": "Not quite yet. Who saves them in each version?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "tt2",
+        "side": 0,
+        "match": "A hunter saves them",
+        "style": "sun"
+       },
+       {
+        "op": "highlight",
+        "id": "tt2",
+        "side": 1,
+        "match": "Grandma scares the wolf",
+        "style": "sun"
+       }
+      ],
+      "after": "No! A hunter in one, Grandma in the other."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Line up the two versions. What's the same? What changed!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tt2"
+      },
+      {
+       "op": "put",
+       "id": "tt3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Version 1",
+        "text": "A girl in a red hood visits Grandma. A wolf tricks her. A hunter saves them."
+       },
+       "right": {
+        "title": "Version 2",
+        "text": "A girl in a red hood visits Grandma. A wolf tricks her. Grandma scares the wolf away."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the same in both versions?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same in both",
+      "must": true,
+      "options": [
+       {
+        "id": "end",
+        "t": "the ending",
+        "hear": "the ending"
+       },
+       {
+        "id": "trick",
+        "t": "the wolf's trick",
+        "hear": "the wolf's trick"
+       }
+      ],
+      "right": "trick",
+      "hint": "Check both.",
+      "not_yet": "Not quite yet. The endings are different.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "tt3",
+        "side": 0,
+        "match": "A wolf tricks her",
+        "style": "lime"
+       },
+       {
+        "op": "highlight",
+        "id": "tt3",
+        "side": 1,
+        "match": "A wolf tricks her",
+        "style": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "The wolf tricks her in both!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Compare what's the same and what changed."
+    }
+   ]
+  }
+ ]
+}

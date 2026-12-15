@@ -1,0 +1,359 @@
+{
+ "id": "rl-2-6-1",
+ "tag": "READING · DIFFERENT VOICES",
+ "title": "Who is talking?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.2.6-1",
+  "name": "Notice characters' different points of view and use voices when reading dialogue",
+  "slip": "Reads every character the same way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The wolf and the pig",
+  "problem": "How does the wolf see things differently from the pig?",
+  "kid_answer": "",
+  "answer": "he thinks he's just hungry",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Characters see things their own way. Give each one their own voice when you read.",
+ "end": "He thinks he's just hungry!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what each one says.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "tt",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Wolf",
+          "text": "I'm just hungry. Let me in!"
+         },
+         "right": {
+          "title": "Pig",
+          "text": "No way! Go away, wolf!"
+         },
+         "big": true
+        }
+       ]
+      },
+      "The wolf and the pig see things differently. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should every character sound the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same voice?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Do they feel the same way?",
+      "reply": {
+       "yes": [
+        "Lots of kids read every character the same way.",
+        "But the wolf and the pig feel very different. Their voices should too."
+       ],
+       "no": "Yes! Let's hear each one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The wolf thinks he's just hungry. Use a sneaky, sweet voice.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 0,
+         "match": "just hungry",
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The pig is scared. Use a loud, worried voice.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 1,
+         "match": "Go away",
+         "style": "lime",
+         "when": 0.4
+        }
+       ]
+      },
+      "Same story, two ways of seeing it."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tt"
+      },
+      {
+       "op": "put",
+       "id": "tt2",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Wolf",
+        "text": "I'm just hungry. Let me in!"
+       },
+       "right": {
+        "title": "Pig",
+        "text": "No way! Go away, wolf!"
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How should the pig sound?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The pig sounds...",
+      "must": true,
+      "options": [
+       {
+        "id": "scared",
+        "t": "scared",
+        "hear": "scared"
+       },
+       {
+        "id": "sleepy",
+        "t": "sleepy",
+        "hear": "sleepy"
+       }
+      ],
+      "right": "scared",
+      "hint": "How does the pig feel about the wolf?",
+      "not_yet": "Not quite yet. The pig wants the wolf to go away.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "tt2",
+        "side": 1,
+        "match": "Go away",
+        "style": "lime"
+       }
+      ],
+      "after": "Scared! No way! Go away, wolf!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Characters see things their own way. Give each one their own voice when you read!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tt2"
+      },
+      {
+       "op": "put",
+       "id": "tt3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Wolf",
+        "text": "I'm just hungry. Let me in!"
+       },
+       "right": {
+        "title": "Pig",
+        "text": "No way! Go away, wolf!"
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the wolf see things?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The wolf thinks...",
+      "must": true,
+      "options": [
+       {
+        "id": "hungry",
+        "t": "he's just hungry",
+        "hear": "he's just hungry"
+       },
+       {
+        "id": "scared",
+        "t": "he's scared",
+        "hear": "he's scared"
+       }
+      ],
+      "right": "hungry",
+      "hint": "Read the wolf's words.",
+      "not_yet": "Not quite yet. Read what the wolf says.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "tt3",
+        "side": 0,
+        "match": "just hungry",
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "He thinks he's just hungry!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Every character sees it their own way."
+    }
+   ]
+  }
+ ]
+}

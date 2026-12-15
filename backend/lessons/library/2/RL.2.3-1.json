@@ -1,0 +1,372 @@
+{
+ "id": "rl-2-3-1",
+ "tag": "READING · CHARACTERS",
+ "title": "What did they do about it?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.2.3-1",
+  "name": "Describe how characters respond to major events and challenges",
+  "slip": "Tells what happened but not how the character reacted"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ana's sand castle",
+  "problem": "When the storm came, how did Ana respond? What does that show?",
+  "kid_answer": "",
+  "answer": "she keeps trying",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Something happens. Then ask: what did the character do about it? What does that show?",
+ "end": "She keeps trying!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "A storm knocked down Ana's sand castle. She took a deep breath. Then she built it again, even bigger!",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "How did Ana respond? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How did Ana respond to the storm?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ana...",
+      "options": [
+       {
+        "id": "storm",
+        "t": "a storm came",
+        "hear": "a storm came"
+       },
+       {
+        "id": "built",
+        "t": "built it again",
+        "hear": "built it again"
+       }
+      ],
+      "right": "built",
+      "hint": "What did Ana do?",
+      "reply": {
+       "storm": [
+        "Lots of kids tell what happened.",
+        "The storm is what happened. How Ana responds is what she did about it."
+       ],
+       "built": "Yes! Let's see what that shows."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "m",
+       "piece": "charactermap",
+       "at": "full",
+       "name": "Ana",
+       "boxes": [
+        "Does",
+        "Feels"
+       ],
+       "cards": [
+        "built it again",
+        "calm"
+       ],
+       "trait": "?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "She took a deep breath. She stayed calm.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "m",
+         "card": "calm",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then she built it again, even bigger.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "m",
+         "card": "built it again",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "That shows Ana is determined. She doesn't give up.",
+       "do": [
+        {
+         "op": "trait",
+         "id": "m",
+         "text": "determined",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Ben lost the race. He shook the winner's hand and smiled.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How did Ben respond?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ben...",
+      "must": true,
+      "options": [
+       {
+        "id": "lost",
+        "t": "he lost",
+        "hear": "he lost"
+       },
+       {
+        "id": "shook",
+        "t": "shook her hand",
+        "hear": "shook her hand"
+       }
+      ],
+      "right": "shook",
+      "hint": "What did Ben do?",
+      "not_yet": "Not quite yet. Losing is what happened. What did he do about it?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "He shook the winner's hand and smiled",
+        "style": "hl"
+       }
+      ],
+      "after": "He shook hands and smiled. He's a good sport!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Something happens. Then ask: what did the character do about it? What does that show!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "A storm knocked down Ana's sand castle. She took a deep breath. Then she built it again, even bigger!",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does Ana's response show about her?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It shows...",
+      "must": true,
+      "options": [
+       {
+        "id": "gives",
+        "t": "she gives up",
+        "hear": "she gives up"
+       },
+       {
+        "id": "keeps",
+        "t": "she keeps trying",
+        "hear": "she keeps trying"
+       }
+      ],
+      "right": "keeps",
+      "hint": "She built it again.",
+      "not_yet": "Not quite yet. She built it again, even bigger.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "built it again",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "She keeps trying!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask what the character did about it."
+    }
+   ]
+  }
+ ]
+}

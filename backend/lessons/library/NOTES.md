@@ -139,3 +139,8 @@
 - Tall HTML pieces get shrunk to fit a laptop board (about 280px high). Keep evidence to 3 short sentences and leave out the quote line; drop the needs list from howto. New big option: howto.
 - text highlight with match lights only the first match. To mark every "Bees", pass words: [indexes].
 - Keep the answer chip to a few words (2 to 4). A full-sentence answer runs off the phone top bar.
+
+## Grade 2 literature (RL.2)
+- "cake" isn't an icon (gift, cupcake are). rain and snow wash out on the cream storypage; use umbrella to hint rain.
+- The charactermap trait line reads "Ana is ___", so the trait must fit that sentence (determined, not "keeps trying").
+- New poem size huge (38px) for one or two short lines. Lines over about 25 letters stay at big.

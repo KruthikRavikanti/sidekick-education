@@ -1,0 +1,378 @@
+{
+ "id": "rl-2-4-1",
+ "tag": "READING · POEMS",
+ "title": "Sounds that make it fun",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.2.4-1",
+  "name": "Describe how beats, rhyme, repeated lines, and alliteration add meaning",
+  "slip": "Spots a rhyme but can't say what it adds"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Silly Sam",
+  "problem": "Find the alliteration in \"Silly Sam sang songs.\"",
+  "kid_answer": "",
+  "answer": "the s sound repeats",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Same start sounds, rhymes, and repeated lines make a poem fun to say. They stick in your head.",
+ "end": "The s sound!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line from a poem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "Silly Sam sang songs."
+         ],
+         "size": "huge"
+        }
+       ]
+      },
+      "What do you notice about these words? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you notice?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "I notice...",
+      "options": [
+       {
+        "id": "start",
+        "t": "same start sound",
+        "hear": "same start sound"
+       },
+       {
+        "id": "rhyme",
+        "t": "they rhyme",
+        "hear": "they rhyme"
+       }
+      ],
+      "right": "start",
+      "hint": "Look at the first letter of each word.",
+      "reply": {
+       "rhyme": [
+        "Lots of kids look for rhymes first.",
+        "These words don't rhyme. Look at how each word starts."
+       ],
+       "start": "Yes! Let's look closer."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Silly, Sam, sang, songs. They all start with s.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 0,
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      "Same start sounds are called alliteration. They make a line fun to say.",
+      {
+       "t": "Repeated lines help too. Tap, tap, tap, like rain on a roof!",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "p2",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "Tap, tap, tap, the rain comes down.",
+          "Tap, tap, tap, all over town."
+         ],
+         "size": "big"
+        },
+        {
+         "op": "highlight",
+         "id": "p2",
+         "line": 0,
+         "match": "Tap, tap, tap",
+         "style": "hl",
+         "when": 0.5
+        },
+        {
+         "op": "highlight",
+         "id": "p2",
+         "line": 1,
+         "match": "Tap, tap, tap",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Down and town rhyme. That gives it a beat.",
+       "do": [
+        {
+         "op": "rhyme",
+         "id": "p2",
+         "labels": [
+          "A",
+          "A"
+         ],
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "poem",
+       "at": "full",
+       "lines": [
+        "Big brown bears bounce."
+       ],
+       "size": "huge"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What sound repeats?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It repeats...",
+      "must": true,
+      "options": [
+       {
+        "id": "b",
+        "t": "the b sound",
+        "hear": "the b sound"
+       },
+       {
+        "id": "r",
+        "t": "the r sound",
+        "hear": "the r sound"
+       }
+      ],
+      "right": "b",
+      "hint": "Look at how each word starts.",
+      "not_yet": "Not quite yet. Look at the first sound of each word.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "line": 0,
+        "style": "hl"
+       }
+      ],
+      "after": "The b sound! Big, brown, bears, bounce."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Same start sounds, rhymes, and repeated lines make a poem fun to say. They stick in your head!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p3"
+      },
+      {
+       "op": "put",
+       "id": "p4",
+       "piece": "poem",
+       "at": "full",
+       "lines": [
+        "Silly Sam sang songs."
+       ],
+       "size": "huge"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What repeats in Silly Sam sang songs?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It repeats...",
+      "must": true,
+      "options": [
+       {
+        "id": "s",
+        "t": "the s sound",
+        "hear": "the s sound"
+       },
+       {
+        "id": "rhyme",
+        "t": "a rhyme",
+        "hear": "a rhyme"
+       }
+      ],
+      "right": "s",
+      "hint": "Look at the start of each word.",
+      "not_yet": "Not quite yet. Look at how each word starts.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p4",
+        "line": 0,
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "The s sound!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Notice the sounds and what they add."
+    }
+   ]
+  }
+ ]
+}

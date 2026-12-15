@@ -1,0 +1,348 @@
+{
+ "id": "rl-2-5-1",
+ "tag": "READING · BEGINNINGS AND ENDINGS",
+ "title": "What each part does",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.2.5-1",
+  "name": "Describe how the beginning introduces and the ending concludes the action",
+  "slip": "Can't say what the beginning is for"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Kim and Pip",
+  "problem": "What does the beginning of this story do? What does the ending do?",
+  "kid_answer": "",
+  "answer": "meet who; solve it",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The beginning tells who and the problem. The ending solves the problem.",
+ "end": "The beginning tells who and the problem!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Kim had a kitten named Pip. One day, Pip was missing! Kim looked everywhere. At last she found Pip asleep in a shoe.",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "What does the beginning do? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does the beginning do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The beginning...",
+      "options": [
+       {
+        "id": "solve",
+        "t": "fixes the problem",
+        "hear": "fixes the problem"
+       },
+       {
+        "id": "meet",
+        "t": "tells who",
+        "hear": "tells who"
+       }
+      ],
+      "right": "meet",
+      "hint": "Who do we meet first?",
+      "reply": {
+       "solve": [
+        "Lots of kids aren't sure what a beginning is for.",
+        "The problem gets solved at the end. The beginning is where we meet who it's about."
+       ],
+       "meet": "Yes! Let's look at both parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The beginning tells us who: Kim and her kitten, Pip.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Kim had a kitten named Pip",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "It also tells the problem: Pip is missing!",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Pip was missing",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The ending solves it. Kim found Pip asleep in a shoe.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "she found Pip asleep in a shoe",
+         "style": "under",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Kim had a kitten named Pip. One day, Pip was missing! Kim looked everywhere. At last she found Pip asleep in a shoe.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does the ending do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The ending...",
+      "must": true,
+      "options": [
+       {
+        "id": "solve",
+        "t": "fixes the problem",
+        "hear": "fixes the problem"
+       },
+       {
+        "id": "meet",
+        "t": "tells who",
+        "hear": "tells who"
+       }
+      ],
+      "right": "solve",
+      "hint": "How does the story finish?",
+      "not_yet": "Not quite yet. At the end, Kim finds Pip.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "she found Pip asleep in a shoe",
+        "style": "under"
+       }
+      ],
+      "after": "It solves the problem!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The beginning tells who and the problem. The ending solves the problem!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Kim had a kitten named Pip. One day, Pip was missing! Kim looked everywhere. At last she found Pip asleep in a shoe.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the beginning do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The beginning...",
+      "must": true,
+      "options": [
+       {
+        "id": "solve",
+        "t": "fixes the problem",
+        "hear": "fixes the problem"
+       },
+       {
+        "id": "meet",
+        "t": "tells who",
+        "hear": "tells who"
+       }
+      ],
+      "right": "meet",
+      "hint": "Who do we meet first?",
+      "not_yet": "Not quite yet. The beginning is where we meet who it's about.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "Kim had a kitten named Pip",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "The beginning tells who and the problem!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Beginnings start it. Endings solve it."
+    }
+   ]
+  }
+ ]
+}

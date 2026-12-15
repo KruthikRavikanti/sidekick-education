@@ -1,0 +1,355 @@
+{
+ "id": "rl-2-10-1",
+ "tag": "READING · CHAPTER BOOKS",
+ "title": "A page at a time",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.2.10-1",
+  "name": "Read literature in the grades 2-3 complexity band with support",
+  "slip": "Sticks to books that are too easy"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Rosa's key",
+  "problem": "Read a page of this chapter book. Tell what just happened.",
+  "kid_answer": "",
+  "answer": "a key and a door",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A just-right book has a few new words. After each page, tell what just happened.",
+ "end": "She found a key and a door!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a page from a chapter book.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Rosa opened the old box. Inside was a tiny key. She looked around the attic for a lock. Then she spotted a little door!",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "Let's read a page and tell what happened. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What just happened?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What happened?",
+      "options": [
+       {
+        "id": "key",
+        "t": "found a key",
+        "hear": "found a key"
+       },
+       {
+        "id": "school",
+        "t": "went to school",
+        "hear": "went to school"
+       }
+      ],
+      "right": "key",
+      "hint": "Read the first two sentences.",
+      "reply": {
+       "school": [
+        "Lots of kids read a page and lose what happened.",
+        "School isn't on this page. Let's read it again, bit by bit."
+       ],
+       "key": "Yes! Let's see the whole page."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Rosa opened an old box.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Rosa opened the old box",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "She found a tiny key.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "a tiny key",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "She looked for a lock, and spotted a little door!",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "she spotted a little door",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      "A few new words like attic are fine. That's how a book helps you grow."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Rosa opened the old box. Inside was a tiny key. She looked around the attic for a lock. Then she spotted a little door!",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What do you think Rosa will do next?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Next...",
+      "must": true,
+      "options": [
+       {
+        "id": "door",
+        "t": "open the door",
+        "hear": "open the door"
+       },
+       {
+        "id": "sleep",
+        "t": "go to sleep",
+        "hear": "go to sleep"
+       }
+      ],
+      "right": "door",
+      "hint": "She has a key and found a door.",
+      "not_yet": "Not quite yet. She has a key and just found a door. What would you do?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "a little door",
+        "style": "hl"
+       }
+      ],
+      "after": "Open the door with the key!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A just-right book has a few new words. After each page, tell what just happened!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Rosa opened the old box. Inside was a tiny key. She looked around the attic for a lock. Then she spotted a little door!",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What just happened on that page?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What happened?",
+      "must": true,
+      "options": [
+       {
+        "id": "shoe",
+        "t": "she lost a shoe",
+        "hear": "she lost a shoe"
+       },
+       {
+        "id": "key",
+        "t": "key, then a door",
+        "hear": "key, then a door"
+       }
+      ],
+      "right": "key",
+      "hint": "What did she find?",
+      "not_yet": "Not quite yet. What did Rosa find on this page?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "a tiny key",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "a little door",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "She found a key and a door!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read a page, then tell what happened."
+    }
+   ]
+  }
+ ]
+}

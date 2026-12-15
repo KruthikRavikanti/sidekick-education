@@ -1,0 +1,338 @@
+{
+ "id": "rl-2-7-1",
+ "tag": "READING · PICTURES AND WORDS",
+ "title": "Use both",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.2.7-1",
+  "name": "Use information from pictures and words to understand characters, setting, or plot",
+  "slip": "Uses only the words or only the picture"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Mia by the window",
+  "problem": "What do the picture and the words together tell you about the setting?",
+  "kid_answer": "",
+  "answer": "Mia is inside on a rainy day.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read the words. Then read the picture. Put them together.",
+ "end": "Mia is inside on a rainy day!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a page from a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "storypage",
+         "at": "full",
+         "lines": [
+          "Mia sat by the window."
+         ],
+         "icon": "umbrella",
+         "bigpic": true
+        }
+       ]
+      },
+      "What do the picture and words tell us? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does the picture add?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The picture shows...",
+      "options": [
+       {
+        "id": "rain",
+        "t": "it's raining",
+        "hear": "it's raining"
+       },
+       {
+        "id": "none",
+        "t": "nothing",
+        "hear": "nothing"
+       }
+      ],
+      "right": "rain",
+      "hint": "Look at the picture.",
+      "reply": {
+       "none": [
+        "Lots of kids read only the words.",
+        "The words don't say it, but the picture shows an umbrella. It's raining!"
+       ],
+       "rain": "Yes! Let's put them together."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The words tell who and where: Mia, by the window.",
+       "do": [
+        {
+         "op": "point",
+         "id": "s",
+         "i": 0,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The picture shows an umbrella. It must be raining.",
+       "do": [
+        {
+         "op": "point",
+         "id": "s",
+         "when": 0.2
+        }
+       ]
+      },
+      "Together: Mia is stuck inside on a rainy day."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "Today is Leo's big day."
+       ],
+       "icon": "gift",
+       "bigpic": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does the picture tell you about Leo's big day?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's his...",
+      "must": true,
+      "options": [
+       {
+        "id": "bday",
+        "t": "birthday",
+        "hear": "birthday"
+       },
+       {
+        "id": "test",
+        "t": "spelling test",
+        "hear": "spelling test"
+       }
+      ],
+      "right": "bday",
+      "hint": "Look at the picture.",
+      "not_yet": "Not quite yet. Look at the picture. What's there?",
+      "then": [
+       {
+        "op": "point",
+        "id": "s2",
+        "i": 0
+       }
+      ],
+      "after": "His birthday! The gift tells us."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read the words. Then read the picture. Put them together!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "Mia sat by the window."
+       ],
+       "icon": "umbrella",
+       "bigpic": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What do the picture and words tell you together?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Together...",
+      "must": true,
+      "options": [
+       {
+        "id": "rain",
+        "t": "inside, rainy day",
+        "hear": "inside, rainy day"
+       },
+       {
+        "id": "beach",
+        "t": "at the beach",
+        "hear": "at the beach"
+       }
+      ],
+      "right": "rain",
+      "hint": "Use the words and the picture.",
+      "not_yet": "Not quite yet. The picture shows an umbrella. Mia is by the window.",
+      "then": [
+       {
+        "op": "point",
+        "id": "s3",
+        "i": 0
+       }
+      ],
+      "after": [
+       {
+        "t": "Mia is inside on a rainy day!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the words and the picture."
+    }
+   ]
+  }
+ ]
+}

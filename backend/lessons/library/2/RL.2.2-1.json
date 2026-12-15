@@ -1,0 +1,383 @@
+{
+ "id": "rl-2-2-1",
+ "tag": "READING · RETELL A FABLE",
+ "title": "Just the big events",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.2.2-1",
+  "name": "Recount fables and folktales from diverse cultures",
+  "slip": "Leaves out the important events"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The Lion and the Mouse",
+  "problem": "Retell \"The Lion and the Mouse\" with the key events.",
+  "kid_answer": "",
+  "answer": "let go, trapped, set free",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Retell the beginning, middle, and end. Keep the events that matter most.",
+ "end": "Lets him go, trapped, set free!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fable.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "A lion caught a little mouse. The mouse begged, so the lion let him go. Later, the lion got caught in a net. The mouse chewed the rope and set him free!",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "Let's retell this fable. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is a key event?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Key event",
+      "options": [
+       {
+        "id": "yawn",
+        "t": "the lion yawns",
+        "hear": "the lion yawns"
+       },
+       {
+        "id": "trap",
+        "t": "the lion is trapped",
+        "hear": "the lion is trapped"
+       }
+      ],
+      "right": "trap",
+      "hint": "Which one changes the story?",
+      "reply": {
+       "yawn": [
+        "Lots of kids pick small details.",
+        "The lion yawning isn't even in the story. Key events change what happens."
+       ],
+       "trap": "Yes! Let's find all the key events."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "m",
+       "piece": "storymap",
+       "at": "full",
+       "big": true,
+       "boxes": [
+        "Beginning",
+        "Middle",
+        "End"
+       ],
+       "cards": [
+        "lets mouse go",
+        "lion is trapped",
+        "mouse frees him"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Beginning: the lion catches the mouse, then lets him go.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "m",
+         "card": "lets mouse go",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Middle: the lion gets caught in a net.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "m",
+         "card": "lion is trapped",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "End: the mouse chews the rope and sets him free.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "m",
+         "card": "mouse frees him",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "m2",
+       "piece": "storymap",
+       "at": "full",
+       "big": true,
+       "boxes": [
+        "Beginning",
+        "Middle",
+        "End"
+       ],
+       "cards": [
+        "fox finds grapes",
+        "grapes too high",
+        "fox walks off"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A fox sees grapes up high. He jumps and jumps, but can't reach. He walks away. Put the events in the boxes."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort the events",
+      "on": "m2",
+      "right": {
+       "fox finds grapes": 0,
+       "grapes too high": 1,
+       "fox walks off": 2
+      },
+      "hint": "What happens first?",
+      "not_yet": "Not quite yet. Put them in the order they happened.",
+      "after": "Beginning, middle, end!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Retell the beginning, middle, and end. Keep the events that matter most!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m2"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "storymap",
+       "at": "full",
+       "big": true,
+       "boxes": [
+        "Beginning",
+        "Middle",
+        "End"
+       ],
+       "cards": [
+        "mouse frees him"
+       ]
+      },
+      {
+       "op": "write",
+       "id": "m3",
+       "bin": 0,
+       "text": "lets mouse go"
+      },
+      {
+       "op": "write",
+       "id": "m3",
+       "bin": 1,
+       "text": "lion is trapped"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What happens at the end of the fable?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At the end",
+      "must": true,
+      "options": [
+       {
+        "id": "frees",
+        "t": "mouse frees him",
+        "hear": "mouse frees him"
+       },
+       {
+        "id": "eats",
+        "t": "lion eats him",
+        "hear": "lion eats him"
+       }
+      ],
+      "right": "frees",
+      "hint": "Read the last sentence.",
+      "not_yet": "Not quite yet. What did the mouse do at the end?",
+      "then": [
+       {
+        "op": "drop",
+        "id": "m3",
+        "card": "mouse frees him",
+        "bin": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Lets him go, trapped, set free!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Retell the events that matter."
+    }
+   ]
+  }
+ ]
+}

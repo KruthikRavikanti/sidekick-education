@@ -1,0 +1,337 @@
+{
+ "id": "rl-2-1-1",
+ "tag": "READING · WHY QUESTIONS",
+ "title": "Why needs a because",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.2.1-1",
+  "name": "Answer who, what, where, when, why, and how questions about key details",
+  "slip": "Answers a why question by telling what happened"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Max runs home",
+  "problem": "Why did Max run home?",
+  "kid_answer": "",
+  "answer": "He didn't want to get wet.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "What tells what happened. Why tells the reason. Look for a because.",
+ "end": "He didn't want to get wet!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Max saw dark clouds. He ran home fast. He did not want to get wet.",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "Why did Max run home? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Why did Max run home?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why?",
+      "options": [
+       {
+        "id": "ran",
+        "t": "he ran fast",
+        "hear": "he ran fast"
+       },
+       {
+        "id": "wet",
+        "t": "to stay dry",
+        "hear": "to stay dry"
+       }
+      ],
+      "right": "wet",
+      "hint": "Find the reason.",
+      "reply": {
+       "ran": [
+        "Lots of kids answer why by telling what happened.",
+        "He ran fast is what he did. Why did he do it?"
+       ],
+       "wet": "Yes! Let's find the reason in the story."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "He ran home fast. That's what he did.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "He ran home fast",
+         "style": "under",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "He did not want to get wet. That's why he did it.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "He did not want to get wet",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      "A why answer is a reason. Max ran home because he didn't want to get wet."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Lily put on her coat. It was very cold outside.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Why did Lily put on her coat?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why?",
+      "must": true,
+      "options": [
+       {
+        "id": "cold",
+        "t": "it was cold",
+        "hear": "it was cold"
+       },
+       {
+        "id": "coat",
+        "t": "she put it on",
+        "hear": "she put it on"
+       }
+      ],
+      "right": "cold",
+      "hint": "Find the reason.",
+      "not_yet": "Not quite yet. She put it on is what she did. Why?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "It was very cold outside",
+        "style": "hl"
+       }
+      ],
+      "after": "It was cold!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "What tells what happened. Why tells the reason. Look for a because!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Max saw dark clouds. He ran home fast. He did not want to get wet.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why did Max run home?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why?",
+      "must": true,
+      "options": [
+       {
+        "id": "ran",
+        "t": "he ran fast",
+        "hear": "he ran fast"
+       },
+       {
+        "id": "wet",
+        "t": "to stay dry",
+        "hear": "to stay dry"
+       }
+      ],
+      "right": "wet",
+      "hint": "What's the reason?",
+      "not_yet": "Not quite yet. Look for the reason, not what he did.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "He did not want to get wet",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "He didn't want to get wet!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A why answer gives the reason."
+    }
+   ]
+  }
+ ]
+}
