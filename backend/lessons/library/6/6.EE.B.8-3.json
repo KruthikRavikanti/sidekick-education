@@ -1,0 +1,345 @@
+{
+ "id": "g6-eeb8-3",
+ "tag": "INEQUALITIES · GRAPH IT",
+ "title": "Open or closed, then which way",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.B.8-3",
+  "name": "Graph inequalities on a number line",
+  "slip": "Mixes up open and closed circles"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "x > 3",
+  "problem": "Graph x > 3 on a number line. Graph x ≤ −1.",
+  "kid_answer": "",
+  "answer": "Open circle at 3, arrow to the right. Closed circle at −1, arrow to the left.",
+  "open": true
+ },
+ "facts": [
+  "4 > 3",
+  "3 = 3"
+ ],
+ "trick": "First the circle. Open if the number itself doesn't count, closed if it does. Then shade toward the numbers that work.",
+ "end": "Circle, then shade!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an inequality.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Graph x > 3."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do we draw this? Let's work it out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should the circle at 3 be filled in?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Filled in?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is 3 greater than 3?",
+      "reply": {
+       "yes": [
+        "Lots of kids always fill the circle.",
+        "3 isn't greater than 3, so 3 is left out. Use an open circle."
+       ],
+       "no": "Right! An open circle. Let's draw it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "3 doesn't count, so the circle at 3 is open.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": -2,
+         "max": 8,
+         "step": 1
+        },
+        {
+         "op": "ray",
+         "id": "n",
+         "from": 3,
+         "dir": "right",
+         "open": true,
+         "when": 0.5
+        }
+       ]
+      },
+      "Greater means bigger numbers, to the right. The arrow shows they keep going.",
+      "Open circle at 3, arrow to the right."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": -6,
+       "max": 4,
+       "step": 1
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How do you graph x is less than or equal to negative 1?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Graph",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "closed circle, arrow left",
+        "hear": "closed circle, arrow left"
+       },
+       {
+        "id": "no",
+        "t": "open circle, arrow right",
+        "hear": "open circle, arrow right"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does −1 count? Which way are smaller numbers?",
+      "not_yet": "Not quite yet. Or equal means −1 counts: closed circle. Less than means smaller numbers, to the left.",
+      "then": [
+       {
+        "op": "ray",
+        "id": "n2",
+        "from": -1,
+        "dir": "left"
+       }
+      ],
+      "after": "Closed circle, arrow left!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "First the circle. Open if the number itself doesn't count, closed if it does. Then shade toward the numbers that work!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": -2,
+       "max": 8,
+       "step": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you graph x > 3?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Graph of x > 3",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "open circle, arrow right",
+        "hear": "open circle, arrow right"
+       },
+       {
+        "id": "no",
+        "t": "closed circle, arrow right",
+        "hear": "closed circle, arrow right"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 3 greater than 3?",
+      "not_yet": "Not quite yet. 3 itself doesn't count, so the circle is open. Then shade right.",
+      "then": [
+       {
+        "op": "ray",
+        "id": "n3",
+        "from": 3,
+        "dir": "right",
+        "open": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Circle, then shade!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Circle, then shade."
+    }
+   ]
+  }
+ ]
+}

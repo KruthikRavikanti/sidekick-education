@@ -1,0 +1,471 @@
+{
+ "id": "g6-eeb7-2",
+ "tag": "EQUATIONS · UNDO THE TIMES",
+ "title": "Undo times with divide",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.B.7-2",
+  "name": "Solve px = q",
+  "slip": "Subtracts the coefficient"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "4x = 36",
+  "problem": "Solve 4x = 36. Solve x/5 = 7.",
+  "kid_answer": "",
+  "answer": "9; 35",
+  "open": true
+ },
+ "facts": [
+  "36 ÷ 4 = 9",
+  "4 × 9 = 36",
+  "36 - 4 = 32",
+  "5 × 7 = 35",
+  "35 ÷ 5 = 7",
+  "7 + 5 = 12"
+ ],
+ "trick": "4x means 4 times x. Undo times 4 by dividing by 4. Undo divided by 5 by multiplying by 5.",
+ "end": "Undo times with divide!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "",
+           "segs": [
+            {
+             "w": 1,
+             "t": "x"
+            },
+            {
+             "w": 1,
+             "t": "x"
+            },
+            {
+             "w": 1,
+             "t": "x"
+            },
+            {
+             "w": 1,
+             "t": "x"
+            }
+           ],
+           "total": "36"
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "4x is four equal parts that make 36. Let's find one part."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "4x means 4 times x. To undo it, do you subtract 4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Subtract 4?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What undoes times 4?",
+      "reply": {
+       "yes": [
+        "Lots of kids take the 4 away.",
+        "4x is 4 times x. Undo times with divide: 36 ÷ 4."
+       ],
+       "no": "Right! Divide by 4."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Four equal parts make 36.",
+       "do": []
+      },
+      {
+       "t": "Share 36 into 4 equal parts: 9 each.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 0,
+         "t": "9",
+         "when": 0.2
+        },
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 1,
+         "t": "9",
+         "when": 0.4
+        },
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 2,
+         "t": "9",
+         "when": 0.6
+        },
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 3,
+         "t": "9",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "In symbols: divide both sides by 4. x = 9.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "equation",
+         "at": "full",
+         "left": "4x",
+         "right": "36",
+         "sign": "="
+        },
+        {
+         "op": "both",
+         "id": "e",
+         "text": "÷ 4",
+         "when": 0.5
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "x",
+         "right": "9",
+         "when": 0.8
+        }
+       ]
+      },
+      "Check: 4 × 9 is 36."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 1,
+           "t": "7"
+          },
+          {
+           "w": 1,
+           "t": "7"
+          },
+          {
+           "w": 1,
+           "t": "7"
+          },
+          {
+           "w": 1,
+           "t": "7"
+          },
+          {
+           "w": 1,
+           "t": "7"
+          }
+         ],
+         "total": "x"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! x divided by 5 is 7. So x is 5 equal parts of 7. What is x?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x = ?",
+      "right": 35,
+      "proof": "5 × 7 = 35",
+      "tiles": [
+       35,
+       12,
+       2
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "total",
+        "id": "t2",
+        "bar": 0,
+        "text": "x = 35"
+       }
+      ],
+      "hint": "Undo divided by 5 by multiplying: 5 × 7.",
+      "not_yet": "Not quite yet. Don't add or take away. x is 5 parts of 7, so multiply: 5 × 7 = 35."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "4x means 4 times x. Undo times 4 by dividing by 4. Undo divided by 5 by multiplying by 5!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 1,
+           "t": "x"
+          },
+          {
+           "w": 1,
+           "t": "x"
+          },
+          {
+           "w": 1,
+           "t": "x"
+          },
+          {
+           "w": 1,
+           "t": "x"
+          }
+         ],
+         "total": "36"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Solve 4x = 36."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x = ?",
+      "right": 9,
+      "proof": "36 ÷ 4 = 9",
+      "tiles": [
+       9,
+       32,
+       144
+      ],
+      "slip": 32,
+      "then": [
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 0,
+        "t": "9"
+       },
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 1,
+        "t": "9"
+       },
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 2,
+        "t": "9"
+       },
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 3,
+        "t": "9"
+       }
+      ],
+      "hint": "Share 36 into 4 equal parts.",
+      "not_yet": "Not quite yet. 4x is 4 times x, so divide: 36 ÷ 4 = 9.",
+      "after": [
+       {
+        "t": "Undo times with divide!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Undo times with divide."
+    }
+   ]
+  }
+ ]
+}

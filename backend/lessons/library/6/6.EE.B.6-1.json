@@ -1,0 +1,405 @@
+{
+ "id": "g6-eeb6-1",
+ "tag": "EXPRESSIONS · A LETTER FOR IT",
+ "title": "The letter stands in",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.B.6-1",
+  "name": "Use a variable for an unknown number",
+  "slip": "Adds instead of multiplying"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Movie tickets",
+  "problem": "A movie ticket costs 8 dollars. Write an expression for the cost of t tickets. Mia is 3 years older than Sam, who is s years old. Write Mia's age.",
+  "kid_answer": "",
+  "answer": "8t; s + 3",
+  "open": true
+ },
+ "facts": [
+  "1 × 8 = 8",
+  "2 × 8 = 16",
+  "3 × 8 = 24",
+  "10 + 3 = 13"
+ ],
+ "trick": "Use a letter for the number you don't know yet. Treat it like a real number. 3 tickets cost 3 × 8, so t tickets cost 8t.",
+ "end": "Try a real number first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A ticket costs 8 dollars.",
+          "Cost of t tickets?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do we write the cost of t tickets? Let's think."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the cost of t tickets 8 + t?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "8 + t?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What do 3 tickets cost?",
+      "reply": {
+       "yes": [
+        "Lots of kids add the letter on.",
+        "Each ticket costs 8 more, so it's 8 times the number of tickets."
+       ],
+       "no": "Right! Let's see what it is."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "tickets",
+        "cost"
+       ],
+       "rows": [
+        [
+         1,
+         "[a]"
+        ],
+        [
+         2,
+         "[b]"
+        ],
+        [
+         3,
+         "[c]"
+        ],
+        [
+         "t",
+         "[d]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "1 ticket: 8 dollars.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "a",
+         "value": 8,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "2 tickets: 2 × 8 = 16.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "b",
+         "value": 16,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "3 tickets: 3 × 8 = 24.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "c",
+         "value": 24,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "t tickets: t times 8, written 8t.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "d",
+         "value": "8t",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Sam is s years old.",
+        "Mia is 3 years older."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Write Mia's age."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Mia's age",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "s + 3",
+        "hear": "s plus 3"
+       },
+       {
+        "id": "no",
+        "t": "3s",
+        "hear": "3 s"
+       }
+      ],
+      "right": "ok",
+      "hint": "If Sam were 10, how old is Mia?",
+      "not_yet": "Not quite yet. 3s would be three times as old. 3 years older means add 3: s + 3.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "Mia: s + 3"
+       }
+      ],
+      "after": "s + 3! Older by 3 means add 3."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Use a letter for the number you don't know yet. Treat it like a real number. 3 tickets cost 3 × 8, so t tickets cost 8t!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A ticket costs 8 dollars.",
+        "Cost of t tickets?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the cost of t tickets?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cost of t tickets",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "8t",
+        "hear": "8 t"
+       },
+       {
+        "id": "no",
+        "t": "8 + t",
+        "hear": "8 plus t"
+       }
+      ],
+      "right": "ok",
+      "hint": "What do 3 tickets cost?",
+      "not_yet": "Not quite yet. 3 tickets cost 3 × 8, not 8 + 3. So t tickets cost 8 × t, or 8t.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "8 × t = 8t"
+       }
+      ],
+      "after": [
+       {
+        "t": "Try a real number first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Try a real number first."
+    }
+   ]
+  }
+ ]
+}

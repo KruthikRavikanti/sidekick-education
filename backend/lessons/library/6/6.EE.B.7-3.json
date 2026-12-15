@@ -1,0 +1,410 @@
+{
+ "id": "g6-eeb7-3",
+ "tag": "EQUATIONS · FROM A STORY",
+ "title": "Write it, then solve it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.B.7-3",
+  "name": "Write and solve one-step equations from word problems",
+  "slip": "Adds every number in the story"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Tia's money",
+  "problem": "Tia has some money, earns 12 dollars, and now has 40 dollars. Write and solve an equation. 6 equal bags weigh 42 pounds. Write and solve.",
+  "kid_answer": "",
+  "answer": "m + 12 = 40; m = 28. 6b = 42; b = 7.",
+  "open": true
+ },
+ "facts": [
+  "40 - 12 = 28",
+  "28 + 12 = 40",
+  "40 + 12 = 52",
+  "42 ÷ 6 = 7",
+  "6 × 7 = 42",
+  "42 - 6 = 36"
+ ],
+ "trick": "Use a letter for what you don't know. Write the story as an equation, in the same order it happens. Then undo to solve.",
+ "end": "Story, equation, solve!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Tia has some money.",
+          "She earns 12 dollars.",
+          "Now she has 40 dollars."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How much did Tia start with? Let's write it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you add 12 and 40 to find what she started with?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add them?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Did she have more or less before she earned 12?",
+      "reply": {
+       "yes": [
+        "Lots of kids add every number in the story.",
+        "She had less before she earned the 12. 40 + 12 would be more."
+       ],
+       "no": "Right! Let's write it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Call her starting money m. Then she earns 12, and has 40.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "",
+           "segs": [
+            {
+             "w": 3,
+             "t": "m"
+            },
+            {
+             "w": 1,
+             "t": "12"
+            }
+           ],
+           "total": "40"
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "So m + 12 = 40.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "equation",
+         "at": "full",
+         "left": "m + 12",
+         "right": "40",
+         "sign": "="
+        }
+       ]
+      },
+      {
+       "t": "Undo + 12: take 12 from both sides. m = 28.",
+       "do": [
+        {
+         "op": "both",
+         "id": "e",
+         "text": "− 12",
+         "when": 0.4
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "m",
+         "right": "28",
+         "when": 0.8
+        }
+       ]
+      },
+      "Check: 28 + 12 is 40."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "6 equal bags weigh 42 pounds.",
+        "Each bag weighs b."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which equation fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "6b = 42",
+        "hear": "6 b equals 42"
+       },
+       {
+        "id": "no",
+        "t": "b + 6 = 42",
+        "hear": "b plus 6 equals 42"
+       }
+      ],
+      "right": "ok",
+      "hint": "Six bags, each b pounds. Is that adding or multiplying?",
+      "not_yet": "Not quite yet. 6 bags of b pounds is 6 times b: 6b = 42. Then 42 ÷ 6 = 7.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "e2",
+        "piece": "equation",
+        "at": "full",
+        "left": "6b",
+        "right": "42",
+        "sign": "="
+       },
+       {
+        "op": "both",
+        "id": "e2",
+        "text": "÷ 6"
+       },
+       {
+        "op": "step",
+        "id": "e2",
+        "left": "b",
+        "right": "7"
+       }
+      ],
+      "after": "6b = 42! Then b = 7."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Use a letter for what you don't know. Write the story as an equation, in the same order it happens. Then undo to solve!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "equation",
+       "at": "full",
+       "left": "m + 12",
+       "right": "40",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How much money did Tia start with?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "m = ?",
+      "right": 28,
+      "proof": "40 - 12 = 28",
+      "tiles": [
+       28,
+       52,
+       12
+      ],
+      "slip": 52,
+      "then": [
+       {
+        "op": "both",
+        "id": "e3",
+        "text": "− 12"
+       },
+       {
+        "op": "step",
+        "id": "e3",
+        "left": "m",
+        "right": "28"
+       }
+      ],
+      "hint": "Undo + 12 by taking 12 away.",
+      "not_yet": "Not quite yet. She had less before earning 12. 40 - 12 = 28.",
+      "after": [
+       {
+        "t": "Story, equation, solve!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Story, equation, solve."
+    }
+   ]
+  }
+ ]
+}

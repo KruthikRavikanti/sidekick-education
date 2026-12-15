@@ -1,0 +1,392 @@
+{
+ "id": "g6-eeb8-2",
+ "tag": "INEQUALITIES · MANY ANSWERS",
+ "title": "Not just one answer",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.B.8-2",
+  "name": "Know an inequality has infinitely many solutions",
+  "slip": "Gives one answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "x > 5",
+  "problem": "How many solutions does x > 5 have? Name three. Is 5 a solution of x > 5?",
+  "kid_answer": "",
+  "answer": "Infinitely many, such as 6, 7.5, and 100. No.",
+  "open": true
+ },
+ "facts": [
+  "6 > 5",
+  "100 > 5",
+  "5 = 5"
+ ],
+ "trick": "An equation like x + 2 = 7 has one answer. An inequality like x > 5 has endless answers: every number bigger than 5, decimals too.",
+ "end": "Endless answers!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an inequality.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "x > 5"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How many numbers make this true? Let's look."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does x > 5 have just one solution?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just one?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is 6 bigger than 5? Is 7?",
+      "reply": {
+       "yes": [
+        "Lots of kids look for one answer, like in an equation.",
+        "6 works. So does 7, and 100. There's no end."
+       ],
+       "no": "Right! Let's see them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Every number bigger than 5 works.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 0,
+         "max": 12,
+         "step": 1
+        },
+        {
+         "op": "ray",
+         "id": "n",
+         "from": 5,
+         "dir": "right",
+         "open": true,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "6 works.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": 6,
+         "k": "a",
+         "color": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "7.5 works too. Decimals count.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": 7.5,
+         "k": "b",
+         "color": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      "Even 100 works, far past the end of this line. The arrow keeps going: infinitely many."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 10,
+       "step": 1
+      },
+      {
+       "op": "ray",
+       "id": "n2",
+       "from": 5,
+       "dir": "right",
+       "open": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 5 a solution of x > 5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5 a solution?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is 5 greater than 5?",
+      "not_yet": "Not quite yet. 5 is equal to 5, not greater. The open circle leaves 5 out.",
+      "then": [],
+      "after": "Right! The open circle leaves 5 out."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An equation like x + 2 = 7 has one answer. An inequality like x > 5 has endless answers: every number bigger than 5, decimals too!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 10,
+       "step": 1
+      },
+      {
+       "op": "ray",
+       "id": "n3",
+       "from": 5,
+       "dir": "right",
+       "open": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many solutions does x > 5 have?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many?",
+      "must": true,
+      "options": [
+       {
+        "id": "inf",
+        "t": "infinitely many",
+        "hear": "infinitely many"
+       },
+       {
+        "id": "one",
+        "t": "just one, 6",
+        "hear": "just one, 6"
+       }
+      ],
+      "right": "inf",
+      "hint": "Is 6 the only number bigger than 5?",
+      "not_yet": "Not quite yet. 6 works, but so do 7, 8.5, 100, and endless more.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n3",
+        "v": 6,
+        "k": "e",
+        "color": "lime"
+       },
+       {
+        "op": "point",
+        "id": "n3",
+        "v": 8,
+        "k": "f",
+        "color": "lime"
+       },
+       {
+        "op": "point",
+        "id": "n3",
+        "v": 9.5,
+        "k": "g",
+        "color": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Endless answers!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Endless answers."
+    }
+   ]
+  }
+ ]
+}

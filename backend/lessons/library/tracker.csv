@@ -806,14 +806,14 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 805,6.EE.A.4-2,6,Math,Expressions & Equations,Tell when expressions are equivalent,Explain equivalence with properties,done,6/6.EE.A.4-2.json,pass,pass,2026-12-15 12:17,distribute as the reason; 6(x + 2) vs 6(x + 12)
 806,6.EE.B.5-1,6,Math,Expressions & Equations,What solving means,Know a solution makes an equation or inequality true,done,6/6.EE.B.5-1.json,pass,pass,2026-12-15 12:18,"checksolution tries 12, 19, 5"
 807,6.EE.B.5-2,6,Math,Expressions & Equations,What solving means,Substitute values to check,done,6/6.EE.B.5-2.json,pass,pass,2026-12-15 12:18,checksolution for an inequality and an equation
-808,6.EE.B.6-1,6,Math,Expressions & Equations,Variables in real problems,Use a variable for an unknown number,todo,6/6.EE.B.6-1.json,,,,
-809,6.EE.B.6-2,6,Math,Expressions & Equations,Variables in real problems,Know a variable can stand for any number in a set,todo,6/6.EE.B.6-2.json,,,,
-810,6.EE.B.7-1,6,Math,Expressions & Equations,Solve one-step equations,Solve x + p = q,todo,6/6.EE.B.7-1.json,,,,
-811,6.EE.B.7-2,6,Math,Expressions & Equations,Solve one-step equations,Solve px = q,todo,6/6.EE.B.7-2.json,,,,
-812,6.EE.B.7-3,6,Math,Expressions & Equations,Solve one-step equations,Write and solve one-step equations from word problems,todo,6/6.EE.B.7-3.json,,,,
-813,6.EE.B.8-1,6,Math,Expressions & Equations,Inequalities x > c,Write x > c or x < c for a constraint,todo,6/6.EE.B.8-1.json,,,,
-814,6.EE.B.8-2,6,Math,Expressions & Equations,Inequalities x > c,Know an inequality has infinitely many solutions,todo,6/6.EE.B.8-2.json,,,,
-815,6.EE.B.8-3,6,Math,Expressions & Equations,Inequalities x > c,Graph inequalities on a number line,todo,6/6.EE.B.8-3.json,,,,
+808,6.EE.B.6-1,6,Math,Expressions & Equations,Variables in real problems,Use a variable for an unknown number,done,6/6.EE.B.6-1.json,pass,pass,2026-12-15 12:23,table of tickets builds 8t; s + 3 for older
+809,6.EE.B.6-2,6,Math,Expressions & Equations,Variables in real problems,Know a variable can stand for any number in a set,done,6/6.EE.B.6-2.json,pass,pass,2026-12-15 12:21,machine +5 takes any number; x and y can both be 5
+810,6.EE.B.7-1,6,Math,Expressions & Equations,Solve one-step equations,Solve x + p = q,done,6/6.EE.B.7-1.json,pass,pass,2026-12-15 12:21,"balance: take 9 from both pans, then the equation"
+811,6.EE.B.7-2,6,Math,Expressions & Equations,Solve one-step equations,Solve px = q,done,6/6.EE.B.7-2.json,pass,pass,2026-12-15 12:21,tape split into 4 parts of 9; x/5 as 5 parts of 7
+812,6.EE.B.7-3,6,Math,Expressions & Equations,Solve one-step equations,Write and solve one-step equations from word problems,done,6/6.EE.B.7-3.json,pass,pass,2026-12-15 12:21,"tape m plus 12 makes 40, equation, then 6b = 42"
+813,6.EE.B.8-1,6,Math,Expressions & Equations,Inequalities x > c,Write x > c or x < c for a constraint,done,6/6.EE.B.8-1.json,pass,pass,2026-12-15 12:22,"pairs: at least, at most, more than, less than to signs"
+814,6.EE.B.8-2,6,Math,Expressions & Equations,Inequalities x > c,Know an inequality has infinitely many solutions,done,6/6.EE.B.8-2.json,pass,pass,2026-12-15 12:24,number line ray from an open 5 with sample solutions
+815,6.EE.B.8-3,6,Math,Expressions & Equations,Inequalities x > c,Graph inequalities on a number line,done,6/6.EE.B.8-3.json,pass,pass,2026-12-15 12:24,"open or closed circle, then shade the side that works"
 816,6.EE.C.9-1,6,Math,Expressions & Equations,Dependent and independent variables,Name which quantity depends on the other,todo,6/6.EE.C.9-1.json,,,,
 817,6.EE.C.9-2,6,Math,Expressions & Equations,Dependent and independent variables,Write an equation relating two variables,todo,6/6.EE.C.9-2.json,,,,
 818,6.EE.C.9-3,6,Math,Expressions & Equations,Dependent and independent variables,Connect the equation to a table and graph,todo,6/6.EE.C.9-3.json,,,,

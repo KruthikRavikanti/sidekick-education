@@ -1,0 +1,358 @@
+{
+ "id": "g6-eeb6-2",
+ "tag": "EXPRESSIONS · ANY NUMBER",
+ "title": "A letter can change",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.B.6-2",
+  "name": "Know a variable can stand for any number in a set",
+  "slip": "Thinks a letter is one fixed number"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "n + 5",
+  "problem": "In the expression n + 5, can n be 2? Can it be 100? In x + y = 10, could x and y both be 5?",
+  "kid_answer": "",
+  "answer": "Yes to both; n can stand for any number. Yes.",
+  "open": true
+ },
+ "facts": [
+  "2 + 5 = 7",
+  "100 + 5 = 105",
+  "5 + 5 = 10"
+ ],
+ "trick": "In an expression, a letter is a spot for a number. You can put any number there. Two different letters can even be the same number.",
+ "end": "Any number can go in!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an expression.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "n + 5"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What numbers can n be? Let's find out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does n have to stand for one special number?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only one?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could you put in 2? Or 100?",
+      "reply": {
+       "yes": [
+        "Lots of kids think a letter is one secret number.",
+        "In an expression, n is a spot. Any number can go in."
+       ],
+       "no": "Right! Let's try some."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Think of n + 5 as a machine that adds 5.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "machine",
+         "at": "full",
+         "rule": "+ 5",
+         "rows": []
+        }
+       ]
+      },
+      {
+       "t": "n can be 2: 2 + 5 is 7.",
+       "do": [
+        {
+         "op": "feed",
+         "id": "m",
+         "input": 2,
+         "out": 7,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "n can be 100: 100 + 5 is 105.",
+       "do": [
+        {
+         "op": "feed",
+         "id": "m",
+         "input": 100,
+         "out": 105,
+         "when": 0.5
+        }
+       ]
+      },
+      "n can be any number you choose."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "x + y = 10"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Could x and y both be 5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Both 5?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Try it: 5 + 5.",
+      "not_yet": "Not quite yet. Different letters can be the same number. 5 + 5 is 10, so yes.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "5 + 5 = 10"
+       }
+      ],
+      "after": "Yes! 5 + 5 is 10."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In an expression, a letter is a spot for a number. You can put any number there. Two different letters can even be the same number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "machine",
+       "at": "full",
+       "rule": "+ 5",
+       "rows": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "In n + 5, can n be 100?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can n be 100?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Put 100 in the spot for n.",
+      "not_yet": "Not quite yet. n can be any number. 100 + 5 is 105.",
+      "then": [
+       {
+        "op": "feed",
+        "id": "m3",
+        "input": 100,
+        "out": 105
+       }
+      ],
+      "after": [
+       {
+        "t": "Any number can go in!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Any number can go in."
+    }
+   ]
+  }
+ ]
+}

@@ -455,3 +455,10 @@
 - New kit piece `wordmath`: phrase chunks on top, math boxes below, lines between. When the math order differs (5 less than y is y − 5), the lines cross.
 - checksolution rows were too small to read on a phone; rows are now taller with bigger numbers.
 - Say "3 times the sum of 2 and x", not "3 times 2 plus x", because the spoken version loses the parentheses.
+
+## Grade 6 math 3: variables, one-step equations, inequalities (6.EE.B.6-1 to 6.EE.B.8-3)
+
+- ≥ and ≤ are not in the board fonts and come from a fallback font. They read fine on the sheets, so they are used as is.
+- A numberline `point` is always a filled dot. Don't put one where the speech says "open circle"; the `ray` op with open: true draws the open circle itself.
+- Don't place a dot at one number and label it as another (a dot at 11 called 100). Say the far number in speech and let the arrow carry it.
+- balance `take` on a bigger weight shrinks it (23 becomes 14), which shows subtracting from both sides.

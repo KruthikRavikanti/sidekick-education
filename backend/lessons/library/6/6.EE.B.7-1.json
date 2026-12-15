@@ -1,0 +1,396 @@
+{
+ "id": "g6-eeb7-1",
+ "tag": "EQUATIONS · UNDO THE ADDING",
+ "title": "Do the same to both sides",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.B.7-1",
+  "name": "Solve x + p = q",
+  "slip": "Adds instead of subtracting"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "x + 9 = 23",
+  "problem": "Solve x + 9 = 23. Solve n − 6 = 15.",
+  "kid_answer": "",
+  "answer": "14; 21",
+  "open": true
+ },
+ "facts": [
+  "23 - 9 = 14",
+  "14 + 9 = 23",
+  "23 + 9 = 32",
+  "15 + 6 = 21",
+  "21 - 6 = 15",
+  "15 - 6 = 9"
+ ],
+ "trick": "To get the letter alone, undo what was done to it. Undo + 9 by taking 9 away. Undo − 6 by adding 6. Do it to both sides to stay balanced.",
+ "end": "Undo it on both sides!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "balance",
+         "at": "full",
+         "left": [
+          "x",
+          9
+         ],
+         "right": [
+          23
+         ],
+         "x": 14
+        }
+       ]
+      },
+      "The scale is balanced. What does x weigh? Let's find out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To get x alone, do you add 9 to both sides?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add 9?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What undoes + 9?",
+      "reply": {
+       "yes": [
+        "Lots of kids add again.",
+        "Adding 9 piles more on. Take 9 away to undo the + 9."
+       ],
+       "no": "Right! Take 9 away."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Take 9 off the left pan.",
+       "do": [
+        {
+         "op": "take",
+         "id": "b",
+         "side": "left",
+         "item": 9,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "To stay balanced, take 9 off the right too: 23 becomes 14.",
+       "do": [
+        {
+         "op": "take",
+         "id": "b",
+         "side": "right",
+         "item": 9,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So x weighs 14.",
+       "do": [
+        {
+         "op": "reveal",
+         "id": "b",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "In symbols: subtract 9 from both sides.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "equation",
+         "at": "full",
+         "left": "x + 9",
+         "right": "23",
+         "sign": "="
+        },
+        {
+         "op": "both",
+         "id": "e",
+         "text": "− 9",
+         "when": 0.5
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "x",
+         "right": "14",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "equation",
+       "at": "full",
+       "left": "n − 6",
+       "right": "15",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve n minus 6 equals 15."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "n = ?",
+      "right": 21,
+      "proof": "15 + 6 = 21",
+      "tiles": [
+       21,
+       9,
+       90
+      ],
+      "slip": 9,
+      "then": [
+       {
+        "op": "both",
+        "id": "e2",
+        "text": "+ 6"
+       },
+       {
+        "op": "step",
+        "id": "e2",
+        "left": "n",
+        "right": "21"
+       }
+      ],
+      "hint": "Undo minus 6 by adding 6 to both sides.",
+      "not_yet": "Not quite yet. That takes 6 more away. Undo the − 6 by adding 6: 15 + 6 = 21."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To get the letter alone, undo what was done to it. Undo + 9 by taking 9 away. Undo − 6 by adding 6. Do it to both sides to stay balanced!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "balance",
+       "at": "full",
+       "left": [
+        "x",
+        9
+       ],
+       "right": [
+        23
+       ],
+       "x": 14
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Solve x + 9 = 23."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x = ?",
+      "right": 14,
+      "proof": "23 - 9 = 14",
+      "tiles": [
+       14,
+       32,
+       23
+      ],
+      "slip": 32,
+      "then": [
+       {
+        "op": "take",
+        "id": "b3",
+        "side": "left",
+        "item": 9
+       },
+       {
+        "op": "take",
+        "id": "b3",
+        "side": "right",
+        "item": 9
+       },
+       {
+        "op": "reveal",
+        "id": "b3"
+       }
+      ],
+      "hint": "Take 9 from both sides.",
+      "not_yet": "Not quite yet. Adding 9 piles more on. Take 9 from both sides: 23 - 9 = 14.",
+      "after": [
+       {
+        "t": "Undo it on both sides!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Undo it on both sides."
+    }
+   ]
+  }
+ ]
+}

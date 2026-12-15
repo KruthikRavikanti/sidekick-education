@@ -1,0 +1,408 @@
+{
+ "id": "g6-eeb8-1",
+ "tag": "INEQUALITIES · FROM WORDS",
+ "title": "At least includes it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.B.8-1",
+  "name": "Write x > c or x < c for a constraint",
+  "slip": "Mixes up at least and more than"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ride rules",
+  "problem": "You must be at least 48 inches tall to ride. Write an inequality for height h. A bag can hold less than 20 pounds. Write an inequality for weight w.",
+  "kid_answer": "",
+  "answer": "h ≥ 48; w < 20",
+  "open": true
+ },
+ "facts": [
+  "48 = 48",
+  "50 > 48",
+  "19 < 20"
+ ],
+ "trick": "At least means that number or more: ≥. At most means that number or less: ≤. More than and less than leave the number out: > and <.",
+ "end": "Does the number itself count?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a rule.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "You must be at least",
+          "48 inches tall to ride."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Who can ride? Let's write it with math."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can someone exactly 48 inches tall ride?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "48 can ride?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "At least 48. Is 48 at least 48?",
+      "reply": {
+       "no": [
+        "Lots of kids leave the number out.",
+        "At least 48 includes 48. So 48 counts."
+       ],
+       "yes": "Yes! 48 counts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Match the words to the signs.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pairs",
+         "at": "full",
+         "left": [
+          "at least",
+          "at most",
+          "more than",
+          "less than"
+         ],
+         "right": [
+          "<",
+          "≥",
+          ">",
+          "≤"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "At least: that number or more.",
+       "do": [
+        {
+         "op": "link",
+         "id": "p",
+         "l": 0,
+         "r": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "At most: that number or less.",
+       "do": [
+        {
+         "op": "link",
+         "id": "p",
+         "l": 1,
+         "r": 3,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "More than and less than leave the number out.",
+       "do": [
+        {
+         "op": "link",
+         "id": "p",
+         "l": 2,
+         "r": 2,
+         "when": 0.3
+        },
+        {
+         "op": "link",
+         "id": "p",
+         "l": 3,
+         "r": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "So at least 48 is h ≥ 48.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "h ≥ 48"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A bag can hold less",
+        "than 20 pounds."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Write an inequality for the weight w."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Inequality",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "w < 20",
+        "hear": "w is less than 20"
+       },
+       {
+        "id": "no",
+        "t": "w ≤ 20",
+        "hear": "w is less than or equal to 20"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can it hold exactly 20?",
+      "not_yet": "Not quite yet. Less than 20 leaves 20 out. So w < 20.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "w < 20"
+       }
+      ],
+      "after": "w < 20! 20 itself doesn't count."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "At least means that number or more: ≥. At most means that number or less: ≤. More than and less than leave the number out: > and <!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "At least 48 inches tall"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which inequality says at least 48?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Inequality",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "h ≥ 48",
+        "hear": "h is at least 48"
+       },
+       {
+        "id": "no",
+        "t": "h > 48",
+        "hear": "h is more than 48"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does 48 itself count?",
+      "not_yet": "Not quite yet. h > 48 would leave out someone exactly 48. At least includes 48: h ≥ 48.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "h ≥ 48"
+       }
+      ],
+      "after": [
+       {
+        "t": "Does the number itself count?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Does the number itself count?"
+    }
+   ]
+  }
+ ]
+}
