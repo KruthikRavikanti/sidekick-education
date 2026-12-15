@@ -1,0 +1,368 @@
+{
+ "id": "rl-6-1-1",
+ "tag": "READING · CITE A LINE",
+ "title": "Show it with the story's words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.6.1-1",
+  "name": "Cite evidence to support analysis of what the text says explicitly",
+  "slip": "Retells the plot instead of citing a line"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The last seat",
+  "problem": "What kind of person is Maya? Cite a line that shows it. Is a plot summary the same as evidence?",
+  "kid_answer": "",
+  "answer": "Kind, as in \"She slid her backpack off the bench and scooted over.\"; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Say what you think about a character. Then prove it with a line from the story, in quotation marks. Retelling the plot is not evidence.",
+ "end": "Claim it, then quote it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "What kind of person is Maya?",
+         "sentences": [
+          "Maya saw the new boy standing alone with his lunch tray.",
+          "She slid her backpack off the bench and scooted over.",
+          "\"There's room here,\" she said, and pushed her cookie toward him."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Read about Maya at lunch."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is retelling what happened the same as citing a line?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Citing uses the story's exact words.",
+      "reply": {
+       "yes": [
+        "Lots of kids retell the plot.",
+        "Evidence is one exact line from the story, in quotation marks, that proves your point."
+       ],
+       "no": "Right! Let's cite a line."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Claim: Maya is kind. She notices someone left out.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "This line proves it: she makes room for him.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Quote it exactly, in quotation marks.",
+       "do": [
+        {
+         "op": "quote",
+         "id": "e",
+         "i": 1,
+         "who": "The story",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What shows Maya is generous?",
+       "sentences": [
+        "Maya saw the new boy standing alone with his lunch tray.",
+        "She slid her backpack off the bench and scooted over.",
+        "\"There's room here,\" she said, and pushed her cookie toward him."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which line shows Maya is generous?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Generous",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "pushed her cookie...",
+        "hear": "pushed her cookie..."
+       },
+       {
+        "id": "no",
+        "t": "saw the new boy...",
+        "hear": "saw the new boy..."
+       }
+      ],
+      "right": "ok",
+      "hint": "Generous means giving. What does she give?",
+      "not_yet": "Not quite yet. Seeing him doesn't show giving. Pushing her cookie toward him does.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e2",
+        "i": 2
+       },
+       {
+        "op": "quote",
+        "id": "e2",
+        "i": 2,
+        "who": "The story"
+       }
+      ],
+      "after": "Yes! She gives him her cookie."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say what you think about a character. Then prove it with a line from the story, in quotation marks. Retelling the plot is not evidence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What kind of person is Maya?",
+       "sentences": [
+        "Maya saw the new boy standing alone with his lunch tray.",
+        "She slid her backpack off the bench and scooted over.",
+        "\"There's room here,\" she said, and pushed her cookie toward him."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What counts as evidence?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Evidence is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a quoted line",
+        "hear": "a quoted line"
+       },
+       {
+        "id": "no",
+        "t": "retelling the plot",
+        "hear": "retelling the plot"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one uses the story's exact words?",
+      "not_yet": "Not quite yet. Retelling is your words. Evidence is a quoted line from the story.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 1
+       },
+       {
+        "op": "quote",
+        "id": "e3",
+        "i": 1,
+        "who": "The story"
+       }
+      ],
+      "after": [
+       {
+        "t": "Claim it, then quote it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Claim it, then quote it."
+    }
+   ]
+  }
+ ]
+}

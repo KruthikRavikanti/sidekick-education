@@ -1,0 +1,407 @@
+{
+ "id": "rl-6-2-2",
+ "tag": "READING · SUMMARIZE A STORY",
+ "title": "What happened, not what you think",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.6.2-2",
+  "name": "Write a summary without personal opinions",
+  "slip": "Puts opinions in the summary"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ava's kite",
+  "problem": "Write a summary with no opinions or judgments. Does \"the best part was\" belong in a summary?",
+  "kid_answer": "",
+  "answer": "Ava's kite kept crashing, so she fixed it each time, and on the tenth try it flew; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A summary tells who, what they wanted, the problem and how it ended. It leaves out what you liked or what you think.",
+ "end": "What happened, not what I think!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Kite",
+         "paragraphs": [
+          "Ava's kite crashed again and again. Her brother laughed, but she fixed the torn tail each time.",
+          "On the tenth try, the kite caught the wind and rose above the trees. Ava held the string tight and grinned."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Let's summarize this story."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the best part was when it flew belong in a summary?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Belongs?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is that what happened, or what you liked?",
+      "reply": {
+       "yes": [
+        "Lots of kids add their favorite part.",
+        "The best part is your opinion. A summary tells only what happened."
+       ],
+       "no": "Right! Let's build the summary."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Somebody: Ava. Wanted: to fly her kite. But: it kept crashing.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "summary",
+         "at": "full",
+         "big": true,
+         "somebody": "Ava",
+         "wanted": "to fly her kite",
+         "but": "it kept crashing",
+         "so": "?",
+         "then": "?"
+        }
+       ]
+      },
+      {
+       "t": "So: she fixed it each time. Then: on the tenth try, it flew.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "so",
+         "value": "she fixed it each time",
+         "when": 0.4
+        },
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "then",
+         "value": "on the tenth try, it flew",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Join them. No opinions, just what happened.",
+       "do": [
+        {
+         "op": "join",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "summary",
+        "opinion"
+       ],
+       "cards": [
+        "Ava fixed the tail each time.",
+        "The best part was when it flew.",
+        "On the tenth try, it flew.",
+        "Ava was so awesome."
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence belongs in a summary?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Belongs",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Ava fixed the tail each time.",
+        "hear": "Ava fixed the tail each time."
+       },
+       {
+        "id": "no",
+        "t": "Ava was so awesome.",
+        "hear": "Ava was so awesome."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one tells what happened?",
+      "not_yet": "Not quite yet. So awesome is an opinion. Ava fixed the tail each time is what happened.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "b",
+        "card": "Ava fixed the tail each time.",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "b",
+        "card": "On the tenth try, it flew.",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "b",
+        "card": "The best part was when it flew.",
+        "bin": 1
+       },
+       {
+        "op": "drop",
+        "id": "b",
+        "card": "Ava was so awesome.",
+        "bin": 1
+       }
+      ],
+      "after": "Yes! That's what happened."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A summary tells who, what they wanted, the problem and how it ended. It leaves out what you liked or what you think!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "The Kite",
+       "paragraphs": [
+        "Ava's kite crashed again and again. Her brother laughed, but she fixed the torn tail each time.",
+        "On the tenth try, the kite caught the wind and rose above the trees. Ava held the string tight and grinned."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is a summary?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Summary",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "kite crashed, she fixed it, it flew",
+        "hear": "kite crashed, she fixed it, it flew"
+       },
+       {
+        "id": "no",
+        "t": "the best part was the end",
+        "hear": "the best part was the end"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one tells only what happened?",
+      "not_yet": "Not quite yet. The best part is an opinion. The summary tells what happened.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "p3"
+       },
+       {
+        "op": "put",
+        "id": "s3",
+        "piece": "summary",
+        "at": "full",
+        "big": true,
+        "somebody": "Ava",
+        "wanted": "to fly her kite",
+        "but": "it kept crashing",
+        "so": "she fixed it each time",
+        "then": "on the tenth try, it flew"
+       },
+       {
+        "op": "join",
+        "id": "s3"
+       }
+      ],
+      "after": [
+       {
+        "t": "What happened, not what I think!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "What happened, not what I think."
+    }
+   ]
+  }
+ ]
+}

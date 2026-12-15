@@ -513,3 +513,9 @@
 - argument: the evidence boxes are called e<reason>_<n>, like e1_0, not r1e0.
 - bins with whole sentences reads better without big (wider boxes).
 - A long answer on the "problem like yours" line pushes the finish screen down. Keep answers short.
+
+## Grade 6 literature 1 (RL.6.1-1 to RL.6.3-2)
+
+- Player fix (engine/player/app.css, one line): at the end of a lesson the right answer is shown in the "problem like yours" line, and it was set never to wrap. Long answers ran off the right edge, and on a phone most answers were cut off. The final answer may now wrap onto more lines. This is the only player change on this branch; it should go in with the library when it moves into Sidekick.
+- "fail" is banned too, so a theme like "keep trying, even when you fail" is written "keep trying, don't quit" or "even when things don't work".
+- plotmountain text was 15px with 12px labels; it is now 18px and 13px, with the mountain moved down so the climax box no longer sits on the peak. Only RL.6.3-1 uses it.

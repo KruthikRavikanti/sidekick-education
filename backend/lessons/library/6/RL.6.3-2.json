@@ -1,0 +1,373 @@
+{
+ "id": "rl-6-3-2",
+ "tag": "READING · CHARACTER CHANGE",
+ "title": "At first, but by the end",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.6.3-2",
+  "name": "Describe how characters respond or change",
+  "slip": "Says the character stays the same"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sam's comics",
+  "problem": "How does Sam change from beginning to end? Give evidence. Finish: At first ___, but by the end ___.",
+  "kid_answer": "",
+  "answer": "Selfish to caring: \"he was saving his favorite ones for her\"; at first he won't share, but by the end he saves comics for her",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Characters change because of what happens to them. Compare how they act at the start and at the end. Then find the event that changed them.",
+ "end": "At first, but by the end!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "How does Sam change?",
+         "sentences": [
+          "At first, Sam would not let his little sister touch his comics.",
+          "When she got sick, he sat by her bed and read them aloud every night.",
+          "By the end, he was saving his favorite ones for her."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Read about Sam and his sister."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does Sam stay the same from start to end?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Compare the first line and the last line.",
+      "reply": {
+       "yes": [
+        "Lots of kids miss the change.",
+        "At first he won't share. By the end, he saves comics for her."
+       ],
+       "no": "Right! Let's track the change."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "At first, Sam won't share his comics.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "What changed him: his sister got sick, and he read to her.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "By the end, he saves his favorites for her. He went from selfish to caring.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "changearc",
+         "at": "full",
+         "big": true,
+         "before": "won't share",
+         "event": "sister gets sick",
+         "after": "saves comics for her"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "changearc",
+       "at": "full",
+       "big": true,
+       "before": "?",
+       "event": "sister gets sick",
+       "after": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! At first, blank, but by the end, blank. Which fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "selfish, then caring",
+        "hear": "selfish, then caring"
+       },
+       {
+        "id": "no",
+        "t": "caring, then selfish",
+        "hear": "caring, then selfish"
+       }
+      ],
+      "right": "ok",
+      "hint": "How does he act in the first line?",
+      "not_yet": "Not quite yet. That's backward. At first he won't share, so he starts selfish and ends caring.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "a2",
+        "slot": "before",
+        "value": "selfish"
+       },
+       {
+        "op": "fill",
+        "id": "a2",
+        "slot": "after",
+        "value": "caring"
+       }
+      ],
+      "after": "Selfish, then caring!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Characters change because of what happens to them. Compare how they act at the start and at the end. Then find the event that changed them!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "evidence",
+       "at": "full",
+       "question": "How does Sam change?",
+       "sentences": [
+        "At first, Sam would not let his little sister touch his comics.",
+        "When she got sick, he sat by her bed and read them aloud every night.",
+        "By the end, he was saving his favorite ones for her."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which line shows the change?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Evidence",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "saving his favorites for her",
+        "hear": "saving his favorites for her"
+       },
+       {
+        "id": "no",
+        "t": "he has comics",
+        "hear": "he has comics"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which line shows how he acts at the end?",
+      "not_yet": "Not quite yet. Having comics doesn't show a change. Saving his favorites for her shows he cares.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 2
+       },
+       {
+        "op": "quote",
+        "id": "e3",
+        "i": 2,
+        "who": "The story"
+       }
+      ],
+      "after": [
+       {
+        "t": "At first, but by the end!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "At first, but by the end."
+    }
+   ]
+  }
+ ]
+}

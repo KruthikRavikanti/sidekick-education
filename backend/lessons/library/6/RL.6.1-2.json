@@ -1,0 +1,378 @@
+{
+ "id": "rl-6-1-2",
+ "tag": "READING · INFER WITH CLUES",
+ "title": "Two clues back it up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.6.1-2",
+  "name": "Cite evidence for inferences",
+  "slip": "Makes a guess with no clues"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Behind the curtain",
+  "problem": "What can you infer about how Leo feels? Cite two clues. Is \"I just feel like it\" support for an inference?",
+  "kid_answer": "",
+  "answer": "He is nervous: \"His knees would not stop shaking\" and \"He swallowed hard\"; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An inference is a smart guess about what the story doesn't say outright. Back it up with clues from the text, plus what you already know.",
+ "end": "Clues plus what you know!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "How does Leo feel?",
+         "sentences": [
+          "Leo stood behind the curtain, gripping his violin.",
+          "His knees would not stop shaking.",
+          "He peeked at the crowd and swallowed hard."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Leo is about to play his violin."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is I just feel like it support for an inference?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is it support?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Support comes from the text.",
+      "reply": {
+       "yes": [
+        "Lots of kids guess with no clues.",
+        "An inference needs clues from the text to back it up."
+       ],
+       "no": "Right! Let's find clues."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Clue one: his knees would not stop shaking.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Clue two: he swallowed hard.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "I know people shake and gulp when they are scared. So Leo is nervous.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "infer",
+         "at": "full",
+         "boxes": [
+          {
+           "label": "The text says",
+           "text": "knees shaking, swallowed hard"
+          },
+          {
+           "label": "I know",
+           "text": "people do that when scared"
+          },
+          {
+           "label": "So I think",
+           "text": "Leo is nervous"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Which clue shows Leo is nervous?",
+       "sentences": [
+        "Leo stood behind the curtain, gripping his violin.",
+        "His knees would not stop shaking.",
+        "He peeked at the crowd and swallowed hard."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which line is a clue that Leo is nervous?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A clue",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "knees would not stop",
+        "hear": "knees would not stop"
+       },
+       {
+        "id": "no",
+        "t": "stood behind the curtain",
+        "hear": "stood behind the curtain"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which line shows his body reacting?",
+      "not_yet": "Not quite yet. Standing behind a curtain could be anyone. Shaking knees show nerves.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e2",
+        "i": 1
+       }
+      ],
+      "after": "Yes! Shaking knees show nerves."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An inference is a smart guess about what the story doesn't say outright. Back it up with clues from the text, plus what you already know!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "evidence",
+       "at": "full",
+       "question": "How does Leo feel?",
+       "sentences": [
+        "Leo stood behind the curtain, gripping his violin.",
+        "His knees would not stop shaking.",
+        "He peeked at the crowd and swallowed hard."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does Leo feel?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Leo feels",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "nervous",
+        "hear": "nervous"
+       },
+       {
+        "id": "no",
+        "t": "bored",
+        "hear": "bored"
+       }
+      ],
+      "right": "ok",
+      "hint": "What do shaking knees and a hard swallow show?",
+      "not_yet": "Not quite yet. Bored people don't shake. Shaking knees and swallowing hard show Leo is nervous.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 1
+       },
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Clues plus what you know!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Clues plus what you know."
+    }
+   ]
+  }
+ ]
+}

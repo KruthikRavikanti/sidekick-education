@@ -1,0 +1,354 @@
+{
+ "id": "rl-6-10-1",
+ "tag": "READING · TOUGH STORIES",
+ "title": "Picture one chunk at a time",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.6.10-1",
+  "name": "Read literature in the grades 6-8 band with support at the high end",
+  "slip": "Gives up on long sentences"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The lighthouse",
+  "problem": "Read the passage and summarize it. What theme is emerging?",
+  "kid_answer": "",
+  "answer": "Nora relights the lighthouse lamp while Grandpa is sick, and a boat finds its way; people find courage when others need them",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Long sentences get clearer in chunks. Read a sentence, picture it, and say what happened. Then put the pieces together.",
+ "end": "Picture it, chunk by chunk!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Lighthouse",
+         "paragraphs": [
+          "For three nights, the lighthouse lamp had sputtered, and Grandpa's cough had grown worse. Nora knew the supply boat would not come until the storm passed.",
+          "On the fourth night, she climbed the iron stairs alone, trimmed the wick as she had watched him do so often, and coaxed the flame back to life. Far out in the dark, a fishing boat turned toward the light."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "This story has long sentences. Let's take it in chunks."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "This passage has long sentences. Should you give up on it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Give up?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What could you do instead?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at long sentences.",
+        "Read one chunk at a time and picture it."
+       ],
+       "no": "Right! Chunk by chunk."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Chunk one: the lamp keeps failing, and Grandpa is sick.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Chunk two: Nora fixes the lamp alone, and a boat sees the light.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Together: Nora keeps the light going when Grandpa can't.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Nora keeps the light",
+          "going when Grandpa can't."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! What theme is starting to show?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Theme",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "courage when you're needed",
+        "hear": "courage when you're needed"
+       },
+       {
+        "id": "no",
+        "t": "lighthouses are tall",
+        "hear": "lighthouses are tall"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does Nora do when no one else can?",
+      "not_yet": "Not quite yet. That's a fact about lighthouses. Nora finds courage because Grandpa and the boat need her.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w",
+        "text": "We find courage when others need us."
+       }
+      ],
+      "after": "Yes! People find courage when others need them."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Long sentences get clearer in chunks. Read a sentence, picture it, and say what happened. Then put the pieces together!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "The Lighthouse",
+       "paragraphs": [
+        "For three nights, the lighthouse lamp had sputtered, and Grandpa's cough had grown worse. Nora knew the supply boat would not come until the storm passed.",
+        "On the fourth night, she climbed the iron stairs alone, trimmed the wick as she had watched him do so often, and coaxed the flame back to life. Far out in the dark, a fishing boat turned toward the light."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the best summary?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Summary",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Nora keeps the light going",
+        "hear": "Nora keeps the light going"
+       },
+       {
+        "id": "no",
+        "t": "a boat goes fishing",
+        "hear": "a boat goes fishing"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who does the important thing?",
+      "not_yet": "Not quite yet. The boat is one detail. The story is about Nora keeping the light going.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "p3"
+       },
+       {
+        "op": "put",
+        "id": "w3",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Nora keeps the light",
+         "going when Grandpa can't."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Picture it, chunk by chunk!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Picture it, chunk by chunk."
+    }
+   ]
+  }
+ ]
+}

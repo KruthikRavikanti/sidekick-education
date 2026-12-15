@@ -1,0 +1,404 @@
+{
+ "id": "rl-6-3-1",
+ "tag": "READING · PLOT",
+ "title": "Each event leads to the next",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.6.3-1",
+  "name": "Describe how a plot unfolds in episodes",
+  "slip": "Lists events with no shape"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The lighthouse plot",
+  "problem": "Describe the main episodes of the plot leading to the resolution. Label the rising action, climax and resolution.",
+  "kid_answer": "",
+  "answer": "The storm keeps the boat away (rising action), Nora relights the lamp (climax), the boat gets home safe (resolution)",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A plot climbs like a mountain. Rising action builds the problem. The climax is the turning point. The resolution shows how it ends.",
+ "end": "Climb, peak, settle!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a plot map.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "plotmountain",
+         "at": "full",
+         "labels": [
+          "Start",
+          "Rising action",
+          "Climax",
+          "Falling action",
+          "Resolution"
+         ],
+         "events": [
+          "Grandpa is sick; the lamp sputters",
+          "",
+          "",
+          "",
+          ""
+         ]
+        }
+       ]
+      },
+      "Let's map the lighthouse story."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a list of events in any order enough?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Any order?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does each event lead to the next?",
+      "reply": {
+       "yes": [
+        "Lots of kids just list events.",
+        "A plot has a shape: each event builds toward the turning point."
+       ],
+       "no": "Right! Let's build the shape."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Rising action: the storm keeps the supply boat away, so the trouble grows.",
+       "do": [
+        {
+         "op": "place",
+         "id": "m",
+         "stage": 1,
+         "text": "The storm keeps the boat away",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Climax, the turning point: Nora relights the lamp alone.",
+       "do": [
+        {
+         "op": "place",
+         "id": "m",
+         "stage": 2,
+         "text": "Nora relights the lamp alone",
+         "when": 0.4
+        },
+        {
+         "op": "color",
+         "id": "m",
+         "stage": 2,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Falling action and resolution: a boat sees the light and gets home safe.",
+       "do": [
+        {
+         "op": "place",
+         "id": "m",
+         "stage": 3,
+         "text": "A fishing boat sees the light",
+         "when": 0.3
+        },
+        {
+         "op": "place",
+         "id": "m",
+         "stage": 4,
+         "text": "The boat gets home safe",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "m2",
+       "piece": "plotmountain",
+       "at": "full",
+       "labels": [
+        "Start",
+        "Rising action",
+        "Climax",
+        "Falling action",
+        "Resolution"
+       ],
+       "events": [
+        "Grandpa is sick; the lamp sputters",
+        "The storm keeps the boat away",
+        "",
+        "A fishing boat sees the light",
+        "The boat gets home safe"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which event is the climax?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Climax",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Nora relights the lamp",
+        "hear": "Nora relights the lamp"
+       },
+       {
+        "id": "no",
+        "t": "Grandpa gets sick",
+        "hear": "Grandpa gets sick"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which moment changes everything?",
+      "not_yet": "Not quite yet. Grandpa getting sick starts the story. The turning point is when Nora relights the lamp.",
+      "then": [
+       {
+        "op": "place",
+        "id": "m2",
+        "stage": 2,
+        "text": "Nora relights the lamp alone"
+       },
+       {
+        "op": "color",
+        "id": "m2",
+        "stage": 2
+       }
+      ],
+      "after": "Yes! That's the turning point."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A plot climbs like a mountain. Rising action builds the problem. The climax is the turning point. The resolution shows how it ends!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m2"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "plotmountain",
+       "at": "full",
+       "labels": [
+        "Start",
+        "Rising action",
+        "Climax",
+        "Falling action",
+        "Resolution"
+       ],
+       "events": [
+        "Grandpa is sick; the lamp sputters",
+        "The storm keeps the boat away",
+        "Nora relights the lamp alone",
+        "A fishing boat sees the light",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the resolution?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Resolution",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the boat gets home safe",
+        "hear": "the boat gets home safe"
+       },
+       {
+        "id": "no",
+        "t": "the storm starts",
+        "hear": "the storm starts"
+       }
+      ],
+      "right": "ok",
+      "hint": "How does the story end?",
+      "not_yet": "Not quite yet. The storm is part of the rising action. The resolution is how it ends: the boat gets home safe.",
+      "then": [
+       {
+        "op": "place",
+        "id": "m3",
+        "stage": 4,
+        "text": "The boat gets home safe"
+       },
+       {
+        "op": "color",
+        "id": "m3",
+        "stage": 4
+       }
+      ],
+      "after": [
+       {
+        "t": "Climb, peak, settle!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Climb, peak, settle."
+    }
+   ]
+  }
+ ]
+}

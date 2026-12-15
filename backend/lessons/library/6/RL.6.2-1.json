@@ -1,0 +1,346 @@
+{
+ "id": "rl-6-2-1",
+ "tag": "READING · THEME",
+ "title": "A full sentence, not one word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.6.2-1",
+  "name": "Determine a theme and how it is conveyed through details",
+  "slip": "Gives a one-word topic"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The kite",
+  "problem": "State a theme of the story in a full sentence and give two details that show it. Is \"family\" a theme or a topic?",
+  "kid_answer": "",
+  "answer": "Keep trying, even when things don't work: the kite crashed again and again, and on the tenth try it flew; a topic",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A topic is one word, like trying. A theme is a full sentence that says what the story teaches about it. Details from the story show the theme.",
+ "end": "Topic is a word, theme is a sentence!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Kite",
+         "paragraphs": [
+          "Ava's kite crashed again and again. Her brother laughed, but she fixed the torn tail each time.",
+          "On the tenth try, the kite caught the wind and rose above the trees. Ava held the string tight and grinned."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read about Ava and her kite."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the word trying a full theme?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A full theme?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does the story say about trying?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at one word.",
+        "Trying is the topic. The theme says what the story teaches about trying."
+       ],
+       "no": "Right! Let's build the sentence."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The topic is trying.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "theme",
+         "at": "full",
+         "big": true,
+         "topic": "trying",
+         "learns": "?",
+         "message": "?"
+        }
+       ]
+      },
+      {
+       "t": "Ava learns that fixing and trying again pays off.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "learns",
+         "value": "trying again pays off",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Theme: Keep trying, even when things don't work. Crash after crash, then the kite flies.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "message",
+         "value": "Keep trying when things don't work.",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is family a theme or a topic?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Family is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a topic",
+        "hear": "a topic"
+       },
+       {
+        "id": "no",
+        "t": "a theme",
+        "hear": "a theme"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it one word, or a full sentence?",
+      "not_yet": "Not quite yet. Family is one word, so it's a topic. A theme says something about it in a full sentence.",
+      "then": [],
+      "after": "A topic! A theme needs a full sentence."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A topic is one word, like trying. A theme is a full sentence that says what the story teaches about it. Details from the story show the theme!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "The Kite",
+       "paragraphs": [
+        "Ava's kite crashed again and again. Her brother laughed, but she fixed the torn tail each time.",
+        "On the tenth try, the kite caught the wind and rose above the trees. Ava held the string tight and grinned."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is a theme?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Theme",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Keep trying, don't quit.",
+        "hear": "Keep trying, don't quit."
+       },
+       {
+        "id": "no",
+        "t": "Trying.",
+        "hear": "Trying."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one is a full sentence?",
+      "not_yet": "Not quite yet. Trying is just the topic. The theme is a full sentence: keep trying, don't quit.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "crashed again and again",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "On the tenth try",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Topic is a word, theme is a sentence!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Topic is a word, theme is a sentence."
+    }
+   ]
+  }
+ ]
+}
