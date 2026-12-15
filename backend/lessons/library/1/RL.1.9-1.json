@@ -1,0 +1,370 @@
+{
+ "id": "rl-1-9-1",
+ "tag": "READING · COMPARE CHARACTERS",
+ "title": "Alike and different",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.1.9-1",
+  "name": "Compare and contrast adventures and experiences of characters",
+  "slip": "Only tells how they are alike"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Kit and Max",
+  "problem": "Tell one way Kit's and Max's adventures are alike and one way they are different.",
+  "kid_answer": "",
+  "answer": "Alike: both lost something. Different: Kit had help, Max found his alone.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Tell how they are alike, and how they are different. Both!",
+ "end": "Both lost something. Kit had help, Max did it alone!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two short stories.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "twotexts",
+         "at": "full",
+         "big": true,
+         "left": {
+          "title": "Kit",
+          "text": "Kit lost her kite. Her friends helped her find it."
+         },
+         "right": {
+          "title": "Max",
+          "text": "Max lost his ball. He found it all by himself."
+         }
+        }
+       ]
+      },
+      "Two characters, two adventures. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How are their adventures alike?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Alike?",
+      "options": [
+       {
+        "id": "kite",
+        "t": "both had kites",
+        "hear": "both had kites"
+       },
+       {
+        "id": "lost",
+        "t": "both lost a toy",
+        "hear": "both lost a toy"
+       }
+      ],
+      "right": "lost",
+      "hint": "What happened to each one first?",
+      "reply": {
+       "kite": [
+        "Only Kit had a kite.",
+        "But both of them lost something. That's how they are alike."
+       ],
+       "lost": "Yes! Now let's find how they are different too."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Kit lost her kite. Max lost his ball. Alike!",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "b",
+         "side": 0,
+         "match": "Kit lost her kite",
+         "style": "lime"
+        },
+        {
+         "op": "highlight",
+         "id": "b",
+         "side": 1,
+         "match": "Max lost his ball",
+         "style": "lime"
+        }
+       ]
+      },
+      "But don't stop there. How are they different?",
+      {
+       "t": "Kit's friends helped her. Max found his all by himself. Different!",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "b",
+         "side": 0,
+         "match": "Her friends helped",
+         "style": "sun"
+        },
+        {
+         "op": "highlight",
+         "id": "b",
+         "side": 1,
+         "match": "He found it all",
+         "style": "sun"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "bn",
+       "piece": "bins",
+       "at": "full",
+       "big": true,
+       "bins": [
+        "Kit",
+        "Both",
+        "Max"
+       ],
+       "cards": [
+        "lost a toy",
+        "had help",
+        "alone"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them: Kit, both, or Max?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "bn",
+      "right": {
+       "lost a toy": 1,
+       "had help": 0,
+       "alone": 2
+      },
+      "hint": "Both of them lost a toy.",
+      "not_yet": "Not quite yet. Who had help? Who did it alone?",
+      "after": "Both lost a toy. Kit had help. Max was alone."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Tell how they are alike, and how they are different. Both!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "bn"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "twotexts",
+       "at": "full",
+       "big": true,
+       "left": {
+        "title": "Kit",
+        "text": "Kit lost her kite. Her friends helped her find it."
+       },
+       "right": {
+        "title": "Max",
+        "text": "Max lost his ball. He found it all by himself."
+       }
+      },
+      {
+       "op": "highlight",
+       "id": "b2",
+       "side": 0,
+       "match": "Kit lost her kite",
+       "style": "lime"
+      },
+      {
+       "op": "highlight",
+       "id": "b2",
+       "side": 1,
+       "match": "Max lost his ball",
+       "style": "lime"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Who solved the problem alone?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who did it alone?",
+      "must": true,
+      "options": [
+       {
+        "id": "kit",
+        "t": "Kit",
+        "hear": "Kit"
+       },
+       {
+        "id": "max",
+        "t": "Max",
+        "hear": "Max"
+       }
+      ],
+      "right": "max",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "b2",
+        "side": 1,
+        "match": "He found it all",
+        "style": "sun"
+       }
+      ],
+      "hint": "Read Max's last sentence.",
+      "not_yet": "Not quite yet. Kit's friends helped her.",
+      "after": [
+       {
+        "t": "Both lost something. Kit had help, Max did it alone!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tell how they are alike and different."
+    }
+   ]
+  }
+ ]
+}

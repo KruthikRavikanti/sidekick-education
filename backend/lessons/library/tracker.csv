@@ -242,11 +242,11 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 241,RL.1.2-1,1,Reading/ELA,Reading: Literature,Retell stories and central message,Retell stories with key details,done,1/RL.1.2-1.json,pass,pass,2026-12-15 01:45,"retell big parts, skip small details"
 242,RL.1.2-2,1,Reading/ELA,Reading: Literature,Retell stories and central message,Show understanding of the central message or lesson,done,1/RL.1.2-2.json,pass,pass,2026-12-15 01:50,lesson vs detail; big theme form
 243,RL.1.3-1,1,Reading/ELA,Reading: Literature,"Describe characters, setting, events","Describe characters, settings, and major events using key details",done,1/RL.1.3-1.json,pass,pass,2026-12-15 01:48,says and does show a trait; big charactermap
-244,RL.1.4-1,1,Reading/ELA,Reading: Literature,Words for feelings and senses,Find words and phrases that suggest feelings or appeal to the senses,todo,1/RL.1.4-1.json,,,,
-245,RL.1.5-1,1,Reading/ELA,Reading: Literature,Stories vs informational books,Explain differences between books that tell stories and books that give information,todo,1/RL.1.5-1.json,,,,
-246,RL.1.6-1,1,Reading/ELA,Reading: Literature,Who is telling the story,Identify who is telling the story at various points,todo,1/RL.1.6-1.json,,,,
-247,RL.1.7-1,1,Reading/ELA,Reading: Literature,Use pictures and details to describe,"Use illustrations and details to describe characters, setting, events",todo,1/RL.1.7-1.json,,,,
-248,RL.1.9-1,1,Reading/ELA,Reading: Literature,Compare characters' experiences,Compare and contrast adventures and experiences of characters,todo,1/RL.1.9-1.json,,,,
+244,RL.1.4-1,1,Reading/ELA,Reading: Literature,Words for feelings and senses,Find words and phrases that suggest feelings or appeal to the senses,done,1/RL.1.4-1.json,pass,pass,2026-12-15 01:52,feeling word vs any describing word; faces
+245,RL.1.5-1,1,Reading/ELA,Reading: Literature,Stories vs informational books,Explain differences between books that tell stories and books that give information,done,1/RL.1.5-1.json,pass,pass,2026-12-15 01:54,story or information; big page
+246,RL.1.6-1,1,Reading/ELA,Reading: Literature,Who is telling the story,Identify who is telling the story at various points,done,1/RL.1.6-1.json,pass,pass,2026-12-15 01:55,who says I; narrator verdict
+247,RL.1.7-1,1,Reading/ELA,Reading: Literature,Use pictures and details to describe,"Use illustrations and details to describe characters, setting, events",done,1/RL.1.7-1.json,pass,pass,2026-12-15 01:54,"picture plus words: feelings, setting"
+248,RL.1.9-1,1,Reading/ELA,Reading: Literature,Compare characters' experiences,Compare and contrast adventures and experiences of characters,done,1/RL.1.9-1.json,pass,pass,2026-12-15 01:53,alike and different; 3-bin sort
 249,W.1.1-1,1,Reading/ELA,Writing,Opinion pieces,"Introduce the topic or book, state an opinion, give a reason",todo,1/W.1.1-1.json,,,,
 250,W.1.1-2,1,Reading/ELA,Writing,Opinion pieces,Provide a sense of closure,todo,1/W.1.1-2.json,,,,
 251,W.1.2-1,1,Reading/ELA,Writing,Informative pieces,Name a topic and supply some facts,todo,1/W.1.2-1.json,,,,

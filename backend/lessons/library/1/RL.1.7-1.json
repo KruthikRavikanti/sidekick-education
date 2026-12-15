@@ -1,0 +1,365 @@
+{
+ "id": "rl-1-7-1",
+ "tag": "READING · PICTURES AND WORDS",
+ "title": "Use the picture and the words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.1.7-1",
+  "name": "Use illustrations and details to describe characters, setting, events",
+  "slip": "Uses only the picture"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ben's dog",
+  "problem": "Read: \"Ben's dog was lost. Ben sat and cried.\" The picture shows a dog. Use the picture and the words to tell how Ben feels.",
+  "kid_answer": "",
+  "answer": "sad",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look at the picture, then read the words. Use both!",
+ "end": "Ben feels sad. The words told us!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a page from a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "sp",
+         "piece": "storypage",
+         "at": "full",
+         "lines": [
+          "Ben's dog was lost.",
+          "Ben sat and cried."
+         ],
+         "icon": "dog",
+         "bigpic": true
+        }
+       ]
+      },
+      "How does Ben feel? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How does Ben feel?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ben feels...",
+      "options": [
+       {
+        "id": "happy",
+        "t": "happy",
+        "hear": "happy"
+       },
+       {
+        "id": "sad",
+        "t": "sad",
+        "hear": "sad"
+       }
+      ],
+      "right": "sad",
+      "hint": "Read the words too.",
+      "reply": {
+       "happy": [
+        "Lots of kids look only at the picture. A cute dog looks happy!",
+        "But the words say the dog was lost, and Ben cried."
+       ],
+       "sad": "Yes! Let's see how we know."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The picture shows a dog.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "sp",
+         "part": "picture",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The words say: lost. Cried.",
+       "do": [
+        {
+         "op": "light",
+         "id": "sp",
+         "words": [
+          3,
+          6
+         ],
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sp"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "faces",
+       "at": "full",
+       "faces": [
+        "happy",
+        "sad",
+        "scared"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Lost and cried tell us Ben is sad.",
+       "do": [
+        {
+         "op": "color",
+         "id": "f",
+         "name": "sad",
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "sp2",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "We dug in the sand."
+       ],
+       "icon": "sun",
+       "bigpic": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Use the picture and the words. Where are they?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Where?",
+      "must": true,
+      "options": [
+       {
+        "id": "snow",
+        "t": "a snowy hill",
+        "hear": "a snowy hill"
+       },
+       {
+        "id": "beach",
+        "t": "a sunny beach",
+        "hear": "a sunny beach"
+       }
+      ],
+      "right": "beach",
+      "hint": "Look at the sun. Read sand.",
+      "not_yet": "Not quite yet. Look at the picture. Read the word sand.",
+      "then": [
+       {
+        "op": "mark",
+        "id": "sp2",
+        "part": "picture"
+       },
+       {
+        "op": "light",
+        "id": "sp2",
+        "words": [
+         4
+        ]
+       }
+      ],
+      "after": "A sunny beach! The picture and the words agree."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look at the picture, then read the words. Use both!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sp2"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "faces",
+       "at": "full",
+       "faces": [
+        "happy",
+        "sad",
+        "scared"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Ben's dog was lost. Ben cried. Tap how Ben feels."
+     ]
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the face",
+      "on": "f2",
+      "value": "sad",
+      "hint": "Lost and cried.",
+      "not_yet": "Not quite yet. Ben's dog was lost, and he cried.",
+      "after": [
+       {
+        "t": "Ben feels sad. The words told us!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the picture and the words together."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,375 @@
+{
+ "id": "rl-1-4-1",
+ "tag": "READING · FEELING WORDS",
+ "title": "Words that show feelings",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.1.4-1",
+  "name": "Find words and phrases that suggest feelings or appeal to the senses",
+  "slip": "Picks any describing word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Mia stomped off",
+  "problem": "Find a word that shows a feeling: \"Mia stomped off with her red bag, furious.\"",
+  "kid_answer": "",
+  "answer": "furious",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Ask: does this word tell how someone feels? Or what we see, hear, smell, taste, or touch?",
+ "end": "Furious! That word shows a feeling.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence from a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Mia stomped off with her red bag, furious.",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "Which word shows how Mia feels? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word shows a feeling?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A feeling word?",
+      "options": [
+       {
+        "id": "red",
+        "t": "red",
+        "hear": "red"
+       },
+       {
+        "id": "furious",
+        "t": "furious",
+        "hear": "furious"
+       }
+      ],
+      "right": "furious",
+      "hint": "Which word tells how Mia feels inside?",
+      "reply": {
+       "red": [
+        "Lots of kids pick any describing word.",
+        "Red tells what we see. It doesn't tell how Mia feels."
+       ],
+       "furious": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "faces",
+       "at": "full",
+       "faces": [
+        "happy",
+        "mad",
+        "sad"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Furious means very, very mad.",
+       "do": [
+        {
+         "op": "color",
+         "id": "f",
+         "name": "mad",
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      "It tells how Mia feels inside. That's a feeling word."
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Mia stomped off with her red bag, furious.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Red tells what we see. It's a describing word, but not a feeling.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t2",
+         "match": "red",
+         "style": "under"
+        }
+       ]
+      },
+      {
+       "t": "Furious tells the feeling.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t2",
+         "match": "furious.",
+         "style": "hl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "The warm bread smelled sweet.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Some words tell what we smell. Which word tells how the bread smelled?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How did it smell?",
+      "must": true,
+      "options": [
+       {
+        "id": "warm",
+        "t": "warm",
+        "hear": "warm"
+       },
+       {
+        "id": "sweet",
+        "t": "sweet",
+        "hear": "sweet"
+       }
+      ],
+      "right": "sweet",
+      "hint": "It comes right after smelled.",
+      "not_yet": "Not quite yet. Warm is how it feels to touch. How did it smell?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "sweet.",
+        "style": "hl"
+       }
+      ],
+      "after": "Sweet! A smell word."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask: does this word tell how someone feels? Or what we see, hear, smell, taste, or touch!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t3"
+      },
+      {
+       "op": "put",
+       "id": "t4",
+       "piece": "text",
+       "at": "full",
+       "text": "Mia stomped off with her red bag, furious.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Tap the word that shows how Mia feels."
+     ]
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the feeling",
+      "on": "t4",
+      "match": "furious.",
+      "hint": "Which word means very mad?",
+      "not_yet": "Not quite yet. Which word tells how Mia feels inside?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t4",
+        "match": "furious.",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Furious! That word shows a feeling.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look for words that show feelings."
+    }
+   ]
+  }
+ ]
+}

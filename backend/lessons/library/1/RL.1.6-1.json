@@ -1,0 +1,389 @@
+{
+ "id": "rl-1-6-1",
+ "tag": "READING · WHO IS TELLING?",
+ "title": "Who is telling this part?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.1.6-1",
+  "name": "Identify who is telling the story at various points",
+  "slip": "Thinks the author is always telling"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sam at the door",
+  "problem": "\"I ran to the door,\" said Sam. Who is telling this part? In a story with no I, who tells it?",
+  "kid_answer": "",
+  "answer": "Sam; a narrator",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look for I. If a character says I, that character is telling that part.",
+ "end": "Sam tells that part. With no I, a narrator tells it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "\"I ran to the door,\" said Sam.",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "Who is telling this part? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Who is telling this part?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who?",
+      "options": [
+       {
+        "id": "author",
+        "t": "the author",
+        "hear": "the author"
+       },
+       {
+        "id": "sam",
+        "t": "Sam",
+        "hear": "Sam"
+       }
+      ],
+      "right": "sam",
+      "hint": "Who said I?",
+      "reply": {
+       "author": [
+        "Lots of kids think the author always tells the story.",
+        "But here Sam says I. Sam is telling this part."
+       ],
+       "sam": "Yes! Let's see the clue."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Look for the word I.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "I",
+         "style": "circle"
+        }
+       ]
+      },
+      {
+       "t": "Who said it? Sam.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Sam.",
+         "style": "hl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bubbles",
+       "at": "full",
+       "lines": [
+        {
+         "who": "Sam",
+         "icon": "person",
+         "says": "I ran to the door!"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Sam is talking about himself. So Sam tells this part."
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "The dog barked. Sam ran to the door.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      "No I here. So a narrator is telling it, a voice outside the story."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "\"I like cake,\" said Ana.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Who is telling this part?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who?",
+      "must": true,
+      "options": [
+       {
+        "id": "ana",
+        "t": "Ana",
+        "hear": "Ana"
+       },
+       {
+        "id": "author",
+        "t": "the author",
+        "hear": "the author"
+       }
+      ],
+      "right": "ana",
+      "hint": "Who said I?",
+      "not_yet": "Not quite yet. Look for I. Who said it?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "I",
+        "style": "circle"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "Ana.",
+        "style": "hl"
+       }
+      ],
+      "after": "Ana! She said I."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look for I. If a character says I, that character is telling that part!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t3"
+      },
+      {
+       "op": "put",
+       "id": "t4",
+       "piece": "pointofview",
+       "at": "full",
+       "big": true,
+       "text": "The cat sat on the mat. It was sunny."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The cat sat on the mat. It was sunny. Who tells this part?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who tells it?",
+      "must": true,
+      "options": [
+       {
+        "id": "cat",
+        "t": "the cat",
+        "hear": "the cat"
+       },
+       {
+        "id": "narrator",
+        "t": "a narrator",
+        "hear": "a narrator"
+       }
+      ],
+      "right": "narrator",
+      "then": [
+       {
+        "op": "scan",
+        "id": "t4"
+       },
+       {
+        "op": "verdict",
+        "id": "t4"
+       }
+      ],
+      "hint": "Is there an I?",
+      "not_yet": "Not quite yet. There's no I. Who tells it then?",
+      "after": [
+       {
+        "t": "Sam tells that part. With no I, a narrator tells it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look for I to find who is telling."
+    }
+   ]
+  }
+ ]
+}

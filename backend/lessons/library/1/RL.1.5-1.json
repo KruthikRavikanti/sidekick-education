@@ -1,0 +1,372 @@
+{
+ "id": "rl-1-5-1",
+ "tag": "READING · STORY OR FACTS?",
+ "title": "Story book or fact book?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.1.5-1",
+  "name": "Explain differences between books that tell stories and books that give information",
+  "slip": "Thinks any book with pictures is a story"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The bee book",
+  "problem": "A book tells how bees make honey, with photos and labels. Is it a story or an information book?",
+  "kid_answer": "",
+  "answer": "an information book",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Stories have characters and a problem. Information books teach real facts.",
+ "end": "An information book! It teaches facts.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a page from a book about bees.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "page",
+         "at": "full",
+         "big": true,
+         "title": "All About Bees",
+         "heading": "Making honey",
+         "body": "Bees make honey from *nectar* in flowers.",
+         "caption": "A bee on a flower",
+         "icon": "bee",
+         "glossary": "nectar: sweet juice in flowers"
+        }
+       ]
+      },
+      "This book has pictures. Is it a story? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is this a story or an information book?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which kind?",
+      "options": [
+       {
+        "id": "story",
+        "t": "a story",
+        "hear": "a story"
+       },
+       {
+        "id": "info",
+        "t": "information",
+        "hear": "information"
+       }
+      ],
+      "right": "info",
+      "hint": "Does it teach facts, or tell about a character?",
+      "reply": {
+       "story": [
+        "Lots of kids think any book with pictures is a story.",
+        "But this one has headings, labels, and facts. It teaches."
+       ],
+       "info": "Yes! Let's see the clues."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "It has a heading.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "feature": "heading",
+         "style": "sun",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "A label under the picture, and a bold word.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "feature": "caption",
+         "style": "sun",
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "p",
+         "feature": "bold",
+         "style": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      "It teaches real facts about bees. That's an information book."
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "sp",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "Bear lost his hat.",
+        "He looked all day."
+       ],
+       "icon": "bear",
+       "bigpic": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "This one has a character, Bear, and a problem: a lost hat. That's a story."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sp"
+      },
+      {
+       "op": "put",
+       "id": "bn",
+       "piece": "bins",
+       "at": "full",
+       "big": true,
+       "bins": [
+        "Story",
+        "Information"
+       ],
+       "cards": [
+        "Bear's Hat",
+        "All About Frogs"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort the books. Story or information?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "bn",
+      "right": {
+       "Bear's Hat": 0,
+       "All About Frogs": 1
+      },
+      "hint": "All About books teach facts.",
+      "not_yet": "Not quite yet. Which one has a character with a problem?",
+      "after": "Bear's Hat is a story. All About Frogs teaches facts."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Stories have characters and a problem. Information books teach real facts!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "bn"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "page",
+       "at": "full",
+       "big": true,
+       "title": "All About Bees",
+       "heading": "Making honey",
+       "body": "Bees make honey from *nectar* in flowers.",
+       "caption": "A bee on a flower",
+       "icon": "bee",
+       "glossary": "nectar: sweet juice in flowers"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The bee book with photos and labels. Story or information?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which kind?",
+      "must": true,
+      "options": [
+       {
+        "id": "story",
+        "t": "a story",
+        "hear": "a story"
+       },
+       {
+        "id": "info",
+        "t": "information",
+        "hear": "information"
+       }
+      ],
+      "right": "info",
+      "then": [
+       {
+        "op": "color",
+        "id": "p2",
+        "feature": "heading",
+        "style": "sun"
+       },
+       {
+        "op": "color",
+        "id": "p2",
+        "feature": "caption",
+        "style": "sun"
+       }
+      ],
+      "hint": "Look for headings and labels.",
+      "not_yet": "Not quite yet. It has no character with a problem. It teaches facts.",
+      "after": [
+       {
+        "t": "An information book! It teaches facts.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask: does it tell a story or teach facts?"
+    }
+   ]
+  }
+ ]
+}
