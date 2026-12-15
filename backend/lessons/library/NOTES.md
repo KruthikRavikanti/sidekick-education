@@ -70,3 +70,4 @@
 - "gap" is a banned kid word even for geometry. Say "opening".
 - New piece solidstack: a tower of cubes, boxes, cylinders, cones and spheres. apart, names, outline (cubes only).
 - pie circles take sizes: [3, 1] for a circle cut into pieces that aren't equal. Better than a pie chart for "is it halves?".
+- New piece unitline: a thing with paper clips or cubes under it, laid even, with spaces, overlapping, mixed sizes, or short. ticks show unit edges; adjust adds units.

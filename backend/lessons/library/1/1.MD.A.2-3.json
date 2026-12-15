@@ -1,0 +1,81 @@
+{
+  "id": "1-md-a-2-3",
+  "tag": "MATH · SAME-SIZE UNITS",
+  "title": "Use one size of clip",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.MD.A.2-3", "name": "Use same-size units only", "slip": "Mixes long and short units in one measurement"},
+  "source": {"label": "A problem like yours", "title": "Measuring a desk", "problem": "Tom measures a desk with 3 big clips and 4 small clips and says \"7 clips long.\" Is that a fair measurement?", "kid_answer": "", "answer": "No, all the units must be the same size", "open": true},
+  "facts": [],
+  "trick": "Pick one size and stick with it.",
+  "end": "No! Every clip has to be the same size.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Tom measures a desk with 3 big clips and 4 small clips.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "u", "piece": "unitline", "at": "full", "name": "desk", "len": 10, "lay": "mixed", "big": 3}]},
+        "He says, 7 clips long. Is that fair? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think? Is 7 clips a fair measurement?"},
+      {"turn": {"type": "choose", "ask": "Is it fair?",
+        "options": [{"id": "yes", "t": "Yes, 7 clips", "hear": "Yes, it's 7 clips"}, {"id": "no", "t": "No", "hear": "No"}],
+        "right": "no",
+        "hint": "Are all the clips the same size?",
+        "reply": {
+          "yes": ["There are 7 clips, so lots of kids say yes.", "But a big clip is longer than a small clip. They don't count the same!"],
+          "no": "Right! Let's see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Look. Each big clip is as long as two small clips.", "do": [{"op": "mark", "id": "u", "part": "u0", "style": "glow", "when": 0.4}]},
+        "So 7 doesn't tell us much. 7 of what?",
+        {"t": "Let's use only small clips.", "do": [{"op": "mark", "id": "u", "part": "u0", "style": "off", "when": 0.05}, {"op": "lay", "id": "u", "how": "even", "when": 0.4}]},
+        {"t": "Count them. The desk is 10 small clips long.", "do": [{"op": "count", "id": "u", "show": true, "when": 0.4}]},
+        "One size of clip gives a fair measurement."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "u"}, {"op": "put", "id": "u2", "piece": "unitline", "at": "full", "name": "book", "len": 6, "unit": "cube", "lay": "mixed", "big": 1, "color": "lime"}]},
+      {"say": "Your turn! Someone measured this book with mixed cubes. Which measurement is fair?"},
+      {"turn": {"type": "choose", "ask": "Which is fair?", "must": true,
+        "options": [{"id": "mixed", "t": "5 mixed cubes", "hear": "5 mixed cubes"}, {"id": "same", "t": "6 same cubes", "hear": "6 cubes, all the same size"}],
+        "right": "same",
+        "hint": "Fair means every cube is the same size.",
+        "not_yet": "Not quite yet. One of those cubes is bigger than the rest.",
+        "then": [{"op": "lay", "id": "u2", "how": "even"}, {"op": "count", "id": "u2", "show": true}],
+        "after": "6 cubes, all the same size. That's fair!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Pick one size and stick with it!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "u2"}, {"op": "put", "id": "u3", "piece": "unitline", "at": "full", "name": "desk", "len": 10, "lay": "mixed", "big": 3}]},
+      {"say": ["Now back to the problem.", "3 big clips and 4 small clips. Tom says 7 clips. Is that fair?"]},
+      {"turn": {"type": "choose", "ask": "Is it fair?", "must": true,
+        "options": [{"id": "yes", "t": "Yes, 7 clips", "hear": "Yes, it's 7 clips"}, {"id": "no", "t": "No, mixed sizes", "hear": "No, the clips are different sizes"}],
+        "right": "no",
+        "hint": "Look at the sizes of the clips.",
+        "not_yet": "Not quite yet. Big and small clips don't count the same.",
+        "then": [{"op": "lay", "id": "u3", "how": "even"}, {"op": "count", "id": "u3", "show": true}],
+        "after": [{"t": "No! Every clip has to be the same size.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "With all small clips, the desk is 10 clips long."}
+    ]}
+  ]
+}

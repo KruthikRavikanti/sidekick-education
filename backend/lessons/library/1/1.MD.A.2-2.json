@@ -1,0 +1,77 @@
+{
+  "id": "1-md-a-2-2",
+  "tag": "MATH · COUNT THE UNITS",
+  "title": "Count the clips, not the lines",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.MD.A.2-2", "name": "Count the units to give a length", "slip": "Counts the lines or edges instead of the units"},
+  "source": {"label": "A problem like yours", "title": "How long is the book?", "problem": "A book is as long as 6 paper clips laid end to end. How long is the book?", "kid_answer": "", "answer": "6 paper clips", "open": true},
+  "facts": [],
+  "trick": "Touch each clip once and count it. Skip the lines.",
+  "end": "6 paper clips long!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a book with paper clips laid end to end.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "u", "piece": "unitline", "at": "full", "name": "book", "len": 6, "ticks": true, "color": "lime"}]},
+        "How long is the book? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "How long do you think the book is?"},
+      {"turn": {"type": "choose", "ask": "How long is it?",
+        "options": [{"id": "seven", "t": "7 clips", "hear": "7 clips"}, {"id": "six", "t": "6 clips", "hear": "6 clips"}],
+        "right": "six",
+        "hint": "Count the clips themselves.",
+        "reply": {
+          "seven": ["There are 7 lines, so lots of kids count the lines.", "But the lines are just edges. We count the clips."],
+          "six": "Yes! Let's count them together."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "The lines show where each clip starts and stops. There's one extra line at the very end.",
+        {"t": "We count the clips. One, two, three, four, five, six.", "do": [{"op": "count", "id": "u", "show": true, "when": 0.3}]},
+        "Seven lines, but six clips. The book is 6 clips long."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "u"}, {"op": "put", "id": "u2", "piece": "unitline", "at": "full", "name": "straw", "len": 9, "unit": "cube", "placed": 3, "color": "sun"}]},
+      {"say": "Your turn! Lay cubes end to end along the straw, right to the end."},
+      {"turn": {"type": "adjust", "ask": "Cubes to the end", "on": "u2", "right": 9,
+        "hint": "Stop when the last cube reaches the end of the straw.",
+        "not_yet": "Not quite yet. The cubes should reach the end of the straw, and not go past it.",
+        "then": [{"op": "count", "id": "u2", "show": true}],
+        "after": "The straw is 9 cubes long!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Touch each clip once and count it. Skip the lines!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "u2"}, {"op": "put", "id": "u3", "piece": "unitline", "at": "full", "name": "book", "len": 6, "ticks": true, "color": "lime"}]},
+      {"say": ["Now back to the problem.", "How long is the book?"]},
+      {"turn": {"type": "choose", "ask": "How long is it?", "must": true,
+        "options": [{"id": "six", "t": "6 clips", "hear": "6 paper clips"}, {"id": "seven", "t": "7 clips", "hear": "7 paper clips"}],
+        "right": "six",
+        "hint": "Count the clips, not the lines.",
+        "not_yet": "Not quite yet. That's the number of lines. Count the clips.",
+        "then": [{"op": "count", "id": "u3", "show": true}],
+        "after": [{"t": "6 paper clips long!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "The length is how many units fit, end to end."}
+    ]}
+  ]
+}

@@ -115,3 +115,11 @@ r = run('solidstack', { parts: ['cube', 'cube'] }, [{ op: 'outline' }]); ok('sol
 refuses('solidstack cone only on top', () => run('solidstack', { parts: ['cone', 'cube'] }));
 refuses('solidstack outline needs cubes', () => run('solidstack', { parts: ['cylinder', 'cone'] }, [{ op: 'outline' }]));
 r = run('pie', { pies: [{ parts: 2, shaded: 1, sizes: [3, 1] }, { parts: 2, shaded: 1 }] }); ok('pie uneven slices draw', (r.html.match(/<path /g) || []).length === 4); refuses('pie sizes count', () => run('pie', { pies: [{ parts: 2, sizes: [3] }] })); refuses('pie split uneven', () => run('pie', { pies: [{ parts: 2, sizes: [3, 1] }] }, [{ op: 'split', pie: 0, times: 2 }]));
+// unitline
+r = run('unitline', { name: 'pencil', len: 6 }); ok('unitline even six', P.unitline.units(r.s).length === 6 && P.unitline.value(r.s) === 6);
+r = run('unitline', { name: 'pencil', len: 6, lay: 'spaces' }); ok('unitline spaces fewer', P.unitline.units(r.s).length === 4);
+r = run('unitline', { name: 'pencil', len: 6, lay: 'overlap' }); ok('unitline overlap more', P.unitline.units(r.s).length === 8);
+r = run('unitline', { name: 'desk', len: 10, lay: 'mixed', big: 3 }); ok('unitline mixed 3 big 4 small', P.unitline.units(r.s).length === 7 && P.unitline.units(r.s).filter((q) => q[1] === 92).length === 3);
+r = run('unitline', { name: 'book', len: 6, ticks: true }, [{ op: 'count' }]); ok('unitline ticks one more than units', (r.html.match(/<line /g) || []).length - 2 === 7); has('unitline counts', r, '6');
+r = run('unitline', { name: 'book', len: 6, lay: 'spaces' }, [{ op: 'lay', how: 'even' }]); ok('unitline lay even fixes', P.unitline.units(r.s).length === 6);
+refuses('unitline len range', () => run('unitline', { len: 20 }));

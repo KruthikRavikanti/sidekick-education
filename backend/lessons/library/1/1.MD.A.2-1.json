@@ -1,0 +1,81 @@
+{
+  "id": "1-md-a-2-1",
+  "tag": "MATH · MEASURE WITH CLIPS",
+  "title": "Clips touch, end to end",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.MD.A.2-1", "name": "Lay units end to end with no gaps or overlaps", "slip": "Thinks spaces between the clips are fine"},
+  "source": {"label": "A problem like yours", "title": "Measuring a pencil", "problem": "Paper clips are laid along a pencil with spaces between them. Is this a good way to measure?", "kid_answer": "", "answer": "No, they must touch with no spaces", "open": true},
+  "facts": [],
+  "trick": "Clips hold hands: end to end, no spaces, no piling up.",
+  "end": "No! The clips have to touch, end to end.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Paper clips are laid along a pencil, with spaces between them.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "u", "piece": "unitline", "at": "full", "name": "pencil", "len": 6, "lay": "spaces"}]},
+        "Is this a good way to measure? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think? Is this a good way to measure?"},
+      {"turn": {"type": "choose", "ask": "A good way?",
+        "options": [{"id": "yes", "t": "Yes", "hear": "Yes"}, {"id": "no", "t": "No", "hear": "No"}],
+        "right": "no",
+        "hint": "Look at the spaces between the clips.",
+        "reply": {
+          "yes": ["Lots of kids think the spaces are fine.", "But the spaces are part of the pencil too, and nobody counts them!"],
+          "no": "Right! Let's see what the spaces do."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Count these clips. One, two, three, four.", "do": [{"op": "count", "id": "u", "show": true, "when": 0.3}]},
+        "But the spaces between them are part of the pencil too.",
+        {"t": "Push the clips together so they touch, end to end.", "do": [{"op": "count", "id": "u", "show": false, "when": 0.1}, {"op": "lay", "id": "u", "how": "even", "when": 0.5}]},
+        {"t": "Count again. One, two, three, four, five, six.", "do": [{"op": "count", "id": "u", "show": true, "when": 0.3}]},
+        "Six clips! The spaces were hiding two more clips."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "u"}, {"op": "put", "id": "u2", "piece": "unitline", "at": "full", "name": "crayon", "len": 4, "lay": "overlap", "color": "sun"}]},
+      {"say": "Your turn! These clips pile on top of each other. Is that okay?"},
+      {"turn": {"type": "choose", "ask": "Is that okay?", "must": true,
+        "options": [{"id": "yes", "t": "Yes", "hear": "Yes"}, {"id": "no", "t": "No", "hear": "No"}],
+        "right": "no",
+        "hint": "When clips pile up, part of the crayon gets counted twice.",
+        "not_yet": "Not quite yet. Piled-up clips count some of the crayon twice.",
+        "then": [{"op": "lay", "id": "u2", "how": "even"}, {"op": "count", "id": "u2", "show": true}],
+        "after": "No! Laid end to end, the crayon is 4 clips long."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Clips hold hands: end to end, no spaces, no piling up!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "u2"}, {"op": "put", "id": "u3", "piece": "unitline", "at": "full", "name": "pencil", "len": 6, "lay": "spaces"}]},
+      {"say": ["Now back to the problem.", "Clips with spaces between them. Is this a good way to measure?"]},
+      {"turn": {"type": "choose", "ask": "A good way?", "must": true,
+        "options": [{"id": "yes", "t": "Yes, 4 clips", "hear": "Yes, it's 4 clips"}, {"id": "no", "t": "No, they must touch", "hear": "No, the clips must touch"}],
+        "right": "no",
+        "hint": "Do the clips touch?",
+        "not_yet": "Not quite yet. The spaces don't get counted. What do the clips need to do?",
+        "then": [{"op": "lay", "id": "u3", "how": "even"}, {"op": "count", "id": "u3", "show": true}],
+        "after": [{"t": "No! The clips have to touch, end to end.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "End to end, the pencil is 6 clips long."}
+    ]}
+  ]
+}

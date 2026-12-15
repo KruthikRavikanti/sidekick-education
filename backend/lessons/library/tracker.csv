@@ -134,9 +134,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 133,1.G.A.3-3,1,Math,Geometry,Halves and fourths,Know more equal shares means smaller shares,done,1/1.G.A.3-3.json,pass,pass,2026-12-15 00:10,half vs fourth: pies then lined-up bars
 134,1.MD.A.1-1,1,Math,Measurement & Data,Order and compare lengths,Order three objects by length,done,1/1.MD.A.1-1.json,pass,pass,2026-12-15 00:11,misaligned tips; align ends; order turns
 135,1.MD.A.1-2,1,Math,Measurement & Data,Order and compare lengths,Compare two lengths using a third object,done,1/1.MD.A.1-2.json,pass,pass,2026-12-15 00:11,string carries the length
-136,1.MD.A.2-1,1,Math,Measurement & Data,Measure with same-size units,Lay units end to end with no gaps or overlaps,todo,1/1.MD.A.2-1.json,,,,
-137,1.MD.A.2-2,1,Math,Measurement & Data,Measure with same-size units,Count the units to give a length,todo,1/1.MD.A.2-2.json,,,,
-138,1.MD.A.2-3,1,Math,Measurement & Data,Measure with same-size units,Use same-size units only,todo,1/1.MD.A.2-3.json,,,,
+136,1.MD.A.2-1,1,Math,Measurement & Data,Measure with same-size units,Lay units end to end with no gaps or overlaps,done,1/1.MD.A.2-1.json,pass,pass,2026-12-15 00:14,new unitline piece: spaces and overlap
+137,1.MD.A.2-2,1,Math,Measurement & Data,Measure with same-size units,Count the units to give a length,done,1/1.MD.A.2-2.json,pass,pass,2026-12-15 00:14,count clips not lines; adjust cubes to end
+138,1.MD.A.2-3,1,Math,Measurement & Data,Measure with same-size units,Use same-size units only,done,1/1.MD.A.2-3.json,pass,pass,2026-12-15 00:14,mixed big and small clips
 139,1.MD.B.3-1,1,Math,Measurement & Data,Tell time to the hour and half hour,Read the hour on an analog clock,todo,1/1.MD.B.3-1.json,,,,
 140,1.MD.B.3-2,1,Math,Measurement & Data,Tell time to the hour and half hour,Read half past the hour,todo,1/1.MD.B.3-2.json,,,,
 141,1.MD.B.3-3,1,Math,Measurement & Data,Tell time to the hour and half hour,Match analog and digital times,todo,1/1.MD.B.3-3.json,,,,
