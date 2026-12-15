@@ -1,0 +1,77 @@
+{
+  "id": "k-nbt-a-1-1",
+  "tag": "MATH · TEEN NUMBERS",
+  "title": "The 1 in 14 is a ten",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.NBT.A.1-1", "name": "Show a teen number as a full ten frame plus extra ones", "slip": "Sees 14 as 1 and 4, not 10 and 4"},
+  "source": {"label": "A problem like yours", "title": "Ten and more", "problem": "14 is 10 and how many more?", "kid_answer": "", "answer": "4", "open": true},
+  "facts": ["10 + 4 = 14", "10 + 7 = 17", "1 + 4 = 5"],
+  "trick": "The 1 in a teen number means one full ten.",
+  "end": "Four! Fourteen is ten and four more.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is the number fourteen.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "full", "lines": ["14"]}]},
+        "Fourteen is ten and how many more? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "w", "part": "l0.t0", "style": "glow"}]},
+      {"say": "Look at the 1 in fourteen. What do you think it stands for?"},
+      {"turn": {"type": "choose", "ask": "The 1 in 14 means...",
+        "options": [{"id": "one", "t": "1 dot", "hear": "one dot"}, {"id": "ten", "t": "10 dots", "hear": "ten dots"}],
+        "right": "ten",
+        "hint": "Fourteen is a lot more than five.",
+        "reply": {
+          "one": ["Lots of kids think the 1 means one thing.", "But 1 and 4 would only make five. Let's see what fourteen really looks like."],
+          "ten": "Let's see it with dots."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "mark", "id": "w", "part": "l0.t0", "style": "off"}, {"op": "putaway", "id": "w"}, {"op": "put", "id": "c", "piece": "counters", "at": "full", "groups": [{"n": 10, "label": "ten", "color": "orange"}, {"n": 4, "label": "more", "color": "sun"}], "layout": "tenframe"}]},
+      {"say": [
+        {"t": "Here is fourteen in ten frames.", "do": [{"op": "mark", "id": "c", "part": "g0", "style": "glow", "when": 0.6}]},
+        "The first frame is full. That's ten dots, one whole ten.",
+        {"t": "Then four more dots.", "do": [{"op": "mark", "id": "c", "part": "g0", "style": "off", "when": 0.05}, {"op": "mark", "id": "c", "part": "g1", "style": "glow", "when": 0.4}]},
+        "Ten and four more make fourteen.",
+        "The 1 in fourteen is the full ten. The 4 is the extra dots."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "c", "part": "g1", "style": "off"}, {"op": "putaway", "id": "c"}, {"op": "put", "id": "c2", "piece": "counters", "at": "right", "groups": [{"n": 10, "label": "ten", "color": "orange"}, {"n": 7, "label": "more", "color": "sun"}], "layout": "tenframe"}, {"op": "put", "id": "w2", "piece": "write", "at": "left", "lines": ["17 = 10 + [a]"]}]},
+      {"say": "Your turn! Here is seventeen. It's ten and how many more?"},
+      {"turn": {"type": "number", "ask": "17 is 10 and how many more?", "right": 7, "proof": "17 - 10 = 7", "tiles": [1, 7, 10], "slip": 1, "into": {"id": "w2", "slot": "a"},
+        "hint": "Skip the full frame. Count the extra dots.",
+        "not_yet": "Not quite yet. The 1 is the full ten. How many dots are in the other frame?",
+        "after": "Seven! Seventeen is ten and seven more."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "The 1 in a teen number means one full ten!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c2"}, {"op": "putaway", "id": "w2"}, {"op": "put", "id": "c3", "piece": "counters", "at": "right", "groups": [{"n": 10, "label": "ten", "color": "orange"}, {"n": 4, "label": "more", "color": "sun"}], "layout": "tenframe"}, {"op": "put", "id": "w3", "piece": "write", "at": "left", "lines": ["14 = 10 + [a]"]}]},
+      {"say": ["Now back to the problem.", "Fourteen is ten and how many more?"]},
+      {"turn": {"type": "number", "ask": "14 is 10 and how many more?", "right": 4, "proof": "14 - 10 = 4", "tiles": [1, 4, 10], "slip": 1, "into": {"id": "w3", "slot": "a"},
+        "hint": "The full frame is the ten. How many extra dots?",
+        "not_yet": "Not quite yet. Count the dots in the second frame.",
+        "after": [{"t": "Four! Fourteen is ten and four more.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Every teen number starts with one full ten."}
+    ]}
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "k-nbt-a-1-3",
+  "tag": "MATH · TEEN NUMBERS",
+  "title": "Start at ten, count on",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.NBT.A.1-3", "name": "Build a teen number from a ten and ones", "slip": "Counts every dot by ones without seeing the ten"},
+  "source": {"label": "A problem like yours", "title": "What number?", "problem": "A full ten frame and 5 more dots. What number is that?", "kid_answer": "", "answer": "15", "open": true},
+  "facts": ["10 + 1 = 11", "10 + 2 = 12", "10 + 3 = 13", "10 + 4 = 14", "10 + 5 = 15", "10 + 9 = 19", "10 + 6 = 16"],
+  "trick": "A full frame is always ten. Start at ten and count on.",
+  "end": "Fifteen! Ten and five more.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a full ten frame and five more dots.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "counters", "at": "full", "groups": [{"n": 10, "color": "orange"}, {"n": 5, "color": "sun"}], "layout": "tenframe", "count": false}]},
+        "What number is that? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Do you need to count every dot in the full frame?"},
+      {"turn": {"type": "choose", "ask": "Count the full frame?",
+        "options": [{"id": "count", "t": "count every dot", "hear": "count every dot"}, {"id": "ten", "t": "it's ten", "hear": "no, a full frame is ten"}],
+        "right": "ten",
+        "hint": "How many boxes does a ten frame have?",
+        "reply": {
+          "count": ["Counting every dot works, and lots of kids do it.", "But there's a faster way. Watch."],
+          "ten": "Yes! Let's use that."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "A ten frame has ten boxes. When it's full, it's ten.", "do": [{"op": "mark", "id": "c", "part": "g0", "style": "glow", "when": 0.5}]},
+        "So start at ten.",
+        {"t": "Then count on the extra dots. Eleven, twelve, thirteen, fourteen, fifteen.", "do": [{"op": "mark", "id": "c", "part": "g0", "style": "off", "when": 0.05}, {"op": "mark", "id": "c", "part": "g1", "style": "glow", "when": 0.3}]},
+        "Ten and five more is fifteen."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "c", "part": "g1", "style": "off"}, {"op": "putaway", "id": "c"}, {"op": "put", "id": "b", "piece": "blocks", "at": "full", "tens": 1, "ones": 9, "chips": false}]},
+      {"say": "Your turn! Here is one ten rod and nine ones. Start at ten and count on. What number is it?"},
+      {"turn": {"type": "number", "ask": "1 ten and 9 ones is...", "right": 19, "proof": "10 + 9 = 19", "tiles": [18, 19, 20],
+        "hint": "The rod is ten. Count on nine more from ten.",
+        "not_yet": "Not quite yet. Start at ten, then count on one for each little block.",
+        "after": "Nineteen! Ten and nine more."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "A full frame is always ten. Start at ten and count on!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "c2", "piece": "counters", "at": "full", "groups": [{"n": 10, "color": "orange"}, {"n": 5, "color": "sun"}], "layout": "tenframe", "count": false}]},
+      {"say": ["Now back to the problem.", "A full ten frame and five more dots. What number is that?"]},
+      {"turn": {"type": "number", "ask": "10 and 5 more is...", "right": 15, "proof": "10 + 5 = 15", "tiles": [14, 15, 16],
+        "hint": "Start at ten. Count on five.",
+        "not_yet": "Not quite yet. Say ten, then count on: eleven, twelve, thirteen, fourteen...",
+        "after": [{"t": "Fifteen! Ten and five more.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Ten and six more is sixteen. You can build any teen number."}
+    ]}
+  ]
+}

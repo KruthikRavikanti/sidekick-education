@@ -39,9 +39,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 38,K.MD.B.3-1,K,Math,Measurement & Data,Sort objects into categories and count them,Sort objects into given categories,done,K/K.MD.B.3-1.json,pass,pass,2026-12-14 22:27,food and toys bins; orange car keeps the rule; sort turn animals and food
 39,K.MD.B.3-2,K,Math,Measurement & Data,Sort objects into categories and count them,Count how many are in each category,done,K/K.MD.B.3-2.json,pass,pass,2026-12-14 22:28,"count one box; countboards circles dimmed, squares counted"
 40,K.MD.B.3-3,K,Math,Measurement & Data,Sort objects into categories and count them,Order categories by count (most to fewest),done,K/K.MD.B.3-3.json,pass,pass,2026-12-14 22:28,big cats vs more dogs; towers; order turn whales ants bees
-41,K.NBT.A.1-1,K,Math,Number & Operations in Base Ten,Teen numbers are ten and some ones,Show a teen number as a full ten frame plus extra ones,todo,K/K.NBT.A.1-1.json,,,,
-42,K.NBT.A.1-2,K,Math,Number & Operations in Base Ten,Teen numbers are ten and some ones,Write a teen number as 10 + ones (16 = 10 + 6),todo,K/K.NBT.A.1-2.json,,,,
-43,K.NBT.A.1-3,K,Math,Number & Operations in Base Ten,Teen numbers are ten and some ones,Build a teen number from a ten and ones,todo,K/K.NBT.A.1-3.json,,,,
+41,K.NBT.A.1-1,K,Math,Number & Operations in Base Ten,Teen numbers are ten and some ones,Show a teen number as a full ten frame plus extra ones,done,K/K.NBT.A.1-1.json,pass,pass,2026-12-14 22:30,the 1 in 14 is a full ten; tenframes; fill 17 = 10 + 7
+42,K.NBT.A.1-2,K,Math,Number & Operations in Base Ten,Teen numbers are ten and some ones,Write a teen number as 10 + ones (16 = 10 + 6),done,K/K.NBT.A.1-2.json,pass,pass,2026-12-14 22:30,1 + 6 is only 7; 16 = 10 + 6; fill 13
+43,K.NBT.A.1-3,K,Math,Number & Operations in Base Ten,Teen numbers are ten and some ones,Build a teen number from a ten and ones,done,K/K.NBT.A.1-3.json,pass,pass,2026-12-14 22:31,"full frame is ten, count on; blocks 19"
 44,K.OA.A.1-1,K,Math,Operations & Algebraic Thinking,Show adding and subtracting with objects and drawings,Act out putting together and taking apart with objects or fingers,todo,K/K.OA.A.1-1.json,,,,
 45,K.OA.A.1-2,K,Math,Operations & Algebraic Thinking,Show adding and subtracting with objects and drawings,Show addition and subtraction with drawings,todo,K/K.OA.A.1-2.json,,,,
 46,K.OA.A.1-3,K,Math,Operations & Algebraic Thinking,Show adding and subtracting with objects and drawings,Connect an action to a simple expression like 3 + 2,todo,K/K.OA.A.1-3.json,,,,
