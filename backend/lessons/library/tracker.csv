@@ -768,21 +768,21 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 767,RL.5.10-1,5,Reading/ELA,Reading: Literature,Read grades 4-5 literature independently,Read literature at the high end of grades 4-5 band independently,done,5/RL.5.10-1.json,pass,pass,2026-12-15 11:38,"r39: evidence to points, blending sources, exact quotes, a chapter, theme vs topic, summaries without opinions; checked frame by frame"
 768,RL.5.2-1,5,Reading/ELA,Reading: Literature,Theme and summary,Determine a theme from how characters respond to challenges or how a speaker reflects,done,5/RL.5.2-1.json,pass,pass,2026-12-15 11:36,"r39: evidence to points, blending sources, exact quotes, a chapter, theme vs topic, summaries without opinions; checked frame by frame"
 769,RL.5.2-2,5,Reading/ELA,Reading: Literature,Theme and summary,Summarize the text,done,5/RL.5.2-2.json,pass,pass,2026-12-15 11:36,"r39: evidence to points, blending sources, exact quotes, a chapter, theme vs topic, summaries without opinions; checked frame by frame"
-770,RL.5.3-1,5,Reading/ELA,Reading: Literature,"Compare characters, settings, events","Compare and contrast two or more characters, settings, or events using specific details",todo,5/RL.5.3-1.json,,,,
-771,RL.5.4-1,5,Reading/ELA,Reading: Literature,Figurative language in literature,"Determine meanings of words and phrases, including metaphors and similes",todo,5/RL.5.4-1.json,,,,
-772,RL.5.5-1,5,Reading/ELA,Reading: Literature,How parts fit together,"Explain how chapters, scenes, or stanzas fit together to provide structure",todo,5/RL.5.5-1.json,,,,
-773,RL.5.6-1,5,Reading/ELA,Reading: Literature,Narrator's point of view affects description,Describe how a narrator's or speaker's point of view influences how events are described,todo,5/RL.5.6-1.json,,,,
-774,RL.5.7-1,5,Reading/ELA,Reading: Literature,Visual and multimedia elements,"Analyze how visual and multimedia elements add to meaning, tone, or beauty",todo,5/RL.5.7-1.json,,,,
-775,RL.5.9-1,5,Reading/ELA,Reading: Literature,Compare stories in the same genre,Compare how stories in the same genre approach similar themes and topics,todo,5/RL.5.9-1.json,,,,
-776,W.5.1-1,5,Reading/ELA,Writing,Opinion pieces,"Introduce the topic, state an opinion, create a logical structure",todo,5/W.5.1-1.json,,,,
-777,W.5.1-2,5,Reading/ELA,Writing,Opinion pieces,Provide logically ordered reasons supported by facts,todo,5/W.5.1-2.json,,,,
-778,W.5.1-3,5,Reading/ELA,Writing,Opinion pieces,"Link with words, phrases, clauses (consequently, specifically)",todo,5/W.5.1-3.json,,,,
-779,W.5.1-4,5,Reading/ELA,Writing,Opinion pieces,Provide a related conclusion,todo,5/W.5.1-4.json,,,,
-780,W.5.2-1,5,Reading/ELA,Writing,Informative writing,Introduce a topic with a clear focus and group information logically,todo,5/W.5.2-1.json,,,,
-781,W.5.2-2,5,Reading/ELA,Writing,Informative writing,"Develop with facts, definitions, details, quotations, examples",todo,5/W.5.2-2.json,,,,
-782,W.5.2-3,5,Reading/ELA,Writing,Informative writing,"Link ideas within and across categories (in contrast, especially)",todo,5/W.5.2-3.json,,,,
-783,W.5.2-4,5,Reading/ELA,Writing,Informative writing,Use precise language and domain vocabulary,todo,5/W.5.2-4.json,,,,
-784,W.5.2-5,5,Reading/ELA,Writing,Informative writing,Provide a conclusion,todo,5/W.5.2-5.json,,,,
+770,RL.5.3-1,5,Reading/ELA,Reading: Literature,"Compare characters, settings, events","Compare and contrast two or more characters, settings, or events using specific details",done,5/RL.5.3-1.json,pass,pass,2026-12-15 11:40,"compare two characters in a venn, then both/only sentence"
+771,RL.5.4-1,5,Reading/ELA,Reading: Literature,Figurative language in literature,"Determine meanings of words and phrases, including metaphors and similes",done,5/RL.5.4-1.json,pass,pass,2026-12-15 11:40,figure piece: says vs means for simile and metaphor
+772,RL.5.5-1,5,Reading/ELA,Reading: Literature,How parts fit together,"Explain how chapters, scenes, or stanzas fit together to provide structure",done,5/RL.5.5-1.json,pass,pass,2026-12-15 11:42,"poem stanzas: problem, change, payoff"
+773,RL.5.6-1,5,Reading/ELA,Reading: Literature,Narrator's point of view affects description,Describe how a narrator's or speaker's point of view influences how events are described,done,5/RL.5.6-1.json,pass,pass,2026-12-15 11:41,"pointofview scan, then retell from the friend's side"
+774,RL.5.7-1,5,Reading/ELA,Reading: Literature,Visual and multimedia elements,"Analyze how visual and multimedia elements add to meaning, tone, or beauty",done,5/RL.5.7-1.json,pass,pass,2026-12-15 11:42,panels: mood shift and what the umbrella adds
+775,RL.5.9-1,5,Reading/ELA,Reading: Literature,Compare stories in the same genre,Compare how stories in the same genre approach similar themes and topics,done,5/RL.5.9-1.json,pass,pass,2026-12-15 11:43,"two mysteries, trust from the start vs learned"
+776,W.5.1-1,5,Reading/ELA,Writing,Opinion pieces,"Introduce the topic, state an opinion, create a logical structure",done,5/W.5.1-1.json,pass,pass,2026-12-15 11:50,"essay plan: hook, side, three ordered points"
+777,W.5.1-2,5,Reading/ELA,Writing,Opinion pieces,Provide logically ordered reasons supported by facts,done,5/W.5.1-2.json,pass,pass,2026-12-15 11:47,argument boxes: a checkable fact under each reason
+778,W.5.1-3,5,Reading/ELA,Writing,Opinion pieces,"Link with words, phrases, clauses (consequently, specifically)",done,5/W.5.1-3.json,pass,pass,2026-12-15 11:47,"transitions: consequently, specifically, however"
+779,W.5.1-4,5,Reading/ELA,Writing,Opinion pieces,Provide a related conclusion,done,5/W.5.1-4.json,pass,pass,2026-12-15 11:48,"revise piece: same side, new words, then a call to act"
+780,W.5.2-1,5,Reading/ELA,Writing,Informative writing,Introduce a topic with a clear focus and group information logically,done,5/W.5.2-1.json,pass,pass,2026-12-15 11:48,bins: two groups plus leave out for an off-focus fact
+781,W.5.2-2,5,Reading/ELA,Writing,Informative writing,"Develop with facts, definitions, details, quotations, examples",done,5/W.5.2-2.json,pass,pass,2026-12-15 11:48,"quote with its source, then fact, quote, example"
+782,W.5.2-3,5,Reading/ELA,Writing,Informative writing,"Link ideas within and across categories (in contrast, especially)",done,5/W.5.2-3.json,pass,pass,2026-12-15 11:49,"in contrast vs especially, frogs and toads"
+783,W.5.2-4,5,Reading/ELA,Writing,Informative writing,Use precise language and domain vocabulary,done,5/W.5.2-4.json,pass,pass,2026-12-15 11:51,"swapword stuff to carbon dioxide, photosynthesis, chlorophyll"
+784,W.5.2-5,5,Reading/ELA,Writing,Informative writing,Provide a conclusion,done,5/W.5.2-5.json,pass,pass,2026-12-15 11:51,outline: ending pulls three points together
 785,W.5.3-1,5,Reading/ELA,Writing,Narratives,Orient the reader and organize events naturally,todo,5/W.5.3-1.json,,,,
 786,W.5.3-2,5,Reading/ELA,Writing,Narratives,"Use dialogue, description, and pacing",todo,5/W.5.3-2.json,,,,
 787,W.5.3-3,5,Reading/ELA,Writing,Narratives,Use transitions to manage sequence,todo,5/W.5.3-3.json,,,,

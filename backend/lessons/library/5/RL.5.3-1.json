@@ -1,0 +1,375 @@
+{
+ "id": "rl-5-3-1",
+ "tag": "READING · COMPARE CHARACTERS",
+ "title": "Both..., but only one...",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.5.3-1",
+  "name": "Compare and contrast two or more characters, settings, or events using specific details",
+  "slip": "Describes each separately"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The storm",
+  "problem": "Compare how two characters react to the same event. Use details. Both characters ___, but only one ___.",
+  "kid_answer": "",
+  "answer": "Likenesses and differences with details; both were in the dark, but only Ana made it fun",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't describe each character on its own. Put them side by side: what do they share, and where do they split? Use details from the story.",
+ "end": "Both..., but only one...!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "The power went out during the storm. Ana grabbed a flashlight and laughed, \"A camping night!\" Her brother Sam hid under a blanket and would not come out.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Same storm, two kids. Let's compare them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you describe Ana, then Sam, or put them side by side?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Compare by",
+      "options": [
+       {
+        "id": "side",
+        "t": "side by side",
+        "hear": "side by side"
+       },
+       {
+        "id": "each",
+        "t": "one, then the other",
+        "hear": "one, then the other"
+       }
+      ],
+      "right": "side",
+      "hint": "Comparing means looking at both at once.",
+      "reply": {
+       "each": [
+        "Lots of kids describe each one alone.",
+        "That's two descriptions, not a comparison. Put them side by side."
+       ],
+       "side": "Yes! Let's line them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sort the details.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "v",
+         "piece": "venn",
+         "at": "full",
+         "left": "Ana",
+         "right": "Sam",
+         "cards": [
+          "lost power",
+          "grabbed a light",
+          "hid"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Both lost power in the storm.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "v",
+         "card": "lost power",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Only Ana grabbed a light and laughed.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "v",
+         "card": "grabbed a light",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Only Sam hid under a blanket.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "v",
+         "card": "hid",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Both lost power, but only Ana made it fun.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "v"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Both lost power,",
+          "but only Ana made it fun."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Both were in the dark,",
+        "but only Sam [a]."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Both were in the dark, but only Sam did what?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Only Sam ___",
+      "tiles": [
+       "hid",
+       "laughed"
+      ],
+      "right": "hid",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Look at what Sam did.",
+      "not_yet": "Not quite yet. Ana laughed. Only Sam hid under a blanket.",
+      "after": "Hid! That's a real difference."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't describe each character on its own. Put them side by side: what do they share, and where do they split? Use details from the story!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. Ana is brave. Sam is scared.",
+        "B. Both lost power, but only",
+        "Ana made it fun."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one compares the characters?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better comparison",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one puts them side by side?",
+      "not_yet": "Not quite yet. A describes each one alone. B shows what they share and how they differ.",
+      "then": [],
+      "after": [
+       {
+        "t": "Both..., but only one...!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Both..., but only one..."
+    }
+   ]
+  }
+ ]
+}

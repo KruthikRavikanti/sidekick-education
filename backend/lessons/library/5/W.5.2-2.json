@@ -1,0 +1,388 @@
+{
+ "id": "w-5-2-2",
+ "tag": "WRITING · BUILD IT UP",
+ "title": "Fact, quote, example",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.2-2",
+  "name": "Develop with facts, definitions, details, quotations, examples",
+  "slip": "Thin"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sea otters",
+  "problem": "Develop a paragraph with facts, a quotation, and an example. Did you say where the quotation came from?",
+  "kid_answer": "",
+  "answer": "Fact: sea otters have the thickest fur of any animal. Quote: our science book says, \"Sea otters keep kelp forests healthy.\" Example: they eat sea urchins that chew kelp. Yes, name the source.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Build a paragraph with different kinds of support. When you quote, use the exact words and say who said them.",
+ "end": "Who said it?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a quote.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "\"Sea otters keep kelp",
+          "forests healthy.\""
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a quote. Something is missing. Let's find it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this quote say where it came from?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Has a source?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who said these words?",
+      "reply": {
+       "yes": [
+        "Lots of kids drop in a quote with no source.",
+        "We can't tell who said it. A quote needs its source."
+       ],
+       "no": "Right! Let's add a source and more support."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Name the source: our science book says.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Our science book says,",
+          "\"Sea otters keep kelp",
+          "forests healthy.\""
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Now add more kinds of support.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w1"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "evidencetypes",
+         "at": "full",
+         "kinds": [
+          "fact",
+          "quote",
+          "example"
+         ],
+         "cards": [
+          "thickest fur of any animal",
+          "science book quote",
+          "they eat sea urchins"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "A fact: otters have the thickest fur of any animal.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "thickest fur of any animal",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The quote, with its source.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "science book quote",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "An example: otters eat sea urchins that chew kelp.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "they eat sea urchins",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. \"Otters use rocks as tools.\"",
+        "B. Our science book says,",
+        "\"Otters use rocks as tools.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which quote says where it came from?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Has a source",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one tells who said it?",
+      "not_yet": "Not quite yet. A has no source. B tells us the science book said it.",
+      "then": [],
+      "after": "B! It names the source."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Build a paragraph with different kinds of support. When you quote, use the exact words and say who said them!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Our science book says,",
+        "\"Otters wrap themselves",
+        "in kelp to sleep.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does this quote name its source?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Names the source?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look before the quote marks.",
+      "not_yet": "Not quite yet. It says our science book. That's the source.",
+      "then": [],
+      "after": [
+       {
+        "t": "Who said it?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Who said it?"
+    }
+   ]
+  }
+ ]
+}

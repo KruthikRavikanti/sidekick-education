@@ -1,0 +1,351 @@
+{
+ "id": "w-5-2-1",
+ "tag": "WRITING · STAY ON FOCUS",
+ "title": "One focus, grouped facts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.2-1",
+  "name": "Introduce a topic with a clear focus and group information logically",
+  "slip": "Unfocused"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How volcanoes erupt",
+  "problem": "Write an introduction with a clear focus and group your information logically. Does every paragraph fit the focus?",
+  "kid_answer": "",
+  "answer": "Focus: how volcanoes erupt. Group 1: under the ground (magma rises, pressure builds). Group 2: the eruption (lava, ash). The uncle's trip doesn't fit.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Name your focus in the opener. Then group facts that go together. If a fact doesn't fit the focus, leave it out.",
+ "end": "Fits the focus?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the focus.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Focus: how volcanoes erupt"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A report needs a focus. Let's sort the facts to fit it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does my uncle's trip to Hawaii fit a report on how volcanoes erupt?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it explain how they erupt?",
+      "reply": {
+       "yes": [
+        "Lots of kids add every fact they know.",
+        "A fun trip doesn't explain how volcanoes erupt. Leave it out."
+       ],
+       "no": "Right! Let's sort the rest."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "Under the ground",
+        "The eruption",
+        "Leave out"
+       ],
+       "cards": [
+        "magma rises",
+        "pressure builds",
+        "lava pours out",
+        "ash shoots up",
+        "my uncle's trip"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Magma is melted rock that rises underground.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "magma rises",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Gas collects, and pressure builds.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "pressure builds",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then lava pours out.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "lava pours out",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The trip doesn't fit the focus, so it's left out.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "my uncle's trip",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Where does ash shoots up go?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort it",
+      "on": "b",
+      "right": {
+       "ash shoots up": 1
+      },
+      "hint": "Does it happen underground, or during the eruption?",
+      "not_yet": "Not quite yet. Ash shoots out during the eruption.",
+      "after": "Ash goes with the eruption!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Name your focus in the opener. Then group facts that go together. If a fact doesn't fit the focus, leave it out!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Volcano is a fun",
+        "word to say."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does this fit a report on how volcanoes erupt?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits the focus?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it explain how volcanoes erupt?",
+      "not_yet": "Not quite yet. It's fun, but it doesn't explain how volcanoes erupt. Leave it out.",
+      "then": [],
+      "after": [
+       {
+        "t": "Fits the focus?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Fits the focus?"
+    }
+   ]
+  }
+ ]
+}

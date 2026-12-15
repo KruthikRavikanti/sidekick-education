@@ -1,0 +1,416 @@
+{
+ "id": "rl-5-7-1",
+ "tag": "READING · PICTURES TELL TOO",
+ "title": "What do the pictures add?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.5.7-1",
+  "name": "Analyze how visual and multimedia elements add to meaning, tone, or beauty",
+  "slip": "Describes visuals without analysis"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A comic strip",
+  "problem": "How do the images in this graphic novel add to the meaning or tone? What mood does the picture create?",
+  "kid_answer": "",
+  "answer": "The pictures shift the mood from cheerful to gloomy and show Mia's kindness",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't just say what's in a picture. Ask what it adds: a mood, a feeling, or something the words leave out.",
+ "end": "What does it add?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short comic.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "panels",
+         "at": "full",
+         "panels": [
+          {
+           "icons": [
+            "sun",
+            "tree"
+           ],
+           "t": "Morning in the park."
+          },
+          {
+           "icons": [
+            "cloud",
+            "rain"
+           ],
+           "t": "Then the storm came."
+          },
+          {
+           "icons": [
+            "person",
+            "umbrella",
+            "person"
+           ],
+           "t": "Mia shared her umbrella."
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "What do the pictures add to the words? Let's look."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do the pictures just repeat the words?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just repeat?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How does the sunny panel feel?",
+      "reply": {
+       "yes": [
+        "Lots of kids just list what's in a picture.",
+        "The pictures add a feeling, or mood, that the words don't say."
+       ],
+       "no": "Right! Let's see what they add."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The sun makes the first panel feel cheerful.",
+       "do": [
+        {
+         "op": "color",
+         "id": "s",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Dark clouds and rain make it gloomy. The mood shifts.",
+       "do": [
+        {
+         "op": "color",
+         "id": "s",
+         "i": 0,
+         "style": "none",
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "s",
+         "i": 1,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Two people under one umbrella show kindness.",
+       "do": [
+        {
+         "op": "color",
+         "id": "s",
+         "i": 1,
+         "style": "none",
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "s",
+         "i": 2,
+         "when": 0.6
+        }
+       ]
+      },
+      "The pictures add mood and meaning beyond the words."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "panels",
+       "at": "full",
+       "panels": [
+        {
+         "icons": [
+          "sun",
+          "tree"
+         ],
+         "t": "Morning in the park."
+        },
+        {
+         "icons": [
+          "cloud",
+          "rain"
+         ],
+         "t": "Then the storm came."
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What mood do the rain clouds create?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The mood is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "gloomy",
+        "hear": "gloomy"
+       },
+       {
+        "id": "no",
+        "t": "cheerful",
+        "hear": "cheerful"
+       }
+      ],
+      "right": "ok",
+      "hint": "How do dark clouds feel?",
+      "not_yet": "Not quite yet. Sun feels cheerful. Dark clouds and rain feel gloomy.",
+      "then": [
+       {
+        "op": "color",
+        "id": "s2",
+        "i": 1
+       }
+      ],
+      "after": "Gloomy! The pictures set the mood."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't just say what's in a picture. Ask what it adds: a mood, a feeling, or something the words leave out!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "panels",
+       "at": "full",
+       "panels": [
+        {
+         "icons": [
+          "sun",
+          "tree"
+         ],
+         "t": "Morning in the park."
+        },
+        {
+         "icons": [
+          "cloud",
+          "rain"
+         ],
+         "t": "Then the storm came."
+        },
+        {
+         "icons": [
+          "person",
+          "umbrella",
+          "person"
+         ],
+         "t": "Mia shared her umbrella."
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the umbrella picture add?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The umbrella picture adds",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Mia's kindness",
+        "hear": "Mia's kindness"
+       },
+       {
+        "id": "no",
+        "t": "only the weather",
+        "hear": "only the weather"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who is under the umbrella?",
+      "not_yet": "Not quite yet. It's more than weather. Two people sharing one umbrella shows Mia's kindness.",
+      "then": [
+       {
+        "op": "color",
+        "id": "s3",
+        "i": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "What does it add?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "What does it add?"
+    }
+   ]
+  }
+ ]
+}

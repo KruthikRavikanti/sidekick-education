@@ -1,0 +1,381 @@
+{
+ "id": "rl-5-4-1",
+ "tag": "READING · WORDS THAT PAINT A PICTURE",
+ "title": "What does the picture mean?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.5.4-1",
+  "name": "Determine meanings of words and phrases, including metaphors and similes",
+  "slip": "Reads figurative language literally"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Like a wave",
+  "problem": "\"The news hit him like a wave.\" What does this mean? \"Her words were daggers.\" Meaning?",
+  "kid_answer": "",
+  "answer": "The news overwhelmed him suddenly; her words hurt",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Picture what the words say. Then ask what that picture has in common with the real thing. That shared part is the meaning.",
+ "end": "Picture it, then share it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line from a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The news hit him",
+          "like a wave."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Did water really hit him? Let's think."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Did a real wave of water hit him?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A real wave?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It's about news, not water.",
+      "reply": {
+       "yes": [
+        "Lots of kids read it exactly.",
+        "No water! A wave is sudden and strong. The news hit him that way."
+       ],
+       "no": "Right! Let's see what it means."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Picture it: a big wave crashing over him.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "figure",
+         "at": "full",
+         "text": "The news hit him like a wave.",
+         "says": "a wave of water hit him",
+         "means": "the news hit him hard, all at once",
+         "kind": "simile",
+         "big": true
+        },
+        {
+         "op": "says",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "What a wave shares with the news: it's sudden and strong.",
+       "do": [
+        {
+         "op": "means",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "It uses like, so it's a simile.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Her words were daggers."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does her words were daggers mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "her words hurt",
+        "hear": "her words hurt"
+       },
+       {
+        "id": "no",
+        "t": "she held knives",
+        "hear": "she held knives"
+       }
+      ],
+      "right": "ok",
+      "hint": "What do daggers do?",
+      "not_yet": "Not quite yet. There were no knives. Daggers hurt, so her words hurt.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "figure",
+        "at": "full",
+        "text": "Her words were daggers.",
+        "says": "her words were knives",
+        "means": "her words hurt",
+        "kind": "metaphor",
+        "big": true
+       },
+       {
+        "op": "says",
+        "id": "f2"
+       },
+       {
+        "op": "means",
+        "id": "f2"
+       }
+      ],
+      "after": "Yes! Her words hurt."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Picture what the words say. Then ask what that picture has in common with the real thing. That shared part is the meaning!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "figure",
+       "at": "full",
+       "text": "The news hit him like a wave.",
+       "says": "a wave of water hit him",
+       "means": "the news hit him hard, all at once",
+       "kind": "simile",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the news hit him like a wave mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Like a wave means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "it overwhelmed him",
+        "hear": "it overwhelmed him"
+       },
+       {
+        "id": "no",
+        "t": "he got wet",
+        "hear": "he got wet"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does a big wave do to you?",
+      "not_yet": "Not quite yet. He didn't get wet. The news hit him hard, all at once.",
+      "then": [
+       {
+        "op": "says",
+        "id": "f3"
+       },
+       {
+        "op": "means",
+        "id": "f3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Picture it, then share it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Picture it, then share it."
+    }
+   ]
+  }
+ ]
+}

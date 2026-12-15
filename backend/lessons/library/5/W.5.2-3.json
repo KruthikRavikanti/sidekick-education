@@ -1,0 +1,419 @@
+{
+ "id": "w-5-2-3",
+ "tag": "WRITING · LINK YOUR IDEAS",
+ "title": "Smooth, not choppy",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.2-3",
+  "name": "Link ideas within and across categories (in contrast, especially)",
+  "slip": "Choppy"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Frogs and toads",
+  "problem": "Link across ideas: \"Most frogs live near water. ___, most toads live on land.\" Use \"especially\" in a sentence.",
+  "kid_answer": "",
+  "answer": "In contrast. Frogs need water, especially when they lay eggs.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Linking words make writing smooth. In contrast shows a difference. Especially zooms in on one case that matters most.",
+ "end": "Smooth it out!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Most frogs live near water.",
+          "___, most toads live on land."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "These sentences are choppy. Let's link them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do these two sentences show a difference?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A difference?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Water, or land?",
+      "reply": {
+       "no": [
+        "Lots of kids miss how two facts connect.",
+        "Frogs near water, toads on land. That's a difference."
+       ],
+       "yes": "Yes! So we need a difference word."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "shows a difference",
+        "adds an idea",
+        "zooms in"
+       ],
+       "cards": [
+        "in contrast",
+        "also",
+        "especially"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "In contrast shows a difference.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "in contrast",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Also adds another idea.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "also",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Especially zooms in on the case that matters most.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "especially",
+         "bin": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Frogs and toads differ, so: in contrast.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Most frogs live near water.",
+          "In contrast, most toads",
+          "live on land."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Frogs need water, ___",
+        "when they lay eggs."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This zooms in on when water matters most. Which word fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "esp",
+        "t": "especially",
+        "hear": "especially"
+       },
+       {
+        "id": "con",
+        "t": "in contrast",
+        "hear": "in contrast"
+       }
+      ],
+      "right": "esp",
+      "hint": "Is it a difference, or zooming in?",
+      "not_yet": "Not quite yet. Nothing is being compared. It zooms in on when water matters most: especially.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Frogs need water, especially",
+         "when they lay eggs."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "Especially! It zooms in."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Linking words make writing smooth. In contrast shows a difference. Especially zooms in on one case that matters most!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Most frogs have smooth, wet skin.",
+        "___, toads have dry, bumpy skin."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which words link these two sentences?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "con",
+        "t": "In contrast",
+        "hear": "In contrast"
+       },
+       {
+        "id": "esp",
+        "t": "Especially",
+        "hear": "Especially"
+       }
+      ],
+      "right": "con",
+      "hint": "Smooth and wet, or dry and bumpy?",
+      "not_yet": "Not quite yet. The skins are different. That's a difference, so: in contrast.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Most frogs have smooth, wet skin.",
+         "In contrast, toads have",
+         "dry, bumpy skin."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Smooth it out!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Smooth it out."
+    }
+   ]
+  }
+ ]
+}

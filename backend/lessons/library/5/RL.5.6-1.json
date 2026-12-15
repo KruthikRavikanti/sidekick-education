@@ -1,0 +1,360 @@
+{
+ "id": "rl-5-6-1",
+ "tag": "READING · WHO TELLS IT",
+ "title": "The teller changes the story",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.5.6-1",
+  "name": "Describe how a narrator's or speaker's point of view influences how events are described",
+  "slip": "Identifies point of view but not its effect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Picked for a team",
+  "problem": "How does the narrator's point of view affect how this event is described? Retell the event from another character's view.",
+  "kid_answer": "",
+  "answer": "First person; it feels unfair because we only see the hurt; the friend might tell it as kind",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Name who is telling, then ask what that changes. We see only what the narrator sees and feels, so the event takes on their feelings.",
+ "end": "Who tells it changes it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "v",
+         "piece": "pointofview",
+         "at": "full",
+         "text": "I couldn't believe it. My best friend picked Jay for her team instead of me. I stared at my shoes.",
+         "big": true
+        }
+       ]
+      },
+      "Who is telling this, and how does that change it?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The narrator tells it with I. Does that change how the event feels?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It changes",
+      "options": [
+       {
+        "id": "ok",
+        "t": "how it feels",
+        "hear": "how it feels"
+       },
+       {
+        "id": "no",
+        "t": "nothing",
+        "hear": "nothing"
+       }
+      ],
+      "right": "ok",
+      "hint": "Whose feelings do we hear?",
+      "reply": {
+       "no": [
+        "Lots of kids name the point of view and stop.",
+        "We only hear the narrator's feelings, so the event feels the way she feels it."
+       ],
+       "ok": "Yes! Let's see how."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "I and my: the narrator is telling, in first person.",
+       "do": [
+        {
+         "op": "scan",
+         "id": "v",
+         "when": 0.4
+        },
+        {
+         "op": "verdict",
+         "id": "v",
+         "when": 0.8
+        }
+       ]
+      },
+      "We only hear her side. She feels left out.",
+      "So the event sounds unfair and sad.",
+      {
+       "t": "The friend might tell it differently.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "v"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The friend: I picked Jay",
+          "because he's never picked first."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Told by the friend,",
+        "how might it sound?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Told by the friend, how might the event sound?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It might sound",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "kind, not unfair",
+        "hear": "kind, not unfair"
+       },
+       {
+        "id": "no",
+        "t": "exactly the same",
+        "hear": "exactly the same"
+       }
+      ],
+      "right": "ok",
+      "hint": "Why might the friend pick Jay?",
+      "not_yet": "Not quite yet. The friend had her own reason. From her side, it was a kind choice.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "The friend: I picked Jay",
+         "because he's never picked first."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "Yes! The teller changes the story."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Name who is telling, then ask what that changes. We see only what the narrator sees and feels, so the event takes on their feelings!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "v3",
+       "piece": "pointofview",
+       "at": "full",
+       "text": "I couldn't believe it. My best friend picked Jay for her team instead of me. I stared at my shoes.",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the narrator's view make the event feel?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The narrator makes it feel",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "unfair",
+        "hear": "unfair"
+       },
+       {
+        "id": "no",
+        "t": "funny",
+        "hear": "funny"
+       }
+      ],
+      "right": "ok",
+      "hint": "How does she feel?",
+      "not_yet": "Not quite yet. She stares at her shoes, left out. Her view makes it feel unfair.",
+      "then": [
+       {
+        "op": "scan",
+        "id": "v3"
+       },
+       {
+        "op": "verdict",
+        "id": "v3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Who tells it changes it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Who tells it changes it."
+    }
+   ]
+  }
+ ]
+}

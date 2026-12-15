@@ -1,0 +1,365 @@
+{
+ "id": "w-5-2-5",
+ "tag": "WRITING · REPORT ENDING",
+ "title": "Wrap up the main points",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.2-5",
+  "name": "Provide a conclusion",
+  "slip": "None"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Volcano report",
+  "problem": "Write a concluding section for your report. Does it wrap up the main points?",
+  "kid_answer": "",
+  "answer": "When magma rises and pressure builds, a volcano erupts with lava and ash. Yes, it wraps up all three points.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A report ending pulls your main points together in a sentence or two. It doesn't start a new topic.",
+ "end": "Pull it together!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the report plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "o",
+         "piece": "outline",
+         "at": "full",
+         "layers": [
+          {
+           "label": "Point",
+           "t": "magma rises"
+          },
+          {
+           "label": "Point",
+           "t": "pressure builds"
+          },
+          {
+           "label": "Point",
+           "t": "lava and ash burst out"
+          },
+          {
+           "label": "Ending",
+           "t": "?"
+          }
+         ]
+        }
+       ]
+      },
+      "Three main points. Let's write the ending."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should the ending start a new topic, like earthquakes?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New topic?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is the report about earthquakes?",
+      "reply": {
+       "yes": [
+        "Lots of kids add a new topic at the end.",
+        "Earthquakes are a new topic. The ending pulls together what you already said."
+       ],
+       "no": "Right! Let's pull it together."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The report had three points.",
+       "do": [
+        {
+         "op": "color",
+         "id": "o",
+         "i": 0,
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "o",
+         "i": 1,
+         "when": 0.5
+        },
+        {
+         "op": "color",
+         "id": "o",
+         "i": 2,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "The ending pulls all three together.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l3",
+         "value": "So rising magma and pressure make lava and ash burst out.",
+         "when": 0.5
+        }
+       ]
+      },
+      "One sentence wraps up the whole report."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. So rising magma and",
+        "pressure make volcanoes erupt.",
+        "B. Earthquakes shake",
+        "the ground too."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which ending wraps up the main points?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Wraps up",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one goes back to the report's points?",
+      "not_yet": "Not quite yet. B starts a new topic. A pulls the main points together.",
+      "then": [],
+      "after": "A! It wraps it up."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A report ending pulls your main points together in a sentence or two. It doesn't start a new topic!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Ending: Volcanoes are cool."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does this ending wrap up the main points?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Wraps up the points?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it mention magma, pressure, or lava?",
+      "not_yet": "Not quite yet. It names none of the main points. Pull them together.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "Try: Rising magma and pressure"
+       },
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "make volcanoes erupt."
+       }
+      ],
+      "after": [
+       {
+        "t": "Pull it together!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pull it together."
+    }
+   ]
+  }
+ ]
+}

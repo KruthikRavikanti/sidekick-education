@@ -1,0 +1,389 @@
+{
+ "id": "rl-5-5-1",
+ "tag": "READING · HOW THE PARTS FIT",
+ "title": "Each part has a job",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.5.5-1",
+  "name": "Explain how chapters, scenes, or stanzas fit together to provide structure",
+  "slip": "Cannot explain why a part is there"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The seed",
+  "problem": "How does this chapter fit into the whole story? What does it set up? Why does the poem end with this stanza?",
+  "kid_answer": "",
+  "answer": "Its role in the story; it shows the change paid off",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Every part of a story or poem has a job. Ask what each part does: set up a problem, change things, or show how it ends.",
+ "end": "Each part has a job!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short poem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "The seed slept under winter snow,",
+          "too small to see, too cold to grow.",
+          "",
+          "Then April rain came soft and warm,",
+          "and coaxed a stem to take its form.",
+          "",
+          "Now look: a flower, tall and bright,",
+          "that waited all the dark for light."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Why are these stanzas in this order? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Why does the poem end with the flower?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It ends there because",
+      "options": [
+       {
+        "id": "ok",
+        "t": "it shows the change",
+        "hear": "it shows the change"
+       },
+       {
+        "id": "no",
+        "t": "it repeats the start",
+        "hear": "it repeats the start"
+       }
+      ],
+      "right": "ok",
+      "hint": "Compare the first stanza and the last.",
+      "reply": {
+       "no": [
+        "Lots of kids can't say why a part is there.",
+        "The ending doesn't repeat. It shows what the waiting led to."
+       ],
+       "ok": "Yes! Let's look at each part's job."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Stanza one sets up the problem: the seed is stuck in the cold.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 0,
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 1,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Stanza two is the change: warm rain wakes it.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "p",
+         "when": 0.1
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 2,
+         "when": 0.4
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 3,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Stanza three is the payoff: it blooms. The waiting mattered.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "p",
+         "when": 0.1
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 4,
+         "when": 0.4
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 5,
+         "when": 0.7
+        }
+       ]
+      },
+      "Problem, change, payoff. Each stanza has a job."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A chapter where a girl",
+        "finds a strange old map."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does a chapter like this set up?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It sets up",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the adventure to come",
+        "hear": "the adventure to come"
+       },
+       {
+        "id": "no",
+        "t": "the ending",
+        "hear": "the ending"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does a map start something, or finish it?",
+      "not_yet": "Not quite yet. Finding a map starts things. It sets up the adventure to come.",
+      "then": [],
+      "after": "Yes! It starts the adventure."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every part of a story or poem has a job. Ask what each part does: set up a problem, change things, or show how it ends!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "poem",
+       "at": "full",
+       "lines": [
+        "The seed slept under winter snow,",
+        "too small to see, too cold to grow.",
+        "",
+        "Then April rain came soft and warm,",
+        "and coaxed a stem to take its form.",
+        "",
+        "Now look: a flower, tall and bright,",
+        "that waited all the dark for light."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why does the poem end with the third stanza?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why end there?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "it shows the bloom",
+        "hear": "it shows the bloom"
+       },
+       {
+        "id": "no",
+        "t": "it repeats the start",
+        "hear": "it repeats the start"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does the last stanza show?",
+      "not_yet": "Not quite yet. It doesn't repeat. It shows the flower blooming, the payoff.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "line": 4
+       },
+       {
+        "op": "highlight",
+        "id": "p3",
+        "line": 5
+       }
+      ],
+      "after": [
+       {
+        "t": "Each part has a job!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Each part has a job."
+    }
+   ]
+  }
+ ]
+}

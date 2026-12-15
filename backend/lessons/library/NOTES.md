@@ -428,3 +428,12 @@
 - pairs `color` on a left card hides its link line. Link without coloring when the line matters.
 - When speech states a lesson or theme, give it its own board after the summary rather than leaving only the summary up.
 - Summaries and themes: two-sentence choices go on the board as A and B.
+
+## Grade 5 reading 4 and writing 1 (RL.5.3 to RL.5.9, W.5.1, W.5.2)
+
+- poem `highlight` line numbers skip the blank verse lines: in an 8-line poem with two blanks, the third stanza is lines 4 and 5.
+- panels needs 2 to 4 panels, so a your-turn board that shows one panel shows two and colors the one asked about.
+- Story comparisons put the two answer choices on the board as A and B (a retell vs a comparison); the retell card must still be true to the story (Max's friend finds the puppy, not Max).
+- Writing lessons use new topics from Grade 4 (later school start, class pet, volcanoes, sea otters, frogs and toads, photosynthesis) so a kid who saw both grades doesn't repeat.
+- essay piece: fill the hook too, or it sits as a blank through the whole Watch.
+- Every quote in a writing lesson is credited to "our science book" and is a true fact, never a made-up person.

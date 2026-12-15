@@ -1,0 +1,420 @@
+{
+ "id": "w-5-1-3",
+ "tag": "WRITING · LINKING WORDS",
+ "title": "Words that show how ideas connect",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.1-3",
+  "name": "Link with words, phrases, clauses (consequently, specifically)",
+  "slip": "Few transitions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Consequently",
+  "problem": "Link: \"Students need sleep. ___, schools should start later.\" Use \"specifically\" in a sentence.",
+  "kid_answer": "",
+  "answer": "Consequently (or therefore). Kids need lots of sleep. Specifically, they need 9 to 12 hours.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Linking words tell the reader how ideas connect. Consequently shows a result. Specifically zooms in on the details. However turns to the other side.",
+ "end": "How do they connect?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Students need sleep.",
+          "___, schools should start later."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What goes in the blank? Let's think about how these connect."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the second sentence a result of the first, or the other side?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's",
+      "options": [
+       {
+        "id": "res",
+        "t": "a result",
+        "hear": "a result"
+       },
+       {
+        "id": "other",
+        "t": "the other side",
+        "hear": "the other side"
+       }
+      ],
+      "right": "res",
+      "hint": "Kids need sleep. So what follows?",
+      "reply": {
+       "other": [
+        "Lots of kids pick a linking word by its sound.",
+        "Starting later follows from needing sleep. It's a result."
+       ],
+       "res": "Yes! So we need a result word."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "tr",
+       "piece": "transitions",
+       "at": "full",
+       "kinds": [
+        "cause",
+        "example",
+        "contrast"
+       ],
+       "cards": [
+        "consequently",
+        "specifically",
+        "however"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Consequently shows what came of it.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "tr",
+         "card": "consequently",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Specifically zooms in on the exact details.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "tr",
+         "card": "specifically",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "However turns to the other side.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "tr",
+         "card": "however",
+         "bin": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Starting later is a result, so: consequently.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "tr"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Students need sleep.",
+          "Consequently, schools",
+          "should start later."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Kids need lots of sleep.",
+        "___, they need",
+        "9 to 12 hours."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The second sentence gives the exact details. Which word fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "sp",
+        "t": "Specifically",
+        "hear": "Specifically"
+       },
+       {
+        "id": "how",
+        "t": "However",
+        "hear": "However"
+       }
+      ],
+      "right": "sp",
+      "hint": "Is it the other side, or the exact details?",
+      "not_yet": "Not quite yet. However turns to the other side. This gives exact details, so: specifically.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Kids need lots of sleep.",
+         "Specifically, they need",
+         "9 to 12 hours."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "Specifically! It zooms in."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Linking words tell the reader how ideas connect. Consequently shows a result. Specifically zooms in on the details. However turns to the other side!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Students need sleep.",
+        "___, schools should start later."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Students need sleep. Which word comes next?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "con",
+        "t": "Consequently",
+        "hear": "Consequently"
+       },
+       {
+        "id": "sp",
+        "t": "Specifically",
+        "hear": "Specifically"
+       }
+      ],
+      "right": "con",
+      "hint": "Is it a result, or exact details?",
+      "not_yet": "Not quite yet. Starting later is what comes of needing sleep. That's a result: consequently.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Students need sleep.",
+         "Consequently, schools",
+         "should start later."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "How do they connect?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "How do they connect?"
+    }
+   ]
+  }
+ ]
+}

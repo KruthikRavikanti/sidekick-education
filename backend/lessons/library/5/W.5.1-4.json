@@ -1,0 +1,378 @@
+{
+ "id": "w-5-1-4",
+ "tag": "WRITING · OPINION ENDING",
+ "title": "Same side, new words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.1-4",
+  "name": "Provide a related conclusion",
+  "slip": "No conclusion"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The last word",
+  "problem": "Write a conclusion for your opinion piece. Does it restate the opinion in new words?",
+  "kid_answer": "",
+  "answer": "A later bell would give every student a better day. Yes, it says the same side in new words.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "End by saying your side again, in new words. Copying your first sentence sounds like a rerun. A final thought or a call to act makes it land.",
+ "end": "Same side, new words!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the opener.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Opener: Our school",
+          "should start later."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Every opinion piece needs an ending. Let's write one."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should the ending copy the opener word for word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Copy it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would a rerun sound fresh?",
+      "reply": {
+       "yes": [
+        "Lots of kids copy the first sentence, or skip the ending.",
+        "A copy sounds like a rerun. Say the same side in new words."
+       ],
+       "no": "Right! New words, same side."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "r",
+       "piece": "revise",
+       "at": "full",
+       "before": "Our school should start later.",
+       "after": "A later bell would give every student a better day."
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the opener.",
+       "do": []
+      },
+      {
+       "t": "Same side, new words.",
+       "do": [
+        {
+         "op": "show",
+         "id": "r",
+         "what": "after",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The words changed, but the side stayed the same.",
+       "do": [
+        {
+         "op": "show",
+         "id": "r",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then a call to act: let's ask for a later bell!",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A later bell would give every",
+          "student a better day.",
+          "Let's ask for a later bell!"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Opener: Our class should",
+        "get a class pet.",
+        "A. Our class should get a class pet.",
+        "B. A pet would teach us all",
+        "to care for something."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which ending says the side in new words?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New words",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one isn't a copy?",
+      "not_yet": "Not quite yet. A copies the opener. B keeps the side and uses new words.",
+      "then": [],
+      "after": "B! Same side, new words."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "End by saying your side again, in new words. Copying your first sentence sounds like a rerun. A final thought or a call to act makes it land!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Opener: Our school",
+        "should start later.",
+        "Ending: Our school",
+        "should start later."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does this ending use new words?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New words?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Compare the two lines.",
+      "not_yet": "Not quite yet. The ending is a copy of the opener. Say it in new words.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "Try: A later bell would help us all."
+       }
+      ],
+      "after": [
+       {
+        "t": "Same side, new words!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same side, new words."
+    }
+   ]
+  }
+ ]
+}

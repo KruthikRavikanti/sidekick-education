@@ -1,0 +1,357 @@
+{
+ "id": "rl-5-9-1",
+ "tag": "READING · SAME GENRE, SAME THEME",
+ "title": "Compare how, not just what",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.5.9-1",
+  "name": "Compare how stories in the same genre approach similar themes and topics",
+  "slip": "Summarizes both stories"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two mysteries",
+  "problem": "Compare how two mysteries handle the theme of trust. Do both use a similar kind of ending?",
+  "kid_answer": "",
+  "answer": "One shows trust from the start; the other shows learning to trust; yes, both end with the mystery solved and friends together",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't retell each story. Find the theme they share. Then ask how each one gets there, and what they do the same.",
+ "end": "Same theme, different path!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two mysteries.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "The Missing Key",
+          "text": "Ellie trusts her friend from the start. Together, they find the key under the mat."
+         },
+         "right": {
+          "title": "The Lost Puppy",
+          "text": "Max blames his friend at first. Then the friend finds the puppy, and Max learns to trust him."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two mysteries about trust. Let's compare how they handle it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you retell each story, or compare how they handle trust?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Then",
+      "options": [
+       {
+        "id": "ok",
+        "t": "compare how",
+        "hear": "compare how"
+       },
+       {
+        "id": "no",
+        "t": "retell each",
+        "hear": "retell each"
+       }
+      ],
+      "right": "ok",
+      "hint": "Comparing looks at both together.",
+      "reply": {
+       "no": [
+        "Lots of kids summarize both stories.",
+        "Two summaries aren't a comparison. Look at how each one handles trust."
+       ],
+       "ok": "Yes! Let's compare."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Ellie trusts her friend from the start.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "trusts her friend",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Max has to learn to trust.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "learns to trust",
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Same theme, different paths.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Ellie trusts from the start.",
+          "Max learns to trust."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "And both end the same way: mystery solved, friends together."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Do both stories end",
+        "the same kind of way?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Do both use a similar kind of ending?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Similar ending?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes, solved with a friend",
+        "hear": "yes, solved with a friend"
+       },
+       {
+        "id": "no",
+        "t": "no, totally different",
+        "hear": "no, totally different"
+       }
+      ],
+      "right": "yes",
+      "hint": "How does each one end?",
+      "not_yet": "Not quite yet. In both, the mystery is solved and the friends are together.",
+      "then": [],
+      "after": "Yes! Both end with the friends together."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't retell each story. Find the theme they share. Then ask how each one gets there, and what they do the same!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. Ellie finds a key. Max's",
+        "friend finds a puppy.",
+        "B. Ellie trusts at once,",
+        "but Max learns to trust."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one compares the stories?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better comparison",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one compares how, not just what happened?",
+      "not_yet": "Not quite yet. A just retells. B shows how each story handles trust.",
+      "then": [],
+      "after": [
+       {
+        "t": "Same theme, different path!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same theme, different path."
+    }
+   ]
+  }
+ ]
+}

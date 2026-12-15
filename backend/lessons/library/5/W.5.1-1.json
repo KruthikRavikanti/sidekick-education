@@ -1,0 +1,400 @@
+{
+ "id": "w-5-1-1",
+ "tag": "WRITING · OPINION PLAN",
+ "title": "A side and a plan",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.1-1",
+  "name": "Introduce the topic, state an opinion, create a logical structure",
+  "slip": "Disorganized reasons"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A later start",
+  "problem": "Write an introduction with a clear opinion on later school start times and a logical plan. Put your reasons in a sensible order.",
+  "kid_answer": "",
+  "answer": "Our school should start later, because rested kids learn better, mornings are safer, and families are less rushed. A planned order, often strongest first.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Before you write, plan it. Name the topic and take a side. Then line up your reasons on purpose, often strongest first.",
+ "end": "Side, then plan!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a jumbled opener.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Buses are loud. I think school",
+          "should start later. Kids are",
+          "sleepy. Mornings are rushed."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "The ideas are here, but jumbled. Let's plan them together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should the reasons come in a planned order, or any order?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reasons go in",
+      "options": [
+       {
+        "id": "plan",
+        "t": "a planned order",
+        "hear": "a planned order"
+       },
+       {
+        "id": "any",
+        "t": "any order",
+        "hear": "any order"
+       }
+      ],
+      "right": "plan",
+      "hint": "Does a jumble help the reader follow?",
+      "reply": {
+       "any": [
+        "Lots of kids list reasons as they pop up.",
+        "A jumble is hard to follow. Choose an order on purpose."
+       ],
+       "plan": "Yes! Let's build a plan."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "e",
+       "piece": "essay",
+       "at": "full",
+       "hook": "?",
+       "thesis": "?",
+       "points": [
+        "?",
+        "?",
+        "?"
+       ],
+       "close": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Open with a hook: ever tried to learn while yawning?",
+       "do": [
+        {
+         "op": "fill",
+         "id": "e",
+         "slot": "hook",
+         "value": "Ever tried to learn while yawning?",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then the side you're on: our school should start later.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "e",
+         "slot": "thesis",
+         "value": "Our school should start later.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Lead with the strongest reason: rested kids learn better.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "e",
+         "slot": "p0",
+         "value": "Rested kids learn better.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then the next: mornings are safer in daylight.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "e",
+         "slot": "p1",
+         "value": "Mornings are safer.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then: families are less rushed.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "e",
+         "slot": "p2",
+         "value": "Families are less rushed.",
+         "when": 0.5
+        }
+       ]
+      },
+      "Buses are loud doesn't back the side, so it's out.",
+      {
+       "t": "Now each point backs up the side.",
+       "do": [
+        {
+         "op": "link",
+         "id": "e",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Opinion: our class",
+        "should get a class pet."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which reason is strongest to lead with?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Lead with",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "it teaches responsibility",
+        "hear": "it teaches responsibility"
+       },
+       {
+        "id": "no",
+        "t": "pets are cute",
+        "hear": "pets are cute"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one gives a real reason a teacher would care about?",
+      "not_yet": "Not quite yet. Cute is a feeling. Teaching responsibility is a stronger reason.",
+      "then": [],
+      "after": "Yes! Lead with a strong reason."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Before you write, plan it. Name the topic and take a side. Then line up your reasons on purpose, often strongest first!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. School starts early.",
+        "Kids are sleepy.",
+        "B. School should start later,",
+        "because rested kids learn better."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which opener takes a side and gives a plan?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better opener",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one takes a side and lays out a plan?",
+      "not_yet": "Not quite yet. A never takes a side. B takes a side and previews the reasons.",
+      "then": [],
+      "after": [
+       {
+        "t": "Side, then plan!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Side, then plan."
+    }
+   ]
+  }
+ ]
+}

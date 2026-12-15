@@ -1,0 +1,391 @@
+{
+ "id": "w-5-2-4",
+ "tag": "WRITING · SCIENCE WORDS",
+ "title": "Use the real word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.2-4",
+  "name": "Use precise language and domain vocabulary",
+  "slip": "Vague words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How plants make food",
+  "problem": "Replace with a topic word: \"The plant makes food from light.\" Which is more precise: \"bug\" or \"beetle\"?",
+  "kid_answer": "",
+  "answer": "The plant uses photosynthesis. Beetle is more precise.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Swap vague words for exact ones. In science writing, use the real science word, like photosynthesis or carbon dioxide.",
+ "end": "The real word!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a vague sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "swapword",
+         "at": "full",
+         "text": "Plants make food using stuff from the air.",
+         "spot": 4,
+         "options": [
+          "gas",
+          "carbon dioxide"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Stuff is vague. Let's find the real word."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is stuff a precise word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Precise?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could stuff mean anything?",
+      "reply": {
+       "yes": [
+        "Lots of kids use vague words like stuff.",
+        "Stuff could mean anything. Name exactly what it is."
+       ],
+       "no": "Right! Let's sharpen it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Stuff could mean anything.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Gas is closer.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The real science word: carbon dioxide.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "And making food from light has a name: photosynthesis.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Plants make food from light.",
+          "This is called photosynthesis."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The green stuff in leaves",
+        "catches sunlight."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is the exact science word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More exact",
+      "must": true,
+      "options": [
+       {
+        "id": "ch",
+        "t": "chlorophyll",
+        "hear": "chlorophyll"
+       },
+       {
+        "id": "gs",
+        "t": "green stuff",
+        "hear": "green stuff"
+       }
+      ],
+      "right": "ch",
+      "hint": "Which one would a scientist write?",
+      "not_yet": "Not quite yet. Green stuff is vague. The science word is chlorophyll.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Chlorophyll in leaves",
+         "catches sunlight."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "Chlorophyll! The real word."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Swap vague words for exact ones. In science writing, use the real science word, like photosynthesis or carbon dioxide!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A ___ crawled up",
+        "the plant's stem."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is more precise: bug or beetle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More precise",
+      "must": true,
+      "options": [
+       {
+        "id": "bee",
+        "t": "beetle",
+        "hear": "beetle"
+       },
+       {
+        "id": "bug",
+        "t": "bug",
+        "hear": "bug"
+       }
+      ],
+      "right": "bee",
+      "hint": "Which one names exactly what it is?",
+      "not_yet": "Not quite yet. Bug could be lots of things. Beetle names exactly what it is.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "A beetle crawled up",
+         "the plant's stem."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "The real word!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the real word."
+    }
+   ]
+  }
+ ]
+}

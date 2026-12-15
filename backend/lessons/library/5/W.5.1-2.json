@@ -1,0 +1,385 @@
+{
+ "id": "w-5-1-2",
+ "tag": "WRITING · PROVE YOUR REASONS",
+ "title": "A fact under every reason",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.1-2",
+  "name": "Provide logically ordered reasons supported by facts",
+  "slip": "Unsupported reasons"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sleep facts",
+  "problem": "Give two logically ordered reasons, each with a fact. Is \"everyone knows it\" a fact?",
+  "kid_answer": "",
+  "answer": "Rested kids learn better: kids ages 6 to 12 need 9 to 12 hours of sleep. Mornings are safer: in winter, our bus comes before sunrise. No, everyone knows it is not a fact.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Each reason needs a fact you could check. Everyone knows it is not a fact. It is a guess wearing a costume.",
+ "end": "Can you check it?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an opinion plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Schools should start later",
+         "reasons": [
+          {
+           "t": "rested kids learn better",
+           "ev": [
+            "?"
+           ]
+          },
+          {
+           "t": "mornings are safer",
+           "ev": [
+            "?"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Two reasons with no proof yet. Let's add facts."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is everyone knows it a fact?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A fact?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can you check everyone knows it anywhere?",
+      "reply": {
+       "yes": [
+        "Lots of kids lean on everyone knows it.",
+        "You can't check it, so it isn't a fact. A fact can be looked up or measured."
+       ],
+       "no": "Right! Let's find real facts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Reason one: rested kids learn better.",
+       "do": [
+        {
+         "op": "color",
+         "id": "a",
+         "slot": "r0",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A fact you could check: kids 6 to 12 need 9 to 12 hours of sleep.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "e0_0",
+         "value": "kids 6 to 12 need 9 to 12 hours of sleep",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Reason two: mornings are safer.",
+       "do": [
+        {
+         "op": "color",
+         "id": "a",
+         "slot": "r0",
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "a",
+         "slot": "r1",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A fact: in winter, our bus comes before sunrise.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "e1_0",
+         "value": "in winter, our bus comes before sunrise",
+         "when": 0.4
+        }
+       ]
+      },
+      "Each fact proves the reason above it."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "argument",
+       "at": "full",
+       "claim": "Our class should get a class pet",
+       "reasons": [
+        {
+         "t": "it teaches responsibility",
+         "ev": [
+          "?"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is a fact that backs this reason?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A fact",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "kids take turns feeding it",
+        "hear": "kids take turns feeding it"
+       },
+       {
+        "id": "no",
+        "t": "everyone knows pets are great",
+        "hear": "everyone knows pets are great"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one could you check?",
+      "not_yet": "Not quite yet. Everyone knows can't be checked. Kids taking turns feeding it can be seen and checked.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "a2",
+        "slot": "e0_0",
+        "value": "kids take turns feeding it"
+       }
+      ],
+      "after": "Yes! That one you can check."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each reason needs a fact you could check. Everyone knows it is not a fact. It is a guess wearing a costume!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Schools should start later.",
+        "Everyone knows it."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is everyone knows it a fact?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A fact?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can you check everyone knows it?",
+      "not_yet": "Not quite yet. Nobody can check everyone knows it. Use a fact you can look up.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "Try: kids need 9 to 12 hours of sleep."
+       }
+      ],
+      "after": [
+       {
+        "t": "Can you check it?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Can you check it?"
+    }
+   ]
+  }
+ ]
+}
