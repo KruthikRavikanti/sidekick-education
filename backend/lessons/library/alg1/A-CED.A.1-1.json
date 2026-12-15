@@ -1,0 +1,415 @@
+{
+ "id": "alg1-ced1-1",
+ "tag": "MODELING · INEQUALITIES",
+ "title": "At most means less than or equal",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-CED.A.1-1",
+  "name": "Write linear equations and inequalities from situations",
+  "slip": "Flips the inequality sign"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A phone plan",
+  "problem": "A phone plan costs 30 dollars plus 5 dollars per GB. You can spend at most 60 dollars. Write and solve an inequality. Tickets cost 12 dollars each plus a 4 dollar fee, total 64 dollars. Equation and solution?",
+  "kid_answer": "",
+  "answer": "30 + 5g ≤ 60, so g ≤ 6; 12t + 4 = 64, so t = 5",
+  "open": true
+ },
+ "facts": [
+  "60 − 30 = 30",
+  "30 ÷ 5 = 6",
+  "64 − 4 = 60",
+  "60 ÷ 12 = 5"
+ ],
+ "trick": "Turn the words into math: per means times, plus means add. At most means less than or equal to; at least means greater than or equal to.",
+ "end": "At most means less than or equal!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a phone plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "$30 plus $5 per GB",
+          "at most $60"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A phone plan."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does at most 60 dollars mean the cost must be 60 or more?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "60 or more?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "At most is a ceiling.",
+      "reply": {
+       "yes": [
+        "Lots of kids flip it.",
+        "At most 60 means 60 or less. That's less than or equal to."
+       ],
+       "no": "Right! 60 or less."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "30 dollars plus 5 dollars per GB: 30 plus 5g. At most 60: less than or equal.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "equation",
+         "at": "full",
+         "left": "30 + 5g",
+         "right": "60",
+         "sign": "≤"
+        }
+       ]
+      },
+      {
+       "t": "Take 30 from both sides: 5g is at most 30.",
+       "do": [
+        {
+         "op": "both",
+         "id": "w",
+         "text": "− 30",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "w",
+         "left": "5g",
+         "right": "30",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Divide by 5: g is at most 6.",
+       "do": [
+        {
+         "op": "both",
+         "id": "w",
+         "text": "÷ 5",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "w",
+         "left": "g",
+         "right": "6",
+         "when": 0.6
+        }
+       ]
+      },
+      "So you can use up to 6 GB."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "12t + 4",
+       "right": "64",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tickets cost 12 dollars each plus a 4 dollar fee, and the total is 64. How many tickets?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Tickets",
+      "right": 5,
+      "proof": "60 ÷ 12 = 5",
+      "tiles": [
+       5,
+       6,
+       4
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "both",
+        "id": "y",
+        "text": "− 4"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "12t",
+        "right": "60"
+       },
+       {
+        "op": "both",
+        "id": "y",
+        "text": "÷ 12"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "t",
+        "right": "5"
+       }
+      ],
+      "hint": "Take away the fee first.",
+      "not_yet": "Not quite yet. Take away the 4 dollar fee: 64 − 4 = 60. Then 60 ÷ 12 = 5 tickets.",
+      "after": "5 tickets!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Turn the words into math: per means times, plus means add. At most means less than or equal to; at least means greater than or equal to!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "$30 plus $5 per GB",
+        "at most $60"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which inequality fits the phone plan?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Inequality",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "30 + 5g ≤ 60",
+        "hear": "30 + 5g ≤ 60"
+       },
+       {
+        "id": "no",
+        "t": "30 + 5g ≥ 60",
+        "hear": "30 + 5g ≥ 60"
+       }
+      ],
+      "right": "ok",
+      "hint": "At most 60 means 60 or less.",
+      "not_yet": "Not quite yet. ≥ would mean at least 60. At most means less than or equal: ≤.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "equation",
+        "at": "full",
+        "left": "30 + 5g",
+        "right": "60",
+        "sign": "≤"
+       },
+       {
+        "op": "both",
+        "id": "f2",
+        "text": "− 30"
+       },
+       {
+        "op": "step",
+        "id": "f2",
+        "left": "5g",
+        "right": "30"
+       },
+       {
+        "op": "both",
+        "id": "f2",
+        "text": "÷ 5"
+       },
+       {
+        "op": "step",
+        "id": "f2",
+        "left": "g",
+        "right": "6"
+       }
+      ],
+      "after": [
+       {
+        "t": "At most means less than or equal!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "At most means less than or equal."
+    }
+   ]
+  }
+ ]
+}

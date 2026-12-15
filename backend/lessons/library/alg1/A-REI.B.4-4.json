@@ -1,0 +1,353 @@
+{
+ "id": "alg1-rei4-4",
+ "tag": "QUADRATICS · THE FORMULA",
+ "title": "Careful with −b",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.B.4-4",
+  "name": "Solve with the quadratic formula",
+  "slip": "Uses +b instead of −b"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Use the formula",
+  "problem": "Solve 2x² + 3x − 2 = 0 with the quadratic formula. Solve x² − 4x + 1 = 0.",
+  "kid_answer": "",
+  "answer": "1/2 and −2; 2 + √3 and 2 − √3",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "4 × 2 × 2 = 16",
+  "9 + 16 = 25",
+  "5 × 5 = 25",
+  "2 × 2 = 4",
+  "2 ÷ 4 = 0.5",
+  "8 ÷ 4 = 2",
+  "16 − 4 = 12"
+ ],
+ "trick": "Write down a, b and c with their signs. The formula starts with negative b, so if b is 3, start with negative 3.",
+ "end": "Careful with −b!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "quadformula",
+         "at": "full",
+         "a": 2,
+         "b": 3,
+         "c": -2
+        }
+       ]
+      },
+      "Solve 2x² + 3x − 2 = 0."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Here b is 3. Does the formula start with negative 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Start with −3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "The formula begins with negative b.",
+      "reply": {
+       "no": [
+        "Lots of kids use b as it is.",
+        "The formula starts with negative b, so negative 3."
+       ],
+       "yes": "Right! Negative b."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "a is 2, b is 3, c is negative 2.",
+       "do": [
+        {
+         "op": "next",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "next",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Under the root: 3 squared minus 4 times 2 times negative 2. That's 9 plus 16: 25.",
+       "do": [
+        {
+         "op": "next",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The root of 25 is 5. Negative 3 plus 5, over 4, is one half.",
+       "do": [
+        {
+         "op": "all",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "And negative 3 minus 5, over 4, is negative 2."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "quadformula",
+       "at": "full",
+       "a": 1,
+       "b": -4,
+       "c": 1
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve x squared minus 4x plus 1 equals 0."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solutions",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2 ± √3",
+        "hear": "2 ± √3"
+       },
+       {
+        "id": "no",
+        "t": "−2 ± √3",
+        "hear": "−2 ± √3"
+       }
+      ],
+      "right": "ok",
+      "hint": "b is negative 4, so negative b is 4.",
+      "not_yet": "Not quite yet. b is −4, so −b is +4. Then 4 ± √12 over 2 is 2 ± √3.",
+      "then": [
+       {
+        "op": "all",
+        "id": "y"
+       }
+      ],
+      "after": "2 ± √3!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Write down a, b and c with their signs. The formula starts with negative b, so if b is 3, start with negative 3!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "quadformula",
+       "at": "full",
+       "a": 2,
+       "b": 3,
+       "c": -2
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the solutions of 2x² + 3x − 2 = 0?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solutions",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1/2 and −2",
+        "hear": "1/2 and −2"
+       },
+       {
+        "id": "no",
+        "t": "−1/2 and 2",
+        "hear": "−1/2 and 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Start with negative b: negative 3.",
+      "not_yet": "Not quite yet. −1/2 and 2 come from using +3. Start with −3: (−3 ± 5) ÷ 4 gives 1/2 and −2.",
+      "then": [
+       {
+        "op": "all",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Careful with −b!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "1/2 and −2. Careful with −b."
+    }
+   ]
+  }
+ ]
+}

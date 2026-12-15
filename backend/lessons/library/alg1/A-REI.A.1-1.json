@@ -1,0 +1,386 @@
+{
+ "id": "alg1-rei1-1",
+ "tag": "EQUATIONS · REASONS",
+ "title": "Every step needs a reason",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.A.1-1",
+  "name": "Explain each step with properties of equality",
+  "slip": "Says \"move it over\" with no reason"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Explain the steps",
+  "problem": "Solve 3x + 2 = 14 and give the reason for each step. Which property lets you add the same number to both sides?",
+  "kid_answer": "",
+  "answer": "Subtract 2 from both sides (3x = 12), then divide both sides by 3 (x = 4); the addition property of equality",
+  "open": true
+ },
+ "facts": [
+  "14 − 2 = 12",
+  "12 ÷ 3 = 4",
+  "3 × 4 + 2 = 14"
+ ],
+ "trick": "Each step does the same thing to both sides, so the two sides stay equal. Name the property: adding, subtracting, multiplying or dividing both sides.",
+ "end": "Every step needs a reason!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "equation",
+         "at": "full",
+         "left": "3x + 2",
+         "right": "14",
+         "sign": "="
+        }
+       ]
+      },
+      "Solve 3x + 2 = 14."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is \"I moved the 2 over\" a good reason?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Good reason?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What really happened to both sides?",
+      "reply": {
+       "yes": [
+        "Lots of kids say it that way.",
+        "Nothing moved. We subtracted 2 from both sides, which keeps them equal."
+       ],
+       "no": "Right! Name what happened."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the solution, with a reason on every line.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "proof",
+         "at": "full",
+         "given": "3x + 2 = 14",
+         "prove": "x = 4",
+         "rows": [
+          [
+           "3x + 2 = 14",
+           "Given"
+          ],
+          [
+           "3x = 12",
+           "Subtraction property of equality"
+          ],
+          [
+           "x = 4",
+           "Division property of equality"
+          ]
+         ],
+         "shown": 1
+        }
+       ]
+      },
+      {
+       "t": "Subtract 2 from both sides. 14 minus 2 is 12. That's the subtraction property.",
+       "do": [
+        {
+         "op": "next",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Divide both sides by 3. 12 divided by 3 is 4. That's the division property.",
+       "do": [
+        {
+         "op": "next",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "Each step keeps both sides equal. That's why it's allowed."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "x − 5",
+       "right": "9",
+       "sign": "="
+      },
+      {
+       "op": "both",
+       "id": "y",
+       "text": "+ 5"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which property lets you add 5 to both sides?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Property",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "addition property",
+        "hear": "addition property"
+       },
+       {
+        "id": "no",
+        "t": "distributive property",
+        "hear": "distributive property"
+       }
+      ],
+      "right": "ok",
+      "hint": "What's being done to both sides?",
+      "not_yet": "Not quite yet. The distributive property is about brackets. Adding the same number to both sides is the addition property of equality.",
+      "then": [
+       {
+        "op": "step",
+        "id": "y",
+        "left": "x",
+        "right": "14"
+       }
+      ],
+      "after": "Addition property!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each step does the same thing to both sides, so the two sides stay equal. Name the property: adding, subtracting, multiplying or dividing both sides!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "proof",
+       "at": "full",
+       "given": "3x + 2 = 14",
+       "prove": "x = 4",
+       "rows": [
+        [
+         "3x + 2 = 14",
+         "Given"
+        ],
+        [
+         "3x = 12",
+         "?"
+        ],
+        [
+         "x = 4",
+         "Division property of equality"
+        ]
+       ],
+       "shown": 2
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the reason for going from 3x + 2 = 14 to 3x = 12?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Step 2 reason",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "subtraction property",
+        "hear": "subtraction property"
+       },
+       {
+        "id": "no",
+        "t": "move the 2 over",
+        "hear": "move the 2 over"
+       }
+      ],
+      "right": "ok",
+      "hint": "What was done to both sides?",
+      "not_yet": "Not quite yet. Nothing moves. We subtracted 2 from both sides: the subtraction property of equality.",
+      "then": [
+       {
+        "op": "all",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Every step needs a reason!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The subtraction property. Every step needs a reason."
+    }
+   ]
+  }
+ ]
+}

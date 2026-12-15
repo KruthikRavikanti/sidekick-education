@@ -1,0 +1,370 @@
+{
+ "id": "alg1-ced4-1",
+ "tag": "MODELING · REARRANGE A FORMULA",
+ "title": "Undo what's done to the letter",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-CED.A.4-1",
+  "name": "Solve a formula for a given variable",
+  "slip": "Subtracts when the letter is multiplied"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Rearrange it",
+  "problem": "Solve A = ½bh for h. Solve V = IR for R.",
+  "kid_answer": "",
+  "answer": "h = 2A/b; R = V/I",
+  "open": true
+ },
+ "facts": [],
+ "trick": "To get a letter alone, undo what's done to it, in reverse order. If it's multiplied, divide. If it's halved, double.",
+ "end": "Undo what's done to the letter!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a formula.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "equation",
+         "at": "full",
+         "left": "A",
+         "right": "½bh",
+         "sign": "="
+        }
+       ]
+      },
+      "The area of a triangle: A = ½bh."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is h multiplied by b and by one half?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Multiplied?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "½bh means ½ times b times h.",
+      "reply": {
+       "no": [
+        "Look again.",
+        "½bh means one half times b times h, so h is multiplied."
+       ],
+       "yes": "Right! So we undo with dividing."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "h is multiplied by one half. Undo it: times 2 on both sides.",
+       "do": [
+        {
+         "op": "both",
+         "id": "p",
+         "text": "× 2",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "p",
+         "left": "2A",
+         "right": "bh",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "h is multiplied by b. Undo it: divide both sides by b.",
+       "do": [
+        {
+         "op": "both",
+         "id": "p",
+         "text": "÷ b",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "p",
+         "left": "2A ÷ b",
+         "right": "h",
+         "when": 0.6
+        }
+       ]
+      },
+      "So h equals 2A over b. We undid each step in reverse."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "V",
+       "right": "IR",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve V = IR for R."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "R =",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "V ÷ I",
+        "hear": "V ÷ I"
+       },
+       {
+        "id": "no",
+        "t": "V − I",
+        "hear": "V − I"
+       }
+      ],
+      "right": "ok",
+      "hint": "R is multiplied by I.",
+      "not_yet": "Not quite yet. R is multiplied by I, not added to it. Undo it by dividing: R = V ÷ I.",
+      "then": [
+       {
+        "op": "both",
+        "id": "y",
+        "text": "÷ I"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "V ÷ I",
+        "right": "R"
+       }
+      ],
+      "after": "R = V ÷ I!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To get a letter alone, undo what's done to it, in reverse order. If it's multiplied, divide. If it's halved, double!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "equation",
+       "at": "full",
+       "left": "A",
+       "right": "½bh",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is A = ½bh solved for h?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "h =",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2A ÷ b",
+        "hear": "2A ÷ b"
+       },
+       {
+        "id": "no",
+        "t": "A − ½b",
+        "hear": "A − ½b"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is h multiplied, or added?",
+      "not_yet": "Not quite yet. h is multiplied, so subtracting won't free it. Double, then divide by b.",
+      "then": [
+       {
+        "op": "both",
+        "id": "f",
+        "text": "× 2"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "2A",
+        "right": "bh"
+       },
+       {
+        "op": "both",
+        "id": "f",
+        "text": "÷ b"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "2A ÷ b",
+        "right": "h"
+       }
+      ],
+      "after": [
+       {
+        "t": "Undo what's done to the letter!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "h = 2A ÷ b. Undo what's done to it."
+    }
+   ]
+  }
+ ]
+}

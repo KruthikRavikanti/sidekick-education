@@ -1,0 +1,402 @@
+{
+ "id": "alg1-rei4-2",
+ "tag": "QUADRATICS · SQUARE ROOTS",
+ "title": "Two roots: plus and minus",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.B.4-2",
+  "name": "Solve by square roots (x² = 49)",
+  "slip": "Gives only the positive root"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Square roots",
+  "problem": "Solve x² = 81. Solve (x − 2)² = 9.",
+  "kid_answer": "",
+  "answer": "9 and −9; 5 and −1",
+  "open": true
+ },
+ "facts": [
+  "9 × 9 = 81",
+  "2 + 3 = 5",
+  "2 − 3 = −1",
+  "3 × 3 = 9"
+ ],
+ "trick": "If x squared is a number, x can be the positive root or the negative root. Both square to the same number.",
+ "end": "Two roots: plus and minus!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "equation",
+         "at": "full",
+         "left": "x²",
+         "right": "81",
+         "sign": "="
+        }
+       ]
+      },
+      "Solve x² = 81."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 9 the only number whose square is 81?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only 9?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What is negative 9 times negative 9?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at 9.",
+        "Negative 9 times negative 9 is 81 too."
+       ],
+       "no": "Right! There are two."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "9 times 9 is 81. Negative 9 times negative 9 is 81 too.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "numberline",
+         "at": "full",
+         "min": -10,
+         "max": 10,
+         "step": 1
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "k": "a",
+         "v": 9,
+         "label": "9"
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "k": "b",
+         "v": -9,
+         "label": "−9"
+        }
+       ]
+      },
+      {
+       "t": "So x squared equals 81 has two answers: 9 and negative 9.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "equation",
+         "at": "full",
+         "left": "x²",
+         "right": "81",
+         "sign": "="
+        },
+        {
+         "op": "both",
+         "id": "w2",
+         "text": "√ both",
+         "when": 0.4
+        },
+        {
+         "op": "step",
+         "id": "w2",
+         "left": "x",
+         "right": "9 or −9",
+         "when": 0.7
+        }
+       ]
+      },
+      "Write it as x equals plus or minus 9."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "(x − 2)²",
+       "right": "9",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve x minus 2, squared, equals 9."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solutions",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "5 and −1",
+        "hear": "5 and −1"
+       },
+       {
+        "id": "no",
+        "t": "5 only",
+        "hear": "5 only"
+       }
+      ],
+      "right": "ok",
+      "hint": "x − 2 could be 3 or negative 3.",
+      "not_yet": "Not quite yet. x − 2 can be 3 or −3, so x is 5 or −1.",
+      "then": [
+       {
+        "op": "both",
+        "id": "y",
+        "text": "√ both"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "x − 2",
+        "right": "3 or −3"
+       },
+       {
+        "op": "both",
+        "id": "y",
+        "text": "+ 2"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "x",
+        "right": "5 or −1"
+       }
+      ],
+      "after": "5 and −1!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "If x squared is a number, x can be the positive root or the negative root. Both square to the same number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "equation",
+       "at": "full",
+       "left": "x²",
+       "right": "81",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the solutions of x² = 81?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solutions",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "9 and −9",
+        "hear": "9 and −9"
+       },
+       {
+        "id": "no",
+        "t": "9 only",
+        "hear": "9 only"
+       }
+      ],
+      "right": "ok",
+      "hint": "What about negative 9?",
+      "not_yet": "Not quite yet. Negative 9 squared is 81 too, so x is 9 or −9.",
+      "then": [
+       {
+        "op": "both",
+        "id": "f",
+        "text": "√ both"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "x",
+        "right": "9 or −9"
+       }
+      ],
+      "after": [
+       {
+        "t": "Two roots: plus and minus!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "9 and −9. Plus and minus."
+    }
+   ]
+  }
+ ]
+}

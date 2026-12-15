@@ -1,0 +1,341 @@
+{
+ "id": "alg1-apr1-3",
+ "tag": "POLYNOMIALS · CLOSED",
+ "title": "Still a polynomial?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-APR.A.1-3",
+  "name": "Know polynomials are closed under these operations",
+  "slip": "Isn't sure the answer is still a polynomial"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Closed or not",
+  "problem": "If you add, subtract, or multiply two polynomials, is the result always a polynomial? Is a polynomial divided by a polynomial always a polynomial?",
+  "kid_answer": "",
+  "answer": "Yes; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Adding, subtracting and multiplying polynomials always gives a polynomial, like whole numbers stay whole. Dividing can give a fraction with x on the bottom.",
+ "end": "Add, subtract, multiply: still a polynomial!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an idea.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "polynomial  +  −  ×  polynomial",
+          "= polynomial?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Adding, subtracting and multiplying polynomials."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If you multiply two polynomials, is the answer always a polynomial?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Multiplying x terms gives whole-number powers.",
+      "reply": {
+       "no": [
+        "It always is!",
+        "Every product is a number times x to a whole-number power. That's still a polynomial."
+       ],
+       "yes": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A polynomial has terms like 3x squared and 5: whole-number powers of x.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "(x + 1) + (x² − 4) = x² + x − 3",
+          "(x + 1)(x − 1) = x² − 1"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Adding or multiplying only makes more terms with whole-number powers.",
+      "So the answer is always a polynomial, just like whole numbers stay whole when you add or multiply.",
+      {
+       "t": "But dividing can break it. x divided by x squared is 1 over x.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "x ÷ x² = 1/x   not a polynomial",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "(x² + 1) ÷ x = x + 1/x"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is a polynomial divided by a polynomial always a polynomial?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at the 1 over x.",
+      "not_yet": "Not quite yet. Dividing can leave x on the bottom, like 1 over x. That isn't a polynomial.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "1/x has x on the bottom"
+       }
+      ],
+      "after": "No! Dividing can break it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Adding, subtracting and multiplying polynomials always gives a polynomial, like whole numbers stay whole. Dividing can give a fraction with x on the bottom!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "(x + 1)(x − 1) = x² − 1"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the sum, difference or product of polynomials always a polynomial?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "+, −, × give",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "always a polynomial",
+        "hear": "always a polynomial"
+       },
+       {
+        "id": "no",
+        "t": "sometimes not",
+        "hear": "sometimes not"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do whole-number powers stay whole when you multiply?",
+      "not_yet": "Not quite yet. Adding, subtracting and multiplying only make whole-number powers, so the answer is always a polynomial.",
+      "then": [],
+      "after": [
+       {
+        "t": "Add, subtract, multiply: still a polynomial!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Yes. Still a polynomial."
+    }
+   ]
+  }
+ ]
+}

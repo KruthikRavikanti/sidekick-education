@@ -1,0 +1,418 @@
+{
+ "id": "alg1-rei4-1",
+ "tag": "QUADRATICS · COMPLETE THE SQUARE",
+ "title": "Add it to both sides",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.B.4-1",
+  "name": "Complete the square; derive the quadratic formula",
+  "slip": "Adds the square number to one side only"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Complete the square",
+  "problem": "Solve x² + 6x − 7 = 0 by completing the square. Complete the square for x² − 8x = 9.",
+  "kid_answer": "",
+  "answer": "(x + 3)² = 16, so x = 1 or x = −7; (x − 4)² = 25, so x = 9 or −1",
+  "open": true
+ },
+ "facts": [
+  "6 ÷ 2 = 3",
+  "3 × 3 = 9",
+  "7 + 9 = 16",
+  "4 × 4 = 16",
+  "3 + 4 = 7",
+  "8 ÷ 2 = 4",
+  "9 + 16 = 25",
+  "4 + 5 = 9",
+  "4 − 5 = −1"
+ ],
+ "trick": "Take half the x number and square it. Add that to both sides, so the equation stays balanced. Then the left side is a perfect square.",
+ "end": "Add it to both sides!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a quadratic.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "completesquare",
+         "at": "full",
+         "b": 6,
+         "c": -7
+        }
+       ]
+      },
+      "x² + 6x − 7 = 0 as a picture."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "When you add 9 to make a perfect square, does the other side get 9 too?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Both sides?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "An equation has to stay balanced.",
+      "reply": {
+       "no": [
+        "Lots of kids add it to one side.",
+        "Whatever you add to one side, add to the other, or the equation changes."
+       ],
+       "yes": "Right! Both sides."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Half of 6 is 3, and 3 squared is 9. That fills the corner of the square.",
+       "do": [
+        {
+         "op": "next",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "next",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "So x squared plus 6x plus 9 is x plus 3, squared.",
+       "do": [
+        {
+         "op": "all",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "In the equation, add 9 to both sides: x plus 3, squared, equals 16.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "equation",
+         "at": "full",
+         "left": "x² + 6x",
+         "right": "7",
+         "sign": "="
+        },
+        {
+         "op": "both",
+         "id": "w",
+         "text": "+ 9",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "w",
+         "left": "(x + 3)²",
+         "right": "16",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "So x plus 3 is 4 or negative 4. x is 1 or negative 7.",
+       "do": [
+        {
+         "op": "both",
+         "id": "w",
+         "text": "√ both",
+         "when": 0.2
+        },
+        {
+         "op": "step",
+         "id": "w",
+         "left": "x + 3",
+         "right": "4 or −4",
+         "when": 0.5
+        },
+        {
+         "op": "both",
+         "id": "w",
+         "text": "− 3",
+         "when": 0.6
+        },
+        {
+         "op": "step",
+         "id": "w",
+         "left": "x",
+         "right": "1 or −7",
+         "when": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "x² − 8x",
+       "right": "9",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Complete the square for x squared minus 8x equals 9."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Squared",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(x − 4)² = 25",
+        "hear": "(x − 4)² = 25"
+       },
+       {
+        "id": "no",
+        "t": "(x − 4)² = 9",
+        "hear": "(x − 4)² = 9"
+       }
+      ],
+      "right": "ok",
+      "hint": "Half of 8 is 4, and 4 squared is 16. Add it to both sides.",
+      "not_yet": "Not quite yet. Add 16 to both sides, not just the left. 9 + 16 = 25.",
+      "then": [
+       {
+        "op": "both",
+        "id": "y",
+        "text": "+ 16"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "(x − 4)²",
+        "right": "25"
+       }
+      ],
+      "after": "(x − 4)² = 25!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Take half the x number and square it. Add that to both sides, so the equation stays balanced. Then the left side is a perfect square!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "equation",
+       "at": "full",
+       "left": "x² + 6x",
+       "right": "7",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "After completing the square, what is the equation?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "After adding 9",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(x + 3)² = 16",
+        "hear": "(x + 3)² = 16"
+       },
+       {
+        "id": "no",
+        "t": "(x + 3)² = 7",
+        "hear": "(x + 3)² = 7"
+       }
+      ],
+      "right": "ok",
+      "hint": "Did the 7 side get the 9 too?",
+      "not_yet": "Not quite yet. (x + 3)² = 7 adds 9 to one side only. Both sides get 9: 7 + 9 = 16.",
+      "then": [
+       {
+        "op": "both",
+        "id": "f",
+        "text": "+ 9"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "(x + 3)²",
+        "right": "16"
+       }
+      ],
+      "after": [
+       {
+        "t": "Add it to both sides!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "(x + 3)² = 16. Add it to both sides."
+    }
+   ]
+  }
+ ]
+}

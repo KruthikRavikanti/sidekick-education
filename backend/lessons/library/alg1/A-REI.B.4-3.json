@@ -1,0 +1,392 @@
+{
+ "id": "alg1-rei4-3",
+ "tag": "QUADRATICS · FACTORING",
+ "title": "Set it equal to 0 first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.B.4-3",
+  "name": "Solve by factoring",
+  "slip": "Factors without setting the equation to 0"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Solve by factoring",
+  "problem": "Solve x² − 5x + 6 = 0 by factoring. Solve x² − x = 12.",
+  "kid_answer": "",
+  "answer": "2 and 3; 4 and −3",
+  "open": true
+ },
+ "facts": [
+  "2 × 3 = 6",
+  "2 + 3 = 5",
+  "4 × 3 = 12",
+  "4 − 3 = 1",
+  "12 + 1 = 13"
+ ],
+ "trick": "Get 0 on one side, then factor. If two things multiply to 0, one of them must be 0. That gives each answer.",
+ "end": "Set it equal to 0 first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "equation",
+         "at": "full",
+         "left": "x² − 5x + 6",
+         "right": "0",
+         "sign": "="
+        }
+       ]
+      },
+      "Solve x² − 5x + 6 = 0."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If two numbers multiply to 0, must one of them be 0?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One is 0?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Can 3 times 4 ever be 0?",
+      "reply": {
+       "no": [
+        "Think about it.",
+        "The only way to get 0 from multiplying is if one factor is 0."
+       ],
+       "yes": "Right! That's the key."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Find two numbers that multiply to 6 and add to negative 5.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "quadbox",
+         "at": "full",
+         "quad": [
+          -5,
+          6
+         ]
+        },
+        {
+         "op": "pairs",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Negative 2 and negative 3. So it's x minus 2, times x minus 3.",
+       "do": [
+        {
+         "op": "factors",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "One bracket must be 0. So x is 2 or x is 3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "(x − 2)(x − 3) = 0",
+          "x − 2 = 0  or  x − 3 = 0",
+          "x = 2  or  x = 3"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "x² − x",
+       "right": "12",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve x squared minus x equals 12. Get 0 on one side first."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solutions",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4 and −3",
+        "hear": "4 and −3"
+       },
+       {
+        "id": "no",
+        "t": "12 and 13",
+        "hear": "12 and 13"
+       }
+      ],
+      "right": "ok",
+      "hint": "Subtract 12 so one side is 0.",
+      "not_yet": "Not quite yet. x(x − 1) = 12 doesn't mean a factor is 12. Make it x² − x − 12 = 0, then factor: (x − 4)(x + 3).",
+      "then": [
+       {
+        "op": "both",
+        "id": "y",
+        "text": "− 12"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "x² − x − 12",
+        "right": "0"
+       },
+       {
+        "op": "both",
+        "id": "y",
+        "text": "factor"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "(x − 4)(x + 3)",
+        "right": "0"
+       }
+      ],
+      "after": "4 and −3!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Get 0 on one side, then factor. If two things multiply to 0, one of them must be 0. That gives each answer!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "quadbox",
+       "at": "full",
+       "quad": [
+        -5,
+        6
+       ]
+      },
+      {
+       "op": "pairs",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the solutions of x² − 5x + 6 = 0?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solutions",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2 and 3",
+        "hear": "2 and 3"
+       },
+       {
+        "id": "no",
+        "t": "−2 and −3",
+        "hear": "−2 and −3"
+       }
+      ],
+      "right": "ok",
+      "hint": "Set each bracket equal to 0.",
+      "not_yet": "Not quite yet. Set each bracket to 0. x − 2 = 0, so x = 2. And x − 3 = 0, so x = 3.",
+      "then": [
+       {
+        "op": "factors",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Set it equal to 0 first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "2 and 3. Set it equal to 0 first."
+    }
+   ]
+  }
+ ]
+}

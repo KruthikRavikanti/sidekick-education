@@ -1,0 +1,447 @@
+{
+ "id": "alg1-ced2-2",
+ "tag": "MODELING · GRAPHS",
+ "title": "Label it, scale it, then draw",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-CED.A.2-2",
+  "name": "Graph them with labeled, scaled axes",
+  "slip": "Draws a line with no labels or an uneven scale"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Graph the fare",
+  "problem": "Graph C = 2m + 3 with labeled axes for 0 to 10 miles. What should the axis labels be?",
+  "kid_answer": "",
+  "answer": "A line from (0, 3) to (10, 23), with miles across and cost in dollars up; miles and cost in dollars",
+  "open": true
+ },
+ "facts": [
+  "2 × 0 + 3 = 3",
+  "2 × 5 + 3 = 13",
+  "2 × 10 + 3 = 23",
+  "30 ÷ 10 = 3"
+ ],
+ "trick": "A graph needs labeled axes with units, and an even scale on each one. Then plot a few points and draw the line.",
+ "end": "Label it, scale it, then draw!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a grid.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 10,
+         "ymin": 0,
+         "ymax": 30,
+         "ystep": 3,
+         "big": true
+        }
+       ]
+      },
+      "A grid for the taxi fare, C = 2m + 3."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a reader understand this graph without axis labels?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Without labels?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What do the numbers stand for?",
+      "reply": {
+       "yes": [
+        "Lots of kids skip the labels.",
+        "Without labels, nobody knows what the numbers mean."
+       ],
+       "no": "Right! Label first."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Label the axes: miles across, cost in dollars up.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 10,
+         "ymin": 0,
+         "ymax": 30,
+         "ystep": 3,
+         "xlabel": "miles",
+         "ylabel": "cost ($)",
+         "big": true
+        }
+       ]
+      },
+      "Each step up is 3 dollars, the same all the way. That's an even scale.",
+      {
+       "t": "Plot points: 0 miles is 3 dollars, 5 miles is 13, 10 miles is 23.",
+       "do": [
+        {
+         "op": "point",
+         "id": "w",
+         "x": 0,
+         "y": 3
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "x": 5,
+         "y": 13
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "x": 10,
+         "y": 23
+        }
+       ]
+      },
+      {
+       "t": "Then draw the line through them.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "through": [
+          [
+           0,
+           3
+          ],
+          [
+           10,
+           23
+          ]
+         ],
+         "color": "sun"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 10,
+       "ymin": 0,
+       "ymax": 30,
+       "ystep": 3,
+       "big": true
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "through": [
+        [
+         0,
+         3
+        ],
+        [
+         10,
+         23
+        ]
+       ],
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What should the axis labels be?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Labels",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "miles, cost ($)",
+        "hear": "miles, cost ($)"
+       },
+       {
+        "id": "no",
+        "t": "x and y",
+        "hear": "x and y"
+       }
+      ],
+      "right": "ok",
+      "hint": "What do the numbers stand for?",
+      "not_yet": "Not quite yet. x and y don't say what's measured. Label them miles and cost in dollars.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "coordgrid",
+        "at": "full",
+        "xmin": 0,
+        "xmax": 10,
+        "ymin": 0,
+        "ymax": 30,
+        "ystep": 3,
+        "xlabel": "miles",
+        "ylabel": "cost ($)",
+        "big": true
+       },
+       {
+        "op": "line",
+        "id": "y2",
+        "through": [
+         [
+          0,
+          3
+         ],
+         [
+          10,
+          23
+         ]
+        ],
+        "color": "sun"
+       }
+      ],
+      "after": "Miles and cost!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A graph needs labeled axes with units, and an even scale on each one. Then plot a few points and draw the line!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 10,
+       "ymin": 0,
+       "ymax": 30,
+       "ystep": 3,
+       "xlabel": "miles",
+       "ylabel": "cost ($)",
+       "big": true
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "through": [
+        [
+         0,
+         3
+        ],
+        [
+         10,
+         23
+        ]
+       ],
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does a 10 mile ride cost?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Cost at 10 miles",
+      "right": 23,
+      "proof": "2 × 10 + 3 = 23",
+      "tiles": [
+       23,
+       20,
+       13
+      ],
+      "slip": 20,
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 10,
+        "y": 23,
+        "label": "(10, 23)"
+       }
+      ],
+      "hint": "Use C = 2m + 3 with m = 10.",
+      "not_yet": "Not quite yet. 20 forgets the 3 dollar start. 2 × 10 + 3 = 23.",
+      "after": [
+       {
+        "t": "Label it, scale it, then draw!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "23 dollars."
+    }
+   ]
+  }
+ ]
+}

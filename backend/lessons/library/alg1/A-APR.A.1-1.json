@@ -1,0 +1,411 @@
+{
+ "id": "alg1-apr1-1",
+ "tag": "POLYNOMIALS · ADD AND SUBTRACT",
+ "title": "The minus hits every term",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-APR.A.1-1",
+  "name": "Add and subtract polynomials",
+  "slip": "Doesn't give the minus to every term"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Subtract polynomials",
+  "problem": "(3x² + 2x − 5) − (x² − 4x + 1) = ? (x² + 3) + (2x² − x − 7) = ?",
+  "kid_answer": "",
+  "answer": "2x² + 6x − 6; 3x² − x − 4",
+  "open": true
+ },
+ "facts": [
+  "3 − 1 = 2",
+  "2 + 4 = 6",
+  "5 + 1 = 6",
+  "1 + 2 = 3",
+  "3 − 7 = −4"
+ ],
+ "trick": "Subtracting a polynomial means subtracting every term in it. Change the sign of each term inside, then combine like terms.",
+ "end": "The minus hits every term!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a subtraction.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "(3x² + 2x − 5) − (x² − 4x + 1)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Subtract one polynomial from another."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "When you subtract x squared minus 4x plus 1, does the minus change every term inside?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every term?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Subtracting a group means taking away all of it.",
+      "reply": {
+       "no": [
+        "Lots of kids only change the first term.",
+        "The minus goes to every term: minus x squared, plus 4x, minus 1."
+       ],
+       "yes": "Right! Every term."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The minus sign in front means times negative 1, for every term inside.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "distribute",
+         "at": "full",
+         "out": "−1",
+         "terms": [
+          "x^2",
+          "-4x",
+          "1"
+         ]
+        },
+        {
+         "op": "arrow",
+         "id": "w",
+         "when": 0.3
+        },
+        {
+         "op": "multiply",
+         "id": "w",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "So it becomes negative x squared, plus 4x, minus 1.",
+       "do": [
+        {
+         "op": "result",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now line up the like terms.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "liketerms",
+         "at": "full",
+         "terms": [
+          "3x^2",
+          "2x",
+          "-5",
+          "-x^2",
+          "4x",
+          "-1"
+         ]
+        },
+        {
+         "op": "sort",
+         "id": "w2",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "3 minus 1 is 2. 2 plus 4 is 6. And negative 5 minus 1 is negative 6.",
+       "do": [
+        {
+         "op": "combine",
+         "id": "w2",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "liketerms",
+       "at": "full",
+       "terms": [
+        "x^2",
+        "3",
+        "2x^2",
+        "-x",
+        "-7"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Add x squared plus 3, and 2x squared minus x minus 7."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The sum",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3x² − x − 4",
+        "hear": "3x² − x − 4"
+       },
+       {
+        "id": "no",
+        "t": "3x² − x + 4",
+        "hear": "3x² − x + 4"
+       }
+      ],
+      "right": "ok",
+      "hint": "3 and negative 7: what do they make?",
+      "not_yet": "Not quite yet. 3 plus negative 7 is negative 4, so the answer ends in minus 4.",
+      "then": [
+       {
+        "op": "sort",
+        "id": "y"
+       },
+       {
+        "op": "combine",
+        "id": "y"
+       }
+      ],
+      "after": "3x² − x − 4!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Subtracting a polynomial means subtracting every term in it. Change the sign of each term inside, then combine like terms!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "liketerms",
+       "at": "full",
+       "terms": [
+        "3x^2",
+        "2x",
+        "-5",
+        "-x^2",
+        "4x",
+        "-1"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is (3x² + 2x − 5) − (x² − 4x + 1)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The difference",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2x² + 6x − 6",
+        "hear": "2x² + 6x − 6"
+       },
+       {
+        "id": "no",
+        "t": "2x² − 2x − 4",
+        "hear": "2x² − 2x − 4"
+       }
+      ],
+      "right": "ok",
+      "hint": "Did the minus reach every term?",
+      "not_yet": "Not quite yet. 2x² − 2x − 4 only changed the first term. Change every sign: −x² + 4x − 1, then combine.",
+      "then": [
+       {
+        "op": "sort",
+        "id": "f"
+       },
+       {
+        "op": "combine",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "The minus hits every term!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The minus hits every term."
+    }
+   ]
+  }
+ ]
+}

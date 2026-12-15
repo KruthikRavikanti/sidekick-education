@@ -1,0 +1,367 @@
+{
+ "id": "alg1-ced3-2",
+ "tag": "MODELING · DOES IT MAKE SENSE?",
+ "title": "Check it against the real world",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-CED.A.3-2",
+  "name": "Decide whether a solution is viable in context",
+  "slip": "Accepts a negative or fractional answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Possible or not",
+  "problem": "For 10p + 2d ≤ 50, is (p, d) = (3, 12) possible? Is (−1, 20)? A solution says 4.5 buses are needed. What is the real answer?",
+  "kid_answer": "",
+  "answer": "The first is not (54 > 50); the second is not (negative pizzas); 5 buses",
+  "open": true
+ },
+ "facts": [
+  "10 × 3 = 30",
+  "2 × 12 = 24",
+  "30 + 24 = 54",
+  "10 × 1 = 10",
+  "2 × 10 = 20",
+  "10 + 20 = 30"
+ ],
+ "trick": "A solution has to fit the math and the real world. Check the inequality, then ask: can this amount really happen?",
+ "end": "Check it against the real world!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the budget.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 6,
+         "ymin": 0,
+         "ymax": 30,
+         "ystep": 5,
+         "xlabel": "pizzas",
+         "ylabel": "drinks",
+         "big": true
+        },
+        {
+         "op": "region",
+         "id": "t",
+         "m": -5,
+         "b": 25,
+         "side": "below"
+        }
+       ]
+      },
+      "The pizza and drink budget, shaded."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If an answer fits the inequality, is it always possible in real life?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could you buy half a pizza box, or negative drinks?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at the math.",
+        "Real life adds rules too, like no negative amounts."
+       ],
+       "no": "Right! Check real life too."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Try 3 pizzas and 12 drinks: 30 plus 24 is 54.",
+       "do": [
+        {
+         "op": "point",
+         "id": "t",
+         "x": 3,
+         "y": 12,
+         "label": "(3, 12)",
+         "color": "orange"
+        }
+       ]
+      },
+      "54 is more than 50, so it's over budget. Not possible.",
+      {
+       "t": "Try 1 pizza and 10 drinks: 10 plus 20 is 30. That fits.",
+       "do": [
+        {
+         "op": "point",
+         "id": "t",
+         "x": 1,
+         "y": 10,
+         "label": "(1, 10)",
+         "color": "sun"
+        }
+       ]
+      },
+      "And negative 1 pizza? It might fit the math, but you can't buy negative pizzas."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "You need 4.5 buses."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A solution says 4.5 buses are needed. How many buses do you really need?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Buses",
+      "right": 5,
+      "proof": "4 + 1 = 5",
+      "tiles": [
+       5,
+       4,
+       4.5
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "round up: 5 buses"
+       }
+      ],
+      "hint": "Can half a bus drive?",
+      "not_yet": "Not quite yet. 4 buses can't fit everyone. You can't have half a bus, so round up to 5.",
+      "after": "5 buses!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A solution has to fit the math and the real world. Check the inequality, then ask: can this amount really happen!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 30,
+       "ystep": 5,
+       "xlabel": "pizzas",
+       "ylabel": "drinks",
+       "big": true
+      },
+      {
+       "op": "region",
+       "id": "f",
+       "m": -5,
+       "b": 25,
+       "side": "below"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 3 pizzas and 12 drinks possible?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(3, 12)?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it costs 54",
+        "hear": "no, it costs 54"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find 10 × 3 + 2 × 12.",
+      "not_yet": "Not quite yet. 10 × 3 + 2 × 12 = 54, which is over the 50 dollars.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 3,
+        "y": 12,
+        "label": "(3, 12)",
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Check it against the real world!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Check it against the real world."
+    }
+   ]
+  }
+ ]
+}

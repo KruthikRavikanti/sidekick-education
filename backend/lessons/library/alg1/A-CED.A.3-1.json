@@ -1,0 +1,363 @@
+{
+ "id": "alg1-ced3-1",
+ "tag": "MODELING · CONSTRAINTS",
+ "title": "Don't forget zero",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-CED.A.3-1",
+  "name": "Write constraints as equations or inequalities",
+  "slip": "Leaves out that amounts can't be negative"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pizza budget",
+  "problem": "You have 50 dollars for pizzas (p, 10 dollars each) and drinks (d, 2 dollars each). Write the constraints. A bus holds at most 40 students s and needs at least 2 adults a. Write the constraints.",
+  "kid_answer": "",
+  "answer": "10p + 2d ≤ 50, p ≥ 0, d ≥ 0; s + a ≤ 40, a ≥ 2",
+  "open": true
+ },
+ "facts": [
+  "10 × 5 = 50",
+  "2 × 25 = 50",
+  "50 ÷ 10 = 5",
+  "50 ÷ 2 = 25"
+ ],
+ "trick": "Write one inequality for each limit in the problem. Then add the hidden ones: you can't buy a negative number of things.",
+ "end": "Don't forget zero!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a grid.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 6,
+         "ymin": 0,
+         "ymax": 30,
+         "ystep": 5,
+         "xlabel": "pizzas",
+         "ylabel": "drinks",
+         "big": true
+        }
+       ]
+      },
+      "Pizzas go across, drinks go up."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the budget the only limit on pizzas and drinks?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only limit?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can you buy negative 2 pizzas?",
+      "reply": {
+       "yes": [
+        "Lots of kids miss the hidden limits.",
+        "You can't buy a negative number of pizzas or drinks. Those are limits too."
+       ],
+       "no": "Right! There are hidden limits."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pizzas cost 10 each, drinks 2 each, and you have 50: 10p plus 2d is at most 50.",
+       "do": [
+        {
+         "op": "region",
+         "id": "t",
+         "m": -5,
+         "b": 25,
+         "side": "below",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "All pizzas: 5. All drinks: 25. The line joins those.",
+       "do": [
+        {
+         "op": "point",
+         "id": "t",
+         "x": 5,
+         "y": 0,
+         "label": "5 pizzas"
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 0,
+         "y": 25,
+         "label": "25 drinks"
+        }
+       ]
+      },
+      "And the hidden limits: p is at least 0, and d is at least 0.",
+      {
+       "t": "So the answers sit in the shaded corner, where p and d are 0 or more.",
+       "do": []
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "at most 40 people on the bus",
+        "at least 2 adults"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A bus holds at most 40 people: s students and a adults. It needs at least 2 adults. Which constraints fit?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Constraints",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "s + a ≤ 40, a ≥ 2",
+        "hear": "s + a ≤ 40, a ≥ 2"
+       },
+       {
+        "id": "no",
+        "t": "s + a ≥ 40, a ≤ 2",
+        "hear": "s + a ≥ 40, a ≤ 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "At most means ≤. At least means ≥.",
+      "not_yet": "Not quite yet. At most 40 is ≤ 40, and at least 2 adults is a ≥ 2.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "s + a ≤ 40",
+         "a ≥ 2,  s ≥ 0"
+        ]
+       }
+      ],
+      "after": "s + a ≤ 40, a ≥ 2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Write one inequality for each limit in the problem. Then add the hidden ones: you can't buy a negative number of things!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "10p + 2d ≤ 50"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Besides 10p + 2d ≤ 50, what constraints are needed?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Also needed",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "p ≥ 0 and d ≥ 0",
+        "hear": "p ≥ 0 and d ≥ 0"
+       },
+       {
+        "id": "no",
+        "t": "nothing else",
+        "hear": "nothing else"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can you buy negative pizzas?",
+      "not_yet": "Not quite yet. You can't buy a negative number, so p ≥ 0 and d ≥ 0 are constraints too.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "p ≥ 0,  d ≥ 0"
+       }
+      ],
+      "after": [
+       {
+        "t": "Don't forget zero!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "p ≥ 0 and d ≥ 0. Don't forget zero."
+    }
+   ]
+  }
+ ]
+}

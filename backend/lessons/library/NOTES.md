@@ -698,3 +698,14 @@
 - `revise` with the same before and after makes a plain "weak paragraph" card; then a second `revise` shows the rewrite with marks.
 - Tricks with a colon and a list of three almost always run past 22 words: split them into two sentences.
 - The brief's "dumb" is a banned word; the formal-style lesson uses "super unfair" instead.
+
+## Algebra 1, part 1: polynomials, modeling, equations (A-APR.A to A-REI.B), folder alg1/
+
+- High school lessons go in folders by course: alg1, geo, alg2, precalc, ela9-10, ela11-12 (from tool.py).
+- Each spoken "t" item counts as one sentence for the 22-word limit, even if it holds several sentences. Split long working into a second item.
+- `distribute` with out "−1" shows why the minus reaches every term; `liketerms` then sorts and combines, x² terms included.
+- `quadbox` handles (px + q)(rx + s) and factoring x² + bx + c; `areamodel` with products handles a binomial times a trinomial.
+- `completesquare`, then `equation` steps with "+ 9" on both sides, shows the slip of adding to one side only.
+- Write the equation piece's sides with a true minus (−3x), or the board shows a hyphen.
+- "behind" is banned even as "left behind at school"; "can't fit everyone" works.
+- Keep points off the edges of a coordgrid (pizza grid goes to 6 and 30, not 5 and 25), and keep two labelled points at least two squares apart.

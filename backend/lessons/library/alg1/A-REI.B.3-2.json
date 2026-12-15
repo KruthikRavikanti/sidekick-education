@@ -1,0 +1,455 @@
+{
+ "id": "alg1-rei3-2",
+ "tag": "EQUATIONS · INEQUALITIES",
+ "title": "Negative flips the sign",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.B.3-2",
+  "name": "Solve linear inequalities",
+  "slip": "Doesn't flip the sign when dividing by a negative"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Solve it",
+  "problem": "Solve −3x + 4 ≥ 13. Solve 2x − 5 < 9.",
+  "kid_answer": "",
+  "answer": "x ≤ −3; x < 7",
+  "open": true
+ },
+ "facts": [
+  "13 − 4 = 9",
+  "9 ÷ 3 = 3",
+  "9 + 5 = 14",
+  "14 ÷ 2 = 7",
+  "2 × 1 = 2",
+  "5 × 1 = 5"
+ ],
+ "trick": "Solve an inequality like an equation. But when you multiply or divide both sides by a negative, flip the sign.",
+ "end": "Negative flips the sign!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an inequality.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "equation",
+         "at": "full",
+         "left": "−3x + 4",
+         "right": "13",
+         "sign": "≥"
+        }
+       ]
+      },
+      "Solve −3x + 4 ≥ 13."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "When you divide both sides by a negative, does the sign stay the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stays?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "2 is less than 5. Is negative 2 less than negative 5?",
+      "reply": {
+       "yes": [
+        "Lots of kids keep it.",
+        "2 is less than 5, but negative 2 is more than negative 5. Negatives flip the order."
+       ],
+       "no": "Right! It flips."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "See why. 2 is less than 5.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "numberline",
+         "at": "full",
+         "min": -6,
+         "max": 6,
+         "step": 1
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "k": "a",
+         "v": 2,
+         "label": "2"
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "k": "b",
+         "v": 5,
+         "label": "5"
+        }
+       ]
+      },
+      {
+       "t": "Times negative 1: negative 2 and negative 5. Now negative 2 is more.",
+       "do": [
+        {
+         "op": "point",
+         "id": "w",
+         "k": "c",
+         "v": -2,
+         "label": "−2"
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "k": "d",
+         "v": -5,
+         "label": "−5"
+        }
+       ]
+      },
+      {
+       "t": "Now solve. Subtract 4: negative 3x is at least 9.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "equation",
+         "at": "full",
+         "left": "−3x + 4",
+         "right": "13",
+         "sign": "≥"
+        },
+        {
+         "op": "both",
+         "id": "w2",
+         "text": "− 4",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "w2",
+         "left": "−3x",
+         "right": "9",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Divide by negative 3 and flip the sign: x is at most negative 3.",
+       "do": [
+        {
+         "op": "both",
+         "id": "w2",
+         "text": "÷ (−3)",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "w2",
+         "left": "x",
+         "right": "−3",
+         "sign": "≤",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "2x − 5",
+       "right": "9",
+       "sign": "<"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve 2x minus 5 is less than 9."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solution",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "x < 7",
+        "hear": "x < 7"
+       },
+       {
+        "id": "no",
+        "t": "x > 7",
+        "hear": "x > 7"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do you divide by a negative here?",
+      "not_yet": "Not quite yet. We divide by positive 2, so the sign stays: x < 7.",
+      "then": [
+       {
+        "op": "both",
+        "id": "y",
+        "text": "+ 5"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "2x",
+        "right": "14",
+        "sign": "<"
+       },
+       {
+        "op": "both",
+        "id": "y",
+        "text": "÷ 2"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "x",
+        "right": "7",
+        "sign": "<"
+       }
+      ],
+      "after": "x < 7!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Solve an inequality like an equation. But when you multiply or divide both sides by a negative, flip the sign!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "equation",
+       "at": "full",
+       "left": "−3x + 4",
+       "right": "13",
+       "sign": "≥"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the solution of −3x + 4 ≥ 13?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solution",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "x ≤ −3",
+        "hear": "x ≤ −3"
+       },
+       {
+        "id": "no",
+        "t": "x ≥ −3",
+        "hear": "x ≥ −3"
+       }
+      ],
+      "right": "ok",
+      "hint": "You divided by negative 3.",
+      "not_yet": "Not quite yet. Dividing by negative 3 flips the sign: x ≤ −3.",
+      "then": [
+       {
+        "op": "both",
+        "id": "f",
+        "text": "− 4"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "−3x",
+        "right": "9"
+       },
+       {
+        "op": "both",
+        "id": "f",
+        "text": "÷ (−3)"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "x",
+        "right": "−3",
+        "sign": "≤"
+       }
+      ],
+      "after": [
+       {
+        "t": "Negative flips the sign!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "x ≤ −3. Negative flips the sign."
+    }
+   ]
+  }
+ ]
+}

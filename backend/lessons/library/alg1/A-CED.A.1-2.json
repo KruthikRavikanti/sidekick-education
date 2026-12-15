@@ -1,0 +1,356 @@
+{
+ "id": "alg1-ced1-2",
+ "tag": "MODELING · DOUBLING",
+ "title": "Doubling means times 2",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-CED.A.1-2",
+  "name": "Write quadratic and exponential equations from situations",
+  "slip": "Treats doubling as adding"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Growing population",
+  "problem": "A population of 500 doubles every year. Write an equation for when it reaches 8,000. A square garden has area 144 square feet. Equation for side s?",
+  "kid_answer": "",
+  "answer": "500(2)ᵗ = 8,000, t = 4; s² = 144, s = 12",
+  "open": true
+ },
+ "facts": [
+  "500 × 2 = 1000",
+  "1000 × 2 = 2000",
+  "2000 × 2 = 4000",
+  "4000 × 2 = 8000",
+  "12 × 12 = 144",
+  "500 + 2 = 502"
+ ],
+ "trick": "Doubling means multiplying by 2 each time. So the equation uses a power: start times 2 to the t.",
+ "end": "Doubling means times 2!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a population.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "growth",
+         "at": "full",
+         "start": 500,
+         "add": 500,
+         "times": 2,
+         "steps": 4
+        }
+       ]
+      },
+      "A population of 500 that doubles every year."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does doubling mean adding 2 each year?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add 2?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Double 500. What do you get?",
+      "reply": {
+       "yes": [
+        "Lots of kids add instead of multiply.",
+        "Doubling 500 gives 1000. That's times 2, not plus 2."
+       ],
+       "no": "Right! It's times 2."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each year multiplies by 2. 500, then 1000, then 2000.",
+       "do": [
+        {
+         "op": "step",
+         "id": "p",
+         "n": 2,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Then 4000, then 8000. That's 4 years.",
+       "do": [
+        {
+         "op": "step",
+         "id": "p",
+         "n": 2,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "So the equation is 500 times 2 to the t equals 8000, and t is 4.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "500 × 2ᵗ = 8,000",
+          "t = 4"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "s² = 144"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A square garden has area 144 square feet. How long is each side?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Side (feet)",
+      "right": 12,
+      "proof": "144 ÷ 12 = 12",
+      "tiles": [
+       12,
+       72,
+       36
+      ],
+      "slip": 72,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "s = 12"
+       }
+      ],
+      "hint": "What times itself is 144?",
+      "not_yet": "Not quite yet. 72 is half of 144. A square's side times itself is the area: 12 × 12 = 144.",
+      "after": "12 feet!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Doubling means multiplying by 2 each time. So the equation uses a power: start times 2 to the t!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "growth",
+       "at": "full",
+       "start": 500,
+       "add": 500,
+       "times": 2,
+       "steps": 4
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which equation fits the doubling population?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "500 × 2ᵗ = 8,000",
+        "hear": "500 × 2ᵗ = 8,000"
+       },
+       {
+        "id": "no",
+        "t": "500 + 2t = 8,000",
+        "hear": "500 + 2t = 8,000"
+       }
+      ],
+      "right": "ok",
+      "hint": "Doubling means multiplying.",
+      "not_yet": "Not quite yet. 500 + 2t adds 2 a year. Doubling multiplies by 2, so use a power: 500 × 2ᵗ.",
+      "then": [
+       {
+        "op": "to",
+        "id": "f",
+        "n": 4
+       }
+      ],
+      "after": [
+       {
+        "t": "Doubling means times 2!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Doubling means times 2."
+    }
+   ]
+  }
+ ]
+}

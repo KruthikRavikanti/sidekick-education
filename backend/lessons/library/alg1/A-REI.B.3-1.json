@@ -1,0 +1,391 @@
+{
+ "id": "alg1-rei3-1",
+ "tag": "EQUATIONS · LETTERS AS NUMBERS",
+ "title": "Solve it the same way",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.B.3-1",
+  "name": "Solve linear equations with letter coefficients",
+  "slip": "Writes x = c − b − a, or forgets that a can't be 0"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Letters everywhere",
+  "problem": "Solve ax + b = c for x. Solve 3(x − 4) = 2x + 1.",
+  "kid_answer": "",
+  "answer": "x = (c − b) ÷ a, if a is not 0; 13",
+  "open": true
+ },
+ "facts": [
+  "3 × 4 = 12",
+  "1 + 12 = 13",
+  "3 × 13 − 12 = 27",
+  "2 × 13 + 1 = 27"
+ ],
+ "trick": "Letters act like numbers. Undo the adding first, then undo the multiplying. And you can never divide by 0.",
+ "end": "Solve it the same way!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "equation",
+         "at": "full",
+         "left": "ax + b",
+         "right": "c",
+         "sign": "="
+        }
+       ]
+      },
+      "Solve ax + b = c for x."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To undo a times x, do you subtract a?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Subtract a?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "a is multiplied by x.",
+      "reply": {
+       "yes": [
+        "Lots of kids subtract it.",
+        "a multiplies x, so we divide by a to undo it."
+       ],
+       "no": "Right! Divide by a."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Undo the plus b first: subtract b from both sides.",
+       "do": [
+        {
+         "op": "both",
+         "id": "p",
+         "text": "− b",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "p",
+         "left": "ax",
+         "right": "c − b",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Then undo times a: divide both sides by a.",
+       "do": [
+        {
+         "op": "both",
+         "id": "p",
+         "text": "÷ a",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "p",
+         "left": "x",
+         "right": "(c − b) ÷ a",
+         "when": 0.6
+        }
+       ]
+      },
+      "One catch: a can't be 0, because we can't divide by 0."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "3(x − 4)",
+       "right": "2x + 1",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve 3 times x minus 4 equals 2x plus 1."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 13,
+      "proof": "1 + 12 = 13",
+      "tiles": [
+       13,
+       5,
+       11
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "both",
+        "id": "y",
+        "text": "expand"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "3x − 12",
+        "right": "2x + 1"
+       },
+       {
+        "op": "both",
+        "id": "y",
+        "text": "− 2x"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "x − 12",
+        "right": "1"
+       },
+       {
+        "op": "both",
+        "id": "y",
+        "text": "+ 12"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "x",
+        "right": "13"
+       }
+      ],
+      "hint": "Expand the bracket first.",
+      "not_yet": "Not quite yet. 3(x − 4) is 3x − 12. Take 2x from both sides: x − 12 = 1. So x = 13.",
+      "after": "13!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Letters act like numbers. Undo the adding first, then undo the multiplying. And you can never divide by 0!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "equation",
+       "at": "full",
+       "left": "ax + b",
+       "right": "c",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is ax + b = c solved for x?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "x =",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(c − b) ÷ a",
+        "hear": "(c − b) ÷ a"
+       },
+       {
+        "id": "no",
+        "t": "c − b − a",
+        "hear": "c − b − a"
+       }
+      ],
+      "right": "ok",
+      "hint": "a multiplies x. How do you undo multiplying?",
+      "not_yet": "Not quite yet. Subtracting a doesn't undo a times x. Divide by a: x = (c − b) ÷ a.",
+      "then": [
+       {
+        "op": "both",
+        "id": "f",
+        "text": "− b"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "ax",
+        "right": "c − b"
+       },
+       {
+        "op": "both",
+        "id": "f",
+        "text": "÷ a"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "x",
+        "right": "(c − b) ÷ a"
+       }
+      ],
+      "after": [
+       {
+        "t": "Solve it the same way!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "(c − b) ÷ a. Solve it the same way."
+    }
+   ]
+  }
+ ]
+}
