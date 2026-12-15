@@ -304,20 +304,86 @@ KIT.piece('analogy', {
 });
 
 KIT.piece('angle', {
-  spec: { what: 'An angle: two rays from one point, with an optional protractor.', use: 'Naming angles as acute, right, obtuse or straight, measuring with a protractor, adding angles.', params: { deg: 'size in degrees, 0 to 180', protractor: 'true shows the protractor', label: 'text at the angle, or "deg" to show the number' }, ops: { set: 'deg', protractor: 'show', label: 'text', split: 'deg: a dashed ray inside the angle (0 removes it)' }, knobs: 'open or close the angle by 5 degrees; the value is its size', parts: 'arc, ray', sample: { params: { deg: 60, label: 'deg' }, ops: [{ op: 'protractor' }, { op: 'set', deg: 90 }, { op: 'set', deg: 135 }, { op: 'split', deg: 45 }] }, group: 'Geometry', version: 1 },
-  init(p) { return { d: lim(p.deg === undefined ? 45 : p.deg, 0, 180), pro: !!p.protractor, label: p.label === undefined ? '' : String(p.label), split: 0 }; },
+  spec: { what: 'An angle: two rays from one point, with an optional protractor. The protractor can carry both scales, the way a real one does, and the piece can mark the two numbers where the ray crosses them. A dashed ray can split the angle into two labelled parts that add up.', use: 'Naming angles as acute, right, obtuse or straight, measuring with a protractor, reading the right scale, sketching an angle of a given size, adding angles side by side.', params: { deg: 'size in degrees, 0 to 180', protractor: 'true shows the protractor; "two" shows both scales (inside counts up from the right, outside counts up from the left)', label: 'text at the angle, or "deg" to show the number' }, ops: { set: 'deg', protractor: 'show; two: true for both scales', label: 'text', split: 'deg: a dashed ray inside the angle (0 removes it); labels: true writes each part\'s size', read: 'show: mark the inside and outside numbers where the ray crosses the protractor; pick: in | out lights the one to use', sum: 'show: write the angle under it, as its parts added when it is split (30° + 45° = 75°)' }, knobs: 'open or close the angle by 5 degrees; the value is its size', parts: 'arc, ray, read, sum', sample: { params: { deg: 60, protractor: 'two' }, ops: [{ op: 'read' }, { op: 'read', pick: 'in' }, { op: 'set', deg: 75 }, { op: 'protractor', show: false }, { op: 'split', deg: 30, labels: true }, { op: 'sum' }] }, group: 'Geometry', version: 2 },
+  init(p) { return { d: lim(p.deg === undefined ? 45 : p.deg, 0, 180), pro: p.protractor === 'two' ? 2 : p.protractor ? 1 : 0, label: p.label === undefined ? '' : String(p.label), split: 0, slab: false, read: false, pick: '', sum: false }; },
   width() { return 440; },
-  draw(s) { const cx = 220, cy = 236, ray = (deg, r) => PT(cx, cy, r, 90 - deg); let h = '';
-    if (s.pro) { h += `<path d="M${cx - 190} ${cy} A190 190 0 0 1 ${cx + 190} ${cy}Z" fill="${C.soft}"/>`; rng(19).forEach((i) => { const a = ray(i * 10, 190), b = ray(i * 10, i % 3 === 0 ? 168 : 178), t = ray(i * 10, 152); h += LN(a[0], a[1], b[0], b[1], C.sand, 2); if (i % 3 === 0) h += TX(t[0], t[1] + 5, i * 10, 'xs'); }); }
+  draw(s) { const cx = 220, cy = 236, ray = (deg, r) => PT(cx, cy, r, 90 - deg), sector = (a, b, r, col, part) => { const p0 = ray(a, r), p1 = ray(b, r); return `<path ${part ? `data-part="${part}"` : ''} d="M${cx} ${cy} L${p0[0]} ${p0[1]} A${r} ${r} 0 0 0 ${p1[0]} ${p1[1]}Z" fill="${col}"/>`; }; let h = '';
+    if (s.pro) { h += `<path d="M${cx - 190} ${cy} A190 190 0 0 1 ${cx + 190} ${cy}Z" fill="${C.soft}"/>`;
+      rng(19).forEach((i) => { const big = i % 3 === 0, a = ray(i * 10, 190), b = ray(i * 10, s.pro === 2 ? (big ? 170 : 179) : (big ? 168 : 178)); h += LN(a[0], a[1], b[0], b[1], C.sand, 2);
+        if (big) { const dy = i === 0 || i === 18 ? -14 : 5; if (s.pro === 2) { const o = ray(i * 10, 156), n = ray(i * 10, 124); h += TX(o[0], o[1] + dy, 180 - i * 10, 's') + TX(n[0], n[1] + dy, i * 10, 's'); } else { const t = ray(i * 10, 152); h += TX(t[0], t[1] + dy, i * 10, 'xs'); } } }); }
     const e = ray(s.d, 200), r0 = ray(0, 200), a0 = ray(0, 54), a1 = ray(s.d, 54), m = ray(s.d / 2, 92);
-    h += s.d === 90 ? `<rect data-part="arc" x="${cx}" y="${cy - 44}" width="44" height="44" fill="${C.sun}"/>` : `<path data-part="arc" d="M${cx} ${cy} L${a0[0]} ${a0[1]} A54 54 0 0 0 ${a1[0]} ${a1[1]}Z" fill="${C.sun}"/>`;
+    if (s.split && s.slab) h += `<g data-part="arc">${sector(0, s.split, 62, C.sun)}${sector(s.split, s.d, 62, C.lime)}</g>`;
+    else h += s.d === 90 ? `<rect data-part="arc" x="${cx}" y="${cy - 44}" width="44" height="44" fill="${C.sun}"/>` : `<path data-part="arc" d="M${cx} ${cy} L${a0[0]} ${a0[1]} A54 54 0 0 0 ${a1[0]} ${a1[1]}Z" fill="${C.sun}"/>`;
     h += LN(cx, cy, r0[0], r0[1], C.sand, 6) + `<g data-part="ray">${LN(cx, cy, e[0], e[1], C.orange, 6)}</g>`;
-    if (s.split) { const sp = ray(s.split, 200); h += LN(cx, cy, sp[0], sp[1], C.lime, 4, 'stroke-dasharray="8 7"'); }
-    const lab = s.label === 'deg' ? s.d + '°' : s.label;
-    return SVG(440, 262, h + `<circle cx="${cx}" cy="${cy}" r="8" fill="${C.cream}"/>` + (lab ? TX(m[0], m[1] + 8, lab, 'b') : '')); },
-  ops: { set(s, a) { need(a.deg >= 0 && a.deg <= 180, 'angle.set: 0 to 180'); s.d = a.deg; }, protractor(s, a) { s.pro = a.show !== false; }, label(s, a) { s.label = String(a.text === undefined ? '' : a.text); }, split(s, a) { need(a.deg >= 0 && a.deg <= s.d, 'angle.split: must sit inside the angle'); s.split = a.deg; } },
+    if (s.split) { const sp = ray(s.split, 200); h += LN(cx, cy, sp[0], sp[1], C.lime, 4, 'stroke-dasharray="8 7"');
+      if (s.slab) { const q0 = ray(s.split / 2, 116), q1 = ray((s.split + s.d) / 2, 116); h += TX(q0[0], q0[1] + 9, s.split + '°', 'b sun') + TX(q1[0], q1[1] + 9, (s.d - s.split) + '°', 'b lm'); } }
+    if (s.pro && s.read) { const chip = (r, v, on) => { const c = ray(s.d, r); return `<rect x="${c[0] - 25}" y="${c[1] - 14}" width="50" height="28" rx="9" fill="${on ? C.sun : C.forest}" stroke="${C.sun}" stroke-width="${on ? 0 : 2}"/>` + TX(c[0], c[1] + 6, v, on ? 's dk' : 's'); };
+      h += `<g data-part="read">` + (s.pro === 2 ? chip(156, 180 - s.d, s.pick === 'out') + chip(126, s.d, s.pick === 'in') : chip(152, s.d, s.pick === 'in')) + '</g>'; }
+    const lab = s.split && s.slab ? '' : s.label === 'deg' ? s.d + '°' : s.label;
+    const H = s.sum ? 300 : 262, sum = s.sum ? `<g data-part="sum">${TX(cx, 290, s.split ? s.split + '° + ' + (s.d - s.split) + '° = ' + s.d + '°' : s.d + '°', 'b sun')}</g>` : '';
+    return SVG(440, H, h + `<circle cx="${cx}" cy="${cy}" r="8" fill="${C.cream}"/>` + (lab ? TX(m[0], m[1] + 8, lab, 'b') : '') + sum); },
+  ops: { set(s, a) { need(a.deg >= 0 && a.deg <= 180, 'angle.set: 0 to 180'); s.d = a.deg; if (s.split > s.d) s.split = 0; },
+    protractor(s, a) { s.pro = a.show === false ? 0 : (a.two || s.pro === 2) ? 2 : 1; },
+    label(s, a) { s.label = String(a.text === undefined ? '' : a.text); },
+    split(s, a) { need(a.deg >= 0 && a.deg <= s.d, 'angle.split: must sit inside the angle'); s.split = a.deg; if (a.labels !== undefined) s.slab = !!a.labels; },
+    read(s, a) { need(s.pro, 'angle.read: show the protractor first'); s.read = a.show !== false; s.pick = a.pick === 'in' || a.pick === 'out' ? a.pick : ''; need(!(s.pick === 'out' && s.pro !== 2), 'angle.read: pick out needs the two-scale protractor'); },
+    sum(s, a) { s.sum = a.show !== false; } },
   knobs(s) { return [{ t: 'Open', f() { s.d = lim(s.d + 5, 0, 180); } }, { t: 'Close', f() { s.d = lim(s.d - 5, 0, 180); } }]; },
   value(s) { return s.d; }
+});
+
+KIT.piece('anglecompare', {
+  spec: { what: 'Two angles side by side, each with its own size and its own side length, named A and B. The sides can stretch or shrink while the opening stays the same, and the two angles can be stacked on one corner to see which opens wider.', use: 'What makes an angle bigger: the opening, not the length of its sides. Comparing two angles by stacking them.', params: { angles: 'two angles, each {deg: 10 to 150, len: long | short | a number from 0.35 to 1}', names: 'two names (default ["A", "B"])' }, ops: { stretch: { i: 'which angle', len: 'long | short | a number from 0.35 to 1: new side length (the opening stays the same)' }, stack: { show: 'put both angles on one corner to compare (false puts them back side by side)' }, color: { i: 'one angle', style: 'sun | lime | orange | none: colors its opening' } }, parts: 'a<index>', taps: 'angles (in a tap turn, right is the angle\'s index)', sample: { params: { angles: [{ deg: 40, len: 'long' }, { deg: 90, len: 'short' }] }, ops: [{ op: 'stretch', i: 1, len: 'long' }, { op: 'stretch', i: 1, len: 'short' }, { op: 'stack' }, { op: 'color', i: 1, style: 'lime' }] }, group: 'Geometry', version: 1 },
+  LONG: 200,
+  len(v) { const f = v === undefined || v === 'long' ? 1 : v === 'short' ? 0.42 : +v; need(isFinite(f) && f >= 0.35 && f <= 1, 'anglecompare: len is long, short, or a number from 0.35 to 1'); return f; },
+  fits(a) { const L = a.f * this.LONG, back = Math.max(0, -Math.cos(a.d * Math.PI / 180)) * L; return 20 + back + L <= 286; },
+  init(p) {
+    const A = p.angles || [{ deg: 40, len: 'long' }, { deg: 90, len: 'short' }];
+    need(Array.isArray(A) && A.length === 2, 'anglecompare: give exactly two angles');
+    const angs = A.map((a) => { const d = +a.deg; need(isFinite(d) && d >= 10 && d <= 150, 'anglecompare: each angle is 10 to 150 degrees'); const o = { d, f: this.len(a.len), st: null }; need(this.fits(o), 'anglecompare: a ' + d + ' degree angle that wide needs shorter sides'); return o; });
+    const names = p.names || ['A', 'B']; need(Array.isArray(names) && names.length === 2, 'anglecompare: two names');
+    return { angs, names: names.map(String), stack: false, sel: null };
+  },
+  geo(s) {
+    const pad = 34, gap = 30, rad = (d) => d * Math.PI / 180, one = (a) => { const L = a.f * this.LONG; return { L, back: Math.max(0, -Math.cos(rad(a.d))) * L, rise: Math.sin(rad(a.d)) * L }; };
+    const G = s.angs.map(one), R = Math.max(44, Math.max.apply(null, G.map((g) => g.rise)));
+    if (!s.stack) { const w = G.map((g) => Math.max(150, g.back + g.L + 2 * pad)), cy = Math.round(26 + R); return { G, w, gap, pad, cy, W: Math.round(w[0] + gap + w[1] + 20), H: cy + 64 }; }
+    const back = Math.max.apply(null, G.map((g) => g.back)), L = Math.max.apply(null, G.map((g) => g.L)), cy = Math.round(54 + R);
+    return { G, back, pad, cy, W: Math.round(back + L + 2 * pad + 60), H: cy + 30 };
+  },
+  width(s) { return this.geo(s).W; },
+  draw(s) {
+    const g = this.geo(s), cy = g.cy, H = g.H, rad = (d) => d * Math.PI / 180;
+    const tip = (vx, d, L) => [+(vx + L * Math.cos(rad(d))).toFixed(1), +(cy - L * Math.sin(rad(d))).toFixed(1)];
+    const sector = (vx, d, r, col) => { const p = tip(vx, d, r); return `<path d="M${vx} ${cy} L${vx + r} ${cy} A${r} ${r} 0 0 0 ${p[0]} ${p[1]}Z" fill="${col}"/>`; };
+    const COL = { sun: C.sun, lime: C.lime, orange: C.orange };
+    let h = '';
+    if (!s.stack) {
+      let x0 = 10;
+      s.angs.forEach((a, i) => {
+        const G = g.G[i], w = g.w[i], L = G.L, vx = +(x0 + (w - G.back - L) / 2 + G.back).toFixed(1), e = tip(vx, a.d, L);
+        h += `<g data-part="a${i}" data-tap="angles:${i}"><rect x="${x0}" y="4" width="${w}" height="${H - 8}" rx="18" fill="${s.sel === i ? 'rgba(255,212,92,.18)' : 'transparent'}"/>`;
+        h += sector(vx, a.d, 40, a.st ? COL[a.st] : C.sun) + LN(vx, cy, vx + L, cy, C.cream, 6) + LN(vx, cy, e[0], e[1], C.cream, 6) + `<circle cx="${vx}" cy="${cy}" r="7" fill="${C.cream}"/>`;
+        h += TX(x0 + w / 2, cy + 46, s.names[i], 'b') + '</g>';
+        x0 += w + g.gap;
+      });
+    } else {
+      const vx = +(g.pad + g.back + 10).toFixed(1);
+      const order = [0, 1].sort((x, y) => s.angs[y].d - s.angs[x].d);
+      order.forEach((i, k) => { const a = s.angs[i]; h += `<g data-part="a${i}">` + sector(vx, a.d, k === 0 ? 62 : 40, a.st ? COL[a.st] : (i === 0 ? C.sun : C.lime)) + '</g>'; });
+      [0, 1].sort((x, y) => s.angs[y].f - s.angs[x].f).forEach((i) => { const a = s.angs[i], L = g.G[i].L, e = tip(vx, a.d, L), col = i === 0 ? C.orange : C.cream, n = tip(vx, a.d, L + 26);
+        h += `<g data-tap="angles:${i}">` + LN(vx, cy, vx + L, cy, col, 6) + LN(vx, cy, e[0], e[1], col, 6) + TX(n[0], n[1] + 9, s.names[i], 'b' + (i === 0 ? ' or' : '')) + '</g>'; });
+      h += `<circle cx="${vx}" cy="${cy}" r="7" fill="${C.cream}"/>`;
+    }
+    return SVG(g.W, H, h);
+  },
+  ops: {
+    stretch(s, a) { const i = a.i || 0; need(i === 0 || i === 1, 'anglecompare.stretch: i is 0 or 1'); const o = { d: s.angs[i].d, f: PIECES.anglecompare.len(a.len) }; need(PIECES.anglecompare.fits(o), 'anglecompare.stretch: that angle is too wide for sides that long'); s.angs[i].f = o.f; },
+    stack(s, a) { s.stack = a.show !== false; },
+    color(s, a) { const i = a.i || 0; need(i === 0 || i === 1, 'anglecompare.color: i is 0 or 1'); s.angs[i].st = a.style === 'none' ? null : (a.style || 'sun'); }
+  },
+  tap(s, g, i) { s.sel = s.sel === i ? null : i; },
+  picked(s) { return s.sel === null ? [] : [s.sel]; }
 });
 
 KIT.piece('anglepair', {
@@ -776,7 +842,7 @@ KIT.piece('circle', {
   init(p) { return { unit: !!p.unit, rad: p.r === undefined ? null : { label: String(p.r) }, dia: null, sec: 0, secl: '', edge: false, pts: [], ch: [], tn: [], an: [] }; },
   width() { return 330; },
   draw(s) { const cx = 165, cy = 140, R = 110, at = (deg, r) => PT(cx, cy, r === undefined ? R : r, 90 - deg); let h = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${C.soft}"/>`;
-    if (s.sec) { const e = at(s.sec), m = at(s.sec / 2, 62); h += `<path data-part="sector" d="${s.sec >= 359.99 ? PIECES.pie.arc(cx, cy, R, 0, 360) : `M${cx} ${cy} L${cx + R} ${cy} A${R} ${R} 0 ${s.sec > 180 ? 1 : 0} 0 ${e[0]} ${e[1]}Z`}" fill="${C.sun}"/>` + TX(m[0], m[1] + 6, s.secl, 's dk'); }
+    if (s.sec) { const e = at(s.sec), wide = s.sec >= 40, m = wide ? at(s.sec / 2, 62) : at(s.sec / 2, R + 28); h += `<path data-part="sector" d="${s.sec >= 359.99 ? PIECES.pie.arc(cx, cy, R, 0, 360) : `M${cx} ${cy} L${cx + R} ${cy} A${R} ${R} 0 ${s.sec > 180 ? 1 : 0} 0 ${e[0]} ${e[1]}Z`}" fill="${C.sun}"/>` + TX(m[0], m[1] + 10, s.secl, wide ? 'b dk' : 'b sun'); }
     if (s.unit) h += LN(cx - R - 22, cy, cx + R + 22, cy, C.sand, 2) + LN(cx, cy - R - 22, cx, cy + R + 22, C.sand, 2);
     h += `<circle data-part="edge" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${s.edge ? C.orange : C.sand}" stroke-width="${s.edge ? 8 : 4}"/>`;
     if (s.dia) h += `<g data-part="diameter">${LN(cx - R, cy, cx + R, cy, C.lime, 5)}${TX(cx - 52, cy + 24, s.dia.label, 's lm')}</g>`;

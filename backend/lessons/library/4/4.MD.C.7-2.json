@@ -1,0 +1,335 @@
+{
+ "id": "4-md-c-7-2",
+ "tag": "MATH · MISSING ANGLES",
+ "title": "What's left?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.C.7-2",
+  "name": "Find unknown angles in diagrams",
+  "slip": "Adds when it should subtract"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Split a square corner",
+  "problem": "A right angle is split into two angles. One is 35 degrees. What is the other?",
+  "kid_answer": "",
+  "answer": "55 degrees",
+  "open": true
+ },
+ "facts": [
+  "90 - 35 = 55",
+  "90 + 35 = 125",
+  "35 + 55 = 90",
+  "180 - 110 = 70",
+  "110 + 70 = 180",
+  "180 + 110 = 290"
+ ],
+ "trick": "Know the whole first: a square corner is 90, a straight line is 180. Then take away the part you know.",
+ "end": "55 degrees!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a square corner split in two.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "anglepair",
+         "at": "full",
+         "kind": "corner",
+         "known": 35
+        },
+        {
+         "op": "ask",
+         "id": "p",
+         "when": 0.6
+        }
+       ]
+      },
+      "What's the other angle? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The whole is a square corner, 90 degrees. One part is 35. Do we take 35 from 90, or add it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Find the other",
+      "options": [
+       {
+        "id": "take",
+        "t": "take 35 from 90",
+        "hear": "take 35 from 90"
+       },
+       {
+        "id": "add",
+        "t": "add 35 to 90",
+        "hear": "add 35 to 90"
+       }
+      ],
+      "right": "take",
+      "hint": "The two parts must fit in 90.",
+      "reply": {
+       "add": [
+        "Lots of kids add the numbers they see.",
+        "The parts fit inside 90, so the other part is what's left: take away."
+       ],
+       "take": "Yes! Take away."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Both parts together fill a square corner: 90 degrees.",
+       "do": [
+        {
+         "op": "sum",
+         "id": "p",
+         "when": 0.4
+        }
+       ]
+      },
+      "One part is 35.",
+      {
+       "t": "90 take away 35 is 55.",
+       "do": [
+        {
+         "op": "solve",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "Check: 35 plus 55 is 90."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "anglepair",
+       "at": "full",
+       "kind": "straight",
+       "known": 110
+      },
+      {
+       "op": "ask",
+       "id": "p2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A straight line is 180 degrees. One part is 110. What is the other?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Other angle",
+      "right": 70,
+      "proof": "180 - 110 = 70",
+      "tiles": [
+       70,
+       290,
+       80
+      ],
+      "slip": 290,
+      "then": [
+       {
+        "op": "solve",
+        "id": "p2"
+       }
+      ],
+      "hint": "Take 110 away from 180.",
+      "not_yet": "Not quite yet. 290 adds them. The parts fit inside 180, so take away: 180 - 110.",
+      "after": "70 degrees!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Know the whole first: a square corner is 90, a straight line is 180. Then take away the part you know!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "anglepair",
+       "at": "full",
+       "kind": "corner",
+       "known": 35
+      },
+      {
+       "op": "ask",
+       "id": "p3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the other angle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Other angle",
+      "right": 55,
+      "proof": "90 - 35 = 55",
+      "tiles": [
+       55,
+       125,
+       65
+      ],
+      "slip": 125,
+      "then": [
+       {
+        "op": "solve",
+        "id": "p3"
+       }
+      ],
+      "hint": "Take 35 away from 90.",
+      "not_yet": "Not quite yet. 125 adds them. The parts fit in a square corner: 90 - 35.",
+      "after": [
+       {
+        "t": "55 degrees!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Know the whole, then take away."
+    }
+   ]
+  }
+ ]
+}

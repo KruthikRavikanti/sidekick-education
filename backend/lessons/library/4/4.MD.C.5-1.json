@@ -1,0 +1,348 @@
+{
+ "id": "4-md-c-5-1",
+ "tag": "MATH · ANGLES",
+ "title": "Open wide",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.C.5-1",
+  "name": "Know an angle is two rays with a shared endpoint",
+  "slip": "Thinks longer sides make a bigger angle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Angle A or angle B",
+  "problem": "Angle A has long sides. Angle B has short sides but opens wider. Which angle is larger?",
+  "kid_answer": "",
+  "answer": "Angle B",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An angle is two rays from one point. Its size is how wide it opens. Long or short sides do not change it.",
+ "end": "Angle B!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two angles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "anglecompare",
+         "at": "full",
+         "angles": [
+          {
+           "deg": 35,
+           "len": "long"
+          },
+          {
+           "deg": 85,
+           "len": "short"
+          }
+         ]
+        }
+       ]
+      },
+      "Which angle is bigger? Let's look closely together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What makes an angle bigger: longer sides, or a wider opening?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bigger angle",
+      "options": [
+       {
+        "id": "open",
+        "t": "a wider opening",
+        "hear": "a wider opening"
+       },
+       {
+        "id": "long",
+        "t": "longer sides",
+        "hear": "longer sides"
+       }
+      ],
+      "right": "open",
+      "hint": "Think of a door opening.",
+      "reply": {
+       "long": [
+        "Lots of kids look at the sides.",
+        "An angle's size is how far it opens. The sides can be any length."
+       ],
+       "open": "Yes! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "An angle is two rays that start at the same point.",
+      {
+       "t": "Watch angle B's sides grow longer.",
+       "do": [
+        {
+         "op": "stretch",
+         "id": "a",
+         "i": 1,
+         "len": "long",
+         "when": 0.4
+        }
+       ]
+      },
+      "Longer sides, but the opening stayed the same.",
+      {
+       "t": "Now put both angles on one corner.",
+       "do": [
+        {
+         "op": "stack",
+         "id": "a",
+         "when": 0.4
+        }
+       ]
+      },
+      "B opens wider. So B is the bigger angle."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "anglecompare",
+       "at": "full",
+       "angles": [
+        {
+         "deg": 110,
+         "len": 0.45
+        },
+        {
+         "deg": 50,
+         "len": "long"
+        }
+       ],
+       "names": [
+        "P",
+        "Q"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the bigger angle."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the bigger angle",
+      "on": "a2",
+      "right": [
+       0
+      ],
+      "hint": "Look at the opening, not the sides.",
+      "not_yet": "Not quite yet. Q has longer sides, but P opens wider.",
+      "then": [
+       {
+        "op": "stack",
+        "id": "a2"
+       }
+      ],
+      "after": "P! It opens wider."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An angle is two rays from one point. Its size is how wide it opens. Long or short sides do not change it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "anglecompare",
+       "at": "full",
+       "angles": [
+        {
+         "deg": 35,
+         "len": "long"
+        },
+        {
+         "deg": 85,
+         "len": "short"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which angle is larger?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Larger angle",
+      "must": true,
+      "options": [
+       {
+        "id": "b",
+        "t": "Angle B",
+        "hear": "Angle B"
+       },
+       {
+        "id": "a",
+        "t": "Angle A",
+        "hear": "Angle A"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one opens wider?",
+      "not_yet": "Not quite yet. A has longer sides, but B opens wider.",
+      "then": [
+       {
+        "op": "stack",
+        "id": "a3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Angle B!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look at the opening, not the sides."
+    }
+   ]
+  }
+ ]
+}

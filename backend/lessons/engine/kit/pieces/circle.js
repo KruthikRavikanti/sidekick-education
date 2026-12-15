@@ -3,7 +3,7 @@ KIT.piece('circle', {
   init(p) { return { unit: !!p.unit, rad: p.r === undefined ? null : { label: String(p.r) }, dia: null, sec: 0, secl: '', edge: false, pts: [], ch: [], tn: [], an: [] }; },
   width() { return 330; },
   draw(s) { const cx = 165, cy = 140, R = 110, at = (deg, r) => PT(cx, cy, r === undefined ? R : r, 90 - deg); let h = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${C.soft}"/>`;
-    if (s.sec) { const e = at(s.sec), m = at(s.sec / 2, 62); h += `<path data-part="sector" d="${s.sec >= 359.99 ? PIECES.pie.arc(cx, cy, R, 0, 360) : `M${cx} ${cy} L${cx + R} ${cy} A${R} ${R} 0 ${s.sec > 180 ? 1 : 0} 0 ${e[0]} ${e[1]}Z`}" fill="${C.sun}"/>` + TX(m[0], m[1] + 6, s.secl, 's dk'); }
+    if (s.sec) { const e = at(s.sec), wide = s.sec >= 40, m = wide ? at(s.sec / 2, 62) : at(s.sec / 2, R + 28); h += `<path data-part="sector" d="${s.sec >= 359.99 ? PIECES.pie.arc(cx, cy, R, 0, 360) : `M${cx} ${cy} L${cx + R} ${cy} A${R} ${R} 0 ${s.sec > 180 ? 1 : 0} 0 ${e[0]} ${e[1]}Z`}" fill="${C.sun}"/>` + TX(m[0], m[1] + 10, s.secl, wide ? 'b dk' : 'b sun'); }
     if (s.unit) h += LN(cx - R - 22, cy, cx + R + 22, cy, C.sand, 2) + LN(cx, cy - R - 22, cx, cy + R + 22, C.sand, 2);
     h += `<circle data-part="edge" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${s.edge ? C.orange : C.sand}" stroke-width="${s.edge ? 8 : 4}"/>`;
     if (s.dia) h += `<g data-part="diameter">${LN(cx - R, cy, cx + R, cy, C.lime, 5)}${TX(cx - 52, cy + 24, s.dia.label, 's lm')}</g>`;

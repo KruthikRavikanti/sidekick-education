@@ -1,0 +1,353 @@
+{
+ "id": "4-md-c-5-3",
+ "tag": "MATH · DEGREES",
+ "title": "Tiny turns",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.C.5-3",
+  "name": "Know one degree is 1/360 of a circle",
+  "slip": "Thinks a degree is a length"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Degrees in a circle",
+  "problem": "How many degrees are in a full circle?",
+  "kid_answer": "",
+  "answer": "360",
+  "open": true
+ },
+ "facts": [
+  "90 × 4 = 360",
+  "90 + 90 + 90 = 270",
+  "100 + 100 + 100 = 300",
+  "10 × 9 = 90",
+  "360 ÷ 360 = 1"
+ ],
+ "trick": "A degree is a tiny turn, not a length. 360 of them go all the way around, so one degree is 1/360 of a turn.",
+ "end": "360 degrees!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "circle",
+         "at": "full"
+        }
+       ]
+      },
+      "Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a degree a length, like an inch? Or a tiny turn?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A degree is",
+      "options": [
+       {
+        "id": "turn",
+        "t": "a tiny turn",
+        "hear": "a tiny turn"
+       },
+       {
+        "id": "len",
+        "t": "a length",
+        "hear": "a length"
+       }
+      ],
+      "right": "turn",
+      "hint": "Angles are about turning.",
+      "reply": {
+       "len": [
+        "Lots of kids think a degree is a length.",
+        "A degree measures turning, not how long something is."
+       ],
+       "turn": "Yes! A tiny turn."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Cut one full turn into 360 tiny, equal turns.",
+       "do": [
+        {
+         "op": "edge",
+         "id": "c",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      "Each tiny turn is 1 degree.",
+      {
+       "t": "Here are 10 of them: 10 degrees.",
+       "do": [
+        {
+         "op": "sector",
+         "id": "c",
+         "deg": 10,
+         "label": "10°",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A square corner is 90 of them: 90 degrees.",
+       "do": [
+        {
+         "op": "sector",
+         "id": "c",
+         "deg": 90,
+         "label": "90°",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "All the way around is 360 of them.",
+       "do": [
+        {
+         "op": "sector",
+         "id": "c",
+         "deg": 360,
+         "label": "360°",
+         "when": 0.4
+        }
+       ]
+      },
+      "So 1 degree is 1/360 of a full turn."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "turn",
+       "at": "full",
+       "shape": "arrow",
+       "deg": 270
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The arrow made 3 quarter turns. How many degrees is that?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Degrees",
+      "right": 270,
+      "proof": "90 + 90 + 90 = 270",
+      "tiles": [
+       270,
+       300,
+       180
+      ],
+      "slip": 300,
+      "then": [
+       {
+        "op": "name",
+        "id": "t",
+        "show": true
+       }
+      ],
+      "hint": "Each quarter turn is 90 degrees.",
+      "not_yet": "Not quite yet. A quarter turn is 90 degrees, not 100. Add 90 three times.",
+      "after": "270 degrees!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A degree is a tiny turn, not a length. 360 of them go all the way around, so one degree is 1/360 of a turn!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "circle",
+       "at": "full"
+      },
+      {
+       "op": "sector",
+       "id": "c2",
+       "deg": 90,
+       "label": "90°"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many degrees are in a full circle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Degrees in a full turn",
+      "right": 360,
+      "proof": "90 × 4 = 360",
+      "tiles": [
+       360,
+       100,
+       180
+      ],
+      "slip": 100,
+      "then": [
+       {
+        "op": "sector",
+        "id": "c2",
+        "deg": 360,
+        "label": "360°"
+       }
+      ],
+      "hint": "4 square corners go all the way around.",
+      "not_yet": "Not quite yet. A degree is a tiny turn, and 4 square corners of 90 go all the way around.",
+      "after": [
+       {
+        "t": "360 degrees!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "360 tiny turns make a full turn."
+    }
+   ]
+  }
+ ]
+}

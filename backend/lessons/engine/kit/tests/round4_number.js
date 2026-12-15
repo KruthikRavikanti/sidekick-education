@@ -122,3 +122,29 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   r = run('elapsed', { from: '2:30', to: '4:15' }, []);
   ok('elapsed: end shown when not hidden', r.html.includes('4:15'));
   ok('elapsed: friendly jumps 30 min, 1 hr, 15 min', JSON.stringify(r.s.hops.map((h) => h.t)) === JSON.stringify(['+ 30 min', '+ 1 hr', '+ 15 min'])); }
+
+// angle v2: two scales, reading the ray, labelled parts and the sum line
+{ let r = run('angle', { deg: 60, protractor: 'two' }, []);
+  ok('angle two scales: outside 180 and inside 0 sit at the right', r.text.includes('180') && r.text.includes(' 0 '));
+  r = run('angle', { deg: 60, protractor: 'two' }, [{ op: 'read', pick: 'in' }]);
+  ok('angle read: both numbers at the ray', r.html.includes('data-part="read"') && /\b60\b/.test(r.text) && /\b120\b/.test(r.text));
+  r = run('angle', { deg: 75 }, [{ op: 'split', deg: 30, labels: true }, { op: 'sum' }]);
+  ok('angle split labels: 30° and 45°', r.text.includes('30°') && r.text.includes('45°'));
+  ok('angle sum: 30° + 45° = 75°', r.text.includes('30° + 45° = 75°'));
+  r = run('angle', { deg: 75, label: 'deg' }, [{ op: 'sum' }]);
+  ok('angle sum without a split', r.text.includes('75°'));
+  refuses('angle read needs the protractor', () => run('angle', { deg: 60 }, [{ op: 'read' }]));
+  refuses('angle read out needs two scales', () => run('angle', { deg: 60, protractor: true }, [{ op: 'read', pick: 'out' }]));
+  r = run('angle', { deg: 60, protractor: true, label: 'deg' }, []);
+  ok('angle one scale still works', r.text.includes('60°')); }
+
+// anglecompare
+{ let r = run('anglecompare', { angles: [{ deg: 40, len: 'long' }, { deg: 100, len: 'short' }] }, []);
+  ok('anglecompare: names A and B', r.text.includes('A') && r.text.includes('B'));
+  r = run('anglecompare', { angles: [{ deg: 40, len: 'long' }, { deg: 100, len: 'short' }] }, [{ op: 'stretch', i: 0, len: 'short' }]);
+  ok('anglecompare: stretch keeps the opening', r.s.angs[0].d === 40 && r.s.angs[0].f === 0.42);
+  r = run('anglecompare', { angles: [{ deg: 40, len: 'long' }, { deg: 100, len: 'short' }] }, [{ op: 'stack' }]);
+  ok('anglecompare: stack draws both on one corner', r.s.stack && (r.html.match(/<circle/g) || []).length === 1);
+  refuses('anglecompare: wide angle with long sides', () => run('anglecompare', { angles: [{ deg: 40 }, { deg: 140, len: 'long' }] }, []));
+  refuses('anglecompare: needs two angles', () => run('anglecompare', { angles: [{ deg: 40 }] }, []));
+  refuses('anglecompare: stretch too long for a wide angle', () => run('anglecompare', { angles: [{ deg: 40 }, { deg: 130, len: 'short' }] }, [{ op: 'stretch', i: 1, len: 'long' }])); }

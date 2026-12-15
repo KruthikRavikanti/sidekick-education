@@ -1,0 +1,392 @@
+{
+ "id": "4-md-b-4-2",
+ "tag": "MATH · LINE PLOTS",
+ "title": "How much longer?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.B.4-2",
+  "name": "Solve add and subtract problems using the line plot",
+  "slip": "Adds instead of taking away"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Longest and shortest",
+  "problem": "The longest bug is 7/8 inch and the shortest is 3/8 inch. What is the difference?",
+  "kid_answer": "",
+  "answer": "4/8 inch (1/2 inch)",
+  "open": true
+ },
+ "facts": [
+  "7 - 3 = 4",
+  "7/8 - 3/8 = 4/8",
+  "4/8 = 1/2",
+  "3 + 7 = 10",
+  "1/4 + 1/4 = 2/4",
+  "1 + 1 = 2",
+  "2/4 = 1/2"
+ ],
+ "trick": "A difference means how much longer, so take away. Read the lengths under the dots, not how many dots there are.",
+ "end": "4/8 inch, which is 1/2 inch!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line plot of bug lengths.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "dotplot",
+         "at": "full",
+         "min": 0,
+         "max": 1,
+         "step": "1/8",
+         "counts": {
+          "3/8": 1,
+          "1/2": 2,
+          "5/8": 3,
+          "7/8": 1
+         },
+         "lowest": false,
+         "big": true,
+         "title": "Bug lengths (inches)"
+        }
+       ]
+      },
+      "How much longer is the longest bug? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How much longer is the longest bug? Do we add, or take away?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How much longer",
+      "options": [
+       {
+        "id": "take",
+        "t": "take away",
+        "hear": "take away"
+       },
+       {
+        "id": "add",
+        "t": "add",
+        "hear": "add"
+       }
+      ],
+      "right": "take",
+      "hint": "Longer by how much means a difference.",
+      "reply": {
+       "add": [
+        "Lots of kids add the two lengths.",
+        "How much longer means the difference, so take away."
+       ],
+       "take": "Yes! Let's take away."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The shortest bug sits at 3/8.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "v": "3/8",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The longest sits at 7/8.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "v": "7/8",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The difference is the space between them.",
+       "do": [
+        {
+         "op": "range",
+         "id": "d",
+         "when": 0.4
+        }
+       ]
+      },
+      "7 eighths take away 3 eighths is 4 eighths.",
+      "So the longest bug is 4/8 inch longer. That's 1/2 inch."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "dotplot",
+       "at": "full",
+       "min": 0,
+       "max": 1,
+       "step": "1/4",
+       "counts": {
+        "1/4": 2,
+        "1/2": 1,
+        "3/4": 2
+       },
+       "lowest": true,
+       "big": true,
+       "title": "Shells (inches)"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Two shells are 1/4 inch each. Put them end to end. How long are they together?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Together",
+      "must": true,
+      "options": [
+       {
+        "id": "24",
+        "t": "2/4 inch",
+        "hear": "2/4 inch"
+       },
+       {
+        "id": "28",
+        "t": "2/8 inch",
+        "hear": "2/8 inch"
+       },
+       {
+        "id": "14",
+        "t": "1/4 inch",
+        "hear": "1/4 inch"
+       }
+      ],
+      "right": "24",
+      "hint": "1 fourth plus 1 fourth.",
+      "not_yet": "Not quite yet. Add the fourths: 1 fourth plus 1 fourth is 2 fourths. The size of the parts stays the same.",
+      "then": [
+       {
+        "op": "color",
+        "id": "d2",
+        "v": "1/4"
+       }
+      ],
+      "after": "2/4 inch! That's 1/2 inch."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A difference means how much longer, so take away. Read the lengths under the dots, not how many dots there are!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "dotplot",
+       "at": "full",
+       "min": 0,
+       "max": 1,
+       "step": "1/8",
+       "counts": {
+        "3/8": 1,
+        "1/2": 2,
+        "5/8": 3,
+        "7/8": 1
+       },
+       "lowest": false,
+       "big": true,
+       "title": "Bug lengths (inches)"
+      },
+      {
+       "op": "color",
+       "id": "d3",
+       "v": "3/8"
+      },
+      {
+       "op": "color",
+       "id": "d3",
+       "v": "7/8"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the difference between the longest and shortest bug?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Difference",
+      "must": true,
+      "options": [
+       {
+        "id": "48",
+        "t": "4/8 inch",
+        "hear": "4/8 inch"
+       },
+       {
+        "id": "108",
+        "t": "10/8 inch",
+        "hear": "10/8 inch"
+       }
+      ],
+      "right": "48",
+      "hint": "Take away: 7 eighths minus 3 eighths.",
+      "not_yet": "Not quite yet. 10/8 adds them. How much longer means take away: 7/8 minus 3/8.",
+      "then": [
+       {
+        "op": "range",
+        "id": "d3"
+       }
+      ],
+      "after": [
+       {
+        "t": "4/8 inch, which is 1/2 inch!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "How much longer? Take away."
+    }
+   ]
+  }
+ ]
+}

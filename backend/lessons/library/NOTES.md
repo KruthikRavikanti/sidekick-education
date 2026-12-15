@@ -232,3 +232,11 @@
 - Watch lines about perimeter need a perimeter board. Show a fresh example on a write piece (22 ft, length 8 ft) whose answer differs from the turn's.
 - "Wrong" hides in replies too ("the wrong formula"). Say "the other formula".
 - Chips like 10:75 are useful kid slips. Back the 75 with a fact such as 50 + 25 = 75.
+
+## Grade 4 line plots and angles (4.MD.B, 4.MD.C)
+- New piece: anglecompare draws two angles side by side with their own side lengths, can stretch the sides while the opening stays, and can stack both on one corner. Its canvas hugs the angles so they draw large.
+- angle now has a two-scale protractor (protractor: "two"), a read op that marks the inside and outside numbers where the ray crosses (pick: in lights the one to use), labelled parts on a split (split labels: true) and a sum line (30° + 45° = 75°). The 0 and 180 labels sit above the baseline so the flat ray never hides the 0.
+- circle slice labels are big now: inside the slice when it is 40° or more, just outside the circle for a thin slice.
+- The write piece stacks fractions; commas between stacked fractions look like primes. Separate a list of fractions with spaces.
+- A dotplot with lowest: false labels every mark in eighths (2/8, 4/8), which makes taking away eighths easy to see. Use lowest: true when the data is in halves and fourths.
+- The adjust turn on angle moves 5 degrees a press. Start near the target (90 for 110) so it takes a few presses, not twenty.

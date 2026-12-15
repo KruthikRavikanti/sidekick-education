@@ -1,0 +1,340 @@
+{
+ "id": "4-md-c-6-1",
+ "tag": "MATH · PROTRACTORS",
+ "title": "Pick the right row",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.C.6-1",
+  "name": "Measure angles with a protractor",
+  "slip": "Reads the wrong scale"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "60 or 120?",
+  "problem": "An angle opens less than a square corner. The protractor shows 60 and 120 at the ray. Which is the measure?",
+  "kid_answer": "",
+  "answer": "60 degrees",
+  "open": true
+ },
+ "facts": [
+  "180 - 60 = 120",
+  "180 - 130 = 50",
+  "60 < 90",
+  "130 > 90"
+ ],
+ "trick": "Use the row of numbers that starts at 0 on the flat ray. Then check: smaller than a square corner means less than 90.",
+ "end": "60 degrees!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an angle on a protractor.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "angle",
+         "at": "full",
+         "deg": 60,
+         "protractor": "two"
+        },
+        {
+         "op": "read",
+         "id": "a",
+         "when": 0.8
+        }
+       ]
+      },
+      "Two numbers! Which one is right? Let's look together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "This angle is smaller than a square corner. So is it less than 90 degrees, or more?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The angle is",
+      "options": [
+       {
+        "id": "less",
+        "t": "less than 90",
+        "hear": "less than 90"
+       },
+       {
+        "id": "more",
+        "t": "more than 90",
+        "hear": "more than 90"
+       }
+      ],
+      "right": "less",
+      "hint": "A square corner is 90.",
+      "reply": {
+       "more": [
+        "Lots of kids pick the bigger number.",
+        "Smaller than a square corner means less than 90 degrees."
+       ],
+       "less": "Yes! Less than 90."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "A protractor has two rows of numbers.",
+      "The flat ray points at 0 on the inside row.",
+      {
+       "t": "So count up the inside row to the other ray: 60.",
+       "do": [
+        {
+         "op": "read",
+         "id": "a",
+         "pick": "in",
+         "when": 0.5
+        }
+       ]
+      },
+      "The outside row starts at 0 on the other side. That's why it says 120.",
+      "A small angle can't be 120. It's 60 degrees."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "angle",
+       "at": "full",
+       "deg": 130,
+       "protractor": "two"
+      },
+      {
+       "op": "read",
+       "id": "a2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This angle opens wider than a square corner. The ray crosses 50 and 130. Which is it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The angle is",
+      "must": true,
+      "options": [
+       {
+        "id": "130",
+        "t": "130°",
+        "hear": "130°"
+       },
+       {
+        "id": "50",
+        "t": "50°",
+        "hear": "50°"
+       }
+      ],
+      "right": "130",
+      "hint": "Wider than a square corner means more than 90.",
+      "not_yet": "Not quite yet. The flat ray sits on 0 on the inside row. Count up that row: 130.",
+      "then": [
+       {
+        "op": "read",
+        "id": "a2",
+        "pick": "in"
+       }
+      ],
+      "after": "130 degrees!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Use the row of numbers that starts at 0 on the flat ray. Then check: smaller than a square corner means less than 90!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "angle",
+       "at": "full",
+       "deg": 60,
+       "protractor": "two"
+      },
+      {
+       "op": "read",
+       "id": "a3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the measure?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The angle is",
+      "must": true,
+      "options": [
+       {
+        "id": "60",
+        "t": "60°",
+        "hear": "60°"
+       },
+       {
+        "id": "120",
+        "t": "120°",
+        "hear": "120°"
+       }
+      ],
+      "right": "60",
+      "hint": "Start at 0 on the flat ray.",
+      "not_yet": "Not quite yet. 120 is on the row that starts on the other side. Smaller than a square corner is less than 90.",
+      "then": [
+       {
+        "op": "read",
+        "id": "a3",
+        "pick": "in"
+       }
+      ],
+      "after": [
+       {
+        "t": "60 degrees!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Start at 0 on the flat ray."
+    }
+   ]
+  }
+ ]
+}

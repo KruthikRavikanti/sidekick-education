@@ -1,0 +1,352 @@
+{
+ "id": "4-md-c-5-2",
+ "tag": "MATH · ANGLES AND TURNS",
+ "title": "Slices of a turn",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.C.5-2",
+  "name": "Measure an angle as a fraction of a circle",
+  "slip": "Cannot connect a turn to an angle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A quarter turn",
+  "problem": "A quarter turn is what fraction of a full circle? How many degrees?",
+  "kid_answer": "",
+  "answer": "1/4; 90 degrees",
+  "open": true
+ },
+ "facts": [
+  "360 ÷ 4 = 90",
+  "360 ÷ 2 = 180",
+  "90 + 90 = 180",
+  "100 ÷ 4 = 25",
+  "90 × 4 = 360",
+  "1 + 1 + 1 + 1 = 4"
+ ],
+ "trick": "A full turn is 360 degrees. Cut it into equal slices: a quarter turn is 1/4 of 360, which is 90 degrees.",
+ "end": "1/4 of a turn, 90 degrees!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an arrow making a quarter turn.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "turn",
+         "at": "full",
+         "shape": "arrow",
+         "deg": 90
+        }
+       ]
+      },
+      "Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many quarter turns make one full turn?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Full turn",
+      "options": [
+       {
+        "id": "4",
+        "t": "4 quarter turns",
+        "hear": "4 quarter turns"
+       },
+       {
+        "id": "2",
+        "t": "2 quarter turns",
+        "hear": "2 quarter turns"
+       }
+      ],
+      "right": "4",
+      "hint": "Quarter means 1 of 4 equal parts.",
+      "reply": {
+       "2": [
+        "Lots of kids think of a half.",
+        "A full turn is 4 quarter turns: right, down, left, and back up."
+       ],
+       "4": "Yes! 4 quarter turns."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "c",
+       "piece": "circle",
+       "at": "full"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "A full turn goes all the way around: 360 degrees.",
+       "do": [
+        {
+         "op": "edge",
+         "id": "c",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "A quarter turn is 1 of 4 equal slices.",
+       "do": [
+        {
+         "op": "sector",
+         "id": "c",
+         "deg": 90,
+         "label": "1/4",
+         "when": 0.4
+        }
+       ]
+      },
+      "360 cut into 4 slices is 90 degrees each.",
+      {
+       "t": "So a quarter turn is 90 degrees, a square corner.",
+       "do": [
+        {
+         "op": "sector",
+         "id": "c",
+         "deg": 90,
+         "label": "90°",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "turn",
+       "at": "full",
+       "shape": "arrow",
+       "deg": 180
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The arrow made a half turn. How many degrees is that?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Degrees",
+      "right": 180,
+      "proof": "360 ÷ 2 = 180",
+      "tiles": [
+       180,
+       90,
+       360
+      ],
+      "slip": 90,
+      "then": [
+       {
+        "op": "name",
+        "id": "t2",
+        "show": true
+       }
+      ],
+      "hint": "Half of 360.",
+      "not_yet": "Not quite yet. 90 is a quarter turn. A half turn is half of 360.",
+      "after": "180 degrees!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A full turn is 360 degrees. Cut it into equal slices: a quarter turn is 1/4 of 360, which is 90 degrees!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "turn",
+       "at": "full",
+       "shape": "arrow",
+       "deg": 90
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A quarter turn is 1/4 of a circle. How many degrees is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Degrees",
+      "right": 90,
+      "proof": "360 ÷ 4 = 90",
+      "tiles": [
+       90,
+       25,
+       360
+      ],
+      "slip": 25,
+      "then": [
+       {
+        "op": "name",
+        "id": "t3",
+        "show": true
+       }
+      ],
+      "hint": "1/4 of 360.",
+      "not_yet": "Not quite yet. 25 is a quarter of 100. A full turn is 360 degrees, so take 1/4 of 360.",
+      "after": [
+       {
+        "t": "1/4 of a turn, 90 degrees!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Full turn, 360. Cut it into equal slices."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,373 @@
+{
+ "id": "4-md-b-4-1",
+ "tag": "MATH · LINE PLOTS",
+ "title": "Even steps",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.B.4-1",
+  "name": "Make a line plot with measurements in 1/2, 1/4, 1/8",
+  "slip": "Spaces fractions unevenly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bug lengths",
+  "problem": "Make a line plot for these bug lengths: 1/4, 1/2, 1/2, 3/4, 1/2, 1/8 inch.",
+  "kid_answer": "",
+  "answer": "one dot at 1/8, one at 1/4, three at 1/2, one at 3/4",
+  "open": true
+ },
+ "facts": [
+  "1/4 = 2/8",
+  "1/2 = 4/8",
+  "3/4 = 6/8",
+  "2 × 1 = 2",
+  "4 × 2 = 8",
+  "1 + 1 + 3 + 1 = 6",
+  "3 × 2 = 6"
+ ],
+ "trick": "On a line plot, every step is the same size. Change each fraction to eighths, then count the steps.",
+ "end": "Three dots above 1/2!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some bug lengths.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Bug lengths, in inches:",
+          "1/4   1/2   1/2   3/4   1/2   1/8"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's put these on a line plot together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The line counts by eighths. 1/4 inch is how many eighths?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1/4 is",
+      "options": [
+       {
+        "id": "2",
+        "t": "2 eighths",
+        "hear": "2 eighths"
+       },
+       {
+        "id": "4",
+        "t": "4 eighths",
+        "hear": "4 eighths"
+       }
+      ],
+      "right": "2",
+      "hint": "Each fourth cuts into 2 eighths.",
+      "reply": {
+       "4": [
+        "Lots of kids see the 4 and count 4 marks.",
+        "Each fourth is 2 eighths, so 1/4 is 2/8."
+       ],
+       "2": "Yes! 1/4 is 2/8."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "dotplot",
+       "at": "full",
+       "min": 0,
+       "max": 1,
+       "step": "1/8",
+       "counts": {},
+       "lowest": true,
+       "big": true,
+       "title": ""
+      }
+     ]
+    },
+    {
+     "say": [
+      "The marks count by eighths. Every step is the same size.",
+      {
+       "t": "1/8 is the first step. One bug.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": "1/8",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "1/4 is 2 eighths. One bug.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": "1/4",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "1/2 is 4 eighths. Three bugs.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": "1/2",
+         "n": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "3/4 is 6 eighths. One bug.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": "3/4",
+         "when": 0.4
+        }
+       ]
+      },
+      "Six bugs, six dots."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "ru",
+       "piece": "ruler",
+       "at": "full",
+       "unit": "in",
+       "length": 2,
+       "marks": 8,
+       "to": 0.25
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A bug is 3/4 inch long. Make the bar 3/4 inch."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Make it 3/4 inch",
+      "on": "ru",
+      "right": 0.75,
+      "hint": "3/4 is 6 eighths. Count 6 small steps.",
+      "not_yet": "Not quite yet. 3/4 is 6 eighths, so the bar ends 6 small steps from 0.",
+      "after": "3/4 inch! 6 eighths."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "On a line plot, every step is the same size. Change each fraction to eighths, then count the steps!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "ru"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "dotplot",
+       "at": "full",
+       "min": 0,
+       "max": 1,
+       "step": "1/8",
+       "counts": {
+        "1/8": 1,
+        "1/4": 1,
+        "3/4": 1
+       },
+       "lowest": true,
+       "big": true,
+       "title": ""
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many dots go above 1/2?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Dots above 1/2",
+      "right": 3,
+      "proof": "1 + 1 + 1 = 3",
+      "tiles": [
+       3,
+       1,
+       6
+      ],
+      "slip": 1,
+      "then": [
+       {
+        "op": "add",
+        "id": "d3",
+        "v": "1/2",
+        "n": 3
+       }
+      ],
+      "hint": "Count the 1/2s in the list.",
+      "not_yet": "Not quite yet. 1/2 shows up 3 times in the list.",
+      "after": [
+       {
+        "t": "Three dots above 1/2!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Change to eighths, then count the steps."
+    }
+   ]
+  }
+ ]
+}

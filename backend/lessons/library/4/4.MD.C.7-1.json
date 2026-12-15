@@ -1,0 +1,328 @@
+{
+ "id": "4-md-c-7-1",
+ "tag": "MATH · ADDING ANGLES",
+ "title": "Put them together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.C.7-1",
+  "name": "Know an angle's measure is the sum of its parts",
+  "slip": "Cannot see the big angle as two parts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "30 and 45",
+  "problem": "An angle of 30 degrees and an angle of 45 degrees are side by side. What is the total angle?",
+  "kid_answer": "",
+  "answer": "75 degrees",
+  "open": true
+ },
+ "facts": [
+  "30 + 45 = 75",
+  "45 - 30 = 15",
+  "50 + 65 = 115",
+  "65 - 50 = 15",
+  "100 + 15 = 115"
+ ],
+ "trick": "Angles side by side add up. The whole angle is the parts put together, so add them.",
+ "end": "75 degrees!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two angles side by side.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "angle",
+         "at": "full",
+         "deg": 75
+        },
+        {
+         "op": "split",
+         "id": "a",
+         "deg": 30,
+         "labels": true,
+         "when": 0.6
+        }
+       ]
+      },
+      "What's the whole angle? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Two angles sit side by side. To find the whole angle, do we add them, or take one away?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Whole angle",
+      "options": [
+       {
+        "id": "add",
+        "t": "add them",
+        "hear": "add them"
+       },
+       {
+        "id": "take",
+        "t": "take one away",
+        "hear": "take one away"
+       }
+      ],
+      "right": "add",
+      "hint": "The parts make the whole.",
+      "reply": {
+       "take": [
+        "Lots of kids take away when they see two numbers.",
+        "The parts fit together into one big angle, so add them."
+       ],
+       "add": "Yes! Add the parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The dashed ray splits one big angle into two parts.",
+      "One part is 30 degrees. The other is 45 degrees.",
+      {
+       "t": "Put them together: 30 plus 45 is 75.",
+       "do": [
+        {
+         "op": "sum",
+         "id": "a",
+         "when": 0.5
+        }
+       ]
+      },
+      "The whole angle is 75 degrees."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "angle",
+       "at": "full",
+       "deg": 115
+      },
+      {
+       "op": "split",
+       "id": "a2",
+       "deg": 50,
+       "labels": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Two angles of 50 and 65 degrees sit side by side. What is the whole angle?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Whole angle",
+      "right": 115,
+      "proof": "50 + 65 = 115",
+      "tiles": [
+       115,
+       15,
+       105
+      ],
+      "slip": 15,
+      "then": [
+       {
+        "op": "sum",
+        "id": "a2"
+       }
+      ],
+      "hint": "Add the two parts.",
+      "not_yet": "Not quite yet. 15 takes away. The parts fit together, so add: 50 + 65.",
+      "after": "115 degrees!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Angles side by side add up. The whole angle is the parts put together, so add them!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "angle",
+       "at": "full",
+       "deg": 75
+      },
+      {
+       "op": "split",
+       "id": "a3",
+       "deg": 30,
+       "labels": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the total angle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Whole angle",
+      "right": 75,
+      "proof": "30 + 45 = 75",
+      "tiles": [
+       75,
+       15,
+       65
+      ],
+      "slip": 15,
+      "then": [
+       {
+        "op": "sum",
+        "id": "a3"
+       }
+      ],
+      "hint": "Add 30 and 45.",
+      "not_yet": "Not quite yet. 15 takes away. Add the parts: 30 + 45.",
+      "after": [
+       {
+        "t": "75 degrees!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Side by side? Add the parts."
+    }
+   ]
+  }
+ ]
+}

@@ -456,7 +456,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 455,3.OA.D.9-1,3,Math,Operations & Algebraic Thinking,Arithmetic patterns,Find patterns in the addition and multiplication tables,done,3/3.OA.D.9-1.json,pass,pass,2026-12-15 05:06,hundred chart pattern
 456,3.OA.D.9-2,3,Math,Operations & Algebraic Thinking,Arithmetic patterns,Explain patterns using properties (4 x n is always even),done,3/3.OA.D.9-2.json,pass,pass,2026-12-15 05:07,"always never, groups of 4 as pairs"
 457,GA-3-GSR.6.1-1,3,Math,,"Parallel, perpendicular, right angles (Georgia grade 3)",Find parallel and perpendicular segments in polygons,done,3/GA-3-GSR.6.1-1.json,pass,pass,2026-12-15 05:10,"lines parallel, perpendicular, door"
-458,GA-3-GSR.6.1-2,3,Math,,"Parallel, perpendicular, right angles (Georgia grade 3)",Identify right angles,done,3/GA-3-GSR.6.1-2.json,pass,pass,2026-12-15 05:12,angle right vs not
+458,GA-3-GSR.6.1-2,3,Math,,"Parallel, perpendicular, right angles (Georgia grade 3)",Identify right angles,done,3/GA-3-GSR.6.1-2.json,pass,pass,2026-12-15 07:09,angle right vs not
 459,GA-3-GSR.6.3-1,3,Math,,Lines of symmetry in polygons (Georgia grade 3),Draw lines of symmetry in polygons,done,3/GA-3-GSR.6.3-1.json,pass,pass,2026-12-15 05:13,new symlines piece fold
 460,GA-3-NR.1.1-1,3,Math,,"Read, write, and compare numbers to 10,000 (Georgia grade 3)",Read and write 4-digit numbers in standard and expanded form,done,3/GA-3-NR.1.1-1.json,pass,pass,2026-12-15 05:11,"pvchart zero, expanded"
 461,GA-3-NR.1.1-2,3,Math,,"Read, write, and compare numbers to 10,000 (Georgia grade 3)","Compare 4-digit numbers with >, =, <",done,3/GA-3-NR.1.1-2.json,pass,pass,2026-12-15 05:14,"compare from left, number line"
@@ -547,15 +547,15 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 546,4.MD.A.2-3,4,Math,Measurement & Data,Measurement word problems,Show measurements on a number line,done,4/4.MD.A.2-3.json,pass,pass,2026-12-15 06:52,"elapsed time with friendly jumps, end time hidden until it lands"
 547,4.MD.A.3-1,4,Math,Measurement & Data,Area and perimeter formulas,Apply A = l x w and P = 2l + 2w,done,4/4.MD.A.3-1.json,pass,pass,2026-12-15 06:55,"area vs perimeter on a labelled grid, then a walk around"
 548,4.MD.A.3-2,4,Math,Measurement & Data,Area and perimeter formulas,Find an unknown side from area or perimeter,done,4/4.MD.A.3-2.json,pass,pass,2026-12-15 06:54,"missing side: divide for area, subtract then halve for perimeter"
-549,4.MD.B.4-1,4,Math,Measurement & Data,Line plots with fractions,"Make a line plot with measurements in 1/2, 1/4, 1/8",todo,4/4.MD.B.4-1.json,,,,
-550,4.MD.B.4-2,4,Math,Measurement & Data,Line plots with fractions,Solve add and subtract problems using the line plot,todo,4/4.MD.B.4-2.json,,,,
-551,4.MD.C.5-1,4,Math,Measurement & Data,What angle measure is,Know an angle is two rays with a shared endpoint,todo,4/4.MD.C.5-1.json,,,,
-552,4.MD.C.5-2,4,Math,Measurement & Data,What angle measure is,Measure an angle as a fraction of a circle,todo,4/4.MD.C.5-2.json,,,,
-553,4.MD.C.5-3,4,Math,Measurement & Data,What angle measure is,Know one degree is 1/360 of a circle,todo,4/4.MD.C.5-3.json,,,,
-554,4.MD.C.6-1,4,Math,Measurement & Data,Measure and draw angles with a protractor,Measure angles with a protractor,todo,4/4.MD.C.6-1.json,,,,
-555,4.MD.C.6-2,4,Math,Measurement & Data,Measure and draw angles with a protractor,Sketch angles of a given measure,todo,4/4.MD.C.6-2.json,,,,
-556,4.MD.C.7-1,4,Math,Measurement & Data,Angles add up,Know an angle's measure is the sum of its parts,todo,4/4.MD.C.7-1.json,,,,
-557,4.MD.C.7-2,4,Math,Measurement & Data,Angles add up,Find unknown angles in diagrams,todo,4/4.MD.C.7-2.json,,,,
+549,4.MD.B.4-1,4,Math,Measurement & Data,Line plots with fractions,"Make a line plot with measurements in 1/2, 1/4, 1/8",done,4/4.MD.B.4-1.json,pass,pass,2026-12-15 07:06,"line plot in eighths, even steps; ruler bar to 3/4"
+550,4.MD.B.4-2,4,Math,Measurement & Data,Line plots with fractions,Solve add and subtract problems using the line plot,done,4/4.MD.B.4-2.json,pass,pass,2026-12-15 07:08,difference on a line plot with the range bracket; adding fourths
+551,4.MD.C.5-1,4,Math,Measurement & Data,What angle measure is,Know an angle is two rays with a shared endpoint,done,4/4.MD.C.5-1.json,pass,pass,2026-12-15 07:06,"anglecompare: stretch the sides, stack on one corner"
+552,4.MD.C.5-2,4,Math,Measurement & Data,What angle measure is,Measure an angle as a fraction of a circle,done,4/4.MD.C.5-2.json,pass,pass,2026-12-15 07:06,"quarter and half turns, circle slices of 360"
+553,4.MD.C.5-3,4,Math,Measurement & Data,What angle measure is,Know one degree is 1/360 of a circle,done,4/4.MD.C.5-3.json,pass,pass,2026-12-15 07:07,"a degree is a tiny turn; 10, 90, 360 slices"
+554,4.MD.C.6-1,4,Math,Measurement & Data,Measure and draw angles with a protractor,Measure angles with a protractor,done,4/4.MD.C.6-1.json,pass,pass,2026-12-15 07:07,"two-scale protractor, read the row that starts at 0"
+555,4.MD.C.6-2,4,Math,Measurement & Data,Measure and draw angles with a protractor,Sketch angles of a given measure,done,4/4.MD.C.6-2.json,pass,pass,2026-12-15 07:08,"sketch: corner on center, open the ray to the number"
+556,4.MD.C.7-1,4,Math,Measurement & Data,Angles add up,Know an angle's measure is the sum of its parts,done,4/4.MD.C.7-1.json,pass,pass,2026-12-15 07:08,split angle with labelled parts and a sum line
+557,4.MD.C.7-2,4,Math,Measurement & Data,Angles add up,Find unknown angles in diagrams,done,4/4.MD.C.7-2.json,pass,pass,2026-12-15 07:09,missing angle in a square corner and a straight line
 558,4.NBT.A.1-1,4,Math,Number & Operations in Base Ten,Each place is ten times the place to its right,Know a digit is worth 10 times as much one place to the left,todo,4/4.NBT.A.1-1.json,,,,
 559,4.NBT.A.1-2,4,Math,Number & Operations in Base Ten,Each place is ten times the place to its right,Use division to compare place values (700 / 70 = 10),todo,4/4.NBT.A.1-2.json,,,,
 560,4.NBT.A.2-1,4,Math,Number & Operations in Base Ten,"Read, write, and compare multi-digit numbers","Read and write numbers to 1,000,000 in standard, word, and expanded form",todo,4/4.NBT.A.2-1.json,,,,

@@ -1,0 +1,327 @@
+{
+ "id": "4-md-c-6-2",
+ "tag": "MATH · DRAWING ANGLES",
+ "title": "Corner on the center",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.C.6-2",
+  "name": "Sketch angles of a given measure",
+  "slip": "Puts the vertex away from the center mark"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Draw 45 degrees",
+  "problem": "Draw an angle of 45 degrees with a protractor.",
+  "kid_answer": "",
+  "answer": "corner on the center mark, one ray on 0, the other through 45",
+  "open": true
+ },
+ "facts": [
+  "45 + 45 = 90",
+  "90 + 20 = 110",
+  "9 × 5 = 45",
+  "4 × 5 = 20"
+ ],
+ "trick": "Put the corner on the center mark. Lay one ray on 0. Find your number on that row, then draw the second ray through it.",
+ "end": "45 degrees, half a square corner!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what to draw.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Draw a 45° angle."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's draw it together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where does the corner of the angle go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The corner goes",
+      "options": [
+       {
+        "id": "ctr",
+        "t": "on the center mark",
+        "hear": "on the center mark"
+       },
+       {
+        "id": "edge",
+        "t": "at the edge",
+        "hear": "at the edge"
+       }
+      ],
+      "right": "ctr",
+      "hint": "Every ray of the protractor starts there.",
+      "reply": {
+       "edge": [
+        "Lots of kids put the corner at the edge.",
+        "The corner sits on the center mark, where every line on the protractor starts."
+       ],
+       "ctr": "Yes! On the center mark."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "a",
+       "piece": "angle",
+       "at": "full",
+       "deg": 0,
+       "protractor": "two"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Put the corner on the center mark.",
+      "Lay the first ray flat, along 0.",
+      "Find 45 on the row that starts at 0.",
+      {
+       "t": "Draw the second ray from the corner through 45.",
+       "do": [
+        {
+         "op": "set",
+         "id": "a",
+         "deg": 45,
+         "when": 0.4
+        },
+        {
+         "op": "read",
+         "id": "a",
+         "pick": "in",
+         "when": 0.6
+        }
+       ]
+      },
+      "45 degrees is half a square corner. It looks right."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "angle",
+       "at": "full",
+       "deg": 90,
+       "protractor": "two"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Open the angle to 110 degrees."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Open it to 110°",
+      "on": "a2",
+      "right": 110,
+      "hint": "110 is a little more than a square corner.",
+      "not_yet": "Not quite yet. Find 110 on the inside row, then open the ray to it.",
+      "after": "110 degrees!",
+      "then": [
+       {
+        "op": "read",
+        "id": "a2",
+        "pick": "in"
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Put the corner on the center mark. Lay one ray on 0. Find your number on that row, then draw the second ray through it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "angle",
+       "at": "full",
+       "deg": 0,
+       "protractor": "two"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Open the angle to 45 degrees."
+     ]
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Open it to 45°",
+      "on": "a3",
+      "right": 45,
+      "hint": "Halfway to a square corner.",
+      "not_yet": "Not quite yet. Find 45 on the inside row and open the ray to it.",
+      "after": [
+       {
+        "t": "45 degrees, half a square corner!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ],
+      "then": [
+       {
+        "op": "read",
+        "id": "a3",
+        "pick": "in"
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Corner on the center, ray on 0."
+    }
+   ]
+  }
+ ]
+}
