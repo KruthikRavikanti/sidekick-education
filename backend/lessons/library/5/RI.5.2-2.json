@@ -1,0 +1,382 @@
+{
+ "id": "ri-5-2-2",
+ "tag": "READING · SUMMARIZE",
+ "title": "Big ideas only",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.5.2-2",
+  "name": "Summarize the text",
+  "slip": "Includes minor details"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Emperor penguins",
+  "problem": "Summarize the article. Should a summary include small details?",
+  "kid_answer": "",
+  "answer": "A short summary of the main ideas; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A summary tells the big ideas in a few sentences, in your own words. Leave out small details, like exactly where or how long.",
+ "end": "Big ideas only!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Emperor penguins",
+         "paragraphs": [
+          "Emperor penguins live in Antarctica, the coldest place on Earth. To stay warm, they huddle together in big groups.",
+          "In winter, the father keeps the egg warm on his feet for about two months. Meanwhile, the mother hunts for food at sea."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Let's sum this up in just a few words."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a summary include small details?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Small details?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A summary is short.",
+      "reply": {
+       "yes": [
+        "Lots of kids put in every detail.",
+        "Then it's not a summary, it's the whole article again. Keep only the big ideas."
+       ],
+       "no": "Right! Big ideas only."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sort each idea: big idea, or small detail?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "in the summary",
+          "leave it out"
+         ],
+         "cards": [
+          "huddle to stay warm",
+          "fathers keep eggs warm",
+          "on his feet"
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "Huddling to stay warm is a big idea.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "huddle to stay warm",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Fathers keeping the eggs warm is a big idea too.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "fathers keep eggs warm",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "On his feet is a small detail. Leave it out.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "on his feet",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The summary: penguins huddle to stay warm, and fathers keep the eggs warm.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Penguins huddle to stay warm,",
+          "and fathers keep the eggs warm."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "in the summary",
+        "leave it out"
+       ],
+       "cards": [
+        "mothers hunt at sea",
+        "about two months"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort these two."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b2",
+      "right": {
+       "mothers hunt at sea": 0,
+       "about two months": 1
+      },
+      "hint": "Which one is just how long?",
+      "not_yet": "Not quite yet. Mothers hunting at sea is a big idea. About two months is a small detail.",
+      "after": "Yes! Big idea in, small detail out."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A summary tells the big ideas in a few sentences, in your own words. Leave out small details, like exactly where or how long!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. Penguins huddle, and fathers",
+        "keep the eggs warm.",
+        "B. Antarctica is the coldest place,",
+        "and eggs sit on feet for two months."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is the better summary?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better summary",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one keeps only the big ideas?",
+      "not_yet": "Not quite yet. B is full of small details. A tells the big ideas.",
+      "then": [],
+      "after": [
+       {
+        "t": "Big ideas only!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Big ideas only."
+    }
+   ]
+  }
+ ]
+}

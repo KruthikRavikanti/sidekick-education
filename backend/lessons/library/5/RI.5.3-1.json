@@ -1,0 +1,373 @@
+{
+ "id": "ri-5-3-1",
+ "tag": "READING · HOW THEY CONNECT",
+ "title": "One led to another",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.5.3-1",
+  "name": "Explain relationships or interactions between two or more individuals, events, ideas, or concepts",
+  "slip": "Describes each alone"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Gliders and the Wrights",
+  "problem": "Explain how the inventors in the article influenced each other. Event A led to Event B because ___.",
+  "kid_answer": "",
+  "answer": "Lilienthal's flights inspired the Wrights to study flight; the link with a because",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't just tell about each person. Show the link: what did one do that changed what the other did? Words like so and because show it.",
+ "end": "Find the link!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article about flight.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The first gliders",
+         "paragraphs": [
+          "In the 1890s, Otto Lilienthal of Germany made hundreds of glider flights. Photos of him flying were printed around the world.",
+          "In America, Wilbur and Orville Wright read about him. They began to study flight, and they paid for their tests with money from their bicycle shop."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "How are these people connected? Let's find the link."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How are Lilienthal and the Wright brothers connected?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The link",
+      "options": [
+       {
+        "id": "ok",
+        "t": "his flights inspired them",
+        "hear": "his flights inspired them"
+       },
+       {
+        "id": "no",
+        "t": "they never heard of him",
+        "hear": "they never heard of him"
+       }
+      ],
+      "right": "ok",
+      "hint": "What did the Wrights read about?",
+      "reply": {
+       "no": [
+        "Lots of kids describe each person alone.",
+        "The article says the Wrights read about him. Then they began to study flight."
+       ],
+       "ok": "Yes! Let's trace it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Lilienthal flew gliders, and photos spread around the world.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "hundreds of glider flights",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "The Wrights read about him, so they began to study flight.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "read about him",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "The link: his flights inspired their work.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "causeeffect",
+         "at": "full",
+         "causes": [
+          "Lilienthal's glider flights"
+         ],
+         "effects": [
+          "the Wrights studied flight"
+         ],
+         "signal": "so",
+         "big": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: The bike shop made money.",
+        "B: The Wrights ran flight tests.",
+        "A led to B because..."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How did the bike shop lead to the flight tests?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Because",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "its money paid for them",
+        "hear": "its money paid for them"
+       },
+       {
+        "id": "no",
+        "t": "it taught them to fly",
+        "hear": "it taught them to fly"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read the last sentence of the article.",
+      "not_yet": "Not quite yet. The shop didn't teach flying. Its money paid for their flight tests.",
+      "then": [],
+      "after": "Yes! That's the link."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't just tell about each person. Show the link: what did one do that changed what the other did? Words like so and because show it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "The first gliders",
+       "paragraphs": [
+        "In the 1890s, Otto Lilienthal of Germany made hundreds of glider flights. Photos of him flying were printed around the world.",
+        "In America, Wilbur and Orville Wright read about him. They began to study flight, and they paid for their tests with money from their bicycle shop."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How did Lilienthal affect the Wright brothers?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Lilienthal and the Wrights",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "he inspired them",
+        "hear": "he inspired them"
+       },
+       {
+        "id": "no",
+        "t": "he taught them in person",
+        "hear": "he taught them in person"
+       }
+      ],
+      "right": "ok",
+      "hint": "How did they learn about him?",
+      "not_yet": "Not quite yet. They never met. They read about his flights, and that inspired them.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "read about him",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Find the link!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the link."
+    }
+   ]
+  }
+ ]
+}

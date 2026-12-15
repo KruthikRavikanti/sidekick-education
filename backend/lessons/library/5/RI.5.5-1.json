@@ -1,0 +1,376 @@
+{
+ "id": "ri-5-5-1",
+ "tag": "READING · HOW TEXTS ARE BUILT",
+ "title": "Order, or alike and different?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.5.5-1",
+  "name": "Compare the overall structure of events, ideas, or information in two or more texts",
+  "slip": "Cannot name structures"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two texts, two shapes",
+  "problem": "Text A tells events in order. Text B compares two things. Name each structure. Why might the second author have chosen comparison?",
+  "kid_answer": "",
+  "answer": "Chronology (sequence); comparison; to show how two things are alike and different",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look at how a text is built. Clue words like first, next and then mean sequence. Alike, but and while mean compare. Authors pick the shape that fits their point.",
+ "end": "Clue words show the shape!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two short texts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Text A",
+          "text": "First, the caterpillar hatches. Next, it eats leaves. Then it forms a chrysalis."
+         },
+         "right": {
+          "title": "Text B",
+          "text": "Frogs and toads are alike in some ways. But frogs have smooth skin, while toads are bumpy."
+         },
+         "big": true
+        }
+       ]
+      },
+      "These texts are built differently. Let's see how."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Text A uses first, next and then. How is it built?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Text A",
+      "options": [
+       {
+        "id": "seq",
+        "t": "in order",
+        "hear": "in order"
+       },
+       {
+        "id": "cmp",
+        "t": "alike and different",
+        "hear": "alike and different"
+       }
+      ],
+      "right": "seq",
+      "hint": "First, next, then.",
+      "reply": {
+       "cmp": [
+        "Lots of kids can't name the shape.",
+        "First, next and then are order words. Text A tells events in order: sequence."
+       ],
+       "seq": "Yes! In order. Let's name both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Text A uses first, next and then. That's sequence.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "structures",
+         "at": "full"
+        },
+        {
+         "op": "point",
+         "id": "s",
+         "kind": "sequence",
+         "when": 0.4
+        },
+        {
+         "op": "signals",
+         "id": "s",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Text B uses alike, but and while. That's compare.",
+       "do": [
+        {
+         "op": "point",
+         "id": "s",
+         "kind": "compare",
+         "when": 0.4
+        },
+        {
+         "op": "signals",
+         "id": "s",
+         "when": 0.7
+        }
+       ]
+      },
+      "Each author picked the shape that fits the point."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Why might Text B's author",
+        "choose compare?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Why might the second author choose to compare?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "To show",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "alike and different",
+        "hear": "alike and different"
+       },
+       {
+        "id": "no",
+        "t": "what came first",
+        "hear": "what came first"
+       }
+      ],
+      "right": "ok",
+      "hint": "What is Text B about?",
+      "not_yet": "Not quite yet. Text B isn't about order. It shows how frogs and toads are alike and different.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "s2",
+        "piece": "structures",
+        "at": "full"
+       },
+       {
+        "op": "point",
+        "id": "s2",
+        "kind": "compare"
+       },
+       {
+        "op": "signals",
+        "id": "s2"
+       }
+      ],
+      "after": "Yes! That's what compare is for."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look at how a text is built. Clue words like first, next and then mean sequence. Alike, but and while mean compare. Authors pick the shape that fits their point!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "structures",
+       "at": "full"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How is Text A built?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Text A shows",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "events in order",
+        "hear": "events in order"
+       },
+       {
+        "id": "no",
+        "t": "alike and different",
+        "hear": "alike and different"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look for first, next, then.",
+      "not_yet": "Not quite yet. First, next and then tell an order. That's sequence.",
+      "then": [
+       {
+        "op": "point",
+        "id": "s3",
+        "kind": "sequence"
+       },
+       {
+        "op": "signals",
+        "id": "s3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Clue words show the shape!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Clue words show the shape."
+    }
+   ]
+  }
+ ]
+}

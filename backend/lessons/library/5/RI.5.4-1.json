@@ -1,0 +1,378 @@
+{
+ "id": "ri-5-4-1",
+ "tag": "READING · SUBJECT WORDS",
+ "title": "The sentence often tells you",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.5.4-1",
+  "name": "Determine meanings of general academic and domain-specific words",
+  "slip": "Uses everyday meanings"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The legislature",
+  "problem": "\"The legislature, the group that makes laws, met today.\" What is a legislature? \"Photosynthesis lets plants make food from sunlight.\" What is photosynthesis?",
+  "kid_answer": "",
+  "answer": "The group that makes laws; how plants make food from sunlight",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Science and history words often come with their meaning right beside them. Look after a comma, or after a word like is or lets.",
+ "end": "Look right beside it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a subject word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "The legislature, the group that makes laws, met today.",
+         "word": "legislature",
+         "clues": [
+          [
+           2,
+           6
+          ]
+         ],
+         "kind": "definition",
+         "meaning": "?",
+         "big": true
+        }
+       ]
+      },
+      "What's a legislature? Let's look for a hint."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Look right after the word, between the commas. What is a legislature?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A legislature is",
+      "options": [
+       {
+        "id": "ok",
+        "t": "the group that makes laws",
+        "hear": "the group that makes laws"
+       },
+       {
+        "id": "no",
+        "t": "a kind of building",
+        "hear": "a kind of building"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read what's between the commas.",
+      "reply": {
+       "no": [
+        "Lots of kids guess from everyday words.",
+        "The sentence tells you right after the comma: the group that makes laws."
+       ],
+       "ok": "Yes! The sentence told you."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the new word.",
+       "do": [
+        {
+         "op": "word",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Between the commas, the writer explains it.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A legislature is the group that makes laws.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "c",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "c",
+         "value": "the group that makes laws",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "Photosynthesis lets plants make food from sunlight.",
+       "word": "Photosynthesis",
+       "clues": [
+        [
+         2,
+         6
+        ]
+       ],
+       "kind": "definition",
+       "meaning": "?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is photosynthesis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Photosynthesis is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "plants making food",
+        "hear": "plants making food"
+       },
+       {
+        "id": "no",
+        "t": "a kind of photo",
+        "hear": "a kind of photo"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read what comes after lets.",
+      "not_yet": "Not quite yet. It's not a picture. The sentence says it lets plants make food from sunlight.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "c2"
+       },
+       {
+        "op": "fill",
+        "id": "c2",
+        "value": "plants making food from light"
+       }
+      ],
+      "after": "Yes! Plants making food from light."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Science and history words often come with their meaning right beside them. Look after a comma, or after a word like is or lets!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "The legislature, the group that makes laws, met today.",
+       "word": "legislature",
+       "clues": [
+        [
+         2,
+         6
+        ]
+       ],
+       "kind": "definition",
+       "meaning": "?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is a legislature?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A legislature is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the group that makes laws",
+        "hear": "the group that makes laws"
+       },
+       {
+        "id": "no",
+        "t": "a law",
+        "hear": "a law"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read between the commas.",
+      "not_yet": "Not quite yet. It's not one law. It's the group that makes laws.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "c3"
+       },
+       {
+        "op": "fill",
+        "id": "c3",
+        "value": "the group that makes laws"
+       }
+      ],
+      "after": [
+       {
+        "t": "Look right beside it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look right beside it."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,364 @@
+{
+ "id": "ri-5-6-1",
+ "tag": "READING · TWO ACCOUNTS",
+ "title": "Same event, different focus",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.5.6-1",
+  "name": "Analyze multiple accounts of the same event, noting similarities and differences in point of view",
+  "slip": "Treats accounts as identical"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The new bridge",
+  "problem": "How do the two accounts of the event differ in point of view? Can two true accounts stress different things?",
+  "kid_answer": "",
+  "answer": "One stresses how it felt; the other stresses facts; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Two people can tell the truth about the same event and still stress different things. Ask: who is telling, and what do they care about?",
+ "end": "Who is telling?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two accounts of one day.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "A girl who was there",
+          "text": "I held my dad's hand as we walked across. The bridge swayed a little, and I squealed!"
+         },
+         "right": {
+          "title": "The town newspaper",
+          "text": "The new bridge opened Saturday. It took two years to build."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two accounts of one day. Let's compare them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do these two accounts tell the event the same way?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does each one care about?",
+      "reply": {
+       "yes": [
+        "Lots of kids treat accounts as the same.",
+        "They tell about the same bridge, but one is about feelings and one is about facts."
+       ],
+       "no": "Right! Let's see the difference."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Both tell about the bridge opening.",
+      {
+       "t": "The girl was there. She tells how it felt: holding hands, the sway, her squeal.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "The bridge swayed",
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "I held my dad's hand",
+         "style": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "The newspaper gives facts: when it opened, and how long it took.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "opened Saturday",
+         "style": "lime",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "two years to build",
+         "style": "lime",
+         "when": 0.6
+        }
+       ]
+      },
+      "Both are true. They just stress different things."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Can two true accounts",
+        "stress different things?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Can two true accounts stress different things?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Two true accounts",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "can stress different things",
+        "hear": "can stress different things"
+       },
+       {
+        "id": "no",
+        "t": "must be the same",
+        "hear": "must be the same"
+       }
+      ],
+      "right": "yes",
+      "hint": "Think of the girl and the newspaper.",
+      "not_yet": "Not quite yet. The girl and the newspaper were both true, but they stressed different things.",
+      "then": [],
+      "after": "Yes! Who's telling changes the focus."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Two people can tell the truth about the same event and still stress different things. Ask: who is telling, and what do they care about!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A girl who was there",
+        "text": "I held my dad's hand as we walked across. The bridge swayed a little, and I squealed!"
+       },
+       "right": {
+        "title": "The town newspaper",
+        "text": "The new bridge opened Saturday. It took two years to build."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the girl's account stress?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The girl stresses",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "how it felt",
+        "hear": "how it felt"
+       },
+       {
+        "id": "no",
+        "t": "how long it took",
+        "hear": "how long it took"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does she tell about?",
+      "not_yet": "Not quite yet. The newspaper gives how long it took. The girl tells how it felt.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "side": 0,
+        "match": "The bridge swayed",
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Who is telling?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Who is telling?"
+    }
+   ]
+  }
+ ]
+}

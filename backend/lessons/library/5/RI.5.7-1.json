@@ -1,0 +1,374 @@
+{
+ "id": "ri-5-7-1",
+ "tag": "READING · MORE THAN ONE SOURCE",
+ "title": "Check, then check again",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.5.7-1",
+  "name": "Draw on information from multiple print or digital sources to locate answers or solve problems",
+  "slip": "Relies on one source"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "When was it built?",
+  "problem": "Use two sources to find when the bridge was built. If two sources disagree, what should you do?",
+  "kid_answer": "",
+  "answer": "Finds the answer and names both sources; check a third",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look in more than one source. Use what they agree on, and add what one tells that the other doesn't. If they disagree, check a third.",
+ "end": "Check, then check again!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two sources.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "A website",
+          "text": "The Golden Gate Bridge opened in 1937."
+         },
+         "right": {
+          "title": "A book",
+          "text": "Work on the bridge began in 1933 and ended in 1937."
+         },
+         "big": true
+        }
+       ]
+      },
+      "When was the bridge built? Let's use both sources."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is one source always enough?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One source?",
+      "options": [
+       {
+        "id": "ok",
+        "t": "check more than one",
+        "hear": "check more than one"
+       },
+       {
+        "id": "no",
+        "t": "one is enough",
+        "hear": "one is enough"
+       }
+      ],
+      "right": "ok",
+      "hint": "One source might leave something out.",
+      "reply": {
+       "no": [
+        "Lots of kids stop at the first source.",
+        "One source can leave things out, or even be off. Checking two gives a fuller answer."
+       ],
+       "ok": "Yes! Let's use both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Both sources agree it was finished in 1937.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "opened in 1937",
+         "style": "lime",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "ended in 1937",
+         "style": "lime",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "The book adds something the website doesn't: work began in 1933.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "began in 1933",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So it was built from 1933 to 1937. That comes from both sources.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Built from 1933 to 1937",
+          "(the website and the book)"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Two sources disagree.",
+        "What should you do?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! If two sources disagree, what should you do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "If they disagree",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "check a third",
+        "hear": "check a third"
+       },
+       {
+        "id": "no",
+        "t": "pick one",
+        "hear": "pick one"
+       }
+      ],
+      "right": "ok",
+      "hint": "How can you find out which is right?",
+      "not_yet": "Not quite yet. Picking one is a guess. A third source can show which one is right.",
+      "then": [],
+      "after": "Yes! A third source settles it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look in more than one source. Use what they agree on, and add what one tells that the other doesn't. If they disagree, check a third!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A website",
+        "text": "The Golden Gate Bridge opened in 1937."
+       },
+       "right": {
+        "title": "A book",
+        "text": "Work on the bridge began in 1933 and ended in 1937."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "When was the bridge built?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The bridge was built",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "from 1933 to 1937",
+        "hear": "from 1933 to 1937"
+       },
+       {
+        "id": "no",
+        "t": "in 1933 only",
+        "hear": "in 1933 only"
+       }
+      ],
+      "right": "ok",
+      "hint": "What do both sources say together?",
+      "not_yet": "Not quite yet. 1933 is when work began. It was built from 1933 to 1937.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "side": 1,
+        "match": "began in 1933",
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Check, then check again!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check, then check again."
+    }
+   ]
+  }
+ ]
+}

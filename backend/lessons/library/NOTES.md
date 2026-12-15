@@ -413,3 +413,11 @@
 - Six lessons: the bee dance summed up paragraph by paragraph; slowing down and reading in scoops for "The Mariana Trench, in the Pacific Ocean, is deeper than Mount Everest is tall"; dessert/desert and house/horse caught and fixed with text `replace`; quoting "For two years, almost no rain fell on the farms" and explaining it; coral reefs (homes, and in danger); bicycles in the 1890s (travel, and freedom for women).
 - Informational passages stick to well-known facts and avoid exact statistics (reefs: "a huge number of sea animals", not a percentage).
 - A misread word on a finish board must be fixed in the turn's `then`, or it stays wrong on screen after the right answer.
+
+## Grade 5 reading 2: summaries, connections, structures, accounts, sources (RI.5.2-2 to RI.5.7-1)
+
+- Six lessons: emperor penguins summed up (bins: in the summary / leave it out); Lilienthal's gliders inspired the Wright brothers, and their bike shop paid for tests; legislature and photosynthesis defined right beside the word; sequence (caterpillar) vs compare (frogs and toads); a girl's account and a newspaper's account of a bridge opening; the Golden Gate Bridge from a website and a book (1933 to 1937).
+- contextclue `clues` takes a phrase as a nested pair: [[2, 6]]. A flat [2, 6] is read as two single words and the piece refuses.
+- twotexts `highlight` (side, match, style sun | lime) lights a whole sentence; use it so Watch shows which account or source says what.
+- When a lesson uses the structures piece, word the choices the way its cards do ("events in order", "alike and different").
+- A your-turn board must not state the answer (it said "...so the Wrights could pay for tests"); write Event A and Event B and ask for the link.
