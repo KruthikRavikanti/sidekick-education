@@ -219,3 +219,7 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
 { const r = run('coordgrid', { xmax: 6, ymax: 6, big: true }, [{ op: 'point', x: 6, y: 3, label: '(6, 3)' }, { op: 'point', x: 1, y: 3, label: '(1, 3)' }]);
   ok('coordgrid edge label anchors right', /class="kt r"[^>]*>\(6, 3\)/.test(r.html));
   ok('coordgrid inner label anchors left', /class="kt l"[^>]*>\(1, 3\)/.test(r.html)); }
+
+// solid: a small box gets bigger cubes (up to 64), a big one is unchanged
+{ ok('solid unit cube draws big', P.solid.u(run('solid', { l: 1, w: 1, h: 1 }).s) === 64);
+  ok('solid 5 by 4 by 6 still fits', P.solid.u(run('solid', { l: 5, w: 4, h: 6 }).s) < 40); }

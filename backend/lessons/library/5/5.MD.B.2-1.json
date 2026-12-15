@@ -1,0 +1,394 @@
+{
+ "id": "g5-mdb2-1",
+ "tag": "DATA · FRACTION LINE PLOT",
+ "title": "Mark it in eighths",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.MD.B.2-1",
+  "name": "Make a line plot of fraction measurements",
+  "slip": "Orders fractions incorrectly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cups of flour",
+  "problem": "Make a line plot: 1/8, 1/4, 1/4, 1/2, 3/8 cup. Which is the smallest amount?",
+  "kid_answer": "",
+  "answer": "X at 1/8, two at 1/4, one at 3/8, one at 1/2; 1/8 cup is smallest",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Mark the line in the smallest piece, eighths. Write each amount in eighths so you can see where it goes: 1/4 is 2/8, 1/2 is 4/8.",
+ "end": "Eighths line them up!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are five measurements.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "1/8, 1/4, 1/4, 1/2, 3/8 cup"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's make the line plot together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is bigger: 1/4 cup, or 3/8 cup?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bigger",
+      "options": [
+       {
+        "id": "38",
+        "t": "3/8",
+        "hear": "3/8"
+       },
+       {
+        "id": "14",
+        "t": "1/4",
+        "hear": "1/4"
+       }
+      ],
+      "right": "38",
+      "hint": "Write 1/4 in eighths.",
+      "reply": {
+       "14": [
+        "Lots of kids think a 4 on the bottom means bigger pieces win.",
+        "1/4 is the same as 2/8. 3/8 is one more eighth, so 3/8 is bigger."
+       ],
+       "38": "Yes! Let's put them in eighths."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Mark the line in eighths: 1/8, 1/4, 3/8, 1/2.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "dotplot",
+         "at": "full",
+         "big": true,
+         "lowest": true,
+         "min": 0,
+         "max": "1/2",
+         "step": "1/8",
+         "counts": {},
+         "title": "Flour used (cups)"
+        }
+       ]
+      },
+      {
+       "t": "1/8 cup: one dot.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": "1/8",
+         "n": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "1/4 is 2/8. Two people used 1/4 cup: two dots.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": "1/4",
+         "n": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "3/8 cup: one dot. 1/2 is 4/8: one dot.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": "3/8",
+         "n": 1,
+         "when": 0.3
+        },
+        {
+         "op": "add",
+         "id": "d",
+         "v": "1/2",
+         "n": 1,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "dotplot",
+       "at": "full",
+       "big": true,
+       "lowest": true,
+       "min": 0,
+       "max": "1/2",
+       "step": "1/8",
+       "counts": {
+        "1/8": 1,
+        "1/4": 2,
+        "3/8": 1,
+        "1/2": 1
+       },
+       "title": "Flour used (cups)"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is the smallest amount on the plot?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Smallest",
+      "must": true,
+      "options": [
+       {
+        "id": "18",
+        "t": "1/8 cup",
+        "hear": "1/8 cup"
+       },
+       {
+        "id": "12",
+        "t": "1/2 cup",
+        "hear": "1/2 cup"
+       }
+      ],
+      "right": "18",
+      "hint": "Which dot is farthest to the left?",
+      "not_yet": "Not quite yet. The smallest is farthest left: 1/8 cup.",
+      "then": [
+       {
+        "op": "color",
+        "id": "d2",
+        "v": "1/8"
+       }
+      ],
+      "after": "1/8 cup! Farthest left."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Mark the line in the smallest piece, eighths. Write each amount in eighths so you can see where it goes: 1/4 is 2/8, 1/2 is 4/8!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "dotplot",
+       "at": "full",
+       "big": true,
+       "lowest": true,
+       "min": 0,
+       "max": "1/2",
+       "step": "1/8",
+       "counts": {
+        "1/8": 1,
+        "1/4": 2,
+        "3/8": 1,
+        "1/2": 1
+       },
+       "title": "Flour used (cups)"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does 3/8 go on the line?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3/8 goes between",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "1/4 and 1/2",
+        "hear": "1/4 and 1/2"
+       },
+       {
+        "id": "x",
+        "t": "1/8 and 1/4",
+        "hear": "1/8 and 1/4"
+       }
+      ],
+      "right": "r",
+      "hint": "Write them in eighths: 2/8 and 4/8.",
+      "not_yet": "Not quite yet. 1/4 is 2/8 and 1/2 is 4/8. 3/8 sits between them.",
+      "then": [
+       {
+        "op": "color",
+        "id": "d3",
+        "v": "3/8"
+       }
+      ],
+      "after": [
+       {
+        "t": "Eighths line them up!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Write it in eighths, then place it."
+    }
+   ]
+  }
+ ]
+}

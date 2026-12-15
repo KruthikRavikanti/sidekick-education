@@ -1,0 +1,351 @@
+{
+ "id": "g5-mdc4-1",
+ "tag": "VOLUME · COUNT THE CUBES",
+ "title": "Cubes, not faces",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.MD.C.4-1",
+  "name": "Count unit cubes to find volume",
+  "slip": "Counts faces instead of cubes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3 by 2 by 2",
+  "problem": "A prism is 3 cubes long, 2 wide, and 2 high. Count the cubes. A prism is 4 long, 2 wide, 3 high. How many cubes?",
+  "kid_answer": "",
+  "answer": "12; 24",
+  "open": true
+ },
+ "facts": [
+  "3 × 2 = 6",
+  "6 × 2 = 12",
+  "4 × 2 = 8",
+  "8 × 3 = 24",
+  "4 + 2 + 3 = 9"
+ ],
+ "trick": "Count cubes, not squares on the outside. The bottom layer is length times width. Then stack the layers.",
+ "end": "Bottom layer, then stack!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a prism of cubes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "solid",
+         "at": "full",
+         "l": 3,
+         "w": 2,
+         "h": 2,
+         "labels": {
+          "l": "3",
+          "w": "2",
+          "h": "2"
+         }
+        }
+       ]
+      },
+      "How many cubes make this prism? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do you count the squares on the outside, or the cubes?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Count",
+      "options": [
+       {
+        "id": "cubes",
+        "t": "the cubes",
+        "hear": "the cubes"
+       },
+       {
+        "id": "faces",
+        "t": "the outside squares",
+        "hear": "the outside squares"
+       }
+      ],
+      "right": "cubes",
+      "hint": "Volume fills the inside.",
+      "reply": {
+       "faces": [
+        "Lots of kids count the squares they see on the outside.",
+        "One cube can show several faces. Count the cubes themselves."
+       ],
+       "cubes": "Yes! Let's count them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The bottom layer is 3 long and 2 wide: 3 times 2 is 6 cubes.",
+       "do": [
+        {
+         "op": "layers",
+         "id": "s",
+         "n": 1,
+         "when": 0.3
+        },
+        {
+         "op": "count",
+         "id": "s",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "It's 2 layers high: 6 times 2 is 12 cubes.",
+       "do": [
+        {
+         "op": "layers",
+         "id": "s",
+         "n": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      "So the prism is 12 cubes."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "solid",
+       "at": "full",
+       "l": 4,
+       "w": 2,
+       "h": 3,
+       "labels": {
+        "l": "4",
+        "w": "2",
+        "h": "3"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 4 long, 2 wide, 3 high. How many cubes?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Cubes",
+      "right": 24,
+      "proof": "8 × 3 = 24",
+      "tiles": [
+       24,
+       9,
+       26
+      ],
+      "slip": 9,
+      "then": [
+       {
+        "op": "count",
+        "id": "s2"
+       }
+      ],
+      "hint": "Find the bottom layer first: 4 × 2.",
+      "not_yet": "Not quite yet. Don't add 4 + 2 + 3. The bottom layer is 4 × 2 = 8, and 3 layers is 8 × 3 = 24.",
+      "after": "24 cubes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Count cubes, not squares on the outside. The bottom layer is length times width. Then stack the layers!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "solid",
+       "at": "full",
+       "l": 3,
+       "w": 2,
+       "h": 2,
+       "layers": 1,
+       "labels": {
+        "l": "3",
+        "w": "2",
+        "h": "2"
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "3 long, 2 wide, 2 high. How many cubes?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Cubes",
+      "right": 12,
+      "proof": "6 × 2 = 12",
+      "tiles": [
+       12,
+       7,
+       16
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "layers",
+        "id": "s3",
+        "n": 2
+       },
+       {
+        "op": "count",
+        "id": "s3"
+       }
+      ],
+      "hint": "Bottom layer: 3 × 2. Then 2 layers.",
+      "not_yet": "Not quite yet. The bottom layer is 3 × 2 = 6, and 2 layers is 6 × 2 = 12.",
+      "after": [
+       {
+        "t": "Bottom layer, then stack!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Bottom layer, then stack the layers."
+    }
+   ]
+  }
+ ]
+}

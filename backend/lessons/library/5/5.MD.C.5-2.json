@@ -1,0 +1,376 @@
+{
+ "id": "g5-mdc5-2",
+ "tag": "VOLUME · BASE TIMES HEIGHT",
+ "title": "B is the whole floor",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.MD.C.5-2",
+  "name": "Apply V = l x w x h and V = B x h",
+  "slip": "Confuses B with base length"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The tank",
+  "problem": "A tank has a base area of 20 square feet and a height of 6 feet. What is its volume? V = l x w x h for 8 cm, 5 cm, 2 cm?",
+  "kid_answer": "",
+  "answer": "120 cubic feet; 80 cubic centimeters",
+  "open": true
+ },
+ "facts": [
+  "20 × 6 = 120",
+  "5 × 4 = 20",
+  "8 × 5 = 40",
+  "40 × 2 = 80",
+  "20 + 6 = 26"
+ ],
+ "trick": "In V = B × h, B is the area of the whole base. It's the floor of the box, not one side. Base area times height gives the volume.",
+ "end": "B is the whole floor!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a tank.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "solid",
+         "at": "full",
+         "l": 5,
+         "w": 4,
+         "h": 6,
+         "layers": 1,
+         "labels": {
+          "l": "5 ft",
+          "w": "4 ft",
+          "h": "6 ft"
+         }
+        }
+       ]
+      },
+      "What does B mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In V equals B times h, what is B?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "B is",
+      "options": [
+       {
+        "id": "area",
+        "t": "the area of the base",
+        "hear": "the area of the base"
+       },
+       {
+        "id": "side",
+        "t": "one side of the base",
+        "hear": "one side of the base"
+       }
+      ],
+      "right": "area",
+      "hint": "The whole floor, or one edge?",
+      "reply": {
+       "side": [
+        "Lots of kids think B is just one side.",
+        "B is the area of the whole base, the floor of the box."
+       ],
+       "area": "Yes! The whole floor. Let's use it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The base, the floor, is 5 by 4: 20 square feet. That's B.",
+       "do": [
+        {
+         "op": "count",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Stack layers up to the height, 6 feet.",
+       "do": [
+        {
+         "op": "layers",
+         "id": "s",
+         "n": 6,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "V equals B times h: 20 times 6 is 120.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "formula",
+         "at": "full",
+         "formula": "V = B × h",
+         "values": {
+          "B": 20,
+          "h": 6
+         }
+        },
+        {
+         "op": "sub",
+         "id": "f",
+         "when": 0.4
+        },
+        {
+         "op": "work",
+         "id": "f",
+         "text": "V = 120",
+         "when": 0.8
+        }
+       ]
+      },
+      "The volume is 120 cubic feet."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "formula",
+       "at": "full",
+       "formula": "V = l × w × h",
+       "values": {
+        "l": 8,
+        "w": 5,
+        "h": 2
+       }
+      },
+      {
+       "op": "sub",
+       "id": "f2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 8 cm by 5 cm by 2 cm. What is the volume?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "V",
+      "right": 80,
+      "proof": "40 × 2 = 80",
+      "tiles": [
+       80,
+       15,
+       40
+      ],
+      "slip": 15,
+      "then": [
+       {
+        "op": "work",
+        "id": "f2",
+        "text": "V = 80"
+       }
+      ],
+      "hint": "8 × 5 first, then times 2.",
+      "not_yet": "Not quite yet. Multiply: 8 × 5 = 40, and 40 × 2 = 80.",
+      "after": "80 cubic centimeters!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In V = B × h, B is the area of the whole base. It's the floor of the box, not one side. Base area times height gives the volume!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "formula",
+       "at": "full",
+       "formula": "V = B × h",
+       "values": {
+        "B": 20,
+        "h": 6
+       }
+      },
+      {
+       "op": "sub",
+       "id": "f3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Base area 20 square feet, height 6 feet. What is the volume?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "V",
+      "right": 120,
+      "proof": "20 × 6 = 120",
+      "tiles": [
+       120,
+       26,
+       20
+      ],
+      "slip": 26,
+      "then": [
+       {
+        "op": "work",
+        "id": "f3",
+        "text": "V = 120"
+       }
+      ],
+      "hint": "B is already the base area: 20.",
+      "not_yet": "Not quite yet. B is the whole base area, 20. Multiply by the height: 20 × 6 = 120.",
+      "after": [
+       {
+        "t": "B is the whole floor!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "B is the whole floor."
+    }
+   ]
+  }
+ ]
+}

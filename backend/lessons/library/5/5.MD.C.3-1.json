@@ -1,0 +1,344 @@
+{
+ "id": "g5-mdc3-1",
+ "tag": "VOLUME · CUBIC UNITS",
+ "title": "Area covers, volume fills",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.MD.C.3-1",
+  "name": "Know a unit cube has one cubic unit of volume",
+  "slip": "Confuses volume with area"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A unit cube",
+  "problem": "Is volume measured in square units or cubic units? Which tells how much a box holds: area or volume?",
+  "kid_answer": "",
+  "answer": "Cubic units; volume",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Area covers a flat surface, so it uses squares. Volume fills a space, so it uses cubes. One unit cube is one cubic unit.",
+ "end": "Volume fills with cubes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a unit cube.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "solid",
+         "at": "full",
+         "l": 1,
+         "w": 1,
+         "h": 1,
+         "labels": {
+          "l": "1",
+          "w": "1",
+          "h": "1"
+         }
+        }
+       ]
+      },
+      "How do we measure space inside? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is volume measured in square units, or cubic units?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Volume uses",
+      "options": [
+       {
+        "id": "cube",
+        "t": "cubic units",
+        "hear": "cubic units"
+       },
+       {
+        "id": "sq",
+        "t": "square units",
+        "hear": "square units"
+       }
+      ],
+      "right": "cube",
+      "hint": "Does volume fill a space, or cover a flat surface?",
+      "reply": {
+       "sq": [
+        "Lots of kids mix up area and volume.",
+        "Squares cover flat things. Volume fills space, so it's measured in cubes."
+       ],
+       "cube": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "This is a unit cube: 1 long, 1 wide, 1 high.",
+      "It fills exactly one cubic unit of space.",
+      {
+       "t": "A box is filled with unit cubes. Count the cubes to find its volume.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "s2",
+         "piece": "solid",
+         "at": "full",
+         "l": 3,
+         "w": 2,
+         "h": 1
+        }
+       ]
+      },
+      {
+       "t": "This layer holds 6 cubes: a volume of 6 cubic units.",
+       "do": [
+        {
+         "op": "count",
+         "id": "s2",
+         "when": 0.4
+        }
+       ]
+      },
+      "Area would only cover the flat top. Volume fills the whole box."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "solid",
+       "at": "full",
+       "l": 3,
+       "w": 2,
+       "h": 2
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which tells how much a box holds?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How much it holds",
+      "must": true,
+      "options": [
+       {
+        "id": "vol",
+        "t": "volume",
+        "hear": "volume"
+       },
+       {
+        "id": "area",
+        "t": "area",
+        "hear": "area"
+       }
+      ],
+      "right": "vol",
+      "hint": "Does it fill the box, or cover the top?",
+      "not_yet": "Not quite yet. Area covers a flat surface. How much a box holds is its volume.",
+      "then": [
+       {
+        "op": "count",
+        "id": "s3"
+       }
+      ],
+      "after": "Volume! It fills the box."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Area covers a flat surface, so it uses squares. Volume fills a space, so it uses cubes. One unit cube is one cubic unit!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s3"
+      },
+      {
+       "op": "put",
+       "id": "s4",
+       "piece": "solid",
+       "at": "full",
+       "l": 3,
+       "w": 2,
+       "h": 2
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is volume measured in square units or cubic units?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Volume uses",
+      "must": true,
+      "options": [
+       {
+        "id": "cube",
+        "t": "cubic units",
+        "hear": "cubic units"
+       },
+       {
+        "id": "sq",
+        "t": "square units",
+        "hear": "square units"
+       }
+      ],
+      "right": "cube",
+      "hint": "Volume fills space with cubes.",
+      "not_yet": "Not quite yet. Square units cover flat things. Volume is counted in cubic units.",
+      "then": [
+       {
+        "op": "count",
+        "id": "s4"
+       }
+      ],
+      "after": [
+       {
+        "t": "Volume fills with cubes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Area covers, volume fills."
+    }
+   ]
+  }
+ ]
+}

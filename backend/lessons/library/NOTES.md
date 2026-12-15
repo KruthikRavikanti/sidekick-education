@@ -340,3 +340,9 @@
 - `nested` with four rings and cards is too small to read. Show a hierarchy as lines on a write board, and keep `nested` for two or three rings.
 - An `order` turn with four long words ("quadrilateral", "parallelogram") overflows the card; three items fit.
 - `unitsteps` is one staircase per base (m, g, L). To switch from meters to grams, put a new piece.
+
+## Grade 5 math 2: multistep conversions, fraction line plots, volume (5.MD.A.1-3 to 5.MD.C.5-2)
+
+- Nine lessons: convert first, then solve; line plot in eighths; sharing liquid evenly (bars reshaded to 1/2 each); cubic units; layers of cubes; counting cubes; naming cubic units; V = l × w × h; V = B × h.
+- Kit: `solid` cube size cap raised from 40 to 64 px, so a unit cube or small box draws big enough to see. Only Grade 5 volume lessons use cube solids. Test added.
+- A spoken wrong amount ("not 30") needs its own fact (3 × 10 = 30) or the checker flags it.

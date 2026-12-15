@@ -1,0 +1,336 @@
+{
+ "id": "g5-mdc3-2",
+ "tag": "VOLUME · LAYERS",
+ "title": "Count every layer",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.MD.C.3-2",
+  "name": "Know volume is the number of unit cubes that fill a solid",
+  "slip": "Counts only visible cubes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two layers",
+  "problem": "A box is filled by 2 layers of 6 cubes each. What is its volume? A solid is built with 3 layers of 4 cubes. Volume?",
+  "kid_answer": "",
+  "answer": "12 cubic units; 12 cubic units",
+  "open": true
+ },
+ "facts": [
+  "2 × 6 = 12",
+  "3 × 4 = 12",
+  "6 + 2 = 8",
+  "3 + 4 = 7"
+ ],
+ "trick": "Some cubes hide inside. Don't count only what you see. Count one layer, then multiply by the number of layers.",
+ "end": "Layers times cubes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a box of cubes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "solid",
+         "at": "full",
+         "l": 3,
+         "w": 2,
+         "h": 2
+        }
+       ]
+      },
+      "How many cubes fill this box? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you count only the cubes you can see?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only visible?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could some cubes be hiding?",
+      "reply": {
+       "yes": [
+        "Lots of kids count only the cubes they can see.",
+        "Some cubes hide in the middle and the back. Count layer by layer."
+       ],
+       "no": "Right! Let's count by layers."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Look at one layer. It has 6 cubes.",
+       "do": [
+        {
+         "op": "layers",
+         "id": "s",
+         "n": 1,
+         "when": 0.3
+        },
+        {
+         "op": "count",
+         "id": "s",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Add the second layer: 6 more.",
+       "do": [
+        {
+         "op": "layers",
+         "id": "s",
+         "n": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      "2 layers of 6 is 12 cubes, a volume of 12 cubic units.",
+      "Count every layer, even the cubes you can't see."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "solid",
+       "at": "full",
+       "l": 2,
+       "w": 2,
+       "h": 3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 3 layers of 4 cubes. What is the volume?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Volume",
+      "right": 12,
+      "proof": "3 × 4 = 12",
+      "tiles": [
+       12,
+       7,
+       10
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "count",
+        "id": "s2"
+       }
+      ],
+      "hint": "How many layers? How many cubes in each?",
+      "not_yet": "Not quite yet. Don't add the numbers. 3 layers of 4 cubes is 3 × 4 = 12.",
+      "after": "12 cubic units!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some cubes hide inside. Don't count only what you see. Count one layer, then multiply by the number of layers!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "solid",
+       "at": "full",
+       "l": 3,
+       "w": 2,
+       "h": 2,
+       "layers": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "2 layers of 6 cubes. What is the volume?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Volume",
+      "right": 12,
+      "proof": "2 × 6 = 12",
+      "tiles": [
+       12,
+       8,
+       6
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "layers",
+        "id": "s3",
+        "n": 2
+       },
+       {
+        "op": "count",
+        "id": "s3"
+       }
+      ],
+      "hint": "2 layers of 6.",
+      "not_yet": "Not quite yet. 2 layers with 6 cubes in each: 2 × 6 = 12.",
+      "after": [
+       {
+        "t": "Layers times cubes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count every layer."
+    }
+   ]
+  }
+ ]
+}
