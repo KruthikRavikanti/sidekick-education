@@ -1,0 +1,77 @@
+{
+  "id": "rl-k-3-1",
+  "tag": "READING · CHARACTERS AND SETTING",
+  "title": "Who and where",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RL.K.3-1", "name": "Name the characters and setting", "slip": "Calls the setting a character"},
+  "source": {"label": "A problem like yours", "title": "Who and where", "problem": "In Pip's Hat, is the park a character or the setting?", "kid_answer": "", "answer": "the setting", "open": true},
+  "facts": [],
+  "trick": "Characters are who is in the story. The setting is where it happens.",
+  "end": "The setting! The park is where it happens.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "In Pip's Hat, we meet Pip, Max and the park.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pr", "piece": "picturerow", "at": "full", "items": [{"icon": "duck", "name": "Pip"}, {"icon": "dog", "name": "Max"}, {"icon": "tree", "name": "the park"}], "names": true}]},
+        "Is the park a character, or the setting? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Is the park a character or the setting?"},
+      {"turn": {"type": "choose", "ask": "The park is...",
+        "options": [{"id": "char", "t": "a character", "hear": "a character"}, {"id": "set", "t": "the setting", "hear": "the setting"}],
+        "right": "set",
+        "hint": "Does the park do anything in the story?",
+        "reply": {
+          "char": ["The park is named in the story, so lots of kids call it a character.", "But characters are who is in the story. Let's sort them."],
+          "set": "Yes! Let's sort them all."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "pr"}, {"op": "put", "id": "b", "piece": "bins", "at": "full", "bins": ["characters", "setting"], "cards": ["Pip", "Max", "the park"]}]},
+      {"say": [
+        "Characters are who is in the story. They talk, look, find, feel.",
+        {"t": "Pip is a character. Max is a character.", "do": [{"op": "drop", "id": "b", "card": "Pip", "bin": 0, "when": 0.3}, {"op": "drop", "id": "b", "card": "Max", "bin": 0, "when": 0.7}]},
+        {"t": "The setting is where the story happens. The park.", "do": [{"op": "drop", "id": "b", "card": "the park", "bin": 1, "when": 0.5}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "b2", "piece": "bins", "at": "full", "bins": ["characters", "setting"], "cards": ["Lily", "a farm", "a cow"]}]},
+      {"say": "Your turn! Lily fed a cow on a farm. Sort them into characters and setting."},
+      {"turn": {"type": "sort", "ask": "Character or setting?", "on": "b2", "right": {"Lily": 0, "a farm": 1, "a cow": 0},
+        "hint": "Who is in the story? Where does it happen?",
+        "not_yet": "Not quite yet. The farm is a place. Lily and the cow are who.",
+        "after": "Lily and the cow are characters. The farm is the setting."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Characters are who is in the story. The setting is where it happens!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b2"}, {"op": "put", "id": "pr2", "piece": "picturerow", "at": "full", "items": [{"icon": "duck", "name": "Pip"}, {"icon": "dog", "name": "Max"}, {"icon": "tree", "name": "the park"}], "names": true}]},
+      {"say": ["Now back to the problem.", "Is the park a character or the setting?"]},
+      {"turn": {"type": "choose", "ask": "The park is...", "must": true,
+        "options": [{"id": "char", "t": "a character", "hear": "a character"}, {"id": "set", "t": "the setting", "hear": "the setting"}],
+        "right": "set",
+        "hint": "The park is where it happens.",
+        "not_yet": "Not quite yet. Characters are who. The park is a place.",
+        "then": [{"op": "color", "id": "pr2", "name": "the park", "style": "sun"}],
+        "after": [{"t": "The setting! The park is where it happens.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Who is in it, and where it happens. Now you can find both."}
+    ]}
+  ]
+}

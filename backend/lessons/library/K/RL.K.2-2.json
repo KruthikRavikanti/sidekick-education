@@ -1,0 +1,78 @@
+{
+  "id": "rl-k-2-2",
+  "tag": "READING · BEGINNING, MIDDLE, END",
+  "title": "What happened first?",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RL.K.2-2", "name": "Tell beginning, middle, and end", "slip": "Mixes up the order of events"},
+  "source": {"label": "A problem like yours", "title": "Beginning", "problem": "What happened at the beginning of Pip's Hat?", "kid_answer": "", "answer": "Pip lost her hat", "open": true},
+  "facts": [],
+  "trick": "Beginning is how it starts. End is how it finishes. Middle is in between.",
+  "end": "Pip lost her hat! That's how the story starts.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's Pip's Hat again.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "Pip's Hat", "sentences": ["Pip the duck lost her hat at the park.", "Max the dog found it on a bench.", "Pip was so happy!"]}]},
+        "What happened at the beginning? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What happened at the beginning?"},
+      {"turn": {"type": "choose", "ask": "At the beginning...",
+        "options": [{"id": "found", "t": "Max found it", "hear": "Max found the hat"}, {"id": "lost", "t": "Pip lost her hat", "hear": "Pip lost her hat"}],
+        "right": "lost",
+        "hint": "How does the story start?",
+        "reply": {
+          "found": ["Max finding the hat is a big moment, so lots of kids say it first.", "But it couldn't be found before it was lost! Let's look at the order."],
+          "lost": "Yes. Let's put the whole story in order."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "ev"}, {"op": "put", "id": "sm", "piece": "storymap", "at": "full", "cards": ["Pip lost her hat", "Max found it", "Pip was happy"]}]},
+      {"say": [
+        {"t": "The beginning is how it starts. Pip lost her hat.", "do": [{"op": "drop", "id": "sm", "card": "Pip lost her hat", "bin": 0, "when": 0.5}]},
+        {"t": "The middle is what happens next. Max found it.", "do": [{"op": "drop", "id": "sm", "card": "Max found it", "bin": 1, "when": 0.5}]},
+        {"t": "The end is how it finishes. Pip was happy.", "do": [{"op": "drop", "id": "sm", "card": "Pip was happy", "bin": 2, "when": 0.5}]},
+        "Lost, found, happy. It has to go in that order."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sm"}, {"op": "put", "id": "sm2", "piece": "storymap", "at": "full", "cards": ["the plant grew tall", "Lily planted a seed", "she watered it"]}]},
+      {"say": "Your turn! Lily planted a seed. She watered it. The plant grew tall. Put each part in the beginning, middle or end."},
+      {"turn": {"type": "sort", "ask": "Which part?", "on": "sm2", "right": {"the plant grew tall": 2, "Lily planted a seed": 0, "she watered it": 1},
+        "hint": "What has to happen first, before anything can grow?",
+        "not_yet": "Not quite yet. She plants it, then waters it, then it grows.",
+        "after": "Plant, water, grow. Beginning, middle, end!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Beginning is how it starts. End is how it finishes. Middle is in between!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sm2"}, {"op": "put", "id": "sm3", "piece": "storymap", "at": "full", "cards": ["Pip was happy", "Pip lost her hat", "Max found it"]}]},
+      {"say": ["Now back to the problem.", "Which card goes at the beginning of Pip's Hat?"]},
+      {"turn": {"type": "choose", "ask": "At the beginning...", "must": true,
+        "options": [{"id": "happy", "t": "Pip was happy", "hear": "Pip was happy"}, {"id": "lost", "t": "Pip lost her hat", "hear": "Pip lost her hat"}, {"id": "found", "t": "Max found it", "hear": "Max found it"}],
+        "right": "lost",
+        "hint": "What had to happen before anything else?",
+        "not_yet": "Not quite yet. The hat was lost before anyone could find it.",
+        "then": [{"op": "drop", "id": "sm3", "card": "Pip lost her hat", "bin": 0}, {"op": "drop", "id": "sm3", "card": "Max found it", "bin": 1}, {"op": "drop", "id": "sm3", "card": "Pip was happy", "bin": 2}],
+        "after": [{"t": "Pip lost her hat! That's how the story starts.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Beginning, middle, end. Every story has all three."}
+    ]}
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "rl-k-2-1",
+  "tag": "READING · RETELL A STORY",
+  "title": "Retell it all, in order",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RL.K.2-1", "name": "Retell a story with key details in order", "slip": "Tells only the ending or one favorite part"},
+  "source": {"label": "A problem like yours", "title": "Retell", "problem": "Retell Pip's Hat in order.", "kid_answer": "", "answer": "lost, looked, found, happy", "open": true},
+  "facts": [],
+  "trick": "First, next, then, last. Tell each part in order.",
+  "end": "First, next, then, last. You retold the whole story!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Remember Pip's Hat?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "Pip's Hat", "sentences": ["Pip the duck lost her hat at the park.", "She looked under a tree.", "Max the dog found it on a bench.", "Pip was so happy!"]}]},
+        "Let's retell it together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Someone retold it like this: Pip was happy. The end. Is that the whole story?"},
+      {"turn": {"type": "choose", "ask": "The whole story?",
+        "options": [{"id": "yes", "t": "yes", "hear": "yes"}, {"id": "no", "t": "it's missing parts", "hear": "no, it's missing parts"}],
+        "right": "no",
+        "hint": "What happened before Pip was happy?",
+        "reply": {
+          "yes": ["The ending is the happiest part, so lots of kids tell just that.", "But a retell tells everything, in order."],
+          "no": "Right! Let's tell all of it."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "ev"}, {"op": "put", "id": "sm", "piece": "storymap", "at": "full", "boxes": ["First", "Next", "Then", "Last"], "cards": ["lost her hat", "looked under a tree", "Max found it", "Pip was happy"]}]},
+      {"say": [
+        {"t": "First, Pip lost her hat.", "do": [{"op": "drop", "id": "sm", "card": "lost her hat", "bin": 0, "when": 0.5}]},
+        {"t": "Next, she looked under a tree.", "do": [{"op": "drop", "id": "sm", "card": "looked under a tree", "bin": 1, "when": 0.5}]},
+        {"t": "Then, Max found it.", "do": [{"op": "drop", "id": "sm", "card": "Max found it", "bin": 2, "when": 0.5}]},
+        {"t": "Last, Pip was happy.", "do": [{"op": "drop", "id": "sm", "card": "Pip was happy", "bin": 3, "when": 0.5}]},
+        "That's the whole story, in order."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sm"}, {"op": "put", "id": "sm2", "piece": "storymap", "at": "full", "boxes": ["First", "Next", "Last"], "cards": ["it melted", "rolled a big ball", "added a hat"]}]},
+      {"say": "Your turn! Sam rolled a big snowball. He added a hat. Then the sun came out and it melted. Put each part where it goes."},
+      {"turn": {"type": "sort", "ask": "First, next, or last?", "on": "sm2", "right": {"it melted": 2, "rolled a big ball": 0, "added a hat": 1},
+        "hint": "What did Sam do first?",
+        "not_yet": "Not quite yet. Think about the order in the story.",
+        "after": "Rolled a ball, added a hat, it melted. In order!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "First, next, then, last. Tell each part in order!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sm2"}, {"op": "put", "id": "sm3", "piece": "storymap", "at": "full", "boxes": ["First", "Next", "Then", "Last"], "cards": ["Pip was happy", "Max found it", "lost her hat", "looked under a tree"]}]},
+      {"say": ["Now back to the problem.", "Retell Pip's Hat. Put each part in order."]},
+      {"turn": {"type": "sort", "ask": "Where does it go?", "on": "sm3", "right": {"Pip was happy": 3, "Max found it": 2, "lost her hat": 0, "looked under a tree": 1},
+        "hint": "What happened first in the story?",
+        "not_yet": "Not quite yet. First she lost it, then she looked, then Max found it.",
+        "after": [{"t": "First, next, then, last. You retold the whole story!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "A good retell has the beginning, the middle and the end."}
+    ]}
+  ]
+}
