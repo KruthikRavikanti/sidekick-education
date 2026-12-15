@@ -99,3 +99,5 @@ r = run('storypage', { lines: ['The dog ran.', 'It ran home.'], icon: 'dog' }); 
 r = run('storypage', { lines: ['We can go home.'] }, [{ op: 'point', i: 2 }, { op: 'spaces', show: true }, { op: 'numbers', show: true }, { op: 'path', show: true }]); ok('storypage finger on word 2', r.s.point === 2 && /fing/.test(r.html)); ok('storypage spaces lit', /gap on/.test(r.html)); ok('storypage numbers', /<b>4<\/b>/.test(r.html));
 refuses('storypage 3 lines with a picture', () => run('storypage', { lines: ['a', 'b', 'c'], icon: 'dog' }));
 refuses('storypage point past the end', () => run('storypage', { lines: ['We go.'] }, [{ op: 'point', i: 5 }]));
+// evidence big print
+r = run('evidence', { question: 'What do frogs eat?', sentences: ['Frogs live near ponds.', 'Frogs eat bugs.'], big: true }); ok('evidence big class', /class="evd big"/.test(r.html)); ok('evidence big is narrower', P.evidence.width(r.s) === 540);

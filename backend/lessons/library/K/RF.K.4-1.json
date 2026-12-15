@@ -1,0 +1,82 @@
+{
+  "id": "rf-k-4-1",
+  "tag": "READING · READ THE WORDS",
+  "title": "Check the words, not your memory",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RF.K.4-1", "name": "Read emergent-reader texts with purpose and understanding", "slip": "Says the words from memory instead of reading them"},
+  "source": {"label": "A problem like yours", "title": "Read the page", "problem": "Page 1 says I see a cat. What does page 2 say?", "kid_answer": "", "answer": "I see a pig.", "open": true},
+  "facts": [],
+  "trick": "Point to each word. Check the first letter matches what you say.",
+  "end": "I see a pig! You read every word.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Page one says, I see a cat.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pg", "piece": "storypage", "at": "full", "lines": ["I see a cat."], "icon": "cat"}]},
+        {"t": "Now here's page two.", "do": [{"op": "putaway", "id": "pg", "when": 0.3}, {"op": "put", "id": "pg2", "piece": "storypage", "at": "full", "lines": ["I see a pig."], "icon": "pig", "when": 0.4}]},
+        "What does it say? Let's read it together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think page two says?"},
+      {"turn": {"type": "choose", "ask": "Page 2 says...",
+        "options": [{"id": "cat", "t": "I see a cat.", "hear": "I see a cat."}, {"id": "pig", "t": "I see a pig.", "hear": "I see a pig."}],
+        "right": "pig",
+        "hint": "Look at the last word. What letter does it start with?",
+        "reply": {
+          "cat": ["Page one said cat, so lots of kids say it again.", "But each page can change. Let's look at the words."],
+          "pig": "Yes! Let's check how you knew."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "Point to each word as you read.",
+        {"t": "I.", "do": [{"op": "point", "id": "pg2", "i": 0, "when": 0.2}]},
+        {"t": "See.", "do": [{"op": "point", "id": "pg2", "i": 1, "when": 0.2}]},
+        {"t": "A.", "do": [{"op": "point", "id": "pg2", "i": 2, "when": 0.2}]},
+        {"t": "This word starts with p. Not c. P, pig!", "do": [{"op": "point", "id": "pg2", "i": 3, "when": 0.2}]},
+        "And the picture shows a pig too. The words and the picture agree."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pg2"}, {"op": "put", "id": "pg3", "piece": "storypage", "at": "full", "lines": ["I see a dog."], "icon": "dog"}, {"op": "point", "id": "pg3", "i": 3}]},
+      {"say": "Your turn! Page three. Look at the last word and its first letter. What does it say?"},
+      {"turn": {"type": "choose", "ask": "The last word is...", "must": true,
+        "options": [{"id": "cat", "t": "icon:cat", "hear": "cat"}, {"id": "pig", "t": "icon:pig", "hear": "pig"}, {"id": "dog", "t": "icon:dog", "hear": "dog"}],
+        "right": "dog",
+        "hint": "It starts with d.",
+        "not_yet": "Not quite yet. Look at the first letter: d.",
+        "after": "Dog! I see a dog."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Point to each word. Check the first letter matches what you say!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pg3"}, {"op": "put", "id": "pg4", "piece": "storypage", "at": "full", "lines": ["I see a pig."], "icon": "pig"}]},
+      {"say": ["Now back to the problem.", "Page one said cat. What does page two say?"]},
+      {"turn": {"type": "choose", "ask": "Page 2 says...", "must": true,
+        "options": [{"id": "cat", "t": "I see a cat.", "hear": "I see a cat."}, {"id": "pig", "t": "I see a pig.", "hear": "I see a pig."}],
+        "right": "pig",
+        "hint": "The last word starts with p.",
+        "not_yet": "Not quite yet. Look at the last word on this page.",
+        "then": [{"op": "point", "id": "pg4", "i": 3}],
+        "after": [{"t": "I see a pig! You read every word.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Read the words on every page. They can change."}
+    ]}
+  ]
+}

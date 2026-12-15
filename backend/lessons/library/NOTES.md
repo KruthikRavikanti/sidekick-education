@@ -51,3 +51,4 @@
 - Two words side by side (dog / run, cap / cape): one `tiles` piece with `kind: word` at full. Two `write` pieces at left and right sit at different heights and look off.
 - Choose options read aloud by "hear": in a reading lesson where the kid must read the word, make hear say "the first word", not the word itself.
 - A step is one of say, do, wait, turn. Put board actions inside a say as {"t": ..., "do": [...]}.
+- `evidence` takes `big: true` (bigger print, narrower card). Use it in K to 2 so the sentences can be read on a phone.

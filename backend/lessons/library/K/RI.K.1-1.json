@@ -1,0 +1,79 @@
+{
+  "id": "ri-k-1-1",
+  "tag": "READING · ANSWER FROM THE BOOK",
+  "title": "What does the book say?",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RI.K.1-1", "name": "Ask and answer questions about key details in an informational text", "slip": "Answers with a guess instead of what the book says"},
+  "source": {"label": "A problem like yours", "title": "Frogs", "problem": "What does the book say frogs eat?", "kid_answer": "", "answer": "bugs and worms", "open": true},
+  "facts": [],
+  "trick": "Go back to the book. Find the sentence that answers.",
+  "end": "Bugs and worms! The book told us.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a little book about frogs.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "What do frogs eat?", "sentences": ["Frogs live near ponds.", "Frogs eat bugs and worms.", "Frogs can jump far."]}]},
+        "Frogs live near ponds. Frogs eat bugs and worms. Frogs can jump far.",
+        "What does the book say frogs eat? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think? What does the book say frogs eat?"},
+      {"turn": {"type": "choose", "ask": "What do frogs eat?",
+        "options": [{"id": "fish", "t": "fish", "hear": "fish"}, {"id": "bugs", "t": "bugs and worms", "hear": "bugs and worms"}],
+        "right": "bugs",
+        "hint": "Listen to the book again. Which sentence talks about eating?",
+        "reply": {
+          "fish": ["Fish might be a good guess, and lots of kids guess from what they think.", "But the question asks what the book says. Let's look."],
+          "bugs": "Yes. Let's find where the book says it."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "The question asks what the book says. So we go back to the book.",
+        "Which sentence talks about eating?",
+        {"t": "Frogs eat bugs and worms. There it is!", "do": [{"op": "light", "id": "ev", "i": 1, "style": "sun", "when": 0.4}]},
+        "The answer comes from the words, not from a guess."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "ev"}, {"op": "putaway", "id": "ev"}, {"op": "put", "id": "ev2", "piece": "evidence", "at": "full", "big": true, "question": "Where do frogs live?", "sentences": ["Frogs live near ponds.", "Frogs eat bugs and worms.", "Frogs can jump far."]}]},
+      {"say": "Your turn! Where do frogs live? Tap the sentence that tells you."},
+      {"turn": {"type": "tap", "ask": "Tap the sentence that answers", "on": "ev2", "right": [0],
+        "hint": "Live tells where. Find the word live.",
+        "not_yet": "Not quite yet. Find the sentence with the word live.",
+        "then": [{"op": "light", "id": "ev2", "i": 0, "style": "sun"}],
+        "after": "Frogs live near ponds. The book told you!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Go back to the book. Find the sentence that answers!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev2"}, {"op": "put", "id": "ev3", "piece": "evidence", "at": "full", "big": true, "question": "What do frogs eat?", "sentences": ["Frogs live near ponds.", "Frogs eat bugs and worms.", "Frogs can jump far."]}]},
+      {"say": ["Now back to the problem.", "What does the book say frogs eat?"]},
+      {"turn": {"type": "choose", "ask": "What do frogs eat?", "must": true,
+        "options": [{"id": "fish", "t": "fish", "hear": "fish"}, {"id": "bugs", "t": "bugs and worms", "hear": "bugs and worms"}],
+        "right": "bugs",
+        "hint": "Find the sentence about eating.",
+        "not_yet": "Not quite yet. The book doesn't say fish. What does it say?",
+        "then": [{"op": "light", "id": "ev3", "i": 1, "style": "sun"}],
+        "after": [{"t": "Bugs and worms! The book told us.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "When a question asks what the book says, the book has the answer."}
+    ]}
+  ]
+}

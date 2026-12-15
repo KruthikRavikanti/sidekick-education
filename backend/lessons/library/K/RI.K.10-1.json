@@ -1,0 +1,78 @@
+{
+  "id": "ri-k-10-1",
+  "tag": "READING · READ WITH A QUESTION",
+  "title": "Read to find out",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RI.K.10-1", "name": "Engage in group reading of informational texts with purpose", "slip": "Drifts off when a book has no story"},
+  "source": {"label": "A problem like yours", "title": "Bees", "problem": "Which question could a book about bees answer?", "kid_answer": "", "answer": "What do bees make?", "open": true},
+  "facts": [],
+  "trick": "Ask a question first. Then listen to find the answer.",
+  "end": "What do bees make? Now you're reading to find out.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "We're about to read a book about bees.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "bk", "piece": "book", "at": "full", "title": "All About Bees", "author": "A. Reader", "illustrator": "B. Artist", "icon": "bee"}]},
+        "What could we find out? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "A book with no story can still be exciting. Which question could this bee book answer?"},
+      {"turn": {"type": "choose", "ask": "A good question?",
+        "options": [{"id": "lunch", "t": "What's for lunch?", "hear": "What's for lunch?"}, {"id": "bees", "t": "What do bees make?", "hear": "What do bees make?"}],
+        "right": "bees",
+        "hint": "Which one is about bees?",
+        "reply": {
+          "lunch": ["When there's no story, lots of kids' minds wander off.", "A question about bees gives us something to listen for."],
+          "bees": "Yes! Now let's read and listen for the answer."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "bk"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "What do bees make?", "sentences": ["Bees live in a hive.", "Bees make honey.", "Bees help flowers grow."]}]},
+      {"say": [
+        "We asked, what do bees make? Now we listen.",
+        "Bees live in a hive. Not the answer yet.",
+        {"t": "Bees make honey. There it is! We found it.", "do": [{"op": "light", "id": "ev", "i": 1, "style": "sun", "when": 0.4}]},
+        "Asking first made us listen for something."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev"}, {"op": "put", "id": "ev2", "piece": "evidence", "at": "full", "big": true, "question": "How do bees help flowers?", "sentences": ["Bees live in a hive.", "Bees make honey.", "Bees help flowers grow."]}]},
+      {"say": "Your turn! Our new question is, how do bees help flowers? Tap the sentence with the answer."},
+      {"turn": {"type": "tap", "ask": "Tap the answer", "on": "ev2", "right": [2],
+        "hint": "Listen for the word flowers.",
+        "not_yet": "Not quite yet. Find the sentence that talks about flowers.",
+        "then": [{"op": "light", "id": "ev2", "i": 2, "style": "sun"}],
+        "after": "Bees help flowers grow. You listened and found it!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Ask a question first. Then listen to find the answer!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev2"}, {"op": "put", "id": "bk2", "piece": "book", "at": "full", "title": "All About Bees", "author": "A. Reader", "illustrator": "B. Artist", "icon": "bee"}]},
+      {"say": ["Now back to the problem.", "Which question could a book about bees answer?"]},
+      {"turn": {"type": "choose", "ask": "Which question?", "must": true,
+        "options": [{"id": "lunch", "t": "What's for lunch?", "hear": "What's for lunch?"}, {"id": "bees", "t": "What do bees make?", "hear": "What do bees make?"}],
+        "right": "bees",
+        "hint": "The book is about bees.",
+        "not_yet": "Not quite yet. Pick the question about bees.",
+        "after": [{"t": "What do bees make? Now you're reading to find out.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Every fact book is full of answers waiting for your questions."}
+    ]}
+  ]
+}
