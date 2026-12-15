@@ -1,0 +1,75 @@
+{
+  "id": "k-cc-b-5-2",
+  "tag": "MATH · COUNTING THINGS",
+  "title": "Keep track of what you counted",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.B.5-2", "name": "Count up to 10 scattered objects by keeping track of what is counted", "slip": "Counts some twice because nothing is marked"},
+  "source": {"label": "A problem like yours", "title": "Count the coins", "problem": "How many coins?", "kid_answer": "", "answer": "9", "open": true},
+  "facts": ["4 + 5 = 9", "9 + 2 = 11", "5 + 5 = 10"],
+  "trick": "Mark each one as you count it.",
+  "end": "9 coins! Each one marked once.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "How many coins are on the table?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "countboard", "at": "full", "n": 9, "icon": "coin", "layout": "scatter"}]},
+        "They're all over the place. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "With coins all over the place, how can you be sure you count each one just once?"},
+      {"turn": {"type": "choose", "ask": "How do you keep track?",
+        "options": [{"id": "look", "t": "Just look and count", "hear": "Just look and count"}, {"id": "mark", "t": "Mark each one", "hear": "Mark each one as I count it"}],
+        "right": "mark",
+        "hint": "Without a mark, it's hard to remember which ones you already counted.",
+        "reply": {
+          "look": ["Lots of kids just look, and then count some coins twice.", "Watch what a mark can do."],
+          "mark": "Yes. Watch how marking helps."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Count one coin and mark it. One.", "do": [{"op": "count", "id": "c", "n": 1, "when": 0.6}]},
+        {"t": "Now it has a number, so we won't count it again.", "do": [{"op": "mark", "id": "c", "part": "i0", "style": "glow", "when": 0.3}]},
+        {"t": "Two, three, four.", "do": [{"op": "mark", "id": "c", "part": "i0", "style": "off", "when": 0.05}, {"op": "count", "id": "c", "n": 3, "when": 0.3}]},
+        {"t": "Five, six, seven, eight, nine.", "do": [{"op": "count", "id": "c", "n": 5, "when": 0.3}]},
+        "Every coin has a mark now. None are left to count, so we're done."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "put", "id": "s", "piece": "countboard", "at": "full", "n": 10, "icon": "star", "layout": "scatter"}]},
+      {"say": "Your turn! Tap each star to mark it as you count. Each one gets one tap."},
+      {"turn": {"type": "tap", "ask": "Mark each star once.", "on": "s", "count": 10,
+        "hint": "Tap a star that has no number yet. Keep going until all have one.",
+        "not_yet": "Not quite yet. Find the stars with no number and tap them.",
+        "after": "Ten stars, each one marked once."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Mark each one as you count it, and you won't count it twice!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "s"}, {"op": "put", "id": "c2", "piece": "countboard", "at": "full", "n": 9, "icon": "coin", "layout": "scatter"}, {"op": "count", "id": "c2", "n": 9}]},
+      {"say": ["Now back to the problem.", "Every coin is marked. How many coins are there?"]},
+      {"turn": {"type": "number", "ask": "How many coins?", "right": 9, "proof": "4 + 5 = 9", "tiles": [8, 9, 11], "slip": 11,
+        "hint": "Find the biggest number on a coin.",
+        "not_yet": "Not quite yet. Each coin has one number. What's the last one?",
+        "after": [{"t": "Nine coins! Each one marked once.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Marking as you go keeps your count right."}
+    ]}
+  ]
+}

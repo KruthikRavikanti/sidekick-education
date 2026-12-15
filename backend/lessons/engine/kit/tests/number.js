@@ -70,3 +70,13 @@ r = run('change', { price: 3.65, paid: 5 }, [{ op: 'all' }, { op: 'total' }]); h
 r = run('receipt', { items: [{ t: 'Pizza', price: 12.5 }, { t: 'Juice', price: 2.25, qty: 2 }] }, [{ op: 'subtotal' }, { op: 'discount', pct: 10 }, { op: 'tax', pct: 8 }, { op: 'tip', pct: 20 }, { op: 'total' }]);
 has('receipt subtotal', r, '$17.00'); has('receipt discount', r, '− $1.70'); has('receipt tax', r, '+ $1.22'); has('receipt tip', r, '+ $3.06'); has('receipt total', r, '$19.58');
 r = run('receipt', { items: [{ t: 'Shoes', price: 59.99 }], tax: 8.25 }, [{ op: 'total' }]); has('receipt 8.25% tax', r, '+ $4.95'); has('receipt total 2', r, '$64.94');
+// countboard
+r = run('countboard', { n: 8, icon: 'coin' }, [{ op: 'count', n: 3 }]); ok('countboard counts in order', r.s.order.join() === '0,1,2', r.s.order); has('countboard writes numbers', r, '1 2 3');
+r = run('countboard', { n: 6 }, [{ op: 'count', n: 6 }, { op: 'arrange', layout: 'scatter' }]); ok('countboard arrange keeps every thing, takes marks', r.s.items.length === 6 && r.s.order.length === 0, r.s.order);
+r = run('countboard', { n: 14, layout: 'circle', start: true }); has('countboard start flag', r, 'START'); ok('countboard circle places all', P.countboard.place(r.s).at.length === 14);
+r = run('countboard', { n: 10, layout: 'scatter' }); ok('countboard scatter places all apart', (() => { const a = P.countboard.place(r.s).at; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) if (Math.abs(a[i][0] - a[j][0]) < 44 && Math.abs(a[i][1] - a[j][1]) < 44) return false; return true; })());
+r = run('countboard', { n: 5 }); P.countboard.tap(r.s, 'items', 3); P.countboard.tap(r.s, 'items', 1); ok('countboard taps number in tap order', P.countboard.picked(r.s).join() === '1,3' && r.s.order.join() === '3,1', r.s.order); P.countboard.tap(r.s, 'items', 3); ok('countboard second tap unmarks', P.countboard.picked(r.s).join() === '1');
+r = run('countboard', { n: 15 }, [{ op: 'count', n: 2 }, { op: 'take', n: 7 }, { op: 'total', show: true }]); has('countboard total', r, '8'); ok('countboard take', r.s.items.length === 8);
+refuses('countboard more than 20', () => run('countboard', { n: 21 }));
+refuses('countboard count past the end', () => run('countboard', { n: 3 }, [{ op: 'count', n: 4 }]));
+r = run('countboard', { n: 9, layout: 'scatter' }, [{ op: 'count', n: 9 }]); ok('countboard scatter counts top to bottom', (() => { const at = P.countboard.place(r.s).at; const ys = r.s.order.map((k) => at[r.s.items.findIndex((it) => it.k === k)][1]); return ys.every((y, i) => i === 0 || Math.round(y / 40) >= Math.round(ys[i - 1] / 40)); })());

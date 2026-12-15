@@ -1,0 +1,83 @@
+{
+  "id": "k-cc-b-5-1",
+  "tag": "MATH · COUNTING THINGS",
+  "title": "Counting a circle",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.B.5-1", "name": "Count up to 20 objects in a line, array, or circle", "slip": "Keeps counting around the circle past the start"},
+  "source": {"label": "A problem like yours", "title": "Count the dots", "problem": "How many dots in the circle?", "kid_answer": "", "answer": "14", "open": true},
+  "facts": ["7 + 7 = 14", "14 + 2 = 16", "6 + 6 = 12", "5 + 5 + 4 = 14", "12 - 1 = 11", "12 + 1 = 13", "14 + 1 = 15"],
+  "trick": "In a circle, mark where you start. Stop when you get back.",
+  "end": "14! Around once, and stop.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "How many dots are in this circle?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "countboard", "at": "full", "n": 14, "layout": "circle"}]},
+        "A circle has no end. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "You count around and around. When do you stop?"},
+      {"turn": {"type": "choose", "ask": "When do you stop counting?",
+        "options": [{"id": "keep", "t": "Keep going", "hear": "Keep going around"}, {"id": "start", "t": "Back at the start", "hear": "When I get back to where I started"}],
+        "right": "start",
+        "hint": "If you keep going, you count some dots twice.",
+        "reply": {
+          "keep": ["Lots of kids keep going around and count some dots twice.", "Let's see how to stop in the right spot."],
+          "start": "Yes. Let's mark the start so we know where it is."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "First, put a start flag on one dot.", "do": [{"op": "start", "id": "c", "show": true, "when": 0.4}, {"op": "mark", "id": "c", "part": "i0", "style": "ring", "when": 0.5}]},
+        {"t": "Count around from the flag. One, two, three, four, five.", "do": [{"op": "count", "id": "c", "n": 5, "when": 0.5}]},
+        {"t": "Six, seven, eight, nine, ten.", "do": [{"op": "count", "id": "c", "n": 5, "when": 0.3}]},
+        {"t": "Eleven, twelve, thirteen, fourteen.", "do": [{"op": "count", "id": "c", "n": 4, "when": 0.3}]},
+        {"t": "The next dot is the start flag. So we stop.", "do": [{"op": "mark", "id": "c", "part": "i0", "style": "glow", "when": 0.4}]},
+        "Every dot got one number. Fourteen."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "c", "part": "i0", "style": "off"}, {"op": "putaway", "id": "c"}, {"op": "put", "id": "b", "piece": "countboard", "at": "full", "n": 12, "icon": "button", "layout": "circle", "start": true}]},
+      {"say": "Your turn! Start at the flag. Tap each button once as you go around."},
+      {"turn": {"type": "tap", "ask": "Tap each button once.", "on": "b", "count": 12,
+        "hint": "Start on the button with the flag, then go around.",
+        "not_yet": "Not quite yet. Every button needs one tap.",
+        "after": "You went all the way around."}},
+      {"wait": 300},
+      {"say": "How many buttons did you count?"},
+      {"turn": {"type": "number", "ask": "How many buttons?", "right": 12, "proof": "6 + 6 = 12", "tiles": [11, 12, 13],
+        "hint": "Look at the number on the last button you tapped.",
+        "not_yet": "Not quite yet. The last number you said tells how many.",
+        "after": "Twelve buttons. Around once, and stop."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "In a circle, mark where you start, and stop when you get back!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "c2", "piece": "countboard", "at": "full", "n": 14, "layout": "circle", "start": true}]},
+      {"say": ["Now back to the problem.", "We started at the flag and stopped when we got back. How many dots are there?"]},
+      {"turn": {"type": "number", "ask": "How many dots?", "right": 14, "proof": "7 + 7 = 14", "tiles": [14, 15, 16], "slip": 16,
+        "hint": "We counted to fourteen and the next dot was the flag.",
+        "not_yet": "Not quite yet. Stop when you get back to the flag. Don't count it twice.",
+        "then": [{"op": "count", "id": "c2", "n": 14}],
+        "after": [{"t": "Fourteen! Around once, and stop.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "A start flag keeps a circle from tricking you."}
+    ]}
+  ]
+}

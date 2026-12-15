@@ -1,0 +1,75 @@
+{
+  "id": "k-cc-b-5-3",
+  "tag": "MATH · COUNTING OUT",
+  "title": "Count out just enough",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.B.5-3", "name": "Count out a requested number of objects from a larger group", "slip": "Keeps taking things past the number asked for"},
+  "source": {"label": "A problem like yours", "title": "Count out", "problem": "Here are 15 blocks. Count out 8.", "kid_answer": "", "answer": "8", "open": true},
+  "facts": ["4 + 4 = 8", "15 - 8 = 7", "6 + 6 = 12", "15 - 12 = 3", "8 + 1 = 9"],
+  "trick": "Stop when you say the number you need.",
+  "end": "8! You stopped right on time.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a big pile of fifteen blocks.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "countboard", "at": "full", "n": 15, "icon": "block", "layout": "rows"}]},
+        "Count out eight of them. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "You start counting blocks. When do you stop?"},
+      {"turn": {"type": "choose", "ask": "When do you stop?",
+        "options": [{"id": "out", "t": "When they run out", "hear": "When the blocks run out"}, {"id": "eight", "t": "When I say 8", "hear": "When I say eight"}],
+        "right": "eight",
+        "hint": "How many blocks do we need?",
+        "reply": {
+          "out": ["Lots of kids keep going until the pile is gone.", "But we only need eight. Watch."],
+          "eight": "Yes. Watch how we stop right there."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Count out blocks. One, two, three, four.", "do": [{"op": "count", "id": "c", "n": 4, "when": 0.5}]},
+        {"t": "Five, six, seven, eight.", "do": [{"op": "count", "id": "c", "n": 4, "when": 0.3}]},
+        {"t": "We said eight. Stop!", "do": [{"op": "mark", "id": "c", "part": "i7", "style": "ring", "when": 0.3}]},
+        "Eight blocks have numbers. The rest stay in the pile."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "c", "part": "i7", "style": "off"}, {"op": "putaway", "id": "c"}, {"op": "put", "id": "k", "piece": "countboard", "at": "full", "n": 15, "icon": "cookie", "layout": "rows"}]},
+      {"say": "Your turn! Count out twelve crackers. Tap one for each number, and stop at twelve."},
+      {"turn": {"type": "tap", "ask": "Count out 12 crackers.", "on": "k", "count": 12,
+        "hint": "Tap and count. When you say twelve, stop tapping.",
+        "not_yet": "Not quite yet. We need exactly twelve. Check the last number.",
+        "after": "Twelve crackers, and you stopped right there."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Stop counting when you say the number you need!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "k"}, {"op": "put", "id": "c2", "piece": "countboard", "at": "full", "n": 15, "icon": "block", "layout": "rows"}]},
+      {"say": ["Now back to the problem.", "Count out eight blocks. Which number do you stop on?"]},
+      {"turn": {"type": "number", "ask": "Stop on which number?", "right": 8, "proof": "4 + 4 = 8", "tiles": [8, 9, 15], "slip": 15,
+        "hint": "We need eight blocks.",
+        "not_yet": "Not quite yet. Stop as soon as you say the number you need.",
+        "then": [{"op": "count", "id": "c2", "n": 8}],
+        "after": [{"t": "Eight! You stopped right on time.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Eight blocks out, and the rest stay in the pile."}
+    ]}
+  ]
+}

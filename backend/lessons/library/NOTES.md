@@ -8,3 +8,9 @@
 - hundredchart hop: times counts the jumps after from (from 70 by 10 times 3 reaches 100).
 - A tap turn leaves a ring on the tapped cells. Use the piece's clear before the next part so old rings don't confuse.
 - "easy" is a banned word, even in "it's easy to". A piece at full leaves no room at left: put wide pieces at right if something goes left.
+- New piece `countboard` (built for K counting): n things (1 to 20) as line | rows | circle | scatter, icon or dot.
+  count n marks the next ones with numbers (scatter in reading order); arrange moves them (marks go); start flag;
+  taps mark/unmark; tap turn count works. Circle is a wide ring and scatter is at most 3 rows, so both fit the
+  290 px zone.
+- Every zone is 290 px tall. A piece taller than that is shrunk, so lay things out wide.
+- blocks labels now say "1 ten", "1 one".

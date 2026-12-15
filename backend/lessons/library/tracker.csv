@@ -9,11 +9,11 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 8,K.CC.A.3-3,K,Math,Counting & Cardinality,Read and write numerals 0 to 20,"Match a numeral to a set of objects, including 0 for an empty set",done,K/K.CC.A.3-3.json,pass,pass,2026-12-14 21:44,cookies eaten 3 to 0; tap apples to zero
 9,K.CC.B.4-1,K,Math,Counting & Cardinality,Connect counting to how many (cardinality),Touch each object exactly once while saying one number name,done,K/K.CC.B.4-1.json,pass,pass,2026-12-14 21:46,coins moved to counted one by one; tap 11 blocks
 10,K.CC.B.4-2,K,Math,Counting & Cardinality,Connect counting to how many (cardinality),Know the last number said tells how many are in the set,done,K/K.CC.B.4-2.json,pass,pass,2026-12-14 21:44,counters count up to 7; tap 9 crayons then how many
-11,K.CC.B.4-3,K,Math,Counting & Cardinality,Connect counting to how many (cardinality),Understand the count stays the same no matter the order or arrangement,todo,K/K.CC.B.4-3.json,,,,
-12,K.CC.B.4-4,K,Math,Counting & Cardinality,Connect counting to how many (cardinality),Know each next number is one more,todo,K/K.CC.B.4-4.json,,,,
-13,K.CC.B.5-1,K,Math,Counting & Cardinality,Count to answer 'how many?' up to 20,"Count up to 20 objects in a line, array, or circle",todo,K/K.CC.B.5-1.json,,,,
-14,K.CC.B.5-2,K,Math,Counting & Cardinality,Count to answer 'how many?' up to 20,Count up to 10 scattered objects by keeping track of what is counted,todo,K/K.CC.B.5-2.json,,,,
-15,K.CC.B.5-3,K,Math,Counting & Cardinality,Count to answer 'how many?' up to 20,Count out a requested number of objects from a larger group,todo,K/K.CC.B.5-3.json,,,,
+11,K.CC.B.4-3,K,Math,Counting & Cardinality,Connect counting to how many (cardinality),Understand the count stays the same no matter the order or arrangement,done,K/K.CC.B.4-3.json,pass,pass,2026-12-14 21:55,"countboard line to scatter to circle, recount 6"
+12,K.CC.B.4-4,K,Math,Counting & Cardinality,Connect counting to how many (cardinality),Know each next number is one more,done,K/K.CC.B.4-4.json,pass,pass,2026-12-14 21:53,countboard plus numberpath; adjust one less and one more
+13,K.CC.B.5-1,K,Math,Counting & Cardinality,Count to answer 'how many?' up to 20,"Count up to 20 objects in a line, array, or circle",done,K/K.CC.B.5-1.json,pass,pass,2026-12-14 21:54,countboard ring with START flag; tap 12 around
+14,K.CC.B.5-2,K,Math,Counting & Cardinality,Count to answer 'how many?' up to 20,Count up to 10 scattered objects by keeping track of what is counted,done,K/K.CC.B.5-2.json,pass,pass,2026-12-14 21:55,countboard scatter marked in reading order; tap 10 stars
+15,K.CC.B.5-3,K,Math,Counting & Cardinality,Count to answer 'how many?' up to 20,Count out a requested number of objects from a larger group,done,K/K.CC.B.5-3.json,pass,pass,2026-12-14 21:54,"countboard rows; count out 8 of 15, tap 12 of 15"
 16,K.CC.C.6-1,K,Math,Counting & Cardinality,"Compare two groups: more, fewer, same",Compare groups by matching objects one to one,todo,K/K.CC.C.6-1.json,,,,
 17,K.CC.C.6-2,K,Math,Counting & Cardinality,"Compare two groups: more, fewer, same",Compare groups by counting each,todo,K/K.CC.C.6-2.json,,,,
 18,K.CC.C.6-3,K,Math,Counting & Cardinality,"Compare two groups: more, fewer, same","Use the words more, fewer, and the same",todo,K/K.CC.C.6-3.json,,,,

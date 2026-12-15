@@ -1,0 +1,90 @@
+{
+  "id": "k-cc-b-4-3",
+  "tag": "MATH · HOW MANY",
+  "title": "Spread out, still the same",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.B.4-3", "name": "Understand the count stays the same no matter the order or arrangement", "slip": "Thinks spreading things out makes more"},
+  "source": {"label": "A problem like yours", "title": "How many?", "problem": "6 blocks get spread out. How many now?", "kid_answer": "", "answer": "6", "open": true},
+  "facts": ["3 + 3 = 6", "2 + 3 = 5", "6 + 2 = 8"],
+  "trick": "Moving things around doesn't change how many.",
+  "end": "6! Still six blocks.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are six blocks in a row.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "countboard", "at": "full", "n": 6, "icon": "block", "layout": "line"}, {"op": "count", "id": "c", "n": 6, "when": 0.6}]},
+        {"t": "Now watch. We spread them out.", "do": [{"op": "arrange", "id": "c", "layout": "scatter", "when": 0.5}]},
+        "How many are there now? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "They take up more room now. Do you think there are more blocks?"},
+      {"turn": {"type": "choose", "ask": "Are there more blocks now?",
+        "options": [{"id": "more", "t": "Yes, more", "hear": "Yes, there are more"}, {"id": "same", "t": "Still 6", "hear": "Still six"}],
+        "right": "same",
+        "hint": "Did we add any blocks, or just move them?",
+        "reply": {
+          "more": ["Spread out, they do look like more. Lots of kids think so.", "Let's count and see."],
+          "same": "Let's count them and check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Let's count the spread out blocks. One, two, three.", "do": [{"op": "count", "id": "c", "n": 3, "when": 0.6}]},
+        {"t": "Four, five, six.", "do": [{"op": "count", "id": "c", "n": 3, "when": 0.3}]},
+        "Still six. We only moved them."
+      ]},
+      {"wait": 400},
+      {"say": [
+        {"t": "Now put them in a circle.", "do": [{"op": "arrange", "id": "c", "layout": "circle", "when": 0.4}]},
+        {"t": "Count again. One, two, three, four, five, six.", "do": [{"op": "count", "id": "c", "n": 6, "when": 0.5}]},
+        "Six again. A line, a mess, or a circle. Always six."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "put", "id": "u", "piece": "countboard", "at": "full", "n": 5, "icon": "cup", "layout": "circle"}]},
+      {"say": "Your turn! Here are some cups in a circle. Tap each cup once as you count it."},
+      {"turn": {"type": "tap", "ask": "Tap each cup once.", "on": "u", "count": 5,
+        "hint": "Tap one cup and say one. Keep going around.",
+        "not_yet": "Not quite yet. Tap every cup, once each.",
+        "after": "Five cups."}},
+      {"wait": 300},
+      {"say": [
+        {"t": "Now I put them in a line.", "do": [{"op": "arrange", "id": "u", "layout": "line", "when": 0.5}]},
+        "How many cups are there now?"
+      ]},
+      {"turn": {"type": "number", "ask": "How many cups now?", "right": 5, "proof": "2 + 3 = 5", "tiles": [4, 5, 6],
+        "hint": "Did any cups come or go? We only moved them.",
+        "not_yet": "Not quite yet. We only moved the cups. How many did you count?",
+        "after": "Five! Moving them didn't change how many."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Moving things around doesn't change how many!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "u"}, {"op": "put", "id": "c2", "piece": "countboard", "at": "full", "n": 6, "icon": "block", "layout": "scatter"}]},
+      {"say": ["Now back to the problem.", "Six blocks got spread out. How many are there now?"]},
+      {"turn": {"type": "number", "ask": "How many blocks now?", "right": 6, "proof": "3 + 3 = 6", "tiles": [6, 7, 8], "slip": 8,
+        "hint": "We started with six, and we only spread them out.",
+        "not_yet": "Not quite yet. No blocks were added. We only moved them.",
+        "then": [{"op": "count", "id": "c2", "n": 6}],
+        "after": [{"t": "Six! Still six blocks.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Spread out or close together, the number stays the same."}
+    ]}
+  ]
+}

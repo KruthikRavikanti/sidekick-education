@@ -1,0 +1,91 @@
+{
+  "id": "k-cc-b-4-4",
+  "tag": "MATH · ONE MORE, ONE LESS",
+  "title": "One more is the next number",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.B.4-4", "name": "Know each next number is one more", "slip": "Counts everything again from 1 to find one more"},
+  "source": {"label": "A problem like yours", "title": "One more", "problem": "6 apples and 1 more. How many?", "kid_answer": "", "answer": "7", "open": true},
+  "facts": ["6 + 1 = 7", "7 - 1 = 6", "9 - 1 = 8", "10 - 1 = 9", "7 + 1 = 8"],
+  "trick": "One more is the next number. One less is the number before.",
+  "end": "7! Six and one more.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "You have six apples.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "countboard", "at": "right", "n": 6, "icon": "apple", "layout": "line"}, {"op": "count", "id": "c", "n": 6, "when": 0.5}]},
+        "You get one more. How many now? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "We already know there are six. Do we need to count them all again?"},
+      {"turn": {"type": "choose", "ask": "How can we find one more?",
+        "options": [{"id": "again", "t": "Count all again", "hear": "Count them all again from one"}, {"id": "next", "t": "Say the next number", "hear": "Just say the next number"}],
+        "right": "next",
+        "hint": "We already counted six. What number comes after six?",
+        "reply": {
+          "again": ["Counting again works, and lots of kids do it.", "But there's a quicker way. Watch."],
+          "next": "Yes. Watch how quick that is."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "put", "id": "p", "piece": "numberpath", "at": "left", "to": 10, "on": 6}]},
+      {"wait": 300},
+      {"say": [
+        {"t": "Six apples. The counter is on six.", "do": [{"op": "color", "id": "p", "n": 6, "style": "sun", "when": 0.6}]},
+        {"t": "Add one more apple.", "do": [{"op": "add", "id": "c", "n": 1, "when": 0.4}, {"op": "count", "id": "c", "n": 1, "when": 0.7}]},
+        {"t": "The counter hops to the next number. Seven.", "do": [{"op": "hop", "id": "p", "n": 1, "when": 0.4}, {"op": "color", "id": "p", "n": 7, "style": "lime", "when": 0.6}]},
+        "One more is just the next number."
+      ]},
+      {"wait": 400},
+      {"say": [
+        {"t": "Now take one away.", "do": [{"op": "take", "id": "c", "n": 1, "when": 0.4}]},
+        {"t": "The counter hops back to six. One less is the number before.", "do": [{"op": "hop", "id": "p", "n": -1, "when": 0.3}, {"op": "color", "id": "p", "n": 7, "style": "none", "when": 0.35}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "putaway", "id": "p"}, {"op": "put", "id": "p2", "piece": "numberpath", "at": "full", "to": 10, "on": 9}]},
+      {"say": "Your turn! The counter is on nine. Move it to one less than nine."},
+      {"turn": {"type": "adjust", "ask": "Show one less than 9.", "on": "p2", "right": 8,
+        "hint": "One less is the number before. Hop back one.",
+        "not_yet": "Not quite yet. Hop back just one square from nine.",
+        "then": [{"op": "color", "id": "p2", "n": 8, "style": "lime"}],
+        "after": "Eight! One less than nine."}},
+      {"wait": 300},
+      {"do": [{"op": "color", "id": "p2", "n": 8, "style": "none"}, {"op": "go", "id": "p2", "to": 7}]},
+      {"say": "Now the counter is on seven. Move it to one more than seven."},
+      {"turn": {"type": "adjust", "ask": "Show one more than 7.", "on": "p2", "right": 8,
+        "hint": "One more is the next number. Hop forward one.",
+        "not_yet": "Not quite yet. Hop forward just one square from seven.",
+        "then": [{"op": "color", "id": "p2", "n": 8, "style": "lime"}],
+        "after": "Eight again! One more than seven."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "One more is the next number. One less is the number before!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p2"}, {"op": "put", "id": "c2", "piece": "countboard", "at": "full", "n": 6, "icon": "apple", "layout": "line"}, {"op": "count", "id": "c2", "n": 6}, {"op": "add", "id": "c2", "n": 1}]},
+      {"say": ["Now back to the problem.", "Six apples, and one more. How many apples now?"]},
+      {"turn": {"type": "number", "ask": "6 and 1 more is?", "right": 7, "proof": "6 + 1 = 7", "tiles": [1, 7, 8],
+        "hint": "What number comes right after six?",
+        "not_yet": "Not quite yet. One more than six is the very next number.",
+        "then": [{"op": "count", "id": "c2", "n": 1}],
+        "after": [{"t": "Seven! Six and one more.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "No need to count them all again. Just say the next number."}
+    ]}
+  ]
+}
