@@ -95,3 +95,4 @@
 - diagram: big: true for K to 2 (21px labels, kept inside the frame). twotexts: big: true (25px). A 3-bin big sort stays in one row.
 - Every fill-in form piece (theme, fivew, summary, kwl, notes, oreo, stretch, reasoning and the rest built on FORM) takes big: true (600 wide, 25px words). storymap, tchart (ORG) and charactermap take big too. Use big for K to 2.
 - page and pointofview take big: true too. Icons that wash out on cream pages: snow, rain, rock, bed. Pick colorful ones (sun, dog, owl, bee).
+- write piece: filled blanks make lines longer than the width guess, so keep any line with a blank under about 20 characters, or put the blank on its own line. keyboard now has a shift key (tap value shift).

@@ -1,0 +1,370 @@
+{
+ "id": "w-1-7-1",
+ "tag": "WRITING · SHARED RESEARCH",
+ "title": "What did the books teach?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.1.7-1",
+  "name": "Take part in shared research (read books on a topic and record observations)",
+  "slip": "Writes any fact, not from the books"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Plant books",
+  "problem": "After reading two books about plants, write one thing you learned. Which book did it come from?",
+  "kid_answer": "",
+  "answer": "Plants need sun. It came from the Plant Book.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Write what the books taught you, and say which book.",
+ "end": "Plants need sun, from the Plant Book!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two books about plants.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "twotexts",
+         "at": "full",
+         "big": true,
+         "left": {
+          "title": "Plant Book",
+          "text": "Plants need water. Plants need sun."
+         },
+         "right": {
+          "title": "Garden Book",
+          "text": "Roots drink water. Leaves catch sun."
+         }
+        }
+       ]
+      },
+      "We read two plant books. What did we learn? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is something these books taught?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Learned?",
+      "options": [
+       {
+        "id": "pizza",
+        "t": "I like pizza.",
+        "hear": "I like pizza."
+       },
+       {
+        "id": "sun",
+        "t": "Plants need sun.",
+        "hear": "Plants need sun."
+       }
+      ],
+      "right": "sun",
+      "hint": "Look in the books.",
+      "reply": {
+       "pizza": [
+        "Lots of kids write any fact they know.",
+        "Write what the books taught: plants need sun."
+       ],
+       "sun": "Yes! Let's write it down."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The Plant Book says plants need sun.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "b",
+         "side": 0,
+         "match": "Plants need sun",
+         "style": "lime",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "n",
+       "piece": "notes",
+       "at": "full",
+       "big": true,
+       "source": "Plant Book",
+       "says": "Plants need sun.",
+       "mine": "Sun helps plants grow."
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Write where it came from: the Plant Book.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "n",
+         "part": "source",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "What it says, and what it means in my words.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "n",
+         "part": "mine",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "twotexts",
+       "at": "full",
+       "big": true,
+       "left": {
+        "title": "Plant Book",
+        "text": "Plants need water. Plants need sun."
+       },
+       "right": {
+        "title": "Garden Book",
+        "text": "Roots drink water. Leaves catch sun."
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which book said roots drink water?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which book?",
+      "must": true,
+      "options": [
+       {
+        "id": "plant",
+        "t": "Plant Book",
+        "hear": "Plant Book"
+       },
+       {
+        "id": "garden",
+        "t": "Garden Book",
+        "hear": "Garden Book"
+       }
+      ],
+      "right": "garden",
+      "hint": "Look on the right.",
+      "not_yet": "Not quite yet. Check both books for roots.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "b2",
+        "side": 1,
+        "match": "Roots drink water",
+        "style": "lime"
+       }
+      ],
+      "after": "The Garden Book!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Write what the books taught you, and say which book!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "notes",
+       "at": "full",
+       "big": true,
+       "source": "?",
+       "says": "Plants need sun.",
+       "mine": "Sun helps plants grow."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Plants need sun. Which book did it come from?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Which book?",
+      "tiles": [
+       "Garden Book",
+       "Plant Book"
+      ],
+      "right": "Plant Book",
+      "into": {
+       "id": "n2",
+       "slot": "source"
+      },
+      "hint": "Which book said plants need sun?",
+      "not_yet": "Not quite yet. Look back: the Plant Book said plants need sun.",
+      "after": [
+       {
+        "t": "Plants need sun, from the Plant Book!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Write what you learned and where."
+    }
+   ]
+  }
+ ]
+}

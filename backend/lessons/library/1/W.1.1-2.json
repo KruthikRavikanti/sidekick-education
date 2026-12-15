@@ -1,0 +1,319 @@
+{
+ "id": "w-1-1-2",
+ "tag": "WRITING · ENDINGS",
+ "title": "End your opinion well",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.1.1-2",
+  "name": "Provide a sense of closure",
+  "slip": "Stops suddenly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Dogs ending",
+  "problem": "Add an ending sentence to: \"I like dogs. They are fun to play with.\"",
+  "kid_answer": "",
+  "answer": "That is why I like dogs.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "End by saying your opinion again: that is why...",
+ "end": "That is why I like dogs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what one kid wrote.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I like dogs.",
+          "They are fun to play with."
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "It just stops. How should it end? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is a good ending?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Good ending?",
+      "options": [
+       {
+        "id": "end",
+        "t": "The end.",
+        "hear": "The end."
+       },
+       {
+        "id": "why",
+        "t": "That is why I like dogs.",
+        "hear": "That is why I like dogs."
+       }
+      ],
+      "right": "why",
+      "hint": "Which one says the opinion again?",
+      "reply": {
+       "end": [
+        "Lots of kids just stop, or write The end.",
+        "A good ending says the opinion again, so the reader feels it's done."
+       ],
+       "why": "Yes! Let's add it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "I like dogs. That's the opinion.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "w",
+         "part": "l0",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "End by saying it again: that is why I like dogs.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "That is why I like dogs.",
+         "when": 0.4
+        }
+       ]
+      },
+      "Now it feels finished."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I love the park.",
+        "It has big slides.",
+        "[a]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Pick a good ending."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "Bye.",
+       "So the park is the best!"
+      ],
+      "right": "So the park is the best!",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Which one says the opinion again?",
+      "not_yet": "Not quite yet. Which one says how you feel about the park again?"
+     }
+    },
+    {
+     "say": "So the park is the best! A strong ending."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "End by saying your opinion again: that is why..!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I like dogs.",
+        "They are fun to play with.",
+        "[b]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Add the ending."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "The end.",
+       "That is why I like dogs."
+      ],
+      "right": "That is why I like dogs.",
+      "into": {
+       "id": "w3",
+       "slot": "b"
+      },
+      "hint": "Say the opinion again.",
+      "not_yet": "Not quite yet. Which ending says the opinion again?",
+      "after": [
+       {
+        "t": "That is why I like dogs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "End by saying your opinion again."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "id": "w-1-2-1",
+ "tag": "WRITING · FACTS",
+ "title": "Write facts, not opinions",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.1.2-1",
+  "name": "Name a topic and supply some facts",
+  "slip": "Writes opinions instead of facts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Frog facts",
+  "problem": "Write about an animal. Name it and give two facts.",
+  "kid_answer": "",
+  "answer": "Frogs. Frogs can jump. Frogs lay eggs.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A fact is true for everyone, and you can check it.",
+ "end": "Frogs can jump and lay eggs. Two facts!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a kid's plan about frogs.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "web",
+         "at": "full",
+         "big": true,
+         "center": "Frogs",
+         "spokes": [
+          "?",
+          "?"
+         ]
+        }
+       ]
+      },
+      "A kid is writing about frogs. They need two facts. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is a fact about frogs?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A fact?",
+      "options": [
+       {
+        "id": "cute",
+        "t": "Frogs are cute.",
+        "hear": "Frogs are cute."
+       },
+       {
+        "id": "jump",
+        "t": "Frogs can jump.",
+        "hear": "Frogs can jump."
+       }
+      ],
+      "right": "jump",
+      "hint": "Can you check it?",
+      "reply": {
+       "cute": [
+        "Lots of kids write what they think.",
+        "Cute is an opinion. Not everyone agrees. A fact is true for everyone."
+       ],
+       "jump": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bins",
+       "at": "full",
+       "big": true,
+       "bins": [
+        "Fact",
+        "Opinion"
+       ],
+       "cards": [
+        "can jump",
+        "are cute"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Frogs can jump. You can check it. Fact!",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "can jump",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Frogs are cute. Some people think so, some don't. Opinion.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "are cute",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "web",
+       "at": "full",
+       "big": true,
+       "center": "Frogs",
+       "spokes": [
+        "?",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "So we write facts: frogs can jump.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w2",
+         "slot": "s0",
+         "value": "can jump",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "big": true,
+       "bins": [
+        "Fact",
+        "Opinion"
+       ],
+       "cards": [
+        "hunt at night",
+        "are the best"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Owls. Sort these: fact or opinion?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b2",
+      "right": {
+       "hunt at night": 0,
+       "are the best": 1
+      },
+      "hint": "Can you check it?",
+      "not_yet": "Not quite yet. Best is what someone thinks.",
+      "after": "Owls hunt at night: a fact. Owls are the best: an opinion."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A fact is true for everyone, and you can check it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "web",
+       "at": "full",
+       "big": true,
+       "center": "Frogs",
+       "spokes": [
+        "can jump",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Add one more frog fact."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Another fact",
+      "tiles": [
+       "are so cute",
+       "lay eggs"
+      ],
+      "right": "lay eggs",
+      "into": {
+       "id": "w3",
+       "slot": "s1"
+      },
+      "hint": "Which can you check?",
+      "not_yet": "Not quite yet. Cute is an opinion. Pick the fact.",
+      "after": [
+       {
+        "t": "Frogs can jump and lay eggs. Two facts!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Write facts you can check."
+    }
+   ]
+  }
+ ]
+}

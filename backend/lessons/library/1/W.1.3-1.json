@@ -1,0 +1,354 @@
+{
+ "id": "w-1-3-1",
+ "tag": "WRITING · TELL IT IN ORDER",
+ "title": "What happened first?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.1.3-1",
+  "name": "Recount two or more sequenced events with details",
+  "slip": "Writes events out of order"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Zoo trip",
+  "problem": "Write about a trip to the zoo. Tell two things that happened, in order.",
+  "kid_answer": "",
+  "answer": "First, we rode the bus. Then, we saw big bears.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Tell it the way it happened: first thing first.",
+ "end": "First the bus, then big bears!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a zoo trip in pictures.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "panels",
+         "at": "full",
+         "big": true,
+         "panels": [
+          {
+           "icons": [
+            "pizza"
+           ],
+           "t": "ate pizza"
+          },
+          {
+           "icons": [
+            "bus"
+           ],
+           "t": "rode the bus"
+          },
+          {
+           "icons": [
+            "bear"
+           ],
+           "t": "saw bears"
+          }
+         ]
+        }
+       ]
+      },
+      "Here's a zoo trip, but the parts are mixed up. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What happened first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First?",
+      "options": [
+       {
+        "id": "pizza",
+        "t": "ate pizza",
+        "hear": "ate pizza"
+       },
+       {
+        "id": "bus",
+        "t": "rode the bus",
+        "hear": "rode the bus"
+       }
+      ],
+      "right": "bus",
+      "hint": "How did they get to the zoo?",
+      "reply": {
+       "pizza": [
+        "Lots of kids write things in the order they remember them.",
+        "But first they rode the bus to get there!"
+       ],
+       "bus": "Yes! Let's put it all in order."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First, the bus.",
+       "do": [
+        {
+         "op": "swap",
+         "id": "p",
+         "i": 0,
+         "j": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Next, the bears. Last, pizza.",
+       "do": [
+        {
+         "op": "swap",
+         "id": "p",
+         "i": 1,
+         "j": 2,
+         "when": 0.3
+        },
+        {
+         "op": "numbers",
+         "id": "p",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Add a detail: big brown bears.",
+       "do": [
+        {
+         "op": "words",
+         "id": "p",
+         "i": 1,
+         "text": "saw big brown bears",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "tl",
+       "piece": "tiles",
+       "at": "full",
+       "kind": "word",
+       "tiles": [
+        "?",
+        "?",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A trip to the park. Put it in order."
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "In order",
+      "items": [
+       "went home",
+       "slid down",
+       "walked there"
+      ],
+      "right": [
+       2,
+       1,
+       0
+      ],
+      "into": {
+       "id": "tl"
+      },
+      "hint": "How did they get there?",
+      "not_yet": "Not quite yet. First they walked there. Last they went home.",
+      "after": "Walked there, slid down, went home!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Tell it the way it happened: first thing first!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tl"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "First, we [a]",
+        "Then, we saw big bears."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Write the zoo trip. What happened first?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "went home",
+       "rode the bus"
+      ],
+      "right": "rode the bus",
+      "into": {
+       "id": "w",
+       "slot": "a"
+      },
+      "hint": "What came first?",
+      "not_yet": "Not quite yet. Going home came last. What came first?",
+      "after": [
+       {
+        "t": "First the bus, then big bears!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tell what happened in order."
+    }
+   ]
+  }
+ ]
+}

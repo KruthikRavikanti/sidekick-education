@@ -1,0 +1,317 @@
+{
+ "id": "w-1-1-1",
+ "tag": "WRITING · OPINION",
+ "title": "Say what you think, and why",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.1.1-1",
+  "name": "Introduce the topic or book, state an opinion, give a reason",
+  "slip": "Gives an opinion without a reason"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The best pet",
+  "problem": "Which is the better pet, a dog or a cat? Write your opinion and one reason.",
+  "kid_answer": "",
+  "answer": "Dogs are the best pets because they love to play.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Say what you think. Then say because, and tell why.",
+ "end": "Dogs are the best pets because they love to play!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what one kid wrote.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Dogs are the best pets."
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "Dogs are the best pets.",
+      "Is something missing? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one gives a reason?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A reason?",
+      "options": [
+       {
+        "id": "best",
+        "t": "Dogs are best.",
+        "hear": "Dogs are best."
+       },
+       {
+        "id": "fetch",
+        "t": "Dogs play fetch.",
+        "hear": "Dogs play fetch."
+       }
+      ],
+      "right": "fetch",
+      "hint": "A reason tells why.",
+      "reply": {
+       "best": [
+        "Lots of kids say what they think, but not why.",
+        "Dogs are best says the opinion again. A reason tells why."
+       ],
+       "fetch": "Yes! That tells why. Let's add it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Dogs are the best pets. That's the opinion: what you think.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "w",
+         "part": "l0",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now tell why. Because they play fetch with me.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "because they play fetch.",
+         "when": 0.3
+        }
+       ]
+      },
+      "Because is the bridge from what you think to why."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Cats are the best pets",
+        "because [a]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Cats are the best pets because... Pick the reason."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "cats are best",
+       "they purr"
+      ],
+      "right": "they purr",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Which one tells why?",
+      "not_yet": "Not quite yet. That says the opinion again. Which one tells why?"
+     }
+    },
+    {
+     "say": "Cats are the best pets because they purr!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say what you think. Then say because, and tell why!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Dogs are the best pets",
+        "because [b]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Finish the opinion with a reason."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "dogs are best",
+       "they love to play"
+      ],
+      "right": "they love to play",
+      "into": {
+       "id": "w3",
+       "slot": "b"
+      },
+      "hint": "Which one tells why?",
+      "not_yet": "Not quite yet. That's the opinion again. Pick the reason.",
+      "after": [
+       {
+        "t": "Dogs are the best pets because they love to play!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Give a reason with because."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,358 @@
+{
+ "id": "w-1-8-1",
+ "tag": "WRITING · FIND THE ANSWER",
+ "title": "Look it up to answer",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.1.8-1",
+  "name": "Recall or gather information from sources to answer a question",
+  "slip": "Gives an answer that does not fit the question"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What plants need",
+  "problem": "Question: What do plants need? Where can we find the answer? Write it.",
+  "kid_answer": "",
+  "answer": "In a plant book. Plants need water, sun, and soil.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find a book about your question. Then write the answer it gives.",
+ "end": "Plants need water, sun, and soil!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the contents page of a plant book.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "contents",
+         "at": "full",
+         "kind": "contents",
+         "title": "All About Plants",
+         "rows": [
+          [
+           "What plants need",
+           2
+          ],
+          [
+           "Plant parts",
+           6
+          ],
+          [
+           "Flowers",
+           10
+          ]
+         ]
+        }
+       ]
+      },
+      "Our question: what do plants need? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where can we find the answer?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Where?",
+      "options": [
+       {
+        "id": "bear",
+        "t": "a bear story",
+        "hear": "a bear story"
+       },
+       {
+        "id": "plant",
+        "t": "a plant book",
+        "hear": "a plant book"
+       }
+      ],
+      "right": "plant",
+      "hint": "Which one is about plants?",
+      "reply": {
+       "bear": [
+        "Lots of kids grab any book.",
+        "A bear story won't tell us about plants. A plant book will."
+       ],
+       "plant": "Yes! Let's look inside."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "In the plant book: What plants need, page 2.",
+       "do": [
+        {
+         "op": "color",
+         "id": "c",
+         "row": 0,
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "text",
+       "at": "full",
+       "text": "Plants need water, sun, and soil.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Page 2 says: water, sun, and soil. That answers our question!",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "water, sun, and soil.",
+         "style": "hl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Fish live in water. They breathe with gills.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Our question: where do fish live?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Where?",
+      "must": true,
+      "options": [
+       {
+        "id": "gills",
+        "t": "with gills",
+        "hear": "with gills"
+       },
+       {
+        "id": "water",
+        "t": "in water",
+        "hear": "in water"
+       }
+      ],
+      "right": "water",
+      "hint": "The question asks where.",
+      "not_yet": "Not quite yet. Gills tells how they breathe. Where do they live?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "in water.",
+        "style": "hl"
+       }
+      ],
+      "after": "In water! That answers where."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find a book about your question. Then write the answer it gives!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Plants need",
+        "[a]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Write the answer to: what do plants need?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "a big pot",
+       "water, sun, soil"
+      ],
+      "right": "water, sun, soil",
+      "into": {
+       "id": "w",
+       "slot": "a"
+      },
+      "hint": "What did page 2 say?",
+      "not_yet": "Not quite yet. Look back at what the plant book said.",
+      "after": [
+       {
+        "t": "Plants need water, sun, and soil!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Answer the question you asked."
+    }
+   ]
+  }
+ ]
+}

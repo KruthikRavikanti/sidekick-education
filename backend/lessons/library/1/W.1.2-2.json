@@ -1,0 +1,309 @@
+{
+ "id": "w-1-2-2",
+ "tag": "WRITING · ENDINGS",
+ "title": "Finish your fact writing",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.1.2-2",
+  "name": "Provide closure",
+  "slip": "Stops in the middle of a thought"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Frog ending",
+  "problem": "Add an ending sentence to: \"Frogs live in ponds. Frogs can jump far.\"",
+  "kid_answer": "",
+  "answer": "Frogs are amazing!",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A good ending wraps up the topic in one whole sentence.",
+ "end": "Frogs are amazing!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what one kid wrote.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Frogs live in ponds.",
+          "Frogs can jump far."
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "How should this end? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is a good ending?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Good ending?",
+      "options": [
+       {
+        "id": "and",
+        "t": "And frogs",
+        "hear": "And frogs"
+       },
+       {
+        "id": "end",
+        "t": "Frogs are amazing!",
+        "hear": "Frogs are amazing!"
+       }
+      ],
+      "right": "end",
+      "hint": "Which one is a whole thought?",
+      "reply": {
+       "and": [
+        "Lots of kids stop in the middle of a thought.",
+        "And frogs... what? An ending is a whole sentence that wraps it up."
+       ],
+       "end": "Yes! Let's add it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The writing tells facts about frogs.",
+      {
+       "t": "The ending wraps up the topic: frogs are amazing!",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "Frogs are amazing!",
+         "when": 0.4
+        }
+       ]
+      },
+      "It's a whole sentence, and it's about frogs."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Bees make honey.",
+        "Bees help flowers.",
+        "[a]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Pick a good ending."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "Bees and",
+       "Bees are busy helpers!"
+      ],
+      "right": "Bees are busy helpers!",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Which one is a whole thought?",
+      "not_yet": "Not quite yet. Bees and... what? Pick the whole sentence."
+     }
+    },
+    {
+     "say": "Bees are busy helpers! That wraps it up."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A good ending wraps up the topic in one whole sentence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Frogs live in ponds.",
+        "Frogs can jump far.",
+        "[b]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Add the ending."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "Frogs are amazing!",
+       "And then"
+      ],
+      "right": "Frogs are amazing!",
+      "into": {
+       "id": "w3",
+       "slot": "b"
+      },
+      "hint": "Pick the whole thought.",
+      "not_yet": "Not quite yet. And then... what? Pick the ending that finishes.",
+      "after": [
+       {
+        "t": "Frogs are amazing!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "End with a sentence that wraps it up."
+    }
+   ]
+  }
+ ]
+}

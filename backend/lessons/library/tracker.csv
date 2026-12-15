@@ -122,7 +122,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 121,W.K.3-1,K,Reading/ELA,Writing,Narrative writing,Tell about one or more events in order,done,K/W.K.3-1.json,pass,pass,2026-12-14 23:56,first next then with panels
 122,W.K.3-2,K,Reading/ELA,Writing,Narrative writing,React to what happened,done,K/W.K.3-2.json,pass,pass,2026-12-14 23:56,feeling ending; panels pics op
 123,W.K.5-1,K,Reading/ELA,Writing,Add details with help,Respond to questions and add details to strengthen writing,done,K/W.K.5-1.json,pass,pass,2026-12-15 00:00,question tells what to add; build The yellow dog ran
-124,W.K.6-1,K,Reading/ELA,Writing,Digital tools with help,Use digital tools to produce and publish writing with adults,done,K/W.K.6-1.json,pass,pass,2026-12-14 23:59,keyboard: space bar and S
+124,W.K.6-1,K,Reading/ELA,Writing,Digital tools with help,Use digital tools to produce and publish writing with adults,done,K/W.K.6-1.json,pass,pass,2026-12-15 02:01,keyboard: space bar and S
 125,W.K.7-1,K,Reading/ELA,Writing,Shared research,Take part in shared research and writing projects,done,K/W.K.7-1.json,pass,pass,2026-12-15 00:01,bear chart; web big print
 126,W.K.8-1,K,Reading/ELA,Writing,Recall information to answer a question,Recall experiences or gather information from sources to answer a question,done,K/W.K.8-1.json,pass,pass,2026-12-15 00:00,where to look; panda and truck icons
 127,1.G.A.1-1,1,Math,Geometry,Defining vs non-defining attributes,"Tell defining attributes (3 sides, closed) from non-defining ones (color, size)",done,1/1.G.A.1-1.json,pass,pass,2026-12-15 00:03,color and size don't change the name; tap squares
@@ -247,17 +247,17 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 246,RL.1.6-1,1,Reading/ELA,Reading: Literature,Who is telling the story,Identify who is telling the story at various points,done,1/RL.1.6-1.json,pass,pass,2026-12-15 01:55,who says I; narrator verdict
 247,RL.1.7-1,1,Reading/ELA,Reading: Literature,Use pictures and details to describe,"Use illustrations and details to describe characters, setting, events",done,1/RL.1.7-1.json,pass,pass,2026-12-15 01:54,"picture plus words: feelings, setting"
 248,RL.1.9-1,1,Reading/ELA,Reading: Literature,Compare characters' experiences,Compare and contrast adventures and experiences of characters,done,1/RL.1.9-1.json,pass,pass,2026-12-15 01:53,alike and different; 3-bin sort
-249,W.1.1-1,1,Reading/ELA,Writing,Opinion pieces,"Introduce the topic or book, state an opinion, give a reason",todo,1/W.1.1-1.json,,,,
-250,W.1.1-2,1,Reading/ELA,Writing,Opinion pieces,Provide a sense of closure,todo,1/W.1.1-2.json,,,,
-251,W.1.2-1,1,Reading/ELA,Writing,Informative pieces,Name a topic and supply some facts,todo,1/W.1.2-1.json,,,,
-252,W.1.2-2,1,Reading/ELA,Writing,Informative pieces,Provide closure,todo,1/W.1.2-2.json,,,,
-253,W.1.3-1,1,Reading/ELA,Writing,Narratives,Recount two or more sequenced events with details,todo,1/W.1.3-1.json,,,,
-254,W.1.3-2,1,Reading/ELA,Writing,Narratives,"Use time words to show order (first, next, then)",todo,1/W.1.3-2.json,,,,
-255,W.1.3-3,1,Reading/ELA,Writing,Narratives,Provide closure,todo,1/W.1.3-3.json,,,,
-256,W.1.5-1,1,Reading/ELA,Writing,Revise with help,Respond to feedback and add details,todo,1/W.1.5-1.json,,,,
-257,W.1.6-1,1,Reading/ELA,Writing,Digital tools with help,Use digital tools to produce and publish writing,todo,1/W.1.6-1.json,,,,
-258,W.1.7-1,1,Reading/ELA,Writing,Shared research,Take part in shared research (read books on a topic and record observations),todo,1/W.1.7-1.json,,,,
-259,W.1.8-1,1,Reading/ELA,Writing,Gather information to answer a question,Recall or gather information from sources to answer a question,todo,1/W.1.8-1.json,,,,
+249,W.1.1-1,1,Reading/ELA,Writing,Opinion pieces,"Introduce the topic or book, state an opinion, give a reason",done,1/W.1.1-1.json,pass,pass,2026-12-15 01:58,opinion plus because reason
+250,W.1.1-2,1,Reading/ELA,Writing,Opinion pieces,Provide a sense of closure,done,1/W.1.1-2.json,pass,pass,2026-12-15 01:58,end by saying the opinion again
+251,W.1.2-1,1,Reading/ELA,Writing,Informative pieces,Name a topic and supply some facts,done,1/W.1.2-1.json,pass,pass,2026-12-15 01:59,facts vs opinions; frog web
+252,W.1.2-2,1,Reading/ELA,Writing,Informative pieces,Provide closure,done,1/W.1.2-2.json,pass,pass,2026-12-15 02:02,a whole-sentence ending
+253,W.1.3-1,1,Reading/ELA,Writing,Narratives,Recount two or more sequenced events with details,done,1/W.1.3-1.json,pass,pass,2026-12-15 01:59,events in order with a detail
+254,W.1.3-2,1,Reading/ELA,Writing,Narratives,"Use time words to show order (first, next, then)",done,1/W.1.3-2.json,pass,pass,2026-12-15 02:00,"first, next, last"
+255,W.1.3-3,1,Reading/ELA,Writing,Narratives,Provide closure,done,1/W.1.3-3.json,pass,pass,2026-12-15 02:02,story ending: how it ended
+256,W.1.5-1,1,Reading/ELA,Writing,Revise with help,Respond to feedback and add details,done,1/W.1.5-1.json,pass,pass,2026-12-15 02:00,answer the reader with details
+257,W.1.6-1,1,Reading/ELA,Writing,Digital tools with help,Use digital tools to produce and publish writing,done,1/W.1.6-1.json,pass,pass,2026-12-15 02:00,shift and period keys
+258,W.1.7-1,1,Reading/ELA,Writing,Shared research,Take part in shared research (read books on a topic and record observations),done,1/W.1.7-1.json,pass,pass,2026-12-15 02:01,"what the books taught, and which book"
+259,W.1.8-1,1,Reading/ELA,Writing,Gather information to answer a question,Recall or gather information from sources to answer a question,done,1/W.1.8-1.json,pass,pass,2026-12-15 02:03,"find the source, answer the question"
 260,2.G.A.1-1,2,Math,Geometry,Recognize and draw shapes by attributes,"Identify triangles, quadrilaterals, pentagons, hexagons, and cubes",todo,2/2.G.A.1-1.json,,,,
 261,2.G.A.1-2,2,Math,Geometry,Recognize and draw shapes by attributes,Draw shapes with a given number of angles or faces,todo,2/2.G.A.1-2.json,,,,
 262,2.G.A.2-1,2,Math,Geometry,Rows and columns of squares,Partition a rectangle into rows and columns of same-size squares,todo,2/2.G.A.2-1.json,,,,

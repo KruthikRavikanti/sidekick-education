@@ -1,0 +1,340 @@
+{
+ "id": "w-1-5-1",
+ "tag": "WRITING · ADD DETAILS",
+ "title": "Answer your reader",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.1.5-1",
+  "name": "Respond to feedback and add details",
+  "slip": "Leaves the writing the same"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The dog",
+  "problem": "A reader asks, \"What did the dog look like?\" Add a detail to: \"I saw a dog.\"",
+  "kid_answer": "",
+  "answer": "I saw a big brown dog.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When a reader asks a question, answer it in your writing.",
+ "end": "I saw a big brown dog!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what one kid wrote.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I saw a dog."
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "A friend reads it and asks: what did the dog look like?",
+      "Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one answers the question?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "options": [
+       {
+        "id": "same",
+        "t": "I saw a dog.",
+        "hear": "I saw a dog."
+       },
+       {
+        "id": "big",
+        "t": "I saw a big dog.",
+        "hear": "I saw a big dog."
+       }
+      ],
+      "right": "big",
+      "hint": "The friend asked what it looked like.",
+      "reply": {
+       "same": [
+        "Lots of kids keep the writing the same.",
+        "But the friend asked a question! Add a detail that answers it."
+       ],
+       "big": "Yes! Let's add details."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "tiles",
+       "at": "full",
+       "kind": "word",
+       "tiles": [
+        "I",
+        "saw",
+        "a",
+        "dog."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Add big.",
+       "do": [
+        {
+         "op": "add",
+         "id": "t",
+         "t": "big",
+         "i": 3,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Add brown.",
+       "do": [
+        {
+         "op": "add",
+         "id": "t",
+         "t": "brown",
+         "i": 4,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      "I saw a big brown dog. Now the reader can see it!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I ate a [a] apple."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A friend asks: what was the apple like? Add a detail."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "red, crunchy",
+       "the"
+      ],
+      "right": "red, crunchy",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Which words tell what it was like?",
+      "not_yet": "Not quite yet. Which words help the reader see and hear it?"
+     }
+    },
+    {
+     "say": "I ate a red, crunchy apple!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a reader asks a question, answer it in your writing!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I saw a [b] dog."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Add the detail about the dog."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "big brown",
+       "the"
+      ],
+      "right": "big brown",
+      "into": {
+       "id": "w3",
+       "slot": "b"
+      },
+      "hint": "Which words tell what it looked like?",
+      "not_yet": "Not quite yet. Which words answer: what did it look like?",
+      "after": [
+       {
+        "t": "I saw a big brown dog!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Answer your reader with details."
+    }
+   ]
+  }
+ ]
+}

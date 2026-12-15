@@ -1,0 +1,308 @@
+{
+ "id": "w-1-3-3",
+ "tag": "WRITING · STORY ENDINGS",
+ "title": "End your story",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.1.3-3",
+  "name": "Provide closure",
+  "slip": "Has no ending"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Zoo ending",
+  "problem": "Write an ending for: \"We went to the zoo. We saw big bears.\"",
+  "kid_answer": "",
+  "answer": "Then we went home happy.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A story ending tells how it ended, or how you felt.",
+ "end": "Then we went home happy!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what one kid wrote.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "We went to the zoo.",
+          "We saw big bears."
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "How should this story end? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is an ending?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An ending?",
+      "options": [
+       {
+        "id": "car",
+        "t": "Got in the car.",
+        "hear": "Got in the car."
+       },
+       {
+        "id": "home",
+        "t": "Went home happy.",
+        "hear": "Went home happy."
+       }
+      ],
+      "right": "home",
+      "hint": "Which tells how it ended, or how they felt?",
+      "reply": {
+       "car": [
+        "Lots of kids just add one more thing.",
+        "Getting in the car isn't the end yet. An ending tells how it all ended."
+       ],
+       "home": "Yes! Let's add it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The story tells the trip.",
+      {
+       "t": "The ending tells how it ended and how we felt: then we went home happy.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "Then we went home happy.",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I lost my tooth.",
+        "Mom gave me a hug.",
+        "[a]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Pick an ending."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "Tooth.",
+       "I felt so proud!"
+      ],
+      "right": "I felt so proud!",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Which tells a feeling?",
+      "not_yet": "Not quite yet. Which one tells how it ended, or how you felt?"
+     }
+    },
+    {
+     "say": "I felt so proud! A great ending."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A story ending tells how it ended, or how you felt!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We went to the zoo.",
+        "We saw big bears.",
+        "[b]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Add the ending."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "Bears.",
+       "Then we went home happy."
+      ],
+      "right": "Then we went home happy.",
+      "into": {
+       "id": "w3",
+       "slot": "b"
+      },
+      "hint": "Which one finishes the story?",
+      "not_yet": "Not quite yet. Which tells how it ended?",
+      "after": [
+       {
+        "t": "Then we went home happy!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "End your story with how it ended or how you felt."
+    }
+   ]
+  }
+ ]
+}

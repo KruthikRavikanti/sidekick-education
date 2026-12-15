@@ -1,0 +1,304 @@
+{
+ "id": "w-1-6-1",
+ "tag": "WRITING · TYPING",
+ "title": "Capitals and periods on a keyboard",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.1.6-1",
+  "name": "Use digital tools to produce and publish writing",
+  "slip": "Stays away from the keyboard"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "I like cats.",
+  "problem": "Find the period key and the shift key.",
+  "kid_answer": "",
+  "answer": "The period is the dot key. Shift makes a capital.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Hold shift for a capital. Tap the dot key for a period.",
+ "end": "Shift for capitals, the dot for periods!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a keyboard, like on a computer.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "k",
+         "piece": "keyboard",
+         "at": "full"
+        }
+       ]
+      },
+      "You want to type: I like cats. How do you make a capital I? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which key helps make a capital letter?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which key?",
+      "options": [
+       {
+        "id": "space",
+        "t": "space bar",
+        "hear": "space bar"
+       },
+       {
+        "id": "shift",
+        "t": "shift",
+        "hear": "shift"
+       }
+      ],
+      "right": "shift",
+      "hint": "It's on the left, by Z.",
+      "reply": {
+       "space": [
+        "Lots of kids look for a capital key.",
+        "The space bar makes a space. Hold shift, then tap the letter."
+       ],
+       "shift": "Yes! Let's try it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Hold shift.",
+       "do": [
+        {
+         "op": "press",
+         "id": "k",
+         "keys": "shift",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Then tap I. Capital I!",
+       "do": [
+        {
+         "op": "press",
+         "id": "k",
+         "keys": "shifti",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "At the end, tap the period. It's the little dot key.",
+       "do": [
+        {
+         "op": "press",
+         "id": "k",
+         "keys": ".",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "clear",
+       "id": "k"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the period key."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the period",
+      "on": "k",
+      "value": ".",
+      "hint": "It's a dot, near the bottom right.",
+      "not_yet": "Not quite yet. Look for the little dot in the bottom row.",
+      "then": [
+       {
+        "op": "press",
+        "id": "k",
+        "keys": "."
+       }
+      ],
+      "after": "The period! It ends a sentence."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Hold shift for a capital. Tap the dot key for a period!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "k"
+      },
+      {
+       "op": "put",
+       "id": "k2",
+       "piece": "keyboard",
+       "at": "full"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Tap the key you hold for a capital letter."
+     ]
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap shift",
+      "on": "k2",
+      "value": "shift",
+      "hint": "Bottom row, on the far left.",
+      "not_yet": "Not quite yet. Shift is on the far left of the bottom row.",
+      "then": [
+       {
+        "op": "press",
+        "id": "k2",
+        "keys": "shift"
+       }
+      ],
+      "after": [
+       {
+        "t": "Shift for capitals, the dot for periods!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use shift and the period when you type."
+    }
+   ]
+  }
+ ]
+}

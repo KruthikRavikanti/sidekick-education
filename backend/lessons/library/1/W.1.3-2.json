@@ -1,0 +1,341 @@
+{
+ "id": "w-1-3-2",
+ "tag": "WRITING · TIME WORDS",
+ "title": "First, next, last",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.1.3-2",
+  "name": "Use time words to show order (first, next, then)",
+  "slip": "Uses and then for everything"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "My morning",
+  "problem": "Fill in: ___ I woke up. ___ I ate. ___ I went to school.",
+  "kid_answer": "",
+  "answer": "First, Next, Last",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Time words help the reader: first, next, then, last.",
+ "end": "First, next, last. In order!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story about a morning.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "[a] I woke up.",
+          "[b] I ate eggs.",
+          "[c] I went to school."
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "Which time words go in the blanks? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word goes in the first blank?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First blank?",
+      "options": [
+       {
+        "id": "then",
+        "t": "And then",
+        "hear": "And then"
+       },
+       {
+        "id": "first",
+        "t": "First",
+        "hear": "First"
+       }
+      ],
+      "right": "first",
+      "hint": "It's the first thing in the morning.",
+      "reply": {
+       "then": [
+        "Lots of kids use and then for everything.",
+        "Time words help more. The first thing gets First."
+       ],
+       "first": "Yes! Let's fill them all in."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First, I woke up.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "a",
+         "value": "First,",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Next, I ate eggs.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "b",
+         "value": "Next,",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Last, I went to school.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "c",
+         "value": "Last,",
+         "when": 0.2
+        }
+       ]
+      },
+      "Each time word tells the reader where we are."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "[a] we planted seeds.",
+        "[b] we watered them."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which time word starts it?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "Last,",
+       "First,"
+      ],
+      "right": "First,",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "It's the first thing they did.",
+      "not_yet": "Not quite yet. Planting comes first.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "w2",
+        "slot": "b",
+        "value": "Next,"
+       }
+      ]
+     }
+    },
+    {
+     "say": "First, we planted seeds. Next, we watered them."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Time words help the reader: first, next, then, last!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "First, I woke up.",
+        "[b] I ate eggs.",
+        "Last, I went to school."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Fill in the middle time word."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pick one",
+      "tiles": [
+       "First,",
+       "Next,"
+      ],
+      "right": "Next,",
+      "into": {
+       "id": "w3",
+       "slot": "b"
+      },
+      "hint": "It's the middle one.",
+      "not_yet": "Not quite yet. First is already used. What comes in the middle?",
+      "after": [
+       {
+        "t": "First, next, last. In order!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use first, next, and last."
+    }
+   ]
+  }
+ ]
+}
