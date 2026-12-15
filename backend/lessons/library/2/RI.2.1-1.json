@@ -1,0 +1,335 @@
+{
+ "id": "ri-2-1-1",
+ "tag": "READING · FIND IT IN THE TEXT",
+ "title": "What does the text say?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.2.1-1",
+  "name": "Answer questions about key details in a text",
+  "slip": "Answers from what they already knew, not from the text"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Busy bees",
+  "problem": "What did the text say about why bees are important?",
+  "kid_answer": "",
+  "answer": "they carry pollen",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Answer from the text, not from your head. Point to the sentence that tells you.",
+ "end": "They carry pollen!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short text about bees.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Why are bees important?",
+         "sentences": [
+          "Bees carry pollen to flowers.",
+          "This helps plants make fruit.",
+          "Bees also make honey."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Why are bees important? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does the text say?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The text says...",
+      "options": [
+       {
+        "id": "sting",
+        "t": "they can sting",
+        "hear": "they can sting"
+       },
+       {
+        "id": "pollen",
+        "t": "they carry pollen",
+        "hear": "they carry pollen"
+       }
+      ],
+      "right": "pollen",
+      "hint": "Look in the text, not in your head.",
+      "reply": {
+       "sting": [
+        "Lots of kids answer from what they already know.",
+        "Bees can sting, but this text doesn't say that. Look in the text."
+       ],
+       "pollen": "Yes! Let's point to where it says that."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The text says bees carry pollen to flowers.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "That helps plants make fruit.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      "We can point right to the sentences that prove it."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What else do bees do?",
+       "sentences": [
+        "Bees carry pollen to flowers.",
+        "This helps plants make fruit.",
+        "Bees also make honey."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What else do bees do? Tap the sentence that tells you."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the sentence",
+      "on": "e2",
+      "right": [
+       2
+      ],
+      "hint": "Look at the last sentence.",
+      "not_yet": "Not quite yet. Find the sentence that says what else bees do.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e2",
+        "i": 2
+       }
+      ],
+      "after": "Bees also make honey!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Answer from the text, not from your head. Point to the sentence that tells you!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Why are bees important?",
+       "sentences": [
+        "Bees carry pollen to flowers.",
+        "This helps plants make fruit.",
+        "Bees also make honey."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why are bees important? What does the text say?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The text says...",
+      "must": true,
+      "options": [
+       {
+        "id": "sting",
+        "t": "they can sting",
+        "hear": "they can sting"
+       },
+       {
+        "id": "pollen",
+        "t": "they carry pollen",
+        "hear": "they carry pollen"
+       }
+      ],
+      "right": "pollen",
+      "hint": "Look in the text.",
+      "not_yet": "Not quite yet. Find the answer in the sentences.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 0
+       }
+      ],
+      "after": [
+       {
+        "t": "They carry pollen!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Answer from the text."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,384 @@
+{
+ "id": "ri-2-2-1",
+ "tag": "READING · MAIN TOPIC",
+ "title": "What is it all about?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.2.2-1",
+  "name": "Identify the main topic of a multi-paragraph text",
+  "slip": "Names one detail instead of the topic"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "All about bees",
+  "problem": "Is \"bees\" or \"bees have five eyes\" the main topic?",
+  "kid_answer": "",
+  "answer": "bees",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The main topic is what every sentence is about. A detail is just one fact.",
+ "end": "Bees!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short text.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Bees live in hives. Bees make honey from nectar. Bees have five eyes.",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "What's the main topic? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What's the main topic?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Main topic",
+      "options": [
+       {
+        "id": "bees",
+        "t": "bees",
+        "hear": "bees"
+       },
+       {
+        "id": "eyes",
+        "t": "bees have five eyes",
+        "hear": "bees have five eyes"
+       }
+      ],
+      "right": "bees",
+      "hint": "What is every sentence about?",
+      "reply": {
+       "eyes": [
+        "Lots of kids name one cool fact.",
+        "But five eyes is just one detail. Every sentence is about bees."
+       ],
+       "bees": "Yes! Let's check every sentence."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Every sentence starts with bees.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "words": [
+          0,
+          4,
+          9
+         ],
+         "style": "circle",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So the main topic is bees.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "web",
+         "at": "full",
+         "center": "Bees",
+         "spokes": [
+          "?",
+          "?",
+          "?"
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "Each fact is a detail about bees: hives, honey, five eyes.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "s0",
+         "value": "live in hives",
+         "when": 0.2
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "s1",
+         "value": "make honey",
+         "when": 0.5
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "s2",
+         "value": "five eyes",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Owls hunt at night. Owls can turn their heads far. Owls have soft feathers.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What's the main topic?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Main topic",
+      "must": true,
+      "options": [
+       {
+        "id": "owls",
+        "t": "owls",
+        "hear": "owls"
+       },
+       {
+        "id": "feathers",
+        "t": "soft feathers",
+        "hear": "soft feathers"
+       }
+      ],
+      "right": "owls",
+      "hint": "What is every sentence about?",
+      "not_yet": "Not quite yet. Soft feathers is one detail. What is every sentence about?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "words": [
+         0,
+         4,
+         10
+        ],
+        "style": "circle"
+       }
+      ],
+      "after": "Owls!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The main topic is what every sentence is about. A detail is just one fact!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Bees live in hives. Bees make honey from nectar. Bees have five eyes.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the main topic?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Main topic",
+      "must": true,
+      "options": [
+       {
+        "id": "eyes",
+        "t": "bees have five eyes",
+        "hear": "bees have five eyes"
+       },
+       {
+        "id": "bees",
+        "t": "bees",
+        "hear": "bees"
+       }
+      ],
+      "right": "bees",
+      "hint": "Every sentence is about...",
+      "not_yet": "Not quite yet. Five eyes is one detail.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "words": [
+         0,
+         4,
+         9
+        ],
+        "style": "circle"
+       }
+      ],
+      "after": [
+       {
+        "t": "Bees!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The topic is what every sentence is about."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,350 @@
+{
+ "id": "ri-2-3-1",
+ "tag": "READING · STEPS IN ORDER",
+ "title": "First things first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.2.3-1",
+  "name": "Describe connections among historical events, scientific ideas, or steps in a procedure",
+  "slip": "Lists steps with no order or reason"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Plant a seed",
+  "problem": "Put the steps for planting a seed in order.",
+  "kid_answer": "",
+  "answer": "fill, push in, water",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Steps go in order because each one needs the step before it.",
+ "end": "Fill, push, water!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's how to plant a seed.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "h",
+         "piece": "howto",
+         "at": "full",
+         "title": "How to Plant a Seed",
+         "needs": [],
+         "steps": [
+          "Fill a pot with soil.",
+          "Push the seed in.",
+          "Water it.",
+          "Put it in the sun."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "How do you plant a seed? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you do first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First...",
+      "options": [
+       {
+        "id": "water",
+        "t": "water it",
+        "hear": "water it"
+       },
+       {
+        "id": "fill",
+        "t": "fill a pot",
+        "hear": "fill a pot"
+       }
+      ],
+      "right": "fill",
+      "hint": "What do you need before you can water?",
+      "reply": {
+       "water": [
+        "Lots of kids jump to any step.",
+        "You can't water a seed that isn't in the soil yet! Fill the pot first."
+       ],
+       "fill": "Yes! Let's see why the order matters."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First, fill a pot with soil.",
+       "do": [
+        {
+         "op": "tick",
+         "id": "h",
+         "i": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Next, push the seed in. You need the soil first.",
+       "do": [
+        {
+         "op": "tick",
+         "id": "h",
+         "i": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Then water it. Now there's a seed to water.",
+       "do": [
+        {
+         "op": "tick",
+         "id": "h",
+         "i": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Last, put it in the sun. Each step needs the one before it.",
+       "do": [
+        {
+         "op": "tick",
+         "id": "h",
+         "i": 3,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "tl",
+       "piece": "tiles",
+       "at": "full",
+       "kind": "word",
+       "tiles": [
+        "?",
+        "?",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Put the steps for making a sandwich in order."
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Put them in order",
+      "items": [
+       "eat it",
+       "get bread",
+       "add filling"
+      ],
+      "right": [
+       1,
+       2,
+       0
+      ],
+      "into": {
+       "id": "tl"
+      },
+      "hint": "What do you need first?",
+      "not_yet": "Not quite yet. You need bread before anything else.",
+      "after": "Bread, filling, then eat!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Steps go in order because each one needs the step before it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tl"
+      },
+      {
+       "op": "put",
+       "id": "tl2",
+       "piece": "tiles",
+       "at": "full",
+       "kind": "word",
+       "tiles": [
+        "?",
+        "?",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Put the planting steps in order."
+     ]
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Put them in order",
+      "items": [
+       "water it",
+       "fill a pot",
+       "push seed in"
+      ],
+      "right": [
+       1,
+       2,
+       0
+      ],
+      "into": {
+       "id": "tl2"
+      },
+      "hint": "Soil comes first.",
+      "not_yet": "Not quite yet. Each step needs the step before it.",
+      "after": [
+       {
+        "t": "Fill, push, water!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Each step needs the step before it."
+    }
+   ]
+  }
+ ]
+}

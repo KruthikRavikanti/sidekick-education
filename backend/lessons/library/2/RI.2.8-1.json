@@ -1,0 +1,364 @@
+{
+ "id": "ri-2-8-1",
+ "tag": "READING · REASONS",
+ "title": "Does it back up the point?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.2.8-1",
+  "name": "Describe how reasons support specific points the author makes",
+  "slip": "Picks facts that don't match the point"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bees are important",
+  "problem": "Does \"bees are yellow\" support \"bees are important\"?",
+  "kid_answer": "",
+  "answer": "No",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A reason tells why the point is true. Ask: does this show the point?",
+ "end": "No! Yellow doesn't show why.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a point and a fact.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Bees are important.",
+          "Bees are yellow."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Does the second fact back up the first? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does bees are yellow show that bees are important?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Does it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does yellow tell why bees matter?",
+      "reply": {
+       "yes": [
+        "Lots of kids pick any fact about bees.",
+        "It's true that bees are yellow. But it doesn't show why they're important."
+       ],
+       "no": "Yes! Let's find real reasons."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "wb",
+       "piece": "web",
+       "at": "full",
+       "center": "Bees are important",
+       "spokes": [
+        "?",
+        "?"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "A reason tells why the point is true.",
+      {
+       "t": "Bees carry pollen, so plants can grow. That's a reason.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "wb",
+         "slot": "s0",
+         "value": "they carry pollen",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Bees make honey we eat. Another reason.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "wb",
+         "slot": "s1",
+         "value": "they make honey",
+         "when": 0.4
+        }
+       ]
+      },
+      "Yellow is just how they look. It doesn't show why they matter."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "wb"
+      },
+      {
+       "op": "put",
+       "id": "wb2",
+       "piece": "web",
+       "at": "full",
+       "center": "Dogs make good pets",
+       "spokes": [
+        "they love you",
+        "?"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which reason backs up the point?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A reason",
+      "must": true,
+      "options": [
+       {
+        "id": "legs",
+        "t": "they have four legs",
+        "hear": "they have four legs"
+       },
+       {
+        "id": "loyal",
+        "t": "they are loyal",
+        "hear": "they are loyal"
+       }
+      ],
+      "right": "loyal",
+      "hint": "Which one tells why they're good pets?",
+      "not_yet": "Not quite yet. Four legs is true, but does it show they're good pets?",
+      "then": [
+       {
+        "op": "fill",
+        "id": "wb2",
+        "slot": "s1",
+        "value": "they are loyal"
+       }
+      ],
+      "after": "They are loyal. That's a real reason!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A reason tells why the point is true. Ask: does this show the point!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "wb2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Bees are important.",
+        "Bees are yellow."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does bees are yellow support bees are important?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Does it?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does yellow tell why?",
+      "not_yet": "Not quite yet. Yellow doesn't show why bees are important.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "It doesn't show why."
+       }
+      ],
+      "after": [
+       {
+        "t": "No! Yellow doesn't show why.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A reason shows why the point is true."
+    }
+   ]
+  }
+ ]
+}

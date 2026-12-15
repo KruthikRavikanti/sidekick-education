@@ -1,0 +1,358 @@
+{
+ "id": "ri-2-7-1",
+ "tag": "READING · PICTURES THAT TEACH",
+ "title": "What the diagram adds",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.2.7-1",
+  "name": "Explain how images (a diagram of a machine) clarify the text",
+  "slip": "Describes the picture without connecting it to the words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Insect parts",
+  "problem": "The text says an insect has three body parts. How does the diagram help?",
+  "kid_answer": "",
+  "answer": "it shows the parts",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Words tell. A diagram shows. Use both to understand.",
+ "end": "It shows the parts!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what the text says.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "An insect has",
+          "three body parts."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How can a diagram help these words? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does a diagram add?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A diagram...",
+      "options": [
+       {
+        "id": "show",
+        "t": "shows the parts",
+        "hear": "shows the parts"
+       },
+       {
+        "id": "none",
+        "t": "adds nothing",
+        "hear": "adds nothing"
+       }
+      ],
+      "right": "show",
+      "hint": "Can you see the parts in the words?",
+      "reply": {
+       "none": [
+        "Lots of kids skip the diagram.",
+        "The words say three body parts. The diagram shows you where each one is!"
+       ],
+       "show": "Yes! Let's look."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "diagram",
+       "at": "full",
+       "kind": "insect",
+       "big": true,
+       "labels": []
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "The words say three body parts. Here they are.",
+       "do": [
+        {
+         "op": "label",
+         "id": "d",
+         "part": "head",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The head, the thorax in the middle,",
+       "do": [
+        {
+         "op": "label",
+         "id": "d",
+         "part": "thorax",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "and the abdomen at the back.",
+       "do": [
+        {
+         "op": "label",
+         "id": "d",
+         "part": "abdomen",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      "Now you can see where each part is. The words didn't show that."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "diagram",
+       "at": "full",
+       "kind": "insect",
+       "big": true,
+       "labels": [
+        "thorax",
+        "abdomen"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Use the diagram. Tap the head."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the head",
+      "on": "d2",
+      "value": "head",
+      "hint": "It's at the front, by the antennae.",
+      "not_yet": "Not quite yet. The head is at the front.",
+      "then": [
+       {
+        "op": "label",
+        "id": "d2",
+        "part": "head",
+        "show": true
+       }
+      ],
+      "after": "The head!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Words tell. A diagram shows. Use both to understand!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "diagram",
+       "at": "full",
+       "kind": "insect",
+       "big": true,
+       "labels": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the diagram help?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A diagram...",
+      "must": true,
+      "options": [
+       {
+        "id": "none",
+        "t": "adds nothing",
+        "hear": "adds nothing"
+       },
+       {
+        "id": "show",
+        "t": "shows the parts",
+        "hear": "shows the parts"
+       }
+      ],
+      "right": "show",
+      "hint": "Look at the diagram.",
+      "not_yet": "Not quite yet. The diagram shows where each part is.",
+      "then": [
+       {
+        "op": "all",
+        "id": "d3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "It shows the parts!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Words tell. Diagrams show."
+    }
+   ]
+  }
+ ]
+}

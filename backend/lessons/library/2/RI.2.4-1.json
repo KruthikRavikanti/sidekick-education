@@ -1,0 +1,360 @@
+{
+ "id": "ri-2-4-1",
+ "tag": "READING · FACT BOOK WORDS",
+ "title": "The text tells you",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.2.4-1",
+  "name": "Determine meanings of words and phrases relevant to a grade 2 topic",
+  "slip": "Uses a different meaning of the word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Nectar",
+  "problem": "\"Bees collect nectar, a sweet liquid in flowers.\" What is nectar?",
+  "kid_answer": "",
+  "answer": "a sweet liquid in flowers",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Fact books often explain a new word right after it. Look after the comma.",
+ "end": "A sweet liquid in flowers!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence from a fact book.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "cc",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "Bees collect nectar, a sweet liquid in flowers.",
+         "word": "nectar",
+         "clues": [
+          [
+           3,
+           7
+          ]
+         ],
+         "kind": "definition",
+         "meaning": "?"
+        }
+       ]
+      },
+      "What is nectar? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is nectar?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Nectar is...",
+      "options": [
+       {
+        "id": "liquid",
+        "t": "a sweet liquid",
+        "hear": "a sweet liquid"
+       },
+       {
+        "id": "bee",
+        "t": "a kind of bee",
+        "hear": "a kind of bee"
+       }
+      ],
+      "right": "liquid",
+      "hint": "Read after the comma.",
+      "reply": {
+       "bee": [
+        "Lots of kids guess a meaning that doesn't fit.",
+        "The text tells you right after the comma."
+       ],
+       "liquid": "Yes! Let's find where it says that."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the new word: nectar.",
+       "do": [
+        {
+         "op": "word",
+         "id": "cc",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Right after the comma, the text tells us what it means.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "cc",
+         "when": 0.3
+        },
+        {
+         "op": "kind",
+         "id": "cc",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Nectar is a sweet liquid in flowers.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "cc",
+         "value": "a sweet liquid",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cc"
+      },
+      {
+       "op": "put",
+       "id": "cc2",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "The larva, or baby bee, eats a lot.",
+       "word": "larva",
+       "clues": [
+        [
+         2,
+         4
+        ]
+       ],
+       "kind": "definition",
+       "meaning": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is a larva?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A larva is...",
+      "must": true,
+      "options": [
+       {
+        "id": "baby",
+        "t": "a baby bee",
+        "hear": "a baby bee"
+       },
+       {
+        "id": "hive",
+        "t": "a beehive",
+        "hear": "a beehive"
+       }
+      ],
+      "right": "baby",
+      "hint": "Look after the word or.",
+      "not_yet": "Not quite yet. The words or baby bee tell you.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "cc2"
+       },
+       {
+        "op": "fill",
+        "id": "cc2",
+        "value": "a baby bee"
+       }
+      ],
+      "after": "A baby bee!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Fact books often explain a new word right after it. Look after the comma!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cc2"
+      },
+      {
+       "op": "put",
+       "id": "cc3",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "Bees collect nectar, a sweet liquid in flowers.",
+       "word": "nectar",
+       "clues": [
+        [
+         3,
+         7
+        ]
+       ],
+       "kind": "definition",
+       "meaning": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is nectar?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Nectar is...",
+      "tiles": [
+       "a kind of bee",
+       "a sweet liquid",
+       "a flower"
+      ],
+      "right": "a sweet liquid",
+      "into": {
+       "id": "cc3",
+       "slot": "meaning"
+      },
+      "hint": "Read after the comma.",
+      "not_yet": "Not quite yet. The text tells you right after the comma.",
+      "after": [
+       {
+        "t": "A sweet liquid in flowers!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look for the meaning right after the word."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,376 @@
+{
+ "id": "ri-2-10-1",
+ "tag": "READING · LONGER FACT BOOKS",
+ "title": "A little at a time",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.2.10-1",
+  "name": "Read informational texts in the grades 2-3 band with support",
+  "slip": "Gives up on longer nonfiction"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Frogs",
+  "problem": "Read this section. Tell two things you learned.",
+  "kid_answer": "",
+  "answer": "frogs start as eggs; tadpoles hatch",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Long fact page? Read one sentence, then ask: what did I learn?",
+ "end": "You learned two things!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a page from a fact book.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Frogs start life as tiny eggs in a pond. The eggs hatch into tadpoles. Tadpoles swim with their tails. Slowly they grow legs and become frogs.",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "Let's read this page a little at a time. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What's one thing you learned?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "I learned...",
+      "options": [
+       {
+        "id": "fly",
+        "t": "frogs can fly",
+        "hear": "frogs can fly"
+       },
+       {
+        "id": "eggs",
+        "t": "frogs start as eggs",
+        "hear": "frogs start as eggs"
+       }
+      ],
+      "right": "eggs",
+      "hint": "Read the first sentence.",
+      "reply": {
+       "fly": [
+        "Lots of kids skim a long page and lose track.",
+        "Read the first sentence again. Frogs start as eggs."
+       ],
+       "eggs": "Yes! Let's keep going, one sentence at a time."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sentence one: frogs start as tiny eggs in a pond.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Frogs start life as tiny eggs in a pond",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Sentence two: the eggs hatch into tadpoles.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "The eggs hatch into tadpoles",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Then tadpoles grow legs and become frogs.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Slowly they grow legs and become frogs",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "One sentence at a time, we learned a lot!",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "web",
+         "at": "full",
+         "center": "Frogs",
+         "spokes": [
+          "start as eggs",
+          "tadpoles hatch",
+          "grow legs"
+         ],
+         "big": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Frogs start life as tiny eggs in a pond. The eggs hatch into tadpoles. Tadpoles swim with their tails. Slowly they grow legs and become frogs.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What do tadpoles use to swim?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "They swim with...",
+      "must": true,
+      "options": [
+       {
+        "id": "legs",
+        "t": "their legs",
+        "hear": "their legs"
+       },
+       {
+        "id": "tails",
+        "t": "their tails",
+        "hear": "their tails"
+       }
+      ],
+      "right": "tails",
+      "hint": "Read the third sentence.",
+      "not_yet": "Not quite yet. Read the sentence about swimming.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "Tadpoles swim with their tails",
+        "style": "hl"
+       }
+      ],
+      "after": "Their tails!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Long fact page? Read one sentence, then ask: what did I learn!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Frogs start life as tiny eggs in a pond. The eggs hatch into tadpoles. Tadpoles swim with their tails. Slowly they grow legs and become frogs.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which two things did you learn?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "I learned...",
+      "must": true,
+      "options": [
+       {
+        "id": "eggs",
+        "t": "eggs, tadpoles",
+        "hear": "eggs, tadpoles"
+       },
+       {
+        "id": "fly",
+        "t": "frogs fly, sing",
+        "hear": "frogs fly, sing"
+       }
+      ],
+      "right": "eggs",
+      "hint": "What did the text say?",
+      "not_yet": "Not quite yet. Pick facts from the text.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "tiny eggs",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "tadpoles",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "You learned two things!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read a little, then say what you learned."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,367 @@
+{
+ "id": "ri-2-2-2",
+ "tag": "READING · EACH PARAGRAPH",
+ "title": "Every paragraph has a job",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.2.2-2",
+  "name": "Identify the focus of specific paragraphs",
+  "slip": "Says every paragraph is about the same thing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bee paragraphs",
+  "problem": "What is paragraph 2 mostly about?",
+  "kid_answer": "",
+  "answer": "what bees eat",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Each paragraph has its own job. Ask: what is this part mostly about?",
+ "end": "What bees eat!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two paragraphs.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Paragraph 1",
+          "text": "Bees live in hives. A hive can hold many bees."
+         },
+         "right": {
+          "title": "Paragraph 2",
+          "text": "Bees drink nectar from flowers. They eat pollen too."
+         },
+         "big": true
+        }
+       ]
+      },
+      "What is paragraph 2 mostly about? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is paragraph 2 mostly about?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Paragraph 2",
+      "options": [
+       {
+        "id": "live",
+        "t": "where bees live",
+        "hear": "where bees live"
+       },
+       {
+        "id": "eat",
+        "t": "what bees eat",
+        "hear": "what bees eat"
+       }
+      ],
+      "right": "eat",
+      "hint": "Read just paragraph 2.",
+      "reply": {
+       "live": [
+        "Lots of kids think every paragraph is about the same thing.",
+        "Paragraph 1 is about where bees live. Paragraph 2 has a new job."
+       ],
+       "eat": "Yes! Let's check each paragraph."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph 1 is about where bees live: hives.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "side": 0,
+         "match": "Bees live in hives",
+         "style": "lime",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Paragraph 2 is about what bees eat: nectar and pollen.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "side": 1,
+         "match": "Bees drink nectar",
+         "style": "sun",
+         "when": 0.4
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "side": 1,
+         "match": "They eat pollen",
+         "style": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      "Both are about bees. But each paragraph has its own job."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Paragraph 1",
+        "text": "Bees live in hives. A hive can hold many bees."
+       },
+       "right": {
+        "title": "Paragraph 2",
+        "text": "Bees drink nectar from flowers. They eat pollen too."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Give paragraph 1 a short title."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Title",
+      "must": true,
+      "options": [
+       {
+        "id": "homes",
+        "t": "Bee Homes",
+        "hear": "Bee Homes"
+       },
+       {
+        "id": "food",
+        "t": "Bee Food",
+        "hear": "Bee Food"
+       }
+      ],
+      "right": "homes",
+      "hint": "Read paragraph 1.",
+      "not_yet": "Not quite yet. Paragraph 1 is about where bees live.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p2",
+        "side": 0,
+        "match": "Bees live in hives",
+        "style": "lime"
+       }
+      ],
+      "after": "Bee Homes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each paragraph has its own job. Ask: what is this part mostly about!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Paragraph 1",
+        "text": "Bees live in hives. A hive can hold many bees."
+       },
+       "right": {
+        "title": "Paragraph 2",
+        "text": "Bees drink nectar from flowers. They eat pollen too."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is paragraph 2 mostly about?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Paragraph 2",
+      "must": true,
+      "options": [
+       {
+        "id": "live",
+        "t": "where bees live",
+        "hear": "where bees live"
+       },
+       {
+        "id": "eat",
+        "t": "what bees eat",
+        "hear": "what bees eat"
+       }
+      ],
+      "right": "eat",
+      "hint": "Read just paragraph 2.",
+      "not_yet": "Not quite yet. Read only paragraph 2.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "side": 1,
+        "match": "Bees drink nectar",
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "What bees eat!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask what each part is mostly about."
+    }
+   ]
+  }
+ ]
+}

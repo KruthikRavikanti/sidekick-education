@@ -1,0 +1,392 @@
+{
+ "id": "ri-2-5-1",
+ "tag": "READING · TEXT FEATURES",
+ "title": "Use the shortcuts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.2.5-1",
+  "name": "Use captions, bold print, subheadings, glossaries, indexes, menus, icons",
+  "slip": "Reads every page to find one fact"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find honey",
+  "problem": "Use the index to find the page about honey.",
+  "kid_answer": "",
+  "answer": "page 8",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Looking for one fact? Use the index at the back. Words are in ABC order.",
+ "end": "Page 8!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a question.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Where is honey?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Where is the page about honey? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What's the fastest way to find honey?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fastest way",
+      "options": [
+       {
+        "id": "read",
+        "t": "read every page",
+        "hear": "read every page"
+       },
+       {
+        "id": "index",
+        "t": "check the index",
+        "hear": "check the index"
+       }
+      ],
+      "right": "index",
+      "hint": "It's at the back of the book.",
+      "reply": {
+       "read": [
+        "Lots of kids read every page to find one fact.",
+        "That takes a long time! The index at the back is a shortcut."
+       ],
+       "index": "Yes! Let's use it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "i",
+       "piece": "contents",
+       "at": "full",
+       "kind": "index",
+       "title": "Index",
+       "rows": [
+        [
+         "ants",
+         "4"
+        ],
+        [
+         "bees",
+         "6, 7"
+        ],
+        [
+         "honey",
+         "8"
+        ],
+        [
+         "wasps",
+         "10"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "The index is at the back of the book. Its words are in ABC order.",
+      {
+       "t": "Honey comes after bees. Honey: page 8.",
+       "do": [
+        {
+         "op": "color",
+         "id": "i",
+         "row": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Captions are shortcuts too. A caption tells what a picture shows.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "i"
+        },
+        {
+         "op": "put",
+         "id": "pg",
+         "piece": "page",
+         "at": "full",
+         "title": "Busy Bees",
+         "heading": "Making honey",
+         "body": "Bees make *honey* in the hive.",
+         "caption": "Bees on a honeycomb",
+         "icon": "bee",
+         "big": true
+        },
+        {
+         "op": "color",
+         "id": "pg",
+         "feature": "caption",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pg"
+      },
+      {
+       "op": "put",
+       "id": "pg2",
+       "piece": "page",
+       "at": "full",
+       "title": "Busy Bees",
+       "heading": "Making honey",
+       "body": "Bees make *honey* in the hive.",
+       "caption": "Bees on a honeycomb",
+       "icon": "bee",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the caption."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the caption",
+      "on": "pg2",
+      "value": "caption",
+      "hint": "It's right under the picture.",
+      "not_yet": "Not quite yet. The caption is the line under the picture.",
+      "then": [
+       {
+        "op": "color",
+        "id": "pg2",
+        "feature": "caption"
+       }
+      ],
+      "after": "That's the caption! It tells what the picture shows."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Looking for one fact? Use the index at the back. Words are in ABC order!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pg2"
+      },
+      {
+       "op": "put",
+       "id": "i2",
+       "piece": "contents",
+       "at": "full",
+       "kind": "index",
+       "title": "Index",
+       "rows": [
+        [
+         "ants",
+         "4"
+        ],
+        [
+         "bees",
+         "6, 7"
+        ],
+        [
+         "honey",
+         "8"
+        ],
+        [
+         "wasps",
+         "10"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What page is honey on?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Honey is on...",
+      "must": true,
+      "options": [
+       {
+        "id": "6",
+        "t": "page 6",
+        "hear": "page 6"
+       },
+       {
+        "id": "8",
+        "t": "page 8",
+        "hear": "page 8"
+       }
+      ],
+      "right": "8",
+      "hint": "Find honey in the index.",
+      "not_yet": "Not quite yet. Find the word honey, then read its page.",
+      "then": [
+       {
+        "op": "color",
+        "id": "i2",
+        "row": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Page 8!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the index to find a fact fast."
+    }
+   ]
+  }
+ ]
+}

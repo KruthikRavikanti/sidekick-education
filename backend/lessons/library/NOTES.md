@@ -134,3 +134,8 @@
 - In write lines a bare ? is a blank. "? makes it go up" turns the ? into an answer box. Say "a question goes up".
 - proofread labels a fix as "spelling". For a reading slip (house for horse), use the text piece's replace op instead.
 - "pot" isn't an icon. The icon list is in player/pieces.js (const ICONS).
+
+## Grade 2 informational reading (RI.2)
+- Tall HTML pieces get shrunk to fit a laptop board (about 280px high). Keep evidence to 3 short sentences and leave out the quote line; drop the needs list from howto. New big option: howto.
+- text highlight with match lights only the first match. To mark every "Bees", pass words: [indexes].
+- Keep the answer chip to a few words (2 to 4). A full-sentence answer runs off the phone top bar.

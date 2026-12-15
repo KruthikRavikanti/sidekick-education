@@ -1,0 +1,386 @@
+{
+ "id": "ri-2-9-1",
+ "tag": "READING · TWO TEXTS",
+ "title": "Same and different",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.2.9-1",
+  "name": "Compare the most important points of two texts on the same topic",
+  "slip": "Only talks about one of the texts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two bee texts",
+  "problem": "What important point is in both bee texts?",
+  "kid_answer": "",
+  "answer": "bees carry pollen",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read both texts. Find what they both say. Then find what only one says.",
+ "end": "Bees carry pollen!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two texts about bees.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Busy Bees",
+          "text": "Bees carry pollen. Bees make honey in hives."
+         },
+         "right": {
+          "title": "Bee Facts",
+          "text": "Bees carry pollen. Bees have five eyes."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two texts about bees. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What point is in both texts?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In both",
+      "options": [
+       {
+        "id": "pollen",
+        "t": "carry pollen",
+        "hear": "carry pollen"
+       },
+       {
+        "id": "eyes",
+        "t": "five eyes",
+        "hear": "five eyes"
+       }
+      ],
+      "right": "pollen",
+      "hint": "Check both texts.",
+      "reply": {
+       "eyes": [
+        "Lots of kids look at only one text.",
+        "Five eyes is only in Bee Facts. Check both texts."
+       ],
+       "pollen": "Yes! Let's compare."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Both texts say bees carry pollen.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "Bees carry pollen",
+         "style": "lime",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "Bees carry pollen",
+         "style": "lime",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Only Busy Bees tells about honey.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "make honey",
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Only Bee Facts tells about five eyes.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "five eyes",
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Busy Bees",
+        "text": "Bees carry pollen. Bees make honey in hives."
+       },
+       "right": {
+        "title": "Bee Facts",
+        "text": "Bees carry pollen. Bees have five eyes."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which text told about honey?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Honey is in...",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "Busy Bees",
+        "hear": "Busy Bees"
+       },
+       {
+        "id": "b",
+        "t": "Bee Facts",
+        "hear": "Bee Facts"
+       }
+      ],
+      "right": "a",
+      "hint": "Read both texts.",
+      "not_yet": "Not quite yet. Find the word honey.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "side": 0,
+        "match": "make honey",
+        "style": "sun"
+       }
+      ],
+      "after": "Busy Bees!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read both texts. Find what they both say. Then find what only one says!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Busy Bees",
+        "text": "Bees carry pollen. Bees make honey in hives."
+       },
+       "right": {
+        "title": "Bee Facts",
+        "text": "Bees carry pollen. Bees have five eyes."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What point is in both texts?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In both",
+      "must": true,
+      "options": [
+       {
+        "id": "eyes",
+        "t": "five eyes",
+        "hear": "five eyes"
+       },
+       {
+        "id": "pollen",
+        "t": "carry pollen",
+        "hear": "carry pollen"
+       }
+      ],
+      "right": "pollen",
+      "hint": "Check both texts.",
+      "not_yet": "Not quite yet. Find the point both texts share.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "side": 0,
+        "match": "Bees carry pollen",
+        "style": "lime"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "side": 1,
+        "match": "Bees carry pollen",
+        "style": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Bees carry pollen!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find what both say, and what only one says."
+    }
+   ]
+  }
+ ]
+}

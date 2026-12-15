@@ -1,0 +1,375 @@
+{
+ "id": "ri-2-6-1",
+ "tag": "READING · WHY DID THEY WRITE IT?",
+ "title": "The author's job",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.2.6-1",
+  "name": "Identify the main purpose of a text: what the author wants to answer, explain, or describe",
+  "slip": "Says the purpose is \"so people can read it\""
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How bees make honey",
+  "problem": "This article explains how bees make honey. What is the author's purpose?",
+  "kid_answer": "",
+  "answer": "to explain",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Ask: what does the author want to do? Explain how? Describe what it's like? Tell a fun story?",
+ "end": "To explain!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article title.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "How Bees",
+          "Make Honey"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Why did the author write this? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Why did the author write it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "To...",
+      "options": [
+       {
+        "id": "read",
+        "t": "be read",
+        "hear": "be read"
+       },
+       {
+        "id": "explain",
+        "t": "explain",
+        "hear": "explain"
+       }
+      ],
+      "right": "explain",
+      "hint": "What does the article do?",
+      "reply": {
+       "read": [
+        "Lots of kids say so people can read it.",
+        "Every author wants that! The purpose is what the author wants to do."
+       ],
+       "explain": "Yes! Let's sort some purposes."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "a",
+       "piece": "authorpurpose",
+       "at": "full",
+       "kinds": [
+        "explain",
+        "describe",
+        "entertain"
+       ],
+       "cards": [
+        "how bees make honey",
+        "what a desert looks like",
+        "a funny frog story"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "How bees make honey tells how something works. That's explain.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "a",
+         "card": "how bees make honey",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "What a desert looks like paints a picture. That's describe.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "a",
+         "card": "what a desert looks like",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A funny frog story is for fun. That's entertain.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "a",
+         "card": "a funny frog story",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The Hot, Dry Desert"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This article tells what the desert looks like. What is the purpose?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "To...",
+      "must": true,
+      "options": [
+       {
+        "id": "describe",
+        "t": "describe it",
+        "hear": "describe it"
+       },
+       {
+        "id": "sell",
+        "t": "sell sand",
+        "hear": "sell sand"
+       }
+      ],
+      "right": "describe",
+      "hint": "What does the article do?",
+      "not_yet": "Not quite yet. It tells what the desert looks like.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "to describe"
+       }
+      ],
+      "after": "To describe the desert!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask: what does the author want to do? Explain how? Describe what it's like? Tell a fun story!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "How Bees",
+        "Make Honey"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the author's purpose?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "To...",
+      "must": true,
+      "options": [
+       {
+        "id": "read",
+        "t": "be read",
+        "hear": "be read"
+       },
+       {
+        "id": "explain",
+        "t": "explain",
+        "hear": "explain"
+       }
+      ],
+      "right": "explain",
+      "hint": "It tells how bees make honey.",
+      "not_yet": "Not quite yet. What does the article do? It tells how.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "to explain"
+       }
+      ],
+      "after": [
+       {
+        "t": "To explain!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask what the author wants to do."
+    }
+   ]
+  }
+ ]
+}
