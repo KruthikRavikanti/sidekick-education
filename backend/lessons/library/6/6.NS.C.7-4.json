@@ -1,0 +1,371 @@
+{
+ "id": "g6-nsc7-4",
+ "tag": "NEGATIVE NUMBERS · SIZE OR ORDER",
+ "title": "Bigger debt, smaller number",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.C.7-4",
+  "name": "Tell absolute value comparisons from order",
+  "slip": "Mixes up debt size and order"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A −30 balance",
+  "problem": "An account has a balance of −30 dollars. Is the debt more than 20 dollars? True or false: −30 is greater than −20.",
+  "kid_answer": "",
+  "answer": "Yes, the debt is 30 dollars. False.",
+  "open": true
+ },
+ "facts": [
+  "30 > 20",
+  "-30 < -20"
+ ],
+ "trick": "Absolute value tells the size of a debt: |−30| is 30, more than 20. But as numbers, −30 is farther left, so −30 is less than −20.",
+ "end": "Size, or order?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a bank balance.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": -40,
+         "max": 10,
+         "step": 10
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": -30,
+         "k": "a",
+         "color": "orange",
+         "label": "−30 balance"
+        }
+       ]
+      },
+      "A balance of negative 30 dollars. What does that mean? Let's look."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a balance of negative 30 dollars mean a debt of 30 dollars?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Debt of 30?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Negative means owing.",
+      "reply": {
+       "no": [
+        "Lots of kids mix up the sign and the size.",
+        "Negative 30 means you owe 30 dollars. The debt is 30."
+       ],
+       "yes": "Yes! Let's compare it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Negative 30 is 30 away from 0: a debt of 30 dollars.",
+       "do": []
+      },
+      {
+       "t": "Negative 20 is a debt of 20. So the debt of 30 is bigger.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": -20,
+         "k": "b",
+         "color": "lime",
+         "label": "−20",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "But as numbers, negative 30 is farther left. So negative 30 is less than negative 20.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "n"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Debt: 30 > 20",
+          "Number: −30 < −20"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "−30 > −20"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! True or false: negative 30 is greater than negative 20?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "−30 > −20?",
+      "must": true,
+      "options": [
+       {
+        "id": "f",
+        "t": "false",
+        "hear": "false"
+       },
+       {
+        "id": "t",
+        "t": "true",
+        "hear": "true"
+       }
+      ],
+      "right": "f",
+      "hint": "Which one is farther left?",
+      "not_yet": "Not quite yet. The debt is bigger, but negative 30 is farther left, so it's less.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "False: −30 < −20"
+       }
+      ],
+      "after": "False! Negative 30 is less."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Absolute value tells the size of a debt: |−30| is 30, more than 20. But as numbers, −30 is farther left, so −30 is less than −20!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": -40,
+       "max": 10,
+       "step": 10
+      },
+      {
+       "op": "point",
+       "id": "n3",
+       "v": -30,
+       "k": "a",
+       "color": "orange",
+       "label": "−30 balance"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is a −30 balance a debt of more than 20 dollars?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Debt more than 20?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "How far is negative 30 from 0?",
+      "not_yet": "Not quite yet. Negative 30 means owing 30 dollars. That's more than 20.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n3",
+        "v": -20,
+        "k": "b",
+        "color": "lime",
+        "label": "−20"
+       }
+      ],
+      "after": [
+       {
+        "t": "Size, or order?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Size, or order?"
+    }
+   ]
+  }
+ ]
+}

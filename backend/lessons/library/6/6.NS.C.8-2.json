@@ -1,0 +1,449 @@
+{
+ "id": "g6-nsc8-2",
+ "tag": "COORDINATES · DISTANCE ACROSS ZERO",
+ "title": "Add the two parts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.C.8-2",
+  "name": "Find distances between points with the same x or y",
+  "slip": "Subtracts the digits across 0"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "(−4, 3) to (2, 3)",
+  "problem": "What is the distance between (−4, 3) and (2, 3)? Distance between (5, −2) and (5, 6)?",
+  "kid_answer": "",
+  "answer": "6 units; 8 units",
+  "open": true
+ },
+ "facts": [
+  "4 + 2 = 6",
+  "4 - 2 = 2",
+  "2 + 6 = 8",
+  "6 - 2 = 4"
+ ],
+ "trick": "When the points share a number, count along the line. If the path crosses 0, add the distance on each side of 0.",
+ "end": "Crosses 0? Add!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two points.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": -5,
+         "xmax": 5,
+         "ymin": -5,
+         "ymax": 5,
+         "big": true
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": -4,
+         "y": 3
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 2,
+         "y": 3
+        }
+       ]
+      },
+      "How far apart are these? Let's measure."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the distance between them 2 units, because 4 minus 2 is 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2 units?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Count the steps from negative 4 to 2.",
+      "reply": {
+       "yes": [
+        "Lots of kids subtract the digits.",
+        "The path crosses 0. Count both parts: from negative 4 to 0, then 0 to 2."
+       ],
+       "no": "Right! Let's count it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Same y, so the path is flat.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          -4,
+          3
+         ],
+         "to": [
+          2,
+          3
+         ],
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "From negative 4 to 0 is 4 units.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          -4,
+          3
+         ],
+         "to": [
+          0,
+          3
+         ],
+         "label": "4",
+         "color": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "From 0 to 2 is 2 more. 4 + 2 = 6 units.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          0,
+          3
+         ],
+         "to": [
+          2,
+          3
+         ],
+         "label": "2",
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": -2,
+       "xmax": 7,
+       "ymin": -3,
+       "ymax": 7,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "g2",
+       "x": 5,
+       "y": -2
+      },
+      {
+       "op": "point",
+       "id": "g2",
+       "x": 5,
+       "y": 6
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the distance between 5, negative 2 and 5, 6?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Distance",
+      "right": 8,
+      "proof": "2 + 6 = 8",
+      "tiles": [
+       8,
+       4,
+       6
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "segment",
+        "id": "g2",
+        "from": [
+         5,
+         -2
+        ],
+        "to": [
+         5,
+         0
+        ],
+        "label": "2",
+        "color": "lime"
+       },
+       {
+        "op": "segment",
+        "id": "g2",
+        "from": [
+         5,
+         0
+        ],
+        "to": [
+         5,
+         6
+        ],
+        "label": "6",
+        "color": "orange"
+       }
+      ],
+      "hint": "2 down below 0, then 6 up above it.",
+      "not_yet": "Not quite yet. It crosses 0. 2 units below plus 6 units above: 2 + 6 = 8."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When the points share a number, count along the line. If the path crosses 0, add the distance on each side of 0!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": -5,
+       "xmax": 5,
+       "ymin": -5,
+       "ymax": 5,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": -4,
+       "y": 3
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": 2,
+       "y": 3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the distance from (−4, 3) to (2, 3)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Distance",
+      "right": 6,
+      "proof": "4 + 2 = 6",
+      "tiles": [
+       6,
+       2,
+       8
+      ],
+      "slip": 2,
+      "then": [
+       {
+        "op": "segment",
+        "id": "g3",
+        "from": [
+         -4,
+         3
+        ],
+        "to": [
+         0,
+         3
+        ],
+        "label": "4",
+        "color": "lime"
+       },
+       {
+        "op": "segment",
+        "id": "g3",
+        "from": [
+         0,
+         3
+        ],
+        "to": [
+         2,
+         3
+        ],
+        "label": "2",
+        "color": "orange"
+       }
+      ],
+      "hint": "From negative 4 to 0, then 0 to 2.",
+      "not_yet": "Not quite yet. It crosses 0. 4 units to 0, then 2 more: 4 + 2 = 6.",
+      "after": [
+       {
+        "t": "Crosses 0? Add!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Crosses 0? Add."
+    }
+   ]
+  }
+ ]
+}

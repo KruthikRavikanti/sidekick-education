@@ -1,0 +1,377 @@
+{
+ "id": "g6-nsc7-2",
+ "tag": "NEGATIVE NUMBERS · COLDER AND WARMER",
+ "title": "Lower is colder",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.C.7-2",
+  "name": "Write and explain order statements in context",
+  "slip": "Thinks −3 is colder than −7"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two cold days",
+  "problem": "Which is colder: −3 degrees or −7 degrees? Write an inequality: −5 degrees is warmer than −12 degrees.",
+  "kid_answer": "",
+  "answer": "−7 degrees; −5 > −12",
+  "open": true
+ },
+ "facts": [
+  "-7 < -3",
+  "-5 > -12"
+ ],
+ "trick": "On a thermometer, lower means colder and colder means less. So the colder temperature is the smaller number, and the warmer one is greater.",
+ "end": "Lower is less!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two temperatures.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "thermometer",
+         "at": "full",
+         "min": -15,
+         "max": 5,
+         "step": 5,
+         "value": 5,
+         "unit": "°F"
+        },
+        {
+         "op": "show",
+         "id": "t",
+         "v": -3,
+         "label": "−3"
+        },
+        {
+         "op": "show",
+         "id": "t",
+         "v": -7,
+         "label": "−7"
+        }
+       ]
+      },
+      "Which day is colder? Let's look at the thermometer."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is negative 3 degrees colder than negative 7 degrees?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "−3 colder?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which one is lower on the thermometer?",
+      "reply": {
+       "yes": [
+        "Lots of kids think the smaller digit is colder.",
+        "Negative 7 is lower on the thermometer, so it's colder."
+       ],
+       "no": "Right! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Lower on the thermometer is colder.",
+       "do": []
+      },
+      {
+       "t": "Negative 7 is lower than negative 3, so negative 7 degrees is colder.",
+       "do": [
+        {
+         "op": "set",
+         "id": "t",
+         "v": -7,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Colder means less: negative 7 is less than negative 3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "−7 < −3"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "−5 degrees is warmer",
+        "than −12 degrees."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which inequality says this?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Inequality",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "−5 > −12",
+        "hear": "negative 5 is greater than negative 12"
+       },
+       {
+        "id": "no",
+        "t": "−5 < −12",
+        "hear": "negative 5 is less than negative 12"
+       }
+      ],
+      "right": "ok",
+      "hint": "Warmer means greater.",
+      "not_yet": "Not quite yet. Warmer is higher, which means greater. So negative 5 is greater than negative 12.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "−5 > −12"
+       }
+      ],
+      "after": "Right! Warmer means greater."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "On a thermometer, lower means colder and colder means less. So the colder temperature is the smaller number, and the warmer one is greater!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "thermometer",
+       "at": "full",
+       "min": -15,
+       "max": 5,
+       "step": 5,
+       "value": 5,
+       "unit": "°F"
+      },
+      {
+       "op": "show",
+       "id": "t3",
+       "v": -3,
+       "label": "−3"
+      },
+      {
+       "op": "show",
+       "id": "t3",
+       "v": -7,
+       "label": "−7"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is colder: −3 degrees or −7 degrees?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Colder",
+      "must": true,
+      "options": [
+       {
+        "id": "seven",
+        "t": "−7 degrees",
+        "hear": "negative 7 degrees"
+       },
+       {
+        "id": "three",
+        "t": "−3 degrees",
+        "hear": "negative 3 degrees"
+       }
+      ],
+      "right": "seven",
+      "hint": "Which one is lower?",
+      "not_yet": "Not quite yet. Negative 7 is lower on the thermometer, so it's colder.",
+      "then": [
+       {
+        "op": "set",
+        "id": "t3",
+        "v": -7
+       }
+      ],
+      "after": [
+       {
+        "t": "Lower is less!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Lower is less."
+    }
+   ]
+  }
+ ]
+}

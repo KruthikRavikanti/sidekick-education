@@ -1,0 +1,386 @@
+{
+ "id": "g6-nsc7-1",
+ "tag": "NEGATIVE NUMBERS · COMPARE",
+ "title": "Farther left is less",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.C.7-1",
+  "name": "Read inequalities as positions on a number line",
+  "slip": "Compares the digits"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "−7 and −3",
+  "problem": "Put < or > : −7 __ −3. −2 __ −9.",
+  "kid_answer": "",
+  "answer": "<; >",
+  "open": true
+ },
+ "facts": [
+  "7 > 3",
+  "-7 < -3",
+  "-2 > -9"
+ ],
+ "trick": "On a number line, numbers get smaller as you go left. A negative number with a bigger digit is farther left, so it's less.",
+ "end": "Farther left is less!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two numbers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "comparesign",
+         "at": "full",
+         "left": "−7",
+         "right": "−3",
+         "sign": "?"
+        }
+       ]
+      },
+      "Which is greater? Let's check on a number line."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is negative 7 greater than negative 3, because 7 is bigger than 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "−7 greater?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which one is farther left?",
+      "reply": {
+       "yes": [
+        "Lots of kids compare just the digits.",
+        "For negatives, a bigger digit means farther left, so it's less."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Put both on a number line.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": -10,
+         "max": 2,
+         "step": 1
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": -7,
+         "k": "a",
+         "color": "orange",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": -3,
+         "k": "b",
+         "color": "lime",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Numbers get smaller going left. Negative 7 is farther left.",
+       "do": []
+      },
+      {
+       "t": "So negative 7 is less than negative 3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "n"
+        },
+        {
+         "op": "put",
+         "id": "s1",
+         "piece": "comparesign",
+         "at": "full",
+         "left": "−7",
+         "right": "−3",
+         "sign": "?"
+        },
+        {
+         "op": "sign",
+         "id": "s1",
+         "to": "<",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s1"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "−2",
+       "right": "−9",
+       "sign": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sign goes between negative 2 and negative 9?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sign",
+      "must": true,
+      "options": [
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "less than"
+       },
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": "greater than"
+       },
+       {
+        "id": "eq",
+        "t": "=",
+        "hear": "equal to"
+       }
+      ],
+      "right": "gt",
+      "hint": "Which one is farther right?",
+      "not_yet": "Not quite yet. Negative 9 is farther left, so it's less. Negative 2 is greater.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s2",
+        "to": ">"
+       }
+      ],
+      "after": "Greater than! Negative 2 is farther right."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "On a number line, numbers get smaller as you go left. A negative number with a bigger digit is farther left, so it's less!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "−7",
+       "right": "−3",
+       "sign": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sign goes between −7 and −3?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sign",
+      "must": true,
+      "options": [
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "less than"
+       },
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": "greater than"
+       },
+       {
+        "id": "eq",
+        "t": "=",
+        "hear": "equal to"
+       }
+      ],
+      "right": "lt",
+      "hint": "Which one is farther left?",
+      "not_yet": "Not quite yet. Negative 7 is farther left than negative 3, so it's less.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s3",
+        "to": "<"
+       }
+      ],
+      "after": [
+       {
+        "t": "Farther left is less!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Farther left is less."
+    }
+   ]
+  }
+ ]
+}

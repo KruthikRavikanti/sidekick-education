@@ -1,0 +1,441 @@
+{
+ "id": "g6-nsc8-1",
+ "tag": "COORDINATES · SOLVE WITH POINTS",
+ "title": "Plot, then look",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.C.8-1",
+  "name": "Graph points in all four quadrants to solve problems",
+  "slip": "Mixes up the quadrants"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Three points",
+  "problem": "Plot (−4, 3), (2, 3), and (2, −1). Which of those points is in Quadrant IV?",
+  "kid_answer": "",
+  "answer": "Three points forming a square corner at (2, 3). (2, −1).",
+  "open": true
+ },
+ "facts": [
+  "0 - 4 = -4",
+  "0 - 1 = -1"
+ ],
+ "trick": "Plot each point: across first, then up or down. Then look at the picture: which points line up, and which quadrant each one is in.",
+ "end": "Plot, then look!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three points.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "(−4, 3), (2, 3), (2, −1)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's plot these and see what they make."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the point 2, negative 1 above the x-axis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Above?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is the second number positive or negative?",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up up and down.",
+        "Negative 1 means down 1, below the x-axis."
+       ],
+       "no": "Right! It's below. Let's plot them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Negative 4, 3: left 4, up 3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": -5,
+         "xmax": 5,
+         "ymin": -5,
+         "ymax": 5,
+         "big": true
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": -4,
+         "y": 3,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "2, 3: right 2, up 3.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "x": 2,
+         "y": 3,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "2, negative 1: right 2, down 1.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "x": 2,
+         "y": -1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Join them: a square corner at 2, 3.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          -4,
+          3
+         ],
+         "to": [
+          2,
+          3
+         ],
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          2,
+          3
+         ],
+         "to": [
+          2,
+          -1
+         ],
+         "color": "sun",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "q2",
+       "piece": "quadrants",
+       "at": "full"
+      },
+      {
+       "op": "signs",
+       "id": "q2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which point is in quadrant four?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Quadrant IV",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(2, −1)",
+        "hear": "2, negative 1"
+       },
+       {
+        "id": "no",
+        "t": "(−4, 3)",
+        "hear": "negative 4, 3"
+       }
+      ],
+      "right": "ok",
+      "hint": "Quadrant four is plus minus.",
+      "not_yet": "Not quite yet. Negative 4, 3 is minus plus: quadrant two. 2, negative 1 is plus minus: quadrant four.",
+      "then": [
+       {
+        "op": "point",
+        "id": "q2",
+        "x": 2,
+        "y": -1
+       }
+      ],
+      "after": "Right! Plus, minus."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Plot each point: across first, then up or down. Then look at the picture: which points line up, and which quadrant each one is in!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": -5,
+       "xmax": 5,
+       "ymin": -5,
+       "ymax": 5,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": -4,
+       "y": 3
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": 2,
+       "y": 3
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": 2,
+       "y": -1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What do the three points make?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "They make",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a square corner",
+        "hear": "a square corner"
+       },
+       {
+        "id": "no",
+        "t": "a straight line",
+        "hear": "a straight line"
+       }
+      ],
+      "right": "ok",
+      "hint": "Join them in order.",
+      "not_yet": "Not quite yet. The first two share y = 3, and the last two share x = 2. They make a square corner at 2, 3.",
+      "then": [
+       {
+        "op": "segment",
+        "id": "g3",
+        "from": [
+         -4,
+         3
+        ],
+        "to": [
+         2,
+         3
+        ],
+        "color": "sun"
+       },
+       {
+        "op": "segment",
+        "id": "g3",
+        "from": [
+         2,
+         3
+        ],
+        "to": [
+         2,
+         -1
+        ],
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Plot, then look!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Plot, then look."
+    }
+   ]
+  }
+ ]
+}

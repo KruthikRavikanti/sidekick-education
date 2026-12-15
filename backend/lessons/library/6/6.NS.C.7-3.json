@@ -1,0 +1,333 @@
+{
+ "id": "g6-nsc7-3",
+ "tag": "NEGATIVE NUMBERS · ABSOLUTE VALUE",
+ "title": "How far from zero",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.C.7-3",
+  "name": "Know absolute value is distance from 0",
+  "slip": "Thinks |−8| is −8"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "|−8|",
+  "problem": "|−8| = ? Which is farther from 0: −6 or 4?",
+  "kid_answer": "",
+  "answer": "8; −6",
+  "open": true
+ },
+ "facts": [
+  "0 + 8 = 8",
+  "6 > 4"
+ ],
+ "trick": "Absolute value is how far a number is from 0. Distance is never negative, so |−8| is 8. To see which is farther from 0, compare the distances, not the signs.",
+ "end": "How far from zero?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "absvalue",
+         "at": "full",
+         "a": -8
+        }
+       ]
+      },
+      "What does the absolute value of negative 8 mean? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the absolute value of negative 8 equal to negative 8?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is it −8?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can a distance be negative?",
+      "reply": {
+       "yes": [
+        "Lots of kids keep the minus sign.",
+        "Absolute value is a distance. Distances are never negative."
+       ],
+       "no": "Right! It's a distance."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Count the steps from 0 to negative 8.",
+       "do": [
+        {
+         "op": "distance",
+         "id": "a",
+         "of": "a",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "It's 8 steps away. So the absolute value of negative 8 is 8.",
+       "do": []
+      },
+      "Absolute value tells how far, not which way."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "absvalue",
+       "at": "full",
+       "a": -6,
+       "b": 4
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is farther from 0: negative 6 or 4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Farther from 0",
+      "must": true,
+      "options": [
+       {
+        "id": "neg",
+        "t": "−6",
+        "hear": "negative 6"
+       },
+       {
+        "id": "pos",
+        "t": "4",
+        "hear": "4"
+       }
+      ],
+      "right": "neg",
+      "hint": "Count the steps from 0 to each.",
+      "not_yet": "Not quite yet. 4 is greater, but negative 6 is 6 steps from 0. That's farther.",
+      "then": [
+       {
+        "op": "distance",
+        "id": "a2",
+        "of": "a"
+       },
+       {
+        "op": "distance",
+        "id": "a2",
+        "of": "b"
+       },
+       {
+        "op": "compare",
+        "id": "a2"
+       }
+      ],
+      "after": "Negative 6! It's 6 steps away."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Absolute value is how far a number is from 0. Distance is never negative, so |−8| is 8. To see which is farther from 0, compare the distances, not the signs!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "absvalue",
+       "at": "full",
+       "a": -8
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is |−8|?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "|−8| is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "8",
+        "hear": "8"
+       },
+       {
+        "id": "no",
+        "t": "−8",
+        "hear": "negative 8"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many steps from 0?",
+      "not_yet": "Not quite yet. Negative 8 is 8 steps from 0, and a distance is never negative: 8.",
+      "then": [
+       {
+        "op": "distance",
+        "id": "a3",
+        "of": "a"
+       }
+      ],
+      "after": [
+       {
+        "t": "How far from zero?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "How far from zero?"
+    }
+   ]
+  }
+ ]
+}
