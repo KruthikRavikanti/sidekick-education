@@ -26,6 +26,10 @@ WORDNUM = {w: i for i, w in enumerate(ONES)}
 # it is behind. "You are behind" and every other use stay banned.
 PLACE_WORD = {'behind': r'(?!\s+(?:the|a|an|it|him|her|them|that|this|me|you|us)\b)'}
 
+# A whole number written with comma groups, like 52,807 or 1,000,000: one number, not 52 and 807.
+GROUPED = re.compile(r'(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d,]|\.\d)')
+def ungroup(text): return GROUPED.sub(lambda m: m.group().replace(',', ''), text)
+
 def spoken_numbers(text):
     """Whole numbers named in a sentence, from digits or words ('forty-seven', 'one hundred six').
     'one ten' is two numbers, not eleven."""
@@ -34,7 +38,7 @@ def spoken_numbers(text):
         nonlocal cur, last
         if cur is not None: out.append(cur)
         cur, last = None, None
-    for w in re.findall(r"[a-z]+|\d+", text.lower().replace('-', ' ')):
+    for w in re.findall(r"[a-z]+|\d+", ungroup(text.lower()).replace('-', ' ')):
         if w.isdigit(): push(); out.append(int(w))
         elif w in TENS:
             if last == 'hundred': cur += TENS[w]
@@ -74,7 +78,7 @@ def check_fact(fact):
     with ÷ or with spaces round the slash ("8 / 5"). A chain is allowed ("5/8 < 7/10 < 13/12"): every link must hold.
     A rounded answer is written with ≈: "37 × 0.4 ÷ 8 ≈ 1.9" holds when the left side, rounded to as many
     decimal places as the number on the right shows, is that number. Nothing looser than that."""
-    s = fact.replace('−', '-').replace('×', '*').replace('÷', ' / ').replace('≠', '!=').replace('≤', '<=').replace('≥', '>=')
+    s = ungroup(fact).replace('−', '-').replace('×', '*').replace('÷', ' / ').replace('≠', '!=').replace('≤', '<=').replace('≥', '>=')
     if not re.fullmatch(r"[0-9+\-*/(). <>=!≈]+", s): return 'not plain arithmetic'
     s = MIXED.sub(r'(\1+\2/\3)', s)
     m = re.split(r'(<=|>=|!=|=|<|>|≈)', s)
@@ -123,7 +127,7 @@ def validate(L):
     def nums_in(o):
         if isinstance(o, bool): return
         if isinstance(o, (int, float)): supported.add(int(o))
-        elif isinstance(o, str): supported.update(int(x) for x in re.findall(r'\d+', o))
+        elif isinstance(o, str): supported.update(int(x) for x in re.findall(r'\d+', o) + re.findall(r'\d+', ungroup(o)))
         elif isinstance(o, dict): [nums_in(v) for v in o.values()]
         elif isinstance(o, list): [nums_in(v) for v in o]
     def action(a, where):

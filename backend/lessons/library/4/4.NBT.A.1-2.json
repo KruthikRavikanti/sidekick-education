@@ -1,0 +1,352 @@
+{
+ "id": "4-nbt-a-1-2",
+ "tag": "MATH · PLACE VALUE",
+ "title": "How many times?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.A.1-2",
+  "name": "Use division to compare place values (700 / 70 = 10)",
+  "slip": "Answers 100"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Divide by 70",
+  "problem": "700 ÷ 70 = ?",
+  "kid_answer": "",
+  "answer": "10",
+  "open": true
+ },
+ "facts": [
+  "700 ÷ 70 = 10",
+  "70 × 10 = 700",
+  "5000 ÷ 500 = 10",
+  "500 × 10 = 5000",
+  "70 × 100 = 7000"
+ ],
+ "trick": "Dividing a number by the same digit one place to the right always gives 10. One place apart means 10 times.",
+ "end": "10!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a division.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "700 ÷ 70 = [a]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How many 70s make 700? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "700 and 70: how many places apart is the 7?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The 7 moved",
+      "options": [
+       {
+        "id": "one",
+        "t": "one place",
+        "hear": "one place"
+       },
+       {
+        "id": "two",
+        "t": "two places",
+        "hear": "two places"
+       }
+      ],
+      "right": "one",
+      "hint": "Hundreds, tens.",
+      "reply": {
+       "two": [
+        "Lots of kids count the zeros in both numbers.",
+        "The 7 is in the hundreds, then the tens. That's one place apart."
+       ],
+       "one": "Yes! One place apart."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pvshift",
+       "at": "full",
+       "n": 70
+      }
+     ]
+    },
+    {
+     "say": [
+      "Start with 70.",
+      {
+       "t": "One slide left is times 10: 700.",
+       "do": [
+        {
+         "op": "times",
+         "id": "p",
+         "by": 10,
+         "when": 0.4
+        }
+       ]
+      },
+      "So 700 is 10 times 70.",
+      {
+       "t": "Dividing goes back: 700 divided by 70 is 10.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "700 ÷ 70 = 10"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pvshift",
+       "at": "full",
+       "n": 500
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 5,000 divided by 500?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "5,000 ÷ 500",
+      "right": 10,
+      "proof": "5000 ÷ 500 = 10",
+      "tiles": [
+       10,
+       100,
+       1000
+      ],
+      "slip": 100,
+      "then": [
+       {
+        "op": "times",
+        "id": "p2",
+        "by": 10
+       }
+      ],
+      "hint": "How many places apart is the 5?",
+      "not_yet": "Not quite yet. 70 times 100 would be 7,000. The 5 moves one place, so 500 times 10 is 5,000.",
+      "after": "10!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Dividing a number by the same digit one place to the right always gives 10. One place apart means 10 times!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "700 ÷ 70 = [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "700 divided by 70 is what?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "700 ÷ 70",
+      "right": 10,
+      "proof": "700 ÷ 70 = 10",
+      "tiles": [
+       10,
+       100,
+       630
+      ],
+      "slip": 100,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "10"
+       }
+      ],
+      "hint": "One place apart means 10 times.",
+      "not_yet": "Not quite yet. 70 times 100 is 7,000, too big. One place apart: 70 times 10 is 700.",
+      "after": [
+       {
+        "t": "10!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One place apart: divide and get 10."
+    }
+   ]
+  }
+ ]
+}

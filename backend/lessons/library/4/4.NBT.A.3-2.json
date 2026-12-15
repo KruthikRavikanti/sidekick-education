@@ -1,0 +1,363 @@
+{
+ "id": "4-nbt-a-3-2",
+ "tag": "MATH · ESTIMATING",
+ "title": "Round, then add",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.A.3-2",
+  "name": "Use rounding to estimate",
+  "slip": "Rounds to the wrong place"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Estimate a sum",
+  "problem": "Estimate 4,872 + 3,109 by rounding to the nearest thousand.",
+  "kid_answer": "",
+  "answer": "5,000 + 3,000 = 8,000",
+  "open": true
+ },
+ "facts": [
+  "5,000 + 3,000 = 8,000",
+  "4,872 + 3,109 = 7,981",
+  "4,870 + 2 = 4,872",
+  "60,000 - 30,000 = 30,000",
+  "70,000 - 30,000 = 40,000",
+  "61,950 - 1,950 = 60,000",
+  "34,000 = 34,000"
+ ],
+ "trick": "Round each number to the place you were asked, then solve the rounded problem. The estimate should land close to the real answer.",
+ "end": "8,000!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sum to estimate.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "estimate",
+         "at": "full",
+         "a": 4872,
+         "b": 3109,
+         "sign": "+",
+         "to": 1000
+        }
+       ]
+      },
+      "Let's estimate together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To the nearest thousand, what does 4,872 round to?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4,872 rounds to",
+      "options": [
+       {
+        "id": "5",
+        "t": "5,000",
+        "hear": "5,000"
+       },
+       {
+        "id": "487",
+        "t": "4,870",
+        "hear": "4,870"
+       }
+      ],
+      "right": "5",
+      "hint": "Nearest thousand ends in 000.",
+      "reply": {
+       "487": [
+        "Lots of kids round to the nearest ten.",
+        "Nearest thousand means it ends in 000: 4,872 rolls up to 5,000."
+       ],
+       "5": "Yes! 5,000."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "4,872 rounds up to 5,000.",
+       "do": [
+        {
+         "op": "round",
+         "id": "e",
+         "i": 0,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "3,109 rounds down to 3,000.",
+       "do": [
+        {
+         "op": "round",
+         "id": "e",
+         "i": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "5,000 plus 3,000 is 8,000.",
+       "do": [
+        {
+         "op": "work",
+         "id": "e",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The real answer, 7,981, is close. Good estimate!",
+       "do": [
+        {
+         "op": "exact",
+         "id": "e",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "estimate",
+       "at": "full",
+       "a": 61950,
+       "b": 28100,
+       "sign": "−",
+       "to": "front"
+      },
+      {
+       "op": "round",
+       "id": "e2"
+      },
+      {
+       "op": "ask",
+       "id": "e2",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Round each to the nearest ten thousand: 60,000 and 30,000. What's the estimate?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Estimate",
+      "right": 30000,
+      "proof": "60000 - 30000 = 30000",
+      "tiles": [
+       30000,
+       40000,
+       34000
+      ],
+      "slip": 40000,
+      "then": [
+       {
+        "op": "work",
+        "id": "e2"
+       }
+      ],
+      "hint": "60,000 take away 30,000.",
+      "not_yet": "Not quite yet. 61,950 rounds to 60,000, not 70,000. Then 60,000 - 30,000.",
+      "after": "30,000!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Round each number to the place you were asked, then solve the rounded problem. The estimate should land close to the real answer!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "estimate",
+       "at": "full",
+       "a": 4872,
+       "b": 3109,
+       "sign": "+",
+       "to": 1000
+      },
+      {
+       "op": "round",
+       "id": "e3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Estimate 4,872 + 3,109 to the nearest thousand."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Estimate",
+      "right": 8000,
+      "proof": "5000 + 3000 = 8000",
+      "tiles": [
+       8000,
+       7981,
+       7000
+      ],
+      "slip": 7981,
+      "then": [
+       {
+        "op": "work",
+        "id": "e3"
+       }
+      ],
+      "hint": "Add the rounded numbers.",
+      "not_yet": "Not quite yet. 7,981 is the exact answer. An estimate adds the rounded numbers: 5,000 + 3,000.",
+      "after": [
+       {
+        "t": "8,000!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Round first, then solve."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,332 @@
+{
+ "id": "4-nbt-a-1-1",
+ "tag": "MATH · PLACE VALUE",
+ "title": "One place left",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.A.1-1",
+  "name": "Know a digit is worth 10 times as much one place to the left",
+  "slip": "Thinks 700 is 7 more than 70"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The 7 in 700 and 70",
+  "problem": "How many times as much is the 7 in 700 worth than the 7 in 70?",
+  "kid_answer": "",
+  "answer": "10 times",
+  "open": true
+ },
+ "facts": [
+  "70 × 10 = 700",
+  "400 × 10 = 4000",
+  "700 - 70 = 630",
+  "4,000 - 10 = 3,990",
+  "4000 ÷ 10 = 400",
+  "700 ÷ 70 = 10"
+ ],
+ "trick": "Slide a digit one place to the left and it is worth 10 times as much. One place to the right, it is worth a tenth as much.",
+ "end": "10 times as much!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two 7s.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "7 in 700",
+          "7 in 70"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Same digit, different places. Let's look together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "When a digit moves one place to the left, what happens to its value?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One place left",
+      "options": [
+       {
+        "id": "ten",
+        "t": "10 times as much",
+        "hear": "10 times as much"
+       },
+       {
+        "id": "one",
+        "t": "1 more",
+        "hear": "1 more"
+       }
+      ],
+      "right": "ten",
+      "hint": "Ten tens make a hundred.",
+      "reply": {
+       "one": [
+        "Lots of kids think it grows by just a little.",
+        "Each place is worth 10 of the place to its right. So one place left is 10 times as much."
+       ],
+       "ten": "Yes! Let's watch it slide."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pvshift",
+       "at": "full",
+       "n": 70
+      }
+     ]
+    },
+    {
+     "say": [
+      "Here the 7 is in the tens place. It's worth 70.",
+      {
+       "t": "Times 10 slides every digit one place left.",
+       "do": [
+        {
+         "op": "times",
+         "id": "p",
+         "by": 10,
+         "when": 0.4
+        }
+       ]
+      },
+      "Now the 7 is in the hundreds place. It's worth 700.",
+      "70 times 10 is 700. So the 7 in 700 is worth 10 times as much."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pvshift",
+       "at": "full",
+       "n": 4000
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 4,000 is 10 times as much as what number?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "4,000 is 10 times",
+      "right": 400,
+      "proof": "4000 ÷ 10 = 400",
+      "tiles": [
+       400,
+       3990,
+       40
+      ],
+      "slip": 3990,
+      "then": [
+       {
+        "op": "divide",
+        "id": "p2",
+        "by": 10
+       }
+      ],
+      "hint": "Slide the 4 one place right.",
+      "not_yet": "Not quite yet. 3,990 takes away 10. 10 times as much means slide one place: 4,000 is 10 times 400.",
+      "after": "400!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Slide a digit one place to the left and it is worth 10 times as much. One place to the right, it is worth a tenth as much!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pvshift",
+       "at": "full",
+       "n": 70
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many times as much is the 7 in 700 worth than the 7 in 70?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Times as much",
+      "right": 10,
+      "proof": "700 ÷ 70 = 10",
+      "tiles": [
+       10,
+       630,
+       7
+      ],
+      "slip": 630,
+      "then": [
+       {
+        "op": "times",
+        "id": "p3",
+        "by": 10
+       }
+      ],
+      "hint": "How many 70s make 700?",
+      "not_yet": "Not quite yet. 630 is how much more. One place left means 10 times as much.",
+      "after": [
+       {
+        "t": "10 times as much!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One place left: 10 times as much."
+    }
+   ]
+  }
+ ]
+}

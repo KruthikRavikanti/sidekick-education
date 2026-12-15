@@ -240,3 +240,10 @@
 - The write piece stacks fractions; commas between stacked fractions look like primes. Separate a list of fractions with spaces.
 - A dotplot with lowest: false labels every mark in eighths (2/8, 4/8), which makes taking away eighths easy to see. Use lowest: true when the data is in halves and fourths.
 - The adjust turn on angle moves 5 degrees a press. Start near the target (90 for 110) so it takes a few presses, not twenty.
+
+## Grade 4 place value (4.NBT.A)
+- The checker now reads a number written with comma groups (52,807, 1,000,000) as one number, in speech, in facts and on the board. Facts may be written with commas too ("50,000 + 2,000 + 800 + 7 = 52,807"). Before this, 52,807 was read as 52 and 807.
+- MOVING INTO SIDEKICK: this folder, backend/lessons/library/, shadows the app's backend/lessons/library.py module on this branch (a package wins over a module of the same name). The app's lesson_for and enqueue break here, and 18 tests in test_lessons.py fail for that reason alone. Rename the folder (for example backend/lessons/lessonbank/) when the lessons move in.
+- A turn's board must not show the answer. For "write it as a numeral", show the words and put the numeral up only after the answer (a put inside then).
+- The you-try uses the page board. Ask about the number on the board, not the your-turn number.
+- Long choice chips (a whole expanded form) do not fit the card. Ask for one digit's value instead.

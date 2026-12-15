@@ -1,0 +1,335 @@
+{
+ "id": "4-nbt-a-3-1",
+ "tag": "MATH · ROUNDING",
+ "title": "One digit decides",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.A.3-1",
+  "name": "Round multi-digit numbers to any place",
+  "slip": "Rounds every digit one at a time"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Nearest thousand",
+  "problem": "Round 34,567 to the nearest thousand.",
+  "kid_answer": "",
+  "answer": "35,000",
+  "open": true
+ },
+ "facts": [
+  "34,000 + 500 = 34,500",
+  "8,200 + 50 = 8,250",
+  "8,200 + 49 = 8,249",
+  "8,249 + 51 = 8,300",
+  "34,000 + 1,000 = 35,000",
+  "34,567 + 33 = 34,600",
+  "4 < 5",
+  "5 = 5"
+ ],
+ "trick": "Only the digit just to the right of the rounding place decides. 5 or more rolls up; 4 or less rolls back. Don't round twice.",
+ "end": "35,000!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number to round.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "h",
+         "piece": "roundhill",
+         "at": "full",
+         "n": 34567,
+         "to": 1000
+        }
+       ]
+      },
+      "Let's round it together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Rounding 34,567 to the nearest thousand, which digit decides?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "This digit decides",
+      "options": [
+       {
+        "id": "h",
+        "t": "the 5 in the hundreds",
+        "hear": "the 5 in the hundreds"
+       },
+       {
+        "id": "o",
+        "t": "the 7 in the ones",
+        "hear": "the 7 in the ones"
+       }
+      ],
+      "right": "h",
+      "hint": "Look one place right of the thousands.",
+      "reply": {
+       "o": [
+        "Lots of kids start at the ones and round one digit at a time.",
+        "Only the digit right after the thousands decides: the 5 in the hundreds."
+       ],
+       "h": "Yes! Just the hundreds."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "34,567 sits between 34,000 and 35,000.",
+      {
+       "t": "Halfway is 34,500.",
+       "do": [
+        {
+         "op": "mid",
+         "id": "h",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      "34,567 is past halfway.",
+      {
+       "t": "So it rolls down the hill to 35,000.",
+       "do": [
+        {
+         "op": "roll",
+         "id": "h",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "h2",
+       "piece": "roundhill",
+       "at": "full",
+       "n": 8249,
+       "to": 100
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Round 8,249 to the nearest hundred."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Nearest hundred",
+      "right": 8200,
+      "proof": "8200 + 0 = 8200",
+      "tiles": [
+       8200,
+       8300,
+       8250
+      ],
+      "slip": 8300,
+      "then": [
+       {
+        "op": "mid",
+        "id": "h2",
+        "show": true
+       },
+       {
+        "op": "roll",
+        "id": "h2"
+       }
+      ],
+      "hint": "Only the tens digit decides: 4.",
+      "not_yet": "Not quite yet. 8,300 rounds twice. Only the 4 in the tens decides, and 4 rolls back.",
+      "after": "8,200!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Only the digit just to the right of the rounding place decides. 5 or more rolls up; 4 or less rolls back. Don't round twice!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h2"
+      },
+      {
+       "op": "put",
+       "id": "h3",
+       "piece": "roundhill",
+       "at": "full",
+       "n": 34567,
+       "to": 1000
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Round 34,567 to the nearest thousand."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Nearest thousand",
+      "right": 35000,
+      "proof": "34000 + 1000 = 35000",
+      "tiles": [
+       35000,
+       34000,
+       34600
+      ],
+      "slip": 34000,
+      "then": [
+       {
+        "op": "mid",
+        "id": "h3",
+        "show": true
+       },
+       {
+        "op": "roll",
+        "id": "h3"
+       }
+      ],
+      "hint": "The hundreds digit decides: 5.",
+      "not_yet": "Not quite yet. The 5 in the hundreds decides, and 5 or more rolls up.",
+      "after": [
+       {
+        "t": "35,000!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Only one digit decides."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,376 @@
+{
+ "id": "4-nbt-a-2-1",
+ "tag": "MATH · BIG NUMBERS",
+ "title": "Three after the comma",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.A.2-1",
+  "name": "Read and write numbers to 1,000,000 in standard, word, and expanded form",
+  "slip": "Leaves out zeros"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Words to digits",
+  "problem": "Write three hundred four thousand, fifty-six as a numeral.",
+  "kid_answer": "",
+  "answer": "304,056",
+  "open": true
+ },
+ "facts": [
+  "304,000 + 56 = 304,056",
+  "50,000 + 2,000 + 800 + 7 = 52,807",
+  "50,000 + 2,000 + 80 + 7 = 52,087",
+  "5 + 2 + 8 + 0 + 7 = 22",
+  "30,000 + 456 = 30,456"
+ ],
+ "trick": "Write the thousands part, then the comma. After the comma always come exactly 3 digits. Fill empty places with 0.",
+ "end": "304,056!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number in words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "three hundred four thousand,",
+          "fifty-six"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's write it in digits together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "After the thousands comma, how many digits come?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "After the comma",
+      "options": [
+       {
+        "id": "3",
+        "t": "always 3",
+        "hear": "always 3"
+       },
+       {
+        "id": "some",
+        "t": "just the ones I hear",
+        "hear": "just the ones I hear"
+       }
+      ],
+      "right": "3",
+      "hint": "Hundreds, tens, ones.",
+      "reply": {
+       "some": [
+        "Lots of kids write only what they hear.",
+        "After the comma there are always 3 places: hundreds, tens and ones. Empty ones get a 0."
+       ],
+       "3": "Yes! Always 3."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "n",
+       "piece": "numberwords",
+       "at": "full",
+       "n": 304056,
+       "words": false,
+       "periods": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Say the thousands part first: three hundred four. That's 304.",
+       "do": [
+        {
+         "op": "color",
+         "id": "n",
+         "period": "thousands",
+         "when": 0.3
+        }
+       ]
+      },
+      "Then the comma.",
+      {
+       "t": "Fifty-six only fills 2 of the 3 places, so a 0 goes first: 056.",
+       "do": [
+        {
+         "op": "color",
+         "id": "n",
+         "period": "thousands",
+         "style": "none",
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "n",
+         "period": "ones",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "304,056.",
+       "do": [
+        {
+         "op": "words",
+         "id": "n",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "e",
+       "piece": "expanded",
+       "at": "full",
+       "n": 52807
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In 52,807, what is the 8 worth?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "The 8 is worth",
+      "right": 800,
+      "proof": "8 × 100 = 800",
+      "tiles": [
+       800,
+       80,
+       8
+      ],
+      "slip": 80,
+      "then": [
+       {
+        "op": "open",
+        "id": "e",
+        "show": true
+       },
+       {
+        "op": "color",
+        "id": "e",
+        "place": 2
+       }
+      ],
+      "hint": "Which place is the 8 in?",
+      "not_yet": "Not quite yet. Count from the right: ones, tens, hundreds. The 8 is in the hundreds, so it's worth 800.",
+      "after": "800! 50,000 + 2,000 + 800 + 7."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Write the thousands part, then the comma. After the comma always come exactly 3 digits. Fill empty places with 0!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "three hundred four thousand,",
+        "fifty-six"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Write three hundred four thousand, fifty-six as a numeral."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Numeral",
+      "right": 304056,
+      "proof": "304000 + 56 = 304056",
+      "tiles": [
+       304056,
+       30456,
+       300456
+      ],
+      "slip": 30456,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "n3",
+        "piece": "numberwords",
+        "at": "full",
+        "n": 304056,
+        "periods": true
+       }
+      ],
+      "hint": "3 digits after the comma.",
+      "not_yet": "Not quite yet. 30,456 drops a place. After the comma always come 3 digits: 056.",
+      "after": [
+       {
+        "t": "304,056!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "After the comma, always 3 digits."
+    }
+   ]
+  }
+ ]
+}

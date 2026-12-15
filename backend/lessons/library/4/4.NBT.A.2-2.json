@@ -1,0 +1,356 @@
+{
+ "id": "4-nbt-a-2-2",
+ "tag": "MATH · COMPARING NUMBERS",
+ "title": "Count the digits first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.A.2-2",
+  "name": "Compare multi-digit numbers using place value",
+  "slip": "Compares only the first digits"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Which is bigger?",
+  "problem": "Put <, >, or = : 98,765 __ 123,456",
+  "kid_answer": "",
+  "answer": "<",
+  "open": true
+ },
+ "facts": [
+  "5 < 6",
+  "6 > 1",
+  "45 = 45",
+  "9 > 1"
+ ],
+ "trick": "Count the digits first: more digits means bigger. Same number of digits? Compare place by place from the left until two digits differ.",
+ "end": "98,765 < 123,456!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two big numbers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "comparesign",
+         "at": "full",
+         "left": "98,765",
+         "right": "123,456"
+        }
+       ]
+      },
+      "Which is bigger? Let's check together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Comparing big numbers, what do you check first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Check first",
+      "options": [
+       {
+        "id": "count",
+        "t": "how many digits",
+        "hear": "how many digits"
+       },
+       {
+        "id": "first",
+        "t": "the first digit",
+        "hear": "the first digit"
+       }
+      ],
+      "right": "count",
+      "hint": "A longer number reaches a bigger place.",
+      "reply": {
+       "first": [
+        "Lots of kids look at the first digit only.",
+        "9 beats 1, but 123,456 reaches the hundred thousands. Count the digits first."
+       ],
+       "count": "Yes! Count first."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Count the digits first.",
+      "98,765 has 5 digits.",
+      {
+       "t": "123,456 has 6 digits. It reaches the hundred thousands.",
+       "do": [
+        {
+         "op": "color",
+         "id": "s",
+         "side": "right",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "More digits means bigger, so 98,765 is less than 123,456.",
+       "do": [
+        {
+         "op": "sign",
+         "id": "s",
+         "to": "<",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "45,610",
+       "right": "45,160"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Same number of digits. Compare place by place. Which sign goes in the box?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "45,610 ? 45,160",
+      "must": true,
+      "options": [
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "less than"
+       },
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": "greater than"
+       },
+       {
+        "id": "eq",
+        "t": "=",
+        "hear": "equal to"
+       }
+      ],
+      "right": "gt",
+      "hint": "45 thousand in both. Then look at the hundreds.",
+      "not_yet": "Not quite yet. 45 thousand in both. Next the hundreds: 6 hundreds beats 1 hundred.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s2",
+        "to": ">"
+       },
+       {
+        "op": "color",
+        "id": "s2",
+        "side": "left"
+       }
+      ],
+      "after": "Greater than! 6 hundreds beats 1."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Count the digits first: more digits means bigger. Same number of digits? Compare place by place from the left until two digits differ!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "98,765",
+       "right": "123,456"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sign goes between 98,765 and 123,456?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "98,765 ? 123,456",
+      "must": true,
+      "options": [
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "less than"
+       },
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": "greater than"
+       },
+       {
+        "id": "eq",
+        "t": "=",
+        "hear": "equal to"
+       }
+      ],
+      "right": "lt",
+      "hint": "Count the digits.",
+      "not_yet": "Not quite yet. 9 beats 1, but count the digits: 5 digits is less than 6.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s3",
+        "to": "<"
+       },
+       {
+        "op": "color",
+        "id": "s3",
+        "side": "right"
+       }
+      ],
+      "after": [
+       {
+        "t": "98,765 < 123,456!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count the digits, then go left to right."
+    }
+   ]
+  }
+ ]
+}

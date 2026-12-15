@@ -556,12 +556,12 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 555,4.MD.C.6-2,4,Math,Measurement & Data,Measure and draw angles with a protractor,Sketch angles of a given measure,done,4/4.MD.C.6-2.json,pass,pass,2026-12-15 07:08,"sketch: corner on center, open the ray to the number"
 556,4.MD.C.7-1,4,Math,Measurement & Data,Angles add up,Know an angle's measure is the sum of its parts,done,4/4.MD.C.7-1.json,pass,pass,2026-12-15 07:08,split angle with labelled parts and a sum line
 557,4.MD.C.7-2,4,Math,Measurement & Data,Angles add up,Find unknown angles in diagrams,done,4/4.MD.C.7-2.json,pass,pass,2026-12-15 07:09,missing angle in a square corner and a straight line
-558,4.NBT.A.1-1,4,Math,Number & Operations in Base Ten,Each place is ten times the place to its right,Know a digit is worth 10 times as much one place to the left,todo,4/4.NBT.A.1-1.json,,,,
-559,4.NBT.A.1-2,4,Math,Number & Operations in Base Ten,Each place is ten times the place to its right,Use division to compare place values (700 / 70 = 10),todo,4/4.NBT.A.1-2.json,,,,
-560,4.NBT.A.2-1,4,Math,Number & Operations in Base Ten,"Read, write, and compare multi-digit numbers","Read and write numbers to 1,000,000 in standard, word, and expanded form",todo,4/4.NBT.A.2-1.json,,,,
-561,4.NBT.A.2-2,4,Math,Number & Operations in Base Ten,"Read, write, and compare multi-digit numbers",Compare multi-digit numbers using place value,todo,4/4.NBT.A.2-2.json,,,,
-562,4.NBT.A.3-1,4,Math,Number & Operations in Base Ten,Round to any place,Round multi-digit numbers to any place,todo,4/4.NBT.A.3-1.json,,,,
-563,4.NBT.A.3-2,4,Math,Number & Operations in Base Ten,Round to any place,Use rounding to estimate,todo,4/4.NBT.A.3-2.json,,,,
+558,4.NBT.A.1-1,4,Math,Number & Operations in Base Ten,Each place is ten times the place to its right,Know a digit is worth 10 times as much one place to the left,done,4/4.NBT.A.1-1.json,pass,pass,2026-12-15 07:29,pvshift: one place left is 10 times as much
+559,4.NBT.A.1-2,4,Math,Number & Operations in Base Ten,Each place is ten times the place to its right,Use division to compare place values (700 / 70 = 10),done,4/4.NBT.A.1-2.json,pass,pass,2026-12-15 07:29,"700 ÷ 70 = 10 on pvshift, then written"
+560,4.NBT.A.2-1,4,Math,Number & Operations in Base Ten,"Read, write, and compare multi-digit numbers","Read and write numbers to 1,000,000 in standard, word, and expanded form",done,4/4.NBT.A.2-1.json,pass,pass,2026-12-15 07:30,words to digits with periods: 3 digits after the comma
+561,4.NBT.A.2-2,4,Math,Number & Operations in Base Ten,"Read, write, and compare multi-digit numbers",Compare multi-digit numbers using place value,done,4/4.NBT.A.2-2.json,pass,pass,2026-12-15 07:30,"compare: count digits first, then place by place"
+562,4.NBT.A.3-1,4,Math,Number & Operations in Base Ten,Round to any place,Round multi-digit numbers to any place,done,4/4.NBT.A.3-1.json,pass,pass,2026-12-15 07:30,rounding hill; only one digit decides (no double rounding)
+563,4.NBT.A.3-2,4,Math,Number & Operations in Base Ten,Round to any place,Use rounding to estimate,done,4/4.NBT.A.3-2.json,pass,pass,2026-12-15 07:31,"estimate: round to the asked place, then solve"
 564,4.NBT.B.4-1,4,Math,Number & Operations in Base Ten,Add and subtract with the standard algorithm,Add multi-digit numbers with the standard algorithm,todo,4/4.NBT.B.4-1.json,,,,
 565,4.NBT.B.4-2,4,Math,Number & Operations in Base Ten,Add and subtract with the standard algorithm,"Subtract with the standard algorithm, including across zeros",todo,4/4.NBT.B.4-2.json,,,,
 566,4.NBT.B.5-1,4,Math,Number & Operations in Base Ten,Multiply multi-digit numbers,Multiply up to 4-digit by 1-digit using place value,todo,4/4.NBT.B.5-1.json,,,,
