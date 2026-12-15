@@ -1,0 +1,380 @@
+{
+ "id": "g7-gb6-2",
+ "tag": "PRISMS · VOLUME",
+ "title": "Layers of the base",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.B.6-2",
+  "name": "Find volume of right prisms",
+  "slip": "Uses a side face as the base"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Triangle prism",
+  "problem": "A triangular prism has a triangle base of area 12 square cm and a length of 10 cm. Volume? A prism has base area 15 and height 4. Volume?",
+  "kid_answer": "",
+  "answer": "120 cubic cm; 60 cubic units",
+  "open": true
+ },
+ "facts": [
+  "6 × 5 = 30",
+  "15 × 4 = 60",
+  "12 × 10 = 120"
+ ],
+ "trick": "The base of a prism is the shape at its ends. Volume is the base area times the length: one layer of base for each unit.",
+ "end": "Base area times length!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a prism.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "prismbase",
+         "at": "full",
+         "base": "tri",
+         "B": 12,
+         "len": 10,
+         "unit": "cm"
+        },
+        {
+         "op": "base",
+         "id": "p"
+        }
+       ]
+      },
+      "Its triangle ends each have area 12 square cm. It's 10 cm long."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a long side face be the base?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Side face?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The bases are the two matching ends.",
+      "reply": {
+       "yes": [
+        "Lots of kids pick a side face.",
+        "The bases are the two matching ends, the triangles."
+       ],
+       "no": "Right! The bases are the ends."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try a smaller one. Its ends each have area 6 square cm.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "prismbase",
+         "at": "full",
+         "base": "tri",
+         "B": 6,
+         "len": 5,
+         "unit": "cm"
+        },
+        {
+         "op": "base",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "This side face is not a base. The bases are the matching ends.",
+       "do": [
+        {
+         "op": "side",
+         "id": "w",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Slice it into layers 1 cm thick. Each layer copies the base.",
+       "do": [
+        {
+         "op": "layers",
+         "id": "w",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "5 layers of 6 make 6 × 5 = 30 cubic cm.",
+       "do": [
+        {
+         "op": "write",
+         "id": "w",
+         "what": "answer",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "prismbase",
+       "at": "full",
+       "base": "rect",
+       "B": 15,
+       "len": 4,
+       "lname": "height"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A prism with base area 15 and height 4. What's its volume?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Cubic units",
+      "right": 60,
+      "proof": "15 × 4 = 60",
+      "tiles": [
+       60,
+       19,
+       600
+      ],
+      "slip": 19,
+      "then": [
+       {
+        "op": "base",
+        "id": "y"
+       },
+       {
+        "op": "layers",
+        "id": "y"
+       },
+       {
+        "op": "write",
+        "id": "y",
+        "what": "answer"
+       }
+      ],
+      "hint": "Base area times height.",
+      "not_yet": "Not quite yet. 4 layers of 15 make 15 × 4 = 60.",
+      "after": "60 cubic units!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The base of a prism is the shape at its ends. Volume is the base area times the length: one layer of base for each unit!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "prismbase",
+       "at": "full",
+       "base": "tri",
+       "B": 12,
+       "len": 10,
+       "unit": "cm"
+      },
+      {
+       "op": "base",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The triangle ends have area 12 square cm, and it's 10 cm long. Volume?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Cubic cm",
+      "right": 120,
+      "proof": "12 × 10 = 120",
+      "tiles": [
+       120,
+       22,
+       60
+      ],
+      "slip": 22,
+      "then": [
+       {
+        "op": "layers",
+        "id": "f"
+       },
+       {
+        "op": "write",
+        "id": "f",
+        "what": "answer"
+       }
+      ],
+      "hint": "Base area times length. The base is the triangle end.",
+      "not_yet": "Not quite yet. 10 layers of 12 make 12 × 10 = 120 cubic cm.",
+      "after": [
+       {
+        "t": "Base area times length!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Base area times length."
+    }
+   ]
+  }
+ ]
+}

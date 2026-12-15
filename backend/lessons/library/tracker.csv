@@ -555,7 +555,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 554,4.MD.C.6-1,4,Math,Measurement & Data,Measure and draw angles with a protractor,Measure angles with a protractor,done,4/4.MD.C.6-1.json,pass,pass,2026-12-15 07:07,"two-scale protractor, read the row that starts at 0"
 555,4.MD.C.6-2,4,Math,Measurement & Data,Measure and draw angles with a protractor,Sketch angles of a given measure,done,4/4.MD.C.6-2.json,pass,pass,2026-12-15 07:08,"sketch: corner on center, open the ray to the number"
 556,4.MD.C.7-1,4,Math,Measurement & Data,Angles add up,Know an angle's measure is the sum of its parts,done,4/4.MD.C.7-1.json,pass,pass,2026-12-15 07:08,split angle with labelled parts and a sum line
-557,4.MD.C.7-2,4,Math,Measurement & Data,Angles add up,Find unknown angles in diagrams,done,4/4.MD.C.7-2.json,pass,pass,2026-12-15 07:09,missing angle in a square corner and a straight line
+557,4.MD.C.7-2,4,Math,Measurement & Data,Angles add up,Find unknown angles in diagrams,done,4/4.MD.C.7-2.json,pass,pass,2026-12-15 14:48,missing angle in a square corner and a straight line
 558,4.NBT.A.1-1,4,Math,Number & Operations in Base Ten,Each place is ten times the place to its right,Know a digit is worth 10 times as much one place to the left,done,4/4.NBT.A.1-1.json,pass,pass,2026-12-15 10:25,pvshift: one place left is 10 times as much
 559,4.NBT.A.1-2,4,Math,Number & Operations in Base Ten,Each place is ten times the place to its right,Use division to compare place values (700 / 70 = 10),done,4/4.NBT.A.1-2.json,pass,pass,2026-12-15 10:25,"700 ÷ 70 = 10 on pvshift, then written"
 560,4.NBT.A.2-1,4,Math,Number & Operations in Base Ten,"Read, write, and compare multi-digit numbers","Read and write numbers to 1,000,000 in standard, word, and expanded form",done,4/4.NBT.A.2-1.json,pass,pass,2026-12-15 07:30,words to digits with periods: 3 digits after the comma
@@ -950,15 +950,15 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 949,7.G.A.2-1,7,Math,Geometry,Draw shapes with given conditions,Draw triangles from given angle or side measures,done,7/7.G.A.2-1.json,pass,pass,2026-12-15 14:26,"Grade 7 batch 2: inequalities, scale drawings, triangles, slices"
 950,7.G.A.2-2,7,Math,Geometry,Draw shapes with given conditions,"Know when conditions give one, many, or no triangle",done,7/7.G.A.2-2.json,pass,pass,2026-12-15 14:26,"Grade 7 batch 2: inequalities, scale drawings, triangles, slices"
 951,7.G.A.3-1,7,Math,Geometry,Cross sections,Describe 2D shapes from slicing prisms and pyramids,done,7/7.G.A.3-1.json,pass,pass,2026-12-15 14:26,"Grade 7 batch 2: inequalities, scale drawings, triangles, slices"
-952,7.G.A.3-2,7,Math,Geometry,Cross sections,"Describe slices of cylinders, cones, spheres",todo,7/7.G.A.3-2.json,,,,
-953,7.G.B.4-1,7,Math,Geometry,Circles: area and circumference,"Relate radius, diameter, and circumference",todo,7/7.G.B.4-1.json,,,,
-954,7.G.B.4-2,7,Math,Geometry,Circles: area and circumference,Use C = 2(pi)r and A = (pi)r^2,todo,7/7.G.B.4-2.json,,,,
-955,7.G.B.4-3,7,Math,Geometry,Circles: area and circumference,Derive the area formula informally,todo,7/7.G.B.4-3.json,,,,
-956,7.G.B.5-1,7,Math,Geometry,Angle relationships,"Use supplementary, complementary, vertical, and adjacent angle facts",todo,7/7.G.B.5-1.json,,,,
-957,7.G.B.5-2,7,Math,Geometry,Angle relationships,Write and solve equations for unknown angles,todo,7/7.G.B.5-2.json,,,,
-958,7.G.B.6-1,7,Math,Geometry,"Area, volume, and surface area problems",Find area of composite 2D figures,todo,7/7.G.B.6-1.json,,,,
-959,7.G.B.6-2,7,Math,Geometry,"Area, volume, and surface area problems",Find volume of right prisms,todo,7/7.G.B.6-2.json,,,,
-960,7.G.B.6-3,7,Math,Geometry,"Area, volume, and surface area problems",Find surface area of prisms and cylinders,todo,7/7.G.B.6-3.json,,,,
+952,7.G.A.3-2,7,Math,Geometry,Cross sections,"Describe slices of cylinders, cones, spheres",done,7/7.G.A.3-2.json,pass,pass,2026-12-15 14:44,"Grade 7 geometry: round slices, circles, angles, area, prisms"
+953,7.G.B.4-1,7,Math,Geometry,Circles: area and circumference,"Relate radius, diameter, and circumference",done,7/7.G.B.4-1.json,pass,pass,2026-12-15 14:45,"Grade 7 geometry: round slices, circles, angles, area, prisms"
+954,7.G.B.4-2,7,Math,Geometry,Circles: area and circumference,Use C = 2(pi)r and A = (pi)r^2,done,7/7.G.B.4-2.json,pass,pass,2026-12-15 14:45,"Grade 7 geometry: round slices, circles, angles, area, prisms"
+955,7.G.B.4-3,7,Math,Geometry,Circles: area and circumference,Derive the area formula informally,done,7/7.G.B.4-3.json,pass,pass,2026-12-15 14:46,"Grade 7 geometry: round slices, circles, angles, area, prisms"
+956,7.G.B.5-1,7,Math,Geometry,Angle relationships,"Use supplementary, complementary, vertical, and adjacent angle facts",done,7/7.G.B.5-1.json,pass,pass,2026-12-15 14:46,"Grade 7 geometry: round slices, circles, angles, area, prisms"
+957,7.G.B.5-2,7,Math,Geometry,Angle relationships,Write and solve equations for unknown angles,done,7/7.G.B.5-2.json,pass,pass,2026-12-15 14:46,"Grade 7 geometry: round slices, circles, angles, area, prisms"
+958,7.G.B.6-1,7,Math,Geometry,"Area, volume, and surface area problems",Find area of composite 2D figures,done,7/7.G.B.6-1.json,pass,pass,2026-12-15 14:49,"Grade 7 geometry: round slices, circles, angles, area, prisms"
+959,7.G.B.6-2,7,Math,Geometry,"Area, volume, and surface area problems",Find volume of right prisms,done,7/7.G.B.6-2.json,pass,pass,2026-12-15 14:47,"Grade 7 geometry: round slices, circles, angles, area, prisms"
+960,7.G.B.6-3,7,Math,Geometry,"Area, volume, and surface area problems",Find surface area of prisms and cylinders,done,7/7.G.B.6-3.json,pass,pass,2026-12-15 14:47,"Grade 7 geometry: round slices, circles, angles, area, prisms"
 961,7.NS.A.1-1,7,Math,The Number System,Add and subtract rational numbers,Know opposites combine to 0,todo,7/7.NS.A.1-1.json,,,,
 962,7.NS.A.1-2,7,Math,The Number System,Add and subtract rational numbers,Show p + q as moving |q| from p on a number line,todo,7/7.NS.A.1-2.json,,,,
 963,7.NS.A.1-3,7,Math,The Number System,Add and subtract rational numbers,Rewrite subtraction as adding the opposite,todo,7/7.NS.A.1-3.json,,,,

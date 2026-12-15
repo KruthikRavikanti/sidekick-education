@@ -543,3 +543,13 @@
 - equation steps take an optional sign (=, <, >, ≤, ≥). Each row draws its own sign, and a row whose sign changed from the row above is lit, so dividing by a negative shows the flip. Two tests.
 - New piece trianglecheck: three side lengths (1 to 20). swing raises the two shorter sides from the ends of the longest. If they reach, they meet at the true apex (worked out from the three lengths); if not, they lie flat with a dashed space and "can't reach", or "they meet lying flat" when the two short sides add up to exactly the long one. sum writes the check, like "3 + 4 = 7, less than 9: no triangle". Five tests.
 - The checker counts the words in each spoken step, not in each sentence, so a step holding two sentences can still be too long. Split it into two spoken steps.
+
+## Grade 7 math 3: round slices, circles, angles, area and prisms (7.G.A.3-2 to 7.G.B.6-3). 7.G is complete.
+
+- New piece circlewedges: a circle cut into 8, 12, 16 or 24 wedges, laid out in a row as a bumpy rectangle (the wedges keep their true size, so the long side really is half the edge). Shows half the edge as pi times r, the height as r, and the area. Five tests.
+- New piece compositearea: rectangles and triangles on a grid, with an optional rectangle cut out. A triangle can show the box around it (it is half of that box). The working is listed beside the shape, each line in its part's colour, then added up with any hole taken away. Five tests.
+- New piece prismbase: a prism lying on its side, triangle or rectangle ends. Lights the two bases, lights a side face that is not a base, slices it into layers that each copy the base, and writes V = base × length. Four tests.
+- anglepair takes names, like 3x or x + 30, to write in place of the sizes (the angles are still drawn true). Its labels and the "add up to" lines are bigger, and labels sit further out so they no longer sit on the arcs. 4.MD.C.7-2 was checked again and still passes.
+- circlemeasure can show the radius and the diameter together (diameter with radius: true), labelled r = and d =; its small labels are bigger.
+- net writes face areas at normal size when the faces are big enough.
+- Spoken pi is written "pi" in speech; the board shows π. A choice that shows π has its own spoken words (hear).

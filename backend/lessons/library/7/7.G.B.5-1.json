@@ -1,0 +1,370 @@
+{
+ "id": "g7-gb5-1",
+ "tag": "ANGLES · 180 OR 90",
+ "title": "S for straight, C for corner",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.B.5-1",
+  "name": "Use supplementary, complementary, vertical, and adjacent angle facts",
+  "slip": "Mixes up supplementary (180) and complementary (90)"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Missing angles",
+  "problem": "Two angles are supplementary. One is 65 degrees. What is the other? Two angles are complementary. One is 28 degrees. The other?",
+  "kid_answer": "",
+  "answer": "115; 62",
+  "open": true
+ },
+ "facts": [
+  "180 − 40 = 140",
+  "90 − 30 = 60",
+  "90 − 28 = 62",
+  "180 − 65 = 115"
+ ],
+ "trick": "Supplementary starts with S, for straight: the angles add up to 180. Complementary starts with C, for corner: they add up to 90.",
+ "end": "S for straight, C for corner!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two angles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "anglepair",
+         "at": "full",
+         "kind": "straight",
+         "known": 65
+        }
+       ]
+      },
+      "Two supplementary angles. One is 65 degrees."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do supplementary angles add up to 90?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add to 90?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Supplementary angles make a straight line.",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up the two words.",
+        "Supplementary angles add up to 180, a straight line."
+       ],
+       "no": "Right! They add up to 180."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Supplementary angles sit on a straight line, so they add up to 180.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "anglepair",
+         "at": "full",
+         "kind": "straight",
+         "known": 40
+        },
+        {
+         "op": "sum",
+         "id": "w",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "180 − 40 = 140.",
+       "do": [
+        {
+         "op": "solve",
+         "id": "w",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Complementary angles fill a square corner, so they add up to 90.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "anglepair",
+         "at": "full",
+         "kind": "corner",
+         "known": 30
+        },
+        {
+         "op": "sum",
+         "id": "w2",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "90 − 30 = 60.",
+       "do": [
+        {
+         "op": "solve",
+         "id": "w2",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "anglepair",
+       "at": "full",
+       "kind": "corner",
+       "known": 28
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Two complementary angles, and one is 28 degrees. What is the other?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Degrees",
+      "right": 62,
+      "proof": "90 − 28 = 62",
+      "tiles": [
+       62,
+       152,
+       72
+      ],
+      "slip": 152,
+      "then": [
+       {
+        "op": "sum",
+        "id": "y"
+       },
+       {
+        "op": "solve",
+        "id": "y"
+       }
+      ],
+      "hint": "Complementary angles fill a square corner: 90.",
+      "not_yet": "Not quite yet. They add up to 90: 90 − 28 = 62.",
+      "after": "62 degrees!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Supplementary starts with S, for straight: the angles add up to 180. Complementary starts with C, for corner: they add up to 90!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "anglepair",
+       "at": "full",
+       "kind": "straight",
+       "known": 65
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Two supplementary angles, and one is 65 degrees. What is the other?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Degrees",
+      "right": 115,
+      "proof": "180 − 65 = 115",
+      "tiles": [
+       115,
+       25,
+       125
+      ],
+      "slip": 25,
+      "then": [
+       {
+        "op": "sum",
+        "id": "f"
+       },
+       {
+        "op": "solve",
+        "id": "f"
+       }
+      ],
+      "hint": "Supplementary angles make a straight line: 180.",
+      "not_yet": "Not quite yet. They add up to 180: 180 − 65 = 115.",
+      "after": [
+       {
+        "t": "S for straight, C for corner!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Straight is supplementary. Corner is complementary."
+    }
+   ]
+  }
+ ]
+}

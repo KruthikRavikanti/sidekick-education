@@ -1,0 +1,492 @@
+{
+ "id": "g7-gb5-2",
+ "tag": "ANGLES · EQUATIONS",
+ "title": "Equal across, 180 on a line",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.B.5-2",
+  "name": "Write and solve equations for unknown angles",
+  "slip": "Adds vertical angles to 180 instead of setting them equal"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find x",
+  "problem": "Two vertical angles are 3x and 75 degrees. Find x. Supplementary angles are 2x and x + 30. Find x.",
+  "kid_answer": "",
+  "answer": "25; 50",
+  "open": true
+ },
+ "facts": [
+  "80 ÷ 2 = 40",
+  "180 − 40 = 140",
+  "140 ÷ 2 = 70",
+  "180 − 30 = 150",
+  "150 ÷ 3 = 50",
+  "75 ÷ 3 = 25"
+ ],
+ "trick": "Vertical angles are equal, so set them equal. Angles on a straight line add up to 180, so set their sum to 180.",
+ "end": "Across: equal. Line: 180!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two crossing lines.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "anglepair",
+         "at": "full",
+         "kind": "cross",
+         "known": 75,
+         "names": {
+          "missing": "3x"
+         }
+        }
+       ]
+      },
+      "Two lines cross. Across from each other: 3x and 75 degrees."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do 3x and 75 add up to 180?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add to 180?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Vertical angles sit across from each other.",
+      "reply": {
+       "yes": [
+        "Lots of kids add them up.",
+        "Angles across from each other are equal, so 3x = 75."
+       ],
+       "no": "Right! They're equal."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Angles across from each other are equal, so 2x = 80.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "anglepair",
+         "at": "full",
+         "kind": "cross",
+         "known": 80,
+         "names": {
+          "missing": "2x"
+         }
+        },
+        {
+         "op": "sum",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Divide both sides by 2: x = 40.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "equation",
+         "at": "full",
+         "left": "2x",
+         "right": "80",
+         "sign": "="
+        },
+        {
+         "op": "both",
+         "id": "e",
+         "text": "÷ 2",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "x",
+         "right": "40",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Supplementary angles add up to 180 instead.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "anglepair",
+         "at": "full",
+         "kind": "straight",
+         "known": 70,
+         "names": {
+          "known": "x",
+          "missing": "x + 40"
+         }
+        },
+        {
+         "op": "sum",
+         "id": "w2",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "x + x + 40 = 180, so 2x + 40 = 180.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w2"
+        },
+        {
+         "op": "put",
+         "id": "e2",
+         "piece": "equation",
+         "at": "full",
+         "left": "2x + 40",
+         "right": "180",
+         "sign": "="
+        }
+       ]
+      },
+      {
+       "t": "Take away 40, then divide by 2: x = 70.",
+       "do": [
+        {
+         "op": "both",
+         "id": "e2",
+         "text": "− 40",
+         "when": 0.1
+        },
+        {
+         "op": "step",
+         "id": "e2",
+         "left": "2x",
+         "right": "140",
+         "when": 0.35
+        },
+        {
+         "op": "both",
+         "id": "e2",
+         "text": "÷ 2",
+         "when": 0.6
+        },
+        {
+         "op": "step",
+         "id": "e2",
+         "left": "x",
+         "right": "70",
+         "when": 0.85
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "anglepair",
+       "at": "full",
+       "kind": "straight",
+       "known": 100,
+       "names": {
+        "known": "2x",
+        "missing": "x + 30"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Supplementary angles are 2x and x + 30. Find x."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 50,
+      "proof": "150 ÷ 3 = 50",
+      "tiles": [
+       50,
+       60,
+       40
+      ],
+      "slip": 60,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "equation",
+        "at": "full",
+        "left": "3x + 30",
+        "right": "180",
+        "sign": "="
+       },
+       {
+        "op": "both",
+        "id": "y2",
+        "text": "− 30"
+       },
+       {
+        "op": "step",
+        "id": "y2",
+        "left": "3x",
+        "right": "150"
+       },
+       {
+        "op": "both",
+        "id": "y2",
+        "text": "÷ 3"
+       },
+       {
+        "op": "step",
+        "id": "y2",
+        "left": "x",
+        "right": "50"
+       }
+      ],
+      "hint": "Add them up and set the sum to 180.",
+      "not_yet": "Not quite yet. 2x + x + 30 = 180, so 3x = 150 and x = 50.",
+      "after": "x = 50!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Vertical angles are equal, so set them equal. Angles on a straight line add up to 180, so set their sum to 180!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "anglepair",
+       "at": "full",
+       "kind": "cross",
+       "known": 75,
+       "names": {
+        "missing": "3x"
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Two vertical angles are 3x and 75 degrees. Find x."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 25,
+      "proof": "75 ÷ 3 = 25",
+      "tiles": [
+       25,
+       35,
+       75
+      ],
+      "slip": 35,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "equation",
+        "at": "full",
+        "left": "3x",
+        "right": "75",
+        "sign": "="
+       },
+       {
+        "op": "both",
+        "id": "f2",
+        "text": "÷ 3"
+       },
+       {
+        "op": "step",
+        "id": "f2",
+        "left": "x",
+        "right": "25"
+       }
+      ],
+      "hint": "Vertical angles are equal: 3x = 75.",
+      "not_yet": "Not quite yet. Vertical angles are equal, so 3x = 75 and x = 25.",
+      "after": [
+       {
+        "t": "Across: equal. Line: 180!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Across: equal. Line: 180."
+    }
+   ]
+  }
+ ]
+}

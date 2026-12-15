@@ -1,0 +1,441 @@
+{
+ "id": "g7-gb6-1",
+ "tag": "AREA · SHAPES MADE OF PARTS",
+ "title": "Split it, and halve the triangle",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.B.6-1",
+  "name": "Find area of composite 2D figures",
+  "slip": "Forgets to halve the triangle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "House shape",
+  "problem": "A shape is a 6 by 4 rectangle with a triangle of base 6 and height 3 on top. Total area? A 10 by 10 square with a 4 by 5 rectangle cut out. Area?",
+  "kid_answer": "",
+  "answer": "33 square units; 80 square units",
+  "open": true
+ },
+ "facts": [
+  "4 × 3 = 12",
+  "12 ÷ 2 = 6",
+  "4 × 5 = 20",
+  "20 + 6 = 26",
+  "6 × 4 = 24",
+  "6 × 3 = 18",
+  "18 ÷ 2 = 9",
+  "24 + 9 = 33",
+  "10 × 10 = 100",
+  "100 − 20 = 80"
+ ],
+ "trick": "Split the shape into parts you know, find each area, then add. A triangle is half of the box around it.",
+ "end": "Split, find, add. Halve the triangle!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a shape.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "compositearea",
+         "at": "full",
+         "parts": [
+          {
+           "kind": "rect",
+           "x": 0,
+           "y": 3,
+           "w": 6,
+           "h": 4,
+           "wl": "6",
+           "hl": "4"
+          },
+          {
+           "kind": "tri",
+           "x": 0,
+           "y": 0,
+           "w": 6,
+           "h": 3,
+           "hl": "3"
+          }
+         ]
+        }
+       ]
+      },
+      "A house shape: a rectangle with a triangle roof."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the roof's area 6 × 3 = 18?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "18?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does the roof fill the whole 6 by 3 box?",
+      "reply": {
+       "yes": [
+        "Lots of kids forget to halve the triangle.",
+        "The roof is half of a 6 by 3 box, so it's 9."
+       ],
+       "no": "Right! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's a smaller one. Pull it apart: a rectangle and a triangle.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "compositearea",
+         "at": "full",
+         "parts": [
+          {
+           "kind": "rect",
+           "x": 0,
+           "y": 3,
+           "w": 4,
+           "h": 5,
+           "wl": "4",
+           "hl": "5"
+          },
+          {
+           "kind": "tri",
+           "x": 0,
+           "y": 0,
+           "w": 4,
+           "h": 3,
+           "hl": "3"
+          }
+         ]
+        },
+        {
+         "op": "apart",
+         "id": "w",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "The triangle is half of the 4 by 3 box around it.",
+       "do": [
+        {
+         "op": "box",
+         "id": "w",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Triangle: half of 4 × 3 is 6. Rectangle: 4 × 5 = 20.",
+       "do": [
+        {
+         "op": "areas",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Add them: 20 + 6 = 26.",
+       "do": [
+        {
+         "op": "total",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "compositearea",
+       "at": "full",
+       "parts": [
+        {
+         "kind": "rect",
+         "x": 0,
+         "y": 0,
+         "w": 10,
+         "h": 10,
+         "wl": "10",
+         "hl": "10"
+        },
+        {
+         "kind": "hole",
+         "x": 3,
+         "y": 3,
+         "w": 4,
+         "h": 5,
+         "wl": "4",
+         "hl": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A 10 by 10 square with a 4 by 5 rectangle cut out. What's the area?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Square units",
+      "right": 80,
+      "proof": "100 − 20 = 80",
+      "tiles": [
+       80,
+       120,
+       100
+      ],
+      "slip": 120,
+      "then": [
+       {
+        "op": "areas",
+        "id": "y"
+       },
+       {
+        "op": "total",
+        "id": "y"
+       }
+      ],
+      "hint": "Find the whole square, then take away the hole.",
+      "not_yet": "Not quite yet. The square is 100. Take away the 4 by 5 hole, 20, and you get 80.",
+      "after": "80!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Split the shape into parts you know, find each area, then add. A triangle is half of the box around it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "compositearea",
+       "at": "full",
+       "parts": [
+        {
+         "kind": "rect",
+         "x": 0,
+         "y": 3,
+         "w": 6,
+         "h": 4,
+         "wl": "6",
+         "hl": "4"
+        },
+        {
+         "kind": "tri",
+         "x": 0,
+         "y": 0,
+         "w": 6,
+         "h": 3,
+         "hl": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A 6 by 4 rectangle with a triangle roof, base 6 and height 3. Total area?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Square units",
+      "right": 33,
+      "proof": "24 + 9 = 33",
+      "tiles": [
+       33,
+       42,
+       24
+      ],
+      "slip": 42,
+      "then": [
+       {
+        "op": "apart",
+        "id": "f"
+       },
+       {
+        "op": "box",
+        "id": "f"
+       },
+       {
+        "op": "areas",
+        "id": "f"
+       },
+       {
+        "op": "total",
+        "id": "f"
+       }
+      ],
+      "hint": "The roof is half of its 6 by 3 box.",
+      "not_yet": "Not quite yet. The rectangle is 6 × 4 = 24. The roof is half of 18, so 9. 24 + 9 = 33.",
+      "after": [
+       {
+        "t": "Split, find, add. Halve the triangle!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A triangle is half its box."
+    }
+   ]
+  }
+ ]
+}

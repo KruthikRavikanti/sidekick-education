@@ -1,0 +1,362 @@
+{
+ "id": "g7-gb4-3",
+ "tag": "CIRCLES · WHY THE AREA WORKS",
+ "title": "Wedges make a rectangle",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.B.4-3",
+  "name": "Derive the area formula informally",
+  "slip": "Knows the formula but not where it comes from"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cut the circle",
+  "problem": "A circle is cut into wedges and rearranged into a near-rectangle. What are its base and height, and what area does that give? Is the circumference about 3, 6, or 9 times the diameter?",
+  "kid_answer": "",
+  "answer": "Base pi × r, height r, area pi × r × r; about 3",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Cut a circle into thin wedges and lay them in a row. They make a rectangle pi times r long and r tall. So the area is pi times r times r.",
+ "end": "Half the edge times r!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "circlewedges",
+         "at": "full",
+         "n": 8
+        }
+       ]
+      },
+      "It's cut into 8 wedges, like a pie."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If we move the wedges into a row, does the area change?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area changes?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Same pieces, just moved.",
+      "reply": {
+       "yes": [
+        "Lots of kids think moving pieces changes the area.",
+        "The same pieces cover the same space."
+       ],
+       "no": "Right! Same pieces, same area."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Lay the wedges in a row, pointing down and up.",
+       "do": [
+        {
+         "op": "arrange",
+         "id": "w",
+         "when": 0.3
+        }
+       ]
+      },
+      "It makes a bumpy rectangle.",
+      {
+       "t": "Cut more wedges, and it gets closer to a real rectangle.",
+       "do": [
+        {
+         "op": "more",
+         "id": "w",
+         "n": 16,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Its height is the radius, r.",
+       "do": [
+        {
+         "op": "label",
+         "id": "w",
+         "when": 0.3
+        }
+       ]
+      },
+      "Its long side is half the edge. Half of 2 times pi times r is pi times r.",
+      {
+       "t": "Area is long side times height: pi times r times r.",
+       "do": [
+        {
+         "op": "area",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "m",
+       "piece": "circlemeasure",
+       "at": "full",
+       "r": 4
+      },
+      {
+       "op": "diameter",
+       "id": "m"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The edge is about how many diameters long?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Edge",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "about 3 across",
+        "hear": "about 3 across"
+       },
+       {
+        "id": "six",
+        "t": "about 6 across",
+        "hear": "about 6 across"
+       },
+       {
+        "id": "nine",
+        "t": "about 9 across",
+        "hear": "about 9 across"
+       }
+      ],
+      "right": "ok",
+      "hint": "Picture rolling the edge out flat.",
+      "not_yet": "Not quite yet. The edge is a bit more than 3 diameters. That number is called pi.",
+      "then": [
+       {
+        "op": "unroll",
+        "id": "m"
+       }
+      ],
+      "after": "About 3!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Cut a circle into thin wedges and lay them in a row. They make a rectangle pi times r long and r tall. So the area is pi times r times r!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "circlewedges",
+       "at": "full",
+       "n": 16
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The wedges make a rectangle. How long and how tall is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The rectangle",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "π × r by r",
+        "hear": "pi times r, by r"
+       },
+       {
+        "id": "no",
+        "t": "2 × π × r by r",
+        "hear": "2 times pi times r, by r"
+       }
+      ],
+      "right": "ok",
+      "hint": "The top uses only half the wedges.",
+      "not_yet": "Not quite yet. Half the wedges make the top, so it's half the edge, pi times r. The height is r.",
+      "then": [
+       {
+        "op": "arrange",
+        "id": "f"
+       },
+       {
+        "op": "label",
+        "id": "f"
+       },
+       {
+        "op": "area",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Half the edge times r!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Half the edge, times the radius."
+    }
+   ]
+  }
+ ]
+}

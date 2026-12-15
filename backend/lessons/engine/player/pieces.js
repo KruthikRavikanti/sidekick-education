@@ -387,19 +387,19 @@ KIT.piece('anglecompare', {
 });
 
 KIT.piece('anglepair', {
-  spec: { what: 'Angles that share a point: two on a straight line, two in a square corner, the four made by crossing lines, or several all the way round. The piece shows what they add up to and works out the missing one.', use: 'Supplementary and complementary angles, vertical angles, angles around a point, finding an unknown angle from the ones you know.', params: { kind: 'straight (adds to 180) | corner (adds to 90) | cross (angles across from each other) | round (adds to 360)', known: 'the angle you know, in degrees; for round, a list of 2 or 3 angles' }, ops: { sum: 'show: say what the angles add up to', solve: 'show: work out the missing angle', ask: 'show: leave the missing angle as a blank' }, slots: 'angle', parts: 'known, missing, sum', sample: { params: { kind: 'straight', known: 65 }, ops: [{ op: 'sum' }, { op: 'solve' }] }, group: 'Geometry', version: 1 },
+  spec: { what: 'Angles that share a point: two on a straight line, two in a square corner, the four made by crossing lines, or several all the way round. The piece shows what they add up to and works out the missing one.', use: 'Supplementary and complementary angles, vertical angles, angles around a point, finding an unknown angle from the ones you know.', params: { kind: 'straight (adds to 180) | corner (adds to 90) | cross (angles across from each other) | round (adds to 360)', known: 'the angle you know, in degrees; for round, a list of 2 or 3 angles', names: '{known, missing}: texts to write in place of the sizes, like "3x" or "x + 30" (the angles are still drawn at their true sizes)' }, ops: { sum: 'show: say what the angles add up to', solve: 'show: work out the missing angle', ask: 'show: leave the missing angle as a blank' }, slots: 'angle', parts: 'known, missing, sum', sample: { params: { kind: 'straight', known: 65 }, ops: [{ op: 'sum' }, { op: 'solve' }] }, group: 'Geometry', version: 1 },
   TOTAL: { straight: 180, corner: 90, round: 360, cross: null },
-  init(p) { const kind = p.kind || 'straight', K = list(p.known === undefined ? 60 : p.known).map(Number); need(kind in this.TOTAL, 'anglepair: kind is straight, corner, cross or round'); need(K.every((v) => v > 0 && Number.isInteger(v)), 'anglepair: whole-number angles above 0'); const sum = K.reduce((a, b) => a + b, 0); if (kind === 'round') need(K.length >= 2 && K.length <= 3 && sum < 350 && K.every((v) => v >= 20), 'anglepair: for round give 2 or 3 angles of 20 or more that leave room for one more'); else need(K.length === 1 && K[0] >= 10 && K[0] <= (kind === 'corner' ? 80 : 170), 'anglepair: one angle that leaves room for the other'); return { kind, K, miss: kind === 'cross' ? K[0] : this.TOTAL[kind] - sum, sm: false, sv: false, ask: false, got: null }; },
+  init(p) { const kind = p.kind || 'straight', K = list(p.known === undefined ? 60 : p.known).map(Number); need(kind in this.TOTAL, 'anglepair: kind is straight, corner, cross or round'); need(K.every((v) => v > 0 && Number.isInteger(v)), 'anglepair: whole-number angles above 0'); const sum = K.reduce((a, b) => a + b, 0); if (kind === 'round') need(K.length >= 2 && K.length <= 3 && sum < 350 && K.every((v) => v >= 20), 'anglepair: for round give 2 or 3 angles of 20 or more that leave room for one more'); else need(K.length === 1 && K[0] >= 10 && K[0] <= (kind === 'corner' ? 80 : 170), 'anglepair: one angle that leaves room for the other'); const N = p.names || {}; need(typeof N === 'object' && Object.keys(N).every((k) => k === 'known' || k === 'missing') && Object.values(N).every((v) => String(v).length <= 10), 'anglepair: names is {known, missing}, each 10 letters or fewer'); return { kind, K, N, miss: kind === 'cross' ? K[0] : this.TOTAL[kind] - sum, sm: false, sv: false, ask: false, got: null }; },
   width() { return 620; },
-  draw(s) { const cx = 170, cy = s.kind === 'corner' ? 210 : s.kind === 'straight' ? 190 : 140, R = 120, pt = (r, d) => [+(cx + r * Math.cos(d * Math.PI / 180)).toFixed(1), +(cy - r * Math.sin(d * Math.PI / 180)).toFixed(1)], ray = (d) => { const q = pt(R, d); return LN(cx, cy, q[0], q[1], C.sand, 4); }, arc = (r, a, b, col) => { const p = pt(r, a), q = pt(r, b); return `<path d="M${p[0]} ${p[1]}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 0 ${q[0]} ${q[1]}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`; }, lab = (a, b, t, cls) => { const q = pt(b - a < 40 ? 74 : 60, (a + b) / 2); return TX(q[0], q[1] + 6, t, cls); };
-    const missT = s.ask && s.got === null ? '?' : s.got !== null ? String(s.got) + '°' : s.sv ? s.miss + '°' : '?'; let h = '', cuts = [];
+  draw(s) { const cx = 170, cy = s.kind === 'corner' ? 210 : s.kind === 'straight' ? 190 : 140, R = 120, pt = (r, d) => [+(cx + r * Math.cos(d * Math.PI / 180)).toFixed(1), +(cy - r * Math.sin(d * Math.PI / 180)).toFixed(1)], ray = (d) => { const q = pt(R, d); return LN(cx, cy, q[0], q[1], C.sand, 4); }, arc = (r, a, b, col) => { const p = pt(r, a), q = pt(r, b); return `<path d="M${p[0]} ${p[1]}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 0 ${q[0]} ${q[1]}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`; }, lab = (a, b, t, cls) => { const q = pt(b - a < 40 ? 96 : 82, (a + b) / 2); return TX(q[0], q[1] + 7, t, cls); };
+    const N = s.N || {}, kt = (v) => N.known !== undefined ? String(N.known) : v + '°', missT = s.ask && s.got === null ? '?' : s.got !== null ? String(s.got) + '°' : s.sv ? s.miss + '°' : N.missing !== undefined ? String(N.missing) : '?'; let h = '', cuts = [];
     if (s.kind === 'straight') { cuts = [0, s.K[0], 180]; h += ray(0) + ray(180) + ray(s.K[0]); } else if (s.kind === 'corner') { cuts = [0, s.K[0], 90]; h += ray(0) + ray(90) + ray(s.K[0]) + `<path d="M${cx + 14} ${cy}V${cy - 14}H${cx}" fill="none" stroke="${C.sand}" stroke-width="2"/>`; }
     else if (s.kind === 'round') { let a = 0; cuts = [0]; s.K.forEach((v) => { a += v; cuts.push(a); }); cuts.push(360); cuts.slice(0, -1).forEach((d) => { h += ray(d); }); } else { cuts = [0, s.K[0], 180, 180 + s.K[0]]; h += ray(0) + ray(180) + ray(s.K[0]) + ray(180 + s.K[0]); }
-    if (s.kind === 'cross') { h += `<g data-part="known">${arc(34, 0, s.K[0], C.orange)}${lab(0, s.K[0], s.K[0] + '°', 's or')}</g><g data-part="missing" data-k="miss" ${s.ask && s.got === null ? 'data-slot="angle"' : ''}>${arc(34, 180, 180 + s.K[0], C.sun)}${lab(180, 180 + s.K[0], missT, 's sun')}</g>`; }
-    else { h += '<g data-part="known">'; rng(cuts.length - 2).forEach((i) => { h += arc(34 + (i % 2) * 8, cuts[i], cuts[i + 1], i % 2 ? C.lime : C.orange) + lab(cuts[i], cuts[i + 1], s.K[i] + '°', 's ' + (i % 2 ? 'lm' : 'or')); }); const n = cuts.length; h += `</g><g data-part="missing" data-k="miss" ${s.ask && s.got === null ? 'data-slot="angle"' : ''}>${arc(46, cuts[n - 2], cuts[n - 1], C.sun)}${lab(cuts[n - 2], cuts[n - 1], missT, 's sun')}</g>`; }
+    if (s.kind === 'cross') { h += `<g data-part="known">${arc(34, 0, s.K[0], C.orange)}${lab(0, s.K[0], kt(s.K[0]), 'or')}</g><g data-part="missing" data-k="miss" ${s.ask && s.got === null ? 'data-slot="angle"' : ''}>${arc(34, 180, 180 + s.K[0], C.sun)}${lab(180, 180 + s.K[0], missT, 'sun')}</g>`; }
+    else { h += '<g data-part="known">'; rng(cuts.length - 2).forEach((i) => { h += arc(34 + (i % 2) * 8, cuts[i], cuts[i + 1], i % 2 ? C.lime : C.orange) + lab(cuts[i], cuts[i + 1], s.K.length === 1 ? kt(s.K[i]) : s.K[i] + '°', (i % 2 ? 'lm' : 'or')); }); const n = cuts.length; h += `</g><g data-part="missing" data-k="miss" ${s.ask && s.got === null ? 'data-slot="angle"' : ''}>${arc(46, cuts[n - 2], cuts[n - 1], C.sun)}${lab(cuts[n - 2], cuts[n - 1], missT, 'sun')}</g>`; }
     h += `<circle cx="${cx}" cy="${cy}" r="5" fill="${C.sand}"/>`; const T = { straight: 'angles on a straight line add up to 180°', corner: 'angles in a square corner add up to 90°', round: 'angles all the way round add up to 360°', cross: 'angles across from each other are equal' }[s.kind];
-    if (s.sm) h += `<g data-part="sum" data-k="sum"><text x="330" y="70" class="kt s l lm">${T.split(' add')[0]}</text><text x="330" y="94" class="kt s l lm">${T.indexOf(' add') > 0 ? 'add' + T.split(' add')[1] : ''}</text></g>`;
-    if (s.sv) h += `<text data-k="sv" x="330" y="150" class="kt b l sun">${s.kind === 'cross' ? `so it is ${s.miss}° too` : `${this.TOTAL[s.kind]} − ${s.K.join(' − ')} = ${s.miss}`}</text>`;
+    if (s.sm) h += `<g data-part="sum" data-k="sum"><text x="320" y="70" class="kt l lm">${T.split(' add')[0]}</text><text x="320" y="96" class="kt l lm">${T.indexOf(' add') > 0 ? 'add' + T.split(' add')[1] : ''}</text></g>`;
+    if (s.sv) h += `<text data-k="sv" x="320" y="150" class="kt b l sun">${s.kind === 'cross' ? `so it is ${s.miss}° too` : `${this.TOTAL[s.kind]} − ${s.K.join(' − ')} = ${s.miss}`}</text>`;
     return SVG(620, s.kind === 'round' || s.kind === 'cross' ? 280 : 230, h); },
   ops: { sum(s, a) { s.sm = a.show !== false; }, solve(s, a) { s.sv = a.show !== false; if (s.sv) { s.ask = false; s.got = null; } }, ask(s, a) { s.ask = a.show !== false; s.got = null; if (s.ask) s.sv = false; } },
   fill(s, slot, v) { need(slot === 'angle' && s.ask, 'anglepair.fill: no blank is showing'); s.got = v; }
@@ -906,17 +906,45 @@ KIT.piece('circleeq', {
 });
 
 KIT.piece('circlemeasure', {
-  spec: { what: 'A circle measured two ways: its edge unrolled into a straight line a bit more than three diameters long, and its inside covered by a bit more than three squares built on the radius. The piece works out both with 3.14.', use: 'Circumference and area of a circle, what pi means, radius and diameter, why the formulas use a little more than three.', params: { r: 'radius (or give d)', d: 'diameter', unit: 'like cm' }, ops: { radius: 'show', diameter: 'show', unroll: 'show: lay the edge out as a line marked in diameters', squares: 'show: lay out squares built on the radius', write: 'what: around | area | both | none, the worked formula' }, parts: 'circle, edge, squares, around, area', sample: { params: { r: 5, unit: 'cm' }, ops: [{ op: 'diameter' }, { op: 'unroll' }, { op: 'write', what: 'around' }, { op: 'squares' }, { op: 'write', what: 'both' }] }, group: 'Geometry', version: 1 },
+  spec: { what: 'A circle measured two ways: its edge unrolled into a straight line a bit more than three diameters long, and its inside covered by a bit more than three squares built on the radius. The piece works out both with 3.14.', use: 'Circumference and area of a circle, what pi means, radius and diameter, why the formulas use a little more than three.', params: { r: 'radius (or give d)', d: 'diameter', unit: 'like cm' }, ops: { radius: 'show (with the diameter showing, it is drawn on top of it)', diameter: 'show; radius: true keeps the radius drawn too', unroll: 'show: lay the edge out as a line marked in diameters', squares: 'show: lay out squares built on the radius', write: 'what: around | area | both | none, the worked formula' }, parts: 'circle, edge, squares, around, area', sample: { params: { r: 5, unit: 'cm' }, ops: [{ op: 'diameter' }, { op: 'unroll' }, { op: 'write', what: 'around' }, { op: 'squares' }, { op: 'write', what: 'both' }] }, group: 'Geometry', version: 1 },
   init(p) { const r = p.d !== undefined ? +p.d / 2 : +p.r || 5; need(r > 0 && r <= 1000, 'circlemeasure: a radius more than zero'); return { r, unit: p.unit ? String(p.unit) : '', ra: true, di: false, un: false, sq: false, wr: 'none' }; },
   width() { return 660; },
   draw(s) { const R = 68, cx = 92, cy = 92, D = 2 * R, u = s.unit ? ' ' + s.unit : '', d = s.r * 2; let h = `<g data-part="circle"><circle cx="${cx}" cy="${cy}" r="${R}" fill="${C.soft}" stroke="${s.un ? C.sun : C.sand}" stroke-width="${s.un ? 6 : 4}"/><circle cx="${cx}" cy="${cy}" r="4" fill="${C.sand}"/>`;
-    if (s.di) h += LN(cx - R, cy, cx + R, cy, C.orange, 5) + TX(cx, cy + 26, fnum4(d) + u, 's or'); else if (s.ra) h += LN(cx, cy, cx + R, cy, C.orange, 5) + TX(cx + R / 2, cy - 10, fnum4(s.r) + u, 's or'); h += '</g>';
-    if (s.un) { h += '<g data-part="edge" data-k="edge">'; rng(3).forEach((i) => { h += LN(200 + i * D, 44, 200 + (i + 1) * D - 3, 44, i % 2 ? C.lime : C.orange, 9) + TX(200 + i * D + R, 28, 'd', 's'); }); h += LN(200 + 3 * D, 44, 200 + Math.PI * D, 44, C.sun, 9) + TX(200 + 3.07 * D, 28, '+', 's sun') + TX(200 + Math.PI * R, 72, 'the edge is a bit more than 3 across', 's') + '</g>'; }
+    if (s.di) h += LN(cx - R, cy, cx + R, cy, C.orange, 5) + TX(cx, cy + 30, 'd = ' + fnum4(d) + u, 'or'); if (s.ra) h += LN(cx, cy, cx + R, cy, s.di ? C.sun : C.orange, s.di ? 7 : 5) + TX(cx + R / 2, cy - 12, (s.di ? 'r = ' : '') + fnum4(s.r) + u, s.di ? 'sun' : 'or'); h += '</g>';
+    if (s.un) { h += '<g data-part="edge" data-k="edge">'; rng(3).forEach((i) => { h += LN(200 + i * D, 44, 200 + (i + 1) * D - 3, 44, i % 2 ? C.lime : C.orange, 9) + TX(200 + i * D + R, 28, 'd', ''); }); h += LN(200 + 3 * D, 44, 200 + Math.PI * D, 44, C.sun, 9) + TX(200 + 3.07 * D, 28, '+', 'sun') + TX(200 + Math.PI * R, 76, 'the edge is a bit more than 3 across', '') + '</g>'; }
     if (s.wr === 'around' || s.wr === 'both') h += `<g data-part="around" data-k="around">${TX(200 + Math.PI * R, 100, 'around ≈ 3.14 × ' + fnum4(d) + ' = ' + fnum4(3.14 * d) + u, 'sun')}</g>`;
-    if (s.sq) { h += '<g data-part="squares" data-k="squares">'; rng(3).forEach((i) => { h += `<rect x="${250 + i * (R + 6)}" y="122" width="${R}" height="${R}" rx="6" fill="${i % 2 ? C.lime : C.orange}"/>` + TX(250 + i * (R + 6) + R / 2, 122 + R / 2 + 6, 'r × r', 's dk'); }); h += `<rect x="${250 + 3 * (R + 6)}" y="122" width="${(0.14 * R).toFixed(1)}" height="${R}" rx="3" fill="${C.sun}"/>` + TX(250 + 1.5 * R + 6, 212, 'the inside is a bit more than 3 of these', 's') + '</g>'; }
+    if (s.sq) { h += '<g data-part="squares" data-k="squares">'; rng(3).forEach((i) => { h += `<rect x="${250 + i * (R + 6)}" y="122" width="${R}" height="${R}" rx="6" fill="${i % 2 ? C.lime : C.orange}"/>` + TX(250 + i * (R + 6) + R / 2, 122 + R / 2 + 6, 'r × r', 'dk'); }); h += `<rect x="${250 + 3 * (R + 6)}" y="122" width="${(0.14 * R).toFixed(1)}" height="${R}" rx="3" fill="${C.sun}"/>` + TX(250 + 1.5 * R + 6, 214, 'the inside is a bit more than 3 of these', '') + '</g>'; }
     if (s.wr === 'area' || s.wr === 'both') h += `<g data-part="area" data-k="area">${TX(200 + Math.PI * R, 240, 'inside ≈ 3.14 × ' + fnum4(s.r) + ' × ' + fnum4(s.r) + ' = ' + fnum4(3.14 * s.r * s.r) + (s.unit ? ' square ' + s.unit : ''), 'sun')}</g>`;
     return SVG(660, 252, h); },
-  ops: { radius(s, a) { s.ra = a.show !== false; if (s.ra) s.di = false; }, diameter(s, a) { s.di = a.show !== false; }, unroll(s, a) { s.un = a.show !== false; }, squares(s, a) { s.sq = a.show !== false; }, write(s, a) { need(['around', 'area', 'both', 'none'].indexOf(a.what) >= 0, 'circlemeasure.write: around, area, both or none'); s.wr = a.what; } }
+  ops: { radius(s, a) { s.ra = a.show !== false; }, diameter(s, a) { s.di = a.show !== false; if (s.di && a.radius !== true) s.ra = false; }, unroll(s, a) { s.un = a.show !== false; }, squares(s, a) { s.sq = a.show !== false; }, write(s, a) { need(['around', 'area', 'both', 'none'].indexOf(a.what) >= 0, 'circlemeasure.write: around, area, both or none'); s.wr = a.what; } }
+});
+
+KIT.piece('circlewedges', {
+  spec: { what: 'A circle cut into wedges like a pie, top half orange and bottom half lime. The wedges can be laid out in a row, pointing down and up in turn, so they make a bumpy rectangle: its long side is half the edge (pi times r) and its height is the radius. More wedges make it closer to a true rectangle.', use: 'Where the area of a circle comes from, why it is pi times r times r, how the edge and the area are linked.', params: { n: 'wedges: 8, 12, 16 or 24 (default 8)', r: 'text for the radius (default r)', value: 'a radius as a number, to work the area out with 3.14 (leave out to keep it in letters)' }, ops: { arrange: 'show: lay the wedges out in a row', more: 'n: cut into this many wedges', label: 'show: mark the radius, half the edge and the height', edge: 'show: light the edge of the circle and say it is 2 times pi times r', area: 'show: write the area as the long side times the height' }, parts: 'circle, row, labels, edge, area', sample: { params: { n: 8 }, ops: [{ op: 'label' }, { op: 'arrange' }, { op: 'more', n: 16 }, { op: 'area' }] }, group: 'Geometry', version: 1 },
+  N: [8, 12, 16, 24],
+  init(p) { const n = p.n === undefined ? 8 : +p.n, r = p.r === undefined ? 'r' : String(p.r); need(this.N.indexOf(n) >= 0, 'circlewedges: n is 8, 12, 16 or 24'); need(r.length >= 1 && r.length <= 8, 'circlewedges: r is a short text'); if (p.value !== undefined) need(isFinite(+p.value) && +p.value > 0 && +p.value <= 100, 'circlewedges: value is a radius from 0 to 100'); return { n, r, v: p.value === undefined ? null : +p.value, arr: false, lab: false, edge: false, area: false }; },
+  width() { return 660; },
+  draw(s) {
+    const R = 84, cx = 108, cy = 132, t = 2 * Math.PI / s.n, f = (v) => +v.toFixed(1), at = (x, y, a, r) => [f(x + r * Math.cos(a)), f(y - r * Math.sin(a))];
+    const wedge = (x, y, a0, a1, col) => { const p = at(x, y, a0, R), q = at(x, y, a1, R); return `<path d="M${f(x)} ${f(y)}L${p[0]} ${p[1]}A${R} ${R} 0 0 0 ${q[0]} ${q[1]}Z" fill="${col}" stroke="${C.forest}" stroke-width="2" stroke-linejoin="round"/>`; };
+    let h = '<g data-part="circle">';
+    if (!s.arr) rng(s.n).forEach((i) => { h += wedge(cx, cy, i * t, (i + 1) * t, i < s.n / 2 ? C.orange : C.lime); });
+    else h += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${C.sand}" stroke-width="3" stroke-dasharray="8 7"/>`;
+    if (s.edge) h += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${C.sun}" stroke-width="7" data-k="edge"/>` + TX(cx, cy + R + 34, 'edge = 2 × π × ' + s.r, 'sun', 'data-part="edge"');
+    if (s.lab) h += LN(cx, cy, cx + R, cy, C.sun, 6, 'stroke-linecap="round"') + `<circle cx="${cx}" cy="${cy}" r="5" fill="${C.sun}"/>` + TX(cx + R / 2, cy - 12, s.r, 'b sun');
+    h += '</g>';
+    if (s.arr) {
+      const c = 2 * R * Math.sin(t / 2), x0 = 250, top = 74, yb = top + R, ya = top + R * (1 - Math.cos(t / 2)), m = s.n / 2, end = x0 + c * (m + 0.5);
+      h += '<g data-part="row" data-k="row' + s.n + '">';
+      rng(m).forEach((k) => { const ax = x0 + c * (k + 0.5); h += wedge(ax, yb, Math.PI / 2 - t / 2, Math.PI / 2 + t / 2, C.orange); });
+      rng(m).forEach((k) => { const ax = x0 + c * (k + 1), p = [f(ax - c / 2), f(yb)], q = [f(ax + c / 2), f(yb)]; h += `<path d="M${f(ax)} ${f(ya)}L${q[0]} ${q[1]}A${R} ${R} 0 0 1 ${p[0]} ${p[1]}Z" fill="${C.lime}" stroke="${C.forest}" stroke-width="2" stroke-linejoin="round"/>`; });
+      h += TX(f((x0 + end) / 2), yb + 34, s.n >= 16 ? 'almost a rectangle' : 'a bumpy rectangle', '') + '</g>';
+      if (s.lab) h += `<g data-part="labels">` + LN(x0, top - 14, f(x0 + c * m), top - 14, C.sun, 3) + LN(x0, top - 22, x0, top - 6, C.sun, 3) + LN(f(x0 + c * m), top - 22, f(x0 + c * m), top - 6, C.sun, 3) + TX(f(x0 + c * m / 2), top - 26, 'half the edge = π × ' + s.r, 'sun') + LN(f(end + 18), top, f(end + 18), yb, C.sun, 3) + TX(f(end + 34), f((top + yb) / 2 + 8), s.r, 'b sun l') + '</g>';
+    }
+    if (s.area) { const r = s.r; h += `<g data-part="area" data-k="area">` + TX(330, 250, `area = π × ${r} × ${r}`, 'b sun') + (s.v !== null ? TX(330, 284, `≈ 3.14 × ${fnum4(s.v)} × ${fnum4(s.v)} = ${fnum4(+(3.14 * s.v * s.v).toFixed(4))}`, 'sun') : '') + '</g>'; }
+    return SVG(660, s.area && s.v !== null ? 296 : s.area ? 266 : 236, h);
+  },
+  ops: { arrange(s, a) { s.arr = a.show !== false; }, more(s, a) { need(PIECES.circlewedges.N.indexOf(+a.n) >= 0, 'circlewedges.more: n is 8, 12, 16 or 24'); s.n = +a.n; }, label(s, a) { s.lab = a.show !== false; }, edge(s, a) { s.edge = a.show !== false; }, area(s, a) { s.area = a.show !== false; } }
 });
 
 KIT.piece('citation', {
@@ -1114,6 +1142,49 @@ KIT.piece('complexplane', {
     return SVG(660, 8 + 12 * u + 8, h); },
   ops: { point(s, a) { need(s.Z.length < 3, 'complexplane.point: three numbers at most'); const z = PIECES.complexplane.mk(a); need(!s.Z.some((q) => q.name === z.name), 'complexplane.point: there is already a number called ' + z.name); s.Z.push(z); }, add(s, a) { if (a.a === undefined) { s.sum = null; return; } PIECES.complexplane.get(s, a.a); PIECES.complexplane.get(s, a.b); s.sum = [String(a.a), String(a.b)]; },
     conj(s, a) { PIECES.complexplane.get(s, a.of); s.cj[a.of] = a.show !== false; }, size(s, a) { PIECES.complexplane.get(s, a.of); s.sz[a.of] = a.show !== false; }, turn(s, a) { PIECES.complexplane.get(s, a.of); s.tn[a.of] = a.show !== false; }, clear(s) { s.sum = null; s.cj = {}; s.sz = {}; s.tn = {}; } }
+});
+
+KIT.piece('compositearea', {
+  spec: { what: 'A shape built from rectangles and triangles on a grid, maybe with a rectangle cut out of it. The parts can be pulled apart, each part gets its area (a triangle is half of the box around it), and the piece adds the parts and takes away the hole.', use: 'Area of a shape made of rectangles and triangles, a shape with a piece cut out, why a triangle counts half, not counting a part twice.', params: { parts: 'list of 1 to 4 parts {kind: rect | tri | hole, x, y, w, h, wl, hl}, in grid squares from the top left. A tri has its base along the bottom from x to x + w and its tip at the top; apex is how far along the tip sits (default half way). wl and hl are texts for the width and the height. A hole is a rectangle cut out.', grid: 'false hides the grid' }, ops: { apart: 'show: pull the parts a little apart (a hole stays where it is)', box: 'show: draw the box around each triangle, to show it is half of that box', areas: 'show: write the area in each part and list the working beside the shape, each line in its part\'s colour', total: 'show: add the parts and take away any hole' }, parts: 'p<index>, list, total', sample: { params: { parts: [{ kind: 'tri', x: 0, y: 0, w: 6, h: 3, hl: '3' }, { kind: 'rect', x: 0, y: 3, w: 6, h: 4, wl: '6', hl: '4' }] }, ops: [{ op: 'apart' }, { op: 'box' }, { op: 'areas' }, { op: 'total' }] }, group: 'Geometry', version: 1 },
+  init(p) {
+    const P = (p.parts || []).map((q) => ({ kind: q.kind || 'rect', x: +q.x || 0, y: +q.y || 0, w: +q.w, h: +q.h, apex: q.apex === undefined ? +q.w / 2 : +q.apex, wl: q.wl === undefined ? '' : String(q.wl), hl: q.hl === undefined ? '' : String(q.hl) }));
+    need(P.length >= 1 && P.length <= 4, 'compositearea: 1 to 4 parts');
+    P.forEach((q) => { need(['rect', 'tri', 'hole'].indexOf(q.kind) >= 0, 'compositearea: kind is rect, tri or hole'); need(q.w > 0 && q.h > 0 && q.x >= 0 && q.y >= 0, 'compositearea: each part needs w and h above 0'); need(q.apex >= 0 && q.apex <= q.w, 'compositearea: apex is from 0 to w'); });
+    need(P.some((q) => q.kind !== 'hole'), 'compositearea: at least one part that is not a hole');
+    const W = Math.max.apply(null, P.map((q) => q.x + q.w)), H = Math.max.apply(null, P.map((q) => q.y + q.h)); need(W <= 14 && H <= 12, 'compositearea: at most 14 wide and 12 tall');
+    return { P, W, H, grid: p.grid !== false, apart: false, box: false, areas: false, total: false };
+  },
+  area(q) { return q.kind === 'tri' ? q.w * q.h / 2 : q.w * q.h; },
+  u(s) { return Math.min(44, 300 / s.W, 260 / s.H); },
+  width(s) { return Math.round(30 + s.W * this.u(s) + 44 + 230); },
+  draw(s) {
+    const u = this.u(s), f = (v) => +v.toFixed(1), cols = [C.orange, C.lime, C.sun, C.tint], ox = 30, oy = 30 + 0.6 * u;
+    const off = (q, i) => !s.apart || q.kind === 'hole' ? [0, 0] : q.kind === 'tri' ? [0, -0.6] : [0, 0];
+    let h = '';
+    if (s.grid) { let g = ''; rng(s.W + 1).forEach((c) => { g += LN(f(ox + c * u), oy, f(ox + c * u), f(oy + s.H * u), C.sand, 1); }); rng(s.H + 1).forEach((r) => { g += LN(ox, f(oy + r * u), f(ox + s.W * u), f(oy + r * u), C.sand, 1); }); h += `<g opacity=".28">${g}</g>`; }
+    let k = 0;
+    s.P.forEach((q, i) => {
+      const d = off(q, i), x = ox + (q.x + d[0]) * u, y = oy + (q.y + d[1]) * u, w = q.w * u, ht = q.h * u, a = this.area(q);
+      let g = `<g data-part="p${i}" data-k="p${i}${s.apart ? 'a' : ''}">`;
+      if (q.kind === 'hole') g += `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(ht)}" fill="${C.forest}" stroke="${C.cream}" stroke-width="3" stroke-dasharray="8 6"/>`;
+      else if (q.kind === 'rect') g += `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(ht)}" fill="${cols[k % 4]}" stroke="${C.forest}" stroke-width="2"/>`;
+      else { if (s.box) g += `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(ht)}" fill="none" stroke="${C.cream}" stroke-width="3" stroke-dasharray="7 6"/>`; g += `<polygon points="${f(x)},${f(y + ht)} ${f(x + w)},${f(y + ht)} ${f(x + q.apex * u)},${f(y)}" fill="${cols[k % 4]}" stroke="${C.forest}" stroke-width="2" stroke-linejoin="round"/>`; }
+      if (q.kind !== 'hole') k += 1;
+      if (q.kind === 'tri' && q.hl) g += LN(f(x + q.apex * u), f(y), f(x + q.apex * u), f(y + ht), C.cream, 3, 'stroke-dasharray="6 5"') + TX(f(x + q.apex * u + 8), f(y + ht / 2 + 8), q.hl, q.apex * u + 48 < w ? 'dk l' : 'sun l');
+      if (q.kind === 'rect' && q.hl) g += TX(f(x + w + 10), f(y + ht / 2 + 8), q.hl, 'sun l');
+      if (q.kind === 'rect' && q.wl) g += TX(f(x + w / 2), f(y + ht + 26), q.wl, 'sun');
+      if (q.kind === 'tri' && q.wl) g += TX(f(x + w / 2), f(y + ht + 26), q.wl, 'sun');
+      if (q.kind === 'hole' && q.wl) g += TX(f(x + w / 2), f(y + 24), q.wl, 'sun');
+      if (q.kind === 'hole' && q.hl) g += TX(f(x + 10), f(y + ht / 2 + 8), q.hl, 'sun l');
+      if (s.areas) { const tx = q.kind === 'tri' ? (q.hl ? x + (q.apex * u + w) / 2 : x + (2 * q.apex * u + w) / 3) : x + w / 2, ty = q.kind === 'tri' ? y + ht * (q.hl ? 0.84 : 0.7) + 10 : y + ht / 2 + 10; g += TX(f(tx), f(ty), (q.kind === 'hole' ? '−' : '') + fnum4(a), q.kind === 'hole' ? 'b sun' : 'b dk'); }
+      h += g + '</g>';
+    });
+    const cx = ox + s.W * u + 44, tcl = ['or', 'lm', 'sun', ''];
+    if (s.areas) { let l = '<g data-part="list">', j = 0; s.P.forEach((q, i) => { const a = fnum4(this.area(q)); l += TX(cx, 64 + i * 46, `${q.kind === 'tri' ? '½ × ' : ''}${fnum4(q.w)} × ${fnum4(q.h)} = ${a}`, 'b l ' + (q.kind === 'hole' ? '' : tcl[j % 4])); if (q.kind !== 'hole') j += 1; }); h += l + '</g>'; }
+    if (s.total) { let t = '', sum = 0; s.P.forEach((q, i) => { const a = this.area(q); if (q.kind === 'hole') { sum -= a; t += ' − ' + fnum4(a); } else { sum += a; t += (t ? ' + ' : '') + fnum4(a); } }); const y = 64 + s.P.length * 46 + 4; h += `<g data-part="total">` + LN(cx, y - 18, cx + 200, y - 18, C.sand, 2) + TX(cx, y + 18, t + ' = ' + fnum4(+sum.toFixed(4)), 'b sun l') + '</g>'; }
+    return SVG(this.width(s), Math.round(oy + s.H * u + 40), h);
+  },
+  ops: { apart(s, a) { s.apart = a.show !== false; }, box(s, a) { s.box = a.show !== false; }, areas(s, a) { s.areas = a.show !== false; }, total(s, a) { s.total = a.show !== false; } }
 });
 
 KIT.piece('compound', {
@@ -2749,7 +2820,7 @@ KIT.piece('net', {
   width(s) { const b = this.box(s); return Math.round(b.W * b.u + 30 + (s.total ? 110 : 0)); },
   draw(s) { const b = this.box(s), u = b.u, r = (v) => +(10 + v * u).toFixed(1); let h = '', sum = 0;
     b.F.forEach((f, i) => { const col = s.st[i] ? COL(s.st[i]) : C.orange, st = `fill="${col}" stroke="${s.x[i] ? C.cream : C.forest}" stroke-width="${s.x[i] ? 5 : 3}" stroke-linejoin="round" data-part="f${i}" data-tap="faces:${i}" data-k="f${i}"`; let cx, cy; if (f.r) { h += `<rect x="${r(f.r[0])}" y="${r(f.r[1])}" width="${(f.r[2] * u).toFixed(1)}" height="${(f.r[3] * u).toFixed(1)}" ${st}/>`; cx = r(f.r[0] + f.r[2] / 2); cy = r(f.r[1] + f.r[3] / 2); } else if (f.t) { h += `<polygon points="${f.t.map((p) => r(p[0]) + ',' + r(p[1])).join(' ')}" ${st}/>`; cx = r((f.t[0][0] + f.t[1][0] + f.t[2][0]) / 3); cy = r((f.t[0][1] + f.t[1][1] + f.t[2][1]) / 3); } else { h += `<circle cx="${r(f.c[0])}" cy="${r(f.c[1])}" r="${(f.c[2] * u).toFixed(1)}" ${st}/>`; cx = r(f.c[0]); cy = r(f.c[1]); }
-      if (f.a !== null) { sum += f.a; if (s.areas) h += TX(cx, cy + 6, fnum(f.a), 's dk'); } });
+      if (f.a !== null) { sum += f.a; if (s.areas) h += TX(cx, cy + (u >= 24 ? 8 : 6), fnum(f.a), (u >= 24 ? '' : 's ') + 'dk'); } });
     if (s.total && s.kind !== 'cylinder') h += TX(b.W * u + 80, 40, fnum(sum), 'b sun', 'data-part="total"') + TX(b.W * u + 80, 62, 'in all', 'xs');
     return SVG(this.width(s), Math.round(b.H * u + 20), h); },
   ops: { areas(s, a) { s.areas = a.show !== false; }, color(s, a) { if (a.style === 'none') delete s.st[a.face]; else s.st[a.face] = a.style || 'sun'; }, total(s, a) { s.total = a.show !== false; } },
@@ -3498,6 +3569,34 @@ KIT.piece('pricetags', {
   ops: { pick(s, a) { const x = s.it.find((y) => y.name === String(a.name)); need(x, 'pricetags.pick: nothing called ' + a.name); x.on = a.show !== false; }, total(s, a) { s.total = a.show !== false; }, cash(s, a) { s.cash = a.amount; } },
   tap(s, g, i) { if (s.it[i]) s.it[i].on = !s.it[i].on; },
   picked(s) { return s.it.map((x, i) => x.on ? i : -1).filter((i) => i >= 0); }
+});
+
+KIT.piece('prismbase', {
+  spec: { what: 'A prism lying on its side: the base is the shape at each end, and the prism runs back from it. The piece can light the two bases, light one side face to show it is not a base, slice the prism into layers that each copy the base, and work out the volume as the base area times the length.', use: 'Volume of any right prism, finding the base (the matching ends, not a side face), volume as layers of the base, base area times height.', params: { base: 'tri | rect: the shape of the ends', B: 'the area of the base, as a number', len: 'the length (how far the prism runs back), 1 to 20', unit: 'like cm', lname: 'word for the length in the working (default length)' }, ops: { base: 'show: light both ends and name them the bases', side: 'show: light one side face and say it is not a base', layers: 'show: slice the prism into layers one unit thick, each a copy of the base (up to 20)', write: 'what: formula | plug | answer | none, the working beside the prism' }, parts: 'prism, bases, side, layers, work', sample: { params: { base: 'tri', B: 12, len: 10, unit: 'cm' }, ops: [{ op: 'base' }, { op: 'layers' }, { op: 'write', what: 'formula' }, { op: 'write', what: 'answer' }] }, group: 'Geometry', version: 1 },
+  init(p) {
+    const base = p.base || 'tri', B = +p.B, len = +p.len, unit = p.unit ? String(p.unit) : '', lname = p.lname ? String(p.lname) : 'length';
+    need(base === 'tri' || base === 'rect', 'prismbase: base is tri or rect'); need(isFinite(B) && B > 0 && B <= 10000, 'prismbase: B is the base area, a number above 0'); need(isFinite(len) && len >= 1 && len <= 20, 'prismbase: len is 1 to 20'); need(lname.length <= 10 && unit.length <= 6, 'prismbase: a short lname and unit');
+    return { base, B, len, unit, lname, bs: false, sd: false, ly: false, wr: 'none' };
+  },
+  width() { return 660; },
+  draw(s) {
+    const f = (v) => +v.toFixed(1), F = s.base === 'tri' ? [[44, 236], [196, 236], [104, 132]] : [[44, 236], [176, 236], [176, 140], [44, 140]], v = [196, -92], n = F.length;
+    const cxF = F.reduce((a, q) => a + q[0], 0) / n, cyF = F.reduce((a, q) => a + q[1], 0) / n, add = (q, t) => [f(q[0] + v[0] * t), f(q[1] + v[1] * t)], pts = (L) => L.map((q) => q[0] + ',' + q[1]).join(' ');
+    const sides = rng(n).map((i) => { const a = F[i], b = F[(i + 1) % n], mx = (a[0] + b[0]) / 2 - cxF, my = (a[1] + b[1]) / 2 - cyF, ex = b[0] - a[0], ey = b[1] - a[1]; let nx = ey, ny = -ex; if (nx * mx + ny * my < 0) { nx = -nx; ny = -ny; } return { a, b, vis: nx * v[0] + ny * v[1] > 0 }; });
+    const vis = sides.filter((q) => q.vis), pick = vis.reduce((m, q) => (q.a[1] + q.b[1] < m.a[1] + m.b[1] ? q : m), vis[0]);
+    const u = s.unit ? ' ' + s.unit : '', sq = s.unit ? ' sq ' + s.unit : '', cu = s.unit ? ' cubic ' + s.unit : ' cubic units';
+    let h = '<g data-part="prism">' + `<polygon points="${pts(F.map((q) => add(q, 1)))}" fill="${C.tint}" stroke="${C.forest}" stroke-width="2"/>`;
+    sides.forEach((q) => { if (!q.vis) return; const lit = s.sd && q === pick; h += `<polygon points="${pts([q.a, q.b, add(q.b, 1), add(q.a, 1)])}" fill="${lit ? C.lime : q === pick ? C.tint : C.sand}" stroke="${C.forest}" stroke-width="2" stroke-linejoin="round"${lit ? ' data-part="side" data-k="side"' : ''}/>`; });
+    h += `<polygon points="${pts(F)}" fill="${s.bs ? C.sun : C.orange}" stroke="${C.forest}" stroke-width="2" stroke-linejoin="round"/></g>`;
+    if (s.bs) h += `<g data-part="bases" data-k="bases"><polygon points="${pts(F.map((q) => add(q, 1)))}" fill="none" stroke="${C.sun}" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round"/>` + TX(f(cxF), f(cyF - 4), 'base', 's dk') + TX(f(cxF), f(cyF + 22), fnum4(s.B) + sq, 'dk') + '</g>';
+    if (s.sd) { const m = [(pick.a[0] + pick.b[0]) / 2 + v[0] / 2, (pick.a[1] + pick.b[1]) / 2 + v[1] / 2]; h += TX(f(m[0]), f(m[1] + 6), 'side face', 's dk'); }
+    if (s.ly) { const L = Math.min(s.len, 20); let g = '<g data-part="layers" data-k="layers">'; rng(L - 1).forEach((j) => { const t = (j + 1) / L; vis.forEach((q) => { const a = add(q.a, t), b = add(q.b, t); g += LN(a[0], a[1], b[0], b[1], C.forest, 2); }); }); h += g + '</g>'; }
+    const r = F[1], e = add(r, 1); h += TX(f((r[0] + e[0]) / 2 + 22), f((r[1] + e[1]) / 2 + 24), fnum4(s.len) + u, 'sun l');
+    const W = { formula: [`V = base × ${s.lname}`], plug: [`V = base × ${s.lname}`, `V = ${fnum4(s.B)} × ${fnum4(s.len)}`], answer: [`V = base × ${s.lname}`, `V = ${fnum4(s.B)} × ${fnum4(s.len)}`, `V = ${fnum4(+(s.B * s.len).toFixed(4))}${cu}`], none: [] }[s.wr];
+    if (W.length) { h += '<g data-part="work">'; W.forEach((t, i) => { h += TX(430, 80 + i * 44, t, i === 2 ? 'sun l' : 'l'); }); h += '</g>'; }
+    return SVG(660, 270, h);
+  },
+  ops: { base(s, a) { s.bs = a.show !== false; }, side(s, a) { s.sd = a.show !== false; }, layers(s, a) { s.ly = a.show !== false; }, write(s, a) { need(['formula', 'plug', 'answer', 'none'].indexOf(a.what) >= 0, 'prismbase.write: formula, plug, answer or none'); s.wr = a.what; } }
 });
 
 KIT.piece('probtree', {

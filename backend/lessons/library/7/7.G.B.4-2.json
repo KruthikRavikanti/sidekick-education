@@ -1,0 +1,376 @@
+{
+ "id": "g7-gb4-2",
+ "tag": "CIRCLES · AREA AND AROUND",
+ "title": "Around is a length, area is squares",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.B.4-2",
+  "name": "Use C = 2(pi)r and A = (pi)r^2",
+  "slip": "Mixes up the two formulas"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two formulas",
+  "problem": "Find the area of a circle with radius 3 (use 3.14). Find the circumference of a circle with radius 3.",
+  "kid_answer": "",
+  "answer": "28.26; 18.84",
+  "open": true
+ },
+ "facts": [
+  "3.14 × 10 = 31.4",
+  "2 × 3.14 × 5 = 31.4",
+  "5 × 5 = 25",
+  "3.14 × 5 × 5 = 78.5",
+  "3.14 × 25 = 78.5",
+  "2 × 3.14 × 3 = 18.84",
+  "3.14 × 3 × 3 = 28.26",
+  "3.14 × 6 = 18.84",
+  "3 × 3 = 9",
+  "3.14 × 9 = 28.26"
+ ],
+ "trick": "Around the edge, use 2 × 3.14 × r. For the inside, use 3.14 × r × r. Area is squares, so r shows up twice.",
+ "end": "Area uses r twice!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "circlemeasure",
+         "at": "full",
+         "r": 3
+        }
+       ]
+      },
+      "This circle has radius 3."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "For the area, do you use 2 × 3.14 × 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2 × 3.14 × 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which formula covers the inside?",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up the two formulas.",
+        "2 × 3.14 × 3 measures around the edge. The inside needs r × r."
+       ],
+       "no": "Right! Let's see both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try radius 5 first.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "m"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "circlemeasure",
+         "at": "full",
+         "r": 5
+        }
+       ]
+      },
+      {
+       "t": "Roll the edge out. Across is 10, so around is 3.14 × 10 = 31.4.",
+       "do": [
+        {
+         "op": "diameter",
+         "id": "w",
+         "radius": true,
+         "when": 0.1
+        },
+        {
+         "op": "unroll",
+         "id": "w",
+         "when": 0.3
+        },
+        {
+         "op": "write",
+         "id": "w",
+         "what": "around",
+         "when": 0.7
+        }
+       ]
+      },
+      "That's 2 × 3.14 × 5, a length.",
+      {
+       "t": "The inside is a bit more than 3 squares, each 5 by 5.",
+       "do": [
+        {
+         "op": "squares",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Area: 3.14 × 5 × 5 = 78.5. The r shows up twice.",
+       "do": [
+        {
+         "op": "write",
+         "id": "w",
+         "what": "both",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "circlemeasure",
+       "at": "full",
+       "r": 3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Radius 3. How far around is it?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Around",
+      "right": 18.84,
+      "proof": "2 × 3.14 × 3 = 18.84",
+      "tiles": [
+       18.84,
+       28.26,
+       9.42
+      ],
+      "slip": 28.26,
+      "then": [
+       {
+        "op": "diameter",
+        "id": "y",
+        "radius": true
+       },
+       {
+        "op": "unroll",
+        "id": "y"
+       },
+       {
+        "op": "write",
+        "id": "y",
+        "what": "around"
+       }
+      ],
+      "hint": "Around uses 2 × 3.14 × r.",
+      "not_yet": "Not quite yet. Around is 2 × 3.14 × 3 = 18.84.",
+      "after": "18.84 around!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Around the edge, use 2 × 3.14 × r. For the inside, use 3.14 × r × r. Area is squares, so r shows up twice!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "circlemeasure",
+       "at": "full",
+       "r": 3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Radius 3. What is the area?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 28.26,
+      "proof": "3.14 × 3 × 3 = 28.26",
+      "tiles": [
+       28.26,
+       18.84,
+       9.42
+      ],
+      "slip": 18.84,
+      "then": [
+       {
+        "op": "squares",
+        "id": "f"
+       },
+       {
+        "op": "write",
+        "id": "f",
+        "what": "area"
+       }
+      ],
+      "hint": "Area uses r times r.",
+      "not_yet": "Not quite yet. Area is 3.14 × 3 × 3 = 28.26.",
+      "after": [
+       {
+        "t": "Area uses r twice!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Area uses r twice."
+    }
+   ]
+  }
+ ]
+}

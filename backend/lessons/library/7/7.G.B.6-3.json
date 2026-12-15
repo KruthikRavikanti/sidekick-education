@@ -1,0 +1,412 @@
+{
+ "id": "g7-gb6-3",
+ "tag": "PRISMS · SURFACE AREA",
+ "title": "Six faces, three pairs",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.B.6-3",
+  "name": "Find surface area of prisms and cylinders",
+  "slip": "Counts only the faces you can see"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Wrap the box",
+  "problem": "Find the surface area of a box 5 by 4 by 3. Surface area of a cube with edge 4?",
+  "kid_answer": "",
+  "answer": "94 square units; 96 square units",
+  "open": true
+ },
+ "facts": [
+  "4 × 3 = 12",
+  "4 × 2 = 8",
+  "3 × 2 = 6",
+  "12 + 12 + 8 + 8 + 6 + 6 = 52",
+  "4 × 4 = 16",
+  "6 × 16 = 96",
+  "5 × 4 = 20",
+  "5 × 3 = 15",
+  "40 + 30 + 24 = 94",
+  "20 + 20 + 15 + 15 + 12 + 12 = 94"
+ ],
+ "trick": "Surface area covers all 6 faces of a box. They come in 3 matching pairs, so find each pair and add them all.",
+ "end": "All 6 faces, in 3 pairs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a box.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "solid",
+         "at": "full",
+         "l": 5,
+         "w": 4,
+         "h": 3,
+         "labels": {
+          "l": "5",
+          "w": "4",
+          "h": "3"
+         }
+        }
+       ]
+      },
+      "A box that is 5 by 4 by 3."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "A box has 6 faces. Do you add just the 3 you can see?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Count them: top, bottom, front, back, and two ends.",
+      "reply": {
+       "yes": [
+        "Lots of kids add only the faces they see.",
+        "A box has 6 faces, in 3 matching pairs."
+       ],
+       "no": "Right! All 6 faces count."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's a box 4 by 3 by 2, unfolded into its net: 6 faces.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "net",
+         "at": "full",
+         "kind": "box",
+         "l": 4,
+         "w": 3,
+         "h": 2
+        }
+       ]
+      },
+      {
+       "t": "The faces come in matching pairs.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "face": 0,
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "w",
+         "face": 5,
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "w",
+         "face": 1,
+         "style": "lime",
+         "when": 0.5
+        },
+        {
+         "op": "color",
+         "id": "w",
+         "face": 2,
+         "style": "lime",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Top and bottom: 12 each. Front and back: 8 each. The ends: 6 each.",
+       "do": [
+        {
+         "op": "areas",
+         "id": "w",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Add all 6: 12 + 12 + 8 + 8 + 6 + 6 = 52.",
+       "do": [
+        {
+         "op": "total",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "net",
+       "at": "full",
+       "kind": "cube",
+       "l": 4
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A cube with edge 4. What's its surface area?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Square units",
+      "right": 96,
+      "proof": "6 × 16 = 96",
+      "tiles": [
+       96,
+       64,
+       16
+      ],
+      "slip": 64,
+      "then": [
+       {
+        "op": "areas",
+        "id": "y"
+       },
+       {
+        "op": "total",
+        "id": "y"
+       }
+      ],
+      "hint": "Six faces, each 4 by 4.",
+      "not_yet": "Not quite yet. Each face is 4 × 4 = 16, and there are 6: 6 × 16 = 96.",
+      "after": "96!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Surface area covers all 6 faces of a box. They come in 3 matching pairs, so find each pair and add them all!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "net",
+       "at": "full",
+       "kind": "box",
+       "l": 5,
+       "w": 4,
+       "h": 3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A box is 5 by 4 by 3. What is its surface area?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Square units",
+      "right": 94,
+      "proof": "40 + 30 + 24 = 94",
+      "tiles": [
+       94,
+       47,
+       60
+      ],
+      "slip": 47,
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "face": 0
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "face": 5
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "face": 1,
+        "style": "lime"
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "face": 2,
+        "style": "lime"
+       },
+       {
+        "op": "areas",
+        "id": "f"
+       },
+       {
+        "op": "total",
+        "id": "f"
+       }
+      ],
+      "hint": "Three pairs: 5 by 4, 5 by 3, and 4 by 3.",
+      "not_yet": "Not quite yet. The pairs are 20, 15 and 12. Twice each: 40 + 30 + 24 = 94.",
+      "after": [
+       {
+        "t": "All 6 faces, in 3 pairs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Six faces, in three pairs."
+    }
+   ]
+  }
+ ]
+}

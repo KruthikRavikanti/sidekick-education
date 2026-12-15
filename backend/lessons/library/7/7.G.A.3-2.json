@@ -1,0 +1,395 @@
+{
+ "id": "g7-ga3-2",
+ "tag": "SOLIDS · ROUND SLICES",
+ "title": "Slice down, see the side view",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.A.3-2",
+  "name": "Describe slices of cylinders, cones, spheres",
+  "slip": "Says circle for a cylinder sliced straight down"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Slice it",
+  "problem": "A cylinder is sliced straight down through its center. What shape is the slice? A sphere is sliced anywhere. Shape?",
+  "kid_answer": "",
+  "answer": "A rectangle; a circle",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A slice across a cylinder or a cone is a circle. A slice straight down the middle shows the side view. That's a rectangle for a cylinder and a triangle for a cone. Every slice of a sphere is a circle.",
+ "end": "Slice down, see the side view!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a cylinder.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "slice",
+         "at": "full",
+         "solid": "cylinder"
+        }
+       ]
+      },
+      "It's shaped like a can."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is every slice of a cylinder a circle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always a circle?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Picture cutting a can straight down the middle.",
+      "reply": {
+       "yes": [
+        "Lots of kids picture only the round top.",
+        "A cut straight down the middle makes a rectangle."
+       ],
+       "no": "Right! Let's slice it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Slice the cylinder level with its base: a circle.",
+       "do": [
+        {
+         "op": "cut",
+         "id": "s",
+         "how": "across",
+         "when": 0.2
+        },
+        {
+         "op": "show",
+         "id": "s",
+         "when": 0.45
+        },
+        {
+         "op": "name",
+         "id": "s",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Now slice it straight down through the middle: a rectangle.",
+       "do": [
+        {
+         "op": "cut",
+         "id": "s",
+         "how": "down",
+         "when": 0.2
+        },
+        {
+         "op": "show",
+         "id": "s",
+         "when": 0.45
+        },
+        {
+         "op": "name",
+         "id": "s",
+         "when": 0.7
+        }
+       ]
+      },
+      "Down the middle, the slice shows its side view.",
+      {
+       "t": "A cone sliced down the middle shows a triangle.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "s2",
+         "piece": "slice",
+         "at": "full",
+         "solid": "cone"
+        },
+        {
+         "op": "cut",
+         "id": "s2",
+         "how": "down",
+         "when": 0.3
+        },
+        {
+         "op": "show",
+         "id": "s2",
+         "when": 0.55
+        },
+        {
+         "op": "name",
+         "id": "s2",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "slice",
+       "at": "full",
+       "solid": "sphere"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A sphere is sliced anywhere. What shape is the slice?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The slice",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a circle",
+        "hear": "a circle"
+       },
+       {
+        "id": "no",
+        "t": "an oval",
+        "hear": "an oval"
+       }
+      ],
+      "right": "ok",
+      "hint": "A ball looks round from every side.",
+      "not_yet": "Not quite yet. A ball is round every way you turn it, so every slice is a circle.",
+      "then": [
+       {
+        "op": "cut",
+        "id": "s3",
+        "how": "slant"
+       },
+       {
+        "op": "show",
+        "id": "s3"
+       },
+       {
+        "op": "name",
+        "id": "s3"
+       }
+      ],
+      "after": "A circle, every time!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A slice across a cylinder or a cone is a circle. A slice straight down the middle shows the side view. That's a rectangle for a cylinder and a triangle for a cone. Every slice of a sphere is a circle!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s3"
+      },
+      {
+       "op": "put",
+       "id": "s4",
+       "piece": "slice",
+       "at": "full",
+       "solid": "cylinder"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A cylinder is sliced straight down the middle. What shape is the slice?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sliced down",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a rectangle",
+        "hear": "a rectangle"
+       },
+       {
+        "id": "no",
+        "t": "a circle",
+        "hear": "a circle"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does a can look like from the side?",
+      "not_yet": "Not quite yet. Straight down the middle shows the side view, a rectangle.",
+      "then": [
+       {
+        "op": "cut",
+        "id": "s4",
+        "how": "down"
+       },
+       {
+        "op": "show",
+        "id": "s4"
+       },
+       {
+        "op": "name",
+        "id": "s4"
+       }
+      ],
+      "after": [
+       {
+        "t": "Slice down, see the side view!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Slice down, see the side view."
+    }
+   ]
+  }
+ ]
+}

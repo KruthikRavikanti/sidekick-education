@@ -1,0 +1,365 @@
+{
+ "id": "g7-gb4-1",
+ "tag": "CIRCLES · RADIUS AND AROUND",
+ "title": "Half across, and a bit more than 3 around",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.B.4-1",
+  "name": "Relate radius, diameter, and circumference",
+  "slip": "Uses the diameter as the radius"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Measure the circle",
+  "problem": "A circle has a diameter of 10. What is its radius? About what is its circumference? Radius 7: diameter and circumference?",
+  "kid_answer": "",
+  "answer": "5, about 31.4; 14, about 44",
+  "open": true
+ },
+ "facts": [
+  "10 ÷ 2 = 5",
+  "3.14 × 10 = 31.4",
+  "7 × 2 = 14",
+  "3.14 × 14 = 43.96"
+ ],
+ "trick": "The radius is half the diameter. The distance around is about 3.14 times the diameter.",
+ "end": "Around is 3.14 times across!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "circlemeasure",
+         "at": "full",
+         "d": 10
+        },
+        {
+         "op": "diameter",
+         "id": "m"
+        }
+       ]
+      },
+      "This circle is 10 across."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The circle is 10 across. Is its radius 10?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Radius 10?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The radius goes from the center to the edge.",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up the two.",
+        "The radius only goes halfway across, so it's 5."
+       ],
+       "no": "Right! Let's measure."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The radius goes from the center to the edge. It's half of 10, so 5.",
+       "do": [
+        {
+         "op": "radius",
+         "id": "m",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now roll the edge out flat.",
+       "do": [
+        {
+         "op": "unroll",
+         "id": "m",
+         "when": 0.3
+        }
+       ]
+      },
+      "It's a bit more than 3 diameters long.",
+      {
+       "t": "About 3.14 × 10 = 31.4 around.",
+       "do": [
+        {
+         "op": "write",
+         "id": "m",
+         "what": "around",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "m2",
+       "piece": "circlemeasure",
+       "at": "full",
+       "r": 7
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This radius is 7. What is the diameter?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Diameter",
+      "right": 14,
+      "proof": "7 × 2 = 14",
+      "tiles": [
+       14,
+       7,
+       3.5
+      ],
+      "slip": 3.5,
+      "then": [
+       {
+        "op": "diameter",
+        "id": "m2",
+        "radius": true
+       }
+      ],
+      "hint": "The diameter goes all the way across: two radii.",
+      "not_yet": "Not quite yet. Across is two radii: 7 × 2 = 14.",
+      "after": "14!"
+     }
+    },
+    {
+     "say": [
+      {
+       "t": "Around is about 3.14 × 14. That's 43.96, close to 44.",
+       "do": [
+        {
+         "op": "unroll",
+         "id": "m2",
+         "when": 0.2
+        },
+        {
+         "op": "write",
+         "id": "m2",
+         "what": "around",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The radius is half the diameter. The distance around is about 3.14 times the diameter!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m2"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "circlemeasure",
+       "at": "full",
+       "d": 10
+      },
+      {
+       "op": "diameter",
+       "id": "m3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The diameter is 10. About how far around is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Around",
+      "right": 31.4,
+      "proof": "3.14 × 10 = 31.4",
+      "tiles": [
+       31.4,
+       62.8,
+       15.7
+      ],
+      "slip": 62.8,
+      "then": [
+       {
+        "op": "radius",
+        "id": "m3"
+       },
+       {
+        "op": "unroll",
+        "id": "m3"
+       },
+       {
+        "op": "write",
+        "id": "m3",
+        "what": "around"
+       }
+      ],
+      "hint": "Use the diameter, 10, with 3.14.",
+      "not_yet": "Not quite yet. Around is 3.14 times across: 3.14 × 10 = 31.4.",
+      "after": [
+       {
+        "t": "Around is 3.14 times across!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Around is 3.14 times across."
+    }
+   ]
+  }
+ ]
+}

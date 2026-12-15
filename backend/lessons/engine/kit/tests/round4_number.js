@@ -414,3 +414,54 @@ ok('write: a long line is fine at small size', run('write', { lines: ['The exper
   ok('trianglecheck: 3, 4, 5 sides drawn to length', pts.length >= 3 && Math.abs(len(pts[1]) / len(pts[0]) - 3 / 5) < 0.01 && Math.abs(len(pts[2]) / len(pts[0]) - 4 / 5) < 0.01, pts);
   refuses('trianglecheck: refuses two sides', () => run('trianglecheck', { sides: [3, 4] }));
 }
+
+// anglepair: names in place of sizes
+{
+  const r = run('anglepair', { kind: 'cross', known: 75, names: { missing: '3x' } });
+  ok('anglepair: the missing angle can be named 3x', r.text.includes('3x') && r.text.includes('75°'), r.text);
+  const q = run('anglepair', { kind: 'straight', known: 100, names: { known: '2x', missing: 'x + 30' } });
+  ok('anglepair: both angles named, no sizes shown', q.text.includes('2x') && q.text.includes('x + 30') && !q.text.includes('100°'), q.text);
+  refuses('anglepair: refuses a long name', () => run('anglepair', { kind: 'cross', known: 75, names: { missing: 'a very long name' } }));
+}
+
+// circlemeasure: radius and diameter together
+{
+  const r = run('circlemeasure', { d: 10 }, [{ op: 'diameter', radius: true }, { op: 'unroll' }, { op: 'write', what: 'around' }]);
+  ok('circlemeasure: d = 10 and r = 5 both show', r.text.includes('d = 10') && r.text.includes('r = 5'), r.text);
+  ok('circlemeasure: around is 3.14 × 10 = 31.4', r.text.includes('3.14 × 10 = 31.4'), r.text);
+  const q = run('circlemeasure', { r: 3 }, [{ op: 'diameter' }]);
+  ok('circlemeasure: diameter alone hides the radius', q.text.includes('d = 6') && !q.text.includes('r = 3'), q.text);
+}
+
+// circlewedges: wedges laid out in a row
+{
+  const r = run('circlewedges', { n: 8 }, [{ op: 'arrange' }, { op: 'label' }, { op: 'area' }]);
+  ok('circlewedges: 8 wedges in the row', (r.html.match(/<path d="M/g) || []).length === 8, (r.html.match(/<path d="M/g) || []).length);
+  ok('circlewedges: half the edge and area written', r.text.includes('half the edge = π × r') && r.text.includes('area = π × r × r'), r.text);
+  const v = run('circlewedges', { n: 16, value: 5 }, [{ op: 'area' }]);
+  ok('circlewedges: 3.14 × 5 × 5 = 78.5', v.text.includes('3.14 × 5 × 5 = 78.5') && (v.html.match(/<path d="M/g) || []).length === 16, v.text);
+  refuses('circlewedges: refuses 10 wedges', () => run('circlewedges', { n: 10 }));
+  refuses('circlewedges: more refuses 9', () => run('circlewedges', {}, [{ op: 'more', n: 9 }]));
+}
+
+// compositearea: add the parts, take away a hole
+{
+  const r = run('compositearea', { parts: [{ kind: 'tri', x: 0, y: 0, w: 6, h: 3, hl: '3' }, { kind: 'rect', x: 0, y: 3, w: 6, h: 4, wl: '6', hl: '4' }] }, [{ op: 'apart' }, { op: 'box' }, { op: 'areas' }, { op: 'total' }]);
+  ok('compositearea: house is 9 + 24 = 33', r.text.includes('½ × 6 × 3 = 9') && r.text.includes('6 × 4 = 24') && r.text.includes('9 + 24 = 33'), r.text);
+  const h = run('compositearea', { parts: [{ kind: 'rect', x: 0, y: 0, w: 10, h: 10 }, { kind: 'hole', x: 3, y: 3, w: 4, h: 5 }] }, [{ op: 'areas' }, { op: 'total' }]);
+  ok('compositearea: 100 − 20 = 80', h.text.includes('100 − 20 = 80') && h.text.includes('4 × 5 = 20'), h.text);
+  const o = run('compositearea', { parts: [{ kind: 'tri', x: 0, y: 0, w: 5, h: 3 }] }, [{ op: 'areas' }, { op: 'total' }]);
+  ok('compositearea: half of 15 is 7.5', o.text.includes('= 7.5'), o.text);
+  refuses('compositearea: refuses only a hole', () => run('compositearea', { parts: [{ kind: 'hole', x: 0, y: 0, w: 2, h: 2 }] }));
+  refuses('compositearea: refuses an apex past the base', () => run('compositearea', { parts: [{ kind: 'tri', x: 0, y: 0, w: 4, h: 2, apex: 6 }] }));
+}
+
+// prismbase: base area times length
+{
+  const r = run('prismbase', { base: 'tri', B: 12, len: 10, unit: 'cm' }, [{ op: 'base' }, { op: 'layers' }, { op: 'write', what: 'answer' }]);
+  ok('prismbase: V = 12 × 10 = 120 cubic cm', r.text.includes('V = 12 × 10') && r.text.includes('V = 120 cubic cm') && r.text.includes('12 sq cm'), r.text);
+  ok('prismbase: 9 layer lines on one visible side of a triangle prism', (r.html.match(/<line /g) || []).length === 9, (r.html.match(/<line /g) || []).length);
+  const q = run('prismbase', { base: 'rect', B: 15, len: 4, lname: 'height' }, [{ op: 'side' }, { op: 'write', what: 'answer' }]);
+  ok('prismbase: rect, V = base × height = 60', q.text.includes('V = base × height') && q.text.includes('V = 60 cubic units') && q.text.includes('side face'), q.text);
+  refuses('prismbase: refuses a length of 0', () => run('prismbase', { base: 'tri', B: 5, len: 0 }));
+}
