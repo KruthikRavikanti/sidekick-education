@@ -82,3 +82,4 @@
 - write size big overflows when the filled line passes about 22 characters: keep big sentences short. tenses point now takes time (when is the step timing field).
 - Word indexes (proofread fix i, storypage light, agreement subject/verb) are not checked by anything: count from 0 and read the last frame's sentence before marking done. L.1.2-1 first capitalized came instead of sam.
 - write with no size draws big: a filled sentence over about 22 characters runs off a phone. Use size small for long sentences.
+- Icons on cream cards (bins, sort cards) can wash out (snow, rain, rock, bed). For K to 1 sorts with tricky icons, use short word cards.

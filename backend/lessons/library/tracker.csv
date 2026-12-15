@@ -207,10 +207,10 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 206,L.1.4-3,1,Reading/ELA,Language,Figure out word meanings,"Find root words and their inflected forms (look, looks, looked)",done,1/L.1.4-3.json,pass,pass,2026-12-15 01:08,root word family
 207,L.1.5-1,1,Reading/ELA,Language,Word relationships,Sort words into categories and define them by category,done,1/L.1.5-1.json,pass,pass,2026-12-15 01:08,group by meaning not letter
 208,L.1.5-2,1,Reading/ELA,Language,Word relationships,Define words by category and key attributes (a duck is a bird that swims),done,1/L.1.5-2.json,pass,pass,2026-12-15 01:09,group then what's special
-209,L.1.5-3,1,Reading/ELA,Language,Word relationships,Connect words to real-life use,todo,1/L.1.5-3.json,,,,
-210,L.1.5-4,1,Reading/ELA,Language,Word relationships,"Tell shades of meaning (look, peek, glance, stare)",todo,1/L.1.5-4.json,,,,
-211,L.1.6-1,1,Reading/ELA,Language,Use new words and conjunctions,"Use words learned from reading and conversation, including conjunctions like because",todo,1/L.1.6-1.json,,,,
-212,RF.1.1-1,1,Reading/ELA,Reading: Foundational Skills,Features of a sentence,Know a sentence starts with a capital and ends with punctuation,todo,1/RF.1.1-1.json,,,,
+209,L.1.5-3,1,Reading/ELA,Language,Word relationships,Connect words to real-life use,done,1/L.1.5-3.json,pass,pass,2026-12-15 01:13,cozy and fragile in real life; word card sort
+210,L.1.5-4,1,Reading/ELA,Language,Word relationships,"Tell shades of meaning (look, peek, glance, stare)",done,1/L.1.5-4.json,pass,pass,2026-12-15 01:11,peek look stare shades
+211,L.1.6-1,1,Reading/ELA,Language,Use new words and conjunctions,"Use words learned from reading and conversation, including conjunctions like because",done,1/L.1.6-1.json,pass,pass,2026-12-15 01:11,because gives the reason
+212,RF.1.1-1,1,Reading/ELA,Reading: Foundational Skills,Features of a sentence,Know a sentence starts with a capital and ends with punctuation,done,1/RF.1.1-1.json,pass,pass,2026-12-15 01:12,sentence spans lines: capital to end mark
 213,RF.1.2-1,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,Tell long from short vowels in one-syllable words,todo,1/RF.1.2-1.json,,,,
 214,RF.1.2-2,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,"Blend sounds into words, including consonant blends",todo,1/RF.1.2-2.json,,,,
 215,RF.1.2-3,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,"Isolate and say initial, medial vowel, and final sounds",todo,1/RF.1.2-3.json,,,,

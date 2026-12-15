@@ -1,0 +1,336 @@
+{
+ "id": "l-1-5-3",
+ "tag": "READING · WORDS IN REAL LIFE",
+ "title": "Where have you seen it?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.5-3",
+  "name": "Connect words to real-life use",
+  "slip": "Cannot give an example"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cozy places",
+  "problem": "Name two places at home that are cozy.",
+  "kid_answer": "",
+  "answer": "a bed and a soft chair",
+  "open": true
+ },
+ "facts": [],
+ "trick": "To learn a word, find it in your own life. Where is something cozy?",
+ "end": "A bed and a chair: two cozy places!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word card for cozy.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordcard",
+         "at": "full",
+         "word": "cozy",
+         "beats": "co·zy",
+         "kind": "describing word",
+         "meaning": "warm, soft, and comfy",
+         "sentence": "I read in my cozy bed.",
+         "show": [
+          "beats"
+         ]
+        }
+       ]
+      },
+      "Cozy. Let's find cozy places in a home. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one sounds cozy?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is cozy?",
+      "options": [
+       {
+        "id": "rain",
+        "t": "a cold rain",
+        "hear": "a cold rain"
+       },
+       {
+        "id": "bed",
+        "t": "a warm bed",
+        "hear": "a warm bed"
+       }
+      ],
+      "right": "bed",
+      "hint": "Cozy feels warm and comfy.",
+      "reply": {
+       "rain": [
+        "Lots of kids aren't sure where a new word fits.",
+        "Cozy means warm, soft, and comfy. Cold rain isn't cozy!"
+       ],
+       "bed": "Yes! Let's learn the word."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Cozy means warm, soft, and comfy.",
+       "do": [
+        {
+         "op": "show",
+         "id": "w",
+         "field": "meaning",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Like this: I read in my cozy bed.",
+       "do": [
+        {
+         "op": "show",
+         "id": "w",
+         "field": "sentence",
+         "when": 0.3
+        }
+       ]
+      },
+      "Now think of your home. Where is it cozy? Your bed. A soft chair.",
+      "When you can find a word in your own life, you really know it."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 1,
+         "icon": "egg",
+         "label": "egg"
+        },
+        {
+         "n": 1,
+         "icon": "rock",
+         "label": "rock"
+        }
+       ],
+       "count": false,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Fragile means it breaks easily. Which one is fragile?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is fragile?",
+      "must": true,
+      "options": [
+       {
+        "id": "rock",
+        "t": "a rock",
+        "hear": "a rock"
+       },
+       {
+        "id": "egg",
+        "t": "an egg",
+        "hear": "an egg"
+       }
+      ],
+      "right": "egg",
+      "hint": "Which one breaks if you drop it?",
+      "not_yet": "Not quite yet. A rock is hard to break. Which breaks easily?",
+      "after": "An egg! Eggs are fragile. Be gentle!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To learn a word, find it in your own life. Where is something cozy!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "Cozy",
+        "Not cozy"
+       ],
+       "cards": [
+        "bed",
+        "cold floor",
+        "soft chair",
+        "wet grass"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Sort these. Which are cozy places?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Cozy or not?",
+      "on": "b",
+      "right": {
+       "bed": 0,
+       "cold floor": 1,
+       "soft chair": 0,
+       "wet grass": 1
+      },
+      "hint": "Is it warm and comfy?",
+      "not_yet": "Not quite yet. Ask: is it warm and comfy?",
+      "after": [
+       {
+        "t": "A bed and a chair: two cozy places!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find new words in your own world."
+    }
+   ]
+  }
+ ]
+}

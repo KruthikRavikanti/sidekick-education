@@ -1,0 +1,344 @@
+{
+ "id": "l-1-6-1",
+ "tag": "WRITING · BECAUSE",
+ "title": "Because tells why",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.6-1",
+  "name": "Use words learned from reading and conversation, including conjunctions like because",
+  "slip": "Gives short answers with no connecting words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Because",
+  "problem": "Finish: I wore my coat because ___.",
+  "kid_answer": "",
+  "answer": "it was cold",
+  "open": true
+ },
+ "facts": [],
+ "trick": "After because, tell the reason why.",
+ "end": "I wore my coat because it was cold.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence to finish.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I wore my coat because [a]"
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "I wore my coat because blank. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which finishes it with a reason?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Finish it",
+      "options": [
+       {
+        "id": "hat",
+        "t": "and my hat",
+        "hear": "and my hat"
+       },
+       {
+        "id": "cold",
+        "t": "it was cold",
+        "hear": "it was cold"
+       }
+      ],
+      "right": "cold",
+      "hint": "Why would you wear a coat?",
+      "reply": {
+       "hat": [
+        "Lots of kids add more things instead of a reason.",
+        "Because needs a why. Why wear a coat? It was cold!"
+       ],
+       "cold": "Yes! That's the why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "I wore my coat. That's what I did.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "storypage",
+         "at": "full",
+         "lines": [
+          "I wore my coat",
+          "because it was cold."
+         ],
+         "when": 0.1
+        },
+        {
+         "op": "light",
+         "id": "s",
+         "words": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Because tells why. It was cold.",
+       "do": [
+        {
+         "op": "light",
+         "id": "s",
+         "words": [
+          4,
+          5,
+          6,
+          7
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      "Because joins what happened to why it happened.",
+      "Using because makes your answers bigger and clearer."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "I like recess."
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence uses because to tell why you like recess?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which tells why?",
+      "must": true,
+      "options": [
+       {
+        "id": "short",
+        "t": "I like recess.",
+        "hear": "I like recess."
+       },
+       {
+        "id": "why",
+        "t": "because I can play",
+        "hear": "I like recess because I can play."
+       }
+      ],
+      "right": "why",
+      "hint": "Look for because and a reason.",
+      "not_yet": "Not quite yet. That doesn't tell why. Which one has because?",
+      "after": "I like recess because I can play!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "After because, tell the reason why!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I wore my coat because [a]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "I wore my coat because blank."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "because ___",
+      "tiles": [
+       "it was cold",
+       "the dog ran",
+       "I like pie"
+      ],
+      "right": "it was cold",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Why would you wear a coat?",
+      "not_yet": "Not quite yet. Pick the reason you'd wear a coat.",
+      "after": [
+       {
+        "t": "I wore my coat because it was cold.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Because helps you tell the reason."
+    }
+   ]
+  }
+ ]
+}

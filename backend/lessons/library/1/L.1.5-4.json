@@ -1,0 +1,360 @@
+{
+ "id": "l-1-5-4",
+ "tag": "READING · SHADES OF MEANING",
+ "title": "Peek, look, stare",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.5-4",
+  "name": "Tell shades of meaning (look, peek, glance, stare)",
+  "slip": "Thinks they all mean the same"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Look words",
+  "problem": "Order from least to most: look, stare, peek.",
+  "kid_answer": "",
+  "answer": "peek, look, stare",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Close words aren't the same. Line them up from a little to a lot.",
+ "end": "Peek, look, stare!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three looking words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "shades",
+         "at": "full",
+         "words": [
+          "peek",
+          "look",
+          "stare"
+         ],
+         "open": [],
+         "ends": [
+          "a little",
+          "a lot"
+         ]
+        }
+       ]
+      },
+      "Look, stare, peek. They're close, but not the same. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do look, stare, and peek mean exactly the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "same",
+        "t": "the same",
+        "hear": "exactly the same"
+       },
+       {
+        "id": "diff",
+        "t": "a bit different",
+        "hear": "a bit different"
+       }
+      ],
+      "right": "diff",
+      "hint": "Is a peek long or short?",
+      "reply": {
+       "same": [
+        "They're all about seeing, so lots of kids say they're the same.",
+        "But each one shows a different amount of looking."
+       ],
+       "diff": "Yes! Let's line them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Peek is a tiny, quick look.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "s0",
+         "value": "peek",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Look is in the middle.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "s1",
+         "value": "look",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Stare is looking for a long, long time.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "s2",
+         "value": "stare",
+         "when": 0.4
+        }
+       ]
+      },
+      "Close words, different strength. Pick the one that fits just right."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "shades",
+       "at": "full",
+       "words": [
+        "big",
+        "large",
+        "gigantic"
+       ],
+       "ends": [
+        "big",
+        "really big"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is bigger: large or gigantic?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is bigger?",
+      "must": true,
+      "options": [
+       {
+        "id": "large",
+        "t": "large",
+        "hear": "large"
+       },
+       {
+        "id": "giant",
+        "t": "gigantic",
+        "hear": "gigantic"
+       }
+      ],
+      "right": "giant",
+      "hint": "Look at the end of the line.",
+      "not_yet": "Not quite yet. Large is big. Gigantic is even bigger.",
+      "then": [
+       {
+        "op": "color",
+        "id": "s2",
+        "i": 2,
+        "on": true
+       }
+      ],
+      "after": "Gigantic! It's like giant: super big."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Close words aren't the same. Line them up from a little to a lot!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "shades",
+       "at": "full",
+       "words": [
+        "peek",
+        "look",
+        "stare"
+       ],
+       "open": [],
+       "ends": [
+        "a little",
+        "a lot"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Put look, stare, and peek in order, from least to most."
+     ]
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Least to most",
+      "items": [
+       "look",
+       "stare",
+       "peek"
+      ],
+      "right": [
+       2,
+       0,
+       1
+      ],
+      "into": {
+       "id": "s3"
+      },
+      "hint": "Start with the quickest look.",
+      "not_yet": "Not quite yet. Peek is the smallest look. Stare is the biggest.",
+      "after": [
+       {
+        "t": "Peek, look, stare!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Shades of meaning help you pick the best word."
+    }
+   ]
+  }
+ ]
+}
