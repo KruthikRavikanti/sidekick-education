@@ -1,0 +1,80 @@
+{
+  "id": "rl-k-3-2",
+  "tag": "READING · BIG EVENTS",
+  "title": "Big events change the story",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RL.K.3-2", "name": "Identify major events in a story", "slip": "Picks a small detail as a big event"},
+  "source": {"label": "A problem like yours", "title": "Big event", "problem": "Which is a big event in Pip and the Wind?", "kid_answer": "", "answer": "the wind took her hat", "open": true},
+  "facts": [],
+  "trick": "Take it out of the story. If the story falls apart, it's a big event.",
+  "end": "The wind blew her hat away! Without it, there's no story.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a new Pip story.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "Pip and the Wind", "sentences": ["Pip wore her red hat.", "The wind blew her hat away!", "Pip saw a bird.", "Max found the hat in a bush."]}]},
+        "Pip wore her red hat. The wind blew her hat away! Pip saw a bird. Max found the hat in a bush.",
+        "Which is a big event? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which one is a big event in the story?"},
+      {"turn": {"type": "choose", "ask": "A big event?",
+        "options": [{"id": "bird", "t": "Pip saw a bird", "hear": "Pip saw a bird"}, {"id": "wind", "t": "the wind took her hat", "hear": "the wind blew her hat away"}],
+        "right": "wind",
+        "hint": "Which one makes the story happen?",
+        "reply": {
+          "bird": ["The bird is a fun detail, so lots of kids pick it.", "But does the story change because of the bird? Let's test it."],
+          "wind": "Yes! Let's test why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "Here's a test. Take it out of the story and see what happens.",
+        {"t": "Take out the bird. The story still works. Pip loses her hat, Max finds it.", "do": [{"op": "light", "id": "ev", "i": 2, "style": "sun", "when": 0.3}]},
+        {"t": "Now take out the wind. No wind, no lost hat, no story!", "do": [{"op": "light", "id": "ev", "i": 2, "style": "none", "when": 0.05}, {"op": "light", "id": "ev", "i": 1, "style": "sun", "when": 0.4}]},
+        "So the wind is a big event. The bird is a small detail."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev"}, {"op": "put", "id": "ev2", "piece": "evidence", "at": "full", "big": true, "question": "Sam's Snowman", "sentences": ["Sam built a snowman.", "It had a blue scarf.", "The sun came out.", "The snowman melted."]}]},
+      {"say": "Your turn! Sam built a snowman. It had a blue scarf. The sun came out. The snowman melted. Tap the big events."},
+      {"turn": {"type": "pick", "ask": "Tap the big events",
+        "options": [{"id": "built", "t": "Sam built it"}, {"id": "scarf", "t": "a blue scarf"}, {"id": "melted", "t": "it melted"}],
+        "right": ["built", "melted"],
+        "hint": "Take each one out. Does the story still work?",
+        "not_yet": "Not quite yet. The scarf color is a small detail.",
+        "after": "Built and melted. Those are the big events!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Take it out of the story. If the story falls apart, it's a big event!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev2"}, {"op": "put", "id": "ev3", "piece": "evidence", "at": "full", "big": true, "question": "Pip and the Wind", "sentences": ["Pip wore her red hat.", "The wind blew her hat away!", "Pip saw a bird.", "Max found the hat in a bush."]}]},
+      {"say": ["Now back to the problem.", "Which is a big event?"]},
+      {"turn": {"type": "choose", "ask": "A big event?", "must": true,
+        "options": [{"id": "bird", "t": "Pip saw a bird", "hear": "Pip saw a bird"}, {"id": "wind", "t": "the wind took her hat", "hear": "the wind blew her hat away"}],
+        "right": "wind",
+        "hint": "Without it, would there be a story?",
+        "not_yet": "Not quite yet. Without the bird, the story still works.",
+        "then": [{"op": "light", "id": "ev3", "i": 1, "style": "sun"}],
+        "after": [{"t": "The wind blew her hat away! Without it, there's no story.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Big events move the story along."}
+    ]}
+  ]
+}

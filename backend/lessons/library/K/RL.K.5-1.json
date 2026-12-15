@@ -1,0 +1,79 @@
+{
+  "id": "rl-k-5-1",
+  "tag": "READING · STORY OR POEM",
+  "title": "Short lines that rhyme",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RL.K.5-1", "name": "Recognize storybooks and poems", "slip": "Can't say how a poem looks different from a story"},
+  "source": {"label": "A problem like yours", "title": "Story or poem?", "problem": "Short lines that rhyme. Is it a story or a poem?", "kid_answer": "", "answer": "a poem", "open": true},
+  "facts": [],
+  "trick": "A poem has short lines and often rhymes. A story has sentences about what happens.",
+  "end": "A poem! Short lines that rhyme.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Listen. The sun is hot. The pond is not. I sit and play. All the day.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pm", "piece": "poem", "at": "full", "lines": ["The sun is hot.", "The pond is not.", "I sit and play", "all the day."]}]},
+        "Is it a story or a poem? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think it is?"},
+      {"turn": {"type": "choose", "ask": "Story or poem?",
+        "options": [{"id": "story", "t": "a story", "hear": "a story"}, {"id": "poem", "t": "a poem", "hear": "a poem"}],
+        "right": "poem",
+        "hint": "Look at how short the lines are. Listen to the ends.",
+        "reply": {
+          "story": ["Both use words, so lots of kids can't tell them apart.", "But poems look and sound different. Let's see how."],
+          "poem": "Yes! Let's see how you can tell."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "A poem has short lines, one under the other.",
+        {"t": "Many poems rhyme. Hot, not. Play, day.", "do": [{"op": "highlight", "id": "pm", "line": 0, "match": "hot", "style": "hl", "when": 0.3}, {"op": "highlight", "id": "pm", "line": 1, "match": "not", "style": "hl", "when": 0.4}, {"op": "highlight", "id": "pm", "line": 2, "match": "play", "style": "hl", "when": 0.6}, {"op": "highlight", "id": "pm", "line": 3, "match": "day", "style": "hl", "when": 0.7}]}
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "pm"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "Pip's Hat", "sentences": ["Pip the duck lost her hat at the park.", "Max the dog found it on a bench.", "Pip was so happy!"]}]},
+      {"say": "A story has sentences that tell what happens to characters, from beginning to end."},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"say": "Your turn! Pip's Hat. Is it a story or a poem?"},
+      {"turn": {"type": "choose", "ask": "Story or poem?", "must": true,
+        "options": [{"id": "story", "t": "a story", "hear": "a story"}, {"id": "poem", "t": "a poem", "hear": "a poem"}],
+        "right": "story",
+        "hint": "Does it tell what happens to characters?",
+        "not_yet": "Not quite yet. It has characters and things happen to them.",
+        "after": "A story! Pip and Max, and something happens."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "A poem has short lines and often rhymes. A story has sentences about what happens!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev"}, {"op": "put", "id": "pm2", "piece": "poem", "at": "full", "lines": ["The sun is hot.", "The pond is not.", "I sit and play", "all the day."]}]},
+      {"say": ["Now back to the problem.", "Short lines that rhyme. Is it a story or a poem?"]},
+      {"turn": {"type": "choose", "ask": "Story or poem?", "must": true,
+        "options": [{"id": "story", "t": "a story", "hear": "a story"}, {"id": "poem", "t": "a poem", "hear": "a poem"}],
+        "right": "poem",
+        "hint": "Short lines. Hot, not. Play, day.",
+        "not_yet": "Not quite yet. Listen to the rhymes at the ends of the lines.",
+        "then": [{"op": "rhyme", "id": "pm2", "labels": ["A", "A", "B", "B"]}],
+        "after": [{"t": "A poem! Short lines that rhyme.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Stories and poems both use words, but they look and sound different."}
+    ]}
+  ]
+}

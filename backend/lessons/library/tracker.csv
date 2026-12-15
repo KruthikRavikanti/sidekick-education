@@ -109,9 +109,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 108,RL.K.2-1,K,Reading/ELA,Reading: Literature,Retell familiar stories,Retell a story with key details in order,done,K/RL.K.2-1.json,pass,pass,2026-12-14 23:36,first next then last; storymap sort
 109,RL.K.2-2,K,Reading/ELA,Reading: Literature,Retell familiar stories,"Tell beginning, middle, and end",done,K/RL.K.2-2.json,pass,pass,2026-12-14 23:35,beginning middle end; plant water grow
 110,RL.K.3-1,K,Reading/ELA,Reading: Literature,"Characters, setting, major events",Name the characters and setting,done,K/RL.K.3-1.json,pass,pass,2026-12-14 23:36,"characters who, setting where; bins"
-111,RL.K.3-2,K,Reading/ELA,Reading: Literature,"Characters, setting, major events",Identify major events in a story,todo,K/RL.K.3-2.json,,,,
-112,RL.K.4-1,K,Reading/ELA,Reading: Literature,Ask about unknown words in a story,Ask and answer questions about unknown words in a text,todo,K/RL.K.4-1.json,,,,
-113,RL.K.5-1,K,Reading/ELA,Reading: Literature,Common types of texts,Recognize storybooks and poems,todo,K/RL.K.5-1.json,,,,
+111,RL.K.3-2,K,Reading/ELA,Reading: Literature,"Characters, setting, major events",Identify major events in a story,done,K/RL.K.3-2.json,pass,pass,2026-12-14 23:39,take-it-out test for big events
+112,RL.K.4-1,K,Reading/ELA,Reading: Literature,Ask about unknown words in a story,Ask and answer questions about unknown words in a text,done,K/RL.K.4-1.json,pass,pass,2026-12-14 23:38,"notice new words; famished, drowsy clues"
+113,RL.K.5-1,K,Reading/ELA,Reading: Literature,Common types of texts,Recognize storybooks and poems,done,K/RL.K.5-1.json,pass,pass,2026-12-14 23:38,poem short lines that rhyme vs story
 114,RL.K.6-1,K,Reading/ELA,Reading: Literature,Author and illustrator,Name the author and illustrator and what each does,todo,K/RL.K.6-1.json,,,,
 115,RL.K.7-1,K,Reading/ELA,Reading: Literature,Illustrations and the story,Describe how pictures connect to the story,todo,K/RL.K.7-1.json,,,,
 116,RL.K.9-1,K,Reading/ELA,Reading: Literature,Compare characters' adventures,Compare the adventures and experiences of characters in familiar stories,todo,K/RL.K.9-1.json,,,,

@@ -1,0 +1,81 @@
+{
+  "id": "rl-k-4-1",
+  "tag": "READING · NEW WORDS IN STORIES",
+  "title": "Famished means very hungry",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RL.K.4-1", "name": "Ask and answer questions about unknown words in a text", "slip": "Skips new words without noticing"},
+  "source": {"label": "A problem like yours", "title": "Famished", "problem": "The cat was famished. What does famished mean?", "kid_answer": "", "answer": "very hungry", "open": true},
+  "facts": [],
+  "trick": "Notice the new word. Then let the story's clues tell you what it means.",
+  "end": "Very hungry! The clue was a whole bowl in one bite.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Listen to this little story.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "What is famished?", "sentences": ["The cat had not eaten all day.", "She was famished!", "She ate a whole bowl in one bite."]}]},
+        "The cat had not eaten all day. She was famished! She ate a whole bowl in one bite.",
+        "What does famished mean? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think famished means?"},
+      {"turn": {"type": "choose", "ask": "Famished means...",
+        "options": [{"id": "sleepy", "t": "very sleepy", "hear": "very sleepy"}, {"id": "hungry", "t": "very hungry", "hear": "very hungry"}],
+        "right": "hungry",
+        "hint": "What did the cat do next?",
+        "reply": {
+          "sleepy": ["That's a guess, and guessing is a good start.", "Now let's check the story's clues."],
+          "hungry": "Yes! Let's find the clues that tell us."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "First, notice it. Famished is a new word. Don't skip it!",
+        "Now look for clues.",
+        {"t": "The cat had not eaten all day.", "do": [{"op": "light", "id": "ev", "i": 0, "style": "sun", "when": 0.4}]},
+        {"t": "She ate a whole bowl in one bite.", "do": [{"op": "light", "id": "ev", "i": 2, "style": "sun", "when": 0.4}]},
+        "No food all day, then a whole bowl at once. Famished means very, very hungry."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev"}, {"op": "put", "id": "ev2", "piece": "evidence", "at": "full", "big": true, "question": "What is drowsy?", "sentences": ["The puppy was drowsy.", "Its eyes kept closing.", "Soon it fell asleep."]}]},
+      {"say": "Your turn! The puppy was drowsy. Its eyes kept closing. Soon it fell asleep. What does drowsy mean?"},
+      {"turn": {"type": "choose", "ask": "Drowsy means...", "must": true,
+        "options": [{"id": "sleepy", "t": "sleepy", "hear": "sleepy"}, {"id": "happy", "t": "happy", "hear": "happy"}],
+        "right": "sleepy",
+        "hint": "Its eyes kept closing. What does that tell you?",
+        "not_yet": "Not quite yet. The clues are eyes closing and falling asleep.",
+        "after": "Sleepy! The clues told you."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Notice the new word. Then let the story's clues tell you what it means!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev2"}, {"op": "put", "id": "ev3", "piece": "evidence", "at": "full", "big": true, "question": "What is famished?", "sentences": ["The cat had not eaten all day.", "She was famished!", "She ate a whole bowl in one bite."]}]},
+      {"say": ["Now back to the problem.", "What does famished mean?"]},
+      {"turn": {"type": "choose", "ask": "Famished means...", "must": true,
+        "options": [{"id": "sleepy", "t": "very sleepy", "hear": "very sleepy"}, {"id": "hungry", "t": "very hungry", "hear": "very hungry"}],
+        "right": "hungry",
+        "hint": "She ate a whole bowl in one bite.",
+        "not_yet": "Not quite yet. Look at the clues about eating.",
+        "then": [{"op": "light", "id": "ev3", "i": 2, "style": "sun"}],
+        "after": [{"t": "Very hungry! The clue was a whole bowl in one bite.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Now try famished at dinner tonight."}
+    ]}
+  ]
+}
