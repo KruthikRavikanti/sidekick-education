@@ -1,0 +1,419 @@
+{
+ "id": "4-nbt-b-5-1",
+ "tag": "MATH · MULTIPLYING BIG NUMBERS",
+ "title": "Place by place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.B.5-1",
+  "name": "Multiply up to 4-digit by 1-digit using place value",
+  "slip": "Forgets to add what was carried"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "2,347 times 6",
+  "problem": "2,347 × 6 = ?",
+  "kid_answer": "",
+  "answer": "14,082",
+  "open": true
+ },
+ "facts": [
+  "6 × 7 = 42",
+  "6 × 40 = 240",
+  "6 × 300 = 1,800",
+  "6 × 2,000 = 12,000",
+  "42 + 240 + 1,800 + 12,000 = 14,082",
+  "7 × 8 = 56",
+  "7 × 500 = 3,500",
+  "56 + 3,500 = 3,556",
+  "3,506 + 50 = 3,556"
+ ],
+ "trick": "Multiply each place by itself: ones, tens, hundreds, thousands. Then add the parts. Every part counts.",
+ "end": "14,082!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a product.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "partials",
+         "at": "full",
+         "rows": [
+          "2,347",
+          "× 6"
+         ]
+        }
+       ]
+      },
+      "Let's multiply place by place."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "6 times 7 is 42. Is that the whole answer for the ones place, or do the 4 tens move on?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The 4 tens",
+      "options": [
+       {
+        "id": "on",
+        "t": "move on to the tens",
+        "hear": "move on to the tens"
+       },
+       {
+        "id": "drop",
+        "t": "get dropped",
+        "hear": "get dropped"
+       }
+      ],
+      "right": "on",
+      "hint": "42 is 4 tens and 2 ones.",
+      "reply": {
+       "drop": [
+        "Lots of kids lose the carried tens.",
+        "42 is 4 tens and 2 ones. The 4 tens join the tens place."
+       ],
+       "on": "Yes! Nothing gets lost."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "6 times 7 ones is 42.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "text": "42",
+         "note": "6 × 7",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "6 times 4 tens is 240.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "text": "240",
+         "note": "6 × 40",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "6 times 3 hundreds is 1,800.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "text": "1,800",
+         "note": "6 × 300",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "6 times 2 thousands is 12,000.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "text": "12,000",
+         "note": "6 × 2,000",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Add the parts: 14,082.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "p",
+         "when": 0.2
+        },
+        {
+         "op": "answer",
+         "id": "p",
+         "text": "14,082",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "partials",
+       "at": "full",
+       "rows": [
+        "508",
+        "× 7"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 508 times 7?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Product",
+      "right": 3556,
+      "proof": "56 + 3500 = 3556",
+      "tiles": [
+       3556,
+       3506,
+       356
+      ],
+      "slip": 3506,
+      "then": [
+       {
+        "op": "row",
+        "id": "p2",
+        "text": "56",
+        "note": "7 × 8"
+       },
+       {
+        "op": "row",
+        "id": "p2",
+        "text": "3,500",
+        "note": "7 × 500"
+       },
+       {
+        "op": "rule",
+        "id": "p2"
+       },
+       {
+        "op": "answer",
+        "id": "p2",
+        "text": "3,556"
+       }
+      ],
+      "hint": "7 × 8 is 56. Keep the 5 tens.",
+      "not_yet": "Not quite yet. 3,506 loses the 5 tens from 56. 7 × 8 = 56, and 7 × 500 = 3,500. Add them.",
+      "after": "3,556!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Multiply each place by itself: ones, tens, hundreds, thousands. Then add the parts. Every part counts!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "partials",
+       "at": "full",
+       "rows": [
+        "2,347",
+        "× 6"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 2,347 × 6?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Product",
+      "right": 14082,
+      "proof": "42 + 240 + 1800 + 12000 = 14082",
+      "tiles": [
+       14082,
+       12842,
+       14002
+      ],
+      "slip": 12842,
+      "then": [
+       {
+        "op": "row",
+        "id": "p3",
+        "text": "42",
+        "note": "6 × 7"
+       },
+       {
+        "op": "row",
+        "id": "p3",
+        "text": "240",
+        "note": "6 × 40"
+       },
+       {
+        "op": "row",
+        "id": "p3",
+        "text": "1,800",
+        "note": "6 × 300"
+       },
+       {
+        "op": "row",
+        "id": "p3",
+        "text": "12,000",
+        "note": "6 × 2,000"
+       },
+       {
+        "op": "rule",
+        "id": "p3"
+       },
+       {
+        "op": "answer",
+        "id": "p3",
+        "text": "14,082"
+       }
+      ],
+      "hint": "Multiply each place, then add.",
+      "not_yet": "Not quite yet. 12,842 drops the carried tens. Add every part: 42, 240, 1,800 and 12,000.",
+      "after": [
+       {
+        "t": "14,082!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Every place, then add the parts."
+    }
+   ]
+  }
+ ]
+}

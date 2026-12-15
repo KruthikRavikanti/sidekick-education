@@ -247,3 +247,9 @@
 - A turn's board must not show the answer. For "write it as a numeral", show the words and put the numeral up only after the answer (a put inside then).
 - The you-try uses the page board. Ask about the number on the board, not the your-turn number.
 - Long choice chips (a whole expanded form) do not fit the card. Ask for one digit's value instead.
+
+## Grade 4 operations (4.NBT.B)
+- column handles up to 5 places (ten-thousands). Carries go in as notes above the next place; borrowing across zeros strikes each top digit and notes the new one (6, 9, 9, 10).
+- partials needs 2 to 4 rows in the problem. For partial quotients write ["852", "÷ 6"]. With more than about 5 working rows the print shrinks; in a finish keep only the chunks and the answer.
+- An area model at left and partials at right fit side by side, so each box can light up with its row.
+- Do not write a remainder of 0 on a long division; it reads as R0.

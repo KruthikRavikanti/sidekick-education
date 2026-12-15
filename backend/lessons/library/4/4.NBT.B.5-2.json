@@ -1,0 +1,410 @@
+{
+ "id": "4-nbt-b-5-2",
+ "tag": "MATH · AREA MODEL",
+ "title": "Four boxes",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.B.5-2",
+  "name": "Multiply two 2-digit numbers with an area model",
+  "slip": "Multiplies only tens by tens and ones by ones"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "23 times 45",
+  "problem": "23 × 45 = ?",
+  "kid_answer": "",
+  "answer": "1,035",
+  "open": true
+ },
+ "facts": [
+  "20 × 40 = 800",
+  "20 × 5 = 100",
+  "3 × 40 = 120",
+  "3 × 5 = 15",
+  "800 + 100 + 120 + 15 = 1,035",
+  "800 + 15 = 815",
+  "30 × 20 = 600",
+  "30 × 4 = 120",
+  "6 × 20 = 120",
+  "6 × 4 = 24",
+  "600 + 120 + 120 + 24 = 864",
+  "600 + 24 = 624",
+  "30 + 6 = 36",
+  "20 + 4 = 24"
+ ],
+ "trick": "Split both numbers into tens and ones. Every part meets every other part, so there are 4 boxes. Add all 4.",
+ "end": "1,035!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a product of two 2-digit numbers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "23 × 45 = [a]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's build it in boxes together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "23 is 20 and 3. 45 is 40 and 5. How many parts get multiplied?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Parts to multiply",
+      "options": [
+       {
+        "id": "4",
+        "t": "4 parts",
+        "hear": "4 parts"
+       },
+       {
+        "id": "2",
+        "t": "2 parts",
+        "hear": "2 parts"
+       }
+      ],
+      "right": "4",
+      "hint": "Each part of 23 meets each part of 45.",
+      "reply": {
+       "2": [
+        "Lots of kids do just tens times tens and ones times ones.",
+        "20 meets 40 and 5, and 3 meets 40 and 5. That's 4 parts."
+       ],
+       "4": "Yes! 4 boxes."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "a",
+       "piece": "areamodel",
+       "at": "full",
+       "cols": [
+        40,
+        5
+       ],
+       "rows": [
+        20,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "20 times 40 is 800.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "r0c0",
+         "value": 800,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "20 times 5 is 100.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "r0c1",
+         "value": 100,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "3 times 40 is 120.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "r1c0",
+         "value": 120,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "3 times 5 is 15.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "r1c1",
+         "value": 15,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Add all 4 boxes: 1,035.",
+       "do": [
+        {
+         "op": "total",
+         "id": "a",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "areamodel",
+       "at": "full",
+       "cols": [
+        20,
+        4
+       ],
+       "rows": [
+        30,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Fill the 4 boxes in your head. What is 36 times 24?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "36 × 24",
+      "right": 864,
+      "proof": "600 + 120 + 120 + 24 = 864",
+      "tiles": [
+       864,
+       624,
+       744
+      ],
+      "slip": 624,
+      "then": [
+       {
+        "op": "reveal",
+        "id": "a2"
+       },
+       {
+        "op": "total",
+        "id": "a2"
+       }
+      ],
+      "hint": "30 × 20, 30 × 4, 6 × 20, 6 × 4.",
+      "not_yet": "Not quite yet. 624 has only 2 boxes. Add all 4: 600, 120, 120 and 24.",
+      "after": "864!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Split both numbers into tens and ones. Every part meets every other part, so there are 4 boxes. Add all 4!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "areamodel",
+       "at": "full",
+       "cols": [
+        40,
+        5
+       ],
+       "rows": [
+        20,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 23 × 45?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "23 × 45",
+      "right": 1035,
+      "proof": "800 + 100 + 120 + 15 = 1035",
+      "tiles": [
+       1035,
+       815,
+       935
+      ],
+      "slip": 815,
+      "then": [
+       {
+        "op": "reveal",
+        "id": "a3"
+       },
+       {
+        "op": "total",
+        "id": "a3"
+       }
+      ],
+      "hint": "Fill all 4 boxes, then add.",
+      "not_yet": "Not quite yet. 815 has only 2 boxes. Add all 4: 800, 100, 120 and 15.",
+      "after": [
+       {
+        "t": "1,035!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "4 boxes, then add."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,496 @@
+{
+ "id": "4-nbt-b-5-3",
+ "tag": "MATH · PARTIAL PRODUCTS",
+ "title": "Boxes to rows",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.B.5-3",
+  "name": "Connect partial products to the area model",
+  "slip": "Lists only tens times tens and ones times ones"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "14 times 12",
+  "problem": "Write the four partial products for 14 × 12.",
+  "kid_answer": "",
+  "answer": "100, 20, 40, 8",
+  "open": true
+ },
+ "facts": [
+  "10 × 10 = 100",
+  "10 × 2 = 20",
+  "4 × 10 = 40",
+  "4 × 2 = 8",
+  "100 + 20 + 40 + 8 = 168",
+  "3 × 40 = 120",
+  "100 + 8 = 108",
+  "20 + 3 = 23",
+  "40 + 5 = 45"
+ ],
+ "trick": "Each box of the area model is one partial product. Write one row for each box, then add the rows.",
+ "end": "100, 20, 40 and 8, which make 168!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a product.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "partials",
+         "at": "full",
+         "rows": [
+          "14",
+          "× 12"
+         ]
+        }
+       ]
+      },
+      "Let's find every part together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Each box in an area model holds one what?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Each box holds",
+      "options": [
+       {
+        "id": "pp",
+        "t": "one partial product",
+        "hear": "one partial product"
+       },
+       {
+        "id": "ans",
+        "t": "the whole answer",
+        "hear": "the whole answer"
+       }
+      ],
+      "right": "pp",
+      "hint": "The boxes add up to the answer.",
+      "reply": {
+       "ans": [
+        "Lots of kids think one box is the answer.",
+        "Each box is just a part. All the boxes add up to the answer."
+       ],
+       "pp": "Yes! One part each."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "a",
+       "piece": "areamodel",
+       "at": "left",
+       "cols": [
+        10,
+        2
+       ],
+       "rows": [
+        10,
+        4
+       ]
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "partials",
+       "at": "right",
+       "rows": [
+        "14",
+        "× 12"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "10 times 10 is 100: one box, one row.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "r0c0",
+         "value": 100,
+         "when": 0.3
+        },
+        {
+         "op": "row",
+         "id": "p2",
+         "text": "100",
+         "note": "10 × 10",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "10 times 2 is 20.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "r0c1",
+         "value": 20,
+         "when": 0.3
+        },
+        {
+         "op": "row",
+         "id": "p2",
+         "text": "20",
+         "note": "10 × 2",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "4 times 10 is 40.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "r1c0",
+         "value": 40,
+         "when": 0.3
+        },
+        {
+         "op": "row",
+         "id": "p2",
+         "text": "40",
+         "note": "4 × 10",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "4 times 2 is 8.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "r1c1",
+         "value": 8,
+         "when": 0.3
+        },
+        {
+         "op": "row",
+         "id": "p2",
+         "text": "8",
+         "note": "4 × 2",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "4 boxes, 4 rows. Add them: 168.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "p2",
+         "when": 0.3
+        },
+        {
+         "op": "answer",
+         "id": "p2",
+         "text": "168",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "areamodel",
+       "at": "full",
+       "cols": [
+        40,
+        5
+       ],
+       "rows": [
+        20,
+        3
+       ]
+      },
+      {
+       "op": "fill",
+       "id": "a3",
+       "slot": "r0c0",
+       "value": 800
+      },
+      {
+       "op": "fill",
+       "id": "a3",
+       "slot": "r0c1",
+       "value": 100
+      },
+      {
+       "op": "fill",
+       "id": "a3",
+       "slot": "r1c1",
+       "value": 15
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This area model is for 23 times 45. What goes in the empty box?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Empty box",
+      "right": 120,
+      "proof": "3 × 40 = 120",
+      "tiles": [
+       120,
+       12,
+       1200
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "fill",
+        "id": "a3",
+        "slot": "r1c0",
+        "value": 120
+       }
+      ],
+      "hint": "Which two numbers meet at that box?",
+      "not_yet": "Not quite yet. 12 forgets the tens. The box is 3 times 40, which is 120.",
+      "after": "120!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each box of the area model is one partial product. Write one row for each box, then add the rows!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a3"
+      },
+      {
+       "op": "put",
+       "id": "p4",
+       "piece": "partials",
+       "at": "full",
+       "rows": [
+        "14",
+        "× 12"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the four partial products for 14 × 12?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The partial products",
+      "must": true,
+      "options": [
+       {
+        "id": "four",
+        "t": "100, 20, 40, 8",
+        "hear": "100, 20, 40, 8"
+       },
+       {
+        "id": "two",
+        "t": "100 and 8",
+        "hear": "100 and 8"
+       }
+      ],
+      "right": "four",
+      "hint": "One row for each box.",
+      "not_yet": "Not quite yet. 100 and 8 skip two boxes. 10 × 2 and 4 × 10 count too.",
+      "then": [
+       {
+        "op": "row",
+        "id": "p4",
+        "text": "100",
+        "note": "10 × 10"
+       },
+       {
+        "op": "row",
+        "id": "p4",
+        "text": "20",
+        "note": "10 × 2"
+       },
+       {
+        "op": "row",
+        "id": "p4",
+        "text": "40",
+        "note": "4 × 10"
+       },
+       {
+        "op": "row",
+        "id": "p4",
+        "text": "8",
+        "note": "4 × 2"
+       },
+       {
+        "op": "rule",
+        "id": "p4"
+       },
+       {
+        "op": "answer",
+        "id": "p4",
+        "text": "168"
+       }
+      ],
+      "after": [
+       {
+        "t": "100, 20, 40 and 8, which make 168!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One box, one row."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,420 @@
+{
+ "id": "4-nbt-b-6-1",
+ "tag": "MATH · DIVIDING",
+ "title": "Keep the zero",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.B.6-1",
+  "name": "Divide up to 4-digit by 1-digit using place value",
+  "slip": "Drops the zero in the answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "1,836 shared by 6",
+  "problem": "1,836 ÷ 6 = ?",
+  "kid_answer": "",
+  "answer": "306",
+  "open": true
+ },
+ "facts": [
+  "18 ÷ 6 = 3",
+  "6 × 3 = 18",
+  "18 - 18 = 0",
+  "36 ÷ 6 = 6",
+  "6 × 6 = 36",
+  "306 × 6 = 1,836",
+  "36 × 6 = 216",
+  "16 ÷ 4 = 4",
+  "24 ÷ 4 = 6",
+  "406 × 4 = 1,624",
+  "46 × 4 = 184"
+ ],
+ "trick": "Divide place by place. When a place can't make a group, write 0 there. That 0 keeps every other digit in its place.",
+ "end": "306!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a division.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "longdiv",
+         "at": "full",
+         "dividend": 1836,
+         "divisor": 6
+        }
+       ]
+      },
+      "Let's divide together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If a place can't make even one group, do we write a 0 for it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An empty place",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes, write 0",
+        "hear": "yes, write 0"
+       },
+       {
+        "id": "no",
+        "t": "no, skip it",
+        "hear": "no, skip it"
+       }
+      ],
+      "right": "yes",
+      "hint": "A 0 holds a place.",
+      "reply": {
+       "no": [
+        "Lots of kids skip it.",
+        "Skipping it slides the other digits out of their places. Write the 0."
+       ],
+       "yes": "Yes! The 0 holds the place."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "6 won't go into 1 thousand, so start with 18 hundreds.",
+       "do": []
+      },
+      {
+       "t": "18 divided by 6 is 3. Write 3 in the hundreds.",
+       "do": [
+        {
+         "op": "digit",
+         "id": "d",
+         "pos": 1,
+         "d": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "6 times 3 is 18. Nothing left.",
+       "do": [
+        {
+         "op": "work",
+         "id": "d",
+         "text": "18",
+         "end": 1,
+         "minus": true,
+         "when": 0.3
+        },
+        {
+         "op": "rule",
+         "id": "d",
+         "end": 1,
+         "len": 2,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Next, 3 tens. 6 won't go into 3, so write 0 in the tens.",
+       "do": [
+        {
+         "op": "digit",
+         "id": "d",
+         "pos": 2,
+         "d": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Bring down the 6 with them: 36. 36 divided by 6 is 6.",
+       "do": [
+        {
+         "op": "work",
+         "id": "d",
+         "text": "36",
+         "end": 3,
+         "when": 0.3
+        },
+        {
+         "op": "digit",
+         "id": "d",
+         "pos": 3,
+         "d": 6,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "306. The 0 keeps the 3 in the hundreds.",
+       "do": [
+        {
+         "op": "work",
+         "id": "d",
+         "text": "36",
+         "end": 3,
+         "minus": true,
+         "when": 0.3
+        },
+        {
+         "op": "rule",
+         "id": "d",
+         "end": 3,
+         "len": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "longdiv",
+       "at": "full",
+       "dividend": 1624,
+       "divisor": 4
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 1,624 divided by 4? Watch for an empty place."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Quotient",
+      "right": 406,
+      "proof": "1624 ÷ 4 = 406",
+      "tiles": [
+       406,
+       46,
+       460
+      ],
+      "slip": 46,
+      "then": [
+       {
+        "op": "digit",
+        "id": "d2",
+        "pos": 1,
+        "d": 4
+       },
+       {
+        "op": "digit",
+        "id": "d2",
+        "pos": 2,
+        "d": 0
+       },
+       {
+        "op": "digit",
+        "id": "d2",
+        "pos": 3,
+        "d": 6
+       }
+      ],
+      "hint": "16 hundreds, then 2 tens, then 24.",
+      "not_yet": "Not quite yet. 46 drops the 0. 4 won't go into 2 tens, so write 0 there: 406.",
+      "after": "406!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Divide place by place. When a place can't make a group, write 0 there. That 0 keeps every other digit in its place!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "longdiv",
+       "at": "full",
+       "dividend": 1836,
+       "divisor": 6
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 1,836 ÷ 6?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Quotient",
+      "right": 306,
+      "proof": "1836 ÷ 6 = 306",
+      "tiles": [
+       306,
+       36,
+       360
+      ],
+      "slip": 36,
+      "then": [
+       {
+        "op": "digit",
+        "id": "d3",
+        "pos": 1,
+        "d": 3
+       },
+       {
+        "op": "digit",
+        "id": "d3",
+        "pos": 2,
+        "d": 0
+       },
+       {
+        "op": "digit",
+        "id": "d3",
+        "pos": 3,
+        "d": 6
+       }
+      ],
+      "hint": "Write 0 where a place can't make a group.",
+      "not_yet": "Not quite yet. 36 drops the 0. 6 won't go into 3 tens, so write 0 there.",
+      "after": [
+       {
+        "t": "306!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Empty place? Write 0."
+    }
+   ]
+  }
+ ]
+}

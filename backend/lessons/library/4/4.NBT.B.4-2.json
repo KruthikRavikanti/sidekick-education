@@ -1,0 +1,428 @@
+{
+ "id": "4-nbt-b-4-2",
+ "tag": "MATH · SUBTRACTING ACROSS ZEROS",
+ "title": "Borrow across",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.B.4-2",
+  "name": "Subtract with the standard algorithm, including across zeros",
+  "slip": "Takes the smaller digit from the larger"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Take 2,846 from 7,000",
+  "problem": "7,000 - 2,846 = ?",
+  "kid_answer": "",
+  "answer": "4,154",
+  "open": true
+ },
+ "facts": [
+  "10 - 6 = 4",
+  "9 - 4 = 5",
+  "9 - 8 = 1",
+  "6 - 2 = 4",
+  "7,000 - 2,846 = 4,154",
+  "6,004 - 2,357 = 3,647",
+  "6,000 + 900 + 90 + 10 = 7,000",
+  "7 - 2 = 5",
+  "4 + 10 = 14"
+ ],
+ "trick": "When the top has zeros, borrow from the first place that has something. It becomes 1 less, and each zero becomes 9, with 10 in the ones.",
+ "end": "4,154!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a take away problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "column",
+         "at": "full",
+         "top": 7000,
+         "bottom": 2846,
+         "sign": "−"
+        }
+       ]
+      },
+      "Let's take it away together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In the ones, the top is 0 and the bottom is 6. What do we do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0 take away 6",
+      "options": [
+       {
+        "id": "reg",
+        "t": "borrow first",
+        "hear": "borrow first"
+       },
+       {
+        "id": "flip",
+        "t": "do 6 take away 0",
+        "hear": "do 6 take away 0"
+       }
+      ],
+      "right": "reg",
+      "hint": "You can't take 6 from nothing.",
+      "reply": {
+       "flip": [
+        "Lots of kids flip it and do 6 minus 0.",
+        "The top number is what we have. With 0 ones, we borrow first."
+       ],
+       "reg": "Yes! Let's borrow."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The ones need more, but the tens and hundreds are 0.",
+      {
+       "t": "So borrow from the thousands. 7 becomes 6.",
+       "do": [
+        {
+         "op": "strike",
+         "id": "c",
+         "place": "thousands",
+         "when": 0.3
+        },
+        {
+         "op": "note",
+         "id": "c",
+         "place": "thousands",
+         "text": "6",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Each 0 becomes 9, and the ones get 10.",
+       "do": [
+        {
+         "op": "strike",
+         "id": "c",
+         "place": "hundreds",
+         "when": 0.2
+        },
+        {
+         "op": "note",
+         "id": "c",
+         "place": "hundreds",
+         "text": "9",
+         "when": 0.3
+        },
+        {
+         "op": "strike",
+         "id": "c",
+         "place": "tens",
+         "when": 0.4
+        },
+        {
+         "op": "note",
+         "id": "c",
+         "place": "tens",
+         "text": "9",
+         "when": 0.5
+        },
+        {
+         "op": "strike",
+         "id": "c",
+         "place": "ones",
+         "when": 0.6
+        },
+        {
+         "op": "note",
+         "id": "c",
+         "place": "ones",
+         "text": "10",
+         "when": 0.7
+        }
+       ]
+      },
+      "7,000 is 6 thousands, 9 hundreds, 9 tens and 10 ones.",
+      {
+       "t": "Now take away: 10 minus 6 is 4. 9 minus 4 is 5.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "ones",
+         "digit": 4,
+         "when": 0.4
+        },
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "tens",
+         "digit": 5,
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "9 minus 8 is 1. 6 minus 2 is 4.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "hundreds",
+         "digit": 1,
+         "when": 0.4
+        },
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "thousands",
+         "digit": 4,
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "4,154.",
+       "do": [
+        {
+         "op": "glow",
+         "id": "c",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "column",
+       "at": "full",
+       "top": 6004,
+       "bottom": 2357,
+       "sign": "−"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 6,004 take away 2,357?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Difference",
+      "right": 3647,
+      "proof": "6004 - 2357 = 3647",
+      "tiles": [
+       3647,
+       4353,
+       3747
+      ],
+      "slip": 4353,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c2",
+        "value": 3647
+       },
+       {
+        "op": "glow",
+        "id": "c2"
+       }
+      ],
+      "hint": "Borrow from the 6 across the zeros.",
+      "not_yet": "Not quite yet. That one flips the digits. Borrow from the 6: it becomes 5, the zeros become 9, and the 4 becomes 14.",
+      "after": "3,647!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When the top has zeros, borrow from the first place that has something. It becomes 1 less, and each zero becomes 9, with 10 in the ones!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "column",
+       "at": "full",
+       "top": 7000,
+       "bottom": 2846,
+       "sign": "−"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 7,000 - 2,846?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Difference",
+      "right": 4154,
+      "proof": "7000 - 2846 = 4154",
+      "tiles": [
+       4154,
+       5846,
+       5154
+      ],
+      "slip": 5846,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c3",
+        "value": 4154
+       },
+       {
+        "op": "glow",
+        "id": "c3"
+       }
+      ],
+      "hint": "Borrow from the 7 across the zeros.",
+      "not_yet": "Not quite yet. 5,846 flips the digits. Borrow: 7,000 is 6 thousands, 9 hundreds, 9 tens and 10 ones.",
+      "after": [
+       {
+        "t": "4,154!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Zeros become 9s when you borrow across."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,439 @@
+{
+ "id": "4-nbt-b-6-2",
+ "tag": "MATH · PARTIAL QUOTIENTS",
+ "title": "Big chunks first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.B.6-2",
+  "name": "Use partial quotients or area models",
+  "slip": "Takes away one group at a time"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "852 shared by 6",
+  "problem": "Use partial quotients: 852 ÷ 6.",
+  "kid_answer": "",
+  "answer": "100 + 40 + 2 = 142",
+  "open": true
+ },
+ "facts": [
+  "100 × 6 = 600",
+  "852 - 600 = 252",
+  "40 × 6 = 240",
+  "252 - 240 = 12",
+  "2 × 6 = 12",
+  "12 - 12 = 0",
+  "100 + 40 + 2 = 142",
+  "100 × 7 = 700",
+  "728 - 700 = 28",
+  "4 × 7 = 28",
+  "100 + 4 = 104",
+  "10 × 7 = 70"
+ ],
+ "trick": "Take away big friendly chunks: 100 groups, then 10s, then what's left. Add up the chunks to get the answer.",
+ "end": "100 + 40 + 2 = 142!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a division.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "852 ÷ 6"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's take away big chunks together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What's a friendly first chunk of 6s to take from 852?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First chunk",
+      "options": [
+       {
+        "id": "100",
+        "t": "100 sixes, 600",
+        "hear": "100 sixes, 600"
+       },
+       {
+        "id": "1",
+        "t": "1 six, 6",
+        "hear": "1 six, 6"
+       }
+      ],
+      "right": "100",
+      "hint": "Big chunks are faster.",
+      "reply": {
+       "1": [
+        "Lots of kids take away one 6 at a time.",
+        "That takes over a hundred steps! 100 sixes is 600, and it fits in 852."
+       ],
+       "100": "Yes! Big chunks first."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "partials",
+       "at": "full",
+       "rows": [
+        "852",
+        "÷ 6"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "100 sixes is 600. Take it away: 252 left.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "text": "− 600",
+         "note": "100 sixes",
+         "when": 0.3
+        },
+        {
+         "op": "row",
+         "id": "p",
+         "text": "252",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "40 sixes is 240. Take it away: 12 left.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "text": "− 240",
+         "note": "40 sixes",
+         "when": 0.3
+        },
+        {
+         "op": "row",
+         "id": "p",
+         "text": "12",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "2 sixes is 12. Nothing left.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "text": "− 12",
+         "note": "2 sixes",
+         "when": 0.3
+        },
+        {
+         "op": "rule",
+         "id": "p",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Add the chunks: 100 plus 40 plus 2 is 142.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "p",
+         "text": "100 + 40 + 2 = 142",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "partials",
+       "at": "full",
+       "rows": [
+        "728",
+        "÷ 7"
+       ]
+      },
+      {
+       "op": "row",
+       "id": "p2",
+       "text": "− 700",
+       "note": "100 sevens"
+      },
+      {
+       "op": "row",
+       "id": "p2",
+       "text": "28"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 728 divided by 7. 100 sevens are gone, and 28 is left. How many sevens in all?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "728 ÷ 7",
+      "right": 104,
+      "proof": "100 + 4 = 104",
+      "tiles": [
+       104,
+       14,
+       140
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "row",
+        "id": "p2",
+        "text": "− 28",
+        "note": "4 sevens"
+       },
+       {
+        "op": "rule",
+        "id": "p2"
+       },
+       {
+        "op": "answer",
+        "id": "p2",
+        "text": "100 + 4 = 104"
+       }
+      ],
+      "hint": "How many sevens in 28? Add that to 100.",
+      "not_yet": "Not quite yet. 28 is 4 sevens. Add the chunks: 100 + 4.",
+      "after": "104!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Take away big friendly chunks: 100 groups, then 10s, then what's left. Add up the chunks to get the answer!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "partials",
+       "at": "full",
+       "rows": [
+        "852",
+        "÷ 6"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 852 ÷ 6?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "852 ÷ 6",
+      "right": 142,
+      "proof": "100 + 40 + 2 = 142",
+      "tiles": [
+       142,
+       100,
+       146
+      ],
+      "slip": 146,
+      "then": [
+       {
+        "op": "row",
+        "id": "p3",
+        "text": "− 600",
+        "note": "100 sixes"
+       },
+       {
+        "op": "row",
+        "id": "p3",
+        "text": "− 240",
+        "note": "40 sixes"
+       },
+       {
+        "op": "row",
+        "id": "p3",
+        "text": "− 12",
+        "note": "2 sixes"
+       },
+       {
+        "op": "rule",
+        "id": "p3"
+       },
+       {
+        "op": "answer",
+        "id": "p3",
+        "text": "142"
+       }
+      ],
+      "hint": "Add up the chunks.",
+      "not_yet": "Not quite yet. The chunks were 100, 40 and 2. Add them.",
+      "after": [
+       {
+        "t": "100 + 40 + 2 = 142!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Big chunks, then add them up."
+    }
+   ]
+  }
+ ]
+}

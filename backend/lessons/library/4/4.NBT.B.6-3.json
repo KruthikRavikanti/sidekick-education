@@ -1,0 +1,365 @@
+{
+ "id": "4-nbt-b-6-3",
+ "tag": "MATH · REMAINDERS",
+ "title": "What's left over",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.B.6-3",
+  "name": "Write and explain remainders",
+  "slip": "Leaves a remainder bigger than the divisor"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "59 crayons in boxes of 8",
+  "problem": "59 ÷ 8 = ? with a remainder.",
+  "kid_answer": "",
+  "answer": "7 r 3",
+  "open": true
+ },
+ "facts": [
+  "7 × 8 = 56",
+  "59 - 56 = 3",
+  "3 < 8",
+  "6 × 8 = 48",
+  "59 - 48 = 11",
+  "11 > 8",
+  "31 × 4 = 124",
+  "125 - 124 = 1",
+  "30 × 4 = 120",
+  "125 - 120 = 5",
+  "1 < 4"
+ ],
+ "trick": "Make as many full groups as you can. The remainder is what's left, and it must be smaller than the group size. If not, make another group.",
+ "end": "7 r 3!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some crayons to pack.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "l",
+         "piece": "leftover",
+         "at": "full",
+         "total": 59,
+         "size": 8,
+         "things": "crayons",
+         "groups": "boxes"
+        }
+       ]
+      },
+      "Let's pack them together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a remainder be bigger than the group size?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The remainder",
+      "options": [
+       {
+        "id": "no",
+        "t": "no, it's smaller",
+        "hear": "no, it's smaller"
+       },
+       {
+        "id": "yes",
+        "t": "yes, it can be",
+        "hear": "yes, it can be"
+       }
+      ],
+      "right": "no",
+      "hint": "If 8 are left, they make another box.",
+      "reply": {
+       "yes": [
+        "Lots of kids stop packing too soon.",
+        "If the leftovers can fill another group, they aren't left over yet. Make another group."
+       ],
+       "no": "Yes! Always smaller."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "59 crayons, 8 in each box.",
+      {
+       "t": "Pack them: 7 full boxes.",
+       "do": [
+        {
+         "op": "pack",
+         "id": "l",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      "7 boxes hold 56 crayons. 3 are left over.",
+      "3 is less than 8, so no more boxes can be filled.",
+      {
+       "t": "59 divided by 8 is 7, remainder 3.",
+       "do": [
+        {
+         "op": "write",
+         "id": "l",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "l"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "longdiv",
+       "at": "full",
+       "dividend": 125,
+       "divisor": 4
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 125 divided by 4, with a remainder?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "125 ÷ 4",
+      "must": true,
+      "options": [
+       {
+        "id": "31",
+        "t": "31 r 1",
+        "hear": "31 remainder 1"
+       },
+       {
+        "id": "30",
+        "t": "30 r 5",
+        "hear": "30 remainder 5"
+       }
+      ],
+      "right": "31",
+      "hint": "Is the remainder smaller than 4?",
+      "not_yet": "Not quite yet. A remainder of 5 is bigger than 4, so one more group fits. 31 groups, 1 left.",
+      "then": [
+       {
+        "op": "digit",
+        "id": "d",
+        "pos": 1,
+        "d": 3
+       },
+       {
+        "op": "digit",
+        "id": "d",
+        "pos": 2,
+        "d": 1
+       },
+       {
+        "op": "remainder",
+        "id": "d",
+        "text": "r 1"
+       }
+      ],
+      "after": "31 remainder 1!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Make as many full groups as you can. The remainder is what's left, and it must be smaller than the group size. If not, make another group!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "l3",
+       "piece": "leftover",
+       "at": "full",
+       "total": 59,
+       "size": 8,
+       "things": "crayons",
+       "groups": "boxes"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 59 ÷ 8 with a remainder?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "59 ÷ 8",
+      "must": true,
+      "options": [
+       {
+        "id": "7",
+        "t": "7 r 3",
+        "hear": "7 remainder 3"
+       },
+       {
+        "id": "6",
+        "t": "6 r 11",
+        "hear": "6 remainder 11"
+       }
+      ],
+      "right": "7",
+      "hint": "Pack as many full boxes as you can.",
+      "not_yet": "Not quite yet. 11 left over is more than 8, so another box fits: 7 boxes, 3 left.",
+      "then": [
+       {
+        "op": "pack",
+        "id": "l3",
+        "show": true
+       },
+       {
+        "op": "write",
+        "id": "l3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "7 r 3!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Leftovers must be smaller than a group."
+    }
+   ]
+  }
+ ]
+}

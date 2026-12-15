@@ -1,0 +1,441 @@
+{
+ "id": "4-nbt-b-4-1",
+ "tag": "MATH · ADDING BIG NUMBERS",
+ "title": "Line up the ones",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NBT.B.4-1",
+  "name": "Add multi-digit numbers with the standard algorithm",
+  "slip": "Misaligns place values"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Add 8,406 and 795",
+  "problem": "8,406 + 795 = ?",
+  "kid_answer": "",
+  "answer": "9,201",
+  "open": true
+ },
+ "facts": [
+  "6 + 5 = 11",
+  "0 + 9 + 1 = 10",
+  "4 + 7 + 1 = 12",
+  "8 + 1 = 9",
+  "8,406 + 795 = 9,201",
+  "45,678 + 27,594 = 73,272",
+  "8,406 + 7,950 = 16,356"
+ ],
+ "trick": "Line up the ones under the ones, even when one number is shorter. Add right to left, and carry a 1 when a place makes 10 or more.",
+ "end": "9,201!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sum.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "8,406 + 795"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's add them together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Stacking 795 under 8,406, where does the 5 go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The 5 goes under",
+      "options": [
+       {
+        "id": "6",
+        "t": "the 6",
+        "hear": "the 6"
+       },
+       {
+        "id": "8",
+        "t": "the 8",
+        "hear": "the 8"
+       }
+      ],
+      "right": "6",
+      "hint": "Ones go under ones.",
+      "reply": {
+       "8": [
+        "Lots of kids line up the left sides.",
+        "Ones go under ones. The 5 is a one, so it goes under the 6."
+       ],
+       "6": "Yes! Ones under ones."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "c",
+       "piece": "column",
+       "at": "full",
+       "top": 8406,
+       "bottom": 795,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Ones: 6 plus 5 is 11. Write 1, carry 1 ten.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "c",
+         "place": "ones",
+         "when": 0.2
+        },
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "ones",
+         "digit": 1,
+         "when": 0.6
+        },
+        {
+         "op": "note",
+         "id": "c",
+         "place": "tens",
+         "text": "1",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Tens: 0 plus 9 plus 1 is 10. Write 0, carry 1.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "c",
+         "place": "tens",
+         "when": 0.2
+        },
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "tens",
+         "digit": 0,
+         "when": 0.6
+        },
+        {
+         "op": "note",
+         "id": "c",
+         "place": "hundreds",
+         "text": "1",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Hundreds: 4 plus 7 plus 1 is 12. Write 2, carry 1.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "c",
+         "place": "hundreds",
+         "when": 0.2
+        },
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "hundreds",
+         "digit": 2,
+         "when": 0.6
+        },
+        {
+         "op": "note",
+         "id": "c",
+         "place": "thousands",
+         "text": "1",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Thousands: 8 plus 1 is 9.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "c",
+         "place": "thousands",
+         "when": 0.2
+        },
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "thousands",
+         "digit": 9,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "9,201.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "c",
+         "place": null,
+         "when": 0.1
+        },
+        {
+         "op": "glow",
+         "id": "c",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "column",
+       "at": "full",
+       "top": 45678,
+       "bottom": 27594,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Add 45,678 and 27,594. Carry when a place makes 10 or more."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Sum",
+      "right": 73272,
+      "proof": "45678 + 27594 = 73272",
+      "tiles": [
+       73272,
+       62162,
+       72272
+      ],
+      "slip": 62162,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c2",
+        "value": 73272
+       },
+       {
+        "op": "glow",
+        "id": "c2"
+       }
+      ],
+      "hint": "Start with the ones: 8 plus 4.",
+      "not_yet": "Not quite yet. That one skips the carries. 8 plus 4 is 12: write 2, carry 1, and keep carrying.",
+      "after": "73,272!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Line up the ones under the ones, even when one number is shorter. Add right to left, and carry a 1 when a place makes 10 or more!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "column",
+       "at": "full",
+       "top": 8406,
+       "bottom": 795,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 8,406 + 795?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Sum",
+      "right": 9201,
+      "proof": "8406 + 795 = 9201",
+      "tiles": [
+       9201,
+       16356,
+       8201
+      ],
+      "slip": 16356,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c3",
+        "value": 9201
+       },
+       {
+        "op": "glow",
+        "id": "c3"
+       }
+      ],
+      "hint": "Ones under ones.",
+      "not_yet": "Not quite yet. 16,356 lines up the left sides. Put the 5 under the 6, then add.",
+      "after": [
+       {
+        "t": "9,201!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ones under ones, then carry."
+    }
+   ]
+  }
+ ]
+}
