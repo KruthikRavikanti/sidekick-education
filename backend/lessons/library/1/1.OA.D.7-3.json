@@ -1,0 +1,374 @@
+{
+ "id": "1-oa-d-7-3",
+ "tag": "MATH · BALANCE BOTH SIDES",
+ "title": "The box makes it balance",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.D.7-3",
+  "name": "Read equations written in different formats",
+  "slip": "Puts the answer to one side in the box"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Missing number",
+  "problem": "4 + 5 = [ ] + 3. What goes in the box?",
+  "kid_answer": "",
+  "answer": "6",
+  "open": true
+ },
+ "facts": [
+  "4 + 5 = 9",
+  "6 + 3 = 9",
+  "9 - 3 = 6",
+  "8 - 2 = 6",
+  "6 + 2 = 8"
+ ],
+ "trick": "Make both sides the same amount. The box is whatever makes it balance.",
+ "end": "6! 6 plus 3 is 9, just like 4 plus 5.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a balance with a mystery box.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "balance",
+         "at": "full",
+         "left": [
+          4,
+          5
+         ],
+         "right": [
+          "x",
+          3
+         ],
+         "big": true,
+         "box": "?",
+         "x": 6
+        }
+       ]
+      },
+      "4 plus 5 equals box plus 3. What goes in the box? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think goes in the box?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What's in the box?",
+      "options": [
+       {
+        "id": "nine",
+        "t": "9",
+        "hear": "9"
+       },
+       {
+        "id": "six",
+        "t": "6",
+        "hear": "6"
+       }
+      ],
+      "right": "six",
+      "hint": "The right side needs to make 9 too.",
+      "reply": {
+       "nine": [
+        "4 plus 5 is 9, so lots of kids write 9 in the box.",
+        "But then the right side would be 9 plus 3! Both sides must be the same."
+       ],
+       "six": "Yes! Let's balance it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "This side is 4 plus 5: 9.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "left",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "That side has to make 9 too. Box plus 3 is 9.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "left",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "right",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      "What plus 3 makes 9? 6!",
+      {
+       "t": "6 plus 3 is 9. Level!",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "right",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "reveal",
+         "id": "b",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "balance",
+       "at": "full",
+       "left": [
+        8
+       ],
+       "right": [
+        "x",
+        2
+       ],
+       "big": true,
+       "box": "?",
+       "x": 6
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 8 equals box plus 2. What goes in the box?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "8 = ? + 2",
+      "right": 6,
+      "proof": "8 - 2 = 6",
+      "tiles": [
+       10,
+       6,
+       8
+      ],
+      "slip": 10,
+      "hint": "What plus 2 makes 8?",
+      "not_yet": "Not quite yet. The box plus 2 has to make 8.",
+      "then": [
+       {
+        "op": "reveal",
+        "id": "b2"
+       }
+      ],
+      "after": "6! 6 plus 2 is 8."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Make both sides the same amount. The box is whatever makes it balance!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "balance",
+       "at": "full",
+       "left": [
+        4,
+        5
+       ],
+       "right": [
+        "x",
+        3
+       ],
+       "big": true,
+       "box": "?",
+       "x": 6
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "4 plus 5 equals box plus 3. What goes in the box?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "4 + 5 = ? + 3",
+      "right": 6,
+      "proof": "9 - 3 = 6",
+      "tiles": [
+       9,
+       6,
+       12
+      ],
+      "slip": 9,
+      "then": [
+       {
+        "op": "reveal",
+        "id": "b3"
+       }
+      ],
+      "hint": "The left side is 9. What plus 3 is 9?",
+      "not_yet": "Not quite yet. The box plus 3 has to make 9.",
+      "after": [
+       {
+        "t": "6! 6 plus 3 is 9, just like 4 plus 5.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The box is whatever makes both sides equal."
+    }
+   ]
+  }
+ ]
+}

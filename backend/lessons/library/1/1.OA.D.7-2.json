@@ -1,0 +1,386 @@
+{
+ "id": "1-oa-d-7-2",
+ "tag": "MATH · TRUE OR FALSE",
+ "title": "Check both sides",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.D.7-2",
+  "name": "Judge equations true or false (6 = 6, 5 + 2 = 2 + 5)",
+  "slip": "Thinks 7 = 3 + 4 is backwards"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "True or false",
+  "problem": "True or false: 7 = 3 + 4",
+  "kid_answer": "",
+  "answer": "True",
+  "open": true
+ },
+ "facts": [
+  "3 + 4 = 7",
+  "4 + 1 = 5",
+  "5 + 2 = 7"
+ ],
+ "trick": "Work out each side. Same amount? True. Different? False.",
+ "end": "True! Both sides are 7.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a balance: 7 on one side, 3 and 4 on the other.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "balance",
+         "at": "full",
+         "left": [
+          7
+         ],
+         "right": [
+          3,
+          4
+         ],
+         "big": true,
+         "box": "?"
+        }
+       ]
+      },
+      "True or false: 7 equals 3 plus 4. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think? Is it true?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "7 = 3 + 4?",
+      "options": [
+       {
+        "id": "f",
+        "t": "false, backwards",
+        "hear": "false, it's backwards"
+       },
+       {
+        "id": "t",
+        "t": "true",
+        "hear": "true"
+       }
+      ],
+      "right": "t",
+      "hint": "What does 3 plus 4 make?",
+      "reply": {
+       "f": [
+        "The answer is on the left, so lots of kids say it's backwards.",
+        "But equals just means the same amount. It can go either way."
+       ],
+       "t": "Yes! Let's check each side."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "This side is 7.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "left",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "That side is 3 plus 4, which is 7.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "left",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "right",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "7 and 7. The same amount. True!",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "right",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "beam",
+         "style": "glow",
+         "when": 0.4
+        }
+       ]
+      },
+      "The answer can be on either side of the equal sign."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "balance",
+       "at": "full",
+       "left": [
+        4,
+        1
+       ],
+       "right": [
+        5,
+        2
+       ],
+       "big": true,
+       "box": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! True or false: 4 plus 1 equals 5 plus 2."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4 + 1 = 5 + 2?",
+      "must": true,
+      "options": [
+       {
+        "id": "t",
+        "t": "true",
+        "hear": "true"
+       },
+       {
+        "id": "f",
+        "t": "false",
+        "hear": "false"
+       }
+      ],
+      "right": "f",
+      "hint": "4 plus 1 is 5. 5 plus 2 is 7.",
+      "not_yet": "Not quite yet. Work out each side. Are they the same?",
+      "then": [
+       {
+        "op": "mark",
+        "id": "b2",
+        "part": "beam",
+        "style": "glow"
+       }
+      ],
+      "after": "False! 5 and 7 are not the same. The balance tips."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Work out each side. Same amount? True. Different? False!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "balance",
+       "at": "full",
+       "left": [
+        7
+       ],
+       "right": [
+        3,
+        4
+       ],
+       "big": true,
+       "box": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "True or false: 7 equals 3 plus 4."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "7 = 3 + 4?",
+      "must": true,
+      "options": [
+       {
+        "id": "t",
+        "t": "true",
+        "hear": "true"
+       },
+       {
+        "id": "f",
+        "t": "false",
+        "hear": "false"
+       }
+      ],
+      "right": "t",
+      "then": [
+       {
+        "op": "mark",
+        "id": "b3",
+        "part": "beam",
+        "style": "glow"
+       }
+      ],
+      "hint": "3 plus 4 is 7.",
+      "not_yet": "Not quite yet. Is 3 plus 4 the same as 7?",
+      "after": [
+       {
+        "t": "True! Both sides are 7.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check both sides. If they match, the equation is true."
+    }
+   ]
+  }
+ ]
+}

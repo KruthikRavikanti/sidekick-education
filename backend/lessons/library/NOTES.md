@@ -77,3 +77,4 @@
 - New piece blockspair: two numbers as rods and cubes on one floor with a sign between. Use it instead of two blocks pieces at left and right (those sit at different sizes).
 - Every Finish turn should change the board in then (take, hop, answer, join) so the last frame shows the answer, not the starting picture.
 - Kindergarten recheck after all kit changes (Dec 15): 126 of 126 passed the checker and robot.
+- balance takes big: true (60px weights, 3 a row) and box: '?' for the mystery box label. Use both for K to 2.

@@ -1,0 +1,341 @@
+{
+ "id": "1-oa-d-8-1",
+ "tag": "MATH · MISSING ADDEND",
+ "title": "Count up to find the missing part",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.D.8-1",
+  "name": "Find the unknown in a + ? = c",
+  "slip": "Adds the two numbers given"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Missing number",
+  "problem": "8 + ? = 11",
+  "kid_answer": "",
+  "answer": "3",
+  "open": true
+ },
+ "facts": [
+  "8 + 3 = 11",
+  "11 - 8 = 3",
+  "8 + 11 = 19",
+  "6 + 7 = 13",
+  "13 - 6 = 7",
+  "6 + 1 = 7",
+  "7 + 1 = 8",
+  "8 + 1 = 9",
+  "9 + 1 = 10",
+  "10 + 1 = 11",
+  "11 + 1 = 12",
+  "12 + 1 = 13",
+  "13 + 1 = 14"
+ ],
+ "trick": "Start at the first number. Count up to the total. The hops are the answer.",
+ "end": "3! 8 and 3 make 11.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 8 and a mystery box balancing 11.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "balance",
+         "at": "full",
+         "left": [
+          8,
+          "x"
+         ],
+         "right": [
+          11
+         ],
+         "big": true,
+         "box": "?",
+         "x": 3
+        }
+       ]
+      },
+      "8 plus what equals 11? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think the missing number is?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "8 + ? = 11",
+      "options": [
+       {
+        "id": "add",
+        "t": "19",
+        "hear": "19"
+       },
+       {
+        "id": "right",
+        "t": "3",
+        "hear": "3"
+       }
+      ],
+      "right": "right",
+      "hint": "11 is the total. How far is it from 8 to 11?",
+      "reply": {
+       "add": [
+        "8 and 11 are both there, so lots of kids add them.",
+        "But 11 is the total already! We need what goes with 8 to make 11."
+       ],
+       "right": "Yes! Let's count up to check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Start at 8.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "np",
+         "piece": "numberpath",
+         "at": "full",
+         "to": 12,
+         "on": 8
+        }
+       ]
+      },
+      {
+       "t": "Count up to 11: 9, 10, 11.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "np",
+         "n": 3,
+         "when": 0.3
+        }
+       ]
+      },
+      "That's 3 hops. So 8 plus 3 equals 11."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "np"
+      },
+      {
+       "op": "put",
+       "id": "np2",
+       "piece": "numberpath",
+       "at": "full",
+       "to": 15,
+       "on": 6
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 6 plus what equals 13? Hop from 6 up to 13 and count the hops."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Hop to 13",
+      "on": "np2",
+      "right": 13,
+      "hint": "Count each hop as you go.",
+      "not_yet": "Not quite yet. Stop right on 13.",
+      "after": "7 hops! 6 plus 7 equals 13."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start at the first number. Count up to the total. The hops are the answer!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "np2"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "balance",
+       "at": "full",
+       "left": [
+        8,
+        "x"
+       ],
+       "right": [
+        11
+       ],
+       "big": true,
+       "box": "?",
+       "x": 3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "8 plus what equals 11?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "8 + ? = 11",
+      "right": 3,
+      "proof": "11 - 8 = 3",
+      "tiles": [
+       19,
+       3,
+       11
+      ],
+      "slip": 19,
+      "then": [
+       {
+        "op": "reveal",
+        "id": "b2"
+       }
+      ],
+      "hint": "Count up from 8 to 11.",
+      "not_yet": "Not quite yet. 11 is the total. How many from 8 to 11?",
+      "after": [
+       {
+        "t": "3! 8 and 3 make 11.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The missing part is how far it is from the part to the total."
+    }
+   ]
+  }
+ ]
+}

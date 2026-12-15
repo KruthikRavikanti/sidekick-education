@@ -1,0 +1,381 @@
+{
+ "id": "1-oa-d-7-1",
+ "tag": "MATH · THE EQUAL SIGN",
+ "title": "Equals means the same amount",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.D.7-1",
+  "name": "Know = means 'the same amount as'",
+  "slip": "Thinks = means the answer comes next"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Equal",
+  "problem": "True or false: 7 = 7",
+  "kid_answer": "",
+  "answer": "True",
+  "open": true
+ },
+ "facts": [
+  "5 + 2 = 7",
+  "2 + 5 = 7"
+ ],
+ "trick": "Equals means both sides are the same amount, like a level balance.",
+ "end": "True! Both sides are 7.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a balance: 7 on each side.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "balance",
+         "at": "full",
+         "left": [
+          7
+         ],
+         "right": [
+          7
+         ],
+         "big": true,
+         "box": "?"
+        }
+       ]
+      },
+      "True or false: 7 equals 7. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think? Is 7 equals 7 true?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "7 = 7?",
+      "options": [
+       {
+        "id": "f",
+        "t": "false",
+        "hear": "false, there's no answer"
+       },
+       {
+        "id": "t",
+        "t": "true",
+        "hear": "true"
+       }
+      ],
+      "right": "t",
+      "hint": "Is the balance level?",
+      "reply": {
+       "f": [
+        "There's no plus sign, so lots of kids think it can't be right.",
+        "But equals doesn't mean the answer comes next. It means the same amount."
+       ],
+       "t": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The equal sign means: the same amount as.",
+      {
+       "t": "7 on this side. 7 on that side. The balance is level.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "beam",
+         "style": "glow",
+         "when": 0.5
+        }
+       ]
+      },
+      "So 7 equals 7 is true.",
+      {
+       "t": "Here's another. 5 plus 2 on one side, 2 plus 5 on the other.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "beam",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "putaway",
+         "id": "b",
+         "when": 0.1
+        },
+        {
+         "op": "put",
+         "id": "b2",
+         "piece": "balance",
+         "at": "full",
+         "left": [
+          5,
+          2
+         ],
+         "right": [
+          2,
+          5
+         ],
+         "big": true,
+         "box": "?",
+         "when": 0.2
+        }
+       ]
+      },
+      "Both sides make 7. Level again. True!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "balance",
+       "at": "full",
+       "left": [
+        5,
+        2
+       ],
+       "right": [
+        2,
+        5
+       ],
+       "big": true,
+       "box": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! True or false: 5 plus 2 equals 2 plus 5."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5 + 2 = 2 + 5?",
+      "must": true,
+      "options": [
+       {
+        "id": "t",
+        "t": "true",
+        "hear": "true"
+       },
+       {
+        "id": "f",
+        "t": "false",
+        "hear": "false"
+       }
+      ],
+      "right": "t",
+      "hint": "Does each side make the same amount?",
+      "not_yet": "Not quite yet. Both sides make 7. Is the balance level?",
+      "then": [
+       {
+        "op": "mark",
+        "id": "b3",
+        "part": "beam",
+        "style": "glow"
+       }
+      ],
+      "after": "True! Both sides are 7."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Equals means both sides are the same amount, like a level balance!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b3"
+      },
+      {
+       "op": "put",
+       "id": "b4",
+       "piece": "balance",
+       "at": "full",
+       "left": [
+        7
+       ],
+       "right": [
+        7
+       ],
+       "big": true,
+       "box": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "True or false: 7 equals 7."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "7 = 7?",
+      "must": true,
+      "options": [
+       {
+        "id": "t",
+        "t": "true",
+        "hear": "true"
+       },
+       {
+        "id": "f",
+        "t": "false",
+        "hear": "false"
+       }
+      ],
+      "right": "t",
+      "then": [
+       {
+        "op": "mark",
+        "id": "b4",
+        "part": "beam",
+        "style": "glow"
+       }
+      ],
+      "hint": "Same amount on both sides?",
+      "not_yet": "Not quite yet. 7 and 7 are the same amount.",
+      "after": [
+       {
+        "t": "True! Both sides are 7.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The equal sign says: both sides are the same amount."
+    }
+   ]
+  }
+ ]
+}

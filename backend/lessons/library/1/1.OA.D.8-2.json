@@ -1,0 +1,393 @@
+{
+ "id": "1-oa-d-8-2",
+ "tag": "MATH · MISSING START",
+ "title": "What did we start with?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.D.8-2",
+  "name": "Find the unknown in ? - b = c",
+  "slip": "Subtracts the two numbers given"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Missing start",
+  "problem": "? - 3 = 5",
+  "kid_answer": "",
+  "answer": "8",
+  "open": true
+ },
+ "facts": [
+  "5 + 3 = 8",
+  "8 - 3 = 5",
+  "5 - 3 = 2",
+  "4 + 6 = 10",
+  "10 - 6 = 4",
+  "6 - 4 = 2"
+ ],
+ "trick": "Missing start? Put back what was taken: add.",
+ "end": "8! 8 take away 3 leaves 5.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the story as a bar.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "",
+           "segs": [
+            {
+             "w": 3,
+             "t": "3 taken"
+            },
+            {
+             "w": 5,
+             "t": "5 left"
+            }
+           ],
+           "total": "?"
+          }
+         ]
+        }
+       ]
+      },
+      "Something take away 3 is 5. What was the something? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think we started with?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "? - 3 = 5",
+      "options": [
+       {
+        "id": "two",
+        "t": "2",
+        "hear": "2"
+       },
+       {
+        "id": "eight",
+        "t": "8",
+        "hear": "8"
+       }
+      ],
+      "right": "eight",
+      "hint": "We took 3 away and 5 were left. How many before?",
+      "reply": {
+       "two": [
+        "5 minus 3 is 2, so lots of kids say 2.",
+        "But 2 take away 3 can't leave 5! We need the start, before anything was taken."
+       ],
+       "eight": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "We started with something. We took away 3. 5 were left.",
+      {
+       "t": "So the start was the 3 taken and the 5 left, together.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s0",
+         "style": "glow",
+         "when": 0.3
+        },
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s1",
+         "style": "glow",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Put the 3 back: 5 plus 3 is 8.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s0",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s1",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "total",
+         "id": "t",
+         "bar": 0,
+         "text": "8",
+         "when": 0.5
+        }
+       ]
+      },
+      "Check: 8 take away 3 is 5. Yes!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 6,
+           "t": "6 taken"
+          },
+          {
+           "w": 4,
+           "t": "4 left"
+          }
+         ],
+         "total": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Something take away 6 is 4. What was the something?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "? - 6 = 4",
+      "right": 10,
+      "proof": "4 + 6 = 10",
+      "tiles": [
+       2,
+       10,
+       4
+      ],
+      "slip": 2,
+      "hint": "Put the 6 back with the 4.",
+      "not_yet": "Not quite yet. Add what was taken to what was left.",
+      "then": [
+       {
+        "op": "total",
+        "id": "t2",
+        "bar": 0,
+        "text": "10"
+       }
+      ],
+      "after": "10! 10 take away 6 is 4."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Missing start? Put back what was taken: add!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 3,
+           "t": "3 taken"
+          },
+          {
+           "w": 5,
+           "t": "5 left"
+          }
+         ],
+         "total": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Something take away 3 is 5. What was it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "? - 3 = 5",
+      "right": 8,
+      "proof": "5 + 3 = 8",
+      "tiles": [
+       2,
+       8,
+       15
+      ],
+      "slip": 2,
+      "then": [
+       {
+        "op": "total",
+        "id": "t3",
+        "bar": 0,
+        "text": "8"
+       }
+      ],
+      "hint": "5 left and 3 taken. Put them together.",
+      "not_yet": "Not quite yet. Find the start: add the 3 back to the 5.",
+      "after": [
+       {
+        "t": "8! 8 take away 3 leaves 5.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "To find the start, put back what was taken away."
+    }
+   ]
+  }
+ ]
+}

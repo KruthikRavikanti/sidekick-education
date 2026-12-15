@@ -123,3 +123,5 @@ r = run('unitline', { name: 'desk', len: 10, lay: 'mixed', big: 3 }); ok('unitli
 r = run('unitline', { name: 'book', len: 6, ticks: true }, [{ op: 'count' }]); ok('unitline ticks one more than units', (r.html.match(/<line /g) || []).length - 2 === 7); has('unitline counts', r, '6');
 r = run('unitline', { name: 'book', len: 6, lay: 'spaces' }, [{ op: 'lay', how: 'even' }]); ok('unitline lay even fixes', P.unitline.units(r.s).length === 6);
 refuses('unitline len range', () => run('unitline', { len: 20 }));
+r = run('balance', { left: [4, 5], right: ['x', 3], x: 6, big: true, box: '?' }); ok('balance big box shows ?', />\?</.test(r.html) && /width="60"/.test(r.html));
+r = run('balance', { left: [4, 5], right: ['x', 3], x: 6, big: true, box: '?' }, [{ op: 'reveal' }]); ok('balance big reveal', />6</.test(r.html));
