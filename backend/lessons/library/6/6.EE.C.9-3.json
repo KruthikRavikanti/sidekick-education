@@ -1,0 +1,487 @@
+{
+ "id": "g6-eec9-3",
+ "tag": "VARIABLES · TABLE AND GRAPH",
+ "title": "Same rule, three ways",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.C.9-3",
+  "name": "Connect the equation to a table and graph",
+  "slip": "Doesn't link the three"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "p = 9h",
+  "problem": "For p = 9h, fill in the table for h = 1, 2, 3 and describe the graph. For c = 4b, what is c when b = 6?",
+  "kid_answer": "",
+  "answer": "9, 18, 27; a straight line through (0, 0). 24.",
+  "open": true
+ },
+ "facts": [
+  "0 × 9 = 0",
+  "1 × 9 = 9",
+  "2 × 9 = 18",
+  "3 × 9 = 27",
+  "4 × 6 = 24",
+  "4 + 6 = 10"
+ ],
+ "trick": "An equation, a table and a graph show the same rule. Each row of the table is a point. For a rule like p = 9h, the points make a straight line through (0, 0).",
+ "end": "Each row is a point!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a rule.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "h",
+          "p = 9h"
+         ],
+         "rows": [
+          [
+           0,
+           "[z]"
+          ],
+          [
+           1,
+           "[a]"
+          ],
+          [
+           2,
+           "[b]"
+          ],
+          [
+           3,
+           "[c]"
+          ]
+         ]
+        }
+       ]
+      },
+      "Let's see this rule as a table and a graph."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the graph of p = 9h start at the point 0, 0?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Starts at (0, 0)?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "What is the pay for 0 hours?",
+      "reply": {
+       "no": [
+        "Lots of kids start the graph at the first row.",
+        "0 hours means 0 pay, so the graph starts at 0, 0."
+       ],
+       "yes": "Yes! 0 hours, 0 pay."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Fill the table: 0, then 9, 18, 27.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "z",
+         "value": 0,
+         "when": 0.2
+        },
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "a",
+         "value": 9,
+         "when": 0.4
+        },
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "b",
+         "value": 18,
+         "when": 0.6
+        },
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "c",
+         "value": 27,
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Each row is a point: hours across, pay up.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 4,
+         "ymin": 0,
+         "ymax": 36,
+         "big": true,
+         "ystep": 9,
+         "xlabel": "hours",
+         "ylabel": "pay"
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 0,
+         "y": 0,
+         "when": 0.2
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 1,
+         "y": 9,
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 2,
+         "y": 18,
+         "when": 0.6
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 3,
+         "y": 27,
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "They line up: a straight line through 0, 0.",
+       "do": [
+        {
+         "op": "line",
+         "id": "g",
+         "through": [
+          [
+           0,
+           0
+          ],
+          [
+           3,
+           27
+          ]
+         ],
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "b",
+        "c = 4b"
+       ],
+       "rows": [
+        [
+         1,
+         4
+        ],
+        [
+         2,
+         8
+        ],
+        [
+         6,
+         "[x]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! For c = 4b, what is c when b is 6?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "c = ?",
+      "right": 24,
+      "proof": "4 × 6 = 24",
+      "tiles": [
+       24,
+       10,
+       46
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "fill",
+        "id": "t2",
+        "slot": "x",
+        "value": 24
+       }
+      ],
+      "hint": "c is 4 times b.",
+      "not_yet": "Not quite yet. Don't add. c = 4b means 4 × 6 = 24."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An equation, a table and a graph show the same rule. Each row of the table is a point. For a rule like p = 9h, the points make a straight line through (0, 0)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 4,
+       "ymin": 0,
+       "ymax": 36,
+       "big": true,
+       "ystep": 9,
+       "xlabel": "hours",
+       "ylabel": "pay"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the graph of p = 9h a straight line or a curve?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The graph",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "straight line",
+        "hear": "straight line"
+       },
+       {
+        "id": "no",
+        "t": "curve",
+        "hear": "curve"
+       }
+      ],
+      "right": "ok",
+      "hint": "Plot the rows: 0, 0, then 1, 9, then 2, 18.",
+      "not_yet": "Not quite yet. 0 hours gives 0 pay, and each hour adds the same 9. That's a straight line through 0, 0.",
+      "then": [
+       {
+        "op": "point",
+        "id": "g3",
+        "x": 0,
+        "y": 0
+       },
+       {
+        "op": "point",
+        "id": "g3",
+        "x": 1,
+        "y": 9
+       },
+       {
+        "op": "point",
+        "id": "g3",
+        "x": 2,
+        "y": 18
+       },
+       {
+        "op": "point",
+        "id": "g3",
+        "x": 3,
+        "y": 27
+       },
+       {
+        "op": "line",
+        "id": "g3",
+        "through": [
+         [
+          0,
+          0
+         ],
+         [
+          3,
+          27
+         ]
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Each row is a point!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Each row is a point."
+    }
+   ]
+  }
+ ]
+}

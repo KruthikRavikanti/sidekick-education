@@ -1,0 +1,403 @@
+{
+ "id": "g6-ga3-2",
+ "tag": "COORDINATES · HOW LONG",
+ "title": "Same x or same y",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.G.A.3-2",
+  "name": "Find side lengths with the same x or y coordinate",
+  "slip": "Subtracts across zero"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A flat side",
+  "problem": "How long is the side from (1, 1) to (5, 1)? How long is the side from (−2, 3) to (−2, −4)?",
+  "kid_answer": "",
+  "answer": "4 units; 7 units",
+  "open": true
+ },
+ "facts": [
+  "5 - 1 = 4",
+  "5 + 1 = 6",
+  "3 + 4 = 7",
+  "4 - 3 = 1"
+ ],
+ "trick": "When two points share a number, the side between them is straight. Count the steps, or subtract the other numbers. If it crosses 0, add the two distances from 0.",
+ "end": "Count, or subtract!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two points.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 6,
+         "ymin": 0,
+         "ymax": 3,
+         "big": true
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 1,
+         "y": 1
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 5,
+         "y": 1
+        }
+       ]
+      },
+      "How long is the side between these points? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Both points have y = 1. Does the side go straight across?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Straight across?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Same height means flat.",
+      "reply": {
+       "no": [
+        "Lots of kids miss the shared number.",
+        "Same y means same height, so the side is flat."
+       ],
+       "yes": "Right! Let's measure it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Same y, so the side is flat.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          1,
+          1
+         ],
+         "to": [
+          5,
+          1
+         ],
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Count across from 1 to 5: 4 units.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          1,
+          1
+         ],
+         "to": [
+          5,
+          1
+         ],
+         "label": "4",
+         "color": "sun",
+         "name": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      "Or subtract the x numbers: 5 − 1 = 4."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": -4,
+       "xmax": 4,
+       "ymin": -5,
+       "ymax": 4,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "g2",
+       "x": -2,
+       "y": 3
+      },
+      {
+       "op": "point",
+       "id": "g2",
+       "x": -2,
+       "y": -4
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How long is the side from negative 2, 3 to negative 2, negative 4?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Length",
+      "right": 7,
+      "proof": "3 + 4 = 7",
+      "tiles": [
+       7,
+       1,
+       5
+      ],
+      "slip": 1,
+      "then": [
+       {
+        "op": "segment",
+        "id": "g2",
+        "from": [
+         -2,
+         3
+        ],
+        "to": [
+         -2,
+         -4
+        ],
+        "label": "7",
+        "color": "sun"
+       }
+      ],
+      "hint": "3 up from 0, then 4 down from 0.",
+      "not_yet": "Not quite yet. It crosses 0. 3 above 0 plus 4 below 0: 3 + 4 = 7."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When two points share a number, the side between them is straight. Count the steps, or subtract the other numbers. If it crosses 0, add the two distances from 0!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 3,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": 5,
+       "y": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How long is the side from (1, 1) to (5, 1)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Length",
+      "right": 4,
+      "proof": "5 - 1 = 4",
+      "tiles": [
+       4,
+       6,
+       5
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "segment",
+        "id": "g3",
+        "from": [
+         1,
+         1
+        ],
+        "to": [
+         5,
+         1
+        ],
+        "label": "4",
+        "color": "sun"
+       }
+      ],
+      "hint": "Count across from 1 to 5.",
+      "not_yet": "Not quite yet. Don't add. Count the steps from 1 to 5: 5 - 1 = 4.",
+      "after": [
+       {
+        "t": "Count, or subtract!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count, or subtract."
+    }
+   ]
+  }
+ ]
+}

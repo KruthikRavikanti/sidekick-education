@@ -1,0 +1,338 @@
+{
+ "id": "g6-ga1-1",
+ "tag": "AREA · RIGHT TRIANGLES",
+ "title": "Half of a rectangle",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.G.A.1-1",
+  "name": "Find area of right triangles as half a rectangle",
+  "slip": "Forgets to halve"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Legs 6 and 8",
+  "problem": "A right triangle has legs of 6 cm and 8 cm. What is its area? Right triangle with legs 4 and 6: area?",
+  "kid_answer": "",
+  "answer": "24 square cm; 12 square units",
+  "open": true
+ },
+ "facts": [
+  "8 × 6 = 48",
+  "48 ÷ 2 = 24",
+  "4 × 6 = 24",
+  "24 ÷ 2 = 12",
+  "8 + 6 = 14",
+  "4 + 6 = 10"
+ ],
+ "trick": "Two copies of a right triangle make a rectangle. So the triangle is half: multiply the two legs, then divide by 2.",
+ "end": "Multiply, then half!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a right triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "areacut",
+         "at": "full",
+         "kind": "triangle",
+         "base": 8,
+         "height": 6,
+         "lean": 0
+        }
+       ]
+      },
+      "How much space does this triangle cover? Let's find out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the area 8 × 6, which is 48?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "48?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is the triangle the whole rectangle?",
+      "reply": {
+       "yes": [
+        "Lots of kids forget to halve.",
+        "8 × 6 is the whole rectangle. The triangle is only half of it."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The legs are 8 and 6.",
+       "do": [
+        {
+         "op": "label",
+         "id": "a",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Add a twin and flip it: together they make a rectangle.",
+       "do": [
+        {
+         "op": "move",
+         "id": "a",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The rectangle is 8 × 6 = 48 square cm.",
+       "do": []
+      },
+      "The triangle is half: 48 ÷ 2 = 24 square cm."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "areacut",
+       "at": "full",
+       "kind": "triangle",
+       "base": 4,
+       "height": 6,
+       "lean": 0
+      },
+      {
+       "op": "label",
+       "id": "a2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A right triangle has legs 4 and 6. What is its area?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 12,
+      "proof": "24 ÷ 2 = 12",
+      "tiles": [
+       12,
+       24,
+       10
+      ],
+      "slip": 24,
+      "then": [
+       {
+        "op": "move",
+        "id": "a2"
+       }
+      ],
+      "hint": "Multiply the legs, then halve.",
+      "not_yet": "Not quite yet. 4 × 6 = 24 is the whole rectangle. The triangle is half: 12."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Two copies of a right triangle make a rectangle. So the triangle is half: multiply the two legs, then divide by 2!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "areacut",
+       "at": "full",
+       "kind": "triangle",
+       "base": 8,
+       "height": 6,
+       "lean": 0
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A right triangle has legs 6 and 8. What is its area?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 24,
+      "proof": "48 ÷ 2 = 24",
+      "tiles": [
+       24,
+       48,
+       14
+      ],
+      "slip": 48,
+      "then": [
+       {
+        "op": "label",
+        "id": "a3"
+       },
+       {
+        "op": "move",
+        "id": "a3"
+       }
+      ],
+      "hint": "Multiply 8 × 6, then halve.",
+      "not_yet": "Not quite yet. 8 × 6 = 48 is the rectangle. The triangle is half of it: 24.",
+      "after": [
+       {
+        "t": "Multiply, then half!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Multiply, then half."
+    }
+   ]
+  }
+ ]
+}

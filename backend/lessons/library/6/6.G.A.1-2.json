@@ -1,0 +1,489 @@
+{
+ "id": "g6-ga1-2",
+ "tag": "AREA · ANY TRIANGLE",
+ "title": "Height goes straight up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.G.A.1-2",
+  "name": "Find area of any triangle with base and height",
+  "slip": "Uses a slanted side"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Slanted sides",
+  "problem": "A triangle has a base of 6 and a height of 4, with slanted sides of 5 and 5. What is its area? Base 12, height 7: area?",
+  "kid_answer": "",
+  "answer": "12 square units; 42 square units",
+  "open": true
+ },
+ "facts": [
+  "6 × 4 = 24",
+  "24 ÷ 2 = 12",
+  "6 × 5 = 30",
+  "30 ÷ 2 = 15",
+  "12 × 7 = 84",
+  "84 ÷ 2 = 42"
+ ],
+ "trick": "Use the base and the height. The height goes straight up from the base, at a square corner. The slanted sides don't go in the formula.",
+ "end": "Straight up, not slanted!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 8,
+         "ymin": 0,
+         "ymax": 5,
+         "big": true
+        },
+        {
+         "op": "shape",
+         "id": "g",
+         "points": [
+          [
+           1,
+           0
+          ],
+          [
+           7,
+           0
+          ],
+          [
+           4,
+           4
+          ]
+         ],
+         "name": "t"
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          1,
+          0
+         ],
+         "to": [
+          7,
+          0
+         ],
+         "label": "6"
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          1,
+          0
+         ],
+         "to": [
+          4,
+          4
+         ],
+         "label": "5"
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          7,
+          0
+         ],
+         "to": [
+          4,
+          4
+         ],
+         "label": "5"
+        }
+       ]
+      },
+      "Which numbers do you use for the area? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you use a slanted side, 5, for the height?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Use 5?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does the slanted side go straight up?",
+      "reply": {
+       "yes": [
+        "Lots of kids grab a slanted side.",
+        "The slanted sides lean over. The height goes straight up from the base."
+       ],
+       "no": "Right! Let's find the height."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The height goes straight up from the base to the top: 4.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          4,
+          0
+         ],
+         "to": [
+          4,
+          4
+         ],
+         "label": "4",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Any triangle is half of a parallelogram.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "g"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "areacut",
+         "at": "full",
+         "kind": "triangle",
+         "base": 6,
+         "height": 4,
+         "lean": 3
+        },
+        {
+         "op": "label",
+         "id": "a",
+         "when": 0.3
+        },
+        {
+         "op": "move",
+         "id": "a",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "The parallelogram is 6 × 4 = 24.",
+       "do": []
+      },
+      "So the triangle is half: 24 ÷ 2 = 12 square units."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Base 12, height 7.",
+        "Area?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A triangle has base 12 and height 7. What is its area?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 42,
+      "proof": "84 ÷ 2 = 42",
+      "tiles": [
+       42,
+       84,
+       19
+      ],
+      "slip": 84,
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "12 × 7 ÷ 2 = 42"
+       }
+      ],
+      "hint": "Base times height, then halve.",
+      "not_yet": "Not quite yet. 12 × 7 = 84 is the parallelogram. The triangle is half: 42."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Use the base and the height. The height goes straight up from the base, at a square corner. The slanted sides don't go in the formula!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 8,
+       "ymin": 0,
+       "ymax": 5,
+       "big": true
+      },
+      {
+       "op": "shape",
+       "id": "g3",
+       "points": [
+        [
+         1,
+         0
+        ],
+        [
+         7,
+         0
+        ],
+        [
+         4,
+         4
+        ]
+       ],
+       "name": "t"
+      },
+      {
+       "op": "segment",
+       "id": "g3",
+       "from": [
+        1,
+        0
+       ],
+       "to": [
+        7,
+        0
+       ],
+       "label": "6"
+      },
+      {
+       "op": "segment",
+       "id": "g3",
+       "from": [
+        1,
+        0
+       ],
+       "to": [
+        4,
+        4
+       ],
+       "label": "5"
+      },
+      {
+       "op": "segment",
+       "id": "g3",
+       "from": [
+        7,
+        0
+       ],
+       "to": [
+        4,
+        4
+       ],
+       "label": "5"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the area of this triangle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 12,
+      "proof": "24 ÷ 2 = 12",
+      "tiles": [
+       12,
+       15,
+       24
+      ],
+      "slip": 15,
+      "then": [
+       {
+        "op": "segment",
+        "id": "g3",
+        "from": [
+         4,
+         0
+        ],
+        "to": [
+         4,
+         4
+        ],
+        "label": "4",
+        "color": "sun"
+       }
+      ],
+      "hint": "Use the height, 4, not a slanted side.",
+      "not_yet": "Not quite yet. 5 is a slanted side. Use the height, 4: 6 × 4 = 24, half is 12.",
+      "after": [
+       {
+        "t": "Straight up, not slanted!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Straight up, not slanted."
+    }
+   ]
+  }
+ ]
+}

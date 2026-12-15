@@ -1,0 +1,393 @@
+{
+ "id": "g6-eec9-2",
+ "tag": "VARIABLES · WRITE THE RULE",
+ "title": "The dependent one goes alone",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.C.9-2",
+  "name": "Write an equation relating two variables",
+  "slip": "Writes the rule backward"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "p = 9h",
+  "problem": "You earn 9 dollars per hour. Write an equation for pay p after h hours. Each book costs 4 dollars. Equation for cost c of b books.",
+  "kid_answer": "",
+  "answer": "p = 9h; c = 4b",
+  "open": true
+ },
+ "facts": [
+  "1 × 9 = 9",
+  "2 × 9 = 18",
+  "3 × 9 = 27",
+  "2 + 9 = 11",
+  "2 × 4 = 8"
+ ],
+ "trick": "Put the dependent variable alone on one side. Then write what you do to the independent one to get it: p = 9h.",
+ "end": "Dependent = rule!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a job.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "9 dollars per hour.",
+          "Pay p after h hours?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do pay and hours connect? Let's write it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the pay p = h + 9?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "h + 9?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What is the pay for 2 hours?",
+      "reply": {
+       "yes": [
+        "Lots of kids add instead of multiply.",
+        "2 hours pay 18, not 11. Each hour adds another 9, so multiply."
+       ],
+       "no": "Right! Let's find the rule."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "hours h",
+        "pay p"
+       ],
+       "rows": [
+        [
+         1,
+         9
+        ],
+        [
+         2,
+         18
+        ],
+        [
+         3,
+         27
+        ],
+        [
+         "h",
+         "[a]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Each time, the pay is 9 times the hours.",
+       "do": []
+      },
+      {
+       "t": "So for h hours, the pay is 9h.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "a",
+         "value": "9h",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Pay depends on hours, so pay goes alone: p = 9h.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "p = 9h"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Each book costs 4 dollars.",
+        "Cost c of b books?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which equation fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "c = 4b",
+        "hear": "c equals 4 b"
+       },
+       {
+        "id": "no",
+        "t": "b = 4c",
+        "hear": "b equals 4 c"
+       }
+      ],
+      "right": "ok",
+      "hint": "Cost depends on books. Which one goes alone?",
+      "not_yet": "Not quite yet. b = 4c says books are 4 times the cost. Cost is 4 times the books: c = 4b.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "c = 4b"
+       }
+      ],
+      "after": "c = 4b! Cost is 4 times the books."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Put the dependent variable alone on one side. Then write what you do to the independent one to get it: p = 9h!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "9 dollars per hour.",
+        "Pay p after h hours?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which equation gives pay p after h hours?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "p = 9h",
+        "hear": "p equals 9 h"
+       },
+       {
+        "id": "no",
+        "t": "h = 9p",
+        "hear": "h equals 9 p"
+       }
+      ],
+      "right": "ok",
+      "hint": "Pay depends on hours. Which one goes alone?",
+      "not_yet": "Not quite yet. h = 9p would make the hours huge. Pay is 9 times the hours: p = 9h.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "p = 9h"
+       }
+      ],
+      "after": [
+       {
+        "t": "Dependent = rule!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Dependent = rule."
+    }
+   ]
+  }
+ ]
+}

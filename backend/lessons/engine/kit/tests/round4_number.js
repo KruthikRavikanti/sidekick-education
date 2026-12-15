@@ -312,3 +312,18 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   ok('wordmath keeps order when at is left out', P.wordmath.expr(k.s) === '4n + 7');
   refuses('wordmath refuses a repeated place', () => run('wordmath', { chunks: [{ t: 'a', m: 'a', at: 0 }, { t: 'b', m: 'b', at: 0 }] }, []));
   refuses('wordmath refuses one chunk', () => run('wordmath', { chunks: [{ t: 'a', m: 'a' }] }, [])); }
+
+// cubenet: folding a net like a rolling cube
+{ const cross = [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]], row = [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0]];
+  const a = run('cubenet', { squares: cross }, [{ op: 'fold' }]);
+  ok('cubenet cross folds into a cube', P.cubenet.folds(a.s));
+  ok('cubenet cross gives six different faces', new Set(Object.values(P.cubenet.roll(a.s).face)).size === 6);
+  const b = run('cubenet', { squares: row }, [{ op: 'verdict' }]);
+  ok('cubenet six in a row does not fold', !P.cubenet.folds(b.s) && /won.t fold/.test(b.text));
+  ok('cubenet six in a row repeats bottom and right', JSON.stringify(row.map((q, i) => P.cubenet.roll(b.s).face[i])) === JSON.stringify(['bottom', 'right', 'top', 'left', 'bottom', 'right']), row.map((q, i) => P.cubenet.roll(b.s).face[i]));
+  ok('cubenet 2 by 3 block does not fold', !P.cubenet.folds(run('cubenet', { squares: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]] }, []).s));
+  ok('cubenet stairs net folds', P.cubenet.folds(run('cubenet', { squares: [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [3, 2]] }, []).s));
+  ok('cubenet 1-4-1 with offset folds', P.cubenet.folds(run('cubenet', { squares: [[0, 0], [0, 1], [1, 1], [2, 1], [3, 1], [3, 2]] }, []).s));
+  ok('cubenet fold n names only that many', (run('cubenet', { squares: cross }, [{ op: 'fold', n: 2 }]).html.match(/class="kt s dk"/g) || []).length === 2);
+  refuses('cubenet refuses squares that do not touch', () => run('cubenet', { squares: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 2]] }, []));
+  refuses('cubenet refuses five squares', () => run('cubenet', { squares: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]] }, [])); }

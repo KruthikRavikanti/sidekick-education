@@ -1,0 +1,354 @@
+{
+ "id": "g6-ga4-2",
+ "tag": "NETS · SURFACE AREA",
+ "title": "Add up every face",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.G.A.4-2",
+  "name": "Find surface area from nets",
+  "slip": "Finds volume instead"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A 4 by 3 by 2 box",
+  "problem": "A box is 4 by 3 by 2 units. What is its surface area? A cube has edges of 3 units. Surface area?",
+  "kid_answer": "",
+  "answer": "52 square units; 54 square units",
+  "open": true
+ },
+ "facts": [
+  "4 × 3 = 12",
+  "4 × 2 = 8",
+  "3 × 2 = 6",
+  "12 + 12 + 8 + 8 + 6 + 6 = 52",
+  "4 × 3 × 2 = 24",
+  "3 × 3 = 9",
+  "6 × 9 = 54",
+  "3 × 3 × 3 = 27"
+ ],
+ "trick": "Surface area covers the outside. Unfold the box into its net, find the area of each face, and add all six. Volume is the inside, a different thing.",
+ "end": "Unfold, then add!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a box.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "solid",
+         "at": "full",
+         "l": 4,
+         "w": 3,
+         "h": 2
+        }
+       ]
+      },
+      "How much paper would wrap this box? Let's find out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the surface area 4 × 3 × 2, the volume?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4 × 3 × 2?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does wrapping paper fill the inside, or cover the outside?",
+      "reply": {
+       "yes": [
+        "Lots of kids find the volume by mistake.",
+        "Volume fills the inside. Surface area covers the outside: add up the faces."
+       ],
+       "no": "Right! Let's unfold it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Unfold the box into its net: 6 faces.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "net",
+         "at": "full",
+         "kind": "box",
+         "l": 4,
+         "w": 3,
+         "h": 2
+        }
+       ]
+      },
+      {
+       "t": "Top and bottom: 4 × 3 = 12 each.",
+       "do": [
+        {
+         "op": "areas",
+         "id": "n",
+         "when": 0.5
+        }
+       ]
+      },
+      "Front and back: 4 × 2 = 8 each.",
+      "The two sides: 3 × 2 = 6 each.",
+      {
+       "t": "Add them all: 12 + 12 + 8 + 8 + 6 + 6 = 52.",
+       "do": [
+        {
+         "op": "total",
+         "id": "n",
+         "when": 0.5
+        }
+       ]
+      },
+      "52 square units covers the whole box."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "net",
+       "at": "full",
+       "kind": "cube",
+       "l": 3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A cube has edges of 3 units. What is its surface area?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Surface area",
+      "right": 54,
+      "proof": "6 × 9 = 54",
+      "tiles": [
+       54,
+       27,
+       9
+      ],
+      "slip": 27,
+      "then": [
+       {
+        "op": "areas",
+        "id": "n2"
+       },
+       {
+        "op": "total",
+        "id": "n2"
+       }
+      ],
+      "hint": "6 faces, each 3 × 3.",
+      "not_yet": "Not quite yet. 27 is the volume, 3 × 3 × 3. Surface area is 6 faces of 3 × 3 = 9: 54."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Surface area covers the outside. Unfold the box into its net, find the area of each face, and add all six. Volume is the inside, a different thing!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "net",
+       "at": "full",
+       "kind": "box",
+       "l": 4,
+       "w": 3,
+       "h": 2
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the surface area of a 4 by 3 by 2 box?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Surface area",
+      "right": 52,
+      "proof": "12 + 12 + 8 + 8 + 6 + 6 = 52",
+      "tiles": [
+       52,
+       24,
+       26
+      ],
+      "slip": 24,
+      "then": [
+       {
+        "op": "areas",
+        "id": "n3"
+       },
+       {
+        "op": "total",
+        "id": "n3"
+       }
+      ],
+      "hint": "Find each face, then add all six.",
+      "not_yet": "Not quite yet. 24 is the volume. Add the six faces: 12 + 12 + 8 + 8 + 6 + 6 = 52.",
+      "after": [
+       {
+        "t": "Unfold, then add!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Unfold, then add."
+    }
+   ]
+  }
+ ]
+}

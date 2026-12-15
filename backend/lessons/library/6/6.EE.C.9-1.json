@@ -1,0 +1,384 @@
+{
+ "id": "g6-eec9-1",
+ "tag": "VARIABLES · WHAT DEPENDS",
+ "title": "You pick one, the other follows",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.C.9-1",
+  "name": "Name which quantity depends on the other",
+  "slip": "Reverses the two"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pay and hours",
+  "problem": "You earn 9 dollars per hour. Which depends on the other: pay or hours? Distance = 50 × time. Which is the independent variable?",
+  "kid_answer": "",
+  "answer": "Pay depends on hours. Time.",
+  "open": true
+ },
+ "facts": [
+  "1 × 9 = 9",
+  "2 × 9 = 18",
+  "3 × 9 = 27"
+ ],
+ "trick": "The variable you pick or control is the independent one. The one that changes because of it is the dependent one: it depends on the first.",
+ "end": "What do you pick first?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a job.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "You earn 9 dollars per hour."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Pay and hours are linked. Which one leads? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do the hours you work depend on your pay?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Hours depend on pay?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which one do you choose?",
+      "reply": {
+       "yes": [
+        "Lots of kids flip the two around.",
+        "You choose the hours. The pay changes because of the hours."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "You pick the hours and put them in.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "machine",
+         "at": "full",
+         "rule": "× 9",
+         "rows": []
+        }
+       ]
+      },
+      {
+       "t": "1 hour: 9 dollars.",
+       "do": [
+        {
+         "op": "feed",
+         "id": "m",
+         "input": 1,
+         "out": 9,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "2 hours: 18 dollars. 3 hours: 27.",
+       "do": [
+        {
+         "op": "feed",
+         "id": "m",
+         "input": 2,
+         "out": 18,
+         "when": 0.3
+        },
+        {
+         "op": "feed",
+         "id": "m",
+         "input": 3,
+         "out": 27,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Hours go in: the independent variable. Pay comes out: it depends on hours.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "m"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Hours: you pick (independent)",
+          "Pay: depends on hours"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Distance = 50 × time"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is the independent variable?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Independent",
+      "must": true,
+      "options": [
+       {
+        "id": "time",
+        "t": "time",
+        "hear": "time"
+       },
+       {
+        "id": "dist",
+        "t": "distance",
+        "hear": "distance"
+       }
+      ],
+      "right": "time",
+      "hint": "Which one do you pick first?",
+      "not_yet": "Not quite yet. Distance changes because of time. Time is the one you pick: independent.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "Time goes in. Distance depends on it."
+       }
+      ],
+      "after": "Time! Distance depends on it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The variable you pick or control is the independent one. The one that changes because of it is the dependent one: it depends on the first!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "machine",
+       "at": "full",
+       "rule": "× 9",
+       "rows": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one depends on the other: pay or hours?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "This one depends",
+      "must": true,
+      "options": [
+       {
+        "id": "pay",
+        "t": "pay",
+        "hear": "pay"
+       },
+       {
+        "id": "hrs",
+        "t": "hours",
+        "hear": "hours"
+       }
+      ],
+      "right": "pay",
+      "hint": "Which one do you choose?",
+      "not_yet": "Not quite yet. You choose the hours. More hours means more pay, so pay depends on hours.",
+      "then": [
+       {
+        "op": "feed",
+        "id": "m3",
+        "input": 2,
+        "out": 18
+       }
+      ],
+      "after": [
+       {
+        "t": "What do you pick first?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "What do you pick first?"
+    }
+   ]
+  }
+ ]
+}

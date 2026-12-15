@@ -1,0 +1,365 @@
+{
+ "id": "g6-ga2-2",
+ "tag": "VOLUME · FRACTION SIDES",
+ "title": "Same formula, fraction sides",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.G.A.2-2",
+  "name": "Apply V = l x w x h with fractions",
+  "slip": "Drops the fraction"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A flat box",
+  "problem": "Find the volume of a box 2 1/2 by 4 by 1/2 units. Volume of a box 3/4 by 2 by 6?",
+  "kid_answer": "",
+  "answer": "5 cubic units; 9 cubic units",
+  "open": true
+ },
+ "facts": [
+  "4 × 1/2 = 2",
+  "5/2 × 2 = 5",
+  "5/2 × 4 = 10",
+  "2 × 6 = 12",
+  "3/4 × 12 = 9",
+  "12 ÷ 4 = 3",
+  "3 × 3 = 9"
+ ],
+ "trick": "V = l × w × h works with fractions too. Multiply the pair that makes a whole number first, like 4 × 1/2, then finish.",
+ "end": "Make a whole number first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a box.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "formula",
+         "at": "full",
+         "formula": "V = l × w × h",
+         "values": {
+          "l": "5/2",
+          "w": 4,
+          "h": "1/2"
+         }
+        }
+       ]
+      },
+      "2 and a half is 5 halves. Let's find the volume."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does V = length times width times height still work when a side is a fraction?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Still works?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Does a box with half-unit sides still have a volume?",
+      "reply": {
+       "no": [
+        "Lots of kids think the formula is only for whole numbers.",
+        "It works for any lengths, fractions too."
+       ],
+       "yes": "Yes! Let's use it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Put in the lengths. 2 and a half is 5/2.",
+       "do": [
+        {
+         "op": "sub",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Multiply 4 × 1/2 first: that's 2, a whole number.",
+       "do": [
+        {
+         "op": "work",
+         "id": "f",
+         "text": "V = 5/2 × 2",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then 5/2 × 2 is 5.",
+       "do": [
+        {
+         "op": "work",
+         "id": "f",
+         "text": "V = 5",
+         "when": 0.5
+        }
+       ]
+      },
+      "The volume is 5 cubic units."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "formula",
+       "at": "full",
+       "formula": "V = l × w × h",
+       "values": {
+        "l": "3/4",
+        "w": 2,
+        "h": 6
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the volume of a box 3/4 by 2 by 6."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "V = ?",
+      "right": 9,
+      "proof": "3/4 × 12 = 9",
+      "tiles": [
+       9,
+       12,
+       8
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "sub",
+        "id": "f2"
+       },
+       {
+        "op": "work",
+        "id": "f2",
+        "text": "V = 3/4 × 12"
+       },
+       {
+        "op": "work",
+        "id": "f2",
+        "text": "V = 9"
+       }
+      ],
+      "hint": "2 × 6 first, then take 3/4 of it.",
+      "not_yet": "Not quite yet. Don't skip the 3/4. 2 × 6 = 12, and 3/4 of 12 is 9."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "V = l × w × h works with fractions too. Multiply the pair that makes a whole number first, like 4 × 1/2, then finish!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "formula",
+       "at": "full",
+       "formula": "V = l × w × h",
+       "values": {
+        "l": "5/2",
+        "w": 4,
+        "h": "1/2"
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the volume of a box 2 1/2 by 4 by 1/2?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "V = ?",
+      "right": 5,
+      "proof": "5/2 × 2 = 5",
+      "tiles": [
+       5,
+       10,
+       20
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "sub",
+        "id": "f3"
+       },
+       {
+        "op": "work",
+        "id": "f3",
+        "text": "V = 5/2 × 2"
+       },
+       {
+        "op": "work",
+        "id": "f3",
+        "text": "V = 5"
+       }
+      ],
+      "hint": "4 × 1/2 first.",
+      "not_yet": "Not quite yet. Keep the 1/2. 4 × 1/2 = 2, and 5/2 × 2 = 5.",
+      "after": [
+       {
+        "t": "Make a whole number first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Make a whole number first."
+    }
+   ]
+  }
+ ]
+}

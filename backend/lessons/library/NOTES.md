@@ -462,3 +462,10 @@
 - A numberline `point` is always a filled dot. Don't put one where the speech says "open circle"; the `ray` op with open: true draws the open circle itself.
 - Don't place a dot at one number and label it as another (a dot at 11 called 100). Say the far number in speech and let the arrow carry it.
 - balance `take` on a bigger weight shrinks it (23 becomes 14), which shows subtracting from both sides.
+
+## Grade 6 math 4 and 5: dependent variables, area, volume with fractions, coordinates, nets (6.EE.C.9-1 to 6.G.A.4-2)
+
+- New kit piece `cubenet`: six squares that may fold into a cube. It folds them the way a cube rolls across a net, writes the face each square becomes, and marks a face that comes up twice. Tests cover the cross, six in a row, a 2 by 3 block, the stairs net and a 1-4-1 net.
+- For a graph of y = 9x, a 4 by 4 grid counting y by 9 (ystep 9) puts every point on a corner. Counting by 3 made a tall, thin grid.
+- Coordinate point labels collide with segment labels and the y axis. The grid already shows coordinates, so leave point labels off.
+- areacut sizes are capped (base up to 8, height up to 6), so some numbers differ from the brief's second example.
