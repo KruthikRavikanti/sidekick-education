@@ -1,0 +1,395 @@
+{
+ "id": "l-5-2-3",
+ "tag": "PUNCTUATION · YES, NO, AND NAMES",
+ "title": "Set them off with a comma",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.2-3",
+  "name": "Use commas for yes/no, tag questions, direct address",
+  "slip": "Leaves them out"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Yes, I can come",
+  "problem": "Add commas: \"Yes I can come.\" \"It's cold isn't it?\" \"Sam are you ready?\" \"No thank you.\"",
+  "kid_answer": "",
+  "answer": "Yes, I can come. It's cold, isn't it? Sam, are you ready? No, thank you.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Put a comma after yes or no at the start. Set off a name you're talking to. Put a comma before a little question on the end.",
+ "end": "Set it off with a comma!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence that needs a comma.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "commas",
+         "at": "full",
+         "job": "name",
+         "parts": [
+          "Sam",
+          "are you ready?"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Are you talking about Sam, or to Sam? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "You're talking to Sam. Does Sam need a comma after it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Comma after Sam?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "You're speaking right to Sam.",
+      "reply": {
+       "no": [
+        "Lots of kids leave this comma out.",
+        "When you talk to someone by name, a comma sets the name off from the rest."
+       ],
+       "yes": "Yes! Let's put it in."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sam is the person you're talking to. A comma sets the name off.",
+       "do": [
+        {
+         "op": "place",
+         "id": "m",
+         "when": 0.4
+        },
+        {
+         "op": "rule",
+         "id": "m",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Yes and no at the start get a comma too.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "m"
+        },
+        {
+         "op": "put",
+         "id": "m1",
+         "piece": "commas",
+         "at": "full",
+         "job": "yesno",
+         "parts": [
+          "Yes",
+          "I can come"
+         ],
+         "big": true
+        },
+        {
+         "op": "place",
+         "id": "m1",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "So does a little question at the end.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "m1"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "It's cold, isn't it?"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "No thank you."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Where does the comma go in no thank you?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is right?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "No, thank you.",
+        "hear": "No, thank you."
+       },
+       {
+        "id": "no",
+        "t": "No thank, you.",
+        "hear": "No thank, you."
+       }
+      ],
+      "right": "ok",
+      "hint": "No comes first.",
+      "not_yet": "Not quite yet. No is at the start, so the comma goes right after No.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "m2",
+        "piece": "commas",
+        "at": "full",
+        "job": "yesno",
+        "parts": [
+         "No",
+         "thank you"
+        ],
+        "big": true
+       },
+       {
+        "op": "place",
+        "id": "m2"
+       }
+      ],
+      "after": "No, thank you!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Put a comma after yes or no at the start. Set off a name you're talking to. Put a comma before a little question on the end!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m2"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "commas",
+       "at": "full",
+       "job": "name",
+       "parts": [
+        "Sam",
+        "are you ready?"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which shows the comma right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is right?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Sam, are you ready?",
+        "hear": "Sam, are you ready?"
+       },
+       {
+        "id": "no",
+        "t": "Sam are, you ready?",
+        "hear": "Sam are, you ready?"
+       }
+      ],
+      "right": "ok",
+      "hint": "You're talking to Sam.",
+      "not_yet": "Not quite yet. The comma sets off the name: Sam, are you ready?",
+      "then": [
+       {
+        "op": "place",
+        "id": "m3"
+       },
+       {
+        "op": "rule",
+        "id": "m3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Set it off with a comma!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Set it off with a comma."
+    }
+   ]
+  }
+ ]
+}

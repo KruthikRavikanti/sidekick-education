@@ -1,0 +1,385 @@
+{
+ "id": "l-5-3-1",
+ "tag": "SENTENCES · COMBINE AND GROW",
+ "title": "Tuck the details in",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.3-1",
+  "name": "Expand, combine, and reduce sentences for meaning, interest, style",
+  "slip": "Writes only short simple sentences"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The hungry dog",
+  "problem": "Combine: \"The dog barked. The dog was hungry. It was loud.\" Expand: \"Birds fly.\"",
+  "kid_answer": "",
+  "answer": "The hungry dog barked loudly; adds detail",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Short sentences that repeat the same subject can join. Pull out the new detail from each one and tuck it into the main sentence.",
+ "end": "Tuck the details in!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three short sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The dog barked.",
+          "The dog was hungry.",
+          "It was loud."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Three short sentences about one dog. Let's make one strong one."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can these three sentences become one?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One sentence?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "They're all about the same dog.",
+      "reply": {
+       "no": [
+        "Lots of kids keep every sentence short.",
+        "They're all about the same dog. One sentence can hold all of it."
+       ],
+       "yes": "Yes! Let's tuck the details in."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The main idea: the dog barked.",
+       "do": []
+      },
+      {
+       "t": "The new details: hungry and loud.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "hungry: the hungry dog",
+          "loud: barked loudly"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Tuck them in: the hungry dog barked loudly.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w1"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The hungry dog",
+          "barked loudly."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "One sentence, all the details."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "stretch",
+       "at": "full",
+       "big": true,
+       "who": "Birds",
+       "did": "fly"
+      },
+      {
+       "op": "join",
+       "id": "s"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which grows birds fly with details?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better sentence",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Birds fly south in fall.",
+        "hear": "Birds fly south in fall."
+       },
+       {
+        "id": "no",
+        "t": "Birds fly and fly.",
+        "hear": "Birds fly and fly."
+       }
+      ],
+      "right": "ok",
+      "hint": "Add where or when.",
+      "not_yet": "Not quite yet. Repeating words adds nothing. Add details, like where and when.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "s",
+        "slot": "where",
+        "value": "south"
+       },
+       {
+        "op": "fill",
+        "id": "s",
+        "slot": "time",
+        "value": "in fall"
+       },
+       {
+        "op": "join",
+        "id": "s"
+       }
+      ],
+      "after": "Yes! Where and when make it grow."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Short sentences that repeat the same subject can join. Pull out the new detail from each one and tuck it into the main sentence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. The hungry dog barked loudly.",
+        "B. The dog barked. It was loud."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one combines all three sentences best?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best one",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one holds every detail?",
+      "not_yet": "Not quite yet. B leaves out hungry and stays choppy. A tucks every detail in.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "The hungry dog",
+         "barked loudly."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Tuck the details in!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tuck the details in."
+    }
+   ]
+  }
+ ]
+}

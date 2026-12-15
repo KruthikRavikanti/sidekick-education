@@ -1,0 +1,413 @@
+{
+ "id": "l-5-2-5",
+ "tag": "SPELLING · TRICKY WORDS",
+ "title": "A trick for each tricky part",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.2-5",
+  "name": "Spell grade-appropriate words correctly",
+  "slip": "Spells by sound"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Necessary and separate",
+  "problem": "Spell: necessary, separate, definitely, receive. Spell: environment, government.",
+  "kid_answer": "",
+  "answer": "All correct",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Some words aren't spelled the way they sound. Find the tricky part and give it a memory trick, like there's a rat in separate.",
+ "end": "Find the tricky part!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two spellings.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "separate",
+          "seperate"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "One of these is spelled right. Let's check."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which spelling is right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spelled right",
+      "options": [
+       {
+        "id": "ok",
+        "t": "separate",
+        "hear": "separate"
+       },
+       {
+        "id": "no",
+        "t": "seperate",
+        "hear": "seperate"
+       }
+      ],
+      "right": "ok",
+      "hint": "There's a rat in it.",
+      "reply": {
+       "no": [
+        "Lots of kids spell it the way it sounds.",
+        "It sounds like sep-er-ate, but it's spelled with an a: sep-a-rate. There's a rat in it."
+       ],
+       "ok": "Yes! Let's learn the tricks."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Separate has a rat in the middle: sep, a, rat, e.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "sep A RAT e"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Necessary has 1 collar and 2 sleeves: one c, two s.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w1"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "ne C e SS ary",
+          "1 c, 2 s"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Definitely has finite in it.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w2"
+        },
+        {
+         "op": "put",
+         "id": "w3",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "de FINITE ly"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Receive: e comes before i after c.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w3"
+        },
+        {
+         "op": "put",
+         "id": "w4",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "rec EI ve",
+          "e before i after c"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w4"
+      },
+      {
+       "op": "put",
+       "id": "w5",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "environment",
+        "enviroment"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which spelling is right? Look for the word iron hiding inside."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spelled right",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "environment",
+        "hear": "environment"
+       },
+       {
+        "id": "no",
+        "t": "enviroment",
+        "hear": "enviroment"
+       }
+      ],
+      "right": "ok",
+      "hint": "Iron hides in the middle.",
+      "not_yet": "Not quite yet. People often skip the n you can't hear. Iron is inside: env-iron-ment.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w5"
+       },
+       {
+        "op": "put",
+        "id": "w5b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "envIRONment"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "Environment! Iron is inside."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some words aren't spelled the way they sound. Find the tricky part and give it a memory trick, like there's a rat in separate!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w5b"
+      },
+      {
+       "op": "put",
+       "id": "w6",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "necessary",
+        "neccesary"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which spelling is right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spelled right",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "necessary",
+        "hear": "necessary"
+       },
+       {
+        "id": "no",
+        "t": "neccesary",
+        "hear": "neccesary"
+       }
+      ],
+      "right": "ok",
+      "hint": "1 collar, 2 sleeves.",
+      "not_yet": "Not quite yet. Necessary has one c and two s.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w6"
+       },
+       {
+        "op": "put",
+        "id": "w6b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "ne C e SS ary",
+         "1 c, 2 s"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Find the tricky part!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the tricky part."
+    }
+   ]
+  }
+ ]
+}

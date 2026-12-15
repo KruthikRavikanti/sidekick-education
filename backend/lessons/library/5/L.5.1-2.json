@@ -1,0 +1,362 @@
+{
+ "id": "l-5-1-2",
+ "tag": "GRAMMAR · FINISHED BEFORE",
+ "title": "Had, has, will have",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.1-2",
+  "name": "Form and use perfect tenses (I had walked)",
+  "slip": "Uses simple past for everything"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Five miles by noon",
+  "problem": "Finish: \"By noon, I ___ (walk) five miles.\" \"She ___ (live) here since 2020.\"",
+  "kid_answer": "",
+  "answer": "had walked; has lived",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Finished before a time in the past? Use had. Started before and still true now? Use has or have. Finished before a time later? Use will have.",
+ "end": "Had, has, will have!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence to finish.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "By noon, I [a]",
+          "five miles."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which verb fits? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The walking was all done before noon. Which shows that?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Done before noon",
+      "options": [
+       {
+        "id": "had",
+        "t": "had walked",
+        "hear": "had walked"
+       },
+       {
+        "id": "plain",
+        "t": "walked",
+        "hear": "walked"
+       }
+      ],
+      "right": "had",
+      "hint": "Which one says finished before?",
+      "reply": {
+       "plain": [
+        "Lots of kids use the plain past for everything.",
+        "Walked just says it happened. Had walked says it was finished before noon."
+       ],
+       "had": "Yes! Let's see the family."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "v",
+       "piece": "verbforms",
+       "at": "full",
+       "base": "walk",
+       "subject": "I",
+       "rest": "five miles",
+       "rows": [
+        "simple",
+        "finished"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Here's walk in every time.",
+      {
+       "t": "Finished before a time in the past: had walked.",
+       "do": [
+        {
+         "op": "light",
+         "id": "v",
+         "row": "finished",
+         "col": "past",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Started before and still true now: have walked.",
+       "do": [
+        {
+         "op": "light",
+         "id": "v",
+         "row": "finished",
+         "col": "present",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Finished before a time later: will have walked.",
+       "do": [
+        {
+         "op": "light",
+         "id": "v",
+         "row": "finished",
+         "col": "future",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "By noon is a past time. So: had walked.",
+       "do": [
+        {
+         "op": "light",
+         "id": "v",
+         "row": "finished",
+         "col": "past",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "v"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "She [a] here",
+        "since 2020."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! She blank here since 2020, and she still does. Which fits?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "She ___ here since 2020",
+      "tiles": [
+       "has lived",
+       "lived"
+      ],
+      "right": "has lived",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "She still lives there now.",
+      "not_yet": "Not quite yet. Lived sounds over. She started in 2020 and still lives there: has lived.",
+      "after": "Has lived!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Finished before a time in the past? Use had. Started before and still true now? Use has or have. Finished before a time later? Use will have!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "By noon, I [a]",
+        "five miles."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "By noon, I blank five miles. Which fits?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "By noon, I ___ five miles",
+      "tiles": [
+       "had walked",
+       "walked"
+      ],
+      "right": "had walked",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "Finished before noon.",
+      "not_yet": "Not quite yet. Walked just says it happened. It was done before noon: had walked.",
+      "after": [
+       {
+        "t": "Had, has, will have!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Had, has, will have."
+    }
+   ]
+  }
+ ]
+}

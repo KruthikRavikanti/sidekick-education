@@ -1,0 +1,440 @@
+{
+ "id": "l-5-1-1",
+ "tag": "GRAMMAR · WORDS WITH JOBS",
+ "title": "Joins, tells where, shows feeling",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.1-1",
+  "name": "Explain conjunctions, prepositions, and interjections",
+  "slip": "Cannot name their functions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Wow! We ran",
+  "problem": "In \"Wow! We ran under the bridge and over the hill,\" name an interjection, a preposition, and a conjunction. What does a conjunction do?",
+  "kid_answer": "",
+  "answer": "Wow; under (or over); and; joins words or sentences",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Ask what the word does. Joins parts? Conjunction. Tells where or when? Preposition. Shows a sudden feeling? Interjection.",
+ "end": "Ask what it does!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Wow! We ran under the bridge",
+          "and over the hill."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Each word has a job. Let's find three of them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does the word and do in this sentence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "And",
+      "options": [
+       {
+        "id": "join",
+        "t": "joins two parts",
+        "hear": "joins two parts"
+       },
+       {
+        "id": "feel",
+        "t": "shows a feeling",
+        "hear": "shows a feeling"
+       }
+      ],
+      "right": "join",
+      "hint": "Look at what comes before and after it.",
+      "reply": {
+       "feel": [
+        "Lots of kids know the words but not their jobs.",
+        "And joins two parts: under the bridge, and over the hill."
+       ],
+       "join": "Yes! It joins. Let's find the others."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Wow shows a sudden feeling. It's an interjection.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "j",
+         "piece": "wordjobs",
+         "at": "full",
+         "text": "Wow! We ran under the bridge and over the hill.",
+         "jobs": [
+          "interjection",
+          "pronoun",
+          "verb",
+          "preposition",
+          "article",
+          "noun",
+          "conjunction",
+          "preposition",
+          "article",
+          "noun"
+         ]
+        },
+        {
+         "op": "show",
+         "id": "j",
+         "job": "interjection",
+         "when": 0.4
+        },
+        {
+         "op": "tip",
+         "id": "j",
+         "job": "interjection",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Under and over tell where. They're prepositions.",
+       "do": [
+        {
+         "op": "hide",
+         "id": "j",
+         "when": 0.2
+        },
+        {
+         "op": "show",
+         "id": "j",
+         "job": "preposition",
+         "when": 0.4
+        },
+        {
+         "op": "tip",
+         "id": "j",
+         "job": "preposition",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "And joins the two parts. It's a conjunction.",
+       "do": [
+        {
+         "op": "hide",
+         "id": "j",
+         "when": 0.2
+        },
+        {
+         "op": "show",
+         "id": "j",
+         "job": "conjunction",
+         "when": 0.4
+        },
+        {
+         "op": "tip",
+         "id": "j",
+         "job": "conjunction",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "j"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "What does a",
+        "conjunction do?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does a conjunction do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A conjunction",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "joins words or sentences",
+        "hear": "joins words or sentences"
+       },
+       {
+        "id": "no",
+        "t": "tells where",
+        "hear": "tells where"
+       }
+      ],
+      "right": "ok",
+      "hint": "And, but and or are conjunctions.",
+      "not_yet": "Not quite yet. Telling where is a preposition's job. A conjunction joins words or sentences.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "j2",
+        "piece": "wordjobs",
+        "at": "full",
+        "text": "We ran under the bridge and over the hill.",
+        "jobs": [
+         "pronoun",
+         "verb",
+         "preposition",
+         "article",
+         "noun",
+         "conjunction",
+         "preposition",
+         "article",
+         "noun"
+        ]
+       },
+       {
+        "op": "show",
+        "id": "j2",
+        "job": "conjunction"
+       },
+       {
+        "op": "tip",
+        "id": "j2",
+        "job": "conjunction"
+       }
+      ],
+      "after": "Yes! It joins."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask what the word does. Joins parts? Conjunction. Tells where or when? Preposition. Shows a sudden feeling? Interjection!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "j2"
+      },
+      {
+       "op": "put",
+       "id": "j3",
+       "piece": "wordjobs",
+       "at": "full",
+       "text": "Wow! We ran under the bridge and over the hill.",
+       "jobs": [
+        "interjection",
+        "pronoun",
+        "verb",
+        "preposition",
+        "article",
+        "noun",
+        "conjunction",
+        "preposition",
+        "article",
+        "noun"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "In this sentence, what is the word under?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Under is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a preposition",
+        "hear": "a preposition"
+       },
+       {
+        "id": "no",
+        "t": "a conjunction",
+        "hear": "a conjunction"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it join, or tell where?",
+      "not_yet": "Not quite yet. Under tells where we ran, so it's a preposition.",
+      "then": [
+       {
+        "op": "show",
+        "id": "j3",
+        "job": "preposition"
+       },
+       {
+        "op": "tip",
+        "id": "j3",
+        "job": "preposition"
+       }
+      ],
+      "after": [
+       {
+        "t": "Ask what it does!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask what it does."
+    }
+   ]
+  }
+ ]
+}

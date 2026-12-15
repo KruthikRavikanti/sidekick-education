@@ -1,0 +1,356 @@
+{
+ "id": "l-5-1-3",
+ "tag": "GRAMMAR · WHICH CAME FIRST?",
+ "title": "Had marks the earlier one",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.1-3",
+  "name": "Use verb tense to show times, sequences, states",
+  "slip": "Confusing time order"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Homework, then outside",
+  "problem": "Show order: \"After I ___ (finish) my homework, I ___ (go) outside.\" Which happened first in \"I had eaten before she arrived\"?",
+  "kid_answer": "",
+  "answer": "had finished (or finished); went; eating",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When two things happened in the past, had goes with the one that happened first. The plain past goes with the one that came after.",
+ "end": "Had comes first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence about two times.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I had eaten",
+          "before she arrived."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two things happened. Which came first? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In I had eaten before she arrived, which happened first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First",
+      "options": [
+       {
+        "id": "eat",
+        "t": "eating",
+        "hear": "eating"
+       },
+       {
+        "id": "arrive",
+        "t": "arriving",
+        "hear": "arriving"
+       }
+      ],
+      "right": "eat",
+      "hint": "Look for had.",
+      "reply": {
+       "arrive": [
+        "Lots of kids mix up the order.",
+        "Had eaten marks the earlier action. The eating was done, then she arrived."
+       ],
+       "eat": "Yes! Had marks the first one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Had eaten happened first.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "1. I had eaten.",
+          "2. She arrived."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Arrived came after, so it's the plain past.",
+      {
+       "t": "Same here: first homework, then outside.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w1"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "1. I had finished my homework.",
+          "2. I went outside."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Had goes with the earlier action."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "After I had finished my homework,",
+        "I [a] outside."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The homework was first. What did I do next?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "I ___ outside",
+      "tiles": [
+       "went",
+       "had gone"
+      ],
+      "right": "went",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "Going outside came second.",
+      "not_yet": "Not quite yet. Had gone would mean it came first. Going outside came after, so: went.",
+      "after": "Went! It came second."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When two things happened in the past, had goes with the one that happened first. The plain past goes with the one that came after!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w3"
+      },
+      {
+       "op": "put",
+       "id": "w4",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I had eaten",
+        "before she arrived."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "In I had eaten before she arrived, which happened first?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First?",
+      "must": true,
+      "options": [
+       {
+        "id": "eat",
+        "t": "eating",
+        "hear": "eating"
+       },
+       {
+        "id": "arrive",
+        "t": "her arriving",
+        "hear": "her arriving"
+       }
+      ],
+      "right": "eat",
+      "hint": "Had marks the earlier action.",
+      "not_yet": "Not quite yet. Had eaten is the earlier action, so eating happened first.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w4"
+       },
+       {
+        "op": "put",
+        "id": "w4b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "1. I had eaten.",
+         "2. She arrived."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Had comes first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Had comes first."
+    }
+   ]
+  }
+ ]
+}

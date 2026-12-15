@@ -1,0 +1,337 @@
+{
+ "id": "l-5-1-4",
+ "tag": "GRAMMAR · STAY IN ONE TIME",
+ "title": "Keep the verbs together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.1-4",
+  "name": "Recognize and fix inappropriate shifts in verb tense",
+  "slip": "Shifts tense mid-story"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "She walked in",
+  "problem": "Fix the shift: \"She walked in and sits down.\" Is \"We ran and jump\" consistent?",
+  "kid_answer": "",
+  "answer": "She walked in and sat down; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Once a story is in the past, keep its verbs in the past. Check each verb: does it match the first one?",
+ "end": "Match the first verb!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence to check.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "swapword",
+         "at": "full",
+         "text": "She walked in and sits down.",
+         "spot": 4,
+         "options": [
+          "sat",
+          "will sit"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Does this sentence stay in one time? Let's check."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Walked is past. Is sits past too?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sits is",
+      "options": [
+       {
+        "id": "now",
+        "t": "now",
+        "hear": "now"
+       },
+       {
+        "id": "past",
+        "t": "past",
+        "hear": "past"
+       }
+      ],
+      "right": "now",
+      "hint": "Today she sits. Yesterday she...",
+      "reply": {
+       "past": [
+        "Lots of kids shift tense in the middle.",
+        "Sits is now. Walked is past. They don't match."
+       ],
+       "now": "Right! It shifts. Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Walked is past, so the story is in the past.",
+       "do": []
+      },
+      {
+       "t": "Sits jumps to now. Swap it for the past: sat.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      "She walked in and sat down. Both verbs are past now."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We ran and jump."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Do the verbs in we ran and jump stay in one time?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stays in one time?",
+      "must": true,
+      "options": [
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "no",
+      "hint": "Ran is past. What about jump?",
+      "not_yet": "Not quite yet. Ran is past, but jump is now. Make it jumped.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "s2",
+        "piece": "swapword",
+        "at": "full",
+        "text": "We ran and jump.",
+        "spot": 3,
+        "options": [
+         "jumped",
+         "will jump"
+        ],
+        "big": true
+       },
+       {
+        "op": "pick",
+        "id": "s2",
+        "i": 1
+       }
+      ],
+      "after": "No! Ran and jumped match."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Once a story is in the past, keep its verbs in the past. Check each verb: does it match the first one!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "She walked in and [a] down."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "She walked in and blank down. Which fits?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "She walked in and ___ down",
+      "tiles": [
+       "sat",
+       "sits"
+      ],
+      "right": "sat",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "Walked is past.",
+      "not_yet": "Not quite yet. Sits is now. Match walked: sat.",
+      "after": [
+       {
+        "t": "Match the first verb!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Match the first verb."
+    }
+   ]
+  }
+ ]
+}

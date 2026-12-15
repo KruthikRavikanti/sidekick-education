@@ -392,3 +392,11 @@
 - `coordgrid` takes `ystep`, so y can count by 2 while x counts by 1 (B = 2A fits a square grid instead of a tall thin one). Taps and ovals use it too. Tests added.
 - Don't light the next step (`simplify` hint) while the speech is still on the current one; the new row already shows the result in yellow.
 - A contrast the speech mentions ("without the parentheses it would be 22") goes on the board as a true equation (4 + 6 × 3 = 22). A left-to-right slip that isn't a true equation is not written; say a plain reminder instead.
+
+## Grade 5 language 1: word jobs, perfect tenses, commas, titles, spelling, dialect (L.5.1-1 to L.5.3-2)
+
+- Twelve lessons: conjunctions, prepositions and interjections on wordjobs; had/has/will have on verbforms; had marks the earlier action; fixing a tense shift with swapword; either/or, neither/nor, both/and; list commas, opener commas, yes/no and name commas; quotation marks for short works and underline for long ones; memory tricks for separate, necessary, definitely, receive, environment; tucking details into one sentence; dialect is on purpose.
+- Titles: the text piece shows the fix. `insert` puts curly quotation marks around Fog, and `highlight` with style `under` underlines Poems for Kids. The write piece can't do italics, so don't claim "slanted" on a board that only underlines.
+- bins `drop` (card, bin) sorts cards during Watch, so the board shows what the speech says.
+- When two choice cards would hold two full sentences, write the sentences on the board as A and B and make the cards A and B.
+- wordjobs takes punctuation glued to a word ("Wow!", "hill.").

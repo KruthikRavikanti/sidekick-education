@@ -1,0 +1,316 @@
+{
+ "id": "l-5-3-2",
+ "tag": "LANGUAGE · HOW CHARACTERS TALK",
+ "title": "The way they speak shows who they are",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.3-2",
+  "name": "Compare varieties of English in stories and poems",
+  "slip": "Does not notice dialect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "I ain't goin' nowhere",
+  "problem": "A character says \"I ain't goin' nowhere.\" Why might the author write it that way? Is dialect in a story a mistake?",
+  "kid_answer": "",
+  "answer": "To show how the character speaks (dialect); no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Authors write some characters the way they really talk. That's called dialect. It shows where a character is from and who they are, and it's done on purpose.",
+ "end": "Dialect is on purpose!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what a character says.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Plain",
+          "text": "I am not going anywhere."
+         },
+         "right": {
+          "title": "The character says",
+          "text": "I ain't goin' nowhere."
+         },
+         "big": true
+        }
+       ]
+      },
+      "These say the same thing. Why are they different? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Why might an author write I ain't goin' nowhere?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why?",
+      "options": [
+       {
+        "id": "ok",
+        "t": "to show how they talk",
+        "hear": "to show how they talk"
+       },
+       {
+        "id": "no",
+        "t": "it's a mistake",
+        "hear": "it's a mistake"
+       }
+      ],
+      "right": "ok",
+      "hint": "Authors choose every word.",
+      "reply": {
+       "no": [
+        "Lots of kids think it's a mistake.",
+        "Authors choose every word. This shows how the character really talks."
+       ],
+       "ok": "Yes! It shows how they talk."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Both mean the same thing.",
+      "The character's way shows how they really talk. That's dialect.",
+      "It can show where they're from, or how they grew up.",
+      "The author does it on purpose, to make the character feel real."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Is dialect in a story",
+        "a mistake?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is dialect in a story a mistake?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Dialect is",
+      "must": true,
+      "options": [
+       {
+        "id": "no",
+        "t": "not a mistake",
+        "hear": "not a mistake"
+       },
+       {
+        "id": "yes",
+        "t": "a mistake",
+        "hear": "a mistake"
+       }
+      ],
+      "right": "no",
+      "hint": "Did the author choose it?",
+      "not_yet": "Not quite yet. The author writes dialect on purpose, to show how a character talks.",
+      "then": [],
+      "after": "Not a mistake! It's on purpose."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Authors write some characters the way they really talk. That's called dialect. It shows where a character is from and who they are, and it's done on purpose!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Plain",
+        "text": "I am not going anywhere."
+       },
+       "right": {
+        "title": "The character says",
+        "text": "I ain't goin' nowhere."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why might the author write it that way?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why write it that way?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "to show how they talk",
+        "hear": "to show how they talk"
+       },
+       {
+        "id": "no",
+        "t": "to be confusing",
+        "hear": "to be confusing"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does it show about the character?",
+      "not_yet": "Not quite yet. Dialect shows how the character really speaks.",
+      "then": [],
+      "after": [
+       {
+        "t": "Dialect is on purpose!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Dialect is on purpose."
+    }
+   ]
+  }
+ ]
+}

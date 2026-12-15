@@ -1,0 +1,343 @@
+{
+ "id": "l-5-2-1",
+ "tag": "PUNCTUATION · COMMAS IN A LIST",
+ "title": "A comma after each item but the last",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.2-1",
+  "name": "Use punctuation to separate items in a series",
+  "slip": "Leaves out commas"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Eggs, milk, bread, and jam",
+  "problem": "Add commas: \"We bought eggs milk bread and jam.\" Does \"red and blue\" need a comma?",
+  "kid_answer": "",
+  "answer": "We bought eggs, milk, bread, and jam; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "In a list of three or more, put a comma after each item before the joining word. Two items joined by and need no comma.",
+ "end": "Three or more get commas!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence that needs commas.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "commas",
+         "at": "full",
+         "job": "list",
+         "parts": [
+          "eggs",
+          "milk",
+          "bread",
+          "jam"
+         ],
+         "big": true,
+         "before": "We bought",
+         "after": ""
+        }
+       ]
+      },
+      "Where do the commas go? Let's check."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "This list has four things. Does it need commas?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Commas?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Three or more things in a list.",
+      "reply": {
+       "no": [
+        "Lots of kids leave the commas out.",
+        "Without commas, eggs milk bread runs together. Commas keep the items apart."
+       ],
+       "yes": "Yes! Let's put them in."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Put a comma after each item, up to the and.",
+       "do": [
+        {
+         "op": "place",
+         "id": "m",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Eggs, milk, bread, and jam. Each item stands on its own.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "m",
+         "when": 0.5
+        }
+       ]
+      },
+      "Two items, like red and blue, don't need a comma."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I like red and blue."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does red and blue need a comma?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Red and blue",
+      "must": true,
+      "options": [
+       {
+        "id": "no",
+        "t": "no comma",
+        "hear": "no comma"
+       },
+       {
+        "id": "yes",
+        "t": "a comma",
+        "hear": "a comma"
+       }
+      ],
+      "right": "no",
+      "hint": "How many items are there?",
+      "not_yet": "Not quite yet. There are only two items, joined by and. No comma.",
+      "then": [],
+      "after": "No comma! Just two items."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In a list of three or more, put a comma after each item before the joining word. Two items joined by and need no comma!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "commas",
+       "at": "full",
+       "job": "list",
+       "parts": [
+        "eggs",
+        "milk",
+        "bread",
+        "jam"
+       ],
+       "big": true,
+       "before": "We bought",
+       "after": ""
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which shows the commas right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is right?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "eggs, milk, bread, and jam",
+        "hear": "eggs, milk, bread, and jam"
+       },
+       {
+        "id": "no",
+        "t": "eggs milk, bread and, jam",
+        "hear": "eggs milk, bread and, jam"
+       }
+      ],
+      "right": "ok",
+      "hint": "A comma after each item, before the and.",
+      "not_yet": "Not quite yet. The comma goes after each item: eggs, milk, bread, and jam.",
+      "then": [
+       {
+        "op": "place",
+        "id": "m3"
+       },
+       {
+        "op": "rule",
+        "id": "m3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Three or more get commas!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Three or more get commas."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,406 @@
+{
+ "id": "l-5-2-4",
+ "tag": "PUNCTUATION · TITLES",
+ "title": "Short works get quotes",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.2-4",
+  "name": "Use underlining, quotation marks, or italics for titles",
+  "slip": "Formats titles wrong"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Fog and Poems for Kids",
+  "problem": "How do you show a book title? A poem title? Format: I read the poem Fog in the book Poems for Kids.",
+  "kid_answer": "",
+  "answer": "Underline or italics; quotation marks; \"Fog\" in quotation marks, Poems for Kids underlined or in italics",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Short works, like poems, songs and stories, go in quotation marks. Long works, like books, movies and magazines, are underlined or in italics.",
+ "end": "Short gets quotes, long gets underlined!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some titles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "quotation marks",
+          "italics or underline"
+         ],
+         "cards": [
+          "a poem",
+          "a song",
+          "a book",
+          "a movie"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Different titles get different marks. Let's sort them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "A poem is a short work. Does its title go in quotation marks?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A poem title",
+      "options": [
+       {
+        "id": "q",
+        "t": "quotation marks",
+        "hear": "quotation marks"
+       },
+       {
+        "id": "i",
+        "t": "italics or underline",
+        "hear": "italics or underline"
+       }
+      ],
+      "right": "q",
+      "hint": "Short works get quotation marks.",
+      "reply": {
+       "i": [
+        "Lots of kids mix up which titles get which marks.",
+        "A poem is short, so its title goes in quotation marks. Books are long, so they're slanted or underlined."
+       ],
+       "q": "Yes! Short works get quotes."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Short works go in quotation marks: a poem, a song, a story.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "a poem",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "a song",
+         "bin": 0,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Long works get italics, or underlining when you write by hand: a book, a movie.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "a book",
+         "bin": 1,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "a movie",
+         "bin": 1,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "So the poem title Fog gets quotation marks.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b"
+        },
+        {
+         "op": "put",
+         "id": "x",
+         "piece": "text",
+         "at": "full",
+         "text": "I read the poem Fog in the book Poems for Kids.",
+         "size": "big",
+         "wide": 640
+        },
+        {
+         "op": "insert",
+         "id": "x",
+         "after": "poem",
+         "text": "“",
+         "when": 0.4
+        },
+        {
+         "op": "insert",
+         "id": "x",
+         "after": "Fog",
+         "text": "”",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "And the book title gets underlined.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "x",
+         "match": "Poems for Kids",
+         "style": "under",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "x"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "quotation marks",
+        "italics or underline"
+       ],
+       "cards": [
+        "a song",
+        "a magazine"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort the song and the magazine."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b2",
+      "right": {
+       "a song": 0,
+       "a magazine": 1
+      },
+      "hint": "Which one is short?",
+      "not_yet": "Not quite yet. A song is short, so it goes in quotes. A magazine is long, so it's slanted.",
+      "after": "A song gets quotes. A magazine is slanted!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Short works, like poems, songs and stories, go in quotation marks. Long works, like books, movies and magazines, are underlined or in italics!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "How do you show",
+        "a book title?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you show a book title?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A book title is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "in italics or underlined",
+        "hear": "in italics or underlined"
+       },
+       {
+        "id": "no",
+        "t": "in quotation marks",
+        "hear": "in quotation marks"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is a book short or long?",
+      "not_yet": "Not quite yet. A book is a long work, so its title is in italics or underlined.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "x3",
+        "piece": "text",
+        "at": "full",
+        "text": "I read the poem “Fog” in the book Poems for Kids.",
+        "size": "big",
+        "wide": 640
+       },
+       {
+        "op": "highlight",
+        "id": "x3",
+        "match": "Poems for Kids",
+        "style": "under"
+       }
+      ],
+      "after": [
+       {
+        "t": "Short gets quotes, long gets underlined!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Short gets quotes, long gets underlined."
+    }
+   ]
+  }
+ ]
+}
