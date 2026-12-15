@@ -95,3 +95,4 @@ r = run('pictures', { groups: [{ n: 4, icon: 'apple', label: 'apples' }, { n: 2,
 // write: empty blanks
 r = run('write', { lines: ['Where is my hat [a]'], empty: true }); ok('write empty blank has no ?', !/data-slot="a">\?</.test(r.html));
 r = run('write', { lines: ['3 + [a] = 5'] }); ok('write blank shows ? by default', /data-slot="a">\?</.test(r.html));
+r = run('hundredchart', { from: 91, to: 120, big: true }); ok('hundredchart big', /class="hc big"/.test(r.html) && P.hundredchart.width(r.s) === 580);

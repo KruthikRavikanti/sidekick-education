@@ -1,0 +1,74 @@
+{
+  "id": "1-nbt-a-1-2",
+  "tag": "MATH · WRITE BIG NUMBERS",
+  "title": "One hundred twelve has three digits",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.NBT.A.1-2", "name": "Read and write numerals to 120", "slip": "Writes 100 then the number, like 10012 for 112"},
+  "source": {"label": "A problem like yours", "title": "Write the number", "problem": "Write the number one hundred twelve.", "kid_answer": "", "answer": "112", "open": true},
+  "facts": ["100 + 12 = 112", "100 + 10 + 2 = 112", "100 + 5 = 105"],
+  "trick": "One hundred something has just three digits. The rest slides into the zeros.",
+  "end": "112! Three digits.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's one hundred twelve in blocks: a hundred, a ten, and two ones.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "b", "piece": "blocks", "at": "full", "hundreds": 1, "tens": 1, "ones": 2}]},
+        "How do we write it? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which one is one hundred twelve?"},
+      {"turn": {"type": "choose", "ask": "Which is it?",
+        "options": [{"id": "long", "t": "10012", "hear": "one zero zero, then one two"}, {"id": "right", "t": "112", "hear": "one hundred twelve"}],
+        "right": "right",
+        "hint": "How many digits does one hundred something have?",
+        "reply": {
+          "long": ["We hear one hundred, then twelve, so lots of kids write 100, then 12.", "But the 12 slides right into the zeros. Let's see."],
+          "right": "Yes! Let's see why it has three digits."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "e", "piece": "expanded", "at": "full", "n": 112, "open": true}]},
+      {"say": [
+        "Here's one hundred twelve pulled apart: 100, 10, and 2.",
+        {"t": "Now push them together. The 10 and the 2 slide into the zeros of 100.", "do": [{"op": "open", "id": "e", "show": false, "when": 0.5}]},
+        {"t": "One hundred twelve is 1, 1, 2. Just three digits: 112.", "do": [{"op": "color", "id": "e", "place": 0, "style": "sun", "when": 0.3}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "e"}, {"op": "put", "id": "b2", "piece": "blocks", "at": "full", "hundreds": 1, "tens": 0, "ones": 5}]},
+      {"say": "Your turn! Here's one hundred five. Write the number."},
+      {"turn": {"type": "number", "ask": "One hundred five", "right": 105, "proof": "100 + 5 = 105", "tiles": [1005, 105, 15], "slip": 1005,
+        "hint": "Three digits. No tens, so a zero goes in the middle.",
+        "not_yet": "Not quite yet. One hundred something has three digits.",
+        "after": "105! One hundred, zero tens, five ones."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "One hundred something has just three digits. The rest slides into the zeros!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b2"}, {"op": "put", "id": "b3", "piece": "blocks", "at": "full", "hundreds": 1, "tens": 1, "ones": 2}]},
+      {"say": ["Now back to the problem.", "Write the number one hundred twelve."]},
+      {"turn": {"type": "number", "ask": "One hundred twelve", "right": 112, "proof": "100 + 12 = 112", "tiles": [10012, 112, 1012], "slip": 10012,
+        "hint": "Three digits: 1 hundred, 1 ten, 2 ones.",
+        "not_yet": "Not quite yet. Push the 12 into the zeros. How many digits?",
+        "after": [{"t": "112! Three digits.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "So one hundred twelve is just three digits."}
+    ]}
+  ]
+}

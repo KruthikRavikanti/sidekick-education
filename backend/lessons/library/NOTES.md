@@ -72,3 +72,4 @@
 - pie circles take sizes: [3, 1] for a circle cut into pieces that aren't equal. Better than a pie chart for "is it halves?".
 - New piece unitline: a thing with paper clips or cubes under it, laid even, with spaces, overlapping, mixed sizes, or short. ticks show unit edges; adjust adds units.
 - clock hands are markable parts: hour, minute. Clock numbers spoken above ten (12) need a fact like 6 + 6 = 12 unless the problem says it.
+- hundredchart takes big: true (54px cells) for charts of 40 numbers or fewer. Spoken counting runs need n + 1 facts for each number above ten; the chart doesn't back them. 'one hundred, one ten' joins to 101: say 'a hundred, a ten'.

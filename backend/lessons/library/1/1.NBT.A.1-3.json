@@ -1,0 +1,73 @@
+{
+  "id": "1-nbt-a-1-3",
+  "tag": "MATH · TENS AND ONES",
+  "title": "Tens go first",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.NBT.A.1-3", "name": "Represent a number of objects with a numeral", "slip": "Writes the digits in the wrong order"},
+  "source": {"label": "A problem like yours", "title": "Bags of marbles", "problem": "There are 3 bags of 10 marbles and 4 extra marbles. Write how many.", "kid_answer": "", "answer": "34", "open": true},
+  "facts": ["10 + 10 = 20", "10 + 10 + 10 = 30", "30 + 1 = 31", "31 + 1 = 32", "32 + 1 = 33", "33 + 1 = 34", "30 + 4 = 34", "60 + 2 = 62"],
+  "trick": "Tens on the left, ones on the right.",
+  "end": "34! 3 tens and 4 ones.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "There are 3 bags of 10 marbles, and 4 extra marbles.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "b", "piece": "blocks", "at": "full", "tens": 3, "ones": 4}]},
+        "Here they are as 3 tens and 4 ones. How many in all? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "How many marbles do you think there are?"},
+      {"turn": {"type": "choose", "ask": "How many?",
+        "options": [{"id": "fortythree", "t": "43", "hear": "43"}, {"id": "thirtyfour", "t": "34", "hear": "34"}],
+        "right": "thirtyfour",
+        "hint": "Which digit tells the tens?",
+        "reply": {
+          "fortythree": ["Lots of kids mix up the order of the digits.", "But the tens always go first, on the left. Let's count."],
+          "thirtyfour": "Yes! Let's count to check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Count the tens: 10, 20, 30.", "do": [{"op": "mark", "id": "b", "part": "count.tens", "style": "glow", "when": 0.4}]},
+        {"t": "Then the ones: 31, 32, 33, 34.", "do": [{"op": "mark", "id": "b", "part": "count.tens", "style": "off", "when": 0.05}, {"op": "mark", "id": "b", "part": "count.ones", "style": "glow", "when": 0.4}]},
+        {"t": "3 tens and 4 ones. The tens digit goes on the left: 34.", "do": [{"op": "mark", "id": "b", "part": "count.ones", "style": "off", "when": 0.8}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "b2", "piece": "blocks", "at": "full", "tens": 6, "ones": 2}]},
+      {"say": "Your turn! Here are 6 tens and 2 ones. Write the number."},
+      {"turn": {"type": "number", "ask": "6 tens, 2 ones", "right": 62, "proof": "60 + 2 = 62", "tiles": [26, 62, 8], "slip": 26,
+        "hint": "Tens first: 6. Then ones: 2.",
+        "not_yet": "Not quite yet. The tens digit goes on the left.",
+        "after": "62! 6 tens and 2 ones."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Tens on the left, ones on the right!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b2"}, {"op": "put", "id": "b3", "piece": "blocks", "at": "full", "tens": 3, "ones": 4}]},
+      {"say": ["Now back to the problem.", "3 bags of 10, and 4 extra. Write how many."]},
+      {"turn": {"type": "number", "ask": "Write how many", "right": 34, "proof": "30 + 4 = 34", "tiles": [43, 34, 7], "slip": 43,
+        "hint": "3 tens first, then 4 ones.",
+        "not_yet": "Not quite yet. Put the tens digit on the left.",
+        "after": [{"t": "34! 3 tens and 4 ones.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "The tens digit tells how many tens. It always goes first."}
+    ]}
+  ]
+}

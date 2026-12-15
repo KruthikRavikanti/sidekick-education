@@ -1,0 +1,78 @@
+{
+  "id": "1-nbt-a-1-1",
+  "tag": "MATH · COUNT PAST 100",
+  "title": "Keep counting after 100",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.NBT.A.1-1", "name": "Count to 120 from any starting number", "slip": "Jumps or stops after 100 or 109"},
+  "source": {"label": "A problem like yours", "title": "Count to 112", "problem": "Start at 96 and count to 112.", "kid_answer": "", "answer": "96, 97, ... 100, 101, ... 112", "open": true},
+  "facts": ["95 + 1 = 96", "96 + 1 = 97", "97 + 1 = 98", "98 + 1 = 99", "99 + 1 = 100", "100 + 1 = 101", "101 + 1 = 102", "102 + 1 = 103", "103 + 1 = 104", "104 + 1 = 105", "105 + 1 = 106", "106 + 1 = 107", "107 + 1 = 108", "108 + 1 = 109", "109 + 1 = 110", "110 + 1 = 111", "111 + 1 = 112", "112 + 1 = 113", "113 + 1 = 114", "114 + 1 = 115", "115 + 1 = 116", "116 + 1 = 117", "117 + 1 = 118", "118 + 1 = 119", "119 + 1 = 120", "100 + 100 = 200", "10 + 10 = 20"],
+  "trick": "After 100, count just like 1 to 20, with one hundred in front.",
+  "end": "96 all the way to 112!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a number chart from 91 to 120.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "h", "piece": "hundredchart", "at": "full", "from": 91, "to": 120, "big": true}]},
+        {"t": "Start at 96 and count to 112. Let's work it out together.", "do": [{"op": "color", "id": "h", "n": 96, "style": "sun", "when": 0.3}]}
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Counting along, we'll reach 109. What comes right after 109?"},
+      {"turn": {"type": "choose", "ask": "After 109?",
+        "options": [{"id": "twohundred", "t": "200", "hear": "two hundred"}, {"id": "onetenn", "t": "110", "hear": "one hundred ten"}],
+        "right": "onetenn",
+        "hint": "It's just one more than 109.",
+        "reply": {
+          "twohundred": ["After a 9, lots of kids jump way up.", "But one more than 109 is only a tiny step. Let's count it."],
+          "onetenn": "Yes! Let's count the whole way."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "96, 97, 98, 99, 100.", "do": [{"op": "hop", "id": "h", "from": 96, "by": 1, "times": 4, "when": 0.2}]},
+        "After 100, we keep going. It's like starting over at 1, with one hundred in front.",
+        {"t": "101, 102, 103, 104, 105, 106, 107, 108, 109.", "do": [{"op": "hop", "id": "h", "from": 96, "by": 1, "times": 13, "when": 0.2}]},
+        {"t": "Then 110, 111, 112. We made it!", "do": [{"op": "hop", "id": "h", "from": 96, "by": 1, "times": 16, "when": 0.2}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "h"}, {"op": "color", "id": "h", "n": [108, 109], "style": "sun"}]},
+      {"say": "Your turn! 108, 109. Tap the next two numbers."},
+      {"turn": {"type": "tap", "ask": "Tap the next two", "on": "h", "value": [110, 111],
+        "hint": "Look in the next row, right at the start.",
+        "not_yet": "Not quite yet. After 109 comes 110, then 111.",
+        "then": [{"op": "color", "id": "h", "n": [110, 111], "style": "lime"}],
+        "after": "110, 111! One hundred ten, one hundred eleven."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "After 100, count just like 1 to 20, with one hundred in front!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "h"}, {"op": "color", "id": "h", "n": 96, "style": "sun"}]},
+      {"say": ["Now back to the problem.", "Start at 96 and count to 112. Which way is right?"]},
+      {"turn": {"type": "choose", "ask": "Which way is right?", "must": true,
+        "options": [{"id": "stop", "t": "...99, 100, stop", "hear": "99, 100, then stop"}, {"id": "go", "t": "...109, 110, 111, 112", "hear": "109, 110, 111, 112"}],
+        "right": "go",
+        "hint": "Don't stop at 100. Keep going to 112.",
+        "not_yet": "Not quite yet. We have to keep going past 100, all the way to 112.",
+        "then": [{"op": "hop", "id": "h", "from": 96, "by": 1, "times": 16}],
+        "after": [{"t": "96 all the way to 112!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Numbers keep going after 100: 101, 102, and on to 120."}
+    ]}
+  ]
+}
