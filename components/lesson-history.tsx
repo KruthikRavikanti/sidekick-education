@@ -121,6 +121,8 @@ export function ParentLessonHistory({
                   </span>
                   {item.fromRightAnswer ? (
                     <span>Built on a question {name ?? "they"} got right, taken one step further</span>
+                  ) : item.fromUnanswered ? (
+                    <span>Built on a question with no answer Sidekick could read, worked out from the start</span>
                   ) : null}
                   <span>{watchedLine(item)}</span>
                 </div>

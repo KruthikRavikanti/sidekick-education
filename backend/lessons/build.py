@@ -67,6 +67,10 @@ def prepare(script, brief):
         source['right'] = True   # the player shows the child's answer as right from the start, never in the miss colour
     else:
         source.pop('right', None)
+    if brief.get('mode') == 'from_start':
+        source['open'] = True    # no answer of the child's: the player shows a "?" to work out, never an empty miss
+    else:
+        source.pop('open', None)
     source.setdefault('problem', str(brief['item'].get('problem', ''))[:120])
     lesson['source'] = source
     facts = [str(fact) for fact in lesson.get('facts') or [] if isinstance(fact, (str, int, float))]
@@ -105,7 +109,7 @@ def _keep(result, lesson, bundle, report, verdict, audio=None):
 
 async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, lesson_id=None,
                        max_repairs=MAX_REPAIRS, max_rewrites=MAX_REWRITES, max_fixes=MAX_FIXES, fresh_starts=FRESH_STARTS, new_pieces=False, ship=None,
-                       when_all_right=False):
+                       when_all_right=False, when_unanswered=False):
     """Build one lesson from page findings (backend/lessons/findings.py). Returns a LessonResult.
 
     `adapter` is the model (key, write, repair, review, piece), `voice` records and listens back, `robot` plays the page.
@@ -116,12 +120,15 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
     `ship` (an async function) gets a lesson that passed everything but polish as soon as it has its sound, so the child
     can have it while the polish is written; the returned result then says whether the polished one replaces it.
     `when_all_right`: when no miss holds up, the lesson takes a problem the child got right one step further (mode "got_it").
+    `when_unanswered`: when neither holds up, the lesson works a problem with no answer out from the start (mode "from_start").
     All three can be stand-ins, which is how the tests run this without a model, a browser or sound.
     """
     result = LessonResult(voice=getattr(voice, 'name', ''))
     catalog.refresh()   # pieces another process built since this one started
     wanted = page.key_request(found)
     if not wanted and when_all_right and page.use_right_answers(found):
+        wanted = page.key_request(found)
+    if not wanted and when_unanswered and page.use_unanswered(found):
         wanted = page.key_request(found)
     if not wanted:
         result.outcome, result.notes = 'nothing_to_teach', ['nothing on this page was marked incorrect with a readable answer']
@@ -138,15 +145,24 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
     found['lesson_id'] = lesson_id or 'lesson'
     picked = intake.brief(page.engine_findings(found))
     result.notes += picked['notes']
+    async def another(more):
+        """Ask for the answer keys of the problems just added (`more`) and pick again."""
+        key = await adapter.key(page.key_request(found, refs=set(more)))
+        result.model_calls += 1
+        result.notes += page.apply_key(found, list(getattr(key, 'items', None) or (key.get('items') if isinstance(key, dict) else []) or []), refs=set(more))
+        again = intake.brief(page.engine_findings(found))
+        result.notes += again['notes']
+        return again
     if not picked['target'] and when_all_right:
         # No miss held up once its answer was re-worked: take a problem the child got right one step further instead.
         more = page.use_right_answers(found)
         if more:
-            key = await adapter.key(page.key_request(found, refs=set(more)))
-            result.model_calls += 1
-            result.notes += page.apply_key(found, list(getattr(key, 'items', None) or (key.get('items') if isinstance(key, dict) else []) or []), refs=set(more))
-            picked = intake.brief(page.engine_findings(found))
-            result.notes += picked['notes']
+            picked = await another(more)
+    if not picked['target'] and when_unanswered:
+        # Nothing held up as a miss or as a right answer: work a problem with no answer out from the start instead.
+        more = page.use_unanswered(found)
+        if more:
+            picked = await another(more)
     if not picked['target']:
         result.outcome = 'nothing_to_teach'
         return result

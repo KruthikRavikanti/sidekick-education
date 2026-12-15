@@ -23,4 +23,9 @@ When the brief has "mode": "got_it", the child got this problem right on their p
 - 7. Does the last part give the child a new problem like theirs, and does the child give its final step?
 - 10. Does anything suggest the child got their own problem wrong, or show their answer as a miss? Any doubt is a note.
 
+When the brief has "mode": "from_start", the page has no answer of the child's for this problem, and the lesson works it out with them from the start. Read three questions this way:
+- 3. Does the lesson build the idea step by step, with the child trying each step, rather than only show the answer?
+- 7. Does the last part return to the child's own problem, and does the child give its final answer?
+- 10. Does anything suggest the child skipped, forgot or got this problem wrong? Any doubt is a note.
+
 Return {"notes": [{"question": 4, "fix": "part 3: ..."}]}, or {"notes": []} when every answer is yes.

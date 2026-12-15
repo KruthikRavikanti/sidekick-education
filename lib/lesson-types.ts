@@ -26,6 +26,7 @@ export type LessonHistoryItem = LessonCard & {
   uploadId: string;
   // Built on a question the child got right, taken one step further.
   fromRightAnswer: boolean;
+  fromUnanswered: boolean;
   // How many times the child watched it to the end, and the latest of those watches.
   watched: number;
   lastWatchedAt: number | null;

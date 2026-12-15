@@ -10,6 +10,10 @@ A page with no such miss can still get a lesson that takes a problem the child g
 (use_right_answers). Then the two checks must agree the other way: the gap engine marked the answer correct, and
 an answer key that code re-worked matches what the child wrote. A lesson never tells a child they got right
 something the page shows as a miss, or the other way round.
+
+A page with neither (nothing answered that Sidekick could read) can still get a lesson that works one of its problems
+out from the start (use_unanswered). It shows no answer of the child's, and its own answer key must still hold when
+code re-works it.
 """
 import re
 
@@ -75,6 +79,10 @@ def item_from_row(conn, row, index, private, subjects):
     # A problem the gap engine marked correct, read clearly and answered, that a "one step further" lesson may start from.
     item['right_ok'] = bool(marked == 'right' and not unsure and item['kid_answer'] and not row['teacher_conflict']
                             and redact([item['problem'], item['kid_answer'], item['kid_work']], private) == [item['problem'], item['kid_answer'], item['kid_work']])
+    # A clearly read problem with no answer Sidekick could read (left blank, or the writing was unclear) and no mark either
+    # way, that a "from the start" lesson may work out with the child.
+    item['open_ok'] = bool(not marked and 'the problem' not in unsure and (not item['kid_answer'] or "the child's answer" in unsure)
+                           and not row['teacher_conflict'] and redact([item['problem']], private) == [item['problem']])
     item['hold'] = not item['ask']
     return item
 
@@ -99,12 +107,39 @@ def use_right_answers(found):
     return [entry['ref'] for entry in picked]
 
 
-def page_findings(conn, kid_id, upload_id, subjects=frozenset({'math'}), when_all_right=False):
+UNANSWERED_ASKED = 8   # at most this many problems with no answer get an answer key; one of them is picked
+
+
+def use_unanswered(found):
+    """When a page has nothing a lesson can start from as a miss or as a right answer, work one of its problems out from the start.
+
+    Marks up to UNANSWERED_ASKED of the problems with no readable answer (mode "from_start"), those of the page's most
+    common skill first and then in page order, so an answer key is asked for them. Whatever the child may have written is
+    left out: the lesson never shows or judges it. Returns the refs newly asked about."""
+    if found.get('mode') == 'from_start':
+        return []
+    parent = lambda entry: str(entry.get('subskill_id') or '').rsplit('-', 1)[0]
+    count = {}
+    for entry in found['items']:
+        count[parent(entry)] = count.get(parent(entry), 0) + 1
+    open_items = [entry for entry in found['items'] if entry.get('open_ok') and not entry['ask']]
+    picked = sorted(open_items, key=lambda entry: -count[parent(entry)])[:UNANSWERED_ASKED]   # a stable sort keeps page order
+    if not picked:
+        return []
+    for entry in picked:
+        entry['ask'], entry['hold'], entry['mode'] = True, False, 'from_start'
+        entry['kid_answer'], entry['kid_work'], entry['unsure'] = '', '', ''
+    found['mode'] = 'from_start'
+    return [entry['ref'] for entry in picked]
+
+
+def page_findings(conn, kid_id, upload_id, subjects=frozenset({'math'}), when_all_right=False, when_unanswered=False):
     """Findings for one finished upload, or None when the upload is not this child's or is not read yet.
 
     Returns {'kid': {'grade'}, 'page': {'title', 'subject'}, 'items': [...], 'private': [...]}. Each item carries
     `ref` (the stored problem's id), `ask` (whether an answer key is wanted for it) and `hold` (it may not be taught from).
     With `when_all_right`, a page where no problem can be taught from as a miss asks about its right answers instead.
+    With `when_unanswered`, a page with neither asks about its problems that have no answer, to work one out from the start.
     """
     upload = conn.execute("SELECT * FROM homework_uploads WHERE id=? AND kid_id=? AND state='completed'", (upload_id, kid_id)).fetchone()
     if not upload:
@@ -130,6 +165,8 @@ def page_findings(conn, kid_id, upload_id, subjects=frozenset({'math'}), when_al
              'items': items, 'private': private, 'keys': keys, 'pending': pending}
     if when_all_right and not any(entry['ask'] for entry in items):
         use_right_answers(found)
+    if when_unanswered and not any(entry['ask'] for entry in items):
+        use_unanswered(found)
     return found
 
 
@@ -160,7 +197,8 @@ def apply_key(findings, key_items, refs=None):
 
     A problem with no key, or no arithmetic to re-work, is held back: in math a lesson needs a miss that code confirmed.
     When the child's answer is a number with a unit or a word round it ("15 cm", "x = 15"), the number is what gets compared.
-    A right answer (mode "got_it") is kept only when the key agrees with what the child wrote.
+    A right answer (mode "got_it") is kept only when the key agrees with what the child wrote. A problem worked out from
+    the start (mode "from_start") has no answer of the child's to compare: its key only has to hold up by itself.
     """
     notes, by_ref = [], {item['ref']: item for item in findings['items'] if item['ask'] and (refs is None or item['ref'] in refs)}
     for entry in key_items:
@@ -182,6 +220,8 @@ def apply_key(findings, key_items, refs=None):
             item['hold'] = True
             notes.append(f"item {item['n']}: no answer key that code can re-work; held back")
             continue
+        if item.get('mode') == 'from_start':
+            continue   # nothing of the child's to compare; intake.brief re-works the key's own arithmetic
         if item.get('mode') == 'got_it':
             # The page marked it right: code must agree, or this problem is not one a lesson may call right.
             found = re.findall(_NUMBER, item['kid_answer'].replace(',', '')) if num(item['answer']) is not None and num(item['kid_answer']) is None else []
@@ -208,7 +248,7 @@ def apply_key(findings, key_items, refs=None):
 
 def engine_findings(findings):
     """The findings as the lesson engine reads them: no private values, no bookkeeping fields."""
-    items = [{key: value for key, value in item.items() if key not in {'ask', 'choices', 'context', 'kid_answer_as_written', 'right_ok'}} for item in findings['items']]
+    items = [{key: value for key, value in item.items() if key not in {'ask', 'choices', 'context', 'kid_answer_as_written', 'right_ok', 'open_ok'}} for item in findings['items']]
     out = {'kid': findings['kid'], 'page': findings['page'], 'items': items, 'lesson_id': findings.get('lesson_id')}
     if findings.get('mode'):
         out['mode'] = findings['mode']

@@ -24,14 +24,14 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
     shipped = {}   # the lesson that went out before its polish, if one did
     try:
         with db.transaction() as conn:
-            found = findings.page_findings(conn, job['kid_id'], job['upload_id'], settings.subjects, settings.when_all_right)
+            found = findings.page_findings(conn, job['kid_id'], job['upload_id'], settings.subjects, settings.when_all_right, settings.when_unanswered)
         # An answer key still being worked out from the upload (earlykey.py) is waited for a little, not asked for twice.
         waited = 0
         while found and any(clock.now() - at < earlykey.PENDING_SECONDS for at in (found.get('pending') or {}).values()) and waited < earlykey.WAIT_SECONDS:
             await asyncio.sleep(1)
             waited += 1
             with db.transaction() as conn:
-                found = findings.page_findings(conn, job['kid_id'], job['upload_id'], settings.subjects, settings.when_all_right)
+                found = findings.page_findings(conn, job['kid_id'], job['upload_id'], settings.subjects, settings.when_all_right, settings.when_unanswered)
         if found is None:
             status, outcome = 'none', {'code': 'upload_gone'}
         else:
@@ -53,12 +53,14 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
                 shipped['lesson'] = first.lesson
                 log('ready', job=job['id'][:8], before='polish', model_calls=first.model_calls, robot_runs=first.robot_runs)
             result = await build_lesson(found, adapter, voice, robot=robot or run_robot, review=settings.review, lesson_id=lesson_id, new_pieces=settings.new_pieces, ship=ship,
-                                       when_all_right=settings.when_all_right)
+                                       when_all_right=settings.when_all_right, when_unanswered=settings.when_unanswered)
             # The steps that sent the script back, in order (checks, robot, review, polish, voice): names only, never the reasons.
             outcome = {'code': result.outcome, 'modelCalls': result.model_calls, 'robotRuns': result.robot_runs,
                        'stages': [str(entry.get('stage', ''))[:12] for entry in result.history][:12]}
             if (result.brief or {}).get('mode') == 'got_it':
                 outcome['fromRightAnswer'] = True
+            if (result.brief or {}).get('mode') == 'from_start':
+                outcome['fromUnanswered'] = True
             if result.new_piece:
                 outcome['newPiece'] = result.new_piece   # a piece name, chosen by the builder; never its file
             if result.ok:
@@ -100,7 +102,7 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
         status, outcome, lesson_id = 'none', {'code': 'upload_gone'}, None
     log('build', job=job['id'][:8], status=status, code=outcome.get('code'), model_calls=outcome.get('modelCalls', 0), robot_runs=outcome.get('robotRuns', 0),
         stages=','.join(outcome.get('stages') or []) or '-', **({'new_piece': outcome['newPiece']} if outcome.get('newPiece') else {}),
-        **({'from': 'right_answer'} if outcome.get('fromRightAnswer') else {}),
+        **({'from': 'right_answer'} if outcome.get('fromRightAnswer') else {'from': 'unanswered'} if outcome.get('fromUnanswered') else {}),
         **({'early': 'yes', 'polished': 'yes' if outcome.get('polished') else 'no'} if outcome.get('early') else {}),
         **({'detail': '"' + outcome['detail'] + '"'} if outcome.get('detail') else {}))
     return (lesson_id if status == 'done' else None), outcome

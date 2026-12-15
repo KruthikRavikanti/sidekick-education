@@ -36,6 +36,7 @@ class LessonSettings:
     review: bool
     new_pieces: bool
     when_all_right: bool
+    when_unanswered: bool
     subjects: frozenset
     model: str
     review_model: str
@@ -64,6 +65,9 @@ class LessonSettings:
             # A page with no miss to teach from still gets a lesson: one of the problems the child got right, taken one step
             # further (findings.use_right_answers). Off keeps the old way: such a page gets no lesson.
             when_all_right=_flag('SIDEKICK_LESSONS_WHEN_ALL_RIGHT', True),
+            # A page with nothing answered that can be read (no miss, no right answer) still gets a lesson: one of its problems
+            # worked out with the child from the start (findings.use_unanswered). Off keeps the old way: such a page gets no lesson.
+            when_unanswered=_flag('SIDEKICK_LESSONS_WHEN_UNANSWERED', True),
             # Which subjects get lessons. Math answers are re-worked by code; reading answers cannot be, so reading is off until it is asked for.
             subjects=frozenset(item.strip().casefold() for item in os.getenv('SIDEKICK_LESSONS_SUBJECTS', 'math').split(',') if item.strip()),
             # The writer and the second reader, on whichever provider is answering (backend/provider.py names the settings).

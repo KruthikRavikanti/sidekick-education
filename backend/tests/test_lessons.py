@@ -108,7 +108,8 @@ class ToneVoice:
 def item(n, problem, wrote, marked, *, skill=SKILL, ask=None):
     ask = marked == 'not right' if ask is None else ask
     return {'n': n, 'ref': f'p{n}', 'problem': problem, 'choices': [], 'context': [], 'kid_answer': wrote, 'kid_work': '', 'answer': '', 'check': '', 'slip': '',
-            'subskill_id': skill, 'marked': marked, 'confidence': 'clear', 'unsure': '', 'ask': ask, 'hold': not ask, 'right_ok': marked == 'right' and bool(wrote)}
+            'subskill_id': skill, 'marked': marked, 'confidence': 'clear', 'unsure': '', 'ask': ask, 'hold': not ask, 'right_ok': marked == 'right' and bool(wrote),
+            'open_ok': not marked and not wrote}
 
 
 def page(*items):
@@ -1372,6 +1373,114 @@ def test_a_child_whose_answers_were_all_right_still_gets_a_lesson(family, securi
         outcome = json.loads(conn.execute('SELECT outcome_json FROM lesson_jobs WHERE upload_id=?', (all_right,)).fetchone()[0])
     assert outcome['code'] == 'built' and outcome['fromRightAnswer'] is True
     assert 'from=right_answer' in capsys.readouterr().out
+
+
+
+# ------------------------------------------------------------------ a page with no answers: worked out from the start
+
+def test_a_page_with_no_answers_gets_a_lesson_worked_out_from_the_start():
+    empty = page(item('1', 'Area of a 5 by 3 rectangle =', '', ''), item('2', 'Area of a 2 by 4 rectangle =', '', ''))
+    keys = {'Area of a 5 by 3 rectangle =': ('15', '5 × 3 = 15'), 'Area of a 2 by 4 rectangle =': ('8', '2 × 4 = 8')}
+    # Off, the old way: nothing to teach and no model call.
+    result, adapter = make(copy.deepcopy(empty), when_all_right=True)
+    assert result.outcome == 'nothing_to_teach' and adapter.calls == []
+    # On: an answer key is asked for the problems with no answer, with nothing of the child's in the request.
+    result, adapter = make(copy.deepcopy(empty), adapter=ByProblem(keys), when_all_right=True, when_unanswered=True)
+    assert result.ok and adapter.calls == ['key', 'write', 'review']
+    assert [entry['child_wrote'] for entry in adapter.sent[0]] == ['', ''] and [entry['child_steps'] for entry in adapter.sent[0]] == ['', '']
+    brief = adapter.sent[1]['brief']
+    assert brief['mode'] == 'from_start' and brief['item']['n'] == '1' and brief['item']['kid_answer'] == '' and brief['item']['answer'] == '15'
+    assert brief['item']['key'] == 'worked again by code' and brief['slip']['confirmed_by_code'] == [] and brief['slip']['reader_says'] == ''
+    assert brief['same_skill_misses'] == 0 and brief['related_misses'] == [] and brief['also_missed'] == []
+    assert [entry['n'] for entry in brief['not_attempted']] == ['2']   # the problem taught is not listed as one left for later
+    # The lesson shows no answer of the child's: a "?" to work out, never an empty miss, and never marked right.
+    assert result.lesson['source']['kid_answer'] == '' and result.lesson['source']['open'] is True and 'right' not in result.lesson['source']
+    css, js = (ENGINE / 'player' / 'app.css').read_text(), (ENGINE / 'player' / 'player.js').read_text()
+    assert '.from-start .slip .q b' in css and "tg(document.body, 'from-start'" in js and "source.open ? '?' : ''" in js
+    # The writer and the second reader are told what such a lesson is.
+    assert 'When the brief has "mode": "from_start"' in (ENGINE / 'prompts' / 'writer.md').read_text()
+    assert 'When the brief has "mode": "from_start"' in (ENGINE / 'prompts' / 'review.md').read_text()
+
+
+def test_an_unanswered_problem_is_taught_only_when_code_re_works_its_answer_key():
+    empty = page(item('1', 'Area of a 5 by 3 rectangle =', '', ''))
+    # A key with no arithmetic to re-work is not enough.
+    result, adapter = make(copy.deepcopy(empty), adapter=FakeAdapter(answer='15', check=''), when_unanswered=True)
+    assert result.outcome == 'nothing_to_teach' and adapter.calls == ['key']
+    assert any('no answer key that code can re-work' in note for note in result.notes)
+    # A key whose arithmetic does not hold, or whose answer is not what its own working gives, is never taught from.
+    result, adapter = make(copy.deepcopy(empty), adapter=FakeAdapter(answer='15', check='5 × 3 = 16'), when_unanswered=True)
+    assert result.outcome == 'nothing_to_teach' and adapter.calls == ['key']
+    result, adapter = make(copy.deepcopy(empty), adapter=FakeAdapter(answer='16', check='5 × 3 = 15'), when_unanswered=True)
+    assert result.outcome == 'nothing_to_teach' and adapter.calls == ['key']
+
+
+def test_a_page_is_taught_from_a_miss_or_a_right_answer_before_a_problem_with_no_answer():
+    keys = {'Area of a 5 by 3 rectangle =': ('15', '5 × 3 = 15'), 'Area of a 2 by 4 rectangle =': ('8', '2 × 4 = 8')}
+    # A right answer comes first.
+    found = page(item('1', 'Area of a 5 by 3 rectangle =', '', ''), item('2', 'Area of a 2 by 4 rectangle =', '8', 'right'))
+    result, adapter = make(copy.deepcopy(found), adapter=ByProblem(keys), when_all_right=True, when_unanswered=True)
+    assert result.ok and result.brief['mode'] == 'got_it' and result.brief['item']['n'] == '2' and adapter.calls == ['key', 'write', 'review']
+    # When the right answer does not hold up (the key says 8, the child wrote 9), the problem with no answer is worked out instead.
+    found = page(item('1', 'Area of a 5 by 3 rectangle =', '', ''), item('2', 'Area of a 2 by 4 rectangle =', '9', 'right'))
+    result, adapter = make(copy.deepcopy(found), adapter=ByProblem(keys), when_all_right=True, when_unanswered=True)
+    assert result.ok and adapter.calls == ['key', 'key', 'write', 'review']
+    assert [entry['problem'] for entry in adapter.sent[1]] == ['Area of a 5 by 3 rectangle =']   # only the unanswered one is asked about the second time
+    assert result.brief['mode'] == 'from_start' and result.brief['item']['n'] == '1'
+    # A miss comes before both, as always.
+    found = page(item('1', 'Area of a 5 by 3 rectangle =', '', ''), item('2', 'Area of a 2 by 4 rectangle =', '7', 'not right'))
+    result, adapter = make(copy.deepcopy(found), adapter=ByProblem(keys), when_all_right=True, when_unanswered=True)
+    assert result.ok and 'mode' not in result.brief and result.brief['item']['n'] == '2'
+
+
+def test_findings_ask_about_problems_with_no_answer_only_when_nothing_else_can_be_taught(family, security_context):
+    child, _ = family
+    nothing_answered = upload(security_context, child, [
+        ('Area of a 5 by 3 rectangle =', None, 'ungraded', SKILL),
+        ('Area of a 2 by 4 rectangle =', '8', 'ungraded', SKILL, {'status': 'unclear'}),
+        ('Area of a 3 by 3 rectangle =', None, 'ungraded', SKILL, {'unsure': True}),
+        ('Area of a 4 by 4 rectangle =', None, 'ungraded', SKILL, {'conflict': 1}),
+        ('Alex has a 4 by 2 garden. What is its area?', None, 'ungraded', SKILL),
+        ('Area of a 9 by 2 rectangle =', '11', 'ungraded', SKILL),
+    ])
+    with_a_right_answer = upload(security_context, child, [('Area of a 5 by 3 rectangle =', None, 'ungraded', SKILL), ('Area of a 2 by 4 rectangle =', '8', 'correct', SKILL)])
+    with security_context.db.transaction() as conn:
+        off = findings.page_findings(conn, child['id'], nothing_answered, when_all_right=True)
+        on = findings.page_findings(conn, child['id'], nothing_answered, when_all_right=True, when_unanswered=True)
+        right_first = findings.page_findings(conn, child['id'], with_a_right_answer, when_all_right=True, when_unanswered=True)
+    assert not any(entry['ask'] for entry in off['items']) and 'mode' not in off
+    # Only a clearly read problem with no answer that could be read, no teacher's mark and no name in it is asked about.
+    # Whatever the child may have written on the unclear one is left out of the request.
+    assert on['mode'] == 'from_start'
+    asked = [entry for entry in on['items'] if entry['ask']]
+    assert [entry['problem'] for entry in asked] == ['Area of a 5 by 3 rectangle =', 'Area of a 2 by 4 rectangle =']
+    assert all(entry['kid_answer'] == '' and entry['kid_work'] == '' and entry['unsure'] == '' for entry in asked)
+    assert [entry['child_wrote'] for entry in findings.key_request(on)] == ['', '']
+    assert findings.engine_findings(on)['mode'] == 'from_start' and 'open_ok' not in findings.engine_findings(on)['items'][0]
+    # A page with a right answer is taught from it, as before.
+    assert right_first['mode'] == 'got_it' and [entry['marked'] for entry in right_first['items'] if entry['ask']] == ['right']
+
+
+def test_a_child_with_no_answers_on_their_page_still_gets_a_lesson(family, security_context, lessons_on, capsys, monkeypatch):
+    child, client = family
+    adapter = stand_ins()   # its answer key says 15 for 5 × 3
+    nothing_answered = upload(security_context, child, [('Area of a 5 by 3 rectangle =', None, 'ungraded', SKILL)])
+    assert ask(client, nothing_answered).json() == {'queued': True, 'state': 'building'}
+    assert adapter.calls == ['key', 'write', 'review'] and suggestion(client, nothing_answered)['state'] == 'ready'
+    with security_context.db.transaction() as conn:
+        outcome = json.loads(conn.execute('SELECT outcome_json FROM lesson_jobs WHERE upload_id=?', (nothing_answered,)).fetchone()[0])
+    assert outcome['code'] == 'built' and outcome['fromUnanswered'] is True and 'fromRightAnswer' not in outcome
+    assert 'from=unanswered' in capsys.readouterr().out
+    # The parent's list says where it came from.
+    picker(client); unlock(client)
+    entry = client.get(f"/api/lessons/parent/{child['id']}/history").json()['lessons'][0]
+    assert entry['fromUnanswered'] is True and entry['fromRightAnswer'] is False
+    # Switched off, such a page gets no lesson and no model call, as before.
+    monkeypatch.setenv('SIDEKICK_LESSONS_WHEN_UNANSWERED', 'false')
+    select_child(client, child['id'])
+    calls = len(adapter.calls)
+    another = upload(security_context, child, [('Area of a 2 by 4 rectangle =', None, 'ungraded', SKILL)])
+    assert ask(client, another).json() == {'queued': False, 'state': 'none'} and len(adapter.calls) == calls
 
 
 
