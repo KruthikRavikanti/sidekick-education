@@ -1,0 +1,83 @@
+{
+  "id": "k-oa-a-3-2",
+  "tag": "MATH · PARTS OF A NUMBER",
+  "title": "Many ways to make five",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.OA.A.3-2", "name": "Find several ways to split the same number (5 = 4 + 1 = 3 + 2)", "slip": "Picks parts that don't add up to the whole"},
+  "source": {"label": "A problem like yours", "title": "Ways to make 5", "problem": "Find two ways to make 5.", "kid_answer": "", "answer": "4 + 1, 3 + 2", "open": true},
+  "facts": ["4 + 1 = 5", "3 + 2 = 5", "3 + 3 = 6", "2 + 2 = 4", "6 + 1 = 7", "4 + 3 = 7", "5 + 2 = 7", "5 + 3 = 8"],
+  "trick": "Both parts together must make the whole.",
+  "end": "Four and one, three and two. Both make five!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Find two ways to make five.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "b", "piece": "bond", "at": "left", "whole": 5, "parts": ["?", "?"]}, {"op": "put", "id": "c", "piece": "counters", "at": "right", "groups": [{"n": 5, "color": "orange"}, {"n": 0, "color": "sun"}], "count": false}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Someone says three and three make five. Do you think that works?"},
+      {"turn": {"type": "choose", "ask": "Does 3 + 3 make 5?",
+        "options": [{"id": "yes", "t": "yes", "hear": "yes"}, {"id": "no", "t": "no", "hear": "no"}],
+        "right": "no",
+        "hint": "Count three dots, then three more.",
+        "reply": {
+          "yes": ["Three and three sound close, so lots of kids pick them.", "Let's check with dots."],
+          "no": "Let's check with dots."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Five dots. Move one over. Four and one.", "do": [{"op": "move", "id": "c", "from": 0, "to": 1, "n": 1, "when": 0.4}, {"op": "set", "id": "b", "whole": 5, "parts": [4, 1], "when": 0.8}]},
+        {"t": "Move one more. Three and two.", "do": [{"op": "move", "id": "c", "from": 0, "to": 1, "n": 1, "when": 0.4}, {"op": "set", "id": "b", "whole": 5, "parts": [3, 2], "when": 0.8}]},
+        "Each time, the two parts together still make five."
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "put", "id": "c2", "piece": "counters", "at": "right", "groups": [{"n": 3, "color": "orange"}, {"n": 3, "color": "sun"}]}, {"op": "set", "id": "b", "whole": 6, "parts": [3, 3]}]},
+      {"say": [
+        "Now three and three. Count them all. That's six.",
+        "Six is too many. Three and three don't make five."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c2"}, {"op": "set", "id": "b", "whole": 7, "parts": ["?", "?"]}, {"op": "put", "id": "c3", "piece": "counters", "at": "right", "groups": [{"n": 7, "color": "orange"}], "count": false}]},
+      {"say": "Your turn! Tap every way to make seven."},
+      {"turn": {"type": "pick", "ask": "Tap every way to make 7",
+        "options": [{"id": "61", "t": "6 + 1"}, {"id": "53", "t": "5 + 3"}, {"id": "43", "t": "4 + 3"}, {"id": "52", "t": "5 + 2"}],
+        "right": ["61", "43", "52"],
+        "hint": "Count the first part, then count on the second. Do you land on seven?",
+        "not_yet": "Not quite yet. Check each one. Both parts together must make seven.",
+        "after": "Six and one, four and three, five and two. Five and three makes eight, so it's out."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Both parts together must make the whole!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c3"}, {"op": "set", "id": "b", "whole": 5, "parts": ["?", "?"]}, {"op": "put", "id": "c4", "piece": "counters", "at": "right", "groups": [{"n": 5, "color": "orange"}], "count": false}]},
+      {"say": ["Now back to the problem.", "Tap two ways to make five."]},
+      {"turn": {"type": "pick", "ask": "Tap the ways to make 5",
+        "options": [{"id": "41", "t": "4 + 1"}, {"id": "33", "t": "3 + 3"}, {"id": "32", "t": "3 + 2"}, {"id": "22", "t": "2 + 2"}],
+        "right": ["41", "32"],
+        "hint": "Check each pair. Do the two parts make five?",
+        "not_yet": "Not quite yet. Three and three is six. Two and two is four.",
+        "after": [{"t": "Four and one, three and two. Both make five!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "One number, lots of ways to split it."}
+    ]}
+  ]
+}

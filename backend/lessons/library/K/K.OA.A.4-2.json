@@ -1,0 +1,78 @@
+{
+  "id": "k-oa-a-4-2",
+  "tag": "MATH · MAKING TEN",
+  "title": "Fingers make ten",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.OA.A.4-2", "name": "Find the number that makes 10 with any number 1 to 9", "slip": "Guesses instead of counting up to ten"},
+  "source": {"label": "A problem like yours", "title": "Make ten", "problem": "6 + ? = 10", "kid_answer": "", "answer": "4", "open": true},
+  "facts": ["6 + 4 = 10", "9 + 1 = 10", "3 + 7 = 10"],
+  "trick": "Show the number on your fingers. The fingers still down make ten.",
+  "end": "Four! Six and four make ten.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Six plus what makes ten?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "full", "lines": ["6 + [a] = 10"]}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "How do you think you could find the answer?"},
+      {"turn": {"type": "choose", "ask": "How would you find it?",
+        "options": [{"id": "guess", "t": "guess a number", "hear": "guess a number"}, {"id": "count", "t": "count up to ten", "hear": "count up to ten"}],
+        "right": "count",
+        "hint": "Is there a way to be sure?",
+        "reply": {
+          "guess": ["Lots of kids guess. Sometimes a guess is right, sometimes not.", "Here's a way to be sure every time."],
+          "count": "Yes. Your fingers can help."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "put", "id": "w2", "piece": "write", "at": "left", "lines": ["6 + [a] = 10"]}, {"op": "put", "id": "h", "piece": "hands", "at": "right", "up": 0}]},
+      {"say": [
+        "You have ten fingers.",
+        {"t": "Hold up six.", "do": [{"op": "show", "id": "h", "n": 6, "when": 0.4}]},
+        "The fingers still down are how many more make ten.",
+        {"t": "Count them as they go up. Seven, eight, nine, ten.", "do": [{"op": "show", "id": "h", "n": 10, "when": 0.3}]},
+        {"t": "Four more fingers. Six and four make ten.", "do": [{"op": "fill", "id": "w2", "slot": "a", "value": 4, "when": 0.5}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "w2"}, {"op": "putaway", "id": "h"}, {"op": "put", "id": "w3", "piece": "write", "at": "left", "lines": ["9 + [a] = 10"]}, {"op": "put", "id": "h2", "piece": "hands", "at": "right", "up": 9}]},
+      {"say": "Your turn! Nine fingers are up. How many more make ten?"},
+      {"turn": {"type": "number", "ask": "9 + ? = 10", "right": 1, "proof": "10 - 9 = 1", "tiles": [1, 2, 9], "into": {"id": "w3", "slot": "a"},
+        "hint": "How many fingers are still down?",
+        "not_yet": "Not quite yet. Look for the fingers still down.",
+        "then": [{"op": "show", "id": "h2", "n": 10}],
+        "after": "One! Nine and one make ten."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Show the number on your fingers. The fingers still down make ten!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "w3"}, {"op": "putaway", "id": "h2"}, {"op": "put", "id": "w4", "piece": "write", "at": "left", "lines": ["6 + [a] = 10"]}, {"op": "put", "id": "h3", "piece": "hands", "at": "right", "up": 6}]},
+      {"say": ["Now back to the problem.", "Six plus what makes ten?"]},
+      {"turn": {"type": "number", "ask": "6 + ? = 10", "right": 4, "proof": "10 - 6 = 4", "tiles": [3, 4, 5], "into": {"id": "w4", "slot": "a"},
+        "hint": "Count the fingers still down.",
+        "not_yet": "Not quite yet. Count up from six: seven, eight, nine, ten.",
+        "then": [{"op": "show", "id": "h3", "n": 10}],
+        "after": [{"t": "Four! Six and four make ten.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Three and seven make ten too. Your fingers always know."}
+    ]}
+  ]
+}

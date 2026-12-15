@@ -1,0 +1,77 @@
+{
+  "id": "k-oa-a-4-1",
+  "tag": "MATH · MAKING TEN",
+  "title": "Count the empty boxes",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.OA.A.4-1", "name": "Use a ten frame to find how many more make 10", "slip": "Counts the dots instead of the empty boxes"},
+  "source": {"label": "A problem like yours", "title": "Fill the frame", "problem": "A ten frame has 7 dots. How many more dots fill it?", "kid_answer": "", "answer": "3", "open": true},
+  "facts": ["7 + 3 = 10", "4 + 6 = 10"],
+  "trick": "How many more? Count the empty boxes.",
+  "end": "Three! Seven and three make ten.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "This ten frame has seven dots.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "counters", "at": "full", "groups": [{"n": 7, "color": "orange"}], "layout": "tenframe", "count": false}]},
+        "How many more dots fill it? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "How many more dots do you think we need?"},
+      {"turn": {"type": "choose", "ask": "How many more fill it?",
+        "options": [{"id": "3", "t": "3", "hear": "three"}, {"id": "7", "t": "7", "hear": "seven"}, {"id": "10", "t": "10", "hear": "ten"}],
+        "right": "3",
+        "hint": "Look at the boxes with no dots.",
+        "reply": {
+          "7": ["Seven is how many dots are already there. Lots of kids count those.", "But we need the empty boxes."],
+          "10": ["Ten is how many it holds when it's full.", "Some dots are already in. Let's see how many more."],
+          "3": "Let's fill it and check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "A ten frame has ten boxes. Seven have dots already.",
+        "How many more means how many empty boxes.",
+        {"t": "Fill them one at a time. One, two, three.", "do": [{"op": "add", "id": "c", "group": 0, "n": 3, "color": "sun", "when": 0.4}]},
+        "Three more dots filled it. Seven and three make ten."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "put", "id": "c2", "piece": "counters", "at": "full", "groups": [{"n": 4, "color": "orange"}], "layout": "tenframe", "count": false}]},
+      {"say": "Your turn! This frame has four dots. How many more make ten?"},
+      {"turn": {"type": "number", "ask": "How many more make 10?", "right": 6, "proof": "10 - 4 = 6", "tiles": [4, 6, 10], "slip": 4,
+        "hint": "Count the empty boxes.",
+        "not_yet": "Not quite yet. Skip the dots. Count only the empty boxes.",
+        "then": [{"op": "add", "id": "c2", "group": 0, "n": 6, "color": "sun"}],
+        "after": "Six! Four and six make ten."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "How many more? Count the empty boxes!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c2"}, {"op": "put", "id": "c3", "piece": "counters", "at": "full", "groups": [{"n": 7, "color": "orange"}], "layout": "tenframe", "count": false}]},
+      {"say": ["Now back to the problem.", "Seven dots. How many more fill the frame?"]},
+      {"turn": {"type": "number", "ask": "How many more fill it?", "right": 3, "proof": "10 - 7 = 3", "tiles": [3, 7, 10], "slip": 7,
+        "hint": "Count the empty boxes.",
+        "not_yet": "Not quite yet. The dots are already in. Count the empty boxes.",
+        "then": [{"op": "add", "id": "c3", "group": 0, "n": 3, "color": "sun"}],
+        "after": [{"t": "Three! Seven and three make ten.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "The empty boxes always show how many more."}
+    ]}
+  ]
+}

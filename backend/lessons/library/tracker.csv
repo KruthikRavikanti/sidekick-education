@@ -48,13 +48,13 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 47,K.OA.A.2-1,K,Math,Operations & Algebraic Thinking,Solve add and take-away word problems within 10,Solve 'add to' and 'take from' problems with objects or drawings,done,K/K.OA.A.2-1.json,pass,pass,2026-12-14 22:38,add or take away first; cherries eaten; birds come
 48,K.OA.A.2-2,K,Math,Operations & Algebraic Thinking,Solve add and take-away word problems within 10,Solve 'put together' problems (total unknown),done,K/K.OA.A.2-2.json,pass,pass,2026-12-14 22:36,in all means both groups; big dogs and small dogs; count on
 49,K.OA.A.2-3,K,Math,Operations & Algebraic Thinking,Solve add and take-away word problems within 10,Retell what is happening in the story before solving,done,K/K.OA.A.2-3.json,pass,pass,2026-12-14 22:38,retell what happened first; ducks swim away; kids come
-50,K.OA.A.3-1,K,Math,Operations & Algebraic Thinking,Break numbers up to 10 into two parts,Find one way to split a number into two parts with objects,todo,K/K.OA.A.3-1.json,,,,
-51,K.OA.A.3-2,K,Math,Operations & Algebraic Thinking,Break numbers up to 10 into two parts,Find several ways to split the same number (5 = 4 + 1 = 3 + 2),todo,K/K.OA.A.3-2.json,,,,
-52,K.OA.A.3-3,K,Math,Operations & Algebraic Thinking,Break numbers up to 10 into two parts,Record splits with a drawing or equation,todo,K/K.OA.A.3-3.json,,,,
-53,K.OA.A.4-1,K,Math,Operations & Algebraic Thinking,Find the partner that makes 10,Use a ten frame to find how many more make 10,todo,K/K.OA.A.4-1.json,,,,
-54,K.OA.A.4-2,K,Math,Operations & Algebraic Thinking,Find the partner that makes 10,Find the number that makes 10 with any number 1 to 9,todo,K/K.OA.A.4-2.json,,,,
-55,K.OA.A.5-1,K,Math,Operations & Algebraic Thinking,Add and subtract within 5 quickly,Know addition facts within 5 without counting every object,todo,K/K.OA.A.5-1.json,,,,
-56,K.OA.A.5-2,K,Math,Operations & Algebraic Thinking,Add and subtract within 5 quickly,Know subtraction facts within 5,todo,K/K.OA.A.5-2.json,,,,
+50,K.OA.A.3-1,K,Math,Operations & Algebraic Thinking,Break numbers up to 10 into two parts,Find one way to split a number into two parts with objects,done,K/K.OA.A.3-1.json,pass,pass,2026-12-14 22:40,whole and parts; bond; counters split
+51,K.OA.A.3-2,K,Math,Operations & Algebraic Thinking,Break numbers up to 10 into two parts,Find several ways to split the same number (5 = 4 + 1 = 3 + 2),done,K/K.OA.A.3-2.json,pass,pass,2026-12-14 22:40,3 + 3 isn't 5; ways to make 5 and 7 with pick
+52,K.OA.A.3-3,K,Math,Operations & Algebraic Thinking,Break numbers up to 10 into two parts,Record splits with a drawing or equation,done,K/K.OA.A.3-3.json,pass,pass,2026-12-14 22:41,whole first then parts; fill 8 = 5 + 3
+53,K.OA.A.4-1,K,Math,Operations & Algebraic Thinking,Find the partner that makes 10,Use a ten frame to find how many more make 10,done,K/K.OA.A.4-1.json,pass,pass,2026-12-14 22:41,count the empty boxes; tenframe add sun dots
+54,K.OA.A.4-2,K,Math,Operations & Algebraic Thinking,Find the partner that makes 10,Find the number that makes 10 with any number 1 to 9,done,K/K.OA.A.4-2.json,pass,pass,2026-12-14 22:43,fingers down make ten; hands
+55,K.OA.A.5-1,K,Math,Operations & Algebraic Thinking,Add and subtract within 5 quickly,Know addition facts within 5 without counting every object,done,K/K.OA.A.5-1.json,pass,pass,2026-12-14 22:42,"start big, count on"
+56,K.OA.A.5-2,K,Math,Operations & Algebraic Thinking,Add and subtract within 5 quickly,Know subtraction facts within 5,done,K/K.OA.A.5-2.json,pass,pass,2026-12-14 22:43,start isn't a hop; numberpath back
 57,GA-K-MDR.7.3-1,K,Math,,Ask and answer questions with simple data (Georgia K),Answer questions using a simple graph or sorted objects,todo,K/GA-K-MDR.7.3-1.json,,,,
 58,GA-K-NR.1.4-1,K,Math,,"Coins: pennies, nickels, dimes (Georgia K)","Identify pennies, nickels, and dimes by look",todo,K/GA-K-NR.1.4-1.json,,,,
 59,GA-K-NR.1.4-2,K,Math,,"Coins: pennies, nickels, dimes (Georgia K)",Know the name and value of each coin,todo,K/GA-K-NR.1.4-2.json,,,,

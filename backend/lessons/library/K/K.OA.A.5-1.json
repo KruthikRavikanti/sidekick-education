@@ -1,0 +1,81 @@
+{
+  "id": "k-oa-a-5-1",
+  "tag": "MATH · QUICK ADDING",
+  "title": "Start big, count on",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.OA.A.5-1", "name": "Know addition facts within 5 without counting every object", "slip": "Counts all from 1 every time"},
+  "source": {"label": "A problem like yours", "title": "Add", "problem": "2 + 3 = ?", "kid_answer": "", "answer": "5", "open": true},
+  "facts": ["2 + 3 = 5", "3 + 2 = 5", "4 + 1 = 5", "1 + 3 = 4"],
+  "trick": "Start with the bigger number. Count on the smaller one.",
+  "end": "Five! Three, then four, five.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Two plus three.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "left", "lines": ["2 + 3 = [a]"]}, {"op": "put", "id": "c", "piece": "counters", "at": "right", "groups": [{"n": 2, "color": "orange"}, {"n": 3, "color": "sun"}], "count": false}]},
+        "How many in all? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Where would you start counting?"},
+      {"turn": {"type": "choose", "ask": "Where do you start?",
+        "options": [{"id": "one", "t": "at 1", "hear": "at one"}, {"id": "three", "t": "at 3", "hear": "at three"}],
+        "right": "three",
+        "hint": "Which number is bigger, two or three?",
+        "reply": {
+          "one": ["Counting from one works, and lots of kids do it.", "But there's a faster way. Watch."],
+          "three": "Yes! Let's see why that's faster."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Three is the bigger number. Hold it in your head.", "do": [{"op": "mark", "id": "c", "part": "g1", "style": "glow", "when": 0.3}]},
+        {"t": "Now count on two more. Four, five.", "do": [{"op": "mark", "id": "c", "part": "g1", "style": "off", "when": 0.05}, {"op": "mark", "id": "c", "part": "g0", "style": "glow", "when": 0.4}]},
+        {"t": "Two plus three is five. No need to count every dot.", "do": [{"op": "mark", "id": "c", "part": "g0", "style": "off", "when": 0.05}, {"op": "fill", "id": "w", "slot": "a", "value": 5, "when": 0.5}]},
+        "The more you do it, the faster you'll just know it."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "putaway", "id": "c"}, {"op": "put", "id": "w2", "piece": "write", "at": "left", "lines": ["4 + 1 = [a]"]}, {"op": "put", "id": "c2", "piece": "counters", "at": "right", "groups": [{"n": 4, "color": "orange"}, {"n": 1, "color": "sun"}], "count": false}]},
+      {"say": "Your turn! Four plus one. Start at four. Count on one."},
+      {"turn": {"type": "number", "ask": "4 + 1 = ?", "right": 5, "proof": "4 + 1 = 5", "tiles": [4, 5, 6], "into": {"id": "w2", "slot": "a"},
+        "hint": "Say four. What comes next?",
+        "not_yet": "Not quite yet. Start at four and say just one more number.",
+        "after": "Five! Four, then five."}},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "c2"}, {"op": "set", "id": "w2", "lines": ["1 + 3 = [b]"]}]},
+      {"say": "One plus three. Which number do you start with?"},
+      {"turn": {"type": "number", "ask": "1 + 3 = ?", "right": 4, "proof": "1 + 3 = 4", "tiles": [3, 4, 5], "into": {"id": "w2", "slot": "b"},
+        "hint": "Start with three, the bigger number. Count on one.",
+        "not_yet": "Not quite yet. Start at three, then say one more number.",
+        "after": "Four! You started big."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Start with the bigger number. Count on the smaller one!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "w2"}, {"op": "put", "id": "w3", "piece": "write", "at": "full", "lines": ["2 + 3 = [a]"]}]},
+      {"say": ["Now back to the problem.", "Two plus three. Start big and count on."]},
+      {"turn": {"type": "number", "ask": "2 + 3 = ?", "right": 5, "proof": "2 + 3 = 5", "tiles": [4, 5, 6], "into": {"id": "w3", "slot": "a"},
+        "hint": "Start at three. Count on two.",
+        "not_yet": "Not quite yet. Say three, then four, five.",
+        "after": [{"t": "Five! Three, then four, five.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Soon you won't need to count at all."}
+    ]}
+  ]
+}

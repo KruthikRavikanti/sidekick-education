@@ -1,0 +1,76 @@
+{
+  "id": "k-oa-a-5-2",
+  "tag": "MATH · QUICK TAKE AWAY",
+  "title": "Hop back, don't count the start",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.OA.A.5-2", "name": "Know subtraction facts within 5", "slip": "Counts the starting number when counting back"},
+  "source": {"label": "A problem like yours", "title": "Take away", "problem": "5 - 2 = ?", "kid_answer": "", "answer": "3", "open": true},
+  "facts": ["5 - 2 = 3", "4 - 3 = 1"],
+  "trick": "Start on the first number. Each hop back counts one.",
+  "end": "Three! Two hops back from five.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Five minus two.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "full", "lines": ["5 - 2 = [a]"]}]},
+        "What's left? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Someone counted back like this: five, four. So they said four. What do you think?"},
+      {"turn": {"type": "choose", "ask": "Is 5 - 2 = 4?",
+        "options": [{"id": "yes", "t": "yes", "hear": "yes"}, {"id": "no", "t": "no", "hear": "no"}],
+        "right": "no",
+        "hint": "Did they take away two, or just one?",
+        "reply": {
+          "yes": ["Lots of kids count the five as one of the steps.", "But five is where we start. Let's hop and see."],
+          "no": "Let's hop and see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "put", "id": "np", "piece": "numberpath", "at": "full", "to": 10, "on": 5}]},
+      {"say": [
+        "Start on five. Five isn't a hop. It's where we stand.",
+        {"t": "Hop back one. Four.", "do": [{"op": "hop", "id": "np", "n": -1, "when": 0.3}]},
+        {"t": "Hop back two. Three.", "do": [{"op": "hop", "id": "np", "n": -1, "when": 0.3}]},
+        "Two hops back from five lands on three. Five minus two is three."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "np"}, {"op": "put", "id": "np2", "piece": "numberpath", "at": "full", "to": 10, "on": 4}]},
+      {"say": "Your turn! Four minus three. Start on four. Hop back three with the buttons."},
+      {"turn": {"type": "adjust", "ask": "4 - 3: hop back 3", "on": "np2", "right": 1,
+        "hint": "Press hop back three times. Count each hop.",
+        "not_yet": "Not quite yet. Start on four. One hop, two hops, three hops.",
+        "after": "One! Four minus three is one."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Start on the first number. Each hop back counts one!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "np2"}, {"op": "put", "id": "w2", "piece": "write", "at": "left", "lines": ["5 - 2 = [a]"]}, {"op": "put", "id": "np3", "piece": "numberpath", "at": "right", "to": 10, "on": 5}]},
+      {"say": ["Now back to the problem.", "Five minus two. Start on five, hop back two."]},
+      {"turn": {"type": "number", "ask": "5 - 2 = ?", "right": 3, "proof": "5 - 2 = 3", "tiles": [3, 4, 7], "slip": 4, "into": {"id": "w2", "slot": "a"},
+        "hint": "Don't count five. Hop back: four, three.",
+        "not_yet": "Not quite yet. Five is the start, not a hop. Hop back two.",
+        "then": [{"op": "hop", "id": "np3", "n": -2}],
+        "after": [{"t": "Three! Two hops back from five.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Start where you are, then count the hops."}
+    ]}
+  ]
+}
