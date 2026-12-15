@@ -1,0 +1,375 @@
+{
+ "id": "rf-1-3-3",
+ "tag": "READING · QUIET E",
+ "title": "The quiet e",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.1.3-3",
+  "name": "Know final -e and vowel team patterns for long vowels",
+  "slip": "Reads cape as cap"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cap and cape",
+  "problem": "Read each pair: cap / cape, kit / kite, hop / hope.",
+  "kid_answer": "",
+  "answer": "cap, cape, kit, kite, hop, hope",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A quiet e at the end makes the vowel say its name.",
+ "end": "The quiet e makes the vowel say its name!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the word cape.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "v",
+         "piece": "vowelsound",
+         "at": "full",
+         "word": "cape",
+         "spot": 1,
+         "sound": "long",
+         "big": true,
+         "quiet": true
+        }
+       ]
+      },
+      "Cape ends with an e. Does that e change anything? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Look at the a in cape. Which sound does it make?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which sound?",
+      "options": [
+       {
+        "id": "short",
+        "t": "icon:apple",
+        "hear": "a, like apple"
+       },
+       {
+        "id": "long",
+        "t": "icon:rain",
+        "hear": "A, like rain"
+       }
+      ],
+      "right": "long",
+      "hint": "Look at the e at the end.",
+      "reply": {
+       "short": [
+        "Lots of kids read cape as cap.",
+        "But the e at the end is a quiet helper. It makes the a say its name: A."
+       ],
+       "long": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The e at the end is quiet. You don't hear it.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "v",
+         "part": "word",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "But it makes the a say its name. Cape!",
+       "do": [
+        {
+         "op": "sign",
+         "id": "v",
+         "when": 0.3
+        },
+        {
+         "op": "key",
+         "id": "v",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "v"
+      },
+      {
+       "op": "put",
+       "id": "ss",
+       "piece": "soundspell",
+       "at": "full",
+       "sound": "long a",
+       "spellings": [
+        {
+         "s": "a_e",
+         "word": "cape"
+        },
+        {
+         "s": "ai",
+         "word": "rain",
+         "icon": "rain"
+        }
+       ],
+       "shown": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Two vowels side by side can do it too.",
+      {
+       "t": "In rain, a and i team up. The a says its name.",
+       "do": [
+        {
+         "op": "show",
+         "id": "ss",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "ss"
+      },
+      {
+       "op": "put",
+       "id": "v2",
+       "piece": "vowelsound",
+       "at": "full",
+       "word": "hope",
+       "spot": 1,
+       "sound": "long",
+       "big": true,
+       "quiet": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Hope. Which sound does the o make?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which sound?",
+      "must": true,
+      "options": [
+       {
+        "id": "short",
+        "t": "icon:octopus",
+        "hear": "o, like octopus"
+       },
+       {
+        "id": "long",
+        "t": "icon:boat",
+        "hear": "O, like boat"
+       }
+      ],
+      "right": "long",
+      "hint": "Is there a quiet e at the end?",
+      "not_yet": "Not quite yet. The quiet e makes the o say its name.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "v2"
+       }
+      ],
+      "after": "O, like boat. Hope!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A quiet e at the end makes the vowel say its name!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "v2"
+      },
+      {
+       "op": "put",
+       "id": "bn",
+       "piece": "bins",
+       "at": "full",
+       "big": true,
+       "bins": [
+        "Quick sound",
+        "Says its name"
+       ],
+       "cards": [
+        "kit",
+        "kite",
+        "hop",
+        "hope"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Sort the words. Which vowels say their name?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort the words",
+      "on": "bn",
+      "right": {
+       "kit": 0,
+       "kite": 1,
+       "hop": 0,
+       "hope": 1
+      },
+      "hint": "Look for the quiet e.",
+      "not_yet": "Not quite yet. Words with a quiet e say the vowel's name.",
+      "after": [
+       {
+        "t": "The quiet e makes the vowel say its name!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look for the quiet e at the end."
+    }
+   ]
+  }
+ ]
+}

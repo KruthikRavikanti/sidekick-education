@@ -84,3 +84,8 @@
 - write with no size draws big: a filled sentence over about 22 characters runs off a phone. Use size small for long sentences.
 - Icons on cream cards (bins, sort cards) can wash out (snow, rain, rock, bed). For K to 1 sorts with tricky icons, use short word cards.
 - vowelsound: use big: true for K to 2, and quiet: true whenever the board must not give the answer away (the sound name shows only after sign, set or a switch).
+- bins: use big: true for K to 2 (2 bins go 460 wide; 3 or 4 bins stay 620). All K and grade 1 bins lessons now use it.
+- syllables: the joined word now shows with no gap between beats, centered (it used to read "rab bit").
+- scoops: the piece is as wide as its sentence now, so short sentences print larger on phones.
+- Choose options: keep the two or three options together under about 30 characters, or the turn card shrinks to tiny print on desktop. A retell can be "lost it, found it".
+- Reading a printed word with text options lets a kid match letters by eye. Better: key-word picture options (icon:apple for short a, icon:rain for long a), rhymes ("said, like red"), or meaning ("now" / "before").

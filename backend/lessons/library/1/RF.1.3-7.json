@@ -1,0 +1,330 @@
+{
+ "id": "rf-1-3-7",
+ "tag": "READING · HEART WORDS",
+ "title": "Words to know by heart",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.1.3-7",
+  "name": "Read irregularly spelled grade-level words",
+  "slip": "Sounds out words that break the rules"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Said",
+  "problem": "Read: said, was, come, they, what.",
+  "kid_answer": "",
+  "answer": "said, was, come, they, what",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Some words break the rules. Learn them by heart, like a friend's face.",
+ "end": "said, was, come, they, what. Heart words!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the word said.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "flashcard",
+         "at": "full",
+         "front": "said",
+         "back": "said rhymes with red"
+        }
+       ]
+      },
+      "Said. Can you sound it out? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How do you say this word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "options": [
+       {
+        "id": "paid",
+        "t": "said, like paid",
+        "hear": "sayd"
+       },
+       {
+        "id": "red",
+        "t": "said, like red",
+        "hear": "sed"
+       }
+      ],
+      "right": "red",
+      "hint": "Think of how people talk: she said hi.",
+      "reply": {
+       "paid": [
+        "Lots of kids sound it out that way, because ai often says A.",
+        "But said breaks the rule. It sounds like sed, like red."
+       ],
+       "red": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Said. The a and i don't say A here.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "f",
+         "part": "card",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "It sounds like sed. It rhymes with red.",
+       "do": [
+        {
+         "op": "flip",
+         "id": "f",
+         "side": "back",
+         "when": 0.4
+        }
+       ]
+      },
+      "Words like this are heart words. You learn them by heart."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "flashcard",
+       "at": "full",
+       "front": "was",
+       "back": "was rhymes with fuzz"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How do you say was?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "must": true,
+      "options": [
+       {
+        "id": "has",
+        "t": "was, like has",
+        "hear": "wass"
+       },
+       {
+        "id": "fuzz",
+        "t": "was, like fuzz",
+        "hear": "wuz"
+       }
+      ],
+      "right": "fuzz",
+      "hint": "I was happy.",
+      "not_yet": "Not quite yet. Was breaks the rule. It sounds like wuz.",
+      "then": [
+       {
+        "op": "flip",
+        "id": "f2",
+        "side": "back"
+       }
+      ],
+      "after": "Was rhymes with fuzz!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some words break the rules. Learn them by heart, like a friend's face!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "flashcard",
+       "at": "full",
+       "front": "come",
+       "back": "come rhymes with hum"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Come. How do you say it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "must": true,
+      "options": [
+       {
+        "id": "home",
+        "t": "come, like home",
+        "hear": "kome"
+       },
+       {
+        "id": "hum",
+        "t": "come, like hum",
+        "hear": "kum"
+       }
+      ],
+      "right": "hum",
+      "then": [
+       {
+        "op": "flip",
+        "id": "f3",
+        "side": "back"
+       }
+      ],
+      "hint": "Come here!",
+      "not_yet": "Not quite yet. The e is no help here. Come rhymes with hum.",
+      "after": [
+       {
+        "t": "said, was, come, they, what. Heart words!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Know heart words by sight."
+    }
+   ]
+  }
+ ]
+}

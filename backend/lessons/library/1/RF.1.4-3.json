@@ -1,0 +1,384 @@
+{
+ "id": "rf-1-4-3",
+ "tag": "READING · DOES IT MAKE SENSE?",
+ "title": "Stop, check, and fix it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.1.4-3",
+  "name": "Use context to confirm or self-correct, rereading as needed",
+  "slip": "Keeps reading after errors that do not make sense"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The horse ran",
+  "problem": "You read \"The horse ran to the born.\" Did that make sense? Fix it.",
+  "kid_answer": "",
+  "answer": "No. The horse ran to the barn.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "If it doesn't make sense, stop. Look again and reread.",
+ "end": "The horse ran to the barn. Now it makes sense!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what a reader read.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "sp",
+         "piece": "storypage",
+         "at": "full",
+         "lines": [
+          "The horse ran",
+          "to the born."
+         ]
+        }
+       ]
+      },
+      "A reader read it like this: the horse ran to the born.",
+      "Did that make sense? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does that make sense?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Make sense?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can a horse run to a born?",
+      "reply": {
+       "yes": [
+        "Lots of kids keep reading even when it sounds funny.",
+        "But a horse can't run to a born. Let's stop and check."
+       ],
+       "no": "Yes! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Born. Hmm. That doesn't make sense.",
+       "do": [
+        {
+         "op": "light",
+         "id": "sp",
+         "words": [
+          5
+         ],
+         "when": 0.3
+        }
+       ]
+      },
+      "Stop. Look at the letters again: b, a, r, n."
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sp"
+      },
+      {
+       "op": "put",
+       "id": "sp2",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "The horse ran",
+        "to the barn."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Barn! Reread it: the horse ran to the barn.",
+       "do": [
+        {
+         "op": "light",
+         "id": "sp2",
+         "words": [
+          5
+         ],
+         "when": 0.2
+        }
+       ]
+      },
+      "Now it makes sense."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sp2"
+      },
+      {
+       "op": "put",
+       "id": "sp3",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "I ride my bike",
+        "to the pork."
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A reader read this: I ride my bike to the pork. Tap the word that doesn't make sense."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the word",
+      "on": "sp3",
+      "right": [
+       6
+      ],
+      "hint": "Where do you ride a bike?",
+      "not_yet": "Not quite yet. Which word sounds funny?",
+      "then": [
+       {
+        "op": "light",
+        "id": "sp3",
+        "words": [
+         6
+        ]
+       }
+      ],
+      "after": "Pork! It should be park."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "If it doesn't make sense, stop. Look again and reread!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sp3"
+      },
+      {
+       "op": "put",
+       "id": "sp4",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "The horse ran",
+        "to the born."
+       ]
+      },
+      {
+       "op": "light",
+       "id": "sp4",
+       "words": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The horse ran to the born. Fix it."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fix it",
+      "must": true,
+      "options": [
+       {
+        "id": "burn",
+        "t": "burn",
+        "hear": "burn"
+       },
+       {
+        "id": "barn",
+        "t": "barn",
+        "hear": "barn"
+       },
+       {
+        "id": "born",
+        "t": "born",
+        "hear": "born"
+       }
+      ],
+      "right": "barn",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "sp4"
+       },
+       {
+        "op": "put",
+        "id": "sp5",
+        "piece": "storypage",
+        "at": "full",
+        "lines": [
+         "The horse ran",
+         "to the barn."
+        ]
+       },
+       {
+        "op": "light",
+        "id": "sp5",
+        "words": [
+         5
+        ]
+       }
+      ],
+      "hint": "Where does a horse live?",
+      "not_yet": "Not quite yet. Look at the letters: b, a, r, n.",
+      "after": [
+       {
+        "t": "The horse ran to the barn. Now it makes sense!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Stop and fix it when it sounds funny."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,390 @@
+{
+ "id": "rf-1-3-2",
+ "tag": "READING · READ EVERY LETTER",
+ "title": "Read all the way through",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.1.3-2",
+  "name": "Decode regularly spelled one-syllable words",
+  "slip": "Guesses from the first letter"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Flag",
+  "problem": "Read: flag, best, jump, trip.",
+  "kid_answer": "",
+  "answer": "flag, best, jump, trip",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read every letter, start to end. Don't guess from the first one.",
+ "end": "flag, best, jump, trip!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the word flag, one letter on each tile.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "blend",
+         "at": "full",
+         "word": "flag",
+         "sounds": [
+          "f",
+          "l",
+          "a",
+          "g"
+         ]
+        }
+       ]
+      },
+      "Flag. Can you read every letter? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does this word say?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What word?",
+      "options": [
+       {
+        "id": "fish",
+        "t": "fish",
+        "hear": "fish"
+       },
+       {
+        "id": "flag",
+        "t": "flag",
+        "hear": "flag"
+       }
+      ],
+      "right": "flag",
+      "hint": "Look past the f. What comes next?",
+      "reply": {
+       "fish": [
+        "Lots of kids see f and guess.",
+        "But fish has an i and an s. Let's read every letter."
+       ],
+       "flag": "Yes! Let's read it sound by sound."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "f.",
+       "do": [
+        {
+         "op": "sound",
+         "id": "b",
+         "i": 0,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "l.",
+       "do": [
+        {
+         "op": "sound",
+         "id": "b",
+         "i": 1,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "a, like apple.",
+       "do": [
+        {
+         "op": "sound",
+         "id": "b",
+         "i": 2,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "g.",
+       "do": [
+        {
+         "op": "sound",
+         "id": "b",
+         "i": 3,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Slide them together. Flag!",
+       "do": [
+        {
+         "op": "sound",
+         "id": "b",
+         "when": 0.05
+        },
+        {
+         "op": "slide",
+         "id": "b",
+         "when": 0.4
+        }
+       ]
+      },
+      "Every letter helps. None get skipped."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "blend",
+       "at": "full",
+       "word": "jump",
+       "sounds": [
+        "j",
+        "u",
+        "m",
+        "p"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Read every letter. What word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What word?",
+      "must": true,
+      "options": [
+       {
+        "id": "jam",
+        "t": "jam",
+        "hear": "jam"
+       },
+       {
+        "id": "jump",
+        "t": "jump",
+        "hear": "jump"
+       },
+       {
+        "id": "just",
+        "t": "just",
+        "hear": "just"
+       }
+      ],
+      "right": "jump",
+      "hint": "j, u, m, p.",
+      "not_yet": "Not quite yet. Look at the last two letters: m, p.",
+      "then": [
+       {
+        "op": "slide",
+        "id": "b2"
+       }
+      ],
+      "after": "Jump! j, u, m, p."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read every letter, start to end. Don't guess from the first one!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "blend",
+       "at": "full",
+       "word": "trip",
+       "sounds": [
+        "t",
+        "r",
+        "i",
+        "p"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Trip. Read every letter."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What word?",
+      "must": true,
+      "options": [
+       {
+        "id": "trap",
+        "t": "trap",
+        "hear": "trap"
+       },
+       {
+        "id": "drip",
+        "t": "drip",
+        "hear": "drip"
+       },
+       {
+        "id": "trip",
+        "t": "trip",
+        "hear": "trip"
+       }
+      ],
+      "right": "trip",
+      "then": [
+       {
+        "op": "slide",
+        "id": "b3"
+       }
+      ],
+      "hint": "Read it sound by sound: t, r, i, p.",
+      "not_yet": "Not quite yet. Check the first letter and the vowel.",
+      "after": [
+       {
+        "t": "flag, best, jump, trip!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read each word all the way through."
+    }
+   ]
+  }
+ ]
+}

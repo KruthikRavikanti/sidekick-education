@@ -283,7 +283,8 @@
         "cold floor",
         "soft chair",
         "wet grass"
-       ]
+       ],
+       "big": true
       }
      ]
     },

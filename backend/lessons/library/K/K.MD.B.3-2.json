@@ -69,7 +69,8 @@
           "icon:flatcircle",
           "icon:flatsquare",
           "icon:flatsquare"
-         ]
+         ],
+         "big": true
         },
         {
          "op": "drop",
@@ -333,7 +334,8 @@
         "icon:cat",
         "icon:dog",
         "icon:dog"
-       ]
+       ],
+       "big": true
       },
       {
        "op": "drop",

@@ -1,0 +1,381 @@
+{
+ "id": "rf-1-4-2",
+ "tag": "READING · READ WITH FEELING",
+ "title": "Sound like you mean it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.1.4-2",
+  "name": "Read aloud with accuracy, rate, and expression",
+  "slip": "Reads word by word in a flat voice"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "We won!",
+  "problem": "Read it like you are excited: \"We won the game!\"",
+  "kid_answer": "",
+  "answer": "We won the game! (in an excited voice)",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read in scoops, and let the end mark tell you how to sound.",
+ "end": "We won the game! Smooth and excited!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with an exclamation mark at the end.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "scoops",
+         "at": "full",
+         "text": "We won the game!"
+        }
+       ]
+      },
+      "How should it sound when you read it? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How should this sentence sound?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How should it sound?",
+      "options": [
+       {
+        "id": "flat",
+        "t": "one word at a time",
+        "hear": "We. Won. The. Game."
+       },
+       {
+        "id": "excited",
+        "t": "excited!",
+        "hear": "We won the game!"
+       }
+      ],
+      "right": "excited",
+      "hint": "Look at the mark at the end.",
+      "reply": {
+       "flat": [
+        "Lots of kids read one word at a time in a flat voice.",
+        "But the mark at the end says: read it with feeling!"
+       ],
+       "excited": "Yes! Let's see how readers do it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "scoops",
+       "at": "full",
+       "text": "The little dog ran to the park."
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Good readers scoop words together.",
+       "do": [
+        {
+         "op": "scoop",
+         "id": "s2",
+         "after": [
+          2
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      "The little dog. Ran to the park. Smooth, like talking."
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "scoops",
+       "at": "full",
+       "text": "We won the game!"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "This one ends with an exclamation mark. That means: sound excited!",
+       "do": [
+        {
+         "op": "mark",
+         "id": "s3",
+         "part": "w3",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "We WON the game!",
+       "do": [
+        {
+         "op": "stress",
+         "id": "s3",
+         "i": 1,
+         "when": 0.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s3"
+      },
+      {
+       "op": "put",
+       "id": "s4",
+       "piece": "scoops",
+       "at": "full",
+       "text": "My cat ran up the big tree."
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which way sounds smooth?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which way?",
+      "must": true,
+      "options": [
+       {
+        "id": "word",
+        "t": "one word at a time",
+        "hear": "My. Cat. Ran. Up. The. Big. Tree."
+       },
+       {
+        "id": "scoops",
+        "t": "in scoops",
+        "hear": "My cat ran up the big tree."
+       }
+      ],
+      "right": "scoops",
+      "hint": "Which one sounds like talking?",
+      "not_yet": "Not quite yet. Listen again. Which one sounds like talking?",
+      "then": [
+       {
+        "op": "scoop",
+        "id": "s4",
+        "after": [
+         1
+        ]
+       }
+      ],
+      "after": "In scoops! My cat. Ran up the big tree."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read in scoops, and let the end mark tell you how to sound!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s4"
+      },
+      {
+       "op": "put",
+       "id": "s5",
+       "piece": "scoops",
+       "at": "full",
+       "text": "We won the game!"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "We won the game! How do you read it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How do you read it?",
+      "must": true,
+      "options": [
+       {
+        "id": "ask",
+        "t": "like asking",
+        "hear": "We won the game?"
+       },
+       {
+        "id": "excited",
+        "t": "excited!",
+        "hear": "We won the game!"
+       },
+       {
+        "id": "sleepy",
+        "t": "sleepy",
+        "hear": "we won the game."
+       }
+      ],
+      "right": "excited",
+      "then": [
+       {
+        "op": "stress",
+        "id": "s5",
+        "i": 1
+       }
+      ],
+      "hint": "Look at the exclamation mark.",
+      "not_yet": "Not quite yet. The exclamation mark means excited!",
+      "after": [
+       {
+        "t": "We won the game! Smooth and excited!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Scoop the words and read with feeling."
+    }
+   ]
+  }
+ ]
+}

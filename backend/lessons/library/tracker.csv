@@ -36,8 +36,8 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 35,K.MD.A.2-1,K,Math,Measurement & Data,Compare two objects directly,Line up ends to compare which is longer or taller,done,K/K.MD.A.2-1.json,pass,pass,2026-12-14 22:24,crayon starts farther over; line up ends; cubes
 36,K.MD.A.2-2,K,Math,Measurement & Data,Compare two objects directly,Compare weights by holding or using a balance,done,K/K.MD.A.2-2.json,pass,pass,2026-12-14 22:23,new piece weighpans; big balloon vs small rock
 37,K.MD.A.2-3,K,Math,Measurement & Data,Compare two objects directly,"Use comparison words: longer, shorter, heavier, lighter",done,K/K.MD.A.2-3.json,pass,pass,2026-12-14 22:22,opposite words; write blank with word tiles
-38,K.MD.B.3-1,K,Math,Measurement & Data,Sort objects into categories and count them,Sort objects into given categories,done,K/K.MD.B.3-1.json,pass,pass,2026-12-14 22:27,food and toys bins; orange car keeps the rule; sort turn animals and food
-39,K.MD.B.3-2,K,Math,Measurement & Data,Sort objects into categories and count them,Count how many are in each category,done,K/K.MD.B.3-2.json,pass,pass,2026-12-14 22:28,"count one box; countboards circles dimmed, squares counted"
+38,K.MD.B.3-1,K,Math,Measurement & Data,Sort objects into categories and count them,Sort objects into given categories,done,K/K.MD.B.3-1.json,pass,pass,2026-12-15 01:23,food and toys bins; orange car keeps the rule; sort turn animals and food
+39,K.MD.B.3-2,K,Math,Measurement & Data,Sort objects into categories and count them,Count how many are in each category,done,K/K.MD.B.3-2.json,pass,pass,2026-12-15 01:24,"count one box; countboards circles dimmed, squares counted"
 40,K.MD.B.3-3,K,Math,Measurement & Data,Sort objects into categories and count them,Order categories by count (most to fewest),done,K/K.MD.B.3-3.json,pass,pass,2026-12-14 22:28,big cats vs more dogs; towers; order turn whales ants bees
 41,K.NBT.A.1-1,K,Math,Number & Operations in Base Ten,Teen numbers are ten and some ones,Show a teen number as a full ten frame plus extra ones,done,K/K.NBT.A.1-1.json,pass,pass,2026-12-14 22:30,the 1 in 14 is a full ten; tenframes; fill 17 = 10 + 7
 42,K.NBT.A.1-2,K,Math,Number & Operations in Base Ten,Teen numbers are ten and some ones,Write a teen number as 10 + ones (16 = 10 + 6),done,K/K.NBT.A.1-2.json,pass,pass,2026-12-14 22:30,1 + 6 is only 7; 16 = 10 + 6; fill 13
@@ -73,7 +73,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 72,L.K.2-4,K,Reading/ELA,Language,"Capitals, punctuation, spelling",Spell simple words phonetically,done,K/L.K.2-4.json,pass,pass,2026-12-14 23:00,stretch the word; order letter tiles for bug and pig
 73,L.K.4-1,K,Reading/ELA,Language,Figure out word meanings,Know new meanings for familiar words (duck as a bird and duck as an action),done,K/L.K.4-1.json,pass,pass,2026-12-14 23:01,duck and bat meanings; multimeaning tap
 74,L.K.4-2,K,Reading/ELA,Language,Figure out word meanings,"Use common inflections and affixes (-ed, -s, re-, un-) as clues",done,K/L.K.4-2.json,pass,pass,2026-12-14 23:16,"un means not, ed already happened; wordparts"
-75,L.K.5-1,K,Reading/ELA,Language,Word relationships,"Sort objects into categories (shapes, foods)",done,K/L.K.5-1.json,pass,pass,2026-12-14 23:02,what kind of thing; color trap; sort foods animals
+75,L.K.5-1,K,Reading/ELA,Language,Word relationships,"Sort objects into categories (shapes, foods)",done,K/L.K.5-1.json,pass,pass,2026-12-15 01:24,what kind of thing; color trap; sort foods animals
 76,L.K.5-2,K,Reading/ELA,Language,Word relationships,Use opposites for common verbs and adjectives,done,K/L.K.5-2.json,pass,pass,2026-12-14 23:03,opposite is the other end; shades line; opposites fill
 77,L.K.5-3,K,Reading/ELA,Language,Word relationships,Connect words to real-life use (places at school that are colorful),done,K/L.K.5-3.json,pass,pass,2026-12-14 23:03,soft and loud things; picturerow and pick
 78,L.K.5-4,K,Reading/ELA,Language,Word relationships,"Act out shades of meaning among verbs (walk, march, strut)",done,K/L.K.5-4.json,pass,pass,2026-12-14 23:16,walk jog run sprint shades; quiet to loud order
@@ -83,7 +83,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 82,RF.K.1-3,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Know words are separated by spaces,done,K/RF.K.1-3.json,pass,pass,2026-12-14 23:44,spaces split words; count words
 83,RF.K.1-4,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Name all upper- and lowercase letters,done,K/RF.K.1-4.json,pass,pass,2026-12-14 23:08,"b bat then ball, d doughnut then stick; letterform strokes"
 84,RF.K.2-1,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Recognize and produce rhyming words,done,K/RF.K.2-1.json,pass,pass,2026-12-14 23:10,rhymes match at the end; wordfamily at; car star jar
-85,RF.K.2-2,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,"Count, say, blend, and segment syllables",done,K/RF.K.2-2.json,pass,pass,2026-12-14 23:10,clap every beat; syllables banana elephant
+85,RF.K.2-2,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,"Count, say, blend, and segment syllables",done,K/RF.K.2-2.json,pass,pass,2026-12-15 01:26,clap every beat; syllables banana elephant
 86,RF.K.2-3,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Blend and segment onsets and rimes (c-at),done,K/RF.K.2-3.json,pass,pass,2026-12-14 23:11,blend onset and rime; take away first sound
 87,RF.K.2-4,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,"Isolate first, middle, and last sounds in CVC words",done,K/RF.K.2-4.json,pass,pass,2026-12-14 23:12,"sound not name; first, middle, last in sun and bus"
 88,RF.K.2-5,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Add or change sounds to make new words (cat to bat),done,K/RF.K.2-5.json,pass,pass,2026-12-14 23:12,"change one sound; wordladder cat bat, pin pan"
@@ -108,7 +108,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 107,RL.K.10-1,K,Reading/ELA,Reading: Literature,Group reading of stories,Engage in group reading activities with purpose and understanding,done,K/RL.K.10-1.json,pass,pass,2026-12-14 23:34,join in on the repeated line; poem highlight
 108,RL.K.2-1,K,Reading/ELA,Reading: Literature,Retell familiar stories,Retell a story with key details in order,done,K/RL.K.2-1.json,pass,pass,2026-12-14 23:36,first next then last; storymap sort
 109,RL.K.2-2,K,Reading/ELA,Reading: Literature,Retell familiar stories,"Tell beginning, middle, and end",done,K/RL.K.2-2.json,pass,pass,2026-12-14 23:35,beginning middle end; plant water grow
-110,RL.K.3-1,K,Reading/ELA,Reading: Literature,"Characters, setting, major events",Name the characters and setting,done,K/RL.K.3-1.json,pass,pass,2026-12-14 23:36,"characters who, setting where; bins"
+110,RL.K.3-1,K,Reading/ELA,Reading: Literature,"Characters, setting, major events",Name the characters and setting,done,K/RL.K.3-1.json,pass,pass,2026-12-15 01:24,"characters who, setting where; bins"
 111,RL.K.3-2,K,Reading/ELA,Reading: Literature,"Characters, setting, major events",Identify major events in a story,done,K/RL.K.3-2.json,pass,pass,2026-12-14 23:39,take-it-out test for big events
 112,RL.K.4-1,K,Reading/ELA,Reading: Literature,Ask about unknown words in a story,Ask and answer questions about unknown words in a text,done,K/RL.K.4-1.json,pass,pass,2026-12-14 23:38,"notice new words; famished, drowsy clues"
 113,RL.K.5-1,K,Reading/ELA,Reading: Literature,Common types of texts,Recognize storybooks and poems,done,K/RL.K.5-1.json,pass,pass,2026-12-14 23:38,poem short lines that rhyme vs story
@@ -140,7 +140,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 139,1.MD.B.3-1,1,Math,Measurement & Data,Tell time to the hour and half hour,Read the hour on an analog clock,done,1/1.MD.B.3-1.json,pass,pass,2026-12-15 00:16,short hand hour; clock hands markable
 140,1.MD.B.3-2,1,Math,Measurement & Data,Tell time to the hour and half hour,Read half past the hour,done,1/1.MD.B.3-2.json,pass,pass,2026-12-15 00:16,half past: hour it passed; sweep
 141,1.MD.B.3-3,1,Math,Measurement & Data,Tell time to the hour and half hour,Match analog and digital times,done,1/1.MD.B.3-3.json,pass,pass,2026-12-15 00:17,6 means 30 minutes; digital match
-142,1.MD.C.4-1,1,Math,Measurement & Data,Organize and read data with 3 categories,Sort data into up to 3 categories,done,1/1.MD.C.4-1.json,pass,pass,2026-12-15 00:18,bins sort: one home each
+142,1.MD.C.4-1,1,Math,Measurement & Data,Organize and read data with 3 categories,Sort data into up to 3 categories,done,1/1.MD.C.4-1.json,pass,pass,2026-12-15 01:29,bins sort: one home each
 143,1.MD.C.4-2,1,Math,Measurement & Data,Organize and read data with 3 categories,Answer how many in each and in all,done,1/1.MD.C.4-2.json,pass,pass,2026-12-15 00:19,picture graph: in all vs in each
 144,1.MD.C.4-3,1,Math,Measurement & Data,Organize and read data with 3 categories,Compare categories (how many more or less),done,1/1.MD.C.4-3.json,pass,pass,2026-12-15 00:19,matchrows extras = how many more
 145,1.NBT.A.1-1,1,Math,Number & Operations in Base Ten,"Count, read, and write to 120",Count to 120 from any starting number,done,1/1.NBT.A.1-1.json,pass,pass,2026-12-15 00:22,count past 100 and 109; hundredchart big
@@ -205,9 +205,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 204,L.1.4-1,1,Reading/ELA,Language,Figure out word meanings,Use sentence context as a clue,done,1/L.1.4-1.json,pass,pass,2026-12-15 01:06,context clue tiny and famished
 205,L.1.4-2,1,Reading/ELA,Language,Figure out word meanings,Use affixes as clues,done,1/L.1.4-2.json,pass,pass,2026-12-15 01:08,prefixes un and re
 206,L.1.4-3,1,Reading/ELA,Language,Figure out word meanings,"Find root words and their inflected forms (look, looks, looked)",done,1/L.1.4-3.json,pass,pass,2026-12-15 01:08,root word family
-207,L.1.5-1,1,Reading/ELA,Language,Word relationships,Sort words into categories and define them by category,done,1/L.1.5-1.json,pass,pass,2026-12-15 01:08,group by meaning not letter
+207,L.1.5-1,1,Reading/ELA,Language,Word relationships,Sort words into categories and define them by category,done,1/L.1.5-1.json,pass,pass,2026-12-15 01:25,group by meaning not letter
 208,L.1.5-2,1,Reading/ELA,Language,Word relationships,Define words by category and key attributes (a duck is a bird that swims),done,1/L.1.5-2.json,pass,pass,2026-12-15 01:09,group then what's special
-209,L.1.5-3,1,Reading/ELA,Language,Word relationships,Connect words to real-life use,done,1/L.1.5-3.json,pass,pass,2026-12-15 01:13,cozy and fragile in real life; word card sort
+209,L.1.5-3,1,Reading/ELA,Language,Word relationships,Connect words to real-life use,done,1/L.1.5-3.json,pass,pass,2026-12-15 01:25,cozy and fragile in real life; word card sort
 210,L.1.5-4,1,Reading/ELA,Language,Word relationships,"Tell shades of meaning (look, peek, glance, stare)",done,1/L.1.5-4.json,pass,pass,2026-12-15 01:11,peek look stare shades
 211,L.1.6-1,1,Reading/ELA,Language,Use new words and conjunctions,"Use words learned from reading and conversation, including conjunctions like because",done,1/L.1.6-1.json,pass,pass,2026-12-15 01:11,because gives the reason
 212,RF.1.1-1,1,Reading/ELA,Reading: Foundational Skills,Features of a sentence,Know a sentence starts with a capital and ends with punctuation,done,1/RF.1.1-1.json,pass,pass,2026-12-15 01:12,sentence spans lines: capital to end mark
@@ -215,16 +215,16 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 214,RF.1.2-2,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,"Blend sounds into words, including consonant blends",done,1/RF.1.2-2.json,pass,pass,2026-12-15 01:14,"keep both sounds of a blend: slip, frog"
 215,RF.1.2-3,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,"Isolate and say initial, medial vowel, and final sounds",done,1/RF.1.2-3.json,pass,pass,2026-12-15 01:15,first middle last sound; sh is one sound
 216,RF.1.2-4,1,Reading/ELA,Reading: Foundational Skills,Phonemic awareness,Segment words into each sound,done,1/RF.1.2-4.json,pass,pass,2026-12-15 01:15,"one box per sound: frog 4, sheep 3"
-217,RF.1.3-1,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,"Know common consonant digraphs (sh, ch, th, wh, ck)",todo,1/RF.1.3-1.json,,,,
-218,RF.1.3-2,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,Decode regularly spelled one-syllable words,todo,1/RF.1.3-2.json,,,,
-219,RF.1.3-3,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,Know final -e and vowel team patterns for long vowels,todo,1/RF.1.3-3.json,,,,
-220,RF.1.3-4,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,Know every syllable has a vowel sound,todo,1/RF.1.3-4.json,,,,
-221,RF.1.3-5,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,Decode two-syllable words by breaking them into syllables,todo,1/RF.1.3-5.json,,,,
-222,RF.1.3-6,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,"Read words with inflectional endings (-s, -ed, -ing)",todo,1/RF.1.3-6.json,,,,
-223,RF.1.3-7,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,Read irregularly spelled grade-level words,todo,1/RF.1.3-7.json,,,,
-224,RF.1.4-1,1,Reading/ELA,Reading: Foundational Skills,Fluency,Read grade-level text with purpose and understanding,todo,1/RF.1.4-1.json,,,,
-225,RF.1.4-2,1,Reading/ELA,Reading: Foundational Skills,Fluency,"Read aloud with accuracy, rate, and expression",todo,1/RF.1.4-2.json,,,,
-226,RF.1.4-3,1,Reading/ELA,Reading: Foundational Skills,Fluency,"Use context to confirm or self-correct, rereading as needed",todo,1/RF.1.4-3.json,,,,
+217,RF.1.3-1,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,"Know common consonant digraphs (sh, ch, th, wh, ck)",done,1/RF.1.3-1.json,pass,pass,2026-12-15 01:19,letter teams sh ch ck; tap the team in duck
+218,RF.1.3-2,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,Decode regularly spelled one-syllable words,done,1/RF.1.3-2.json,pass,pass,2026-12-15 01:19,"read every letter: flag, jump, trip"
+219,RF.1.3-3,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,Know final -e and vowel team patterns for long vowels,done,1/RF.1.3-3.json,pass,pass,2026-12-15 01:26,quiet e with key-word picture options; big bins sort
+220,RF.1.3-4,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,Know every syllable has a vowel sound,done,1/RF.1.3-4.json,pass,pass,2026-12-15 01:26,"beats in rabbit, dinosaur, fantastic; vowel in every beat"
+221,RF.1.3-5,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,Decode two-syllable words by breaking them into syllables,done,1/RF.1.3-5.json,pass,pass,2026-12-15 01:26,"read beat by beat: napkin, rabbit, sunset"
+222,RF.1.3-6,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,"Read words with inflectional endings (-s, -ed, -ing)",done,1/RF.1.3-6.json,pass,pass,2026-12-15 01:27,"ed, ing, s endings with meaning"
+223,RF.1.3-7,1,Reading/ELA,Reading: Foundational Skills,Phonics: decode regularly spelled words,Read irregularly spelled grade-level words,done,1/RF.1.3-7.json,pass,pass,2026-12-15 01:27,heart words with rhyme options and flashcards
+224,RF.1.4-1,1,Reading/ELA,Reading: Foundational Skills,Fluency,Read grade-level text with purpose and understanding,done,1/RF.1.4-1.json,pass,pass,2026-12-15 01:30,who and what happened: Max and his ball
+225,RF.1.4-2,1,Reading/ELA,Reading: Foundational Skills,Fluency,"Read aloud with accuracy, rate, and expression",done,1/RF.1.4-2.json,pass,pass,2026-12-15 01:30,scoops and the exclamation mark
+226,RF.1.4-3,1,Reading/ELA,Reading: Foundational Skills,Fluency,"Use context to confirm or self-correct, rereading as needed",done,1/RF.1.4-3.json,pass,pass,2026-12-15 01:28,stop and fix: born to barn
 227,RI.1.1-1,1,Reading/ELA,Reading: Informational Text,Questions about key details,Answer questions using key details in a text,todo,1/RI.1.1-1.json,,,,
 228,RI.1.10-1,1,Reading/ELA,Reading: Informational Text,Read grade 1 informational texts,Read informational texts of grade 1 complexity with support,todo,1/RI.1.10-1.json,,,,
 229,RI.1.2-1,1,Reading/ELA,Reading: Informational Text,Main topic and key details,Identify the main topic,todo,1/RI.1.2-1.json,,,,

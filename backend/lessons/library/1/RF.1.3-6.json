@@ -1,0 +1,390 @@
+{
+ "id": "rf-1-3-6",
+ "tag": "READING · ENDINGS",
+ "title": "Read the ending too",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.1.3-6",
+  "name": "Read words with inflectional endings (-s, -ed, -ing)",
+  "slip": "Drops the ending"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Jumped",
+  "problem": "Read: jumps, jumped, jumping.",
+  "kid_answer": "",
+  "answer": "jumps, jumped, jumping",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read the base word, then read the ending. The ending changes the word.",
+ "end": "jumps, jumped, jumping!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the word jumped.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordparts",
+         "at": "full",
+         "parts": [
+          {
+           "t": "jump",
+           "kind": "base"
+          },
+          {
+           "t": "ed",
+           "kind": "suffix",
+           "means": "it already happened"
+          }
+         ]
+        }
+       ]
+      },
+      "Jumped. Look at the end of the word. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does this word say?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What word?",
+      "options": [
+       {
+        "id": "jump",
+        "t": "jump",
+        "hear": "jump"
+       },
+       {
+        "id": "jumped",
+        "t": "jumped",
+        "hear": "jumped"
+       }
+      ],
+      "right": "jumped",
+      "hint": "Look at the letters after jump.",
+      "reply": {
+       "jump": [
+        "Lots of kids read the base word and stop.",
+        "But there's an ending: ed. It tells us it already happened."
+       ],
+       "jumped": "Yes! Let's look at the ending."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Split it. The base word is jump.",
+       "do": [
+        {
+         "op": "split",
+         "id": "w",
+         "when": 0.3
+        },
+        {
+         "op": "mark",
+         "id": "w",
+         "part": "p0",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The ending is ed. It means it already happened. Jumped.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "w",
+         "part": "p1",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Swap in ing: jumping. It's happening now.",
+       "do": [
+        {
+         "op": "swap",
+         "id": "w",
+         "i": 1,
+         "t": "ing",
+         "means": "happening now",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Swap in s: jumps.",
+       "do": [
+        {
+         "op": "swap",
+         "id": "w",
+         "i": 1,
+         "t": "s",
+         "means": "one does it",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "play",
+         "kind": "base"
+        },
+        {
+         "t": "ing",
+         "kind": "suffix",
+         "means": "happening now"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Read the word. When is it happening?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "When?",
+      "must": true,
+      "options": [
+       {
+        "id": "now",
+        "t": "now",
+        "hear": "It's happening now."
+       },
+       {
+        "id": "before",
+        "t": "before",
+        "hear": "It already happened."
+       }
+      ],
+      "right": "now",
+      "hint": "Look at the ending: ing.",
+      "not_yet": "Not quite yet. The ending is ing. Ing means it's happening now.",
+      "then": [
+       {
+        "op": "split",
+        "id": "w2"
+       }
+      ],
+      "after": "Now! Play, ing: playing."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read the base word, then read the ending. The ending changes the word!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "jump",
+         "kind": "base"
+        },
+        {
+         "t": "ed",
+         "kind": "suffix",
+         "means": "it already happened"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which word tells us it already happened?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "must": true,
+      "options": [
+       {
+        "id": "jumps",
+        "t": "jumps",
+        "hear": "jumps"
+       },
+       {
+        "id": "jumped",
+        "t": "jumped",
+        "hear": "jumped"
+       },
+       {
+        "id": "jumping",
+        "t": "jumping",
+        "hear": "jumping"
+       }
+      ],
+      "right": "jumped",
+      "then": [
+       {
+        "op": "split",
+        "id": "w3"
+       }
+      ],
+      "hint": "ed means it already happened.",
+      "not_yet": "Not quite yet. Look for the ed ending.",
+      "after": [
+       {
+        "t": "jumps, jumped, jumping!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Always read the ending."
+    }
+   ]
+  }
+ ]
+}

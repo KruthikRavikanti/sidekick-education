@@ -1,0 +1,421 @@
+{
+ "id": "rf-1-4-1",
+ "tag": "READING · WHAT HAPPENED",
+ "title": "Read to know what happened",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.1.4-1",
+  "name": "Read grade-level text with purpose and understanding",
+  "slip": "Reads the words but cannot say what happened"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Max and his ball",
+  "problem": "Read the story, then tell what happened: \"Max lost his ball. He looked under the bed. It was in the tub!\"",
+  "kid_answer": "",
+  "answer": "Max lost his ball. He found it in the tub.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "After you read, ask: who is it about, and what happened?",
+ "end": "Max lost his ball, then found it in the tub!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story. Read it with me.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "sp",
+         "piece": "storypage",
+         "at": "full",
+         "lines": [
+          "Max lost his ball.",
+          "He looked under the bed.",
+          "It was in the tub!"
+         ]
+        }
+       ]
+      },
+      "Max lost his ball. He looked under the bed. It was in the tub!",
+      "What happened? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What happened in the story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What happened?",
+      "options": [
+       {
+        "id": "new",
+        "t": "He got a new one.",
+        "hear": "He got a new one."
+       },
+       {
+        "id": "found",
+        "t": "He found it.",
+        "hear": "He found it."
+       }
+      ],
+      "right": "found",
+      "hint": "Where was the ball at the end?",
+      "reply": {
+       "new": [
+        "Lots of kids read every word but lose track of what happened.",
+        "Max didn't get a new ball. Let's read it again and keep track."
+       ],
+       "found": "Yes! Let's see how you can tell."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Who is it about? Max.",
+       "do": [
+        {
+         "op": "light",
+         "id": "sp",
+         "words": [
+          0
+         ],
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "What was the problem? He lost his ball.",
+       "do": [
+        {
+         "op": "light",
+         "id": "sp",
+         "words": [
+          0,
+          1,
+          3
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What did he do? He looked under the bed.",
+       "do": [
+        {
+         "op": "light",
+         "id": "sp",
+         "words": [
+          5,
+          6,
+          8
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "How did it end? The ball was in the tub!",
+       "do": [
+        {
+         "op": "light",
+         "id": "sp",
+         "words": [
+          13
+         ],
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sp"
+      },
+      {
+       "op": "put",
+       "id": "pn",
+       "piece": "panels",
+       "at": "full",
+       "big": true,
+       "panels": [
+        {
+         "icons": [
+          "person",
+          "ball"
+         ],
+         "t": "Max lost his ball."
+        },
+        {
+         "icons": [
+          "bed"
+         ],
+         "t": "He looked."
+        },
+        {
+         "icons": [
+          "ball"
+         ],
+         "t": "It was in the tub!"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Beginning, middle, end. Now you can tell what happened."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pn"
+      },
+      {
+       "op": "put",
+       "id": "sp2",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "Ana had a cupcake.",
+        "A bird took it!"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Ana had a cupcake. A bird took it! What happened to the cupcake?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What happened?",
+      "must": true,
+      "options": [
+       {
+        "id": "ate",
+        "t": "Ana ate it.",
+        "hear": "Ana ate it."
+       },
+       {
+        "id": "bird",
+        "t": "A bird took it.",
+        "hear": "A bird took it."
+       }
+      ],
+      "right": "bird",
+      "hint": "Read the second line again.",
+      "not_yet": "Not quite yet. Look at the second line. Who took it?",
+      "then": [
+       {
+        "op": "light",
+        "id": "sp2",
+        "words": [
+         4,
+         5,
+         6,
+         7
+        ]
+       }
+      ],
+      "after": "A bird took it! That's what happened."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "After you read, ask: who is it about, and what happened!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sp2"
+      },
+      {
+       "op": "put",
+       "id": "sp3",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "Max lost his ball.",
+        "He looked under the bed.",
+        "It was in the tub!"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Tell what happened to Max."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What happened?",
+      "must": true,
+      "options": [
+       {
+        "id": "played",
+        "t": "got a new one",
+        "hear": "got a new one"
+       },
+       {
+        "id": "lost",
+        "t": "lost it, found it",
+        "hear": "lost it, found it"
+       }
+      ],
+      "right": "lost",
+      "then": [
+       {
+        "op": "light",
+        "id": "sp3",
+        "words": [
+         1,
+         13
+        ]
+       }
+      ],
+      "hint": "Think beginning and end.",
+      "not_yet": "Not quite yet. What was the problem at the start? How did it end?",
+      "after": [
+       {
+        "t": "Max lost his ball, then found it in the tub!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask who and what happened every time you read."
+    }
+   ]
+  }
+ ]
+}

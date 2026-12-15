@@ -64,7 +64,8 @@
           "shirt",
           "blue",
           "hat"
-         ]
+         ],
+         "big": true
         }
        ]
       },
@@ -309,7 +310,8 @@
         "shirt",
         "blue",
         "hat"
-       ]
+       ],
+       "big": true
       }
      ]
     },
