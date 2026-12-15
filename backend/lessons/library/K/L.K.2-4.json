@@ -1,0 +1,75 @@
+{
+  "id": "l-k-2-4",
+  "tag": "READING · SPELLING SOUNDS",
+  "title": "Spell it the way it sounds",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.2-4", "name": "Spell simple words phonetically", "slip": "Writes letters that don't match the sounds"},
+  "source": {"label": "A problem like yours", "title": "Spell it", "problem": "Spell pig the way it sounds.", "kid_answer": "", "answer": "pig", "open": true},
+  "facts": [],
+  "trick": "Say it slowly. Write each sound in order.",
+  "end": "P, i, g. Pig!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Let's spell pig.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "pictures", "at": "right", "groups": [{"n": 1, "icon": "pig"}], "count": false, "big": true}, {"op": "put", "id": "sb", "piece": "soundboxes", "at": "left", "n": 3}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "How would you start spelling a word you don't know?"},
+      {"turn": {"type": "choose", "ask": "How do you start?",
+        "options": [{"id": "any", "t": "pick some letters", "hear": "pick some letters"}, {"id": "slow", "t": "say it slowly", "hear": "say it slowly"}],
+        "right": "slow",
+        "hint": "The sounds tell you the letters.",
+        "reply": {
+          "any": ["Lots of kids write letters they know, even if they don't match.", "But the sounds in the word tell you which letters to use. Listen."],
+          "slow": "Yes. Let's stretch it out."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "Say pig slowly. P, ih, g.",
+        {"t": "First sound, p. That's the letter p.", "do": [{"op": "letter", "id": "sb", "i": 0, "t": "p", "when": 0.4}]},
+        {"t": "Middle sound, ih. That's the letter i.", "do": [{"op": "letter", "id": "sb", "i": 1, "t": "i", "when": 0.4}]},
+        {"t": "Last sound, g. That's the letter g.", "do": [{"op": "letter", "id": "sb", "i": 2, "t": "g", "when": 0.4}]},
+        "Each sound gets its letter, in order. Pig."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "putaway", "id": "sb"}, {"op": "put", "id": "p2", "piece": "pictures", "at": "right", "groups": [{"n": 1, "icon": "bug"}], "count": false, "big": true}, {"op": "put", "id": "t", "piece": "tiles", "at": "left", "tiles": ["", "", ""], "kind": "letter"}]},
+      {"say": "Your turn! Bug. B, uh, g. Tap the letters in the order you hear them."},
+      {"turn": {"type": "order", "ask": "Spell bug", "items": ["g", "u", "b"], "right": [2, 1, 0], "into": {"id": "t"},
+        "hint": "Say it slowly. Which sound comes first?",
+        "not_yet": "Not quite yet. B comes first, then uh, then g.",
+        "after": "B, u, g. Bug!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Say it slowly. Write each sound in order!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p2"}, {"op": "putaway", "id": "t"}, {"op": "put", "id": "p3", "piece": "pictures", "at": "right", "groups": [{"n": 1, "icon": "pig"}], "count": false, "big": true}, {"op": "put", "id": "t2", "piece": "tiles", "at": "left", "tiles": ["", "", ""], "kind": "letter"}]},
+      {"say": ["Now back to the problem.", "Pig. P, ih, g. Tap the letters in order."]},
+      {"turn": {"type": "order", "ask": "Spell pig", "items": ["g", "p", "i"], "right": [1, 2, 0], "into": {"id": "t2"},
+        "hint": "Stretch it: p, ih, g.",
+        "not_yet": "Not quite yet. P first, then i, then g.",
+        "after": [{"t": "P, i, g. Pig!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Listen to the sounds, and they'll tell you the letters."}
+    ]}
+  ]
+}

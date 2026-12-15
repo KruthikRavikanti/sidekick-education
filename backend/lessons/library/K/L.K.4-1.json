@@ -1,0 +1,75 @@
+{
+  "id": "l-k-4-1",
+  "tag": "READING · WORD MEANINGS",
+  "title": "One word, two meanings",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.4-1", "name": "Know new meanings for familiar words (duck as a bird and duck as an action)", "slip": "Thinks each word has only one meaning"},
+  "source": {"label": "A problem like yours", "title": "Duck", "problem": "Duck can be a bird. What else can duck mean?", "kid_answer": "", "answer": "to bend down fast", "open": true},
+  "facts": [],
+  "trick": "Some words mean two things. The sentence tells you which.",
+  "end": "Bend down fast! That's the other duck.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "A duck can be a bird.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "m", "piece": "multimeaning", "at": "full", "word": "duck", "meanings": [{"t": "a bird that swims", "icon": "duck"}, {"t": "?", "icon": "person"}], "sentence": "Duck! A ball is coming."}]},
+        "What else can duck mean? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Do you think the word duck can mean something else?"},
+      {"turn": {"type": "choose", "ask": "Another meaning?",
+        "options": [{"id": "no", "t": "no, just a bird", "hear": "no, just a bird"}, {"id": "yes", "t": "yes", "hear": "yes"}],
+        "right": "yes",
+        "hint": "Think about a game of catch.",
+        "reply": {
+          "no": ["Most words we know have one meaning, so lots of kids think that.", "But some words have two! Listen."],
+          "yes": "Yes! Let's find it."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "m"}, {"op": "put", "id": "m2", "piece": "multimeaning", "at": "full", "word": "duck", "meanings": [{"t": "a bird that swims", "icon": "duck"}, {"t": "to bend down fast", "icon": "person"}], "sentence": "Duck! A ball is coming."}]},
+      {"say": [
+        "Duck can be a bird that swims.",
+        "Duck can also mean to bend down fast, so something doesn't hit you.",
+        {"t": "Listen. Duck! A ball is coming.", "do": [{"op": "sentence", "id": "m2", "show": true, "when": 0.3}]},
+        {"t": "That's the bend down meaning. The sentence tells us which one.", "do": [{"op": "pick", "id": "m2", "i": 1, "when": 0.4}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "m2"}, {"op": "put", "id": "m3", "piece": "multimeaning", "at": "full", "word": "bat", "meanings": [{"t": "an animal that flies at night", "icon": "moon"}, {"t": "a stick to hit a ball", "icon": "ball"}], "sentence": "She hit the ball with a bat."}, {"op": "sentence", "id": "m3", "show": true}]},
+      {"say": "Your turn! She hit the ball with a bat. Tap the meaning that fits."},
+      {"turn": {"type": "tap", "ask": "Tap the meaning that fits", "on": "m3", "right": [1],
+        "hint": "What do you hit a ball with?",
+        "not_yet": "Not quite yet. An animal can't hit a ball. Which bat can?",
+        "after": "A stick to hit a ball! The sentence told you."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Some words mean two things. The sentence tells you which!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "m3"}, {"op": "put", "id": "m4", "piece": "multimeaning", "at": "full", "word": "duck", "meanings": [{"t": "a bird that swims", "icon": "duck"}, {"t": "to bend down fast", "icon": "person"}], "sentence": "Duck! A ball is coming."}, {"op": "sentence", "id": "m4", "show": true}]},
+      {"say": ["Now back to the problem.", "Duck! A ball is coming. Tap the meaning that fits."]},
+      {"turn": {"type": "tap", "ask": "Tap the meaning that fits", "on": "m4", "right": [1],
+        "hint": "A ball is coming at you. What do you do?",
+        "not_yet": "Not quite yet. This duck isn't a bird. What do you do when a ball comes?",
+        "after": [{"t": "Bend down fast! That's the other duck.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "One word, two meanings. Listen to the sentence."}
+    ]}
+  ]
+}

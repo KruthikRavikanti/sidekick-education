@@ -1,0 +1,92 @@
+{
+  "id": "l-k-4-2",
+  "tag": "READING · WORD PARTS",
+  "title": "Un means not",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.4-2", "name": "Use common inflections and affixes (-ed, -s, re-, un-) as clues", "slip": "Skips the small parts at the start or end of a word"},
+  "source": {"label": "A problem like yours", "title": "Unhappy", "problem": "Happy means glad. What does unhappy mean?", "kid_answer": "", "answer": "not happy", "open": true},
+  "facts": [],
+  "trick": "Un at the start means not. Ed at the end means it already happened.",
+  "end": "Not happy! Un means not.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Happy means glad. Here's the word unhappy.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "wp", "piece": "wordparts", "at": "full", "parts": [{"t": "un", "kind": "prefix", "means": "not"}, {"t": "happy", "kind": "base", "means": "glad"}]}]},
+        "What does unhappy mean? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think unhappy means?"},
+      {"turn": {"type": "choose", "ask": "Unhappy means...",
+        "options": [{"id": "very", "t": "very happy", "hear": "very happy"}, {"id": "not", "t": "not happy", "hear": "not happy"}],
+        "right": "not",
+        "hint": "Look at the little part at the start.",
+        "reply": {
+          "very": ["You heard happy inside it. Lots of kids stop there.", "But that little part at the start changes everything. Watch."],
+          "not": "Yes. Let's see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Pull the word apart. Un, happy.", "do": [{"op": "split", "id": "wp", "show": true, "when": 0.4}]},
+        "Un means not. So unhappy means not happy.",
+        "Unlock means not locked. Undo means not done."
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "wp"}, {"op": "put", "id": "wp2", "piece": "wordparts", "at": "full", "parts": [{"t": "jump", "kind": "base", "means": "leap up"}, {"t": "ed", "kind": "suffix", "means": "already happened"}]}]},
+      {"say": [
+        {"t": "Endings help too. Jumped. Jump, ed.", "do": [{"op": "split", "id": "wp2", "show": true, "when": 0.4}]},
+        "Ed at the end means it already happened."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wp2"}, {"op": "put", "id": "w", "piece": "write", "at": "left", "lines": ["jump"]}, {"op": "put", "id": "wb", "piece": "write", "at": "right", "lines": ["jumped"]}]},
+      {"say": "Your turn! Jump, or jumped. Which one already happened?"},
+      {"turn": {"type": "choose", "ask": "Which already happened?", "must": true,
+        "options": [{"id": "jump", "t": "jump", "hear": "jump"}, {"id": "jumped", "t": "jumped", "hear": "jumped"}],
+        "right": "jumped",
+        "hint": "Look for the ending that means already happened.",
+        "not_yet": "Not quite yet. Find the one with ed at the end.",
+        "after": "Jumped! The ed tells you it already happened."}},
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "putaway", "id": "wb"}, {"op": "put", "id": "w2", "piece": "write", "at": "full", "lines": ["unlock"]}]},
+      {"say": "Unlock. What does it mean?"},
+      {"turn": {"type": "choose", "ask": "Unlock means...", "must": true,
+        "options": [{"id": "lock", "t": "lock it tight", "hear": "lock it tight"}, {"id": "open", "t": "make it not locked", "hear": "make it not locked"}],
+        "right": "open",
+        "hint": "Un means not.",
+        "not_yet": "Not quite yet. Un means not. So unlock means not locked.",
+        "after": "Not locked! Un means not."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Un at the start means not. Ed at the end means it already happened!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "w2"}, {"op": "put", "id": "wp3", "piece": "wordparts", "at": "full", "parts": [{"t": "un", "kind": "prefix", "means": "not"}, {"t": "happy", "kind": "base", "means": "glad"}]}]},
+      {"say": ["Now back to the problem.", "Happy means glad. What does unhappy mean?"]},
+      {"turn": {"type": "choose", "ask": "Unhappy means...", "must": true,
+        "options": [{"id": "very", "t": "very happy", "hear": "very happy"}, {"id": "not", "t": "not happy", "hear": "not happy"}],
+        "right": "not",
+        "hint": "Un means not.",
+        "not_yet": "Not quite yet. The un at the start means not.",
+        "then": [{"op": "split", "id": "wp3", "show": true}],
+        "after": [{"t": "Not happy! Un means not.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Little word parts carry big clues."}
+    ]}
+  ]
+}
