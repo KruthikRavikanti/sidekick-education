@@ -1,0 +1,364 @@
+{
+ "id": "l-4-4-3",
+ "tag": "WORD MEANING · DICTIONARY",
+ "title": "Pick the meaning that fits",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.4-3",
+  "name": "Use print and digital references for meaning and pronunciation",
+  "slip": "Picks the first meaning"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A minute detail",
+  "problem": "Look up \"minute\" and find the pronunciation and meaning for \"a minute detail.\"",
+  "kid_answer": "",
+  "answer": "my-NOOT; very small",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Some words have more than one meaning, and even more than one way to say them. Read every meaning, then choose the one that fits your sentence.",
+ "end": "my-NOOT: very small!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a phrase with a tricky word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "a minute detail"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's look it up together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The dictionary shows two meanings. Which one do you pick?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Pick",
+      "options": [
+       {
+        "id": "fit",
+        "t": "the one that fits",
+        "hear": "the one that fits"
+       },
+       {
+        "id": "first",
+        "t": "always the first",
+        "hear": "always the first"
+       }
+      ],
+      "right": "fit",
+      "hint": "Try each one in the sentence.",
+      "reply": {
+       "first": [
+        "Lots of kids stop at the first meaning.",
+        "The first meaning isn't always the right one. Try each in the sentence."
+       ],
+       "fit": "Yes! The one that fits."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "minute",
+       "say": "",
+       "kind": "",
+       "meanings": [
+        "MIN-it: 60 seconds",
+        "my-NOOT: very, very small"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Minute has two meanings, and two ways to say it.",
+      {
+       "t": "Said MIN-it, it means 60 seconds.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "meaning": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Said my-NOOT, it means very small.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "meaning": 1,
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "d",
+         "meaning": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      "A minute detail is a very small detail. So we say my-NOOT."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "bat",
+       "say": "bat",
+       "kind": "noun",
+       "meanings": [
+        "a stick for hitting a ball",
+        "a small animal that flies at night"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The bat flew out of the cave. Tap the meaning that fits."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the meaning",
+      "on": "d3",
+      "right": [
+       1
+      ],
+      "hint": "Which one can fly out of a cave?",
+      "not_yet": "Not quite yet. A stick can't fly. Find the meaning that fits flying out of a cave.",
+      "then": [
+       {
+        "op": "color",
+        "id": "d3",
+        "meaning": 2
+       }
+      ],
+      "after": "The animal! It fits the cave."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some words have more than one meaning, and even more than one way to say them. Read every meaning, then choose the one that fits your sentence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d3"
+      },
+      {
+       "op": "put",
+       "id": "d5",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "minute",
+       "say": "",
+       "kind": "",
+       "meanings": [
+        "MIN-it: 60 seconds",
+        "my-NOOT: very, very small"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which fits a minute detail?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In a minute detail",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "my-NOOT: very small",
+        "hear": "my-NOOT: very small"
+       },
+       {
+        "id": "x",
+        "t": "MIN-it: 60 seconds",
+        "hear": "MIN-it: 60 seconds"
+       }
+      ],
+      "right": "r",
+      "hint": "Try each meaning in the sentence.",
+      "not_yet": "Not quite yet. A 60 seconds detail doesn't make sense. A very small detail does: my-NOOT.",
+      "then": [
+       {
+        "op": "color",
+        "id": "d5",
+        "meaning": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "my-NOOT: very small!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read every meaning, then pick."
+    }
+   ]
+  }
+ ]
+}

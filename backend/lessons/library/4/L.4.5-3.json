@@ -1,0 +1,354 @@
+{
+ "id": "l-4-5-3",
+ "tag": "WORD MEANING · SYNONYMS AND ANTONYMS",
+ "title": "Same and opposite",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.5-3",
+  "name": "Use antonyms and synonyms to understand words",
+  "slip": "Mixes up synonym and antonym"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ancient",
+  "problem": "Give a synonym and an antonym for \"ancient.\"",
+  "kid_answer": "",
+  "answer": "old; modern (or new)",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A synonym means almost the same. An antonym means the opposite. Knowing either one helps you understand a new word.",
+ "end": "Old, and modern!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "ancient"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Same and opposite. Let's find them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "A synonym means the same. What does an antonym mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An antonym means",
+      "options": [
+       {
+        "id": "opp",
+        "t": "the opposite",
+        "hear": "the opposite"
+       },
+       {
+        "id": "same",
+        "t": "the same",
+        "hear": "the same"
+       }
+      ],
+      "right": "opp",
+      "hint": "Anti means against.",
+      "reply": {
+       "same": [
+        "Lots of kids mix the two up.",
+        "Synonym is same. Antonym is opposite."
+       ],
+       "opp": "Yes! The opposite."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "ancient"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Ancient means very, very old.",
+      {
+       "t": "A synonym, almost the same: old.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w2",
+         "text": "synonym: old",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "An antonym, the opposite: modern.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w2",
+         "text": "antonym: modern",
+         "when": 0.4
+        }
+       ]
+      },
+      "Same is synonym. Opposite is antonym."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "o",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "tiny and huge"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tiny and huge. Synonyms or antonyms?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tiny and huge",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "antonyms",
+        "hear": "antonyms"
+       },
+       {
+        "id": "s",
+        "t": "synonyms",
+        "hear": "synonyms"
+       }
+      ],
+      "right": "a",
+      "hint": "Do they mean the same, or the opposite?",
+      "not_yet": "Not quite yet. Tiny and huge are opposites, so they're antonyms.",
+      "then": [],
+      "after": "Antonyms! They're opposites."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A synonym means almost the same. An antonym means the opposite. Knowing either one helps you understand a new word!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "ancient"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the synonym, and which is the antonym?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "For ancient",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "synonym old, antonym modern",
+        "hear": "synonym old, antonym modern"
+       },
+       {
+        "id": "x",
+        "t": "synonym modern, antonym old",
+        "hear": "synonym modern, antonym old"
+       }
+      ],
+      "right": "r",
+      "hint": "Which one means the same as ancient?",
+      "not_yet": "Not quite yet. Old means the same as ancient, so it's the synonym. Modern is the opposite.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "synonym: old"
+       },
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "antonym: modern"
+       }
+      ],
+      "after": [
+       {
+        "t": "Old, and modern!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same: synonym. Opposite: antonym."
+    }
+   ]
+  }
+ ]
+}

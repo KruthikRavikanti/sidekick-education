@@ -283,3 +283,11 @@
 - A spelling turn's board must not print the word being spelled. Keep it neutral ("Which spelling is right?") and add the parts after the answer.
 - "gap" is a banned word too: say "a sentence to finish".
 - A choice chip that holds a whole punctuated sentence does not fit; ask where the comma goes, or which words get capitals.
+
+## Grade 4 language: word choice, word meaning, figurative language (L.4.3-1 to L.4.6-1)
+
+- Ten lessons: precise words, end marks for effect, formal and informal, context clues, Greek and Latin roots, dictionary, similes and metaphors, idioms and proverbs, synonyms and antonyms, exact action words.
+- Kit: `contextclue`, `figure` and `dictionary` take `big: true` (bigger words for phones), like swapword, commas and dialogue. Tests added.
+- Give-aways avoided: the end-mark turn shows sentences without their marks (sentencekinds cards carry the mark, so a sort there answers itself); synonyms and antonyms uses plain words, not the opposites piece (its two-way arrow says "opposite").
+- Two dictionary entries side by side shrink the left one; one entry whose meanings carry the pronunciation ("MIN-it: 60 seconds") reads better.
+- swapword needs at least two options; when two words change at once ("moved quickly" to "sprinted"), show it on a write board instead.

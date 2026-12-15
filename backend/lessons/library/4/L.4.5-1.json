@@ -1,0 +1,344 @@
+{
+ "id": "l-4-5-1",
+ "tag": "FIGURATIVE LANGUAGE · SIMILES AND METAPHORS",
+ "title": "Not word for word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.5-1",
+  "name": "Explain simple similes and metaphors",
+  "slip": "Reads them word for word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bright as the sun",
+  "problem": "\"Her smile was as bright as the sun.\" What does this simile mean?",
+  "kid_answer": "",
+  "answer": "Her smile was very bright and happy",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A simile compares with like or as. A metaphor says one thing is another. Ask what the two things share.",
+ "end": "Her smile was big and happy!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a comparison.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "figure",
+         "at": "full",
+         "text": "Her smile was as bright as the sun.",
+         "says": "Her smile shone like real sunlight",
+         "means": "Her smile was big and happy",
+         "big": true,
+         "kind": "simile",
+         "pic": "sun"
+        }
+       ]
+      },
+      "What does it really mean? Let's look."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Did her smile really light up the sky?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Really?",
+      "options": [
+       {
+        "id": "no",
+        "t": "no, it's a comparison",
+        "hear": "no, it's a comparison"
+       },
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "no",
+      "hint": "Can a smile give off sunlight?",
+      "reply": {
+       "yes": [
+        "Lots of kids read it word for word.",
+        "A smile can't make sunlight. The writer is comparing."
+       ],
+       "no": "Right! It's a comparison."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Word for word, her smile shines like the real sun.",
+       "do": [
+        {
+         "op": "says",
+         "id": "f",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What it means: her smile was big and happy.",
+       "do": [
+        {
+         "op": "means",
+         "id": "f",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "It compares with as, so it's a simile.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "f",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "A metaphor compares without like or as. It just says one thing is another."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "figuretypes",
+       "at": "full",
+       "kinds": [
+        "simile",
+        "metaphor"
+       ],
+       "cards": [
+        "The classroom was a zoo.",
+        "as busy as bees"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them: simile or metaphor?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "t",
+      "right": {
+       "The classroom was a zoo.": 1,
+       "as busy as bees": 0
+      },
+      "hint": "Look for like or as.",
+      "not_yet": "Not quite yet. As busy as bees uses as, so it's a simile. The classroom was a zoo says it is a zoo: a metaphor.",
+      "after": "Simile uses as. The zoo one is a metaphor!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A simile compares with like or as. A metaphor says one thing is another. Ask what the two things share!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "figure",
+       "at": "full",
+       "text": "Her smile was as bright as the sun.",
+       "says": "Her smile shone like real sunlight",
+       "means": "Her smile was big and happy",
+       "big": true,
+       "kind": "simile",
+       "pic": "sun"
+      },
+      {
+       "op": "says",
+       "id": "f3",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the simile mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It means",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "her smile was big and happy",
+        "hear": "her smile was big and happy"
+       },
+       {
+        "id": "x",
+        "t": "her smile was hot",
+        "hear": "her smile was hot"
+       }
+      ],
+      "right": "r",
+      "hint": "What do a smile and the sun share?",
+      "not_yet": "Not quite yet. The sun isn't about heat here. Both are bright and cheerful: her smile was big and happy.",
+      "then": [
+       {
+        "op": "means",
+        "id": "f3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Her smile was big and happy!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask what the two things share."
+    }
+   ]
+  }
+ ]
+}

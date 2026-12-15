@@ -1,0 +1,409 @@
+{
+ "id": "l-4-6-1",
+ "tag": "WORD CHOICE · EXACT ACTION WORDS",
+ "title": "Show how it happened",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.6-1",
+  "name": "Use grade-appropriate academic words, including precise actions, emotions, states (quizzed, whined)",
+  "slip": "Uses said and went for everything"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "She said",
+  "problem": "Replace \"said\": \"'Stop,' she said.\"",
+  "kid_answer": "",
+  "answer": "whispered, shouted, or whined",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Said and went don't show how. Swap them for words that do: shouted, whispered, whined, raced, strolled.",
+ "end": "Shouted, whispered or whined!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line of talking.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "\"Stop,\" she said."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's find a better word together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does said tell how she spoke?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Said tells how?",
+      "options": [
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "no",
+      "hint": "Was she loud, quiet or upset?",
+      "reply": {
+       "yes": [
+        "Lots of kids use said every time.",
+        "Said only tells that she talked. It doesn't tell how."
+       ],
+       "no": "Right! Let's try others."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "swapword",
+       "at": "full",
+       "text": "\"Stop,\" she said.",
+       "spot": 2,
+       "options": [
+        "shouted",
+        "whispered",
+        "whined"
+       ],
+       "big": true,
+       "notes": [
+        "plain: we can't hear how",
+        "loud and sharp",
+        "very quiet",
+        "upset and complaining"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Shouted: loud and sharp.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 1,
+         "when": 0.3
+        },
+        {
+         "op": "note",
+         "id": "s",
+         "show": true,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Whispered: very quiet.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 2,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Whined: upset and complaining.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 3,
+         "when": 0.3
+        }
+       ]
+      },
+      "Each word tells us something said never could."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "swapword",
+       "at": "full",
+       "text": "He went to the store.",
+       "spot": 1,
+       "options": [
+        "raced",
+        "strolled"
+       ],
+       "big": true,
+       "notes": [
+        "we can't tell how",
+        "fast, in a hurry",
+        "slow and relaxed"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! He was late. Which word shows he was in a hurry?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In a hurry",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "raced",
+        "hear": "raced"
+       },
+       {
+        "id": "s",
+        "t": "strolled",
+        "hear": "strolled"
+       }
+      ],
+      "right": "r",
+      "hint": "Which one is fast?",
+      "not_yet": "Not quite yet. Strolled is slow and relaxed. Raced shows a hurry.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "s2",
+        "i": 1
+       },
+       {
+        "op": "note",
+        "id": "s2",
+        "show": true
+       }
+      ],
+      "after": "Raced! Fast, in a hurry."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Said and went don't show how. Swap them for words that do: shouted, whispered, whined, raced, strolled!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "swapword",
+       "at": "full",
+       "text": "\"Stop,\" she said.",
+       "spot": 2,
+       "options": [
+        "shouted",
+        "whispered",
+        "whined"
+       ],
+       "big": true,
+       "notes": [
+        "plain: we can't hear how",
+        "loud and sharp",
+        "very quiet",
+        "upset and complaining"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which word tells how she said it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tells how",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "shouted",
+        "hear": "shouted"
+       },
+       {
+        "id": "x",
+        "t": "said",
+        "hear": "said"
+       }
+      ],
+      "right": "r",
+      "hint": "Which one shows how loud?",
+      "not_yet": "Not quite yet. Said doesn't tell how. Shouted shows she was loud.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "s3",
+        "i": 1
+       },
+       {
+        "op": "note",
+        "id": "s3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Shouted, whispered or whined!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Swap said and went for words that show how."
+    }
+   ]
+  }
+ ]
+}

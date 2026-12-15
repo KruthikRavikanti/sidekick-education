@@ -1,0 +1,340 @@
+{
+ "id": "l-4-3-2",
+ "tag": "WORD CHOICE · END MARKS",
+ "title": "One is enough",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.3-2",
+  "name": "Choose punctuation for effect",
+  "slip": "Uses too many exclamation marks"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "We won!",
+  "problem": "Fix: \"We won the game!!!!!!\"",
+  "kid_answer": "",
+  "answer": "We won the game!",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An end mark sets the feeling. A period is calm. One exclamation mark shows excitement. More than one doesn't add any.",
+ "end": "We won the game!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with lots of marks.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "We won the game!!!!!!"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's fix the end marks together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which end mark shows excitement?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Excitement",
+      "options": [
+       {
+        "id": "ex",
+        "t": "an exclamation mark",
+        "hear": "an exclamation mark"
+       },
+       {
+        "id": "p",
+        "t": "a period",
+        "hear": "a period"
+       }
+      ],
+      "right": "ex",
+      "hint": "Which one shouts?",
+      "reply": {
+       "p": [
+        "Lots of kids mix these up.",
+        "A period is calm. An exclamation mark shows strong feeling."
+       ],
+       "ex": "Yes! How many do we need?"
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We won the game."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "With a period, it sounds calm.",
+      {
+       "t": "With an exclamation mark, it sounds excited.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w2",
+         "text": "We won the game!",
+         "when": 0.4
+        }
+       ]
+      },
+      "One exclamation mark is enough to show it.",
+      "More marks don't add any. Save it for when it matters."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "k",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The bus is late",
+        "What a huge wave"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one shows strong feeling, so it gets the exclamation mark?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strong feeling",
+      "must": true,
+      "options": [
+       {
+        "id": "w",
+        "t": "What a huge wave",
+        "hear": "What a huge wave"
+       },
+       {
+        "id": "b",
+        "t": "The bus is late",
+        "hear": "The bus is late"
+       }
+      ],
+      "right": "w",
+      "hint": "Which one would you say with a big voice?",
+      "not_yet": "Not quite yet. The bus is late is calm, so it gets a period. What a huge wave shows strong feeling.",
+      "then": [
+       {
+        "op": "line",
+        "id": "k",
+        "text": "What a huge wave!"
+       }
+      ],
+      "after": "What a huge wave! One exclamation mark."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An end mark sets the feeling. A period is calm. One exclamation mark shows excitement. More than one doesn't add any!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "k"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We won the game!!!!!!"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the better way to write it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fixed",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "We won the game!",
+        "hear": "We won the game!"
+       },
+       {
+        "id": "x",
+        "t": "We won the game!!!!!!",
+        "hear": "We won the game!!!!!!"
+       }
+      ],
+      "right": "r",
+      "hint": "How many exclamation marks do you need?",
+      "not_yet": "Not quite yet. More marks don't add excitement. One is enough.",
+      "then": [],
+      "after": [
+       {
+        "t": "We won the game!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One exclamation mark is enough."
+    }
+   ]
+  }
+ ]
+}

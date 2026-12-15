@@ -612,16 +612,16 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 611,L.4.2-2,4,Reading/ELA,Language,"Capitals, punctuation, spelling",Use commas and quotation marks for direct speech and quotations,done,4/L.4.2-2.json,pass,pass,2026-12-15 08:26,dialogue big: comma and marks
 612,L.4.2-3,4,Reading/ELA,Language,"Capitals, punctuation, spelling",Use a comma before a coordinating conjunction in a compound sentence,done,4/L.4.2-3.json,pass,pass,2026-12-15 08:27,commas big: comma before but
 613,L.4.2-4,4,Reading/ELA,Language,"Capitals, punctuation, spelling",Spell grade-appropriate words correctly,done,4/L.4.2-4.json,pass,pass,2026-12-15 08:27,"spell in parts: be cause, dif fer ent"
-614,L.4.3-1,4,Reading/ELA,Language,Precise words and punctuation for effect,Choose words and phrases to convey ideas precisely,todo,4/L.4.3-1.json,,,,
-615,L.4.3-2,4,Reading/ELA,Language,Precise words and punctuation for effect,Choose punctuation for effect,todo,4/L.4.3-2.json,,,,
-616,L.4.3-3,4,Reading/ELA,Language,Precise words and punctuation for effect,Tell when formal vs informal English fits,todo,4/L.4.3-3.json,,,,
-617,L.4.4-1,4,Reading/ELA,Language,Figure out word meanings,"Use context (definitions, examples, restatements) as a clue",todo,4/L.4.4-1.json,,,,
-618,L.4.4-2,4,Reading/ELA,Language,Figure out word meanings,"Use Greek and Latin affixes and roots (telegraph, autograph)",todo,4/L.4.4-2.json,,,,
-619,L.4.4-3,4,Reading/ELA,Language,Figure out word meanings,Use print and digital references for meaning and pronunciation,todo,4/L.4.4-3.json,,,,
-620,L.4.5-1,4,Reading/ELA,Language,Figurative language and word relationships,Explain simple similes and metaphors,todo,4/L.4.5-1.json,,,,
-621,L.4.5-2,4,Reading/ELA,Language,Figurative language and word relationships,"Explain common idioms, adages, proverbs",todo,4/L.4.5-2.json,,,,
-622,L.4.5-3,4,Reading/ELA,Language,Figurative language and word relationships,Use antonyms and synonyms to understand words,todo,4/L.4.5-3.json,,,,
-623,L.4.6-1,4,Reading/ELA,Language,Academic and precise words,"Use grade-appropriate academic words, including precise actions, emotions, states (quizzed, whined)",todo,4/L.4.6-1.json,,,,
+614,L.4.3-1,4,Reading/ELA,Language,Precise words and punctuation for effect,Choose words and phrases to convey ideas precisely,done,4/L.4.3-1.json,pass,pass,2026-12-15 08:31,"r28: word choice, word meaning, figurative language; checked frame by frame"
+615,L.4.3-2,4,Reading/ELA,Language,Precise words and punctuation for effect,Choose punctuation for effect,done,4/L.4.3-2.json,pass,pass,2026-12-15 08:35,"r28: word choice, word meaning, figurative language; checked frame by frame"
+616,L.4.3-3,4,Reading/ELA,Language,Precise words and punctuation for effect,Tell when formal vs informal English fits,done,4/L.4.3-3.json,pass,pass,2026-12-15 08:30,"r28: word choice, word meaning, figurative language; checked frame by frame"
+617,L.4.4-1,4,Reading/ELA,Language,Figure out word meanings,"Use context (definitions, examples, restatements) as a clue",done,4/L.4.4-1.json,pass,pass,2026-12-15 08:35,"r28: word choice, word meaning, figurative language; checked frame by frame"
+618,L.4.4-2,4,Reading/ELA,Language,Figure out word meanings,"Use Greek and Latin affixes and roots (telegraph, autograph)",done,4/L.4.4-2.json,pass,pass,2026-12-15 08:30,"r28: word choice, word meaning, figurative language; checked frame by frame"
+619,L.4.4-3,4,Reading/ELA,Language,Figure out word meanings,Use print and digital references for meaning and pronunciation,done,4/L.4.4-3.json,pass,pass,2026-12-15 08:39,"r28: word choice, word meaning, figurative language; checked frame by frame"
+620,L.4.5-1,4,Reading/ELA,Language,Figurative language and word relationships,Explain simple similes and metaphors,done,4/L.4.5-1.json,pass,pass,2026-12-15 08:38,"r28: word choice, word meaning, figurative language; checked frame by frame"
+621,L.4.5-2,4,Reading/ELA,Language,Figurative language and word relationships,"Explain common idioms, adages, proverbs",done,4/L.4.5-2.json,pass,pass,2026-12-15 08:38,"r28: word choice, word meaning, figurative language; checked frame by frame"
+622,L.4.5-3,4,Reading/ELA,Language,Figurative language and word relationships,Use antonyms and synonyms to understand words,done,4/L.4.5-3.json,pass,pass,2026-12-15 08:37,"r28: word choice, word meaning, figurative language; checked frame by frame"
+623,L.4.6-1,4,Reading/ELA,Language,Academic and precise words,"Use grade-appropriate academic words, including precise actions, emotions, states (quizzed, whined)",done,4/L.4.6-1.json,pass,pass,2026-12-15 08:39,"r28: word choice, word meaning, figurative language; checked frame by frame"
 624,RF.4.3-1,4,Reading/ELA,Reading: Foundational Skills,Phonics: multisyllable words,"Use letter-sound patterns, syllables, and morphology to read unfamiliar multisyllable words",todo,4/RF.4.3-1.json,,,,
 625,RF.4.4-1,4,Reading/ELA,Reading: Foundational Skills,Fluency,Read grade-level text with purpose and understanding,todo,4/RF.4.4-1.json,,,,
 626,RF.4.4-2,4,Reading/ELA,Reading: Foundational Skills,Fluency,"Read aloud with accuracy, rate, and expression",todo,4/RF.4.4-2.json,,,,

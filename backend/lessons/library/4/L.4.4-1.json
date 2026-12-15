@@ -1,0 +1,410 @@
+{
+ "id": "l-4-4-1",
+ "tag": "WORD MEANING · CONTEXT CLUES",
+ "title": "Look around the word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.4-1",
+  "name": "Use context (definitions, examples, restatements) as a clue",
+  "slip": "Ignores the clues"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Nocturnal",
+  "problem": "\"Nocturnal animals, such as owls and bats, are active at night.\" What does nocturnal mean?",
+  "kid_answer": "",
+  "answer": "Active at night",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Stuck on a word? Read the words around it. Look for examples, a definition, or the same idea said again.",
+ "end": "Active at night!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a new word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "Nocturnal animals, such as owls and bats, are active at night.",
+         "word": "Nocturnal",
+         "clues": [
+          [
+           2,
+           6
+          ],
+          [
+           8,
+           10
+          ]
+         ],
+         "kind": "definition",
+         "meaning": "?",
+         "big": true
+        }
+       ]
+      },
+      "What does nocturnal mean? Let's look for clues."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where can you look for a clue to a new word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Look for clues",
+      "options": [
+       {
+        "id": "near",
+        "t": "in the words around it",
+        "hear": "in the words around it"
+       },
+       {
+        "id": "no",
+        "t": "nowhere, just guess",
+        "hear": "nowhere, just guess"
+       }
+      ],
+      "right": "near",
+      "hint": "Read the whole sentence.",
+      "reply": {
+       "no": [
+        "Lots of kids skip the clues.",
+        "The words around a new word often explain it."
+       ],
+       "near": "Yes! Let's look."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the new word: nocturnal.",
+       "do": [
+        {
+         "op": "word",
+         "id": "c",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Owls and bats are examples.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "c",
+         "n": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "And it says what they do: they're active at night.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "c",
+         "n": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So nocturnal means active at night.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "c",
+         "show": true,
+         "when": 0.2
+        },
+        {
+         "op": "fill",
+         "id": "c",
+         "value": "active at night",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "The arid desert gets almost no rain.",
+       "word": "arid",
+       "clues": [
+        [
+         4,
+         6
+        ]
+       ],
+       "kind": "hint",
+       "meaning": "?",
+       "big": true
+      },
+      {
+       "op": "word",
+       "id": "c2",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the clue. What does arid mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Arid means",
+      "must": true,
+      "options": [
+       {
+        "id": "dry",
+        "t": "very dry",
+        "hear": "very dry"
+       },
+       {
+        "id": "cold",
+        "t": "very cold",
+        "hear": "very cold"
+       }
+      ],
+      "right": "dry",
+      "hint": "What does the desert get almost none of?",
+      "not_yet": "Not quite yet. The clue is almost no rain. A place with almost no rain is very dry.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "c2"
+       },
+       {
+        "op": "fill",
+        "id": "c2",
+        "value": "very dry"
+       }
+      ],
+      "after": "Very dry!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Stuck on a word? Read the words around it. Look for examples, a definition, or the same idea said again!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "Nocturnal animals, such as owls and bats, are active at night.",
+       "word": "Nocturnal",
+       "clues": [
+        [
+         2,
+         6
+        ],
+        [
+         8,
+         10
+        ]
+       ],
+       "kind": "definition",
+       "meaning": "?",
+       "big": true
+      },
+      {
+       "op": "word",
+       "id": "c3",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does nocturnal mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Nocturnal means",
+      "must": true,
+      "options": [
+       {
+        "id": "n",
+        "t": "active at night",
+        "hear": "active at night"
+       },
+       {
+        "id": "b",
+        "t": "a kind of bird",
+        "hear": "a kind of bird"
+       }
+      ],
+      "right": "n",
+      "hint": "Read what the animals do.",
+      "not_yet": "Not quite yet. Owls and bats are just examples. The sentence says they're active at night.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "c3"
+       },
+       {
+        "op": "fill",
+        "id": "c3",
+        "value": "active at night"
+       }
+      ],
+      "after": [
+       {
+        "t": "Active at night!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read around the word."
+    }
+   ]
+  }
+ ]
+}

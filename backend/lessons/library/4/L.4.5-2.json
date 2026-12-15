@@ -1,0 +1,355 @@
+{
+ "id": "l-4-5-2",
+ "tag": "FIGURATIVE LANGUAGE · SAYINGS",
+ "title": "What people really mean",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.5-2",
+  "name": "Explain common idioms, adages, proverbs",
+  "slip": "Takes them word for word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A penny saved",
+  "problem": "What does \"a penny saved is a penny earned\" mean?",
+  "kid_answer": "",
+  "answer": "Saving money is as good as earning it",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Sayings and idioms mean more than their words. Picture when people say it, then ask what lesson or feeling it gives.",
+ "end": "Saving money is as good as earning it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a saying.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "figure",
+         "at": "full",
+         "text": "A penny saved is a penny earned.",
+         "says": "A coin you keep is a coin someone paid you",
+         "means": "Saving money is as good as earning it",
+         "big": true,
+         "pic": "coin"
+        }
+       ]
+      },
+      "What does this saying mean? Let's think it through."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is this saying about pennies on the ground, or about saving money?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's about",
+      "options": [
+       {
+        "id": "save",
+        "t": "saving money",
+        "hear": "saving money"
+       },
+       {
+        "id": "ground",
+        "t": "pennies on the ground",
+        "hear": "pennies on the ground"
+       }
+      ],
+      "right": "save",
+      "hint": "Sayings give advice.",
+      "reply": {
+       "ground": [
+        "Lots of kids take sayings word for word.",
+        "Sayings like this give advice. This one is about saving money."
+       ],
+       "save": "Yes! Saving money."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Word for word, a coin you keep is like a coin you got paid.",
+       "do": [
+        {
+         "op": "says",
+         "id": "f",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What it means: saving money is as good as earning it.",
+       "do": [
+        {
+         "op": "means",
+         "id": "f",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "Every penny you don't spend is one you still have."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "figure",
+       "at": "full",
+       "text": "I'm feeling under the weather.",
+       "says": "standing under a rain cloud",
+       "means": "feeling sick",
+       "big": true,
+       "kind": "idiom",
+       "pic": "cloud"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! I'm feeling under the weather. What does it mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It means",
+      "must": true,
+      "options": [
+       {
+        "id": "sick",
+        "t": "feeling sick",
+        "hear": "feeling sick"
+       },
+       {
+        "id": "rain",
+        "t": "standing in the rain",
+        "hear": "standing in the rain"
+       }
+      ],
+      "right": "sick",
+      "hint": "When would someone stay home and rest?",
+      "not_yet": "Not quite yet. It's an idiom. People say it when they feel sick, not when it rains.",
+      "then": [
+       {
+        "op": "says",
+        "id": "f2",
+        "show": true
+       },
+       {
+        "op": "means",
+        "id": "f2",
+        "show": true
+       },
+       {
+        "op": "kind",
+        "id": "f2",
+        "show": true
+       }
+      ],
+      "after": "Feeling sick!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Sayings and idioms mean more than their words. Picture when people say it, then ask what lesson or feeling it gives!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "figure",
+       "at": "full",
+       "text": "A penny saved is a penny earned.",
+       "says": "A coin you keep is a coin someone paid you",
+       "means": "Saving money is as good as earning it",
+       "big": true,
+       "pic": "coin"
+      },
+      {
+       "op": "says",
+       "id": "f3",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the saying mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It means",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "saving is as good as earning",
+        "hear": "saving is as good as earning"
+       },
+       {
+        "id": "x",
+        "t": "pennies are worth a lot",
+        "hear": "pennies are worth a lot"
+       }
+      ],
+      "right": "r",
+      "hint": "What advice is it giving?",
+      "not_yet": "Not quite yet. It's not about how much a penny is worth. It means saving money is as good as earning it.",
+      "then": [
+       {
+        "op": "means",
+        "id": "f3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Saving money is as good as earning it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Picture when people say it."
+    }
+   ]
+  }
+ ]
+}

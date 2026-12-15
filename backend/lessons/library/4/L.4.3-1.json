@@ -1,0 +1,385 @@
+{
+ "id": "l-4-3-1",
+ "tag": "WORD CHOICE · PRECISE WORDS",
+ "title": "Paint the exact picture",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.3-1",
+  "name": "Choose words and phrases to convey ideas precisely",
+  "slip": "Uses vague words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The animal moved",
+  "problem": "Make it precise: \"The animal moved quickly.\"",
+  "kid_answer": "",
+  "answer": "Such as \"The cheetah sprinted.\"",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Swap a general word for an exact one. Name the exact thing, and pick a verb that shows how it moved.",
+ "end": "The cheetah sprinted!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a plain sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The animal",
+          "moved quickly."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's make it sharper together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word paints a clearer picture: went, or tiptoed?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Clearer",
+      "options": [
+       {
+        "id": "t",
+        "t": "tiptoed",
+        "hear": "tiptoed"
+       },
+       {
+        "id": "w",
+        "t": "went",
+        "hear": "went"
+       }
+      ],
+      "right": "t",
+      "hint": "Which one shows how?",
+      "reply": {
+       "w": [
+        "Lots of kids reach for the first word they think of.",
+        "Went could mean any way at all. Tiptoed shows quiet, careful steps."
+       ],
+       "t": "Yes! Tiptoed shows how."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "swapword",
+       "at": "full",
+       "text": "The animal moved quickly.",
+       "spot": 1,
+       "options": [
+        "cheetah",
+        "creature"
+       ],
+       "big": true,
+       "notes": [
+        "any animal at all",
+        "one exact animal",
+        "still any animal"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Animal could be any animal. Cheetah is exact.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Moved quickly takes two words. Sprinted shows it in one.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "s2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The cheetah moved quickly."
+         ],
+         "size": "big"
+        },
+        {
+         "op": "line",
+         "id": "s2",
+         "text": "The cheetah sprinted.",
+         "when": 0.6
+        }
+       ]
+      },
+      "The cheetah sprinted. Now we can see it."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "swapword",
+       "at": "full",
+       "text": "The girl went down the hall.",
+       "spot": 2,
+       "options": [
+        "tiptoed",
+        "stomped"
+       ],
+       "big": true,
+       "notes": [
+        "we can't tell how",
+        "quiet, careful steps",
+        "loud, heavy steps"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! She didn't want to wake anyone. Which word fits better?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better word",
+      "must": true,
+      "options": [
+       {
+        "id": "t",
+        "t": "tiptoed",
+        "hear": "tiptoed"
+       },
+       {
+        "id": "w",
+        "t": "went",
+        "hear": "went"
+       }
+      ],
+      "right": "t",
+      "hint": "Which word shows she was quiet?",
+      "not_yet": "Not quite yet. Went doesn't show how she moved. Tiptoed shows quiet, careful steps.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "s3",
+        "i": 1
+       },
+       {
+        "op": "note",
+        "id": "s3",
+        "show": true
+       }
+      ],
+      "after": "Tiptoed! Quiet and careful."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Swap a general word for an exact one. Name the exact thing, and pick a verb that shows how it moved!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s3"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The animal moved quickly.",
+        "The cheetah sprinted."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence is more precise?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More precise",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "The cheetah sprinted.",
+        "hear": "The cheetah sprinted."
+       },
+       {
+        "id": "x",
+        "t": "The animal moved quickly.",
+        "hear": "The animal moved quickly."
+       }
+      ],
+      "right": "r",
+      "hint": "Which names the exact animal and action?",
+      "not_yet": "Not quite yet. Animal and moved could mean anything. Cheetah and sprinted paint the exact picture.",
+      "then": [],
+      "after": [
+       {
+        "t": "The cheetah sprinted!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Exact thing, exact action."
+    }
+   ]
+  }
+ ]
+}

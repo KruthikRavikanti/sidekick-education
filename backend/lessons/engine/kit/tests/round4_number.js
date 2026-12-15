@@ -166,3 +166,22 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   ok('dialogue big', r.html.includes('dlg big'));
   r = run('dialogue', { speaker: 'Jo', said: 'said', words: 'I love it' }, []);
   ok('dialogue default stays small', !r.html.includes('dlg big')); }
+
+// contextclue big print
+{ const r = run('contextclue', { text: 'The arid desert gets almost no rain.', word: 'arid', clues: [[4, 6]], kind: 'hint', big: true }, [{ op: 'clue' }, { op: 'fill', value: 'very dry' }]);
+  ok('contextclue big adds the big class', r.html.includes('ctxbig'));
+  ok('contextclue big keeps the meaning', r.text.includes('very dry'));
+  const p = run('contextclue', { text: 'The arid desert gets almost no rain.', word: 'arid', clues: [[4, 6]], kind: 'hint' }, []);
+  ok('contextclue without big has no big class', !p.html.includes('ctxbig')); }
+
+// figure big print
+{ const r = run('figure', { text: 'Her smile was as bright as the sun.', says: 'Her smile shone like real sunlight', means: 'Her smile was big and happy', kind: 'simile', big: true }, [{ op: 'says' }, { op: 'means' }]);
+  ok('figure big adds the big class', r.html.includes('figbig'));
+  ok('figure big keeps both sides', r.text.includes('real sunlight') && r.text.includes('big and happy'));
+  ok('figure without big has no big class', !run('figure', { text: 'Time flies.' }, []).html.includes('figbig')); }
+
+// dictionary big print
+{ const r = run('dictionary', { word: 'minute', meanings: ['MIN-it: 60 seconds', 'my-NOOT: very, very small'], big: true }, [{ op: 'color', meaning: 2 }]);
+  ok('dictionary big adds the big class', r.html.includes('dybig'));
+  ok('dictionary big keeps the meanings', r.text.includes('60 seconds') && r.text.includes('very, very small'));
+  ok('dictionary without big has no big class', !run('dictionary', { word: 'bat', meanings: ['a stick'] }, []).html.includes('dybig')); }

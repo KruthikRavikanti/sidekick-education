@@ -1,0 +1,374 @@
+{
+ "id": "l-4-4-2",
+ "tag": "WORD MEANING · ROOTS",
+ "title": "Word parts are clues",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.4-2",
+  "name": "Use Greek and Latin affixes and roots (telegraph, autograph)",
+  "slip": "Does not see the roots"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Telegraph",
+  "problem": "\"Tele\" means far and \"graph\" means write. What is a telegraph?",
+  "kid_answer": "",
+  "answer": "A way to send writing far away",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Split a long word into parts you know. Put the meanings together: tele (far) plus graph (write) is writing sent far.",
+ "end": "Writing sent far away!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word in two parts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "tele + graph"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's use the parts together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Tele means far, and phone means sound. So a telephone sends what?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A telephone sends",
+      "options": [
+       {
+        "id": "s",
+        "t": "sound far away",
+        "hear": "sound far away"
+       },
+       {
+        "id": "p",
+        "t": "pictures up close",
+        "hear": "pictures up close"
+       }
+      ],
+      "right": "s",
+      "hint": "Put far and sound together.",
+      "reply": {
+       "p": [
+        "Lots of kids guess without the parts.",
+        "Tele means far, and phone means sound. A telephone sends sound far away."
+       ],
+       "s": "Yes! The parts tell you."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "r",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "graph",
+       "means": "write",
+       "words": [
+        {
+         "w": "telegraph",
+         "means": "writing sent far"
+        },
+        {
+         "w": "autograph",
+         "means": "writing your own name"
+        },
+        {
+         "w": "paragraph",
+         "means": "a group of written sentences"
+        }
+       ],
+       "shown": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Graph means write.",
+       "do": [
+        {
+         "op": "root",
+         "id": "r",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Tele means far. So a telegraph sends writing far away.",
+       "do": [
+        {
+         "op": "means",
+         "id": "r",
+         "i": 0,
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Graph shows up in other words too.",
+       "do": [
+        {
+         "op": "show",
+         "id": "r",
+         "n": 2,
+         "when": 0.3
+        }
+       ]
+      },
+      "Each one has something to do with writing."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "auto + graph",
+        "auto means self"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Auto means self. What is an autograph?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An autograph is",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "writing your own name",
+        "hear": "writing your own name"
+       },
+       {
+        "id": "x",
+        "t": "a car that writes",
+        "hear": "a car that writes"
+       }
+      ],
+      "right": "r",
+      "hint": "Self plus write.",
+      "not_yet": "Not quite yet. Auto means self, and graph means write. An autograph is your own name, written by you.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "= writing your own name"
+       }
+      ],
+      "after": "Writing your own name!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Split a long word into parts you know. Put the meanings together: tele (far) plus graph (write) is writing sent far!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "tele + graph"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is a telegraph?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A telegraph is",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "a way to send writing far",
+        "hear": "a way to send writing far"
+       },
+       {
+        "id": "x",
+        "t": "a picture of a phone",
+        "hear": "a picture of a phone"
+       }
+      ],
+      "right": "r",
+      "hint": "Far plus write.",
+      "not_yet": "Not quite yet. Tele means far, and graph means write. A telegraph sends writing far away.",
+      "then": [],
+      "after": [
+       {
+        "t": "Writing sent far away!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Split it, then add the meanings."
+    }
+   ]
+  }
+ ]
+}
