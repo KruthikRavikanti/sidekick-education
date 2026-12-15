@@ -1,0 +1,80 @@
+{
+  "id": "1-nbt-b-2-1",
+  "tag": "MATH · MAKE A TEN",
+  "title": "Ten ones make one ten",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.NBT.B.2-1", "name": "Think of 10 ones as one ten", "slip": "Calls 10 ones ten tens, or doesn't trade"},
+  "source": {"label": "A problem like yours", "title": "Ten cubes", "problem": "You have 10 ones cubes. How many tens can you make?", "kid_answer": "", "answer": "1 ten", "open": true},
+  "facts": ["10 + 3 = 13"],
+  "trick": "Every 10 ones snap into 1 ten.",
+  "end": "1 ten! Ten ones make one ten.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are 10 ones cubes.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "b", "piece": "blocks", "at": "full", "ones": 10}]},
+        "How many tens can you make? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "How many tens do you think we can make?"},
+      {"turn": {"type": "choose", "ask": "How many tens?",
+        "options": [{"id": "ten", "t": "10 tens", "hear": "10 tens"}, {"id": "one", "t": "1 ten", "hear": "1 ten"}],
+        "right": "one",
+        "hint": "How many ones does it take to make one ten?",
+        "reply": {
+          "ten": ["There are 10 cubes, so lots of kids say 10 tens.", "But it takes all ten ones to make just one ten. Let's snap them."],
+          "one": "Yes! Let's snap them together."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "A ten is ten ones, stuck together in a row.",
+        {"t": "Snap all ten ones together.", "do": [{"op": "join", "id": "b", "to": "tens", "when": 0.4}]},
+        "Now it's one ten rod. Same ten cubes, just bundled.",
+        "10 ones make 1 ten."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "b2", "piece": "blocks", "at": "full", "ones": 13}]},
+      {"say": "Your turn! Here are 13 ones. How many tens can you bundle, and how many are left?"},
+      {"turn": {"type": "choose", "ask": "Bundle 13 ones", "must": true,
+        "options": [{"id": "thirteen", "t": "13 tens", "hear": "13 tens"}, {"id": "one", "t": "1 ten, 3 left", "hear": "1 ten, and 3 left over"}],
+        "right": "one",
+        "hint": "Take 10 ones to make a ten. Count what's left.",
+        "not_yet": "Not quite yet. Each ten needs ten ones. How many tens fit in 13?",
+        "then": [{"op": "join", "id": "b2", "to": "tens"}],
+        "after": "1 ten and 3 left. That's 13!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Every 10 ones snap into 1 ten!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b2"}, {"op": "put", "id": "b3", "piece": "blocks", "at": "full", "ones": 10}]},
+      {"say": ["Now back to the problem.", "You have 10 ones cubes. How many tens can you make?"]},
+      {"turn": {"type": "choose", "ask": "How many tens?", "must": true,
+        "options": [{"id": "one", "t": "1 ten", "hear": "1 ten"}, {"id": "ten", "t": "10 tens", "hear": "10 tens"}],
+        "right": "one",
+        "hint": "All ten ones snap into one rod.",
+        "not_yet": "Not quite yet. Ten tens would be a hundred cubes! Ten ones make how many tens?",
+        "then": [{"op": "join", "id": "b3", "to": "tens"}],
+        "after": [{"t": "1 ten! Ten ones make one ten.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "When you have 10 ones, trade them for a ten."}
+    ]}
+  ]
+}

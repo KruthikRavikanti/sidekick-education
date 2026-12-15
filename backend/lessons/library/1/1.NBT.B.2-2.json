@@ -1,0 +1,75 @@
+{
+  "id": "1-nbt-b-2-2",
+  "tag": "MATH · TEEN NUMBERS",
+  "title": "The 1 in 15 is a ten",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.NBT.B.2-2", "name": "Know 11 to 19 are a ten and some ones", "slip": "Thinks the 1 in a teen number means one"},
+  "source": {"label": "A problem like yours", "title": "Fifteen", "problem": "15 is 1 ten and how many ones?", "kid_answer": "", "answer": "5", "open": true},
+  "facts": ["10 + 5 = 15", "10 + 8 = 18", "10 + 1 = 11", "10 + 9 = 19"],
+  "trick": "In a teen number, the 1 is a ten. The other digit is the ones.",
+  "end": "5 ones! 15 is 1 ten and 5 ones.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's the number 15.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "e", "piece": "expanded", "at": "full", "n": 15}]},
+        "15 is 1 ten and how many ones? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "First, what does the 1 in 15 mean?"},
+      {"turn": {"type": "choose", "ask": "The 1 means...",
+        "options": [{"id": "one", "t": "one cube", "hear": "one cube"}, {"id": "ten", "t": "one ten", "hear": "one ten"}],
+        "right": "ten",
+        "hint": "Which place is the 1 in?",
+        "reply": {
+          "one": ["It's a 1, so lots of kids think it means one cube.", "But this 1 sits in the tens place. It means one ten: ten cubes!"],
+          "ten": "Yes! Let's see the ten and the ones."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Pull 15 apart. It's 10 and 5.", "do": [{"op": "open", "id": "e", "show": true, "when": 0.3}]},
+        {"t": "The 1 is really a ten.", "do": [{"op": "color", "id": "e", "place": 0, "style": "sun", "when": 0.3}]},
+        {"t": "Here it is in blocks: one ten rod and 5 ones.", "do": [{"op": "putaway", "id": "e", "when": 0.05}, {"op": "put", "id": "b", "piece": "blocks", "at": "full", "tens": 1, "ones": 5, "when": 0.1}]},
+        "Every teen number is a ten and some ones."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "b2", "piece": "blocks", "at": "full", "tens": 1, "ones": 8, "chips": false}]},
+      {"say": "Your turn! 18 is 1 ten and how many ones?"},
+      {"turn": {"type": "number", "ask": "18 is 1 ten and...", "right": 8, "proof": "18 - 10 = 8", "tiles": [1, 8, 18], "slip": 18,
+        "hint": "The ten is the rod. Count the loose cubes.",
+        "not_yet": "Not quite yet. The 1 is the ten. Look at the other digit.",
+        "after": "8 ones! 18 is 1 ten and 8 ones."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "In a teen number, the 1 is a ten. The other digit is the ones!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b2"}, {"op": "put", "id": "e2", "piece": "expanded", "at": "full", "n": 15}]},
+      {"say": ["Now back to the problem.", "15 is 1 ten and how many ones?"]},
+      {"turn": {"type": "number", "ask": "15 is 1 ten and...", "right": 5, "proof": "15 - 10 = 5", "tiles": [1, 5, 15], "slip": 15,
+        "hint": "The 1 is the ten. The 5 is the ones.",
+        "not_yet": "Not quite yet. The ten is already counted. How many ones are left?",
+        "then": [{"op": "open", "id": "e2", "show": true}],
+        "after": [{"t": "5 ones! 15 is 1 ten and 5 ones.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "11 to 19: each one is a ten and some ones."}
+    ]}
+  ]
+}
