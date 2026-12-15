@@ -101,3 +101,6 @@ refuses('storypage 3 lines with a picture', () => run('storypage', { lines: ['a'
 refuses('storypage point past the end', () => run('storypage', { lines: ['We go.'] }, [{ op: 'point', i: 5 }]));
 // evidence big print
 r = run('evidence', { question: 'What do frogs eat?', sentences: ['Frogs live near ponds.', 'Frogs eat bugs.'], big: true }); ok('evidence big class', /class="evd big"/.test(r.html)); ok('evidence big is narrower', P.evidence.width(r.s) === 540);
+// bookparts
+r = run('bookparts', { title: 'Frogs', author: 'A. Reader', icon: 'frog' }); has('bookparts title', r, 'Frogs'); ok('bookparts no names at first', !/title page<\/b>/.test(r.html));
+r = run('bookparts', { title: 'Frogs' }, [{ op: 'names', show: true }]); ok('bookparts names', /front cover<\/b>/.test(r.html) && /back cover<\/b>/.test(r.html));

@@ -1,0 +1,344 @@
+{
+ "id": "ri-k-4-1",
+ "tag": "READING · NEW WORDS",
+ "title": "Stop at a new word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.K.4-1",
+  "name": "Ask and answer questions about unknown words",
+  "slip": "Skips words they don't know"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Habitat",
+  "problem": "The book said habitat. What does habitat mean?",
+  "kid_answer": "",
+  "answer": "where an animal lives",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Stop at a new word. Ask what it means. Look for clues nearby.",
+ "end": "Where an animal lives! The clues told us.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a book about frogs with a new word, habitat.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "ev",
+         "piece": "evidence",
+         "at": "full",
+         "big": true,
+         "question": "What is a habitat?",
+         "sentences": [
+          "A frog's habitat is a pond.",
+          "The frog lives there all year.",
+          "It finds food and water there."
+         ]
+        }
+       ]
+      },
+      "A frog's habitat is a pond. The frog lives there all year. It finds food and water there.",
+      "What does habitat mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "When you hear a word you don't know, what should you do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A new word...",
+      "options": [
+       {
+        "id": "skip",
+        "t": "skip it",
+        "hear": "skip it and keep going"
+       },
+       {
+        "id": "ask",
+        "t": "stop and ask",
+        "hear": "stop and ask what it means"
+       }
+      ],
+      "right": "ask",
+      "hint": "Could that word be important?",
+      "reply": {
+       "skip": [
+        "Lots of kids skip words they don't know.",
+        "But new words can be the most important ones. Let's figure it out."
+       ],
+       "ask": "Yes. Let's look for clues."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Let's stop and ask, what is a habitat?",
+      "Look for clues in the sentences around it.",
+      {
+       "t": "The frog lives there all year. That's a big clue!",
+       "do": [
+        {
+         "op": "light",
+         "id": "ev",
+         "i": 1,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "It finds food and water there.",
+       "do": [
+        {
+         "op": "light",
+         "id": "ev",
+         "i": 2,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      "So a habitat is the place where an animal lives."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "ev"
+      },
+      {
+       "op": "put",
+       "id": "ev2",
+       "piece": "evidence",
+       "at": "full",
+       "big": true,
+       "question": "What is a burrow?",
+       "sentences": [
+        "The rabbit digs a burrow.",
+        "It is a hole under the ground.",
+        "The rabbit sleeps in it."
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The rabbit digs a burrow. It is a hole under the ground. The rabbit sleeps in it. What is a burrow?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A burrow is...",
+      "must": true,
+      "options": [
+       {
+        "id": "hole",
+        "t": "a hole home",
+        "hear": "a hole the rabbit lives in"
+       },
+       {
+        "id": "carrot",
+        "t": "a carrot",
+        "hear": "a carrot"
+       }
+      ],
+      "right": "hole",
+      "hint": "Listen to the clue: a hole under the ground.",
+      "not_yet": "Not quite yet. The book says it's a hole the rabbit sleeps in.",
+      "after": "A hole home! The clues told you."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Stop at a new word. Ask what it means. Look for clues nearby!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "ev2"
+      },
+      {
+       "op": "put",
+       "id": "ev3",
+       "piece": "evidence",
+       "at": "full",
+       "big": true,
+       "question": "What is a habitat?",
+       "sentences": [
+        "A frog's habitat is a pond.",
+        "The frog lives there all year.",
+        "It finds food and water there."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does habitat mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A habitat is...",
+      "must": true,
+      "options": [
+       {
+        "id": "home",
+        "t": "where it lives",
+        "hear": "where an animal lives"
+       },
+       {
+        "id": "food",
+        "t": "a kind of food",
+        "hear": "a kind of food"
+       }
+      ],
+      "right": "home",
+      "hint": "The frog lives there all year.",
+      "not_yet": "Not quite yet. Listen to the clue: the frog lives there.",
+      "then": [
+       {
+        "op": "light",
+        "id": "ev3",
+        "i": 1,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Where an animal lives! The clues told us.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "New words are worth a stop."
+    }
+   ]
+  }
+ ]
+}

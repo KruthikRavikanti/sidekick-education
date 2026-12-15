@@ -1,0 +1,340 @@
+{
+ "id": "ri-k-6-1",
+ "tag": "READING · AUTHOR AND ILLUSTRATOR",
+ "title": "Who wrote it, who drew it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.K.6-1",
+  "name": "Name the author and illustrator and their roles",
+  "slip": "Mixes up the author and the illustrator"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Who wrote it?",
+  "problem": "In this book about trucks, who wrote the words?",
+  "kid_answer": "",
+  "answer": "the author",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The author writes the words. The illustrator draws the pictures.",
+ "end": "The author! The author writes the words.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a book about trucks.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "bk",
+         "piece": "book",
+         "at": "full",
+         "title": "Big Trucks",
+         "author": "Ana Ruiz",
+         "illustrator": "Sam Lee",
+         "icon": "bus"
+        }
+       ]
+      },
+      "Who wrote the words? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Who do you think writes the words in a book?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who writes the words?",
+      "options": [
+       {
+        "id": "author",
+        "t": "the author",
+        "hear": "the author"
+       },
+       {
+        "id": "ill",
+        "t": "the illustrator",
+        "hear": "the illustrator"
+       }
+      ],
+      "right": "author",
+      "hint": "Author and write go together.",
+      "reply": {
+       "ill": [
+        "Both names are on the cover, so lots of kids mix up who does what.",
+        "Let's find out each job."
+       ],
+       "author": "Yes. Let's see both jobs."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The author writes the words. Ana Ruiz wrote this book.",
+       "do": [
+        {
+         "op": "name",
+         "id": "bk",
+         "part": "author",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The illustrator draws the pictures. Sam Lee drew them.",
+       "do": [
+        {
+         "op": "name",
+         "id": "bk",
+         "part": "illustrator",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      "Words come from the author. Pictures come from the illustrator."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "bk"
+      },
+      {
+       "op": "put",
+       "id": "bk2",
+       "piece": "book",
+       "at": "full",
+       "title": "Night Owls",
+       "author": "Kim Park",
+       "illustrator": "Jo Bell",
+       "icon": "owl"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Who drew the pictures of the owls?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who drew the pictures?",
+      "must": true,
+      "options": [
+       {
+        "id": "author",
+        "t": "the author",
+        "hear": "the author"
+       },
+       {
+        "id": "ill",
+        "t": "the illustrator",
+        "hear": "the illustrator"
+       }
+      ],
+      "right": "ill",
+      "hint": "Which job is drawing?",
+      "not_yet": "Not quite yet. The author writes. Who draws?",
+      "then": [
+       {
+        "op": "name",
+        "id": "bk2",
+        "part": "illustrator",
+        "show": true
+       }
+      ],
+      "after": "The illustrator! Jo Bell drew the owls."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The author writes the words. The illustrator draws the pictures!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "bk2"
+      },
+      {
+       "op": "put",
+       "id": "bk3",
+       "piece": "book",
+       "at": "full",
+       "title": "Big Trucks",
+       "author": "Ana Ruiz",
+       "illustrator": "Sam Lee",
+       "icon": "bus"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Who wrote the words in the truck book?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who wrote the words?",
+      "must": true,
+      "options": [
+       {
+        "id": "author",
+        "t": "the author",
+        "hear": "the author"
+       },
+       {
+        "id": "ill",
+        "t": "the illustrator",
+        "hear": "the illustrator"
+       }
+      ],
+      "right": "author",
+      "hint": "Author and write go together.",
+      "not_yet": "Not quite yet. The illustrator draws. Who writes?",
+      "then": [
+       {
+        "op": "name",
+        "id": "bk3",
+        "part": "author",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "The author! The author writes the words.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Words from the author. Pictures from the illustrator."
+    }
+   ]
+  }
+ ]
+}

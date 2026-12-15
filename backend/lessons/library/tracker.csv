@@ -97,9 +97,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 96,RI.K.2-1,K,Reading/ELA,Reading: Informational Text,Main topic of a nonfiction text,Identify the main topic,done,K/RI.K.2-1.json,pass,pass,2026-12-14 23:21,main topic is in every sentence; web center
 97,RI.K.2-2,K,Reading/ELA,Reading: Informational Text,Main topic of a nonfiction text,Retell key details,done,K/RI.K.2-2.json,pass,pass,2026-12-14 23:23,retell only what the book said; pick
 98,RI.K.3-1,K,Reading/ELA,Reading: Informational Text,Connections between ideas,"Describe the connection between two people, events, or ideas",done,K/RI.K.3-1.json,pass,pass,2026-12-14 23:24,connection says how; flow tadpole to frog
-99,RI.K.4-1,K,Reading/ELA,Reading: Informational Text,Unknown words in nonfiction,Ask and answer questions about unknown words,todo,K/RI.K.4-1.json,,,,
-100,RI.K.5-1,K,Reading/ELA,Reading: Informational Text,Parts of a book,"Identify the front cover, back cover, and title page",todo,K/RI.K.5-1.json,,,,
-101,RI.K.6-1,K,Reading/ELA,Reading: Informational Text,Author and illustrator in nonfiction,Name the author and illustrator and their roles,todo,K/RI.K.6-1.json,,,,
+99,RI.K.4-1,K,Reading/ELA,Reading: Informational Text,Unknown words in nonfiction,Ask and answer questions about unknown words,done,K/RI.K.4-1.json,pass,pass,2026-12-14 23:26,"stop at new words; clues habitat, burrow"
+100,RI.K.5-1,K,Reading/ELA,Reading: Informational Text,Parts of a book,"Identify the front cover, back cover, and title page",done,K/RI.K.5-1.json,pass,pass,2026-12-14 23:28,"new piece bookparts; cover outside, title page inside"
+101,RI.K.6-1,K,Reading/ELA,Reading: Informational Text,Author and illustrator in nonfiction,Name the author and illustrator and their roles,done,K/RI.K.6-1.json,pass,pass,2026-12-14 23:28,"author writes, illustrator draws; book name tags"
 102,RI.K.7-1,K,Reading/ELA,Reading: Informational Text,Pictures and the text,Describe how illustrations relate to the text,todo,K/RI.K.7-1.json,,,,
 103,RI.K.8-1,K,Reading/ELA,Reading: Informational Text,Author's reasons,Identify the reasons an author gives to support points,todo,K/RI.K.8-1.json,,,,
 104,RI.K.9-1,K,Reading/ELA,Reading: Informational Text,Similarities between two texts,Name basic similarities and differences between two texts on the same topic,todo,K/RI.K.9-1.json,,,,

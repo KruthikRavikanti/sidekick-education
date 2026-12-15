@@ -1,0 +1,359 @@
+{
+ "id": "ri-k-5-1",
+ "tag": "READING · PARTS OF A BOOK",
+ "title": "Cover or title page?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.K.5-1",
+  "name": "Identify the front cover, back cover, and title page",
+  "slip": "Calls the title page the cover"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Book parts",
+  "problem": "Which one is the title page?",
+  "kid_answer": "",
+  "answer": "the inside page",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The cover is the outside. The title page is the first page inside.",
+ "end": "The title page! The first page inside.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three parts of one book.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "bp",
+         "piece": "bookparts",
+         "at": "full",
+         "title": "Frogs",
+         "author": "A. Reader",
+         "icon": "frog"
+        }
+       ]
+      },
+      "Which one is the title page? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Both the cover and the title page show the title. What's the difference?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The title page is...",
+      "options": [
+       {
+        "id": "out",
+        "t": "on the outside",
+        "hear": "on the outside of the book"
+       },
+       {
+        "id": "in",
+        "t": "the first page inside",
+        "hear": "the first page inside"
+       }
+      ],
+      "right": "in",
+      "hint": "You have to open the book to see it.",
+      "reply": {
+       "out": [
+        "The title is on the outside too, so lots of kids mix them up.",
+        "But the outside is the cover. Let's look closer."
+       ],
+       "in": "Yes. Let's look at each part."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The front cover is the outside, at the front. It has the title and a big picture.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "bp",
+         "part": "p0",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Open the book. The first page inside is the title page.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "bp",
+         "part": "p0",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "bp",
+         "part": "p1",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      "It has the title and the author, but no big picture.",
+      {
+       "t": "The back cover is the outside, at the back. It tells a little about the book.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "bp",
+         "part": "p1",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "bp",
+         "part": "p2",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Front cover, title page, back cover.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "bp",
+         "part": "p2",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "names",
+         "id": "bp",
+         "show": true,
+         "when": 0.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "bp"
+      },
+      {
+       "op": "put",
+       "id": "bp2",
+       "piece": "bookparts",
+       "at": "full",
+       "title": "Big Trucks",
+       "author": "B. Writer",
+       "icon": "bus"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A new book. Tap the back cover."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the back cover",
+      "on": "bp2",
+      "right": [
+       2
+      ],
+      "hint": "The back cover is outside, at the back. It has a few lines about the book.",
+      "not_yet": "Not quite yet. The back cover has no big picture and no title.",
+      "then": [
+       {
+        "op": "names",
+        "id": "bp2",
+        "show": true
+       }
+      ],
+      "after": "The back cover!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The cover is the outside. The title page is the first page inside!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "bp2"
+      },
+      {
+       "op": "put",
+       "id": "bp3",
+       "piece": "bookparts",
+       "at": "full",
+       "title": "Frogs",
+       "author": "A. Reader",
+       "icon": "frog"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Tap the title page."
+     ]
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the title page",
+      "on": "bp3",
+      "right": [
+       1
+      ],
+      "hint": "It's the plain page inside, with the title and the author.",
+      "not_yet": "Not quite yet. The one with the big picture is the cover. Find the plain page.",
+      "then": [
+       {
+        "op": "names",
+        "id": "bp3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "The title page! The first page inside.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Cover outside, title page inside."
+    }
+   ]
+  }
+ ]
+}
