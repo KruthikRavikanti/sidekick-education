@@ -8,3 +8,9 @@ export function gamePage(runId: string, uploadId: string | null | undefined): st
   const path = `/kid/games/${encodeURIComponent(runId)}`;
   return uploadId ? `${path}?upload=${encodeURIComponent(uploadId)}` : path;
 }
+
+/** A lesson's own address. Opened from the home screen, its Back goes home instead of to the page it was made from. */
+export function lessonPage(lessonId: string, from?: "home"): string {
+  const path = `/kid/lessons/${encodeURIComponent(lessonId)}`;
+  return from ? `${path}?from=${from}` : path;
+}

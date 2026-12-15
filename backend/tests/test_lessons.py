@@ -1484,6 +1484,57 @@ def test_a_child_with_no_answers_on_their_page_still_gets_a_lesson(family, secur
 
 
 
+# ------------------------------------------------------------------ the child's home screen
+
+def test_a_child_sees_their_own_lessons_on_their_home_screen(family, security_context, lessons_on, monkeypatch):
+    child, client = family
+    stand_ins(FakeAdapter(scripts=[script() for _ in range(4)]))
+    made = []
+    for _ in range(4):
+        upload_id = upload(security_context, child)
+        ask(client, upload_id)
+        made.append(suggestion(client, upload_id)['lesson']['id'])
+        security_context.clock.advance(5)
+    # Watch the newest one to the end.
+    view = client.get(f'/api/lessons/kid/{made[-1]}').json()
+    body = {'token': view['messageToken'], 'key': key(), 'result': {'turns': [{'type': 'choose', 'tries': 0}], 'ms': 60_000, 'whole': True}}
+    assert mutate(client, 'POST', f'/api/lessons/kid/{made[-1]}/finish', json=body).json() == {'ok': True}
+    shown = client.get('/api/lessons/kid/practice').json()
+    assert shown['enabled'] is True and len(shown['items']) == 3
+    # Lessons not watched yet come first; the one watched comes after them, if it fits.
+    assert [entry['watched'] for entry in shown['items']] == [False, False, False]
+    assert made[-1] not in [entry['id'] for entry in shown['items']]
+    assert all(entry['title'] == AREA['title'] and entry['minutes'] >= 1 and 'Number 4' in entry['problem'] for entry in shown['items'])
+    # It says which lesson, never how a skill is going.
+    assert set(shown['items'][0]) == {'id', 'title', 'skill', 'problem', 'minutes', 'watched'}
+
+    # A parent's session cannot ask as a child, and another child of the family sees none of them.
+    picker(client); unlock(client)
+    assert client.get('/api/lessons/kid/practice').status_code == 403
+    sibling = create_child(client, 'Sam').json()
+    select_child(client, sibling['id'])
+    assert client.get('/api/lessons/kid/practice').json() == {'enabled': True, 'items': []}
+
+    # Switched off, the home screen shows no lessons.
+    select_child(client, child['id'])
+    monkeypatch.setenv('SIDEKICK_LESSONS_ENABLED', 'false')
+    assert client.get('/api/lessons/kid/practice').json() == {'enabled': False, 'items': []}
+
+
+def test_a_watched_lesson_is_offered_again_when_there_is_room(family, security_context, lessons_on):
+    child, client = family
+    stand_ins()
+    upload_id = upload(security_context, child)
+    ask(client, upload_id)
+    lesson_id = suggestion(client, upload_id)['lesson']['id']
+    view = client.get(f'/api/lessons/kid/{lesson_id}').json()
+    body = {'token': view['messageToken'], 'key': key(), 'result': {'turns': [], 'ms': 30_000, 'whole': True}}
+    mutate(client, 'POST', f'/api/lessons/kid/{lesson_id}/finish', json=body)
+    items = client.get('/api/lessons/kid/practice').json()['items']
+    assert [(entry['id'], entry['watched']) for entry in items] == [(lesson_id, True)]
+
+
+
 # ------------------------------------------------------------------ the parent portal
 
 def test_a_parent_sees_each_lesson_and_how_it_was_watched_and_can_watch_it(family, security_context, lessons_on, client_factory):

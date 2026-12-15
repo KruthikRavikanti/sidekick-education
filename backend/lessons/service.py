@@ -144,6 +144,22 @@ def _parent_lesson(conn, security, kid_id, lesson_id, active):
     return lesson
 
 
+PRACTICE_LIMIT = 3
+
+
+def practice(security, kid_id, active):
+    """Up to three of the child's own lessons for their home screen: those not yet watched to the end first, then the
+    newest. Like the games beside them, the child is told which lesson, never how a skill is going."""
+    settings = LessonSettings.from_env()
+    with security.db.transaction() as conn:
+        authorize(security, conn, kid_id, active, 'kid')
+        if not settings.enabled:
+            return dict(enabled=False, items=[])
+        rows = conn.execute("""SELECT l.*, EXISTS(SELECT 1 FROM lesson_views v WHERE v.lesson_id=l.id AND v.kid_id=l.kid_id) AS seen
+            FROM lessons l WHERE l.kid_id=? ORDER BY seen, l.created_at DESC, l.id LIMIT ?""", (kid_id, PRACTICE_LIMIT)).fetchall()
+        return dict(enabled=True, items=[dict(**_card(conn, row), watched=bool(row['seen'])) for row in rows])
+
+
 def history(security, kid_id, active):
     """A parent's list of the lessons made for one child, newest first, and how each was watched.
 

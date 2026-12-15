@@ -39,6 +39,13 @@ def request_build(body: UploadRef, request: Request, background: BackgroundTasks
     return result
 
 
+@router.get('/kid/practice')
+def practice(request: Request):
+    # Declared before /kid/{lesson_id}, so "practice" is never read as a lesson id.
+    security, kid_id, active = kid_context(request)
+    return service.practice(security, kid_id, active)
+
+
 @router.get('/kid/{lesson_id}')
 def lesson(lesson_id: str, request: Request):
     security, kid_id, active = kid_context(request)
