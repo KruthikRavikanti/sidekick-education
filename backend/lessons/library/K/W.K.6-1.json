@@ -1,0 +1,76 @@
+{
+  "id": "w-k-6-1",
+  "tag": "WRITING · ON THE KEYBOARD",
+  "title": "Find letters and the space bar",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "W.K.6-1", "name": "Use digital tools to produce and publish writing with adults", "slip": "Won't try the keyboard yet"},
+  "source": {"label": "A problem like yours", "title": "Typing a name", "problem": "Find the space bar and the letter that starts the name Sam.", "kid_answer": "", "answer": "S and the space bar", "open": true},
+  "facts": [],
+  "trick": "Look row by row. The space bar is the long key at the bottom.",
+  "end": "S and the space bar! You're ready to type.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a keyboard, like on a computer.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "kb", "piece": "keyboard", "at": "full"}]},
+        "Find the space bar, and the letter that starts the name Sam. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which key do you think makes a space between words?"},
+      {"turn": {"type": "choose", "ask": "The space key is...",
+        "options": [{"id": "s", "t": "the S key", "hear": "the S key"}, {"id": "long", "t": "the long key", "hear": "the long key at the bottom"}],
+        "right": "long",
+        "hint": "It's the biggest key of all.",
+        "reply": {
+          "s": ["Lots of kids guess a letter key. Good try!", "The space key is the long one at the bottom."],
+          "long": "Yes! Let's find it together."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Here's the space bar. It's the long key at the bottom.", "do": [{"op": "press", "id": "kb", "keys": " ", "when": 0.3}]},
+        "It puts a space between words.",
+        "Now, Sam starts with S. Letters are in rows. I look along each row.",
+        {"t": "Top row, no S. Middle row, there it is! S.", "do": [{"op": "press", "id": "kb", "keys": "s ", "when": 0.7}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "kb"}]},
+      {"say": "Your turn! Dog starts with D. Find the D key and tap it."},
+      {"turn": {"type": "tap", "ask": "Tap the D key", "on": "kb", "value": "d",
+        "hint": "Look along the middle row.",
+        "not_yet": "Not quite yet. D is in the middle row, near S.",
+        "then": [{"op": "press", "id": "kb", "keys": "d"}],
+        "after": "D! D for dog."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Look row by row. The space bar is the long key at the bottom!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "kb"}]},
+      {"say": ["Now back to the problem.", "Tap the letter that starts Sam. Then tap the space bar."]},
+      {"turn": {"type": "tap", "ask": "Tap S and space", "on": "kb", "right": [11, 30],
+        "hint": "S is in the middle row. Space is the long key.",
+        "not_yet": "Not quite yet. Tap just S and the long space bar.",
+        "then": [{"op": "press", "id": "kb", "keys": "s "}],
+        "after": [{"t": "S and the space bar! You're ready to type.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "With a grown-up, you can type your own name next."}
+    ]}
+  ]
+}

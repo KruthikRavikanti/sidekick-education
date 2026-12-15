@@ -121,10 +121,10 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 120,W.K.2-2,K,Reading/ELA,Writing,Informative writing,Supply some information about the topic,done,K/W.K.2-2.json,pass,pass,2026-12-14 23:55,label vs true thing; build Dogs can bark
 121,W.K.3-1,K,Reading/ELA,Writing,Narrative writing,Tell about one or more events in order,done,K/W.K.3-1.json,pass,pass,2026-12-14 23:56,first next then with panels
 122,W.K.3-2,K,Reading/ELA,Writing,Narrative writing,React to what happened,done,K/W.K.3-2.json,pass,pass,2026-12-14 23:56,feeling ending; panels pics op
-123,W.K.5-1,K,Reading/ELA,Writing,Add details with help,Respond to questions and add details to strengthen writing,todo,K/W.K.5-1.json,,,,
-124,W.K.6-1,K,Reading/ELA,Writing,Digital tools with help,Use digital tools to produce and publish writing with adults,todo,K/W.K.6-1.json,,,,
-125,W.K.7-1,K,Reading/ELA,Writing,Shared research,Take part in shared research and writing projects,todo,K/W.K.7-1.json,,,,
-126,W.K.8-1,K,Reading/ELA,Writing,Recall information to answer a question,Recall experiences or gather information from sources to answer a question,todo,K/W.K.8-1.json,,,,
+123,W.K.5-1,K,Reading/ELA,Writing,Add details with help,Respond to questions and add details to strengthen writing,done,K/W.K.5-1.json,pass,pass,2026-12-15 00:00,question tells what to add; build The yellow dog ran
+124,W.K.6-1,K,Reading/ELA,Writing,Digital tools with help,Use digital tools to produce and publish writing with adults,done,K/W.K.6-1.json,pass,pass,2026-12-14 23:59,keyboard: space bar and S
+125,W.K.7-1,K,Reading/ELA,Writing,Shared research,Take part in shared research and writing projects,done,K/W.K.7-1.json,pass,pass,2026-12-15 00:01,bear chart; web big print
+126,W.K.8-1,K,Reading/ELA,Writing,Recall information to answer a question,Recall experiences or gather information from sources to answer a question,done,K/W.K.8-1.json,pass,pass,2026-12-15 00:00,where to look; panda and truck icons
 127,1.G.A.1-1,1,Math,Geometry,Defining vs non-defining attributes,"Tell defining attributes (3 sides, closed) from non-defining ones (color, size)",todo,1/1.G.A.1-1.json,,,,
 128,1.G.A.1-2,1,Math,Geometry,Defining vs non-defining attributes,Build and draw shapes with given attributes,todo,1/1.G.A.1-2.json,,,,
 129,1.G.A.2-1,1,Math,Geometry,Compose 2D and 3D shapes,Combine 2D shapes into a composite shape,todo,1/1.G.A.2-1.json,,,,

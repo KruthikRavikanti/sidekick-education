@@ -1,0 +1,78 @@
+{
+  "id": "w-k-5-1",
+  "tag": "WRITING · ADD A DETAIL",
+  "title": "A question tells you what to add",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "W.K.5-1", "name": "Respond to questions and add details to strengthen writing", "slip": "Leaves the writing the same after a question"},
+  "source": {"label": "A problem like yours", "title": "The dog ran", "problem": "The dog ran. A reader asks: what color was the dog? Add that.", "kid_answer": "", "answer": "The yellow dog ran.", "open": true},
+  "facts": [],
+  "trick": "A question is a clue. Put the answer in your writing!",
+  "end": "The yellow dog ran. Now the reader can see it!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's some writing. The dog ran.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "sp", "piece": "storypage", "at": "full", "lines": ["The dog ran."], "icon": "dog", "bigpic": true}]},
+        "A reader asks, what color was the dog? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which writing answers the reader's question?"},
+      {"turn": {"type": "choose", "ask": "Which answers it?",
+        "options": [{"id": "same", "t": "The dog ran.", "hear": "The dog ran."}, {"id": "color", "t": "The yellow dog ran.", "hear": "The yellow dog ran."}],
+        "right": "color",
+        "hint": "Which one tells a color?",
+        "reply": {
+          "same": ["Those are the same words. Lots of kids leave the writing just as it was.", "But the question tells us what to add. Let's add it."],
+          "color": "Yes! You added the color."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "The reader wants to know the color. Look at the picture. The dog is yellow!",
+        {"t": "Where does yellow go? Right before dog.", "do": [{"op": "point", "id": "sp", "i": 1, "when": 0.5}]},
+        {"t": "The yellow dog ran.", "do": [{"op": "point", "id": "sp", "when": 0.05}, {"op": "putaway", "id": "sp", "when": 0.05}, {"op": "put", "id": "sp2", "piece": "storypage", "at": "full", "lines": ["The yellow dog ran."], "icon": "dog", "bigpic": true, "when": 0.1}, {"op": "light", "id": "sp2", "words": [1], "when": 0.4}]},
+        "One new word, and now the reader can picture it."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sp2"}, {"op": "put", "id": "sp3", "piece": "storypage", "at": "full", "lines": ["The cat sat."], "icon": "cat", "bigpic": true}]},
+      {"say": "Your turn! The cat sat. A reader asks, where did the cat sit? Which writing answers it?"},
+      {"turn": {"type": "choose", "ask": "Which answers it?", "must": true,
+        "options": [{"id": "box", "t": "The cat sat on a box.", "hear": "The cat sat on a box."}, {"id": "same", "t": "The cat sat.", "hear": "The cat sat."}],
+        "right": "box",
+        "hint": "Which one tells where?",
+        "not_yet": "Not quite yet. That's the same as before. Which one tells where?",
+        "then": [{"op": "putaway", "id": "sp3"}, {"op": "put", "id": "sp4", "piece": "storypage", "at": "full", "lines": ["The cat sat", "on a box."], "icon": "cat", "bigpic": true}, {"op": "light", "id": "sp4", "words": [3, 4, 5]}],
+        "after": "The cat sat on a box. That answers where!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "A question is a clue. Put the answer in your writing!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sp4"}, {"op": "put", "id": "sp5", "piece": "storypage", "at": "full", "lines": ["The dog ran."], "icon": "dog", "bigpic": true}]},
+      {"say": ["Now back to the problem.", "Add the color. Tap the words in order: The yellow dog ran."]},
+      {"turn": {"type": "order", "ask": "Add the color", "items": ["dog", "yellow", "The", "ran."], "right": [2, 1, 0, 3],
+        "hint": "Start with The.",
+        "not_yet": "Not quite yet. The, then yellow, then dog.",
+        "then": [{"op": "putaway", "id": "sp5"}, {"op": "put", "id": "sp6", "piece": "storypage", "at": "full", "lines": ["The yellow dog ran."], "icon": "dog", "bigpic": true}, {"op": "light", "id": "sp6", "words": [1]}],
+        "after": [{"t": "The yellow dog ran. Now the reader can see it!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "You made your writing better by answering a question."}
+    ]}
+  ]
+}

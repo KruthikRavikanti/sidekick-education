@@ -1,0 +1,79 @@
+{
+  "id": "w-k-7-1",
+  "tag": "WRITING · OUR BEAR CHART",
+  "title": "Add a fact from the books",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "W.K.7-1", "name": "Take part in shared research and writing projects", "slip": "Shares something that isn't from the books"},
+  "source": {"label": "A problem like yours", "title": "Our bear chart", "problem": "We read three books about bears. Tell one thing to add to our bear chart.", "kid_answer": "", "answer": "Bears eat fish.", "open": true},
+  "facts": [],
+  "trick": "Ask: did the books tell us that? Then add it!",
+  "end": "Bears eat fish! That fact came from our books.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "We read three books about bears. Bear Homes, Bear Food, and Bear Cubs.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "bk", "piece": "pictures", "at": "full", "count": false, "big": true, "groups": [{"n": 1, "icon": "book", "label": "Bear Homes"}, {"n": 1, "icon": "book", "label": "Bear Food"}, {"n": 1, "icon": "book", "label": "Bear Cubs"}]}]},
+        "Now we're making a bear chart. What can you add? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What could you add to our bear chart?"},
+      {"turn": {"type": "choose", "ask": "Add to the chart",
+        "options": [{"id": "ball", "t": "I have a ball.", "hear": "I have a ball."}, {"id": "fish", "t": "Bears eat fish.", "hear": "Bears eat fish."}],
+        "right": "fish",
+        "hint": "The chart is all about bears.",
+        "reply": {
+          "ball": ["That's about you, and lots of kids share something like that.", "But our chart needs true things about bears, from the bear books."],
+          "fish": "Yes! That's about bears. Let's see how the chart works."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "bk"}, {"op": "put", "id": "w", "piece": "web", "at": "full", "big": true, "center": "Bears", "spokes": ["live in caves", "?", "?"]}]},
+      {"say": [
+        {"t": "Here's our bear chart. Bear Homes told us bears live in caves.", "do": [{"op": "color", "id": "w", "i": 0, "style": "sun", "when": 0.6}]},
+        {"t": "Bear Cubs told us cubs drink milk. I add that.", "do": [{"op": "color", "id": "w", "i": 0, "style": "none", "when": 0.1}, {"op": "fill", "id": "w", "slot": "s1", "value": "cubs drink milk", "when": 0.5}, {"op": "color", "id": "w", "i": 1, "style": "sun", "when": 0.6}]},
+        "Each fact comes from one of our books. Everyone adds a little!"
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "put", "id": "bk2", "piece": "pictures", "at": "full", "count": false, "big": true, "groups": [{"n": 1, "icon": "book", "label": "Bear Homes"}, {"n": 1, "icon": "book", "label": "Bear Food"}, {"n": 1, "icon": "book", "label": "Bear Cubs"}]}]},
+      {"say": "Your turn! Which book told us what bears eat?"},
+      {"turn": {"type": "choose", "ask": "Which book?", "must": true,
+        "options": [{"id": "cubs", "t": "Bear Cubs", "hear": "Bear Cubs"}, {"id": "food", "t": "Bear Food", "hear": "Bear Food"}],
+        "right": "food",
+        "hint": "Eating is about food.",
+        "not_yet": "Not quite yet. That book is about something else. Which one is about food?",
+        "after": "Bear Food! That book tells what bears eat."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Ask: did the books tell us that? Then add it!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "bk2"}, {"op": "put", "id": "w2", "piece": "web", "at": "full", "big": true, "center": "Bears", "spokes": ["live in caves", "cubs drink milk", "?"]}]},
+      {"say": ["Now back to the problem.", "What fact from Bear Food can you add to our chart?"]},
+      {"turn": {"type": "choose", "ask": "Add a fact", "must": true,
+        "options": [{"id": "fish", "t": "Bears eat fish.", "hear": "Bears eat fish."}, {"id": "red", "t": "I like red.", "hear": "I like red."}],
+        "right": "fish",
+        "hint": "Bear Food is about what bears eat.",
+        "not_yet": "Not quite yet. That's not from a bear book. What do bears eat?",
+        "then": [{"op": "fill", "id": "w2", "slot": "s2", "value": "eat fish"}, {"op": "color", "id": "w2", "i": 2, "style": "sun"}],
+        "after": [{"t": "Bears eat fish! That fact came from our books.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "You helped write our bear chart!"}
+    ]}
+  ]
+}

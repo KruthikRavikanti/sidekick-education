@@ -63,3 +63,5 @@
 - A "picture shows" lesson needs the picture to show the event, not just the character (Max plus the hat, not Max alone).
 - K choose turns with sentence-length options: use 2 options, not 3. Three sentence chips pass the robot but the card shrinks to tiny print on desktop.
 - K writing skills: make the finish an order turn that builds the sentence from word chips, then show the result on a storypage (light op colors key words). Checkable, and it feels like writing.
+- New icons: panda, truck (pictures.js). web and panels now take big: true for K print sizes.
+- storypage limits are only enforced when the robot plays the lesson: 5 words a line, 2 lines with a picture.

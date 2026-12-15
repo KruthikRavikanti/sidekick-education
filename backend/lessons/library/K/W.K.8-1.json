@@ -1,0 +1,79 @@
+{
+  "id": "w-k-8-1",
+  "tag": "WRITING · WHERE TO LOOK",
+  "title": "Find the right place to look",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "W.K.8-1", "name": "Recall experiences or gather information from sources to answer a question", "slip": "Gives an answer that does not fit the question"},
+  "source": {"label": "A problem like yours", "title": "What pandas eat", "problem": "Where could we look to find out what pandas eat?", "kid_answer": "", "answer": "a book about pandas", "open": true},
+  "facts": [],
+  "trick": "Find the big word in the question. Look for a book about it.",
+  "end": "The panda book! It can tell us what pandas eat.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a question. What do pandas eat?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "q", "piece": "storypage", "at": "full", "lines": ["What do pandas eat?"], "icon": "panda", "bigpic": true}]},
+        "Where could we look to find out? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Where do you think we could look?"},
+      {"turn": {"type": "choose", "ask": "We could look in...",
+        "options": [{"id": "toys", "t": "a toy box", "hear": "a toy box"}, {"id": "book", "t": "a panda book", "hear": "a book about pandas"}],
+        "right": "book",
+        "hint": "Where do we find facts?",
+        "reply": {
+          "toys": ["A toy box is fun, and lots of kids pick something they like.", "But it can't tell us facts about pandas. Let's find a place that can."],
+          "book": "Yes! Let's see how to pick the right book."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "First I find the big word in the question. Pandas!", "do": [{"op": "light", "id": "q", "words": [2], "when": 0.6}]},
+        "So I need a book about pandas.",
+        {"t": "Here are three books. Trucks, no. Bugs, no. Pandas, yes!", "do": [{"op": "putaway", "id": "q", "when": 0.05}, {"op": "put", "id": "bk", "piece": "pictures", "at": "full", "count": false, "big": true, "groups": [{"n": 1, "icon": "truck", "label": "Trucks"}, {"n": 1, "icon": "bug", "label": "Bugs"}, {"n": 1, "icon": "panda", "label": "Pandas"}], "when": 0.1}, {"op": "mark", "id": "bk", "part": "g2", "style": "glow", "when": 0.8}]},
+        "We can also ask a grown-up, or look it up together."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "bk"}, {"op": "put", "id": "q2", "piece": "storypage", "at": "full", "lines": ["What do pandas eat?"], "icon": "panda", "bigpic": true}]},
+      {"say": "Your turn! The book is open. Which answer fits the question, what do pandas eat?"},
+      {"turn": {"type": "choose", "ask": "Which one fits?", "must": true,
+        "options": [{"id": "fluffy", "t": "Pandas are fluffy.", "hear": "Pandas are fluffy."}, {"id": "bamboo", "t": "Pandas eat bamboo.", "hear": "Pandas eat bamboo."}],
+        "right": "bamboo",
+        "hint": "The question asks what they eat.",
+        "not_yet": "Not quite yet. That's true, but it's not about eating. Which one tells what they eat?",
+        "after": "Pandas eat bamboo. That fits the question!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Find the big word in the question. Look for a book about it!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "q2"}, {"op": "put", "id": "bk2", "piece": "pictures", "at": "full", "count": false, "big": true, "groups": [{"n": 1, "icon": "bug", "label": "Bugs"}, {"n": 1, "icon": "panda", "label": "Pandas"}, {"n": 1, "icon": "truck", "label": "Trucks"}]}]},
+      {"say": ["Now back to the problem.", "Where could we look to find out what pandas eat?"]},
+      {"turn": {"type": "choose", "ask": "Which book?", "must": true,
+        "options": [{"id": "bugs", "t": "Bugs", "hear": "the bug book"}, {"id": "pandas", "t": "Pandas", "hear": "the panda book"}, {"id": "trucks", "t": "Trucks", "hear": "the truck book"}],
+        "right": "pandas",
+        "hint": "Find the big word: pandas.",
+        "not_yet": "Not quite yet. That book is about something else. Find pandas.",
+        "then": [{"op": "mark", "id": "bk2", "part": "g1", "style": "glow"}],
+        "after": [{"t": "The panda book! It can tell us what pandas eat.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Match the place to look to the question. Then you'll find the answer."}
+    ]}
+  ]
+}
