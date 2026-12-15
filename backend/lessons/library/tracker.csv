@@ -106,8 +106,8 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 105,RL.K.1-1,K,Reading/ELA,Reading: Literature,Ask and answer questions about a story,"Answer who, what, where questions about key details with prompting",done,K/RL.K.1-1.json,pass,pass,2026-12-14 23:33,"where from the story, not home; Pip's Hat"
 106,RL.K.1-2,K,Reading/ELA,Reading: Literature,Ask and answer questions about a story,Ask questions about a story,done,K/RL.K.1-2.json,pass,pass,2026-12-14 23:33,story questions name someone in the story
 107,RL.K.10-1,K,Reading/ELA,Reading: Literature,Group reading of stories,Engage in group reading activities with purpose and understanding,done,K/RL.K.10-1.json,pass,pass,2026-12-14 23:34,join in on the repeated line; poem highlight
-108,RL.K.2-1,K,Reading/ELA,Reading: Literature,Retell familiar stories,Retell a story with key details in order,done,K/RL.K.2-1.json,pass,pass,2026-12-14 23:36,first next then last; storymap sort
-109,RL.K.2-2,K,Reading/ELA,Reading: Literature,Retell familiar stories,"Tell beginning, middle, and end",done,K/RL.K.2-2.json,pass,pass,2026-12-14 23:35,beginning middle end; plant water grow
+108,RL.K.2-1,K,Reading/ELA,Reading: Literature,Retell familiar stories,Retell a story with key details in order,done,K/RL.K.2-1.json,pass,pass,2026-12-15 01:48,first next then last; storymap sort
+109,RL.K.2-2,K,Reading/ELA,Reading: Literature,Retell familiar stories,"Tell beginning, middle, and end",done,K/RL.K.2-2.json,pass,pass,2026-12-15 01:49,beginning middle end; plant water grow
 110,RL.K.3-1,K,Reading/ELA,Reading: Literature,"Characters, setting, major events",Name the characters and setting,done,K/RL.K.3-1.json,pass,pass,2026-12-15 01:24,"characters who, setting where; bins"
 111,RL.K.3-2,K,Reading/ELA,Reading: Literature,"Characters, setting, major events",Identify major events in a story,done,K/RL.K.3-2.json,pass,pass,2026-12-14 23:39,take-it-out test for big events
 112,RL.K.4-1,K,Reading/ELA,Reading: Literature,Ask about unknown words in a story,Ask and answer questions about unknown words in a text,done,K/RL.K.4-1.json,pass,pass,2026-12-14 23:38,"notice new words; famished, drowsy clues"
@@ -236,12 +236,12 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 235,RI.1.7-1,1,Reading/ELA,Reading: Informational Text,Use illustrations to describe key ideas,Use illustrations and details to describe key ideas,done,1/RI.1.7-1.json,pass,pass,2026-12-15 01:41,"diagram with big labels: ant parts, roots"
 236,RI.1.8-1,1,Reading/ELA,Reading: Informational Text,Reasons an author gives,Identify reasons that support points in a text,done,1/RI.1.8-1.json,pass,pass,2026-12-15 01:39,point vs reason; web
 237,RI.1.9-1,1,Reading/ELA,Reading: Informational Text,Compare two texts on a topic,Identify basic similarities and differences between two texts on the same topic,done,1/RI.1.9-1.json,pass,pass,2026-12-15 01:42,two books big; 3-bin sort
-238,RL.1.1-1,1,Reading/ELA,Reading: Literature,Ask and answer questions about key details,Answer questions using key details from the story,todo,1/RL.1.1-1.json,,,,
-239,RL.1.1-2,1,Reading/ELA,Reading: Literature,Ask and answer questions about key details,Ask questions about key details,todo,1/RL.1.1-2.json,,,,
-240,RL.1.10-1,1,Reading/ELA,Reading: Literature,Read grade 1 stories and poems,Read prose and poetry of appropriate complexity for grade 1 with support,todo,1/RL.1.10-1.json,,,,
-241,RL.1.2-1,1,Reading/ELA,Reading: Literature,Retell stories and central message,Retell stories with key details,todo,1/RL.1.2-1.json,,,,
-242,RL.1.2-2,1,Reading/ELA,Reading: Literature,Retell stories and central message,Show understanding of the central message or lesson,todo,1/RL.1.2-2.json,,,,
-243,RL.1.3-1,1,Reading/ELA,Reading: Literature,"Describe characters, setting, events","Describe characters, settings, and major events using key details",todo,1/RL.1.3-1.json,,,,
+238,RL.1.1-1,1,Reading/ELA,Reading: Literature,Ask and answer questions about key details,Answer questions using key details from the story,done,1/RL.1.1-1.json,pass,pass,2026-12-15 01:47,problem and solution from this story; big storymap
+239,RL.1.1-2,1,Reading/ELA,Reading: Literature,Ask and answer questions about key details,Ask questions about key details,done,1/RL.1.1-2.json,pass,pass,2026-12-15 01:44,why and how questions; build a question
+240,RL.1.10-1,1,Reading/ELA,Reading: Literature,Read grade 1 stories and poems,Read prose and poetry of appropriate complexity for grade 1 with support,done,1/RL.1.10-1.json,pass,pass,2026-12-15 01:45,poem with rhyme help
+241,RL.1.2-1,1,Reading/ELA,Reading: Literature,Retell stories and central message,Retell stories with key details,done,1/RL.1.2-1.json,pass,pass,2026-12-15 01:45,"retell big parts, skip small details"
+242,RL.1.2-2,1,Reading/ELA,Reading: Literature,Retell stories and central message,Show understanding of the central message or lesson,done,1/RL.1.2-2.json,pass,pass,2026-12-15 01:50,lesson vs detail; big theme form
+243,RL.1.3-1,1,Reading/ELA,Reading: Literature,"Describe characters, setting, events","Describe characters, settings, and major events using key details",done,1/RL.1.3-1.json,pass,pass,2026-12-15 01:48,says and does show a trait; big charactermap
 244,RL.1.4-1,1,Reading/ELA,Reading: Literature,Words for feelings and senses,Find words and phrases that suggest feelings or appeal to the senses,todo,1/RL.1.4-1.json,,,,
 245,RL.1.5-1,1,Reading/ELA,Reading: Literature,Stories vs informational books,Explain differences between books that tell stories and books that give information,todo,1/RL.1.5-1.json,,,,
 246,RL.1.6-1,1,Reading/ELA,Reading: Literature,Who is telling the story,Identify who is telling the story at various points,todo,1/RL.1.6-1.json,,,,

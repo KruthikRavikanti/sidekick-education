@@ -1,0 +1,407 @@
+{
+ "id": "rl-1-3-1",
+ "tag": "READING · CHARACTERS",
+ "title": "What is the character like?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.1.3-1",
+  "name": "Describe characters, settings, and major events using key details",
+  "slip": "Describes only how characters look"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pip",
+  "problem": "Read: \"Pip had red boots. Pip said, I can help! Pip carried Grandma's bag.\" What is Pip like? What shows it?",
+  "kid_answer": "",
+  "answer": "Pip is helpful: Pip says \"I can help!\" and carries the bag.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look at what a character says and does. That shows what they are like.",
+ "end": "Pip is helpful! Pip says it and does it.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Pip had red boots. Pip said, \"I can help!\" Pip carried Grandma's bag.",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "What is Pip like? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is Pip like?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Pip is...",
+      "options": [
+       {
+        "id": "boots",
+        "t": "has red boots",
+        "hear": "has red boots"
+       },
+       {
+        "id": "help",
+        "t": "helpful",
+        "hear": "helpful"
+       }
+      ],
+      "right": "help",
+      "hint": "What does Pip say and do?",
+      "reply": {
+       "boots": [
+        "Lots of kids tell how a character looks.",
+        "Red boots is a look. What Pip says and does shows what Pip is like."
+       ],
+       "help": "Yes! Let's find what shows it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pip says: I can help!",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "I can help!",
+         "style": "hl"
+        }
+       ]
+      },
+      {
+       "t": "Pip does: carries Grandma's bag.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "carried Grandma's bag.",
+         "style": "hl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "cm",
+       "piece": "charactermap",
+       "at": "full",
+       "big": true,
+       "name": "Pip",
+       "icon": "person",
+       "boxes": [
+        "Says",
+        "Does"
+       ],
+       "cards": [],
+       "trait": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Says: I can help.",
+       "do": [
+        {
+         "op": "write",
+         "id": "cm",
+         "bin": 0,
+         "text": "I can help!",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Does: carries the bag.",
+       "do": [
+        {
+         "op": "write",
+         "id": "cm",
+         "bin": 1,
+         "text": "carries the bag",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "So Pip is helpful.",
+       "do": [
+        {
+         "op": "trait",
+         "id": "cm",
+         "text": "helpful",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cm"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "The snow was deep. Kim built a snowman in the park.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Where does this story happen?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Where?",
+      "must": true,
+      "options": [
+       {
+        "id": "beach",
+        "t": "a hot beach",
+        "hear": "a hot beach"
+       },
+       {
+        "id": "park",
+        "t": "a snowy park",
+        "hear": "a snowy park"
+       }
+      ],
+      "right": "park",
+      "hint": "Look for snow and a place.",
+      "not_yet": "Not quite yet. The words say snow and park.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "snow",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "the park.",
+        "style": "hl"
+       }
+      ],
+      "after": "A snowy park. The details told us!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look at what a character says and does. That shows what they are like!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "cm2",
+       "piece": "charactermap",
+       "at": "full",
+       "big": true,
+       "name": "Pip",
+       "icon": "person",
+       "boxes": [
+        "Says",
+        "Does"
+       ],
+       "cards": [],
+       "trait": "?"
+      },
+      {
+       "op": "write",
+       "id": "cm2",
+       "bin": 0,
+       "text": "I can help!"
+      },
+      {
+       "op": "write",
+       "id": "cm2",
+       "bin": 1,
+       "text": "carries the bag"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is Pip like? Fill in the line."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pip is...",
+      "tiles": [
+       "red boots",
+       "helpful"
+      ],
+      "right": "helpful",
+      "into": {
+       "id": "cm2",
+       "slot": "trait"
+      },
+      "hint": "What do Pip's words and actions show?",
+      "not_yet": "Not quite yet. Red boots is a look. What do Pip's actions show?",
+      "after": [
+       {
+        "t": "Pip is helpful! Pip says it and does it.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use what characters say and do."
+    }
+   ]
+  }
+ ]
+}

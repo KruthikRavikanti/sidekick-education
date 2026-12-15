@@ -1,0 +1,364 @@
+{
+ "id": "rl-1-1-2",
+ "tag": "READING · ASK QUESTIONS",
+ "title": "Ask why and how",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.1.1-2",
+  "name": "Ask questions about key details",
+  "slip": "Asks only yes or no questions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sam's dog",
+  "problem": "Read: \"Sam's dog ran away. Sam looked all day. At night, the dog came home with a ball!\" Ask a why or how question about the story.",
+  "kid_answer": "",
+  "answer": "Why did the dog run away?",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Start with why or how. Those questions make you think!",
+ "end": "Why did the dog run away? A thinking question!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Sam's dog ran away. Sam looked all day. At night, the dog came home with a ball!",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "Good readers ask questions. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is a why or how question?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "Did it run?",
+        "hear": "Did it run?"
+       },
+       {
+        "id": "why",
+        "t": "Why did it run?",
+        "hear": "Why did it run?"
+       }
+      ],
+      "right": "why",
+      "hint": "Look at the first word.",
+      "reply": {
+       "yes": [
+        "Lots of kids ask yes or no questions. Did it run? Yes. Done!",
+        "A why question makes you think: why did it run away?"
+       ],
+       "why": "Yes! Let's see why it's a good one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "q",
+       "piece": "tiles",
+       "at": "full",
+       "kind": "word",
+       "tiles": [
+        "Why",
+        "How",
+        "Did",
+        "Is"
+       ]
+      },
+      {
+       "op": "style",
+       "id": "q",
+       "tiles": [
+        0,
+        1
+       ],
+       "style": "sun"
+      },
+      {
+       "op": "style",
+       "id": "q",
+       "tiles": [
+        2,
+        3
+       ],
+       "style": "dim"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Did and is make yes or no questions. They end fast.",
+      "Why and how make you think.",
+      {
+       "t": "Why did the dog run away? How did it get a ball? We can wonder!",
+       "do": [
+        {
+         "op": "mark",
+         "id": "q",
+         "part": "t0",
+         "when": 0.1
+        },
+        {
+         "op": "mark",
+         "id": "q",
+         "part": "t1",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q"
+      },
+      {
+       "op": "put",
+       "id": "q2",
+       "piece": "tiles",
+       "at": "full",
+       "kind": "word",
+       "tiles": [
+        "?",
+        "?",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Build a how question: how, did, Sam?"
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Build it",
+      "items": [
+       "Sam",
+       "How",
+       "did"
+      ],
+      "right": [
+       1,
+       2,
+       0
+      ],
+      "into": {
+       "id": "q2"
+      },
+      "hint": "Start with How.",
+      "not_yet": "Not quite yet. A how question starts with How.",
+      "after": "How did Sam look? You can finish it any way!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start with why or how. Those questions make you think!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Sam's dog ran away. Sam looked all day. At night, the dog came home with a ball!",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Now ask a why question about Sam's dog."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ask a why question",
+      "must": true,
+      "options": [
+       {
+        "id": "is",
+        "t": "Is it a dog?",
+        "hear": "Is it a dog?"
+       },
+       {
+        "id": "why",
+        "t": "Why did it run?",
+        "hear": "Why did it run?"
+       }
+      ],
+      "right": "why",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "ran away.",
+        "style": "hl"
+       }
+      ],
+      "hint": "Start with why.",
+      "not_yet": "Not quite yet. Is makes a yes or no question.",
+      "after": [
+       {
+        "t": "Why did the dog run away? A thinking question!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask why and how questions as you read."
+    }
+   ]
+  }
+ ]
+}

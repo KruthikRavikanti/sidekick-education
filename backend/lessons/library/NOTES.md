@@ -93,3 +93,4 @@
 - causeeffect: big: true for K to 2 (560 wide, 25px boxes).
 - An order turn into word tiles: start the tiles as "?" (empty strings draw as blobs), and keep items to one short word each.
 - diagram: big: true for K to 2 (21px labels, kept inside the frame). twotexts: big: true (25px). A 3-bin big sort stays in one row.
+- Every fill-in form piece (theme, fivew, summary, kwl, notes, oreo, stretch, reasoning and the rest built on FORM) takes big: true (600 wide, 25px words). storymap, tchart (ORG) and charactermap take big too. Use big for K to 2.

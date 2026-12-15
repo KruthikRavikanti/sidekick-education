@@ -1,0 +1,379 @@
+{
+ "id": "rl-1-2-2",
+ "tag": "READING · THE LESSON",
+ "title": "What does the story teach?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.1.2-2",
+  "name": "Show understanding of the central message or lesson",
+  "slip": "Says a detail instead of the lesson"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The race",
+  "problem": "Read: \"Hare was fast, so he took a nap. Tortoise was slow, but he kept going. Tortoise won the race!\" Is the lesson \"slow and steady wins\" or \"rabbits are fast\"?",
+  "kid_answer": "",
+  "answer": "Slow and steady wins.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The lesson is something everyone can use, not just one fact from the story.",
+ "end": "Slow and steady wins!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story you may know.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Hare was fast, so he took a nap. Tortoise was slow, but he kept going. Tortoise won the race!",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "What lesson does this story teach? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is the lesson?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The lesson?",
+      "options": [
+       {
+        "id": "fast",
+        "t": "rabbits are fast",
+        "hear": "rabbits are fast"
+       },
+       {
+        "id": "steady",
+        "t": "keep going",
+        "hear": "keep going"
+       }
+      ],
+      "right": "steady",
+      "hint": "Who won, and how?",
+      "reply": {
+       "fast": [
+        "Lots of kids say a fact from the story.",
+        "Hare is fast, but that's a detail. The lesson is what we can all learn."
+       ],
+       "steady": "Yes! Let's see how we know."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Hare was fast, but he napped.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "took a nap.",
+         "style": "hl"
+        }
+       ]
+      },
+      {
+       "t": "Tortoise was slow, but he kept going, and won.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "kept going.",
+         "style": "hl"
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "won the race!",
+         "style": "hl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "th",
+       "piece": "theme",
+       "at": "full",
+       "big": true,
+       "topic": "a race",
+       "learns": "keep going",
+       "message": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "The story is about a race. Tortoise learns to keep going.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "th",
+         "part": "learns",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The lesson for everyone: slow and steady wins.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "th",
+         "slot": "message",
+         "value": "Slow and steady wins.",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "th"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Ana shared her crayons. Ben shared his paper. They made a big picture together!",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What lesson does this story teach?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The lesson?",
+      "must": true,
+      "options": [
+       {
+        "id": "paper",
+        "t": "Ben has paper.",
+        "hear": "Ben has paper."
+       },
+       {
+        "id": "share",
+        "t": "Sharing helps.",
+        "hear": "Sharing helps."
+       }
+      ],
+      "right": "share",
+      "hint": "What can everyone learn?",
+      "not_yet": "Not quite yet. That's a detail. What can everyone learn?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "shared her crayons.",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "shared his paper.",
+        "style": "hl"
+       }
+      ],
+      "after": "Sharing helps. A lesson for everyone!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The lesson is something everyone can use, not just one fact from the story!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "th2",
+       "piece": "theme",
+       "at": "full",
+       "big": true,
+       "topic": "a race",
+       "learns": "keep going",
+       "message": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the lesson \"slow and steady wins\" or \"rabbits are fast\"?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "The lesson",
+      "tiles": [
+       "Hares are fast.",
+       "Slow and steady wins."
+      ],
+      "right": "Slow and steady wins.",
+      "into": {
+       "id": "th2",
+       "slot": "message"
+      },
+      "hint": "Which one can everyone use?",
+      "not_yet": "Not quite yet. That's a fact. Which is the lesson?",
+      "after": [
+       {
+        "t": "Slow and steady wins!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the lesson everyone can use."
+    }
+   ]
+  }
+ ]
+}

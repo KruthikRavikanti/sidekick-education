@@ -1,0 +1,378 @@
+{
+ "id": "rl-1-2-1",
+ "tag": "READING · RETELL",
+ "title": "Tell the important parts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.1.2-1",
+  "name": "Retell stories with key details",
+  "slip": "Retells every little detail"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Lily's sunflower",
+  "problem": "Read: \"Lily planted a seed in a blue pot. She watered it every day. One day, a big sunflower grew!\" Retell the story with the most important parts.",
+  "kid_answer": "",
+  "answer": "Lily planted a seed, watered it, and a sunflower grew.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Retell the beginning, middle, and end. Skip the small stuff.",
+ "end": "Planted, watered, grew. Beginning, middle, end!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Lily planted a seed in a blue pot. She watered it every day. One day, a big sunflower grew!",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "How do you retell it? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which part is important to tell?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "options": [
+       {
+        "id": "pot",
+        "t": "the pot was blue",
+        "hear": "the pot was blue"
+       },
+       {
+        "id": "water",
+        "t": "she watered it",
+        "hear": "she watered it"
+       }
+      ],
+      "right": "water",
+      "hint": "Would the story change without it?",
+      "reply": {
+       "pot": [
+        "Lots of kids tell every little detail.",
+        "The blue pot is a small detail. Watering the seed is a big part!"
+       ],
+       "water": "Yes! Let's find all the big parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "pn",
+       "piece": "panels",
+       "at": "full",
+       "big": true,
+       "panels": [
+        {
+         "icons": [
+          "person"
+         ],
+         "t": "planted a seed"
+        },
+        {
+         "icons": [
+          "drop"
+         ],
+         "t": "watered it"
+        },
+        {
+         "icons": [
+          "flower"
+         ],
+         "t": "a sunflower grew"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Beginning: Lily planted a seed.",
+       "do": [
+        {
+         "op": "color",
+         "id": "pn",
+         "i": 0,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Middle: she watered it every day.",
+       "do": [
+        {
+         "op": "color",
+         "id": "pn",
+         "i": 1,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "End: a sunflower grew!",
+       "do": [
+        {
+         "op": "color",
+         "id": "pn",
+         "i": 2,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      "The blue pot? Too small to tell."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pn"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Jo lost her hat. She looked everywhere. Her cat was sitting on it!",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How does Jo's story end?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The end?",
+      "must": true,
+      "options": [
+       {
+        "id": "look",
+        "t": "she looked",
+        "hear": "she looked"
+       },
+       {
+        "id": "cat",
+        "t": "cat was on it",
+        "hear": "cat was on it"
+       }
+      ],
+      "right": "cat",
+      "hint": "Read the last sentence.",
+      "not_yet": "Not quite yet. That's the middle. What happens last?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "Her cat was sitting on it!",
+        "style": "hl"
+       }
+      ],
+      "after": "The cat was on it! That's the end."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Retell the beginning, middle, and end. Skip the small stuff!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "tl",
+       "piece": "tiles",
+       "at": "full",
+       "kind": "word",
+       "tiles": [
+        "?",
+        "?",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Retell Lily's story. Put the big parts in order."
+     ]
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Put them in order",
+      "items": [
+       "grew",
+       "watered",
+       "planted"
+      ],
+      "right": [
+       2,
+       1,
+       0
+      ],
+      "into": {
+       "id": "tl"
+      },
+      "hint": "What did Lily do first?",
+      "not_yet": "Not quite yet. First she planted it.",
+      "after": [
+       {
+        "t": "Planted, watered, grew. Beginning, middle, end!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tell the big parts in order."
+    }
+   ]
+  }
+ ]
+}

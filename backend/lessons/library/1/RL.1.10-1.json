@@ -1,0 +1,382 @@
+{
+ "id": "rl-1-10-1",
+ "tag": "READING · READ A POEM",
+ "title": "Let the rhymes help you",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.1.10-1",
+  "name": "Read prose and poetry of appropriate complexity for grade 1 with support",
+  "slip": "Waits for every word to be read aloud"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A bug on a rug",
+  "problem": "Read this poem with me, then on your own: \"A bug on a rug / gave Dad a hug. / Then off it flew / into the blue.\"",
+  "kid_answer": "",
+  "answer": "Reads it, using the rhymes to help",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Rhymes help you guess the next word. Then check the letters.",
+ "end": "You read the poem! Rug, hug, flew, blue.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short poem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "A bug on a rug",
+          "gave Dad a hug.",
+          "Then off it flew",
+          "into the blue."
+         ]
+        }
+       ]
+      },
+      "Let's read it together first. A bug on a rug, gave Dad a hug. Then off it flew, into the blue.",
+      "Now you try. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Line 2 ends with a word that rhymes with rug. Which is it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rhymes with rug?",
+      "options": [
+       {
+        "id": "hug",
+        "t": "hug",
+        "hear": "hug"
+       },
+       {
+        "id": "dad",
+        "t": "Dad",
+        "hear": "Dad"
+       }
+      ],
+      "right": "hug",
+      "hint": "Rug, h, ug.",
+      "reply": {
+       "dad": [
+        "Lots of kids wait for someone to read it to them.",
+        "But a rhyme helps you. Rug rhymes with hug!"
+       ],
+       "hug": "Yes! Rhymes help you read."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Rug and hug rhyme.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 0,
+         "match": "rug"
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 1,
+         "match": "hug."
+        }
+       ]
+      },
+      {
+       "t": "Flew and blue rhyme too.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 2,
+         "match": "flew"
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 3,
+         "match": "blue."
+        }
+       ]
+      },
+      {
+       "t": "When you know one, the rhyme helps you guess the other. Then check the letters.",
+       "do": [
+        {
+         "op": "rhyme",
+         "id": "p",
+         "labels": [
+          "A",
+          "A",
+          "B",
+          "B"
+         ],
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "poem",
+       "at": "full",
+       "lines": [
+        "I see a frog.",
+        "It sits on a log."
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which word rhymes with frog?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rhymes with frog?",
+      "must": true,
+      "options": [
+       {
+        "id": "sits",
+        "t": "sits",
+        "hear": "sits"
+       },
+       {
+        "id": "log",
+        "t": "log",
+        "hear": "log"
+       }
+      ],
+      "right": "log",
+      "hint": "Frog, l, og.",
+      "not_yet": "Not quite yet. Look at the end of line 2.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p2",
+        "line": 0,
+        "match": "frog."
+       },
+       {
+        "op": "highlight",
+        "id": "p2",
+        "line": 1,
+        "match": "log."
+       }
+      ],
+      "after": "Frog and log. A rhyme!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Rhymes help you guess the next word. Then check the letters!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "poem",
+       "at": "full",
+       "lines": [
+        "A bug on a rug",
+        "gave Dad a hug.",
+        "Then off it flew",
+        "into the blue."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Read line 4. Which word rhymes with flew?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rhymes with flew?",
+      "must": true,
+      "options": [
+       {
+        "id": "off",
+        "t": "off",
+        "hear": "off"
+       },
+       {
+        "id": "blue",
+        "t": "blue",
+        "hear": "blue"
+       }
+      ],
+      "right": "blue",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "line": 2,
+        "match": "flew"
+       },
+       {
+        "op": "highlight",
+        "id": "p3",
+        "line": 3,
+        "match": "blue."
+       }
+      ],
+      "hint": "Look at the last line.",
+      "not_yet": "Not quite yet. Flew, bl, ue. Look at the last word.",
+      "after": [
+       {
+        "t": "You read the poem! Rug, hug, flew, blue.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use rhymes and letters to read on your own."
+    }
+   ]
+  }
+ ]
+}

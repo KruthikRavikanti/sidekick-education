@@ -1,0 +1,377 @@
+{
+ "id": "rl-1-1-1",
+ "tag": "READING · STORY DETAILS",
+ "title": "Answer from this story",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.1.1-1",
+  "name": "Answer questions using key details from the story",
+  "slip": "Answers from a different story"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Mia's kite",
+  "problem": "Read: \"Mia's kite got stuck in a tree. Her dad got a ladder. He got the kite down!\" What was the problem? How was it solved?",
+  "kid_answer": "",
+  "answer": "The kite got stuck in a tree. Dad used a ladder to get it down.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Answer from the story you just read. Look back to check.",
+ "end": "Kite stuck in a tree. Dad got it down with a ladder!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Mia's kite got stuck in a tree. Her dad got a ladder. He got the kite down!",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "What problem did Mia have? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What was Mia's problem?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The problem?",
+      "options": [
+       {
+        "id": "dog",
+        "t": "she lost her dog",
+        "hear": "she lost her dog"
+       },
+       {
+        "id": "kite",
+        "t": "her kite got stuck",
+        "hear": "her kite got stuck"
+       }
+      ],
+      "right": "kite",
+      "hint": "Read the first sentence.",
+      "reply": {
+       "dog": [
+        "Lots of kids mix in a different story they know.",
+        "This story doesn't have a dog. Let's look back at this one."
+       ],
+       "kite": "Yes! Let's find it in the story."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The problem: Mia's kite got stuck in a tree.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "stuck in a tree.",
+         "style": "hl"
+        }
+       ]
+      },
+      {
+       "t": "How was it solved? Her dad got a ladder, and got the kite down.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "got a ladder.",
+         "style": "under"
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "the kite down!",
+         "style": "under"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "m",
+       "piece": "storymap",
+       "at": "full",
+       "big": true,
+       "boxes": [
+        "Problem",
+        "Solution"
+       ],
+       "cards": []
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Problem: kite stuck.",
+       "do": [
+        {
+         "op": "write",
+         "id": "m",
+         "bin": 0,
+         "text": "kite stuck",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Solution: Dad's ladder.",
+       "do": [
+        {
+         "op": "write",
+         "id": "m",
+         "bin": 1,
+         "text": "Dad's ladder",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Ben's ice cream fell. His friend shared hers. Ben smiled.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How was Ben's problem solved?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How?",
+      "must": true,
+      "options": [
+       {
+        "id": "cry",
+        "t": "He cried.",
+        "hear": "He cried."
+       },
+       {
+        "id": "share",
+        "t": "His friend shared.",
+        "hear": "His friend shared."
+       }
+      ],
+      "right": "share",
+      "hint": "Read the second sentence.",
+      "not_yet": "Not quite yet. Look back. What did his friend do?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "His friend shared hers.",
+        "style": "hl"
+       }
+      ],
+      "after": "His friend shared. That solved it!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Answer from the story you just read. Look back to check!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "m2",
+       "piece": "storymap",
+       "at": "full",
+       "big": true,
+       "boxes": [
+        "Problem",
+        "Solution"
+       ],
+       "cards": [
+        "Dad's ladder",
+        "kite stuck"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Sort Mia's story: problem and solution."
+     ]
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "m2",
+      "right": {
+       "kite stuck": 0,
+       "Dad's ladder": 1
+      },
+      "hint": "What was the trouble? What fixed it?",
+      "not_yet": "Not quite yet. The problem comes first, then the fix.",
+      "after": [
+       {
+        "t": "Kite stuck in a tree. Dad got it down with a ladder!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look back at the story for the answer."
+    }
+   ]
+  }
+ ]
+}
