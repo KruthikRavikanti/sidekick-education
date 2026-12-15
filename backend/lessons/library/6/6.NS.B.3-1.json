@@ -1,0 +1,364 @@
+{
+ "id": "g6-nsb3-1",
+ "tag": "DECIMALS · ADD AND SUBTRACT",
+ "title": "Points in a line",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.B.3-1",
+  "name": "Add and subtract multi-digit decimals",
+  "slip": "Lines up the right edges"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Three decimals",
+  "problem": "12.5 + 3.75 + 0.8 = ? 20 − 7.45 = ?",
+  "kid_answer": "",
+  "answer": "17.05; 12.55",
+  "open": true
+ },
+ "facts": [
+  "12.5 = 12.50",
+  "0.8 = 0.80",
+  "0 + 5 + 0 = 5",
+  "5 + 7 + 8 = 20",
+  "2 + 3 + 0 + 2 = 7",
+  "12.50 + 3.75 + 0.80 = 17.05",
+  "20 = 20.00",
+  "20.00 - 7.45 = 12.55"
+ ],
+ "trick": "Line up the decimal points, not the right edges. Fill empty places with zeros so every number has the same places. Then add or subtract like whole numbers.",
+ "end": "Points in a line!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a decimal sum.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "partials",
+         "at": "full",
+         "rows": [
+          "12.5",
+          "3.75",
+          "+ 0.8"
+         ]
+        }
+       ]
+      },
+      "Look at how these line up. Let's check."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are the decimal points lined up?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Lined up?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look where each point sits.",
+      "reply": {
+       "yes": [
+        "Lots of kids line up the right edges.",
+        "The points sit in different spots. Tenths must go under tenths."
+       ],
+       "no": "Right! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Fill with zeros: 12.50, 3.75, 0.80. Now the points line up.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "p1",
+         "piece": "partials",
+         "at": "full",
+         "rows": [
+          "12.50",
+          "3.75",
+          "+ 0.80"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Hundredths: 0 + 5 + 0 is 5.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "p1",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Tenths: 5 + 7 + 8 is 20. Write 0, carry 2.",
+       "do": []
+      },
+      {
+       "t": "Ones: 2 + 3 + 0 + 2 is 7. Then the 1 ten. So 17.05.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "p1",
+         "text": "17.05",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p1"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "partials",
+       "at": "full",
+       "rows": [
+        "20.00",
+        "− 7.45"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 20 is 20.00. What is 20 minus 7.45?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "20 − 7.45",
+      "right": 12.55,
+      "proof": "20.00 - 7.45 = 12.55",
+      "tiles": [
+       12.55,
+       13.45,
+       12.65
+      ],
+      "slip": 13.45,
+      "then": [
+       {
+        "op": "rule",
+        "id": "p2"
+       },
+       {
+        "op": "answer",
+        "id": "p2",
+        "text": "12.55"
+       }
+      ],
+      "hint": "Regroup from the 20.",
+      "not_yet": "Not quite yet. With the points lined up, 20.00 - 7.45 = 12.55."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Line up the decimal points, not the right edges. Fill empty places with zeros so every number has the same places. Then add or subtract like whole numbers!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "partials",
+       "at": "full",
+       "rows": [
+        "12.50",
+        "3.75",
+        "+ 0.80"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 12.5 + 3.75 + 0.8?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Sum",
+      "right": 17.05,
+      "proof": "12.50 + 3.75 + 0.80 = 17.05",
+      "tiles": [
+       17.05,
+       16.95,
+       16.13
+      ],
+      "slip": 16.95,
+      "then": [
+       {
+        "op": "rule",
+        "id": "p3"
+       },
+       {
+        "op": "answer",
+        "id": "p3",
+        "text": "17.05"
+       }
+      ],
+      "hint": "Line up the points, then add each place.",
+      "not_yet": "Not quite yet. The tenths make 20: write 0, carry 2. 12.50 + 3.75 + 0.80 = 17.05.",
+      "after": [
+       {
+        "t": "Points in a line!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Points in a line."
+    }
+   ]
+  }
+ ]
+}

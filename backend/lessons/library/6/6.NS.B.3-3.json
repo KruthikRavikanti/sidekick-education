@@ -1,0 +1,472 @@
+{
+ "id": "g6-nsb3-3",
+ "tag": "DECIMALS · DIVIDE BY A DECIMAL",
+ "title": "Make the divisor whole",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.B.3-3",
+  "name": "Divide decimals, including by a decimal divisor",
+  "slip": "Moves only one point"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "7.2 ÷ 0.06",
+  "problem": "7.2 ÷ 0.06 = ? 9.6 ÷ 1.2 = ?",
+  "kid_answer": "",
+  "answer": "120; 8",
+  "open": true
+ },
+ "facts": [
+  "0.06 × 100 = 6",
+  "7.2 × 100 = 720",
+  "720 ÷ 6 = 120",
+  "7.2 ÷ 0.06 = 120",
+  "6 × 1 = 6",
+  "7 - 6 = 1",
+  "6 × 2 = 12",
+  "12 - 12 = 0",
+  "1.2 × 10 = 12",
+  "9.6 × 10 = 96",
+  "96 ÷ 12 = 8",
+  "72 ÷ 6 = 12"
+ ],
+ "trick": "Make the divisor a whole number by moving its point. Move the point in the other number the same number of places. Then divide.",
+ "end": "Move both points!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a decimal division.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "7.2 ÷ 0.06 = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Dividing by a decimal is tricky. Let's make it simpler."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you move the point in 0.06 without moving the point in 7.2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Move just one?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would it be the same problem?",
+      "reply": {
+       "yes": [
+        "Lots of kids move only one point.",
+        "Moving just one changes the problem. Move both the same number of places."
+       ],
+       "no": "Right! Move both. Let's see."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Make 0.06 whole: times 100 gives 6.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "0.06 × 100 = 6",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Do the same to 7.2: times 100 gives 720.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "7.2 × 100 = 720",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now divide: 720 ÷ 6.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "longdiv",
+         "at": "full",
+         "dividend": 720,
+         "divisor": 6
+        }
+       ]
+      },
+      {
+       "t": "6 into 7 is 1. Then 6 into 12 is 2. Then 6 into 0 is 0.",
+       "do": [
+        {
+         "op": "digit",
+         "id": "d",
+         "pos": 0,
+         "d": 1,
+         "when": 0.4
+        },
+        {
+         "op": "work",
+         "id": "d",
+         "text": "6",
+         "end": 0,
+         "minus": true,
+         "when": 0.4
+        },
+        {
+         "op": "rule",
+         "id": "d",
+         "end": 0,
+         "len": 1,
+         "when": 0.4
+        },
+        {
+         "op": "work",
+         "id": "d",
+         "text": "12",
+         "end": 1,
+         "when": 0.4
+        },
+        {
+         "op": "digit",
+         "id": "d",
+         "pos": 1,
+         "d": 2,
+         "when": 0.4
+        },
+        {
+         "op": "work",
+         "id": "d",
+         "text": "12",
+         "end": 1,
+         "minus": true,
+         "when": 0.4
+        },
+        {
+         "op": "rule",
+         "id": "d",
+         "end": 1,
+         "len": 2,
+         "when": 0.4
+        },
+        {
+         "op": "work",
+         "id": "d",
+         "text": "0",
+         "end": 2,
+         "when": 0.4
+        },
+        {
+         "op": "digit",
+         "id": "d",
+         "pos": 2,
+         "d": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      "So 7.2 ÷ 0.06 is 120."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "9.6 ÷ 1.2 = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 9.6 divided by 1.2?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "9.6 ÷ 1.2",
+      "right": 8,
+      "proof": "96 ÷ 12 = 8",
+      "tiles": [
+       8,
+       0.8,
+       80
+      ],
+      "slip": 0.8,
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "96 ÷ 12 = 8"
+       }
+      ],
+      "hint": "Times 10 makes 1.2 whole. Do the same to 9.6.",
+      "not_yet": "Not quite yet. Move both points one place: 96 ÷ 12 = 8."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Make the divisor a whole number by moving its point. Move the point in the other number the same number of places. Then divide!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "longdiv",
+       "at": "full",
+       "dividend": 720,
+       "divisor": 6
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 7.2 ÷ 0.06?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "7.2 ÷ 0.06",
+      "right": 120,
+      "proof": "720 ÷ 6 = 120",
+      "tiles": [
+       120,
+       12,
+       1.2
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "digit",
+        "id": "d3",
+        "pos": 0,
+        "d": 1
+       },
+       {
+        "op": "work",
+        "id": "d3",
+        "text": "6",
+        "end": 0,
+        "minus": true
+       },
+       {
+        "op": "rule",
+        "id": "d3",
+        "end": 0,
+        "len": 1
+       },
+       {
+        "op": "work",
+        "id": "d3",
+        "text": "12",
+        "end": 1
+       },
+       {
+        "op": "digit",
+        "id": "d3",
+        "pos": 1,
+        "d": 2
+       },
+       {
+        "op": "work",
+        "id": "d3",
+        "text": "12",
+        "end": 1,
+        "minus": true
+       },
+       {
+        "op": "rule",
+        "id": "d3",
+        "end": 1,
+        "len": 2
+       },
+       {
+        "op": "work",
+        "id": "d3",
+        "text": "0",
+        "end": 2
+       },
+       {
+        "op": "digit",
+        "id": "d3",
+        "pos": 2,
+        "d": 0
+       }
+      ],
+      "hint": "Move both points two places.",
+      "not_yet": "Not quite yet. 12 would be 72 ÷ 6. Move both points two places: 720 ÷ 6 = 120.",
+      "after": [
+       {
+        "t": "Move both points!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Move both points."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,390 @@
+{
+ "id": "g6-nsb3-2",
+ "tag": "DECIMALS · MULTIPLY",
+ "title": "Count every decimal place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.B.3-2",
+  "name": "Multiply decimals with the standard algorithm",
+  "slip": "Puts the point in the wrong place"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3.6 × 0.25",
+  "problem": "3.6 × 0.25 = ? 4.8 × 1.5 = ?",
+  "kid_answer": "",
+  "answer": "0.9; 7.2",
+  "open": true
+ },
+ "facts": [
+  "36 × 5 = 180",
+  "36 × 20 = 720",
+  "180 + 720 = 900",
+  "900 ÷ 1000 = 0.9",
+  "3.6 × 0.25 = 0.9",
+  "48 × 15 = 720",
+  "720 ÷ 100 = 7.2",
+  "4.8 × 1.5 = 7.2"
+ ],
+ "trick": "Multiply as if there were no points. Then count the decimal places in both numbers, and give the answer that many places. Check that it makes sense.",
+ "end": "Count the places!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a decimal product.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3.6 × 0.25 = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Where does the point go? Let's work it out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the answer bigger than 3.6?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bigger?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "0.25 is a quarter. Is a quarter of 3.6 bigger?",
+      "reply": {
+       "yes": [
+        "Lots of kids expect multiplying to make bigger.",
+        "Times 0.25 means a quarter of it, so the answer is smaller."
+       ],
+       "no": "Right! A quarter of it. Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Multiply 36 × 25 with no points.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "partials",
+         "at": "full",
+         "rows": [
+          "36",
+          "× 25"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "36 × 5 is 180. 36 × 20 is 720.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "text": "180",
+         "note": "36 × 5",
+         "when": 0.3
+        },
+        {
+         "op": "row",
+         "id": "p",
+         "text": "720",
+         "note": "36 × 20",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Add: 900.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "answer",
+         "id": "p",
+         "text": "900",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "One place plus two places is three places: 0.900, which is 0.9.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "36 × 25 = 900",
+          "3 places: 0.900 = 0.9"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Check: a quarter of 3.6 is about 0.9."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "4.8 × 1.5 = ?",
+        "48 × 15 = 720"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 48 times 15 is 720. What is 4.8 times 1.5?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "4.8 × 1.5",
+      "right": 7.2,
+      "proof": "4.8 × 1.5 = 7.2",
+      "tiles": [
+       7.2,
+       72,
+       0.72
+      ],
+      "slip": 72,
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "2 places: 7.20 = 7.2"
+       }
+      ],
+      "hint": "One place plus one place is two places.",
+      "not_yet": "Not quite yet. Two decimal places in all: 720 becomes 7.20, which is 7.2. About 5 × 1.5, so it makes sense."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Multiply as if there were no points. Then count the decimal places in both numbers, and give the answer that many places. Check that it makes sense!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "3.6 × 0.25 = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 3.6 × 0.25?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3.6 × 0.25",
+      "right": 0.9,
+      "proof": "3.6 × 0.25 = 0.9",
+      "tiles": [
+       0.9,
+       0.09,
+       9
+      ],
+      "slip": 0.09,
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "36 × 25 = 900"
+       },
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "3 places: 0.900 = 0.9"
+       }
+      ],
+      "hint": "Count three places in 900.",
+      "not_yet": "Not quite yet. Three places in 900 gives 0.900, which is 0.9.",
+      "after": [
+       {
+        "t": "Count the places!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count the places."
+    }
+   ]
+  }
+ ]
+}

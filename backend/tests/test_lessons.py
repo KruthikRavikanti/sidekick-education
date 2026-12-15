@@ -146,6 +146,7 @@ def test_checker_stops_a_false_fact_an_unkind_word_and_a_piece_that_is_not_there
     assert 'no piece called' in errors(lambda s: s['parts'][0]['steps'].insert(0, {'do': [{'op': 'put', 'piece': 'hologram', 'id': 'h'}]}))
     assert 'parts' in errors(lambda s: s.update(parts=s['parts'][:1]))
     assert checks.check_fact('8 ÷ 5 + 1 1/4 = 2 17/20') is True and checks.check_fact('47 - 19 = 32') is False
+    assert checks.check_fact('3/4 ÷ 1/4 = 3') is True and checks.check_fact('2 ÷ 3/4 = 8/3') is True and checks.check_fact('2/3 ÷ 3/4 = 1/2') is False   # a tight fraction is one number
 
 
 def test_intake_teaches_only_a_miss_that_code_confirmed():

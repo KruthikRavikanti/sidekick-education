@@ -469,3 +469,9 @@
 - For a graph of y = 9x, a 4 by 4 grid counting y by 9 (ystep 9) puts every point on a corner. Counting by 3 made a tall, thin grid.
 - Coordinate point labels collide with segment labels and the y axis. The grid already shows coordinates, so leave point labels off.
 - areacut sizes are capped (base up to 8, height up to 6), so some numbers differ from the brief's second example.
+
+## Grade 6 math 6: fraction division, long division, decimals (6.NS.A.1-1 to 6.NS.B.3-3)
+
+- The fact checker read "3/4 ÷ 1/4 = 3" as 3 / 4 / 1 / 4 and called it false. A fraction written tight (no spaces round the slash) is now one number, so fraction division facts check correctly. All 2,593 facts and proofs already in the library still hold, and test_lessons has a new line for it.
+- fracdivide handles answers below 1 (2/3 ÷ 3/4 shows 8/9 of a piece fitting) and mixed answers (5/6 ÷ 1/3 is 2 1/2).
+- longdiv puts a 0 in the quotient with `digit`; show it right after saying the divisor doesn't fit.

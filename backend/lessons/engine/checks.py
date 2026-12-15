@@ -64,6 +64,7 @@ def split_sentences(text):
     if carry: out.append(carry)
     return out
 
+TIGHT = re.compile(r'(?<![\d.])(\d+)/(\d+)(?![\d.])')   # a fraction with no spaces round the slash
 MIXED = re.compile(r'(?<![\d./])(\d+) +(\d+)/(\d+)(?![\d./])')   # a mixed number written "2 3/4": a whole number, a space, a fraction
 
 def round_half_up(x, places):
@@ -81,6 +82,7 @@ def check_fact(fact):
     s = ungroup(fact).replace('−', '-').replace('×', '*').replace('÷', ' / ').replace('≠', '!=').replace('≤', '<=').replace('≥', '>=')
     if not re.fullmatch(r"[0-9+\-*/(). <>=!≈]+", s): return 'not plain arithmetic'
     s = MIXED.sub(r'(\1+\2/\3)', s)
+    s = TIGHT.sub(r'(\1/\2)', s)   # a fraction written tight, like 3/4, is one number: 2 ÷ 3/4 is 2 ÷ (3/4)
     m = re.split(r'(<=|>=|!=|=|<|>|≈)', s)
     if len(m) < 3 or len(m) % 2 == 0 or not all(x.strip() for x in m[::2]): return 'needs two sides joined by one of = < > <= >= != ≈'
     if '≈' in m[1::2] and (len(m) != 3 or not re.fullmatch(r'\s*-?\d+(\.\d+)?\s*', m[2])): return 'a rounded fact must end in one plain number, like "... ≈ 1.9"'

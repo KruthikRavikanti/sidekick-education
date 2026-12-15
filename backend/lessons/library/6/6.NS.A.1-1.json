@@ -1,0 +1,350 @@
+{
+ "id": "g6-nsa1-1",
+ "tag": "FRACTIONS · HOW MANY FIT",
+ "title": "Dividing can make more",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.A.1-1",
+  "name": "Explain fraction division with models (how many 3/4 are in 2/3)",
+  "slip": "Thinks dividing always makes smaller"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "1/4s in 3/4",
+  "problem": "How many 1/4s are in 3/4? Use a drawing. Is 2 ÷ 1/2 more or less than 2?",
+  "kid_answer": "",
+  "answer": "3; more (4)",
+  "open": true
+ },
+ "facts": [
+  "3/4 ÷ 1/4 = 3",
+  "3 × 1/4 = 3/4",
+  "2 ÷ 1/2 = 4",
+  "4 × 1/2 = 2"
+ ],
+ "trick": "Dividing by a fraction asks how many of those pieces fit. Small pieces fit many times, so the answer can be bigger than what you started with.",
+ "end": "How many fit?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fraction problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "fracdivide",
+         "at": "full",
+         "a": "3/4",
+         "b": "1/4"
+        }
+       ]
+      },
+      "How many quarters fit in three quarters? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does dividing always make a number smaller?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always smaller?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many halves fit in 2?",
+      "reply": {
+       "yes": [
+        "Lots of kids think dividing always shrinks.",
+        "Dividing by a small piece asks how many fit. That can be a lot."
+       ],
+       "no": "Right! Let's see how many fit."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "How many 1/4s fit in 3/4? Mark them off.",
+       "do": [
+        {
+         "op": "cut",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Count them: 1, 2, 3.",
+       "do": [
+        {
+         "op": "count",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So 3/4 divided by 1/4 is 3.",
+       "do": [
+        {
+         "op": "write",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "fracdivide",
+       "at": "full",
+       "a": "2",
+       "b": "1/2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 2 divided by 1/2 more or less than 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2 ÷ 1/2 is",
+      "must": true,
+      "options": [
+       {
+        "id": "more",
+        "t": "more than 2",
+        "hear": "more than 2"
+       },
+       {
+        "id": "less",
+        "t": "less than 2",
+        "hear": "less than 2"
+       }
+      ],
+      "right": "more",
+      "hint": "How many halves fit in 2?",
+      "not_yet": "Not quite yet. 4 halves fit in 2, so 2 ÷ 1/2 = 4. That's more than 2.",
+      "then": [
+       {
+        "op": "cut",
+        "id": "d2"
+       },
+       {
+        "op": "count",
+        "id": "d2"
+       },
+       {
+        "op": "write",
+        "id": "d2"
+       }
+      ],
+      "after": "More! 4 halves fit in 2."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Dividing by a fraction asks how many of those pieces fit. Small pieces fit many times, so the answer can be bigger than what you started with!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "fracdivide",
+       "at": "full",
+       "a": "3/4",
+       "b": "1/4"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many 1/4s are in 3/4?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "1/4s in 3/4",
+      "right": 3,
+      "proof": "3/4 ÷ 1/4 = 3",
+      "tiles": [
+       3,
+       4,
+       1
+      ],
+      "slip": 1,
+      "then": [
+       {
+        "op": "cut",
+        "id": "d3"
+       },
+       {
+        "op": "count",
+        "id": "d3"
+       },
+       {
+        "op": "write",
+        "id": "d3"
+       }
+      ],
+      "hint": "Mark off quarters along 3/4.",
+      "not_yet": "Not quite yet. Mark off 1/4 at a time: 1, 2, 3. Three of them fit.",
+      "after": [
+       {
+        "t": "How many fit?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "How many fit?"
+    }
+   ]
+  }
+ ]
+}

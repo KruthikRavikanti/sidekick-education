@@ -1,0 +1,374 @@
+{
+ "id": "g6-nsa1-3",
+ "tag": "FRACTIONS · STORIES",
+ "title": "How many servings?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.A.1-3",
+  "name": "Solve word problems with fraction division",
+  "slip": "Multiplies instead"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Soup servings",
+  "problem": "How many 3/4-cup servings are in 6 cups of soup? A 2/3-mile track is split into 1/6-mile parts. How many parts?",
+  "kid_answer": "",
+  "answer": "8; 4",
+  "open": true
+ },
+ "facts": [
+  "6 ÷ 3/4 = 8",
+  "8 × 3/4 = 6",
+  "6 × 3/4 = 4 1/2",
+  "2/3 ÷ 1/6 = 4",
+  "4 × 1/6 = 2/3"
+ ],
+ "trick": "When a story asks how many servings or parts fit, divide by the size of one serving. Check: servings times size should give back the total.",
+ "end": "How many fit? Divide!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "6 cups of soup,",
+          "3/4 cup per serving.",
+          "How many servings?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How many servings? Let's figure it out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To find the number of servings, do you multiply 6 × 3/4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "6 × 3/4?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would 6 × 3/4 give fewer servings than cups?",
+      "reply": {
+       "yes": [
+        "Lots of kids multiply here.",
+        "6 × 3/4 is only 4 and a half. The question is how many 3/4 cups fit in 6 cups."
+       ],
+       "no": "Right! It's how many fit."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Mark off 3/4-cup servings along 6 cups.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "fracdivide",
+         "at": "full",
+         "a": "6",
+         "b": "3/4"
+        },
+        {
+         "op": "cut",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Count them: 8 servings.",
+       "do": [
+        {
+         "op": "count",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "6 divided by 3/4 is 8.",
+       "do": [
+        {
+         "op": "write",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      "Check: 8 servings of 3/4 cup is 6 cups."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "fracdivide",
+       "at": "full",
+       "a": "2/3",
+       "b": "1/6"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A 2/3-mile track is split into 1/6-mile parts. How many parts?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Parts",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4 parts",
+        "hear": "4 parts"
+       },
+       {
+        "id": "no",
+        "t": "1/9 of a part",
+        "hear": "1/9 of a part"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many 1/6s fit in 2/3?",
+      "not_yet": "Not quite yet. 1/9 comes from multiplying. Mark off sixths along 2/3: 4 parts.",
+      "then": [
+       {
+        "op": "cut",
+        "id": "d2"
+       },
+       {
+        "op": "count",
+        "id": "d2"
+       },
+       {
+        "op": "write",
+        "id": "d2"
+       }
+      ],
+      "after": "4 parts!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a story asks how many servings or parts fit, divide by the size of one serving. Check: servings times size should give back the total!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "fracdivide",
+       "at": "full",
+       "a": "6",
+       "b": "3/4"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many 3/4-cup servings are in 6 cups?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Servings",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "8 servings",
+        "hear": "8 servings"
+       },
+       {
+        "id": "no",
+        "t": "4 1/2 servings",
+        "hear": "4 1/2 servings"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many 3/4 cups fit in 6 cups?",
+      "not_yet": "Not quite yet. 4 and a half comes from multiplying. 6 ÷ 3/4 = 8 servings.",
+      "then": [
+       {
+        "op": "cut",
+        "id": "d3"
+       },
+       {
+        "op": "count",
+        "id": "d3"
+       },
+       {
+        "op": "write",
+        "id": "d3"
+       }
+      ],
+      "after": [
+       {
+        "t": "How many fit? Divide!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "How many fit? Divide."
+    }
+   ]
+  }
+ ]
+}

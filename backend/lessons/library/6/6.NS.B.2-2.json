@@ -1,0 +1,400 @@
+{
+ "id": "g6-nsb2-2",
+ "tag": "DIVIDING · CHECK IT",
+ "title": "Multiply back",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.B.2-2",
+  "name": "Check quotients with multiplication",
+  "slip": "Doesn't check"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Is 629 right?",
+  "problem": "Is 7,548 ÷ 12 = 629? Check by multiplying. Is 4,200 ÷ 14 = 30? Check.",
+  "kid_answer": "",
+  "answer": "Yes, 629 × 12 = 7,548. No, 30 × 14 = 420; the answer is 300.",
+  "open": true
+ },
+ "facts": [
+  "629 × 2 = 1,258",
+  "629 × 10 = 6,290",
+  "1,258 + 6,290 = 7,548",
+  "629 × 12 = 7,548",
+  "30 × 14 = 420",
+  "300 × 14 = 4,200"
+ ],
+ "trick": "Division and multiplication undo each other. Multiply the answer by the divisor. If you get back the number you started with, the answer is right.",
+ "end": "Multiply back!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an answer to check.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "7,548 ÷ 12 = 629?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Is this right? Let's check it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can multiplying check a division?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "What undoes dividing?",
+      "reply": {
+       "no": [
+        "Lots of kids never check.",
+        "Multiplying undoes dividing. Multiply back and see."
+       ],
+       "yes": "Yes! Let's multiply back."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Multiply the answer by the divisor: 629 × 12.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "partials",
+         "at": "full",
+         "rows": [
+          "629",
+          "× 12"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "629 × 2 is 1,258.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "text": "1,258",
+         "note": "629 × 2",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "629 × 10 is 6,290.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "text": "6,290",
+         "note": "629 × 10",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Add: 7,548. That's what we started with, so 629 is right.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "answer",
+         "id": "p",
+         "text": "7,548",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "4,200 ÷ 14 = 30?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 4,200 divided by 14 equal to 30? Multiply back to check."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Right?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What is 30 × 14?",
+      "not_yet": "Not quite yet. 30 × 14 is only 420. The answer should be 300.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "30 × 14 = 420, not 4,200"
+       },
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "300 × 14 = 4,200"
+       }
+      ],
+      "after": "Right! It should be 300."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Division and multiplication undo each other. Multiply the answer by the divisor. If you get back the number you started with, the answer is right!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "partials",
+       "at": "full",
+       "rows": [
+        "629",
+        "× 12"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 7,548 ÷ 12 = 629?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is 629 right?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Multiply 629 × 12.",
+      "not_yet": "Not quite yet. 629 × 12 is 7,548, the number we started with. So it's right.",
+      "then": [
+       {
+        "op": "row",
+        "id": "p3",
+        "text": "1,258",
+        "note": "629 × 2"
+       },
+       {
+        "op": "row",
+        "id": "p3",
+        "text": "6,290",
+        "note": "629 × 10"
+       },
+       {
+        "op": "rule",
+        "id": "p3"
+       },
+       {
+        "op": "answer",
+        "id": "p3",
+        "text": "7,548"
+       }
+      ],
+      "after": [
+       {
+        "t": "Multiply back!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Multiply back."
+    }
+   ]
+  }
+ ]
+}

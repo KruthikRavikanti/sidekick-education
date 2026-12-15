@@ -1,0 +1,449 @@
+{
+ "id": "g6-nsb2-1",
+ "tag": "DIVIDING · LONG DIVISION",
+ "title": "Don't skip the zero",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.B.2-1",
+  "name": "Use the standard long division algorithm",
+  "slip": "Drops a zero in the quotient"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3,264 ÷ 32",
+  "problem": "3,264 ÷ 32 = ? 7,548 ÷ 12 = ?",
+  "kid_answer": "",
+  "answer": "102; 629",
+  "open": true
+ },
+ "facts": [
+  "32 × 1 = 32",
+  "32 - 32 = 0",
+  "6 < 32",
+  "32 × 2 = 64",
+  "64 - 64 = 0",
+  "32 × 102 = 3,264",
+  "3,264 ÷ 32 = 102",
+  "32 × 12 = 384",
+  "12 × 6 = 72",
+  "75 - 72 = 3",
+  "12 × 2 = 24",
+  "34 - 24 = 10",
+  "12 × 9 = 108",
+  "108 - 108 = 0",
+  "12 × 629 = 7,548",
+  "7,548 ÷ 12 = 629"
+ ],
+ "trick": "Divide, multiply, subtract, bring down. If the divisor doesn't fit after you bring down, write a 0 in the answer.",
+ "end": "Too small? Write a 0!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a division.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "longdiv",
+         "at": "full",
+         "dividend": 3264,
+         "divisor": 32
+        }
+       ]
+      },
+      "Let's divide step by step."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 3,264 divided by 32 equal to 12?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "12?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What is 12 × 32?",
+      "reply": {
+       "yes": [
+        "Lots of kids skip a zero in the answer.",
+        "12 × 32 is only 384. A zero holds a place: the answer is in the hundreds."
+       ],
+       "no": "Right! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "32 goes into 32 once. 32 minus 32 is 0.",
+       "do": [
+        {
+         "op": "digit",
+         "id": "d",
+         "pos": 1,
+         "d": 1,
+         "when": 0.3
+        },
+        {
+         "op": "work",
+         "id": "d",
+         "text": "32",
+         "end": 1,
+         "minus": true,
+         "when": 0.5
+        },
+        {
+         "op": "rule",
+         "id": "d",
+         "end": 1,
+         "len": 2,
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Bring down the 6. 6 is too small for 32, so write a 0 above it.",
+       "do": [
+        {
+         "op": "digit",
+         "id": "d",
+         "pos": 2,
+         "d": 0,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Bring down the 4 too: 64. 32 goes in twice.",
+       "do": [
+        {
+         "op": "work",
+         "id": "d",
+         "text": "64",
+         "end": 3,
+         "when": 0.3
+        },
+        {
+         "op": "digit",
+         "id": "d",
+         "pos": 3,
+         "d": 2,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "64 minus 64 is 0. The answer is 102.",
+       "do": [
+        {
+         "op": "work",
+         "id": "d",
+         "text": "64",
+         "end": 3,
+         "minus": true,
+         "when": 0.3
+        },
+        {
+         "op": "rule",
+         "id": "d",
+         "end": 3,
+         "len": 2,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "longdiv",
+       "at": "full",
+       "dividend": 7548,
+       "divisor": 12
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 7,548 divided by 12?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Quotient",
+      "right": 629,
+      "proof": "7,548 ÷ 12 = 629",
+      "tiles": [
+       629,
+       69,
+       639
+      ],
+      "slip": 69,
+      "then": [
+       {
+        "op": "digit",
+        "id": "d2",
+        "pos": 1,
+        "d": 6
+       },
+       {
+        "op": "digit",
+        "id": "d2",
+        "pos": 2,
+        "d": 2
+       },
+       {
+        "op": "digit",
+        "id": "d2",
+        "pos": 3,
+        "d": 9
+       }
+      ],
+      "hint": "12 into 75, then 34, then 108.",
+      "not_yet": "Not quite yet. 12 goes into 75 six times, into 34 twice, and into 108 nine times: 629.",
+      "commas": true
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Divide, multiply, subtract, bring down. If the divisor doesn't fit after you bring down, write a 0 in the answer!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "longdiv",
+       "at": "full",
+       "dividend": 3264,
+       "divisor": 32
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 3,264 ÷ 32?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Quotient",
+      "right": 102,
+      "proof": "3,264 ÷ 32 = 102",
+      "tiles": [
+       102,
+       12,
+       120
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "digit",
+        "id": "d3",
+        "pos": 1,
+        "d": 1
+       },
+       {
+        "op": "work",
+        "id": "d3",
+        "text": "32",
+        "end": 1,
+        "minus": true
+       },
+       {
+        "op": "rule",
+        "id": "d3",
+        "end": 1,
+        "len": 2
+       },
+       {
+        "op": "work",
+        "id": "d3",
+        "text": "64",
+        "end": 3
+       },
+       {
+        "op": "digit",
+        "id": "d3",
+        "pos": 2,
+        "d": 0
+       },
+       {
+        "op": "digit",
+        "id": "d3",
+        "pos": 3,
+        "d": 2
+       },
+       {
+        "op": "work",
+        "id": "d3",
+        "text": "64",
+        "end": 3,
+        "minus": true
+       },
+       {
+        "op": "rule",
+        "id": "d3",
+        "end": 3,
+        "len": 2
+       }
+      ],
+      "hint": "After the 1, does 32 fit in 6?",
+      "not_yet": "Not quite yet. 32 doesn't fit in 6, so a 0 goes in the tens place: 102.",
+      "commas": true,
+      "after": [
+       {
+        "t": "Too small? Write a 0!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Too small? Write a 0."
+    }
+   ]
+  }
+ ]
+}
