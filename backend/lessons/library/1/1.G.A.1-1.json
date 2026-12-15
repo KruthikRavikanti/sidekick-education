@@ -1,0 +1,79 @@
+{
+  "id": "1-g-a-1-1",
+  "tag": "MATH · WHAT MAKES A SHAPE",
+  "title": "Sides and corners decide the name",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.G.A.1-1", "name": "Tell defining attributes (3 sides, closed) from non-defining ones (color, size)", "slip": "Thinks color or size makes a shape different"},
+  "source": {"label": "A problem like yours", "title": "Two triangles", "problem": "A big orange triangle and a small yellow triangle. Are both triangles? Why?", "kid_answer": "", "answer": "Yes, both are closed with 3 straight sides", "open": true},
+  "facts": [],
+  "trick": "Count the sides and corners. Color and size don't change the name.",
+  "end": "Yes! Both are closed with 3 straight sides.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a big orange triangle and a small yellow one.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "s", "piece": "polygon", "at": "full", "shapes": [{"kind": "triangle", "size": 1, "color": "orange"}, {"kind": "triangle", "size": 0.45, "color": "sun"}]}]},
+        "Are both triangles? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think? Are both of them triangles?"},
+      {"turn": {"type": "choose", "ask": "Both triangles?",
+        "options": [{"id": "no", "t": "No, they differ", "hear": "No, they look different"}, {"id": "yes", "t": "Yes, both", "hear": "Yes, both are triangles"}],
+        "right": "yes",
+        "hint": "Count the sides on each one.",
+        "reply": {
+          "no": ["They do look different, so lots of kids say no.", "But color and size don't change a shape's name. Let's count."],
+          "yes": "Yes! Let's see what makes them both triangles."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Count the sides on the big one. One, two, three.", "do": [{"op": "sides", "id": "s", "i": 0, "labels": ["1", "2", "3"], "when": 0.4}]},
+        {"t": "Now the small one. One, two, three.", "do": [{"op": "sides", "id": "s", "i": 1, "labels": ["1", "2", "3"], "when": 0.4}]},
+        {"t": "Both have three corners too, and the sides all meet. Closed!", "do": [{"op": "corners", "id": "s", "i": 0, "show": true, "when": 0.3}, {"op": "corners", "id": "s", "i": 1, "show": true, "when": 0.4}]},
+        "Three straight sides, closed. That's what makes a triangle.",
+        "The color and size can change. The name stays the same."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "s"}, {"op": "put", "id": "s2", "piece": "polygon", "at": "full", "shapes": [{"kind": "square", "size": 0.9, "color": "lime"}, {"kind": "rectangle", "size": 0.8, "color": "sun"}, {"kind": "square", "size": 0.45, "color": "sun"}, {"kind": "triangle", "size": 0.7, "color": "lime"}, {"kind": "square", "size": 0.65, "color": "orange"}]}]},
+      {"say": "Your turn! Tap every square. Big, small, any color."},
+      {"turn": {"type": "tap", "ask": "Tap every square", "on": "s2", "right": [0, 2, 4],
+        "hint": "A square has 4 equal sides and 4 square corners.",
+        "not_yet": "Not quite yet. Check each one: 4 sides, all the same length?",
+        "then": [{"op": "ticks", "id": "s2", "i": 0, "show": true}, {"op": "ticks", "id": "s2", "i": 2, "show": true}, {"op": "ticks", "id": "s2", "i": 4, "show": true}],
+        "after": "Three squares, three sizes, three colors. All squares!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Count the sides and corners. Color and size don't change the name!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "s2"}, {"op": "put", "id": "s3", "piece": "polygon", "at": "full", "shapes": [{"kind": "triangle", "size": 1, "color": "orange"}, {"kind": "triangle", "size": 0.45, "color": "sun"}]}]},
+      {"say": ["Now back to the problem.", "Are both triangles? Why?"]},
+      {"turn": {"type": "choose", "ask": "Both triangles?", "must": true,
+        "options": [{"id": "yes", "t": "Yes, 3 sides each", "hear": "Yes. Both are closed with 3 straight sides."}, {"id": "no", "t": "No, new colors", "hear": "No, they are different colors."}],
+        "right": "yes",
+        "hint": "Count the sides. Does color matter?",
+        "not_yet": "Not quite yet. Color doesn't change the name. Count the sides.",
+        "then": [{"op": "corners", "id": "s3", "i": 0, "show": true}, {"op": "corners", "id": "s3", "i": 1, "show": true}],
+        "after": [{"t": "Yes! Both are closed with 3 straight sides.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Sides and corners name a shape. Not its color or size."}
+    ]}
+  ]
+}

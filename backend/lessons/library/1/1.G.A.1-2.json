@@ -1,0 +1,78 @@
+{
+  "id": "1-g-a-1-2",
+  "tag": "MATH · BUILD A SHAPE",
+  "title": "Every side has to meet",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.G.A.1-2", "name": "Build and draw shapes with given attributes", "slip": "Draws an open figure and calls it a triangle"},
+  "source": {"label": "A problem like yours", "title": "A closed shape", "problem": "Draw a closed shape with 3 straight sides.", "kid_answer": "", "answer": "a triangle with all sides meeting", "open": true},
+  "facts": [],
+  "trick": "Trace it with your finger. If you get back to the start, it's closed.",
+  "end": "Closed, with 3 straight sides. A triangle!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "The page says, draw a closed shape with 3 straight sides.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "st", "piece": "sticks", "at": "full", "shape": "triangle", "gap": true}]},
+        "Here's a drawing with 3 sides. Is it a triangle? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Is this a triangle yet?"},
+      {"turn": {"type": "choose", "ask": "A triangle yet?",
+        "options": [{"id": "yes", "t": "Yes", "hear": "Yes, it has 3 sides"}, {"id": "no", "t": "Not yet", "hear": "Not yet"}],
+        "right": "no",
+        "hint": "Look closely at the top. Do the sides meet?",
+        "reply": {
+          "yes": ["It has 3 sides, so lots of kids say yes.", "But look: two ends don't meet. A triangle must be closed."],
+          "no": "Right! Let's see what's missing."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Look here. There's an opening. The sides don't meet.", "do": [{"op": "mark", "id": "st", "part": "gap", "style": "glow", "when": 0.3}]},
+        "If I trace it with my finger, I fall off the end.",
+        {"t": "Let's join the ends. Now every side meets.", "do": [{"op": "mark", "id": "st", "part": "gap", "style": "off", "when": 0.1}, {"op": "close", "id": "st", "when": 0.4}]},
+        "I trace it and get right back to the start. Closed!",
+        "Three straight sides, closed. Now it's a triangle."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "st"}, {"op": "put", "id": "st2", "piece": "sticks", "at": "full", "shape": "square", "placed": 1}]},
+      {"say": "Your turn! Build a closed shape with 4 sides and 4 corners. Add sticks until it's closed."},
+      {"turn": {"type": "adjust", "ask": "Close the shape", "on": "st2", "right": 4,
+        "hint": "Keep adding until the last stick meets the first.",
+        "not_yet": "Not quite yet. Is there still an opening? Count the sides.",
+        "after": "4 sides, 4 corners, all closed. A square!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Trace it with your finger. If you get back to the start, it's closed!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "st2"}, {"op": "put", "id": "st3", "piece": "sticks", "at": "full", "shape": "triangle", "gap": true}]},
+      {"say": ["Now back to the problem.", "This drawing has 3 sides but an opening. What makes it a closed triangle?"]},
+      {"turn": {"type": "choose", "ask": "To make it closed...", "must": true,
+        "options": [{"id": "add", "t": "add a stick", "hear": "add another stick"}, {"id": "join", "t": "join the ends", "hear": "join the ends"}],
+        "right": "join",
+        "hint": "A triangle has just 3 sides.",
+        "not_yet": "Not quite yet. Another stick makes 4 sides. What closes the opening?",
+        "then": [{"op": "close", "id": "st3"}],
+        "after": [{"t": "Closed, with 3 straight sides. A triangle!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "When you draw a shape, make every side meet."}
+    ]}
+  ]
+}

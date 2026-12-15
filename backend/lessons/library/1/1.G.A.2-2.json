@@ -1,0 +1,80 @@
+{
+  "id": "1-g-a-2-2",
+  "tag": "MATH · SOLID SHAPES TOGETHER",
+  "title": "A tower made of shapes",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.G.A.2-2", "name": "Combine 3D shapes into a composite shape", "slip": "Calls it just a tower and can't name the parts"},
+  "source": {"label": "A problem like yours", "title": "A tower", "problem": "This tower is made of two solid shapes. Name the two shapes.", "kid_answer": "", "answer": "a cylinder and a cone", "open": true},
+  "facts": [],
+  "trick": "Pull it apart in your head. Name each part, bottom to top.",
+  "end": "A cylinder and a cone! Together they make the tower.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a tower.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "t", "piece": "solidstack", "at": "full", "parts": ["cylinder", "cone"]}]},
+        "It's made of two solid shapes. Can we name them? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think this tower is made of?"},
+      {"turn": {"type": "choose", "ask": "It's made of...",
+        "options": [{"id": "one", "t": "one tower", "hear": "It's just one tower"}, {"id": "two", "t": "two shapes", "hear": "two solid shapes"}],
+        "right": "two",
+        "hint": "Look for where one shape stops and the next starts.",
+        "reply": {
+          "one": ["It is a tower! Lots of kids stop there.", "But a tower can be built from smaller shapes. Let's pull it apart."],
+          "two": "Yes! Let's pull it apart and name them."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Let's pull the tower apart.", "do": [{"op": "apart", "id": "t", "show": true, "when": 0.3}]},
+        {"t": "The bottom is a cylinder, like a can.", "do": [{"op": "mark", "id": "t", "part": "p0", "style": "glow", "when": 0.3}]},
+        {"t": "The top is a cone, like a party hat.", "do": [{"op": "mark", "id": "t", "part": "p0", "style": "off", "when": 0.05}, {"op": "mark", "id": "t", "part": "p1", "style": "glow", "when": 0.3}, {"op": "names", "id": "t", "show": true, "when": 0.6}]},
+        {"t": "Push them back together, and you get the tower.", "do": [{"op": "mark", "id": "t", "part": "p1", "style": "off", "when": 0.05}, {"op": "apart", "id": "t", "show": false, "when": 0.5}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "t"}, {"op": "put", "id": "t2", "piece": "solidstack", "at": "full", "parts": ["cube", "cube"], "apart": true}]},
+      {"say": "Your turn! Here are two cubes. If we stack them, what shape do they make?"},
+      {"turn": {"type": "choose", "ask": "Two cubes make...", "must": true,
+        "options": [{"id": "sphere", "t": "a sphere", "hear": "a sphere"}, {"id": "box", "t": "a box shape", "hear": "a box shape"}],
+        "right": "box",
+        "hint": "Cubes have flat sides. Does a ball?",
+        "not_yet": "Not quite yet. A sphere is round like a ball. Stacked cubes have flat sides.",
+        "then": [{"op": "apart", "id": "t2", "show": false}, {"op": "outline", "id": "t2", "show": true}],
+        "after": "A box shape! Its name is a rectangular prism."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Pull it apart in your head. Name each part, bottom to top!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "t2"}, {"op": "put", "id": "t3", "piece": "solidstack", "at": "full", "parts": ["cylinder", "cone"]}]},
+      {"say": ["Now back to the problem.", "Name the two shapes in this tower."]},
+      {"turn": {"type": "choose", "ask": "The two shapes?", "must": true,
+        "options": [{"id": "cc", "t": "cylinder, cone", "hear": "a cylinder and a cone"}, {"id": "cs", "t": "cube, sphere", "hear": "a cube and a sphere"}],
+        "right": "cc",
+        "hint": "Bottom like a can, top like a party hat.",
+        "not_yet": "Not quite yet. Is the bottom round like a can, or flat like a box?",
+        "then": [{"op": "apart", "id": "t3", "show": true}, {"op": "names", "id": "t3", "show": true}],
+        "after": [{"t": "A cylinder and a cone! Together they make the tower.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Big shapes are often made of smaller shapes."}
+    ]}
+  ]
+}

@@ -65,3 +65,8 @@
 - K writing skills: make the finish an order turn that builds the sentence from word chips, then show the result on a storypage (light op colors key words). Checkable, and it feels like writing.
 - New icons: panda, truck (pictures.js). web and panels now take big: true for K print sizes.
 - storypage limits are only enforced when the robot plays the lesson: 5 words a line, 2 lines with a picture.
+
+## Grade 1
+- "gap" is a banned kid word even for geometry. Say "opening".
+- New piece solidstack: a tower of cubes, boxes, cylinders, cones and spheres. apart, names, outline (cubes only).
+- pie circles take sizes: [3, 1] for a circle cut into pieces that aren't equal. Better than a pie chart for "is it halves?".

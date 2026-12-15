@@ -1,0 +1,80 @@
+{
+  "id": "1-g-a-3-1",
+  "tag": "MATH · EQUAL SHARES",
+  "title": "Halves have to be the same size",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.G.A.3-1", "name": "Split circles and rectangles into 2 and 4 equal shares", "slip": "Calls 2 pieces halves even when they aren't equal"},
+  "source": {"label": "A problem like yours", "title": "Cut in two", "problem": "A rectangle is cut into 2 pieces, one big and one small. Is it cut in halves?", "kid_answer": "", "answer": "No, halves must be equal", "open": true},
+  "facts": [],
+  "trick": "Halves match. If one piece is bigger, they're not halves.",
+  "end": "No! Halves must be the same size.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a rectangle cut into 2 pieces.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "g", "piece": "geoboard", "at": "full", "size": 5, "bands": [{"pts": [[0, 1], [3, 1], [3, 3], [0, 3]], "color": "orange", "name": "a"}, {"pts": [[3, 1], [4, 1], [4, 3], [3, 3]], "color": "lime", "name": "b"}]}]},
+        "Is it cut in halves? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think? Is this cut in halves?"},
+      {"turn": {"type": "choose", "ask": "Cut in halves?",
+        "options": [{"id": "yes", "t": "Yes, 2 pieces", "hear": "Yes, there are 2 pieces"}, {"id": "no", "t": "No", "hear": "No"}],
+        "right": "no",
+        "hint": "Are the two pieces the same size?",
+        "reply": {
+          "yes": ["There are 2 pieces, so lots of kids say yes.", "But halves have to be the same size. Let's look."],
+          "no": "Right! Let's see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "This piece is big. This one is small. Not the same size.", "do": [{"op": "mark", "id": "g", "part": "ba", "style": "glow", "when": 0.1}, {"op": "mark", "id": "g", "part": "ba", "style": "off", "when": 0.45}, {"op": "mark", "id": "g", "part": "bb", "style": "glow", "when": 0.5}]},
+        {"t": "Let's cut it right down the middle instead.", "do": [{"op": "mark", "id": "g", "part": "bb", "style": "off", "when": 0.05}, {"op": "remove", "id": "g", "name": "a", "when": 0.3}, {"op": "remove", "id": "g", "name": "b", "when": 0.3}, {"op": "band", "id": "g", "pts": [[0, 1], [2, 1], [2, 3], [0, 3]], "color": "orange", "name": "c", "when": 0.6}, {"op": "band", "id": "g", "pts": [[2, 1], [4, 1], [4, 3], [2, 3]], "color": "lime", "name": "d", "when": 0.6}]},
+        "Now both pieces match. Two equal shares. Those are halves!",
+        {"t": "Cut each half again, and you get four equal shares.", "do": [{"op": "remove", "id": "g", "name": "c", "when": 0.3}, {"op": "remove", "id": "g", "name": "d", "when": 0.3}, {"op": "band", "id": "g", "pts": [[0, 1], [1, 1], [1, 3], [0, 3]], "color": "orange", "name": "e", "when": 0.5}, {"op": "band", "id": "g", "pts": [[1, 1], [2, 1], [2, 3], [1, 3]], "color": "lime", "name": "f", "when": 0.55}, {"op": "band", "id": "g", "pts": [[2, 1], [3, 1], [3, 3], [2, 3]], "color": "orange", "name": "h", "when": 0.6}, {"op": "band", "id": "g", "pts": [[3, 1], [4, 1], [4, 3], [3, 3]], "color": "lime", "name": "k", "when": 0.65}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "g"}, {"op": "put", "id": "pb", "piece": "pie", "at": "full", "pies": [{"parts": 2, "shaded": 1, "label": "A", "sizes": [3, 1]}, {"parts": 2, "shaded": 1, "label": "B"}]}]},
+      {"say": "Your turn! Two circles, each cut into 2 pieces. Which one is cut in halves?"},
+      {"turn": {"type": "choose", "ask": "Which is halves?", "must": true,
+        "options": [{"id": "left", "t": "circle A", "hear": "circle A"}, {"id": "right", "t": "circle B", "hear": "circle B"}],
+        "right": "right",
+        "hint": "Look for two pieces that match.",
+        "not_yet": "Not quite yet. On that one, one piece is much bigger.",
+        "then": [{"op": "label", "id": "pb", "pie": 1, "text": "halves"}],
+        "after": "Circle B! Two pieces, the same size. Halves."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Halves match. If one piece is bigger, they're not halves!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pb"}, {"op": "put", "id": "g2", "piece": "geoboard", "at": "full", "size": 5, "bands": [{"pts": [[0, 1], [3, 1], [3, 3], [0, 3]], "color": "orange", "name": "a"}, {"pts": [[3, 1], [4, 1], [4, 3], [3, 3]], "color": "lime", "name": "b"}]}]},
+      {"say": ["Now back to the problem.", "One big piece, one small piece. Is it cut in halves?"]},
+      {"turn": {"type": "choose", "ask": "Cut in halves?", "must": true,
+        "options": [{"id": "yes", "t": "Yes, 2 pieces", "hear": "Yes, there are 2 pieces"}, {"id": "no", "t": "No, not equal", "hear": "No, the pieces are not equal"}],
+        "right": "no",
+        "hint": "Do the two pieces match?",
+        "not_yet": "Not quite yet. Two pieces isn't enough. They have to match.",
+        "then": [{"op": "remove", "id": "g2", "name": "a"}, {"op": "remove", "id": "g2", "name": "b"}, {"op": "band", "id": "g2", "pts": [[0, 1], [2, 1], [2, 3], [0, 3]], "color": "orange", "name": "c"}, {"op": "band", "id": "g2", "pts": [[2, 1], [4, 1], [4, 3], [2, 3]], "color": "lime", "name": "d"}],
+        "after": [{"t": "No! Halves must be the same size. Like this.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Equal shares are the same size. That's what makes halves and fourths."}
+    ]}
+  ]
+}

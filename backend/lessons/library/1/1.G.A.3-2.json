@@ -1,0 +1,81 @@
+{
+  "id": "1-g-a-3-2",
+  "tag": "MATH · HALVES AND FOURTHS",
+  "title": "Name the shares",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.G.A.3-2", "name": "Use words: halves, fourths, quarters, half of", "slip": "Calls any piece a half"},
+  "source": {"label": "A problem like yours", "title": "Pizza shares", "problem": "A pizza is cut into 4 equal shares. What is each share called?", "kid_answer": "", "answer": "a fourth (or a quarter)", "open": true},
+  "facts": [],
+  "trick": "Count the equal shares. 2 shares are halves. 4 shares are fourths.",
+  "end": "A fourth! Also called a quarter.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a pizza cut into 4 equal shares.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "pie", "at": "full", "pies": [{"parts": 4, "shaded": 1, "label": ""}]}]},
+        "What is each share called? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think one share is called?"},
+      {"turn": {"type": "choose", "ask": "One share is...",
+        "options": [{"id": "half", "t": "a half", "hear": "a half"}, {"id": "fourth", "t": "a fourth", "hear": "a fourth"}],
+        "right": "fourth",
+        "hint": "Count the shares.",
+        "reply": {
+          "half": ["Lots of kids call any piece a half.", "But a half is one of 2 equal shares. This pizza has 4."],
+          "fourth": "Yes! Let's see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "p2", "piece": "pie", "at": "full", "pies": [{"parts": 2, "shaded": 1, "label": ""}]}]},
+      {"say": [
+        {"t": "Cut a pizza into 2 equal shares. Each share is a half.", "do": [{"op": "label", "id": "p2", "pie": 0, "text": "a half", "when": 0.6}]},
+        {"t": "Now cut each half again. One, two, three, four equal shares.", "do": [{"op": "split", "id": "p2", "pie": 0, "times": 2, "when": 0.3}, {"op": "label", "id": "p2", "pie": 0, "text": "", "when": 0.3}]},
+        {"t": "Each share is a fourth. We can also say a quarter.", "do": [{"op": "label", "id": "p2", "pie": 0, "text": "a fourth", "when": 0.5}]},
+        "More shares means each one gets smaller."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p2"}, {"op": "put", "id": "b", "piece": "bars", "at": "full", "bars": [{"parts": 2, "shaded": 1, "label": ""}]}]},
+      {"say": "Your turn! A cracker is cut into 2 equal shares. What is each share called?"},
+      {"turn": {"type": "choose", "ask": "One share is...", "must": true,
+        "options": [{"id": "fourth", "t": "a fourth", "hear": "a fourth"}, {"id": "half", "t": "a half", "hear": "a half"}],
+        "right": "half",
+        "hint": "How many equal shares are there?",
+        "not_yet": "Not quite yet. Fourths come from 4 shares. Count the shares here.",
+        "then": [{"op": "label", "id": "b", "bar": 0, "text": "a half"}],
+        "after": "A half! 2 equal shares make halves."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Count the equal shares. 2 shares are halves. 4 shares are fourths!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "p3", "piece": "pie", "at": "full", "pies": [{"parts": 4, "shaded": 1, "label": ""}]}]},
+      {"say": ["Now back to the problem.", "The pizza has 4 equal shares. What is each share called?"]},
+      {"turn": {"type": "choose", "ask": "One share is...", "must": true,
+        "options": [{"id": "half", "t": "a half", "hear": "a half"}, {"id": "fourth", "t": "a fourth", "hear": "a fourth"}],
+        "right": "fourth",
+        "hint": "Count the shares: 1, 2, 3, 4.",
+        "not_yet": "Not quite yet. Halves come from 2 shares. This pizza has 4.",
+        "then": [{"op": "label", "id": "p3", "pie": 0, "text": "a fourth"}],
+        "after": [{"t": "A fourth! Also called a quarter.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Halves, fourths, quarters. Now you know the names!"}
+    ]}
+  ]
+}

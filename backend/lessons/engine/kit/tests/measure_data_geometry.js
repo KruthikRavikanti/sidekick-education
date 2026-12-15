@@ -108,3 +108,10 @@ r = run('storypage', { lines: ['Owls see well at night.'], icon: 'owl', bigpic: 
 r = run('storypage', { lines: ['This is pizza.', 'I like pizza best!'], icon: 'pizza' }, [{ op: 'light', words: [3, 4, 6] }]); ok('storypage light three words', (r.html.match(/wd lit/g) || []).length === 3);
 r = run('storypage', { lines: ['I like pizza.'] }, [{ op: 'light', words: [0] }, { op: 'light', words: [] }]); ok('storypage light clears', !/wd lit/.test(r.html));
 refuses('storypage light no word', () => run('storypage', { lines: ['I like pizza.'] }, [{ op: 'light', words: [9] }]));
+// solidstack
+r = run('solidstack', { parts: ['cylinder', 'cone'] }); ok('solidstack two parts', (r.html.match(/data-part="p/g) || []).length === 2);
+r = run('solidstack', { parts: ['cylinder', 'cone'] }, [{ op: 'apart' }, { op: 'names' }]); has('solidstack names cone', r, 'cone'); has('solidstack names cylinder', r, 'cylinder'); ok('solidstack apart taller', P.solidstack.height(r.s) === 100 + 110 + 46 + 70);
+r = run('solidstack', { parts: ['cube', 'cube'] }, [{ op: 'outline' }]); ok('solidstack outline', /data-part="outline"/.test(r.html));
+refuses('solidstack cone only on top', () => run('solidstack', { parts: ['cone', 'cube'] }));
+refuses('solidstack outline needs cubes', () => run('solidstack', { parts: ['cylinder', 'cone'] }, [{ op: 'outline' }]));
+r = run('pie', { pies: [{ parts: 2, shaded: 1, sizes: [3, 1] }, { parts: 2, shaded: 1 }] }); ok('pie uneven slices draw', (r.html.match(/<path /g) || []).length === 4); refuses('pie sizes count', () => run('pie', { pies: [{ parts: 2, sizes: [3] }] })); refuses('pie split uneven', () => run('pie', { pies: [{ parts: 2, sizes: [3, 1] }] }, [{ op: 'split', pie: 0, times: 2 }]));

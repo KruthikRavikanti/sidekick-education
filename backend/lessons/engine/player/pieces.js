@@ -2962,19 +2962,19 @@ KIT.piece('pictures', {
 });
 
 KIT.piece('pie', {
-  spec: { what: 'Circles cut into slices: equal slices for fractions, or sized slices for a pie chart.', use: 'Fractions of a whole, comparing and adding fractions, equal fractions, mixed numbers, reading a pie chart.', params: { pies: 'list of {parts, shaded, label} for fraction circles', slices: 'or, for one pie chart: list of {label, v, color}' }, ops: { shade: 'pie, n: how many slices are shaded', split: 'pie, times: cut every slice into this many', label: 'pie, text', add: 'parts, shaded, label: another circle', point: 'label: pull out one pie-chart slice' }, taps: 'p0, p1, p2, p3 (give the circle as "group"; a tap shades or unshades one slice)', parts: 'p<index>', sample: { params: { pies: [{ parts: 4, shaded: 1, label: '1/4' }, { parts: 8, shaded: 1, label: '1/8' }] }, ops: [{ op: 'shade', pie: 0, n: 3 }, { op: 'split', pie: 0, times: 2 }, { op: 'label', pie: 0, text: '6/8' }, { op: 'add', parts: 2, shaded: 1, label: '1/2' }] }, group: 'Fractions, decimals, percent', version: 1 },
+  spec: { what: 'Circles cut into slices: equal slices for fractions, or sized slices for a pie chart.', use: 'Fractions of a whole, comparing and adding fractions, equal fractions, mixed numbers, reading a pie chart.', params: { pies: 'list of {parts, shaded, label, sizes} for fraction circles (sizes: a list of slice sizes, one for each part, for a circle cut into pieces that are not equal)', slices: 'or, for one pie chart: list of {label, v, color}' }, ops: { shade: 'pie, n: how many slices are shaded', split: 'pie, times: cut every slice into this many', label: 'pie, text', add: 'parts, shaded, label: another circle', point: 'label: pull out one pie-chart slice' }, taps: 'p0, p1, p2, p3 (give the circle as "group"; a tap shades or unshades one slice)', parts: 'p<index>', sample: { params: { pies: [{ parts: 4, shaded: 1, label: '1/4' }, { parts: 8, shaded: 1, label: '1/8' }] }, ops: [{ op: 'shade', pie: 0, n: 3 }, { op: 'split', pie: 0, times: 2 }, { op: 'label', pie: 0, text: '6/8' }, { op: 'add', parts: 2, shaded: 1, label: '1/2' }] }, group: 'Fractions, decimals, percent', version: 1 },
   arc(cx, cy, r, a0, a1) { if (a1 - a0 >= 359.99) return `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0Z`; const p0 = PT(cx, cy, r, a0), p1 = PT(cx, cy, r, a1); return `M${cx} ${cy} L${p0[0]} ${p0[1]} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${p1[0]} ${p1[1]}Z`; },
-  mk(p) { need(p.parts >= 1 && p.parts <= 16, 'pie: 1 to 16 slices'); return { parts: p.parts, on: rng(p.parts).map((i) => i < (p.shaded || 0)), label: p.label === undefined ? '' : String(p.label) }; },
+  mk(p) { need(p.parts >= 1 && p.parts <= 16, 'pie: 1 to 16 slices'); if (p.sizes) need(Array.isArray(p.sizes) && p.sizes.length === p.parts && p.sizes.every((v) => v > 0), 'pie: sizes needs one size above 0 for each part'); return { parts: p.parts, on: rng(p.parts).map((i) => i < (p.shaded || 0)), label: p.label === undefined ? '' : String(p.label), sz: p.sizes ? p.sizes.map(Number) : null }; },
   init(p) { if (p.slices) { need(p.slices.length >= 2 && p.slices.length <= 8, 'pie: 2 to 8 chart slices'); return { chart: p.slices.map((x) => ({ label: String(x.label), v: x.v, color: x.color })), hl: '' }; } const pies = (p.pies || [{ parts: 4, shaded: 1 }]).map((x) => this.mk(x)); need(pies.length <= 4, 'pie: at most 4 circles'); return { pies }; },
   width(s) { return s.chart ? 420 : Math.min(600, s.pies.length * 190); },
   draw(s) {
     if (s.chart) { const tot = s.chart.reduce((a, x) => a + x.v, 0), cols = [C.orange, C.sun, C.lime, C.cream, C.tint, C.sand, '#1b7044', C.soft]; let a = 0, h = '', lg = ''; s.chart.forEach((x, i) => { const a1 = a + 360 * x.v / tot, col = x.color ? COL(x.color) : cols[i % 8], c = PT(124, 124, s.hl === x.label ? 12 : 0, (a + a1) / 2); h += `<path data-part="s${i}" d="${this.arc(c[0], c[1], 100, a, a1)}" fill="${col}" stroke="${C.forest}" stroke-width="3"/>`; lg += `<rect x="256" y="${28 + i * 30}" width="20" height="20" rx="5" fill="${col}"/>` + TX(286, 45 + i * 30, x.label, 's l'); a = a1; }); return SVG(420, 250, h + lg); }
     const u = Math.min(190, 600 / s.pies.length), r = u / 2 - 14; let h = '';
-    s.pies.forEach((p, pi) => { const cx = u / 2 + pi * u, cy = r + 8; h += `<g data-part="p${pi}">` + p.on.map((on, i) => `<path data-k="p${pi}s${i}of${p.parts}" data-tap="p${pi}:${i}" d="${this.arc(cx, cy, r, i * 360 / p.parts, (i + 1) * 360 / p.parts)}" fill="${on ? C.orange : C.soft}" stroke="${C.sand}" stroke-width="3" stroke-linejoin="round"/>`).join('') + TX(cx, 2 * r + 40, p.label, 'b sun') + '</g>'; });
+    s.pies.forEach((p, pi) => { const cx = u / 2 + pi * u, cy = r + 8; const tot = p.sz ? p.sz.reduce((a, v) => a + v, 0) : p.parts, at = (i) => p.sz ? 360 * p.sz.slice(0, i).reduce((a, v) => a + v, 0) / tot : i * 360 / p.parts; h += `<g data-part="p${pi}">` + p.on.map((on, i) => `<path data-k="p${pi}s${i}of${p.parts}" data-tap="p${pi}:${i}" d="${this.arc(cx, cy, r, at(i), at(i + 1))}" fill="${on ? C.orange : C.soft}" stroke="${C.sand}" stroke-width="3" stroke-linejoin="round"/>`).join('') + TX(cx, 2 * r + 40, p.label, 'b sun') + '</g>'; });
     return SVG(u * s.pies.length, 2 * r + 52, h); },
   ops: {
     shade(s, a) { const p = s.pies && s.pies[a.pie || 0]; need(p && a.n >= 0 && a.n <= p.parts, 'pie.shade: no such circle, or more than it has'); p.on = p.on.map((_, i) => i < a.n); },
-    split(s, a) { const p = s.pies && s.pies[a.pie || 0]; need(p && a.times >= 2 && p.parts * a.times <= 16, 'pie.split: no such circle, or too many slices'); p.on = p.on.reduce((L, on) => L.concat(rng(a.times).map(() => on)), []); p.parts *= a.times; },
+    split(s, a) { const p = s.pies && s.pies[a.pie || 0]; need(p && a.times >= 2 && p.parts * a.times <= 16, 'pie.split: no such circle, or too many slices'); need(!p.sz, 'pie.split: only a circle cut into equal slices'); p.on = p.on.reduce((L, on) => L.concat(rng(a.times).map(() => on)), []); p.parts *= a.times; },
     label(s, a) { need(s.pies && s.pies[a.pie || 0], 'pie.label: no such circle'); s.pies[a.pie || 0].label = String(a.text); },
     add(s, a) { need(s.pies && s.pies.length < 4, 'pie.add: at most 4 circles'); s.pies.push(PIECES.pie.mk(a)); },
     point(s, a) { need(s.chart, 'pie.point: only for a pie chart'); s.hl = a.label === undefined ? '' : String(a.label); }
@@ -4048,6 +4048,57 @@ KIT.piece('solid', {
   ops: { layers(s, a) { need(s.kind === 'cubes' && a.n >= 0 && a.n <= s.h, 'solid.layers: only for cubes, 0 to the full height'); s.n = a.n; }, label(s, a) { ['l', 'w', 'h', 'r'].forEach((k) => { if (a[k] !== undefined) s.lab[k] = String(a[k]); }); }, count(s, a) { s.count = a.show !== false; } },
   knobs(s) { return [{ t: 'One more layer', f() { if (s.kind === 'cubes') s.n = lim(s.n + 1, 0, s.h); } }, { t: 'One less', f() { if (s.kind === 'cubes') s.n = lim(s.n - 1, 0, s.h); } }]; },
   value(s) { return s.kind === 'cubes' ? s.l * s.w * s.n : 0; }
+});
+
+// Solid shapes stacked on top of each other, like blocks in a tower: cubes, boxes, cylinders, cones and spheres.
+// The stack can be pulled apart to show the parts, each part can be named, and a stack of cubes can be outlined as
+// one big box. For composing three-dimensional shapes in grades K to 1.
+KIT.piece('solidstack', {
+  spec: { what: 'Solid shapes stacked into a tower, bottom first. The tower can be pulled apart to show its parts, and each part can be named.', use: 'Composing solid shapes, naming the solids a bigger shape is built from (a cone on a cylinder, two cubes make a box), seeing parts inside a whole.', params: { parts: 'list of 1 to 3 solids, bottom first: cube | box | cylinder | cone | sphere (a cone or sphere only on top)', apart: 'true starts with the parts pulled apart', names: 'true starts with the names showing' }, ops: { apart: 'show: pull the parts apart (false pushes them back together)', names: 'show: write each part\'s name beside it', outline: 'show: outline the whole stack as one shape (cubes and boxes only, pushed together)', clear: 'take off tapped rings' }, taps: 'parts (bottom first)', parts: 'p<index>, outline', sample: { params: { parts: ['cylinder', 'cone'] }, ops: [{ op: 'apart' }, { op: 'names' }] }, group: 'Geometry', version: 1 },
+  K: ['cube', 'box', 'cylinder', 'cone', 'sphere'],
+  H: { cube: 100, box: 160, cylinder: 100, cone: 110, sphere: 92 },
+  N: { cube: 'cube', box: 'box', cylinder: 'cylinder', cone: 'cone', sphere: 'sphere' },
+  COL: { cube: ['#f79256', '#fde3d3', '#d9713a'], box: ['#ffd45c', '#fff9f0', '#e2b53c'], cylinder: ['#ffd45c', '#fff9f0', '#e2b53c'], cone: ['#b7ce63', '#fff9f0', '#98b04a'], sphere: ['#f79256', '#fde3d3', '#d9713a'] },
+  init(p) {
+    const parts = (p.parts || ['cylinder', 'cone']).map(String);
+    need(parts.length >= 1 && parts.length <= 3, 'solidstack: 1 to 3 parts');
+    parts.forEach((k, i) => { need(this.K.indexOf(k) >= 0, 'solidstack: no solid called ' + k); need(i === parts.length - 1 || (k !== 'cone' && k !== 'sphere'), 'solidstack: a ' + k + ' can only go on top'); });
+    return { parts, apart: !!p.apart, names: !!p.names, outline: false, x: {} };
+  },
+  GAP: 46,
+  height(s) { return s.parts.reduce((a, k) => a + this.H[k], 0) + (s.apart ? this.GAP * (s.parts.length - 1) : 0) + 70; },
+  width(s) { return s.names ? 470 : 300; },
+  shape(k, sx, sy, c) {
+    if (k === 'cube' || k === 'box') {
+      const h = this.H[k], fb = sy + 11, fl = sx - 60, fr = sx + 40, ft = fb - h;
+      return `<polygon points="${fl},${ft} ${fl + 20},${ft - 22} ${fr + 20},${ft - 22} ${fr},${ft}" fill="${c[1]}"/><polygon points="${fr},${ft} ${fr + 20},${ft - 22} ${fr + 20},${fb - 22} ${fr},${fb}" fill="${c[2]}"/><rect x="${fl}" y="${ft}" width="100" height="${h}" fill="${c[0]}"/>`;
+    }
+    if (k === 'cylinder') return `<path d="M${sx - 50},${sy - 100} V${sy} A50,14 0 0 0 ${sx + 50},${sy} V${sy - 100}Z" fill="${c[0]}"/><path d="M${sx + 18},${sy - 100} V${sy + 13} A50,14 0 0 0 ${sx + 50},${sy} V${sy - 100}Z" fill="${c[2]}"/><ellipse cx="${sx}" cy="${sy - 100}" rx="50" ry="14" fill="${c[1]}"/>`;
+    if (k === 'cone') return `<path d="M${sx - 50},${sy} L${sx},${sy - 110} L${sx + 50},${sy} A50,14 0 0 1 ${sx - 50},${sy}Z" fill="${c[0]}"/><path d="M${sx},${sy - 110} L${sx + 50},${sy} A50,14 0 0 1 ${sx + 22},${sy + 12.5}Z" fill="${c[2]}"/>`;
+    return `<circle cx="${sx}" cy="${sy - 46}" r="46" fill="${c[0]}"/><circle cx="${sx - 15}" cy="${sy - 62}" r="13" fill="${c[1]}"/>`;
+  },
+  draw(s) {
+    const W = this.width(s), H = this.height(s), sx = 150;
+    let sy = H - 34, h = '';
+    const seats = s.parts.map((k) => { const at = sy; sy -= this.H[k] + (s.apart ? this.GAP : 0); return at; });
+    s.parts.forEach((k, i) => {
+      const y = seats[i], mid = y - this.H[k] / 2, ring = s.x[i] ? `<ellipse cx="${sx}" cy="${mid}" rx="${k === 'box' ? 92 : 84}" ry="${this.H[k] / 2 + 26}" fill="none" stroke="${C.sun}" stroke-width="5"/>` : '';
+      h += `<g data-part="p${i}" data-tap="parts:${i}" data-k="sk${i}">${this.shape(k, sx, y, this.COL[k])}<rect x="${sx - 80}" y="${y - this.H[k] - 20}" width="170" height="${this.H[k] + 40}" fill="#fff" fill-opacity="0"/>${ring}</g>`;
+      if (s.names) h += `<g data-k="sn${i}">${LN(sx + 84, mid, sx + 116, mid, C.sand, 3)}${TX(sx + 124, mid + 9, this.N[k], 'l sun', 'style="font-size:30px"')}</g>`;
+    });
+    if (s.outline) {
+      const top = seats[0] - s.parts.reduce((a, k) => a + this.H[k], 0), fb = seats[0] + 11;
+      h += `<polygon data-part="outline" points="${sx - 60},${fb} ${sx + 40},${fb} ${sx + 60},${fb - 22} ${sx + 60},${top - 11} ${sx - 40},${top - 11} ${sx - 60},${top + 11}" fill="none" stroke="${C.sun}" stroke-width="6" stroke-linejoin="round"/>`;
+    }
+    return SVG(W, H, h);
+  },
+  ops: {
+    apart(s, a) { s.apart = a.show !== false; if (s.apart) s.outline = false; },
+    names(s, a) { s.names = a.show !== false; },
+    outline(s, a) { const on = a.show !== false; need(!on || s.parts.every((k) => k === 'cube' || k === 'box'), 'solidstack.outline: only a stack of cubes and boxes'); need(!on || !s.apart, 'solidstack.outline: push the parts together first'); s.outline = on; },
+    clear(s) { s.x = {}; }
+  },
+  tap: PICK.tap, picked: PICK.picked
 });
 
 KIT.piece('soundalike', {

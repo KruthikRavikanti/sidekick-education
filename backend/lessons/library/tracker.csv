@@ -125,12 +125,12 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 124,W.K.6-1,K,Reading/ELA,Writing,Digital tools with help,Use digital tools to produce and publish writing with adults,done,K/W.K.6-1.json,pass,pass,2026-12-14 23:59,keyboard: space bar and S
 125,W.K.7-1,K,Reading/ELA,Writing,Shared research,Take part in shared research and writing projects,done,K/W.K.7-1.json,pass,pass,2026-12-15 00:01,bear chart; web big print
 126,W.K.8-1,K,Reading/ELA,Writing,Recall information to answer a question,Recall experiences or gather information from sources to answer a question,done,K/W.K.8-1.json,pass,pass,2026-12-15 00:00,where to look; panda and truck icons
-127,1.G.A.1-1,1,Math,Geometry,Defining vs non-defining attributes,"Tell defining attributes (3 sides, closed) from non-defining ones (color, size)",todo,1/1.G.A.1-1.json,,,,
-128,1.G.A.1-2,1,Math,Geometry,Defining vs non-defining attributes,Build and draw shapes with given attributes,todo,1/1.G.A.1-2.json,,,,
-129,1.G.A.2-1,1,Math,Geometry,Compose 2D and 3D shapes,Combine 2D shapes into a composite shape,todo,1/1.G.A.2-1.json,,,,
-130,1.G.A.2-2,1,Math,Geometry,Compose 2D and 3D shapes,Combine 3D shapes into a composite shape,todo,1/1.G.A.2-2.json,,,,
-131,1.G.A.3-1,1,Math,Geometry,Halves and fourths,Split circles and rectangles into 2 and 4 equal shares,todo,1/1.G.A.3-1.json,,,,
-132,1.G.A.3-2,1,Math,Geometry,Halves and fourths,"Use words: halves, fourths, quarters, half of",todo,1/1.G.A.3-2.json,,,,
+127,1.G.A.1-1,1,Math,Geometry,Defining vs non-defining attributes,"Tell defining attributes (3 sides, closed) from non-defining ones (color, size)",done,1/1.G.A.1-1.json,pass,pass,2026-12-15 00:03,color and size don't change the name; tap squares
+128,1.G.A.1-2,1,Math,Geometry,Defining vs non-defining attributes,Build and draw shapes with given attributes,done,1/1.G.A.1-2.json,pass,pass,2026-12-15 00:04,sticks with an opening; close it
+129,1.G.A.2-1,1,Math,Geometry,Compose 2D and 3D shapes,Combine 2D shapes into a composite shape,done,1/1.G.A.2-1.json,pass,pass,2026-12-15 00:04,two squares make a rectangle; house
+130,1.G.A.2-2,1,Math,Geometry,Compose 2D and 3D shapes,Combine 3D shapes into a composite shape,done,1/1.G.A.2-2.json,pass,pass,2026-12-15 00:07,new solidstack piece; tower apart and named
+131,1.G.A.3-1,1,Math,Geometry,Halves and fourths,Split circles and rectangles into 2 and 4 equal shares,done,1/1.G.A.3-1.json,pass,pass,2026-12-15 00:08,geoboard unequal cut; pie sizes for uneven circle
+132,1.G.A.3-2,1,Math,Geometry,Halves and fourths,"Use words: halves, fourths, quarters, half of",done,1/1.G.A.3-2.json,pass,pass,2026-12-15 00:08,half vs fourth with pie split
 133,1.G.A.3-3,1,Math,Geometry,Halves and fourths,Know more equal shares means smaller shares,todo,1/1.G.A.3-3.json,,,,
 134,1.MD.A.1-1,1,Math,Measurement & Data,Order and compare lengths,Order three objects by length,todo,1/1.MD.A.1-1.json,,,,
 135,1.MD.A.1-2,1,Math,Measurement & Data,Order and compare lengths,Compare two lengths using a third object,todo,1/1.MD.A.1-2.json,,,,

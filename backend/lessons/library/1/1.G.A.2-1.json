@@ -1,0 +1,80 @@
+{
+  "id": "1-g-a-2-1",
+  "tag": "MATH · PUT SHAPES TOGETHER",
+  "title": "Two shapes make a new shape",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.G.A.2-1", "name": "Combine 2D shapes into a composite shape", "slip": "Doesn't see the smaller shapes inside the bigger one"},
+  "source": {"label": "A problem like yours", "title": "Two squares", "problem": "Two squares are put side by side. What new shape do they make?", "kid_answer": "", "answer": "a rectangle", "open": true},
+  "facts": [],
+  "trick": "Trace the outside to name the new shape. Look inside to find the parts.",
+  "end": "A rectangle! Made from two squares.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are two squares, side by side.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "g", "piece": "geoboard", "at": "full", "size": 5, "bands": [{"pts": [[0, 1], [2, 1], [2, 3], [0, 3]], "color": "orange", "name": "a"}, {"pts": [[2, 1], [4, 1], [4, 3], [2, 3]], "color": "lime", "name": "b"}]}]},
+        "What new shape do they make together? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What shape do the two squares make?"},
+      {"turn": {"type": "choose", "ask": "Together they make...",
+        "options": [{"id": "sq", "t": "a big square", "hear": "a big square"}, {"id": "rect", "t": "a rectangle", "hear": "a rectangle"}],
+        "right": "rect",
+        "hint": "Is it as tall as it is long?",
+        "reply": {
+          "sq": ["Squares went in, so lots of kids say square.", "But look how long it is. Let's trace the outside."],
+          "rect": "Yes! Let's trace it to check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "I trace around the outside of both squares.", "do": [{"op": "band", "id": "g", "pts": [[0, 1], [4, 1], [4, 3], [0, 3]], "color": "sun", "name": "r", "when": 0.4}]},
+        "Two long sides, two short sides, and four square corners.",
+        "That's a rectangle!",
+        {"t": "And look inside. The rectangle is made of two squares.", "do": [{"op": "remove", "id": "g", "name": "r", "when": 0.3}]},
+        "Outside, a rectangle. Inside, two squares."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "g"}, {"op": "put", "id": "g2", "piece": "geoboard", "at": "full", "size": 5, "bands": [{"pts": [[1, 0], [3, 0], [3, 2], [1, 2]], "color": "orange", "name": "a"}, {"pts": [[1, 2], [3, 2], [2, 4]], "color": "lime", "name": "b"}]}]},
+      {"say": "Your turn! This house picture is made of two shapes. Which two?"},
+      {"turn": {"type": "choose", "ask": "Which two shapes?", "must": true,
+        "options": [{"id": "st", "t": "square, triangle", "hear": "a square and a triangle"}, {"id": "tt", "t": "two triangles", "hear": "two triangles"}],
+        "right": "st",
+        "hint": "Look at the bottom part and the roof.",
+        "not_yet": "Not quite yet. The bottom has 4 sides. How many sides does the roof have?",
+        "after": "A square for the walls and a triangle for the roof!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Trace the outside to name the new shape. Look inside to find the parts!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "g2"}, {"op": "put", "id": "g3", "piece": "geoboard", "at": "full", "size": 5, "bands": [{"pts": [[0, 1], [2, 1], [2, 3], [0, 3]], "color": "orange", "name": "a"}, {"pts": [[2, 1], [4, 1], [4, 3], [2, 3]], "color": "lime", "name": "b"}]}]},
+      {"say": ["Now back to the problem.", "Two squares side by side. What new shape do they make?"]},
+      {"turn": {"type": "choose", "ask": "The new shape is...", "must": true,
+        "options": [{"id": "rect", "t": "a rectangle", "hear": "a rectangle"}, {"id": "sq", "t": "a big square", "hear": "a big square"}],
+        "right": "rect",
+        "hint": "Trace the outside. Two long sides, two short sides.",
+        "not_yet": "Not quite yet. Trace the outside and count the sides.",
+        "then": [{"op": "band", "id": "g3", "pts": [[0, 1], [4, 1], [4, 3], [0, 3]], "color": "sun", "name": "r"}],
+        "after": [{"t": "A rectangle! Made from two squares.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Shapes can join to make new shapes."}
+    ]}
+  ]
+}
