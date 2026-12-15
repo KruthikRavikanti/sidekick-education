@@ -1,0 +1,342 @@
+{
+ "id": "2-md-b-6-1",
+ "tag": "MATH · NUMBER LINES",
+ "title": "Equal spaces",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.B.6-1",
+  "name": "Place whole numbers on a number line with equal spacing",
+  "slip": "Uses spaces that are not equal"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Where is 13?",
+  "problem": "On a number line from 0 to 20 with equal spaces, where does 13 go?",
+  "kid_answer": "",
+  "answer": "3 marks past the middle (10)",
+  "open": true
+ },
+ "facts": [
+  "10 + 3 = 13",
+  "10 + 10 = 20",
+  "20 + 5 = 25",
+  "10 + 1 = 11",
+  "11 + 1 = 12",
+  "12 + 1 = 13"
+ ],
+ "trick": "Equal spaces: find the middle, then count the marks.",
+ "end": "13 is 3 past the middle!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line from 0 to 20.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 0,
+         "max": 20,
+         "step": 1,
+         "labels": "ends"
+        }
+       ]
+      },
+      "Where does 13 go? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where does 13 go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Where?",
+      "options": [
+       {
+        "id": "mid",
+        "t": "in the middle",
+        "hear": "in the middle"
+       },
+       {
+        "id": "past",
+        "t": "past the middle",
+        "hear": "past the middle"
+       }
+      ],
+      "right": "past",
+      "hint": "What number is in the middle?",
+      "reply": {
+       "mid": [
+        "Lots of kids guess a spot without counting.",
+        "The middle of 0 to 20 is 10. 13 is 3 more."
+       ],
+       "past": "Yes! Let's find the exact spot."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The spaces are equal. So the middle is 10.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": 10,
+         "label": "10",
+         "k": "mid",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Count 3 marks more: 11, 12, 13.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": 13,
+         "label": "13",
+         "k": "t",
+         "color": "lime",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 30,
+       "step": 5,
+       "labels": "ends"
+      },
+      {
+       "op": "point",
+       "id": "n2",
+       "v": 10,
+       "label": "10",
+       "k": "a"
+      },
+      {
+       "op": "point",
+       "id": "n2",
+       "v": 20,
+       "label": "20",
+       "k": "b"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This line counts by 5s. Tap 25."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap 25",
+      "on": "n2",
+      "value": 25,
+      "hint": "Halfway between 20 and 30.",
+      "not_yet": "Not quite yet. 25 is the mark halfway between 20 and 30.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n2",
+        "v": 25,
+        "label": "25",
+        "k": "c",
+        "color": "lime"
+       }
+      ],
+      "after": "25! Halfway between 20 and 30."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Equal spaces: find the middle, then count the marks!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 20,
+       "step": 1,
+       "labels": "ends"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Tap where 13 goes."
+     ]
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap 13",
+      "on": "n3",
+      "value": 13,
+      "hint": "Find 10 in the middle, then count 3 more.",
+      "not_yet": "Not quite yet. Find the middle, 10, then count 3 marks.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n3",
+        "v": 13,
+        "label": "13",
+        "color": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "13 is 3 past the middle!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Equal spaces: find the middle, then count."
+    }
+   ]
+  }
+ ]
+}

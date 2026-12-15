@@ -1,0 +1,374 @@
+{
+ "id": "2-md-b-5-1",
+ "tag": "MATH · LENGTH PROBLEMS",
+ "title": "Keep the same unit",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.B.5-1",
+  "name": "Solve add and subtract length problems with same units",
+  "slip": "Mixes up the units"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The rope",
+  "problem": "A rope is 45 feet long. 18 feet are cut off. How long is the rope now?",
+  "kid_answer": "",
+  "answer": "27 feet",
+  "open": true
+ },
+ "facts": [
+  "45 - 18 = 27",
+  "45 - 10 = 35",
+  "35 - 8 = 27",
+  "18 + 27 = 45",
+  "10 + 8 = 18",
+  "26 + 38 = 64",
+  "26 + 30 = 56",
+  "56 + 8 = 64",
+  "30 + 8 = 38"
+ ],
+ "trick": "Same unit in, same unit out. Feet minus feet is feet.",
+ "end": "27 feet of rope!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordproblem",
+         "at": "full",
+         "text": "A rope is 45 feet long. 18 feet are cut off. How long is the rope now?"
+        }
+       ]
+      },
+      "How long is the rope now? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which answer fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The answer is...",
+      "options": [
+       {
+        "id": "in",
+        "t": "27 inches",
+        "hear": "27 inches"
+       },
+       {
+        "id": "ft",
+        "t": "27 feet",
+        "hear": "27 feet"
+       }
+      ],
+      "right": "ft",
+      "hint": "What unit is the rope measured in?",
+      "reply": {
+       "in": [
+        "Lots of kids mix up the units.",
+        "The rope was in feet, and the cut was in feet. So the answer is in feet."
+       ],
+       "ft": "Yes! Let's work it out."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "45 feet, take away 18 feet.",
+       "do": [
+        {
+         "op": "numbers",
+         "id": "w",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "n",
+       "piece": "numberline",
+       "at": "full",
+       "min": 20,
+       "max": 50,
+       "step": 5,
+       "labels": "auto"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Start at 45. Jump back 10 to 35.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 45,
+         "to": 35,
+         "label": "-10",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Jump back 8 more to 27.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 35,
+         "to": 27,
+         "label": "-8",
+         "when": 0.4
+        }
+       ]
+      },
+      "27 feet. Feet in, feet out."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "wordproblem",
+       "at": "full",
+       "text": "One board is 26 inches. Another is 38 inches. How long are they end to end?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How long are the boards end to end?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "End to end",
+      "right": 64,
+      "proof": "26 + 38 = 64",
+      "tiles": [
+       64,
+       12,
+       54
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "numbers",
+        "id": "w2"
+       }
+      ],
+      "hint": "End to end means add: 26 + 38.",
+      "not_yet": "Not quite yet. End to end means put them together. Add."
+     }
+    },
+    {
+     "say": "64 inches!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Same unit in, same unit out. Feet minus feet is feet!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": 20,
+       "max": 50,
+       "step": 5,
+       "labels": "auto"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How long is the rope now?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Rope left",
+      "right": 27,
+      "proof": "45 - 18 = 27",
+      "tiles": [
+       27,
+       63,
+       33
+      ],
+      "slip": 63,
+      "then": [
+       {
+        "op": "hop",
+        "id": "n2",
+        "from": 45,
+        "to": 35,
+        "label": "-10"
+       },
+       {
+        "op": "hop",
+        "id": "n2",
+        "from": 35,
+        "to": 27,
+        "label": "-8"
+       }
+      ],
+      "hint": "Take 18 away from 45.",
+      "not_yet": "Not quite yet. Cut off means take away. 45 minus 18.",
+      "after": [
+       {
+        "t": "27 feet of rope!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Keep the same unit all the way."
+    }
+   ]
+  }
+ ]
+}

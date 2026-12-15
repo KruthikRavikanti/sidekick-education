@@ -1,0 +1,347 @@
+{
+ "id": "2-md-c-7-1",
+ "tag": "MATH · TELL TIME",
+ "title": "Count by 5s on the clock",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.C.7-1",
+  "name": "Read the minute hand in 5-minute steps",
+  "slip": "Reads the number the long hand points to as minutes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Long hand on 3",
+  "problem": "The short hand is just past 2 and the long hand points to 3. What time is it?",
+  "kid_answer": "",
+  "answer": "2:15",
+  "open": true
+ },
+ "facts": [
+  "5 + 5 + 5 = 15",
+  "10 + 5 = 15",
+  "30 + 5 = 35",
+  "5 + 5 = 10",
+  "20 + 5 = 25",
+  "25 + 5 = 30"
+ ],
+ "trick": "Each number on the clock is 5 minutes for the long hand. Count by 5s.",
+ "end": "2:15!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a clock.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "clock",
+         "at": "full",
+         "h": 2,
+         "m": 15
+        }
+       ]
+      },
+      "The long hand points to 3. What time is it? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What time is it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What time?",
+      "options": [
+       {
+        "id": "3",
+        "t": "2:03",
+        "hear": "two oh three"
+       },
+       {
+        "id": "15",
+        "t": "2:15",
+        "hear": "two fifteen"
+       }
+      ],
+      "right": "15",
+      "hint": "Count by 5s to the long hand.",
+      "reply": {
+       "3": [
+        "Lots of kids read the 3 as 3 minutes.",
+        "For the long hand, each number means 5 minutes. Let's count by 5s."
+       ],
+       "15": "Yes! Let's count to check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The long hand moves 5 minutes from one number to the next.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "c",
+         "part": "minute",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Count by 5s: 5, 10, 15.",
+       "do": [
+        {
+         "op": "sweep",
+         "id": "c",
+         "from": 0,
+         "to": 15,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The short hand is just past 2. So it's 2:15.",
+       "do": [
+        {
+         "op": "digital",
+         "id": "c",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "clock",
+       "at": "full",
+       "h": 8,
+       "m": 0
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Make it 8:35. Move the long hand by 5s."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Make 8:35",
+      "on": "c2",
+      "right": "8:35",
+      "hint": "Count by 5s to 35: the long hand on 7.",
+      "not_yet": "Not quite yet. 35 minutes is 7 steps of 5.",
+      "then": [
+       {
+        "op": "digital",
+        "id": "c2",
+        "show": true
+       }
+      ],
+      "after": "8:35! The long hand is on 7."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each number on the clock is 5 minutes for the long hand. Count by 5s!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "clock",
+       "at": "full",
+       "h": 2,
+       "m": 15
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The long hand points to 3. What time is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What time?",
+      "must": true,
+      "options": [
+       {
+        "id": "3",
+        "t": "2:03",
+        "hear": "two oh three"
+       },
+       {
+        "id": "15",
+        "t": "2:15",
+        "hear": "two fifteen"
+       },
+       {
+        "id": "310",
+        "t": "3:10",
+        "hear": "three ten"
+       }
+      ],
+      "right": "15",
+      "then": [
+       {
+        "op": "sweep",
+        "id": "c3",
+        "from": 0,
+        "to": 15
+       },
+       {
+        "op": "digital",
+        "id": "c3",
+        "show": true
+       }
+      ],
+      "hint": "Count by 5s: 5, 10, 15.",
+      "not_yet": "Not quite yet. The long hand on 3 means 15 minutes.",
+      "after": [
+       {
+        "t": "2:15!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count by 5s for the long hand."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,345 @@
+{
+ "id": "2-md-c-8-2",
+ "tag": "MATH · COUNT COINS",
+ "title": "Count on by value",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.C.8-2",
+  "name": "Count a mix of coins",
+  "slip": "Counts each coin as 1"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A pile of coins",
+  "problem": "How much are 2 quarters, 1 dime, and 3 pennies?",
+  "kid_answer": "",
+  "answer": "63 cents",
+  "open": true
+ },
+ "facts": [
+  "25 + 25 = 50",
+  "50 + 10 = 60",
+  "60 + 3 = 63",
+  "50 + 10 + 3 = 63",
+  "10 + 10 + 10 = 30",
+  "30 + 5 + 5 = 40",
+  "40 + 4 = 44",
+  "30 + 10 + 4 = 44",
+  "61 + 1 = 62",
+  "60 + 1 = 61",
+  "10 + 10 = 20",
+  "30 + 5 = 35"
+ ],
+ "trick": "Start with the biggest coins. Count on by what each coin is worth.",
+ "end": "63 cents!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some coins.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "coins",
+         "at": "full",
+         "coins": [
+          "q",
+          "q",
+          "d",
+          "p",
+          "p",
+          "p"
+         ]
+        }
+       ]
+      },
+      "How much money is this? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How much money is this?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How much?",
+      "options": [
+       {
+        "id": "6",
+        "t": "6 cents",
+        "hear": "6 cents"
+       },
+       {
+        "id": "63",
+        "t": "63 cents",
+        "hear": "63 cents"
+       }
+      ],
+      "right": "63",
+      "hint": "A quarter is worth 25, not 1.",
+      "reply": {
+       "6": [
+        "There are 6 coins, and lots of kids count each coin as 1.",
+        "But each coin has its own value. Let's count on."
+       ],
+       "63": "Yes! Let's count on."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Start with the quarters: 25, 50.",
+      "Then the dime: 60.",
+      "Then the pennies: 61, 62, 63.",
+      {
+       "t": "63 cents.",
+       "do": [
+        {
+         "op": "total",
+         "id": "c",
+         "show": true,
+         "when": 0.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "coins",
+       "at": "full",
+       "coins": [
+        "d",
+        "d",
+        "d",
+        "n",
+        "n",
+        "p",
+        "p",
+        "p",
+        "p"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 3 dimes, 2 nickels, and 4 pennies. How much?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How much?",
+      "right": 44,
+      "proof": "30 + 10 + 4 = 44",
+      "tiles": [
+       9,
+       44,
+       34
+      ],
+      "slip": 9,
+      "then": [
+       {
+        "op": "total",
+        "id": "c2",
+        "show": true
+       }
+      ],
+      "hint": "Dimes: 10, 20, 30. Then nickels.",
+      "not_yet": "Not quite yet. Count by value: 10, 20, 30, then 35, 40, then the pennies."
+     }
+    },
+    {
+     "say": "44 cents!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start with the biggest coins. Count on by what each coin is worth!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "coins",
+       "at": "full",
+       "coins": [
+        "q",
+        "q",
+        "d",
+        "p",
+        "p",
+        "p"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How much are 2 quarters, 1 dime, and 3 pennies?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How much?",
+      "right": 63,
+      "proof": "50 + 10 + 3 = 63",
+      "tiles": [
+       6,
+       63,
+       53
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "total",
+        "id": "c3",
+        "show": true
+       }
+      ],
+      "hint": "Quarters first: 25, 50.",
+      "not_yet": "Not quite yet. Each coin has its own value. Start with the quarters.",
+      "after": [
+       {
+        "t": "63 cents!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count on from the biggest coin."
+    }
+   ]
+  }
+ ]
+}

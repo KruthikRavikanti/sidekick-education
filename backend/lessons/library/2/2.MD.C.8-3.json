@@ -1,0 +1,320 @@
+{
+ "id": "2-md-c-8-3",
+ "tag": "MATH · WRITE MONEY",
+ "title": "Dollars, a dot, then cents",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.C.8-3",
+  "name": "Solve money word problems with $ and cents",
+  "slip": "Writes $0.25 as $25"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two dollars and a quarter",
+  "problem": "You have 2 dollar bills and 1 quarter. Write the amount with a dollar sign.",
+  "kid_answer": "",
+  "answer": "$2.25",
+  "open": true
+ },
+ "facts": [
+  "75 - 40 = 35",
+  "40 + 35 = 75",
+  "25 + 25 = 50"
+ ],
+ "trick": "Dollars go before the dot. Cents go after it.",
+ "end": "$2.25!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's some money.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "coins",
+         "at": "full",
+         "coins": [
+          "1",
+          "1",
+          "q"
+         ]
+        }
+       ]
+      },
+      "2 dollars and a quarter. How do we write it? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How do we write it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "options": [
+       {
+        "id": "225",
+        "t": "$225",
+        "hear": "two hundred twenty five dollars"
+       },
+       {
+        "id": "2.25",
+        "t": "$2.25",
+        "hear": "two dollars and twenty five cents"
+       }
+      ],
+      "right": "2.25",
+      "hint": "Where do the dollars go?",
+      "reply": {
+       "225": [
+        "Lots of kids leave out the dot.",
+        "$225 is two hundred twenty five dollars! The dot keeps dollars and cents apart."
+       ],
+       "2.25": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "2 dollar bills: 2 dollars.",
+       "do": [
+        {
+         "op": "total",
+         "id": "c",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      "1 quarter: 25 cents.",
+      "Dollar sign, 2 dollars, a dot, then 25 cents: $2.25."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "75¢ - 40¢ = [a]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! You have 75 cents and spend 40 cents. How much is left?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "How much is left?",
+      "tiles": [
+       "$35",
+       "35¢"
+      ],
+      "right": "35¢",
+      "into": {
+       "id": "w",
+       "slot": "a"
+      },
+      "hint": "It's less than a dollar. Use the cent sign.",
+      "not_yet": "Not quite yet. $35 is thirty five dollars! It's 35 cents."
+     }
+    },
+    {
+     "say": "35 cents left!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Dollars go before the dot. Cents go after it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "coins",
+       "at": "full",
+       "coins": [
+        "1",
+        "1",
+        "q"
+       ]
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "[b]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "2 dollar bills and a quarter. Write it with a dollar sign."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Write it",
+      "tiles": [
+       "$225",
+       "$2.25"
+      ],
+      "right": "$2.25",
+      "into": {
+       "id": "w2",
+       "slot": "b"
+      },
+      "hint": "Dollars, a dot, then cents.",
+      "not_yet": "Not quite yet. Put a dot between the dollars and the cents.",
+      "after": [
+       {
+        "t": "$2.25!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Dollars, dot, cents."
+    }
+   ]
+  }
+ ]
+}

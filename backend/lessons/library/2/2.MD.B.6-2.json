@@ -1,0 +1,393 @@
+{
+ "id": "2-md-b-6-2",
+ "tag": "MATH · JUMPS",
+ "title": "Count the jumps",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.B.6-2",
+  "name": "Show sums and differences as jumps on a number line",
+  "slip": "Counts the starting mark as a jump"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Jump from 8",
+  "problem": "Start at 8 on the number line. Jump forward 5. Where do you land?",
+  "kid_answer": "",
+  "answer": "13",
+  "open": true
+ },
+ "facts": [
+  "8 + 5 = 13",
+  "17 - 6 = 11",
+  "8 + 4 = 12",
+  "6 + 11 = 17",
+  "17 - 1 = 16"
+ ],
+ "trick": "Count the jumps, not the marks. Your first jump lands on the next mark.",
+ "end": "13! 8 jump 5.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 0,
+         "max": 20,
+         "step": 1,
+         "labels": "auto"
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": 8,
+         "label": "start"
+        }
+       ]
+      },
+      "Start at 8 and jump forward 5. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where do you land?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Where?",
+      "options": [
+       {
+        "id": "12",
+        "t": "12",
+        "hear": "12"
+       },
+       {
+        "id": "13",
+        "t": "13",
+        "hear": "13"
+       }
+      ],
+      "right": "13",
+      "hint": "Don't count the 8 as a jump.",
+      "reply": {
+       "12": [
+        "Lots of kids count the starting mark as a jump.",
+        "You start on 8. The first jump lands on 9."
+       ],
+       "13": "Yes! Let's jump."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Start on 8. That's not a jump yet.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": 8,
+         "label": "start"
+        }
+       ]
+      },
+      {
+       "t": "Jump 1 to 9, jump 2 to 10, jump 3 to 11.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 8,
+         "to": 9,
+         "label": "1",
+         "when": 0.1
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 9,
+         "to": 10,
+         "label": "2",
+         "when": 0.4
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 10,
+         "to": 11,
+         "label": "3",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Jump 4 to 12, jump 5 to 13.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 11,
+         "to": 12,
+         "label": "4",
+         "when": 0.2
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 12,
+         "to": 13,
+         "label": "5",
+         "when": 0.6
+        }
+       ]
+      },
+      "5 jumps. We land on 13."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 20,
+       "step": 1,
+       "labels": "auto"
+      },
+      {
+       "op": "point",
+       "id": "n2",
+       "v": 17,
+       "label": "start"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Start at 17. Jump back 6. Where do you land?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Where?",
+      "right": 11,
+      "proof": "17 - 6 = 11",
+      "tiles": [
+       12,
+       11,
+       10
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "hop",
+        "id": "n2",
+        "from": 17,
+        "to": 11,
+        "label": "6 back"
+       }
+      ],
+      "hint": "Count 6 jumps back from 17.",
+      "not_yet": "Not quite yet. Don't count the 17. The first jump lands on 16."
+     }
+    },
+    {
+     "say": "11! 6 jumps back."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Count the jumps, not the marks. Your first jump lands on the next mark!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 20,
+       "step": 1,
+       "labels": "auto"
+      },
+      {
+       "op": "point",
+       "id": "n3",
+       "v": 8,
+       "label": "start"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Start at 8. Jump forward 5. Where do you land?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Where?",
+      "right": 13,
+      "proof": "8 + 5 = 13",
+      "tiles": [
+       12,
+       13,
+       14
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "hop",
+        "id": "n3",
+        "from": 8,
+        "to": 13,
+        "label": "5 jumps"
+       }
+      ],
+      "hint": "The first jump lands on 9.",
+      "not_yet": "Not quite yet. Start on 8 and count 5 jumps.",
+      "after": [
+       {
+        "t": "13! 8 jump 5.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count jumps, not marks."
+    }
+   ]
+  }
+ ]
+}

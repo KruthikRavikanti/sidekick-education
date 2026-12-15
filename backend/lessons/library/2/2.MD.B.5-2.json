@@ -1,0 +1,373 @@
+{
+ "id": "2-md-b-5-2",
+ "tag": "MATH · DRAW IT",
+ "title": "A number line like a ruler",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.B.5-2",
+  "name": "Use drawings like rulers to solve",
+  "slip": "Draws jumps that are not to scale"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two boards",
+  "problem": "Show 26 inches + 38 inches on a number line. Where do you land?",
+  "kid_answer": "",
+  "answer": "64",
+  "open": true
+ },
+ "facts": [
+  "26 + 38 = 64",
+  "26 + 30 = 56",
+  "56 + 8 = 64",
+  "45 - 18 = 27",
+  "45 - 10 = 35",
+  "35 - 8 = 27",
+  "30 + 8 = 38",
+  "10 + 8 = 18"
+ ],
+ "trick": "Use equal spaces, like a ruler. Big jumps go far, small jumps go a little.",
+ "end": "64! 26 and 38 more.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line counting by tens.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 0,
+         "max": 70,
+         "step": 10,
+         "labels": "all"
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": 26,
+         "label": "26"
+        }
+       ]
+      },
+      "Start at 26 and jump 38 more. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Start at 26 and jump 38 more. Where do you land?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Where?",
+      "options": [
+       {
+        "id": "38",
+        "t": "38",
+        "hear": "38"
+       },
+       {
+        "id": "64",
+        "t": "64",
+        "hear": "64"
+       }
+      ],
+      "right": "64",
+      "hint": "You don't land on the jump size.",
+      "reply": {
+       "38": [
+        "Lots of kids land on the jump size.",
+        "38 is how far you jump, not where you land. Let's jump."
+       ],
+       "64": "Yes! Let's draw it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Equal spaces, every ten the same size, like a ruler.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": 26,
+         "label": "26",
+         "when": 0.1
+        }
+       ]
+      },
+      {
+       "t": "Jump 30 to 56.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 26,
+         "to": 56,
+         "label": "+30",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Jump 8 more to 64.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 56,
+         "to": 64,
+         "label": "+8",
+         "when": 0.3
+        }
+       ]
+      },
+      "26 + 38 lands on 64."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": 20,
+       "max": 50,
+       "step": 1,
+       "labels": "auto"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Start at 45. Jump back 18. Tap where you land."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap where you land",
+      "on": "n2",
+      "value": 27,
+      "hint": "Back 10 to 35, then back 8.",
+      "not_yet": "Not quite yet. From 45, back 10 is 35. Then back 8 more.",
+      "then": [
+       {
+        "op": "hop",
+        "id": "n2",
+        "from": 45,
+        "to": 35,
+        "label": "-10"
+       },
+       {
+        "op": "hop",
+        "id": "n2",
+        "from": 35,
+        "to": 27,
+        "label": "-8"
+       }
+      ],
+      "after": "27! 45 back 18."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Use equal spaces, like a ruler. Big jumps go far, small jumps go a little!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 70,
+       "step": 10,
+       "labels": "all"
+      },
+      {
+       "op": "point",
+       "id": "n3",
+       "v": 26,
+       "label": "26"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Start at 26 and jump 38. Where do you land?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Where do you land?",
+      "right": 64,
+      "proof": "26 + 38 = 64",
+      "tiles": [
+       38,
+       64,
+       54
+      ],
+      "slip": 38,
+      "then": [
+       {
+        "op": "hop",
+        "id": "n3",
+        "from": 26,
+        "to": 56,
+        "label": "+30"
+       },
+       {
+        "op": "hop",
+        "id": "n3",
+        "from": 56,
+        "to": 64,
+        "label": "+8"
+       }
+      ],
+      "hint": "Jump 30, then 8.",
+      "not_yet": "Not quite yet. Start at 26 and jump 38 more.",
+      "after": [
+       {
+        "t": "64! 26 and 38 more.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Draw number lines with equal spaces."
+    }
+   ]
+  }
+ ]
+}

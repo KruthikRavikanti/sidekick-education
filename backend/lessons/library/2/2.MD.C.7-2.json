@@ -1,0 +1,366 @@
+{
+ "id": "2-md-c-7-2",
+ "tag": "MATH · AM AND P.M.",
+ "title": "Morning or night?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.C.7-2",
+  "name": "Use AM and PM",
+  "slip": "Mixes up morning and evening"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Breakfast",
+  "problem": "You eat breakfast at 7:30. Is that AM or PM?",
+  "kid_answer": "",
+  "answer": "AM",
+  "open": true
+ },
+ "facts": [
+  "7 + 1 = 8"
+ ],
+ "trick": "AM is the morning, before noon. PM is after noon: afternoon and night.",
+ "end": "AM! Breakfast is in the morning.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 7:30 on a clock.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "clock",
+         "at": "full",
+         "h": 7,
+         "m": 30,
+         "digital": true
+        }
+       ]
+      },
+      "Breakfast at 7:30. Morning or night? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is breakfast at 7:30 AM or PM?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which?",
+      "options": [
+       {
+        "id": "am",
+        "t": "AM",
+        "hear": "A M"
+       },
+       {
+        "id": "pm",
+        "t": "PM",
+        "hear": "P M"
+       }
+      ],
+      "right": "am",
+      "hint": "Is breakfast in the morning?",
+      "reply": {
+       "pm": [
+        "Lots of kids mix up AM and PM",
+        "Breakfast is in the morning. Morning times are AM"
+       ],
+       "am": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "panels",
+       "at": "full",
+       "big": true,
+       "panels": [
+        {
+         "icons": [
+          "sun"
+         ],
+         "t": "AM: morning"
+        },
+        {
+         "icons": [
+          "moon"
+         ],
+         "t": "PM: afternoon, night"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "AM is the morning: from midnight until noon.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "i": 0,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "PM is after noon: the afternoon and the night.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "i": 1,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      "7:30 happens twice a day. AM or PM tells which one."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "clock",
+       "at": "full",
+       "h": 8,
+       "m": 0,
+       "digital": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! You go to bed at 8:00. AM or PM?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which?",
+      "must": true,
+      "options": [
+       {
+        "id": "am",
+        "t": "AM",
+        "hear": "A M"
+       },
+       {
+        "id": "pm",
+        "t": "PM",
+        "hear": "P M"
+       }
+      ],
+      "right": "pm",
+      "hint": "Is bedtime in the morning or at night?",
+      "not_yet": "Not quite yet. Bedtime is at night. Night is PM",
+      "then": [
+       {
+        "op": "mark",
+        "id": "c2",
+        "part": "hour"
+       }
+      ],
+      "after": "PM! Bedtime is at night."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "AM is the morning, before noon. PM is after noon: afternoon and night!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "clock",
+       "at": "full",
+       "h": 7,
+       "m": 30,
+       "digital": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Breakfast at 7:30. AM or PM?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which?",
+      "must": true,
+      "options": [
+       {
+        "id": "am",
+        "t": "AM",
+        "hear": "A M"
+       },
+       {
+        "id": "pm",
+        "t": "PM",
+        "hear": "P M"
+       }
+      ],
+      "right": "am",
+      "then": [
+       {
+        "op": "mark",
+        "id": "c3",
+        "part": "hour"
+       }
+      ],
+      "hint": "Breakfast is in the morning.",
+      "not_yet": "Not quite yet. Morning times are AM",
+      "after": [
+       {
+        "t": "AM! Breakfast is in the morning.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "AM is morning. PM is afternoon and night."
+    }
+   ]
+  }
+ ]
+}

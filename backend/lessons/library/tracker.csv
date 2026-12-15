@@ -274,15 +274,15 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 273,2.MD.A.3-2,2,Math,Measurement & Data,Estimate lengths,"Estimate in inches, feet, centimeters, and meters",done,2/2.MD.A.3-2.json,pass,pass,2026-12-15 02:16,estimate with a ruler picture
 274,2.MD.A.4-1,2,Math,Measurement & Data,How much longer,Measure two objects and find the difference,done,2/2.MD.A.4-1.json,pass,pass,2026-12-15 02:14,how much longer: subtract
 275,2.MD.A.4-2,2,Math,Measurement & Data,How much longer,Express the difference in a standard unit,done,2/2.MD.A.4-2.json,pass,pass,2026-12-15 02:15,number plus unit
-276,2.MD.B.5-1,2,Math,Measurement & Data,Length word problems,Solve add and subtract length problems with same units,todo,2/2.MD.B.5-1.json,,,,
-277,2.MD.B.5-2,2,Math,Measurement & Data,Length word problems,Use drawings like rulers to solve,todo,2/2.MD.B.5-2.json,,,,
-278,2.MD.B.6-1,2,Math,Measurement & Data,Numbers on a number line,Place whole numbers on a number line with equal spacing,todo,2/2.MD.B.6-1.json,,,,
-279,2.MD.B.6-2,2,Math,Measurement & Data,Numbers on a number line,Show sums and differences as jumps on a number line,todo,2/2.MD.B.6-2.json,,,,
-280,2.MD.C.7-1,2,Math,Measurement & Data,Tell time to 5 minutes,Read the minute hand in 5-minute steps,todo,2/2.MD.C.7-1.json,,,,
-281,2.MD.C.7-2,2,Math,Measurement & Data,Tell time to 5 minutes,Use a.m. and p.m.,todo,2/2.MD.C.7-2.json,,,,
-282,2.MD.C.8-1,2,Math,Measurement & Data,Money problems,"Know the value of pennies, nickels, dimes, quarters, and dollar bills",todo,2/2.MD.C.8-1.json,,,,
-283,2.MD.C.8-2,2,Math,Measurement & Data,Money problems,Count a mix of coins,todo,2/2.MD.C.8-2.json,,,,
-284,2.MD.C.8-3,2,Math,Measurement & Data,Money problems,Solve money word problems with $ and cents,todo,2/2.MD.C.8-3.json,,,,
+276,2.MD.B.5-1,2,Math,Measurement & Data,Length word problems,Solve add and subtract length problems with same units,done,2/2.MD.B.5-1.json,pass,pass,2026-12-15 02:19,same unit in and out; number line hops
+277,2.MD.B.5-2,2,Math,Measurement & Data,Length word problems,Use drawings like rulers to solve,done,2/2.MD.B.5-2.json,pass,pass,2026-12-15 02:19,"number line to scale; land, not jump size"
+278,2.MD.B.6-1,2,Math,Measurement & Data,Numbers on a number line,Place whole numbers on a number line with equal spacing,done,2/2.MD.B.6-1.json,pass,pass,2026-12-15 02:22,equal spaces: middle then count
+279,2.MD.B.6-2,2,Math,Measurement & Data,Numbers on a number line,Show sums and differences as jumps on a number line,done,2/2.MD.B.6-2.json,pass,pass,2026-12-15 02:21,count jumps not marks
+280,2.MD.C.7-1,2,Math,Measurement & Data,Tell time to 5 minutes,Read the minute hand in 5-minute steps,done,2/2.MD.C.7-1.json,pass,pass,2026-12-15 02:20,minute hand by 5s; adjust clock
+281,2.MD.C.7-2,2,Math,Measurement & Data,Tell time to 5 minutes,Use a.m. and p.m.,done,2/2.MD.C.7-2.json,pass,pass,2026-12-15 02:22,AM and PM
+282,2.MD.C.8-1,2,Math,Measurement & Data,Money problems,"Know the value of pennies, nickels, dimes, quarters, and dollar bills",done,2/2.MD.C.8-1.json,pass,pass,2026-12-15 02:23,coin value not size
+283,2.MD.C.8-2,2,Math,Measurement & Data,Money problems,Count a mix of coins,done,2/2.MD.C.8-2.json,pass,pass,2026-12-15 02:21,count on by value
+284,2.MD.C.8-3,2,Math,Measurement & Data,Money problems,Solve money word problems with $ and cents,done,2/2.MD.C.8-3.json,pass,pass,2026-12-15 02:20,dollars dot cents
 285,2.MD.D.10-1,2,Math,Measurement & Data,Picture graphs and bar graphs,Draw a picture graph and a bar graph with up to 4 categories,todo,2/2.MD.D.10-1.json,,,,
 286,2.MD.D.10-2,2,Math,Measurement & Data,Picture graphs and bar graphs,"Solve put-together, take-apart, and compare problems from a graph",todo,2/2.MD.D.10-2.json,,,,
 287,2.MD.D.9-1,2,Math,Measurement & Data,Line plots of measurements,Measure several objects to the nearest unit,todo,2/2.MD.D.9-1.json,,,,
