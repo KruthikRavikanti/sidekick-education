@@ -1,0 +1,461 @@
+{
+ "id": "g5-ga1-2",
+ "tag": "COORDINATE GRID · FIND THE PAIR",
+ "title": "Count the jumps",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.G.A.1-2",
+  "name": "Locate points from ordered pairs",
+  "slip": "Counts lines instead of units"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "2 right, 6 up",
+  "problem": "A point is 2 units right and 6 units up from the origin. Write its ordered pair. A point is 7 right and 0 up. Ordered pair?",
+  "kid_answer": "",
+  "answer": "(2, 6); (7, 0)",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Start at the origin and count jumps, not lines. Each jump from one line to the next is one unit.",
+ "end": "Count the jumps!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a point to name.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 7,
+         "ymin": 0,
+         "ymax": 6,
+         "big": true
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 2,
+         "y": 6,
+         "name": "P",
+         "label": "?"
+        }
+       ]
+      },
+      "What's this point's pair? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The point is 2 right and 6 up. Which pair is it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The pair",
+      "options": [
+       {
+        "id": "26",
+        "t": "(2, 6)",
+        "hear": "(2, 6)"
+       },
+       {
+        "id": "37",
+        "t": "(3, 7)",
+        "hear": "(3, 7)"
+       }
+      ],
+      "right": "26",
+      "hint": "Start counting at zero.",
+      "reply": {
+       "37": [
+        "Lots of kids count the lines, and count the zero line too.",
+        "Start at the origin and count jumps. 2 jumps across, 6 jumps up."
+       ],
+       "26": "Yes! Let's count the jumps."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Start at the origin. That's zero, not one.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "x": 0,
+         "y": 0,
+         "name": "O",
+         "label": "(0, 0)",
+         "color": "lime",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Jump across: 1, 2.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          1,
+          0
+         ],
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          1,
+          0
+         ],
+         "to": [
+          2,
+          0
+         ],
+         "label": "2 jumps",
+         "color": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Jump up: 1, 2, 3, 4, 5, 6.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          2,
+          0
+         ],
+         "to": [
+          2,
+          6
+         ],
+         "label": "6 jumps",
+         "color": "orange",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "So the point is 2, 6.",
+       "do": [
+        {
+         "op": "remove",
+         "id": "g",
+         "name": "P",
+         "when": 0.2
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 2,
+         "y": 6,
+         "name": "P2",
+         "label": "(2, 6)",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 7,
+       "ymin": 0,
+       "ymax": 6,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "g2",
+       "x": 7,
+       "y": 0,
+       "name": "Q",
+       "label": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This point is 7 right and 0 up. Which pair is it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The pair",
+      "must": true,
+      "options": [
+       {
+        "id": "70",
+        "t": "(7, 0)",
+        "hear": "(7, 0)"
+       },
+       {
+        "id": "07",
+        "t": "(0, 7)",
+        "hear": "(0, 7)"
+       }
+      ],
+      "right": "70",
+      "hint": "Across comes first.",
+      "not_yet": "Not quite yet. Across comes first: 7. It doesn't go up at all: 0.",
+      "then": [
+       {
+        "op": "vector",
+        "id": "g2",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         7,
+         0
+        ],
+        "label": "7 across",
+        "color": "sun"
+       }
+      ],
+      "after": "(7, 0)! It sits right on the x-axis."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start at the origin and count jumps, not lines. Each jump from one line to the next is one unit!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 7,
+       "ymin": 0,
+       "ymax": 6,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": 2,
+       "y": 6,
+       "name": "P",
+       "label": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "This point is 2 right and 6 up. Which pair is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The pair",
+      "must": true,
+      "options": [
+       {
+        "id": "26",
+        "t": "(2, 6)",
+        "hear": "(2, 6)"
+       },
+       {
+        "id": "37",
+        "t": "(3, 7)",
+        "hear": "(3, 7)"
+       }
+      ],
+      "right": "26",
+      "hint": "Count jumps from zero.",
+      "not_yet": "Not quite yet. Start at zero and count jumps: 2 across, 6 up.",
+      "then": [
+       {
+        "op": "vector",
+        "id": "g3",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         2,
+         0
+        ],
+        "label": "2 jumps",
+        "color": "sun"
+       },
+       {
+        "op": "vector",
+        "id": "g3",
+        "from": [
+         2,
+         0
+        ],
+        "to": [
+         2,
+         6
+        ],
+        "label": "6 jumps",
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Count the jumps!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count the jumps, not the lines."
+    }
+   ]
+  }
+ ]
+}

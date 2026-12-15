@@ -1,0 +1,341 @@
+{
+ "id": "g5-mda1-1",
+ "tag": "MEASUREMENT · METRIC",
+ "title": "Smaller units, bigger number",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.MD.A.1-1",
+  "name": "Convert within metric units",
+  "slip": "Moves the decimal the wrong way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3.5 meters",
+  "problem": "3.5 meters = ? centimeters. 2,400 grams = ? kilograms.",
+  "kid_answer": "",
+  "answer": "350; 2.4",
+  "open": true
+ },
+ "facts": [
+  "3.5 × 100 = 350",
+  "2,400 ÷ 1,000 = 2.4"
+ ],
+ "trick": "Going to a smaller unit? You need more of them, so multiply. Going to a bigger unit? You need fewer, so divide. Each metric step is times 10.",
+ "end": "Smaller unit, bigger number!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the metric staircase.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "u",
+         "piece": "unitsteps",
+         "at": "full",
+         "base": "m",
+         "unit": "m",
+         "value": 3.5
+        }
+       ]
+      },
+      "How many centimeters is 3.5 meters? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Centimeters are smaller than meters. Will the number get bigger or smaller?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The number gets",
+      "options": [
+       {
+        "id": "big",
+        "t": "bigger",
+        "hear": "bigger"
+       },
+       {
+        "id": "small",
+        "t": "smaller",
+        "hear": "smaller"
+       }
+      ],
+      "right": "big",
+      "hint": "Do you need more small pieces, or fewer?",
+      "reply": {
+       "small": [
+        "Lots of kids move the decimal the other way.",
+        "Centimeters are tiny, so you need lots of them. The number gets bigger."
+       ],
+       "big": "Yes! More of the small units."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each step down the stairs is a unit 10 times smaller.",
+       "do": []
+      },
+      {
+       "t": "Meters to centimeters is 2 steps down: times 10, times 10. That's times 100.",
+       "do": [
+        {
+         "op": "go",
+         "id": "u",
+         "unit": "cm",
+         "when": 0.6
+        }
+       ]
+      },
+      "3.5 times 100 is 350. So 3.5 meters is 350 centimeters.",
+      {
+       "t": "Grams up to kilograms is 3 steps up: divide by 1,000. 2,400 grams is 2.4 kilograms.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "u"
+        },
+        {
+         "op": "put",
+         "id": "u1",
+         "piece": "unitsteps",
+         "at": "full",
+         "base": "g",
+         "unit": "g",
+         "value": 2400
+        },
+        {
+         "op": "go",
+         "id": "u1",
+         "unit": "kg",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "u1"
+      },
+      {
+       "op": "put",
+       "id": "u2",
+       "piece": "unitsteps",
+       "at": "full",
+       "base": "g",
+       "unit": "g",
+       "value": 2400
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 2,400 grams is how many kilograms?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "2,400 g = ? kg",
+      "right": 2.4,
+      "proof": "2,400 ÷ 1,000 = 2.4",
+      "tiles": [
+       2.4,
+       24,
+       240
+      ],
+      "slip": 240,
+      "then": [
+       {
+        "op": "go",
+        "id": "u2",
+        "unit": "kg"
+       }
+      ],
+      "hint": "Kilograms are bigger, so you need fewer. Divide.",
+      "not_yet": "Not quite yet. Kilograms are bigger, so the number gets smaller: 2,400 ÷ 1,000 = 2.4.",
+      "after": "2.4 kilograms!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Going to a smaller unit? You need more of them, so multiply. Going to a bigger unit? You need fewer, so divide. Each metric step is times 10!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "u2"
+      },
+      {
+       "op": "put",
+       "id": "u3",
+       "piece": "unitsteps",
+       "at": "full",
+       "base": "m",
+       "unit": "m",
+       "value": 3.5
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "3.5 meters is how many centimeters?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3.5 m = ? cm",
+      "right": 350,
+      "proof": "3.5 × 100 = 350",
+      "tiles": [
+       350,
+       35,
+       0.035
+      ],
+      "slip": 0.035,
+      "then": [
+       {
+        "op": "go",
+        "id": "u3",
+        "unit": "cm"
+       }
+      ],
+      "hint": "Centimeters are smaller, so the number gets bigger.",
+      "not_yet": "Not quite yet. Centimeters are smaller, so multiply: 3.5 × 100 = 350.",
+      "after": [
+       {
+        "t": "Smaller unit, bigger number!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Smaller unit, bigger number."
+    }
+   ]
+  }
+ ]
+}

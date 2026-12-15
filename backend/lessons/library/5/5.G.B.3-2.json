@@ -1,0 +1,358 @@
+{
+ "id": "g5-gb3-2",
+ "tag": "SHAPES · ALWAYS OR SOMETIMES",
+ "title": "Check the rules, not the look",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.G.B.3-2",
+  "name": "Explain with examples (all rectangles have 4 right angles)",
+  "slip": "Uses only how shapes look"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Always a rectangle",
+  "problem": "Explain why a square is always a rectangle but a rectangle is not always a square. True or false: every rhombus is a parallelogram.",
+  "kid_answer": "",
+  "answer": "A square has 4 right angles like every rectangle, but a rectangle does not need 4 equal sides. True.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't go by how a shape looks. Check its rules: right angles, equal sides, parallel sides. A tilted square is still a square.",
+ "end": "Check the rules!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are shape families, one inside another.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "nested",
+         "at": "full",
+         "rings": [
+          "Parallelograms",
+          "Rectangles",
+          "Squares"
+         ],
+         "cards": [
+          "a square",
+          "a long rectangle"
+         ]
+        }
+       ]
+      },
+      "Always, or only sometimes? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is every rectangle a square?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every rectangle?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Do a rectangle's sides all have to be equal?",
+      "reply": {
+       "yes": [
+        "Lots of kids go by how the shapes look.",
+        "A rectangle needs 4 right angles. It doesn't need equal sides, so it isn't always a square."
+       ],
+       "no": "Right! Let's check the rules."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A rectangle's rule: 4 right angles. A square follows that rule, so it's always a rectangle.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "n",
+         "card": "a square",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A long rectangle has 4 right angles, but its sides aren't all equal. Rectangle, not square.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "n",
+         "card": "a long rectangle",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Every rectangle is inside the parallelograms too.",
+       "do": []
+      },
+      "Check the rules, not the look. A tilted square is still a square."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "q2",
+       "piece": "quadfamily",
+       "at": "full",
+       "shapes": [
+        "square",
+        "rectangle",
+        "rhombus",
+        "parallelogram"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! True or false: every rhombus is a parallelogram."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every rhombus",
+      "must": true,
+      "options": [
+       {
+        "id": "t",
+        "t": "true",
+        "hear": "true"
+       },
+       {
+        "id": "f",
+        "t": "false",
+        "hear": "false"
+       }
+      ],
+      "right": "t",
+      "hint": "Does a rhombus have 2 pairs of parallel sides?",
+      "not_yet": "Not quite yet. A rhombus always has 2 pairs of parallel sides, so it's always a parallelogram.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "q2",
+        "shape": "rhombus"
+       },
+       {
+        "op": "why",
+        "id": "q2"
+       }
+      ],
+      "after": "True! Every rhombus is a parallelogram."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't go by how a shape looks. Check its rules: right angles, equal sides, parallel sides. A tilted square is still a square!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "nested",
+       "at": "full",
+       "rings": [
+        "Parallelograms",
+        "Rectangles",
+        "Squares"
+       ],
+       "cards": [
+        "a long rectangle"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is every rectangle a square?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every rectangle a square?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Must a rectangle have 4 equal sides?",
+      "not_yet": "Not quite yet. A rectangle only needs 4 right angles. A long one isn't a square.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "n3",
+        "card": "a long rectangle",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Check the rules!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check the rules, not the look."
+    }
+   ]
+  }
+ ]
+}

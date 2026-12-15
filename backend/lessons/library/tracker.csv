@@ -669,16 +669,16 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 668,W.4.7-1,4,Reading/ELA,Writing,Short research projects,Conduct short research projects investigating different aspects of a topic,done,4/W.4.7-1.json,pass,pass,2026-12-15 09:48,r33: writing 3; checked frame by frame
 669,W.4.8-1,4,Reading/ELA,Writing,Notes and sources,"Take notes, categorize information, and list sources",done,4/W.4.8-1.json,pass,pass,2026-12-15 09:48,r33: writing 3; checked frame by frame
 670,W.4.9-1,4,Reading/ELA,Writing,Use evidence from texts,Draw evidence from literary or informational texts to support analysis,done,4/W.4.9-1.json,pass,pass,2026-12-15 09:48,r33: writing 3; checked frame by frame
-671,5.G.A.1-1,5,Math,Geometry,The coordinate plane,"Know axes, origin, and ordered pairs",todo,5/5.G.A.1-1.json,,,,
-672,5.G.A.1-2,5,Math,Geometry,The coordinate plane,Locate points from ordered pairs,todo,5/5.G.A.1-2.json,,,,
-673,5.G.A.2-1,5,Math,Geometry,Graph points to solve problems,Graph points in the first quadrant,todo,5/5.G.A.2-1.json,,,,
-674,5.G.A.2-2,5,Math,Geometry,Graph points to solve problems,Interpret coordinates in context,todo,5/5.G.A.2-2.json,,,,
-675,5.G.B.3-1,5,Math,Geometry,Attributes of categories,Know subcategories share all attributes of their category,todo,5/5.G.B.3-1.json,,,,
-676,5.G.B.3-2,5,Math,Geometry,Attributes of categories,Explain with examples (all rectangles have 4 right angles),todo,5/5.G.B.3-2.json,,,,
-677,5.G.B.4-1,5,Math,Geometry,Shape hierarchy,Classify figures in a hierarchy,todo,5/5.G.B.4-1.json,,,,
-678,5.G.B.4-2,5,Math,Geometry,Shape hierarchy,Draw a hierarchy diagram,todo,5/5.G.B.4-2.json,,,,
-679,5.MD.A.1-1,5,Math,Measurement & Data,Convert units,Convert within metric units,todo,5/5.MD.A.1-1.json,,,,
-680,5.MD.A.1-2,5,Math,Measurement & Data,Convert units,Convert within customary units,todo,5/5.MD.A.1-2.json,,,,
+671,5.G.A.1-1,5,Math,Geometry,The coordinate plane,"Know axes, origin, and ordered pairs",done,5/5.G.A.1-1.json,pass,pass,2026-12-15 09:55,"g25: coordinates, shape families, conversions; checked frame by frame"
+672,5.G.A.1-2,5,Math,Geometry,The coordinate plane,Locate points from ordered pairs,done,5/5.G.A.1-2.json,pass,pass,2026-12-15 09:55,"g25: coordinates, shape families, conversions; checked frame by frame"
+673,5.G.A.2-1,5,Math,Geometry,Graph points to solve problems,Graph points in the first quadrant,done,5/5.G.A.2-1.json,pass,pass,2026-12-15 09:57,"g25: coordinates, shape families, conversions; checked frame by frame"
+674,5.G.A.2-2,5,Math,Geometry,Graph points to solve problems,Interpret coordinates in context,done,5/5.G.A.2-2.json,pass,pass,2026-12-15 09:58,"g25: coordinates, shape families, conversions; checked frame by frame"
+675,5.G.B.3-1,5,Math,Geometry,Attributes of categories,Know subcategories share all attributes of their category,done,5/5.G.B.3-1.json,pass,pass,2026-12-15 09:59,"g25: coordinates, shape families, conversions; checked frame by frame"
+676,5.G.B.3-2,5,Math,Geometry,Attributes of categories,Explain with examples (all rectangles have 4 right angles),done,5/5.G.B.3-2.json,pass,pass,2026-12-15 10:00,"g25: coordinates, shape families, conversions; checked frame by frame"
+677,5.G.B.4-1,5,Math,Geometry,Shape hierarchy,Classify figures in a hierarchy,done,5/5.G.B.4-1.json,pass,pass,2026-12-15 10:07,"g25: coordinates, shape families, conversions; checked frame by frame"
+678,5.G.B.4-2,5,Math,Geometry,Shape hierarchy,Draw a hierarchy diagram,done,5/5.G.B.4-2.json,pass,pass,2026-12-15 10:08,"g25: coordinates, shape families, conversions; checked frame by frame"
+679,5.MD.A.1-1,5,Math,Measurement & Data,Convert units,Convert within metric units,done,5/5.MD.A.1-1.json,pass,pass,2026-12-15 10:09,"g25: coordinates, shape families, conversions; checked frame by frame"
+680,5.MD.A.1-2,5,Math,Measurement & Data,Convert units,Convert within customary units,done,5/5.MD.A.1-2.json,pass,pass,2026-12-15 10:05,"g25: coordinates, shape families, conversions; checked frame by frame"
 681,5.MD.A.1-3,5,Math,Measurement & Data,Convert units,Use conversions in multistep problems,todo,5/5.MD.A.1-3.json,,,,
 682,5.MD.B.2-1,5,Math,Measurement & Data,Line plots with fractions,Make a line plot of fraction measurements,todo,5/5.MD.B.2-1.json,,,,
 683,5.MD.B.2-2,5,Math,Measurement & Data,Line plots with fractions,Use operations to answer questions about the data,todo,5/5.MD.B.2-2.json,,,,

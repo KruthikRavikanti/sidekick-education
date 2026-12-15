@@ -1,0 +1,434 @@
+{
+ "id": "g5-ga1-1",
+ "tag": "COORDINATE GRID · ORDERED PAIRS",
+ "title": "Across, then up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.G.A.1-1",
+  "name": "Know axes, origin, and ordered pairs",
+  "slip": "Reverses x and y"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The point (3, 5)",
+  "problem": "In the point (3, 5), which number tells how far to go across? What are the coordinates of the origin?",
+  "kid_answer": "",
+  "answer": "3; (0, 0)",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Start at the origin, (0, 0). The first number tells how far across. The second tells how far up. Across, then up.",
+ "end": "Across first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a point on a grid.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 6,
+         "ymin": 0,
+         "ymax": 6,
+         "big": true
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 3,
+         "y": 5,
+         "name": "A",
+         "label": "(3, 5)"
+        }
+       ]
+      },
+      "Which number goes across? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In the point 3, 5, which number tells how far across?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Across",
+      "options": [
+       {
+        "id": "3",
+        "t": "3",
+        "hear": "3"
+       },
+       {
+        "id": "5",
+        "t": "5",
+        "hear": "5"
+       }
+      ],
+      "right": "3",
+      "hint": "Which number comes first?",
+      "reply": {
+       "5": [
+        "Lots of kids swap the two numbers.",
+        "The first number always goes across. The second goes up."
+       ],
+       "3": "Yes! Let's walk there."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Start at the origin, where the axes meet. Its pair is zero, zero.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "x": 0,
+         "y": 0,
+         "name": "O",
+         "label": "(0, 0)",
+         "color": "lime",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The first number goes across, along the x-axis. 3 across.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          3,
+          0
+         ],
+         "label": "3 across",
+         "color": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The second number goes up, along the y-axis. 5 up.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          3,
+          0
+         ],
+         "to": [
+          3,
+          5
+         ],
+         "label": "5 up",
+         "color": "orange",
+         "when": 0.4
+        }
+       ]
+      },
+      "Across, then up. That's the point 3, 5."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 6,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the point 4, 2."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap (4, 2)",
+      "on": "g2",
+      "value": [
+       [
+        4,
+        2
+       ]
+      ],
+      "hint": "Go across 4 first, then up 2.",
+      "not_yet": "Not quite yet. Start at the origin. Go 4 across, then 2 up.",
+      "then": [
+       {
+        "op": "point",
+        "id": "g2",
+        "x": 4,
+        "y": 2,
+        "label": "(4, 2)"
+       },
+       {
+        "op": "vector",
+        "id": "g2",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         4,
+         0
+        ],
+        "label": "4 across",
+        "color": "sun"
+       },
+       {
+        "op": "vector",
+        "id": "g2",
+        "from": [
+         4,
+         0
+        ],
+        "to": [
+         4,
+         2
+        ],
+        "label": "2 up",
+        "color": "orange"
+       }
+      ],
+      "after": "4 across, 2 up. That's (4, 2)!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start at the origin, (0, 0). The first number tells how far across. The second tells how far up. Across, then up!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 6,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": 3,
+       "y": 5,
+       "name": "A",
+       "label": "(3, 5)"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "In (3, 5), which number tells how far across?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Across",
+      "must": true,
+      "options": [
+       {
+        "id": "3",
+        "t": "3",
+        "hear": "3"
+       },
+       {
+        "id": "5",
+        "t": "5",
+        "hear": "5"
+       }
+      ],
+      "right": "3",
+      "hint": "The first number goes across.",
+      "not_yet": "Not quite yet. In (3, 5), the first number, 3, goes across. The 5 goes up.",
+      "then": [
+       {
+        "op": "vector",
+        "id": "g3",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         3,
+         0
+        ],
+        "label": "3 across",
+        "color": "sun"
+       },
+       {
+        "op": "vector",
+        "id": "g3",
+        "from": [
+         3,
+         0
+        ],
+        "to": [
+         3,
+         5
+        ],
+        "label": "5 up",
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Across first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Across, then up."
+    }
+   ]
+  }
+ ]
+}

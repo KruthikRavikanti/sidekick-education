@@ -1,0 +1,457 @@
+{
+ "id": "g5-ga2-1",
+ "tag": "COORDINATE GRID · PLOT IT",
+ "title": "Order matters",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.G.A.2-1",
+  "name": "Graph points in the first quadrant",
+  "slip": "Plots (3,5) at (5,3)"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "(3, 5) and (5, 3)",
+  "problem": "Plot (3, 5) and (5, 3). Are they the same point? Plot (0, 4). Which axis is it on?",
+  "kid_answer": "",
+  "answer": "No; the y-axis",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Swap the numbers and you get a different point. Across is always first. A zero across means you never leave the y-axis.",
+ "end": "Order matters!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an empty grid.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 6,
+         "ymin": 0,
+         "ymax": 6,
+         "big": true
+        }
+       ]
+      },
+      "Are these the same point? Let's plot them together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are 3, 5 and 5, 3 the same point?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same point?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does order matter?",
+      "reply": {
+       "yes": [
+        "Lots of kids think the order doesn't matter.",
+        "Across comes first, so swapping the numbers moves the point."
+       ],
+       "no": "Right! Let's see where they land."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "3, 5: across 3, up 5.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          3,
+          0
+         ],
+         "color": "sun",
+         "name": "a1",
+         "when": 0.2
+        },
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          3,
+          0
+         ],
+         "to": [
+          3,
+          5
+         ],
+         "color": "sun",
+         "name": "a2",
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 3,
+         "y": 5,
+         "name": "A",
+         "label": "(3, 5)",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "5, 3: across 5, up 3.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          5,
+          0
+         ],
+         "color": "orange",
+         "name": "b1",
+         "when": 0.2
+        },
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          5,
+          0
+         ],
+         "to": [
+          5,
+          3
+         ],
+         "color": "orange",
+         "name": "b2",
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 5,
+         "y": 3,
+         "name": "B",
+         "label": "(5, 3)",
+         "color": "orange",
+         "when": 0.6
+        }
+       ]
+      },
+      "Two different spots. Order matters.",
+      {
+       "t": "Now 0, 4. Zero across, so stay on the y-axis and go up 4.",
+       "do": [
+        {
+         "op": "remove",
+         "id": "g",
+         "name": "a1",
+         "when": 0.1
+        },
+        {
+         "op": "remove",
+         "id": "g",
+         "name": "a2",
+         "when": 0.1
+        },
+        {
+         "op": "remove",
+         "id": "g",
+         "name": "b1",
+         "when": 0.1
+        },
+        {
+         "op": "remove",
+         "id": "g",
+         "name": "b2",
+         "when": 0.1
+        },
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          0,
+          4
+         ],
+         "color": "lime",
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 0,
+         "y": 4,
+         "name": "C",
+         "label": "(0, 4)",
+         "color": "lime",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 6,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the point 5, 3."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap (5, 3)",
+      "on": "g2",
+      "value": [
+       [
+        5,
+        3
+       ]
+      ],
+      "hint": "Across 5 first, then up 3.",
+      "not_yet": "Not quite yet. That's backwards. Go 5 across first, then 3 up.",
+      "then": [
+       {
+        "op": "point",
+        "id": "g2",
+        "x": 5,
+        "y": 3,
+        "label": "(5, 3)"
+       }
+      ],
+      "after": "(5, 3)! Across 5, up 3."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Swap the numbers and you get a different point. Across is always first. A zero across means you never leave the y-axis!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 6,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which axis is (0, 4) on?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(0, 4) is on",
+      "must": true,
+      "options": [
+       {
+        "id": "y",
+        "t": "the y-axis",
+        "hear": "the y-axis"
+       },
+       {
+        "id": "x",
+        "t": "the x-axis",
+        "hear": "the x-axis"
+       }
+      ],
+      "right": "y",
+      "hint": "It goes 0 across.",
+      "not_yet": "Not quite yet. Zero across means it never leaves the y-axis. It goes straight up 4.",
+      "then": [
+       {
+        "op": "point",
+        "id": "g3",
+        "x": 0,
+        "y": 4,
+        "label": "(0, 4)",
+        "color": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Order matters!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Order matters. Across first."
+    }
+   ]
+  }
+ ]
+}

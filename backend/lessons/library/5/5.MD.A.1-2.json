@@ -1,0 +1,418 @@
+{
+ "id": "g5-mda1-2",
+ "tag": "MEASUREMENT · FEET, POUNDS",
+ "title": "Not tens: twelves and sixteens",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.MD.A.1-2",
+  "name": "Convert within customary units",
+  "slip": "Uses 10 instead of 12 or 16"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "5 feet",
+  "problem": "5 feet = ? inches. 3 pounds = ? ounces.",
+  "kid_answer": "",
+  "answer": "60; 48",
+  "open": true
+ },
+ "facts": [
+  "1 × 12 = 12",
+  "5 × 12 = 60",
+  "1 × 16 = 16",
+  "3 × 16 = 48",
+  "5 × 10 = 50",
+  "3 × 10 = 30"
+ ],
+ "trick": "Customary units don't go by tens. Learn the key: 1 foot is 12 inches, 1 pound is 16 ounces. Then multiply by that number.",
+ "end": "12 inches, 16 ounces!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a double number line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "doubleline",
+         "at": "full",
+         "top": {
+          "label": "feet",
+          "values": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5
+          ]
+         },
+         "bottom": {
+          "label": "inches",
+          "values": [
+           0,
+           12,
+           "?",
+           "?",
+           "?",
+           "?"
+          ]
+         }
+        }
+       ]
+      },
+      "How many inches is 5 feet? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many inches make 1 foot?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1 foot",
+      "options": [
+       {
+        "id": "12",
+        "t": "12 inches",
+        "hear": "12 inches"
+       },
+       {
+        "id": "10",
+        "t": "10 inches",
+        "hear": "10 inches"
+       }
+      ],
+      "right": "12",
+      "hint": "Think of a 12-inch ruler.",
+      "reply": {
+       "10": [
+        "Lots of kids use 10, like the metric units.",
+        "Feet and inches aren't metric. 1 foot is 12 inches, like a ruler."
+       ],
+       "12": "Yes! 12. Let's count up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "1 foot is 12 inches.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Each foot adds 12 more: 24, 36, 48.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "b2",
+         "value": 24,
+         "when": 0.2
+        },
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "b3",
+         "value": 36,
+         "when": 0.4
+        },
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "b4",
+         "value": 48,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "5 feet is 5 times 12, which is 60 inches.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "b5",
+         "value": 60,
+         "when": 0.3
+        },
+        {
+         "op": "hop",
+         "id": "d",
+         "from": 1,
+         "to": 5,
+         "label": "× 5",
+         "when": 0.5
+        }
+       ]
+      },
+      "Using 10 would give 50. That's too few inches."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "pounds",
+        "values": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       "bottom": {
+        "label": "ounces",
+        "values": [
+         0,
+         16,
+         32,
+         "?"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 1 pound is 16 ounces. How many ounces is 3 pounds?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3 lb = ? oz",
+      "right": 48,
+      "proof": "3 × 16 = 48",
+      "tiles": [
+       48,
+       30,
+       19
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "fill",
+        "id": "d2",
+        "slot": "b3",
+        "value": 48
+       }
+      ],
+      "hint": "Each pound is 16 ounces.",
+      "not_yet": "Not quite yet. 1 pound is 16 ounces, not 10. 3 × 16 = 48.",
+      "after": "48 ounces!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Customary units don't go by tens. Learn the key: 1 foot is 12 inches, 1 pound is 16 ounces. Then multiply by that number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "feet",
+        "values": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5
+        ]
+       },
+       "bottom": {
+        "label": "inches",
+        "values": [
+         0,
+         12,
+         24,
+         36,
+         48,
+         "?"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "5 feet is how many inches?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "5 ft = ? in",
+      "right": 60,
+      "proof": "5 × 12 = 60",
+      "tiles": [
+       60,
+       50,
+       17
+      ],
+      "slip": 50,
+      "then": [
+       {
+        "op": "fill",
+        "id": "d3",
+        "slot": "b5",
+        "value": 60
+       }
+      ],
+      "hint": "Each foot is 12 inches.",
+      "not_yet": "Not quite yet. 1 foot is 12 inches, not 10. 5 × 12 = 60.",
+      "after": [
+       {
+        "t": "12 inches, 16 ounces!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Feet are twelves, pounds are sixteens."
+    }
+   ]
+  }
+ ]
+}

@@ -208,3 +208,14 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
 { const r = run('write', { lines: ['Sharks have skeletons'] }, [{ op: 'line', text: 'Cartilage is the bendy stuff in your ears.' }]);
   ok('write grows past 960 for a long line', P.write.width(r.s) > 960);
   ok('write stays within 1500', P.write.width(run('write', { lines: ['x'.repeat(80)] }).s) === 1500); }
+
+// coordgrid big print: axis numbers and labels at full size
+{ const small = run('coordgrid', { xmax: 6, ymax: 6 }, [{ op: 'point', x: 3, y: 5, label: '(3, 5)' }]), big = run('coordgrid', { xmax: 6, ymax: 6, big: true }, [{ op: 'point', x: 3, y: 5, label: '(3, 5)' }]);
+  ok('coordgrid small numbers are xs', small.html.includes('kt xs'));
+  ok('coordgrid big drops the xs numbers', !/class="kt xs"[^>]*>3</.test(big.html) && big.html.includes('(3, 5)'));
+  ok('coordgrid big keeps the width', P.coordgrid.width(big.s) === P.coordgrid.width(small.s)); }
+
+// coordgrid: a point label near the right edge goes on the left of the point
+{ const r = run('coordgrid', { xmax: 6, ymax: 6, big: true }, [{ op: 'point', x: 6, y: 3, label: '(6, 3)' }, { op: 'point', x: 1, y: 3, label: '(1, 3)' }]);
+  ok('coordgrid edge label anchors right', /class="kt r"[^>]*>\(6, 3\)/.test(r.html));
+  ok('coordgrid inner label anchors left', /class="kt l"[^>]*>\(1, 3\)/.test(r.html)); }

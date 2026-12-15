@@ -1,0 +1,458 @@
+{
+ "id": "g5-ga2-2",
+ "tag": "COORDINATE GRID · WHAT IT MEANS",
+ "title": "Read the labels",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.G.A.2-2",
+  "name": "Interpret coordinates in context",
+  "slip": "Cannot say what the point means"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Plant growth",
+  "problem": "A graph shows weeks on x and height in cm on y. What does the point (2, 6) mean?",
+  "kid_answer": "",
+  "answer": "After 2 weeks, the plant was 6 cm tall.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read the axis labels first. The first number is what the x-axis measures, the second is what the y-axis measures. Then say it in words.",
+ "end": "After 2 weeks, 6 cm tall!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph of a growing plant.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 6,
+         "ymin": 0,
+         "ymax": 9,
+         "xlabel": "weeks",
+         "ylabel": "height (cm)",
+         "big": true
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 1,
+         "y": 3
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 2,
+         "y": 6,
+         "name": "P",
+         "label": "(2, 6)"
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 3,
+         "y": 8
+        }
+       ]
+      },
+      "What does this point mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does the point 2, 6 mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(2, 6) means",
+      "options": [
+       {
+        "id": "r",
+        "t": "after 2 weeks, 6 cm tall",
+        "hear": "after 2 weeks, 6 cm tall"
+       },
+       {
+        "id": "x",
+        "t": "after 6 weeks, 2 cm tall",
+        "hear": "after 6 weeks, 2 cm tall"
+       }
+      ],
+      "right": "r",
+      "hint": "Which label goes with the first number?",
+      "reply": {
+       "x": [
+        "Lots of kids mix up which number goes with which label.",
+        "The first number goes with the x-axis: weeks. The second goes with the y-axis: height."
+       ],
+       "r": "Yes! Let's read the labels."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Read the labels first.",
+      {
+       "t": "The x-axis is weeks. The first number, 2, means 2 weeks.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          2,
+          0
+         ],
+         "label": "2 weeks",
+         "color": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The y-axis is height in cm. The second number, 6, means 6 cm.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          2,
+          0
+         ],
+         "to": [
+          2,
+          6
+         ],
+         "label": "6 cm",
+         "color": "orange",
+         "when": 0.4
+        }
+       ]
+      },
+      "So after 2 weeks, the plant was 6 cm tall."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 10,
+       "xlabel": "hours",
+       "ylabel": "miles",
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "g2",
+       "x": 3,
+       "y": 9,
+       "name": "Q",
+       "label": "(3, 9)"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Hours across, miles up. What does 3, 9 mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(3, 9) means",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "9 miles after 3 hours",
+        "hear": "9 miles after 3 hours"
+       },
+       {
+        "id": "x",
+        "t": "3 miles after 9 hours",
+        "hear": "3 miles after 9 hours"
+       }
+      ],
+      "right": "r",
+      "hint": "The first number is hours.",
+      "not_yet": "Not quite yet. The first number goes with hours: 3 hours. The second goes with miles: 9 miles.",
+      "then": [
+       {
+        "op": "vector",
+        "id": "g2",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         3,
+         0
+        ],
+        "label": "3 hours",
+        "color": "sun"
+       },
+       {
+        "op": "vector",
+        "id": "g2",
+        "from": [
+         3,
+         0
+        ],
+        "to": [
+         3,
+         9
+        ],
+        "label": "9 miles",
+        "color": "orange"
+       }
+      ],
+      "after": "9 miles after 3 hours!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read the axis labels first. The first number is what the x-axis measures, the second is what the y-axis measures. Then say it in words!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 9,
+       "xlabel": "weeks",
+       "ylabel": "height (cm)",
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": 1,
+       "y": 3
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": 2,
+       "y": 6,
+       "name": "P",
+       "label": "(2, 6)"
+      },
+      {
+       "op": "point",
+       "id": "g3",
+       "x": 3,
+       "y": 8
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does (2, 6) mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(2, 6) means",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "after 2 weeks, 6 cm tall",
+        "hear": "after 2 weeks, 6 cm tall"
+       },
+       {
+        "id": "x",
+        "t": "after 6 weeks, 2 cm tall",
+        "hear": "after 6 weeks, 2 cm tall"
+       }
+      ],
+      "right": "r",
+      "hint": "The first number goes with weeks.",
+      "not_yet": "Not quite yet. The x-axis is weeks, so 2 is weeks. The y-axis is height, so 6 is cm.",
+      "then": [
+       {
+        "op": "vector",
+        "id": "g3",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         2,
+         0
+        ],
+        "label": "2 weeks",
+        "color": "sun"
+       },
+       {
+        "op": "vector",
+        "id": "g3",
+        "from": [
+         2,
+         0
+        ],
+        "to": [
+         2,
+         6
+        ],
+        "label": "6 cm",
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "After 2 weeks, 6 cm tall!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read the labels, then say it in words."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,356 @@
+{
+ "id": "g5-gb4-1",
+ "tag": "SHAPES · EVERY NAME THAT FITS",
+ "title": "More than one name",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.G.B.4-1",
+  "name": "Classify figures in a hierarchy",
+  "slip": "Puts each shape in only one category"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "All the names",
+  "problem": "Name every category a square belongs to. Which categories fit a rectangle that is not a square?",
+  "kid_answer": "",
+  "answer": "Square: quadrilateral, parallelogram, rectangle, rhombus. Rectangle: quadrilateral, parallelogram, rectangle.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A shape can have many names. Check each family's rule. Every name whose rule it follows fits.",
+ "end": "Many names fit!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the four-sided shape family.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "q",
+         "piece": "quadfamily",
+         "at": "full",
+         "shapes": [
+          "square",
+          "rectangle",
+          "rhombus",
+          "parallelogram"
+         ]
+        }
+       ]
+      },
+      "How many names fit a square? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a square get just one name, or several?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A square gets",
+      "options": [
+       {
+        "id": "many",
+        "t": "several names",
+        "hear": "several names"
+       },
+       {
+        "id": "one",
+        "t": "just one name",
+        "hear": "just one name"
+       }
+      ],
+      "right": "many",
+      "hint": "Is a square a rectangle too?",
+      "reply": {
+       "one": [
+        "Lots of kids give each shape only one name.",
+        "A square follows the rules of several families, so it gets several names."
+       ],
+       "many": "Yes! Let's find them all."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pick the square. Every name that lights up fits it.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "q",
+         "shape": "square",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Square, rectangle, rhombus and parallelogram.",
+       "do": [
+        {
+         "op": "why",
+         "id": "q",
+         "when": 0.4
+        }
+       ]
+      },
+      "And every one of them is a quadrilateral, because it has 4 sides.",
+      {
+       "t": "A rectangle that isn't a square gets fewer names.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "q",
+         "shape": "rectangle",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q"
+      },
+      {
+       "op": "put",
+       "id": "q2",
+       "piece": "quadfamily",
+       "at": "full",
+       "shapes": [
+        "square",
+        "rectangle",
+        "rhombus",
+        "parallelogram"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which names fit a rectangle that isn't a square?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Its names",
+      "must": true,
+      "options": [
+       {
+        "id": "two",
+        "t": "rectangle, parallelogram",
+        "hear": "rectangle, parallelogram"
+       },
+       {
+        "id": "one",
+        "t": "rectangle only",
+        "hear": "rectangle only"
+       }
+      ],
+      "right": "two",
+      "hint": "Does a rectangle have 2 pairs of parallel sides?",
+      "not_yet": "Not quite yet. A rectangle has 2 pairs of parallel sides, so it's a parallelogram too.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "q2",
+        "shape": "rectangle"
+       }
+      ],
+      "after": "Rectangle and parallelogram! And it's a quadrilateral too."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A shape can have many names. Check each family's rule. Every name whose rule it follows fits!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q2"
+      },
+      {
+       "op": "put",
+       "id": "q3",
+       "piece": "quadfamily",
+       "at": "full",
+       "shapes": [
+        "square",
+        "rectangle",
+        "rhombus",
+        "parallelogram"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which names also fit a square?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A square is also",
+      "must": true,
+      "options": [
+       {
+        "id": "both",
+        "t": "a rectangle and a rhombus",
+        "hear": "a rectangle and a rhombus"
+       },
+       {
+        "id": "none",
+        "t": "neither one",
+        "hear": "neither one"
+       }
+      ],
+      "right": "both",
+      "hint": "Check each family's rule.",
+      "not_yet": "Not quite yet. A square has 4 right angles, so it's a rectangle. It has 4 equal sides, so it's a rhombus.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "q3",
+        "shape": "square"
+       },
+       {
+        "op": "why",
+        "id": "q3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Many names fit!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Every name whose rule it follows."
+    }
+   ]
+  }
+ ]
+}

@@ -330,3 +330,13 @@
 - `register` with `tips: false` made the sort turn card fail the fit check, so the tips stay on for register. They describe the kinds, not the answers.
 - Speech must match the board: say "spell check marks a word", not "red squiggle", when the board circles the word.
 - Grade 4: 70 math + 67 reading and writing lessons, every frame checked.
+
+## Grade 5 math 1: coordinates, shape families, conversions (5.G.A.1-1 to 5.MD.A.1-2)
+
+- Grade 5 lessons go in `library/5/` (made by hand; `write` doesn't create folders).
+- Kit: `coordgrid` takes `big: true` (axis numbers and labels at 20 px instead of 12 to 15). A point label that would run past the right edge now sits left of the point. Tests added. Small grids (6 by 6) draw bigger cells. A grid that is much taller than wide (4 by 9) squeezes labels; use at least 6 across.
+- An arrow along an axis is faint (it lies on the axis line), but its label reads.
+- `quadfamily` picks one shape at a time, so a tap turn with several right answers can't work on it. Use a choose turn. A square lights square, rectangle, rhombus and parallelogram only (exclusive trapezoid and kite), so trapezoids are left out of these lessons.
+- `nested` with four rings and cards is too small to read. Show a hierarchy as lines on a write board, and keep `nested` for two or three rings.
+- An `order` turn with four long words ("quadrilateral", "parallelogram") overflows the card; three items fit.
+- `unitsteps` is one staircase per base (m, g, L). To switch from meters to grams, put a new piece.

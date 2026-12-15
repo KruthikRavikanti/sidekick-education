@@ -1,0 +1,357 @@
+{
+ "id": "g5-gb3-1",
+ "tag": "SHAPES · FAMILIES",
+ "title": "A square is a rectangle too",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.G.B.3-1",
+  "name": "Know subcategories share all attributes of their category",
+  "slip": "Thinks a square is not a rectangle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Squares and rectangles",
+  "problem": "All rectangles have 4 right angles. Squares are rectangles. Do all squares have 4 right angles? Is every square a rhombus?",
+  "kid_answer": "",
+  "answer": "Yes; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "If a shape belongs to a family, it has everything that family has. Every rectangle has 4 right angles, so every square does too.",
+ "end": "Squares get it all!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the four-sided shape family.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "q",
+         "piece": "quadfamily",
+         "at": "full",
+         "shapes": [
+          "square",
+          "rectangle",
+          "rhombus",
+          "parallelogram"
+         ]
+        }
+       ]
+      },
+      "Is a square a rectangle? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "All rectangles have 4 right angles. Squares are rectangles. Do all squares have 4 right angles?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "All squares?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Squares are in the rectangle family.",
+      "reply": {
+       "no": [
+        "Lots of kids think a square isn't a rectangle.",
+        "A square is a special rectangle. Whatever every rectangle has, a square has too."
+       ],
+       "yes": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "What makes a rectangle? 4 right angles.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "q",
+         "shape": "rectangle",
+         "when": 0.3
+        },
+        {
+         "op": "why",
+         "id": "q",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "A square has 4 right angles too, plus 4 equal sides.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "q",
+         "shape": "square",
+         "when": 0.3
+        },
+        {
+         "op": "why",
+         "id": "q",
+         "when": 0.6
+        }
+       ]
+      },
+      "So a square is a rectangle. It's also a rhombus and a parallelogram.",
+      "Every name that lights up fits the square."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q"
+      },
+      {
+       "op": "put",
+       "id": "q2",
+       "piece": "quadfamily",
+       "at": "full",
+       "shapes": [
+        "square",
+        "rectangle",
+        "rhombus",
+        "parallelogram"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Parallelograms have 2 pairs of parallel sides. Does every rectangle have them?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every rectangle?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Is a rectangle in the parallelogram family?",
+      "not_yet": "Not quite yet. A rectangle is a special parallelogram, so it has 2 pairs of parallel sides.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "q2",
+        "shape": "rectangle"
+       }
+      ],
+      "after": "Yes! Rectangles are parallelograms too."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "If a shape belongs to a family, it has everything that family has. Every rectangle has 4 right angles, so every square does too!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q2"
+      },
+      {
+       "op": "put",
+       "id": "q3",
+       "piece": "quadfamily",
+       "at": "full",
+       "shapes": [
+        "square",
+        "rectangle",
+        "rhombus",
+        "parallelogram"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is every square a rhombus?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every square a rhombus?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "A rhombus has 4 equal sides.",
+      "not_yet": "Not quite yet. A rhombus needs 4 equal sides, and every square has them. So every square is a rhombus.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "q3",
+        "shape": "square"
+       },
+       {
+        "op": "why",
+        "id": "q3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Squares get it all!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A shape gets everything its family has."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,360 @@
+{
+ "id": "g5-gb4-2",
+ "tag": "SHAPES · BIG FAMILY TO SMALL",
+ "title": "General to specific",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.G.B.4-2",
+  "name": "Draw a hierarchy diagram",
+  "slip": "Reverses parent and child categories"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Shape family tree",
+  "problem": "Put in order from most general to most specific: square, quadrilateral, rectangle, parallelogram. Which is more general: rhombus or parallelogram?",
+  "kid_answer": "",
+  "answer": "Quadrilateral, parallelogram, rectangle, square. Parallelogram.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The most general family is the biggest box, with the fewest rules. Each box inside adds a rule. Squares have the most rules, so they're in the smallest box.",
+ "end": "Big box, fewest rules!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are shape families, one inside another.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "nested",
+         "at": "full",
+         "rings": [
+          "Quadrilaterals",
+          "Parallelograms",
+          "Rectangles",
+          "Squares"
+         ],
+         "cards": []
+        }
+       ]
+      },
+      "Which family is biggest? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is more general: rhombus, or parallelogram?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More general",
+      "options": [
+       {
+        "id": "par",
+        "t": "parallelogram",
+        "hear": "parallelogram"
+       },
+       {
+        "id": "rh",
+        "t": "rhombus",
+        "hear": "rhombus"
+       }
+      ],
+      "right": "par",
+      "hint": "Which one has fewer rules?",
+      "reply": {
+       "rh": [
+        "Lots of kids flip the big family and the small one.",
+        "Every rhombus is a parallelogram, but not every parallelogram is a rhombus. Parallelogram is more general."
+       ],
+       "par": "Yes! Let's build the family boxes."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "w1",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Quadrilateral: 4 sides"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Biggest family: quadrilaterals. The only rule: 4 sides.",
+       "do": []
+      },
+      {
+       "t": "Parallelograms add a rule: 2 pairs of parallel sides.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "Parallelogram: + parallel",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Rectangles add another: 4 right angles.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "Rectangle: + right angles",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Squares add one more: 4 equal sides. Most rules, smallest family.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "Square: + equal sides",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "nested",
+       "at": "full",
+       "rings": [
+        "Quadrilaterals",
+        "Parallelograms",
+        "Rectangles",
+        "Squares"
+       ],
+       "cards": []
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is more general: rectangle, or square?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More general",
+      "must": true,
+      "options": [
+       {
+        "id": "rect",
+        "t": "rectangle",
+        "hear": "rectangle"
+       },
+       {
+        "id": "sq",
+        "t": "square",
+        "hear": "square"
+       }
+      ],
+      "right": "rect",
+      "hint": "Which box is bigger?",
+      "not_yet": "Not quite yet. Every square is a rectangle, but not every rectangle is a square. Rectangle is more general.",
+      "then": [],
+      "after": "Rectangle! Its box is bigger."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The most general family is the biggest box, with the fewest rules. Each box inside adds a rule. Squares have the most rules, so they're in the smallest box!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "nested",
+       "at": "full",
+       "rings": [
+        "Quadrilaterals",
+        "Parallelograms",
+        "Rectangles",
+        "Squares"
+       ],
+       "cards": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Put square, quadrilateral and rectangle in order, from the biggest family to the smallest."
+     ]
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Biggest first",
+      "items": [
+       "square",
+       "quadrilateral",
+       "rectangle"
+      ],
+      "right": [
+       1,
+       2,
+       0
+      ],
+      "hint": "Start with the biggest box.",
+      "not_yet": "Not quite yet. Start with the biggest box: quadrilateral, then rectangle, then square.",
+      "after": [
+       {
+        "t": "Big box, fewest rules!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Big box first, then smaller boxes."
+    }
+   ]
+  }
+ ]
+}
