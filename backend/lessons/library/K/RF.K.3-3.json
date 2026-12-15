@@ -1,0 +1,78 @@
+{
+  "id": "rf-k-3-3",
+  "tag": "READING · HEART WORDS",
+  "title": "Words you know by heart",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RF.K.3-3", "name": "Read common high-frequency words by sight (the, of, to, you)", "slip": "Tries to sound out words that don't follow the rules"},
+  "source": {"label": "A problem like yours", "title": "Find it", "problem": "Find every the: The cat and the dog.", "kid_answer": "", "answer": "The, the", "open": true},
+  "facts": [],
+  "trick": "Some words are heart words. You know them on sight.",
+  "end": "The and the! You knew it by heart.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "The cat and the dog.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pg", "piece": "storypage", "at": "full", "lines": ["The cat and the dog."], "icon": "cat"}]},
+        "Let's find every the together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Can you sound out the word the? T, h, e?"},
+      {"turn": {"type": "choose", "ask": "Sound out the?",
+        "options": [{"id": "sound", "t": "sound it out", "hear": "sound it out"}, {"id": "heart", "t": "just know it", "hear": "just know it"}],
+        "right": "heart",
+        "hint": "Try it. Does t, h, e sound like the?",
+        "reply": {
+          "sound": ["Sounding out works for lots of words, so lots of kids try it here.", "But the doesn't follow the rules. Listen."],
+          "heart": "Yes! Let's see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "pg"}, {"op": "put", "id": "t", "piece": "tiles", "at": "full", "tiles": ["t", "h", "e"], "kind": "letter"}]},
+      {"say": [
+        "If we sound it out, t, h, e, it doesn't sound like the.",
+        "Some words don't follow the rules. We call them heart words.",
+        "We learn them by heart, so we know them as soon as we see them.",
+        "The, you, of, to, said. These are heart words."
+      ]},
+      {"do": [{"op": "putaway", "id": "t"}, {"op": "put", "id": "fc", "piece": "flashcard", "at": "full", "front": "the", "back": "icon:heart"}]},
+      {"say": [{"t": "Look at it. The. Now you know it by heart.", "do": [{"op": "flip", "id": "fc", "when": 0.6}]}]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "fc"}, {"op": "put", "id": "pg2", "piece": "storypage", "at": "full", "lines": ["Can you see me?"], "icon": "person"}]},
+      {"say": "Your turn! Can you see me? Tap the heart word you."},
+      {"turn": {"type": "tap", "ask": "Tap the word you", "on": "pg2", "right": [1],
+        "hint": "Y, o, u. It's the second word.",
+        "not_yet": "Not quite yet. Look for y, o, u.",
+        "then": [{"op": "clear", "id": "pg2"}],
+        "after": "You! You knew it on sight."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Some words are heart words. You know them on sight!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pg2"}, {"op": "put", "id": "pg3", "piece": "storypage", "at": "full", "lines": ["The cat and the dog."], "icon": "cat"}]},
+      {"say": ["Now back to the problem.", "Tap every the."]},
+      {"turn": {"type": "tap", "ask": "Tap every the", "on": "pg3", "right": [0, 3],
+        "hint": "One has a capital T. One has a small t.",
+        "not_yet": "Not quite yet. There are two. Find both.",
+        "after": [{"t": "The and the! You knew it by heart.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "The more you see heart words, the faster you'll read."}
+    ]}
+  ]
+}

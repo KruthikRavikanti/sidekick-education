@@ -1,0 +1,80 @@
+{
+  "id": "rf-k-3-4",
+  "tag": "READING · LOOK AT EVERY LETTER",
+  "title": "Sat, sit, set",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RF.K.3-4", "name": "Tell similar words apart by the letters that differ (cat vs cut)", "slip": "Guesses from the first letter"},
+  "source": {"label": "A problem like yours", "title": "Which word?", "problem": "Which word is sit: sat, sit, or set?", "kid_answer": "", "answer": "sit", "open": true},
+  "facts": [],
+  "trick": "Look at every letter, not just the first one.",
+  "end": "Sit! S, i, t.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are three words. Which one is sit?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "wl", "piece": "wordladder", "at": "full", "words": ["sat", "sit", "set"]}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "They all start with s. How can you tell which one says sit?"},
+      {"turn": {"type": "choose", "ask": "How can you tell?",
+        "options": [{"id": "first", "t": "the first letter", "hear": "look at the first letter"}, {"id": "middle", "t": "the middle letter", "hear": "look at the middle letter"}],
+        "right": "middle",
+        "hint": "The first letters are all the same.",
+        "reply": {
+          "first": ["Lots of kids look at the first letter and guess.", "But here they all start with s. We need to look further."],
+          "middle": "Yes! Let's look."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "All three start with s and end with t.",
+        {"t": "The middle letter is what's different.", "do": [{"op": "changed", "id": "wl", "show": true, "when": 0.4}]},
+        "Sat has a. Sit has i. Set has e.",
+        "So we look at every letter, not just the first."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wl"}, {"op": "put", "id": "wl2", "piece": "wordladder", "at": "full", "words": ["cat", "cut", "cot"]}]},
+      {"say": "Your turn! Which word is cut?"},
+      {"turn": {"type": "choose", "ask": "Which is cut?", "must": true,
+        "options": [{"id": "cat", "t": "cat", "hear": "the first word"}, {"id": "cut", "t": "cut", "hear": "the second word"}, {"id": "cot", "t": "cot", "hear": "the third word"}],
+        "right": "cut",
+        "hint": "Cut has the uh sound in the middle. That's u.",
+        "not_yet": "Not quite yet. Look at the middle letter. Which one has u?",
+        "then": [{"op": "changed", "id": "wl2", "show": true}],
+        "after": "Cut! C, u, t."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Look at every letter, not just the first one!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wl2"}, {"op": "put", "id": "wl3", "piece": "wordladder", "at": "full", "words": ["sat", "sit", "set"]}]},
+      {"say": ["Now back to the problem.", "Which word is sit?"]},
+      {"turn": {"type": "choose", "ask": "Which is sit?", "must": true,
+        "options": [{"id": "sat", "t": "sat", "hear": "the first word"}, {"id": "sit", "t": "sit", "hear": "the second word"}, {"id": "set", "t": "set", "hear": "the third word"}],
+        "right": "sit",
+        "hint": "Sit has the ih sound in the middle. That's i.",
+        "not_yet": "Not quite yet. Look for i in the middle.",
+        "then": [{"op": "changed", "id": "wl3", "show": true}],
+        "after": [{"t": "Sit! S, i, t.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Every letter counts."}
+    ]}
+  ]
+}

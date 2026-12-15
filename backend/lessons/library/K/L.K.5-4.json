@@ -15,7 +15,7 @@
       {"say": "Here is a problem like the ones on your page."},
       {"wait": 400},
       {"say": [
-        {"t": "Jog and sprint. Both are ways to run.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "left", "lines": ["jog"]}, {"op": "put", "id": "w2", "piece": "write", "at": "right", "lines": ["sprint"]}]},
+        {"t": "Jog and sprint. Both are ways to run.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "wt", "piece": "tiles", "at": "full", "tiles": ["jog", "sprint"], "kind": "word"}]},
         "Which is faster? Let's work it out together."
       ]},
       {"wait": 400}
@@ -34,7 +34,7 @@
       {"wait": 400}
     ]},
     {"name": "Watch", "kid": false, "steps": [
-      {"do": [{"op": "putaway", "id": "w"}, {"op": "putaway", "id": "w2"}, {"op": "put", "id": "sh", "piece": "shades", "at": "full", "words": ["walk", "jog", "run", "sprint"], "ends": ["slow", "fast"]}]},
+      {"do": [{"op": "putaway", "id": "wt"}, {"op": "put", "id": "sh", "piece": "shades", "at": "full", "words": ["walk", "jog", "run", "sprint"], "ends": ["slow", "fast"]}]},
       {"say": [
         "Here are ways to move, from slow to fast.",
         {"t": "Walk is slow. Jog is a gentle run.", "do": [{"op": "color", "id": "sh", "i": 1, "on": true, "when": 0.5}]},

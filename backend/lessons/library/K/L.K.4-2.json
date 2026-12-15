@@ -47,7 +47,7 @@
       {"wait": 500}
     ]},
     {"name": "Your turn", "kid": true, "steps": [
-      {"do": [{"op": "putaway", "id": "wp2"}, {"op": "put", "id": "w", "piece": "write", "at": "left", "lines": ["jump"]}, {"op": "put", "id": "wb", "piece": "write", "at": "right", "lines": ["jumped"]}]},
+      {"do": [{"op": "putaway", "id": "wp2"}, {"op": "put", "id": "wt", "piece": "tiles", "at": "full", "tiles": ["jump", "jumped"], "kind": "word"}]},
       {"say": "Your turn! Jump, or jumped. Which one already happened?"},
       {"turn": {"type": "choose", "ask": "Which already happened?", "must": true,
         "options": [{"id": "jump", "t": "jump", "hear": "jump"}, {"id": "jumped", "t": "jumped", "hear": "jumped"}],
@@ -55,7 +55,7 @@
         "hint": "Look for the ending that means already happened.",
         "not_yet": "Not quite yet. Find the one with ed at the end.",
         "after": "Jumped! The ed tells you it already happened."}},
-      {"do": [{"op": "putaway", "id": "w"}, {"op": "putaway", "id": "wb"}, {"op": "put", "id": "w2", "piece": "write", "at": "full", "lines": ["unlock"]}]},
+      {"do": [{"op": "putaway", "id": "wt"}, {"op": "put", "id": "w2", "piece": "write", "at": "full", "lines": ["unlock"]}]},
       {"say": "Unlock. What does it mean?"},
       {"turn": {"type": "choose", "ask": "Unlock means...", "must": true,
         "options": [{"id": "lock", "t": "lock it tight", "hear": "lock it tight"}, {"id": "open", "t": "make it not locked", "hear": "make it not locked"}],

@@ -62,7 +62,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 61,GA-K-PAR.6.1-2,K,Math,,Repeating patterns (Georgia K),Extend and create repeating patterns with shapes and numbers,done,K/GA-K-PAR.6.1-2.json,pass,pass,2026-12-14 22:49,"repeat, don't add new; fill pattern blanks"
 62,GA-K-PAR.6.2-1,K,Math,,"Time patterns: before, after, daily events (Georgia K)",Describe the order of daily events with time words,done,K/GA-K-PAR.6.2-1.json,pass,pass,2026-12-14 22:50,new piece weekdays; yesterday today tomorrow taps
 63,L.K.1-1,K,Reading/ELA,Language,Grammar basics,Print many upper- and lowercase letters,done,K/L.K.1-1.json,pass,pass,2026-12-14 22:51,capital O vs small o; tap the capital to make small; names start capital
-64,L.K.1-2,K,Reading/ELA,Language,Grammar basics,Use common nouns and verbs,done,K/L.K.1-2.json,pass,pass,2026-12-14 22:53,naming vs doing words; wordjobs; finish the cat sentence
+64,L.K.1-2,K,Reading/ELA,Language,Grammar basics,Use common nouns and verbs,done,K/L.K.1-2.json,pass,pass,2026-12-14 23:16,naming vs doing words; wordjobs; finish the cat sentence
 65,L.K.1-3,K,Reading/ELA,Language,Grammar basics,Form regular plurals by adding s or es,done,K/L.K.1-3.json,pass,pass,2026-12-14 22:53,"add s, add es for the extra beat; spellchange"
 66,L.K.1-4,K,Reading/ELA,Language,Grammar basics,"Understand question words (who, what, where, when, why, how)",done,K/L.K.1-4.json,pass,pass,2026-12-14 22:55,"who person, where place, when time; picture cards"
 67,L.K.1-5,K,Reading/ELA,Language,Grammar basics,"Use common prepositions (to, from, in, out, on, off)",done,K/L.K.1-5.json,pass,pass,2026-12-14 22:55,"in, on, under; scene moves; word tiles"
@@ -72,11 +72,11 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 71,L.K.2-3,K,Reading/ELA,Language,"Capitals, punctuation, spelling",Write a letter for most consonant and short vowel sounds,done,K/L.K.2-3.json,pass,pass,2026-12-14 22:59,middle vowel; soundboxes sun and bed
 72,L.K.2-4,K,Reading/ELA,Language,"Capitals, punctuation, spelling",Spell simple words phonetically,done,K/L.K.2-4.json,pass,pass,2026-12-14 23:00,stretch the word; order letter tiles for bug and pig
 73,L.K.4-1,K,Reading/ELA,Language,Figure out word meanings,Know new meanings for familiar words (duck as a bird and duck as an action),done,K/L.K.4-1.json,pass,pass,2026-12-14 23:01,duck and bat meanings; multimeaning tap
-74,L.K.4-2,K,Reading/ELA,Language,Figure out word meanings,"Use common inflections and affixes (-ed, -s, re-, un-) as clues",done,K/L.K.4-2.json,pass,pass,2026-12-14 23:01,"un means not, ed already happened; wordparts"
+74,L.K.4-2,K,Reading/ELA,Language,Figure out word meanings,"Use common inflections and affixes (-ed, -s, re-, un-) as clues",done,K/L.K.4-2.json,pass,pass,2026-12-14 23:16,"un means not, ed already happened; wordparts"
 75,L.K.5-1,K,Reading/ELA,Language,Word relationships,"Sort objects into categories (shapes, foods)",done,K/L.K.5-1.json,pass,pass,2026-12-14 23:02,what kind of thing; color trap; sort foods animals
 76,L.K.5-2,K,Reading/ELA,Language,Word relationships,Use opposites for common verbs and adjectives,done,K/L.K.5-2.json,pass,pass,2026-12-14 23:03,opposite is the other end; shades line; opposites fill
 77,L.K.5-3,K,Reading/ELA,Language,Word relationships,Connect words to real-life use (places at school that are colorful),done,K/L.K.5-3.json,pass,pass,2026-12-14 23:03,soft and loud things; picturerow and pick
-78,L.K.5-4,K,Reading/ELA,Language,Word relationships,"Act out shades of meaning among verbs (walk, march, strut)",done,K/L.K.5-4.json,pass,pass,2026-12-14 23:06,walk jog run sprint shades; quiet to loud order
+78,L.K.5-4,K,Reading/ELA,Language,Word relationships,"Act out shades of meaning among verbs (walk, march, strut)",done,K/L.K.5-4.json,pass,pass,2026-12-14 23:16,walk jog run sprint shades; quiet to loud order
 79,L.K.6-1,K,Reading/ELA,Language,Use new words,"Use words and phrases learned through conversations, reading, and being read to",done,K/L.K.6-1.json,pass,pass,2026-12-14 23:05,enormous wordcard; use it in a sentence
 80,RF.K.1-1,K,Reading/ELA,Reading: Foundational Skills,Print concepts,"Follow print left to right, top to bottom, page by page",done,K/RF.K.1-1.json,pass,pass,2026-12-14 23:05,new piece storypage; finger reading path; tap first and last word
 81,RF.K.1-2,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Know spoken words match written words,done,K/RF.K.1-2.json,pass,pass,2026-12-14 23:07,"one tap per word; kitten one word, two beats"
@@ -88,9 +88,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 87,RF.K.2-4,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,"Isolate first, middle, and last sounds in CVC words",done,K/RF.K.2-4.json,pass,pass,2026-12-14 23:12,"sound not name; first, middle, last in sun and bus"
 88,RF.K.2-5,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Add or change sounds to make new words (cat to bat),done,K/RF.K.2-5.json,pass,pass,2026-12-14 23:12,"change one sound; wordladder cat bat, pin pan"
 89,RF.K.3-1,K,Reading/ELA,Reading: Foundational Skills,Phonics and word recognition,Know the most common sound for each consonant,done,K/RF.K.3-1.json,pass,pass,2026-12-14 23:13,"clean consonant sounds, no uh; m s f"
-90,RF.K.3-2,K,Reading/ELA,Reading: Foundational Skills,Phonics and word recognition,Know long and short sounds for the five vowels,todo,K/RF.K.3-2.json,,,,
-91,RF.K.3-3,K,Reading/ELA,Reading: Foundational Skills,Phonics and word recognition,"Read common high-frequency words by sight (the, of, to, you)",todo,K/RF.K.3-3.json,,,,
-92,RF.K.3-4,K,Reading/ELA,Reading: Foundational Skills,Phonics and word recognition,Tell similar words apart by the letters that differ (cat vs cut),todo,K/RF.K.3-4.json,,,,
+90,RF.K.3-2,K,Reading/ELA,Reading: Foundational Skills,Phonics and word recognition,Know long and short sounds for the five vowels,done,K/RF.K.3-2.json,pass,pass,2026-12-14 23:15,"short a apple, long a says its name; vowelsound; kit kite"
+91,RF.K.3-3,K,Reading/ELA,Reading: Foundational Skills,Phonics and word recognition,"Read common high-frequency words by sight (the, of, to, you)",done,K/RF.K.3-3.json,pass,pass,2026-12-14 23:14,heart words; storypage taps for you and the
+92,RF.K.3-4,K,Reading/ELA,Reading: Foundational Skills,Phonics and word recognition,Tell similar words apart by the letters that differ (cat vs cut),done,K/RF.K.3-4.json,pass,pass,2026-12-14 23:15,look at every letter; wordladder sat sit set
 93,RF.K.4-1,K,Reading/ELA,Reading: Foundational Skills,Read emergent texts with purpose,Read emergent-reader texts with purpose and understanding,todo,K/RF.K.4-1.json,,,,
 94,RI.K.1-1,K,Reading/ELA,Reading: Informational Text,Questions about key details in nonfiction,Ask and answer questions about key details in an informational text,todo,K/RI.K.1-1.json,,,,
 95,RI.K.10-1,K,Reading/ELA,Reading: Informational Text,Group reading of informational texts,Engage in group reading of informational texts with purpose,todo,K/RI.K.10-1.json,,,,

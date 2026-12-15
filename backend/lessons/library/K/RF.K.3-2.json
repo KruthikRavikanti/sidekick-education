@@ -1,0 +1,82 @@
+{
+  "id": "rf-k-3-2",
+  "tag": "READING · VOWEL SOUNDS",
+  "title": "Short a, long a",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RF.K.3-2", "name": "Know long and short sounds for the five vowels", "slip": "Uses only the letter's name for a vowel"},
+  "source": {"label": "A problem like yours", "title": "Short a", "problem": "Which has the short a sound: cap or cape?", "kid_answer": "", "answer": "cap", "open": true},
+  "facts": [],
+  "trick": "Short a is the sound in apple. Long a says its name, ay.",
+  "end": "Cap! Short a, like apple.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Cap and cape.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "wt", "piece": "tiles", "at": "full", "tiles": ["cap", "cape"], "kind": "word"}]},
+        "Which one has the short a sound? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Short a sounds like the start of apple. Which word do you think has it?"},
+      {"turn": {"type": "choose", "ask": "Which has short a?",
+        "options": [{"id": "cap", "t": "cap", "hear": "cap"}, {"id": "cape", "t": "cape", "hear": "cape"}],
+        "right": "cap",
+        "hint": "Say apple. Then say cap. Do they share a sound?",
+        "reply": {
+          "cape": ["Cape has the a that says its name, ay. Lots of kids think that's the only a sound.", "But a has a short sound too. Listen."],
+          "cap": "Yes. Let's hear both."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "wt"}, {"op": "put", "id": "v", "piece": "vowelsound", "at": "full", "word": "cap", "spot": 1, "sound": "short"}]},
+      {"say": [
+        "Every vowel has two sounds, a short one and a long one.",
+        {"t": "Cap. The a is short, like in apple.", "do": [{"op": "sign", "id": "v", "show": true, "when": 0.3}, {"op": "key", "id": "v", "show": true, "when": 0.6}]}
+      ]},
+      {"do": [{"op": "putaway", "id": "v"}, {"op": "put", "id": "v2", "piece": "vowelsound", "at": "full", "word": "cape", "spot": 1, "sound": "long"}]},
+      {"say": [
+        {"t": "Cape. The a is long. It says its name, ay.", "do": [{"op": "sign", "id": "v2", "show": true, "when": 0.3}, {"op": "key", "id": "v2", "show": true, "when": 0.6}]},
+        "Cap, short. Cape, long."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "v2"}, {"op": "put", "id": "wt2", "piece": "tiles", "at": "full", "tiles": ["kit", "kite"], "kind": "word"}]},
+      {"say": "Your turn! Kit and kite. Which one has the long i, the one that says its name?"},
+      {"turn": {"type": "choose", "ask": "Which has long i?", "must": true,
+        "options": [{"id": "kit", "t": "kit", "hear": "kit"}, {"id": "kite", "t": "kite", "hear": "kite"}],
+        "right": "kite",
+        "hint": "Long i says its name: eye.",
+        "not_yet": "Not quite yet. Kit has the short i. Which one says eye?",
+        "after": "Kite! The i says its name."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Short a is the sound in apple. Long a says its name, ay!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wt2"}, {"op": "put", "id": "wt3", "piece": "tiles", "at": "full", "tiles": ["cap", "cape"], "kind": "word"}]},
+      {"say": ["Now back to the problem.", "Which has the short a sound, cap or cape?"]},
+      {"turn": {"type": "choose", "ask": "Which has short a?", "must": true,
+        "options": [{"id": "cap", "t": "cap", "hear": "cap"}, {"id": "cape", "t": "cape", "hear": "cape"}],
+        "right": "cap",
+        "hint": "Short a, like apple.",
+        "not_yet": "Not quite yet. Cape says ay. Which one sounds like apple?",
+        "after": [{"t": "Cap! Short a, like apple.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Every vowel has a short sound and a long sound."}
+    ]}
+  ]
+}

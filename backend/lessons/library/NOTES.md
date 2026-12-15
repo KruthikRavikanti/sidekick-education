@@ -48,3 +48,6 @@
 - `scene` positions: on, in, below (say "under"). `word: false` hides its own label.
 - New piece `storypage`: a book page (picture + up to 2 lines, or 3 lines with no picture). `point` moves a finger under word i (count all words from 0), `path` draws the reading arrows, `spaces` lights the gaps, `numbers` numbers the words, taps ring words.
 - Don't use a `tiles` piece of empty strings as an order turn target: it draws as blobs. Use `shades` with `open: []` and `set` it after, or letter tiles for letters.
+- Two words side by side (dog / run, cap / cape): one `tiles` piece with `kind: word` at full. Two `write` pieces at left and right sit at different heights and look off.
+- Choose options read aloud by "hear": in a reading lesson where the kid must read the word, make hear say "the first word", not the word itself.
+- A step is one of say, do, wait, turn. Put board actions inside a say as {"t": ..., "do": [...]}.
