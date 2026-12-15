@@ -1,0 +1,95 @@
+{
+  "id": "rf-k-2-3",
+  "tag": "READING · WORD PARTS",
+  "title": "Push the parts together",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RF.K.2-3", "name": "Blend and segment onsets and rimes (c-at)", "slip": "Hears the parts but can't put them together"},
+  "source": {"label": "A problem like yours", "title": "Blend it", "problem": "Put these together: c... at. What word?", "kid_answer": "", "answer": "cat", "open": true},
+  "facts": [],
+  "trick": "Say the first sound, then slide right into the rest.",
+  "end": "Cat! C, at, cat.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are two parts. C, and at.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "bl", "piece": "blend", "at": "full", "word": "cat", "sounds": ["c", "at"]}]},
+        "What word do they make? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "C... at. What word do you hear?"},
+      {"turn": {"type": "choose", "ask": "C... at makes...",
+        "options": [{"id": "cat", "t": "cat", "hear": "cat"}, {"id": "cap", "t": "cap", "hear": "cap"}, {"id": "at", "t": "at", "hear": "at"}],
+        "right": "cat",
+        "hint": "Say c, then say at right after it, fast.",
+        "reply": {
+          "at": ["At is the second part. Lots of kids hear just the end.", "Let's slide both parts together."],
+          "cap": ["Cap starts the same, but its end is ap, not at.", "Let's slide the parts together."],
+          "cat": "Yes! Let's slide them together."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "First part, c.", "do": [{"op": "sound", "id": "bl", "i": 0, "when": 0.2}]},
+        {"t": "Second part, at.", "do": [{"op": "sound", "id": "bl", "i": 1, "when": 0.2}]},
+        {"t": "Now slide them together. C, at. Cat!", "do": [{"op": "sound", "id": "bl", "when": 0.05}, {"op": "slide", "id": "bl", "when": 0.5}]}
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "bl"}, {"op": "put", "id": "t", "piece": "tiles", "at": "full", "tiles": ["s", "i", "t"], "kind": "letter"}]},
+      {"say": [
+        "We can take parts away too. Sit.",
+        {"t": "Take away the s. What's left? It.", "do": [{"op": "remove", "id": "t", "i": 0, "when": 0.5}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "t"}, {"op": "put", "id": "bl2", "piece": "blend", "at": "full", "word": "mop", "sounds": ["m", "op"]}]},
+      {"say": "Your turn! Mmm, op. What word?"},
+      {"turn": {"type": "choose", "ask": "M... op makes...", "must": true,
+        "options": [{"id": "mop", "t": "mop", "hear": "mop"}, {"id": "map", "t": "map", "hear": "map"}, {"id": "top", "t": "top", "hear": "top"}],
+        "right": "mop",
+        "hint": "Say m, then slide into op.",
+        "not_yet": "Not quite yet. Mmm, op. Push them together.",
+        "then": [{"op": "slide", "id": "bl2"}],
+        "after": "Mop! M, op, mop."}},
+      {"do": [{"op": "putaway", "id": "bl2"}, {"op": "put", "id": "t2", "piece": "tiles", "at": "full", "tiles": ["h", "a", "t"], "kind": "letter"}]},
+      {"say": "Hat. Say it without the h. What's left?"},
+      {"turn": {"type": "choose", "ask": "Hat without h is...", "must": true,
+        "options": [{"id": "at", "t": "at", "hear": "at"}, {"id": "ha", "t": "ha", "hear": "ha"}],
+        "right": "at",
+        "hint": "Cover up the h. Say what's left.",
+        "not_yet": "Not quite yet. Take away the first sound, h.",
+        "then": [{"op": "remove", "id": "t2", "i": 0}],
+        "after": "At! Hat without the h is at."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Say the first sound, then slide right into the rest!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "t2"}, {"op": "put", "id": "bl3", "piece": "blend", "at": "full", "word": "cat", "sounds": ["c", "at"]}]},
+      {"say": ["Now back to the problem.", "C... at. What word?"]},
+      {"turn": {"type": "choose", "ask": "C... at makes...", "must": true,
+        "options": [{"id": "cat", "t": "cat", "hear": "cat"}, {"id": "cap", "t": "cap", "hear": "cap"}, {"id": "at", "t": "at", "hear": "at"}],
+        "right": "cat",
+        "hint": "Say c, then slide into at.",
+        "not_yet": "Not quite yet. C, at. Push them together.",
+        "then": [{"op": "slide", "id": "bl3"}],
+        "after": [{"t": "Cat! C, at, cat.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "First sound, then the rest. Slide them together."}
+    ]}
+  ]
+}

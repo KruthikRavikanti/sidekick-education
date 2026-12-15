@@ -82,9 +82,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 81,RF.K.1-2,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Know spoken words match written words,done,K/RF.K.1-2.json,pass,pass,2026-12-14 23:07,"one tap per word; kitten one word, two beats"
 82,RF.K.1-3,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Know words are separated by spaces,done,K/RF.K.1-3.json,pass,pass,2026-12-14 23:08,spaces split words; count words
 83,RF.K.1-4,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Name all upper- and lowercase letters,done,K/RF.K.1-4.json,pass,pass,2026-12-14 23:08,"b bat then ball, d doughnut then stick; letterform strokes"
-84,RF.K.2-1,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Recognize and produce rhyming words,todo,K/RF.K.2-1.json,,,,
-85,RF.K.2-2,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,"Count, say, blend, and segment syllables",todo,K/RF.K.2-2.json,,,,
-86,RF.K.2-3,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Blend and segment onsets and rimes (c-at),todo,K/RF.K.2-3.json,,,,
+84,RF.K.2-1,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Recognize and produce rhyming words,done,K/RF.K.2-1.json,pass,pass,2026-12-14 23:10,rhymes match at the end; wordfamily at; car star jar
+85,RF.K.2-2,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,"Count, say, blend, and segment syllables",done,K/RF.K.2-2.json,pass,pass,2026-12-14 23:10,clap every beat; syllables banana elephant
+86,RF.K.2-3,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Blend and segment onsets and rimes (c-at),done,K/RF.K.2-3.json,pass,pass,2026-12-14 23:11,blend onset and rime; take away first sound
 87,RF.K.2-4,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,"Isolate first, middle, and last sounds in CVC words",todo,K/RF.K.2-4.json,,,,
 88,RF.K.2-5,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Add or change sounds to make new words (cat to bat),todo,K/RF.K.2-5.json,,,,
 89,RF.K.3-1,K,Reading/ELA,Reading: Foundational Skills,Phonics and word recognition,Know the most common sound for each consonant,todo,K/RF.K.3-1.json,,,,

@@ -1,0 +1,81 @@
+{
+  "id": "rf-k-2-1",
+  "tag": "READING · RHYMES",
+  "title": "Rhymes match at the end",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RF.K.2-1", "name": "Recognize and produce rhyming words", "slip": "Picks a word that starts the same instead of one that rhymes"},
+  "source": {"label": "A problem like yours", "title": "Rhyme", "problem": "Which word rhymes with cat: hat, cup, or can?", "kid_answer": "", "answer": "hat", "open": true},
+  "facts": [],
+  "trick": "Rhymes sound the same at the end. Listen to the last part.",
+  "end": "Hat! Cat, hat. They end the same.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Which word rhymes with cat? Hat, cup, or can?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pr", "piece": "picturerow", "at": "full", "items": ["cat", "hat", "cup"], "names": true}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Cat. Which one do you think rhymes?"},
+      {"turn": {"type": "choose", "ask": "Rhymes with cat?",
+        "options": [{"id": "hat", "t": "hat", "hear": "hat"}, {"id": "cup", "t": "cup", "hear": "cup"}, {"id": "can", "t": "can", "hear": "can"}],
+        "right": "hat",
+        "hint": "Say cat. Listen to the end of it.",
+        "reply": {
+          "can": ["Can starts just like cat, so lots of kids pick it.", "But rhymes don't match at the start. They match at the end."],
+          "cup": ["Cup starts like cat too.", "Rhymes match at the end. Let's listen."],
+          "hat": "Yes! Let's hear why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "pr"}, {"op": "put", "id": "wf", "piece": "wordfamily", "at": "full", "rime": "at", "onsets": ["c", "h", "m", "b"]}]},
+      {"say": [
+        "Cat. Listen to the end part. At.",
+        {"t": "Change the start. Hat.", "do": [{"op": "next", "id": "wf", "when": 0.4}]},
+        {"t": "Mat. Bat.", "do": [{"op": "next", "id": "wf", "when": 0.1}, {"op": "next", "id": "wf", "when": 0.6}]},
+        {"t": "They all end in at. That's a rhyme!", "do": [{"op": "list", "id": "wf", "show": true, "when": 0.4}]},
+        "Can ends in an, not at. So can starts the same, but doesn't rhyme."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wf"}, {"op": "put", "id": "pr2", "piece": "picturerow", "at": "full", "items": ["car", "star", "cat", "jar", "cup"], "names": true}]},
+      {"say": "Your turn! Tap every word that rhymes with car."},
+      {"turn": {"type": "pick", "ask": "Tap rhymes for car",
+        "options": [{"id": "star", "t": "icon:star"}, {"id": "cat", "t": "icon:cat"}, {"id": "jar", "t": "icon:jar"}, {"id": "cup", "t": "icon:cup"}],
+        "right": ["star", "jar"],
+        "hint": "Say car. Listen for words that end with ar.",
+        "not_yet": "Not quite yet. Cat and cup start like car, but end differently.",
+        "after": "Star and jar! Car, star, jar."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Rhymes sound the same at the end. Listen to the last part!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pr2"}, {"op": "put", "id": "pr3", "piece": "picturerow", "at": "full", "items": ["cat", "hat", "cup"], "names": true}]},
+      {"say": ["Now back to the problem.", "Which word rhymes with cat?"]},
+      {"turn": {"type": "choose", "ask": "Rhymes with cat?", "must": true,
+        "options": [{"id": "hat", "t": "hat", "hear": "hat"}, {"id": "cup", "t": "cup", "hear": "cup"}, {"id": "can", "t": "can", "hear": "can"}],
+        "right": "hat",
+        "hint": "Which one ends with at?",
+        "not_yet": "Not quite yet. Listen to the ends. Cat, hat.",
+        "after": [{"t": "Hat! Cat, hat. They end the same.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Listen to the end, and rhymes pop out."}
+    ]}
+  ]
+}
