@@ -1,0 +1,383 @@
+{
+ "id": "g7-eeb4-2",
+ "tag": "EQUATIONS · TWO WAYS",
+ "title": "The same steps, two ways",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.EE.B.4-2",
+  "name": "Compare algebraic and arithmetic solutions",
+  "slip": "Solves in steps but can't write the equation"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The gym",
+  "problem": "A gym costs 20 dollars to join plus 5 dollars per class. You paid 60 dollars. Solve with an equation and with arithmetic. Solve 2x - 7 = 15.",
+  "kid_answer": "",
+  "answer": "20 + 5c = 60, c = 8, or (60 - 20) ÷ 5 = 8; 11",
+  "open": true
+ },
+ "facts": [
+  "60 - 20 = 40",
+  "40 ÷ 5 = 8",
+  "15 + 7 = 22",
+  "22 ÷ 2 = 11",
+  "15 - 7 = 8",
+  "8 ÷ 2 = 4"
+ ],
+ "trick": "Arithmetic and algebra take the same steps. The equation writes the story down first. The join fee plus 5 for each class equals what you paid.",
+ "end": "Write the story, then solve!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Join: $20",
+          "Each class: $5",
+          "Paid: $60"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How many classes did you take?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does 20 + 5c = 60 tell the same story as the gym?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same story?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "20 to join, 5 for each class c.",
+      "reply": {
+       "no": [
+        "Look again.",
+        "20 to join, plus 5 for each class, equals the 60 you paid."
+       ],
+       "yes": "Yes! Let's solve it both ways."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Arithmetic: take off the join fee, 60 - 20 = 40. Then 40 ÷ 5 = 8 classes.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "(60 - 20) ÷ 5 = 8",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Algebra: subtract 20 from both sides, then divide by 5.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "equation",
+         "at": "full",
+         "left": "20 + 5c",
+         "right": "60",
+         "sign": "="
+        },
+        {
+         "op": "both",
+         "id": "e",
+         "text": "− 20",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "5c",
+         "right": "40",
+         "when": 0.5
+        },
+        {
+         "op": "both",
+         "id": "e",
+         "text": "÷ 5",
+         "when": 0.7
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "c",
+         "right": "8",
+         "when": 0.9
+        }
+       ]
+      },
+      "Same steps, same answer: 8 classes."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "equation",
+       "at": "full",
+       "left": "2x − 7",
+       "right": "15",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve 2x - 7 = 15."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 11,
+      "proof": "22 ÷ 2 = 11",
+      "tiles": [
+       11,
+       4,
+       8
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "both",
+        "id": "e2",
+        "text": "+ 7"
+       },
+       {
+        "op": "step",
+        "id": "e2",
+        "left": "2x",
+        "right": "22"
+       },
+       {
+        "op": "both",
+        "id": "e2",
+        "text": "÷ 2"
+       },
+       {
+        "op": "step",
+        "id": "e2",
+        "left": "x",
+        "right": "11"
+       }
+      ],
+      "hint": "Undo the minus 7 first: add 7.",
+      "not_yet": "Not quite yet. Undo minus 7 by adding 7: 2x = 22. Then x = 11."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Arithmetic and algebra take the same steps. The equation writes the story down first. The join fee plus 5 for each class equals what you paid!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Join: $20",
+        "Each class: $5",
+        "Paid: $60"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which equation tells the gym story?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The equation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "20 + 5c = 60",
+        "hear": "20 + 5c = 60"
+       },
+       {
+        "id": "no",
+        "t": "5 + 20c = 60",
+        "hear": "5 + 20c = 60"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which number goes with each class?",
+      "not_yet": "Not quite yet. Each class costs 5, so 5 goes with c: 20 + 5c = 60.",
+      "then": [],
+      "after": [
+       {
+        "t": "Write the story, then solve!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Write the story, then solve."
+    }
+   ]
+  }
+ ]
+}

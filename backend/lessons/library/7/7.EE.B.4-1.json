@@ -1,0 +1,386 @@
+{
+ "id": "g7-eeb4-1",
+ "tag": "EQUATIONS · TWO STEPS",
+ "title": "Undo in reverse order",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.EE.B.4-1",
+  "name": "Solve px + q = r and p(x + q) = r",
+  "slip": "Undoes the steps the wrong way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Solve for x",
+  "problem": "Solve 3x + 5 = 20. Solve 4(x - 2) = 28.",
+  "kid_answer": "",
+  "answer": "5; 9",
+  "open": true
+ },
+ "facts": [
+  "20 - 5 = 15",
+  "15 ÷ 3 = 5",
+  "20 + 5 = 25",
+  "28 ÷ 4 = 7",
+  "7 + 2 = 9",
+  "7 - 2 = 5",
+  "3 × 5 = 15"
+ ],
+ "trick": "To solve, undo what was done to x, in reverse order. Undo the adding or subtracting first, then the multiplying. Do the same thing to both sides.",
+ "end": "Undo it backward!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "equation",
+         "at": "full",
+         "left": "3x + 5",
+         "right": "20",
+         "sign": "="
+        }
+       ]
+      },
+      "Let's solve this equation."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To undo plus 5, should you add 5 to both sides?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add 5?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What undoes adding?",
+      "reply": {
+       "yes": [
+        "Lots of kids add instead.",
+        "To undo plus 5, subtract 5 from both sides."
+       ],
+       "no": "Right! Subtract it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Subtract 5 from both sides: 3x = 15.",
+       "do": [
+        {
+         "op": "both",
+         "id": "e",
+         "text": "− 5",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "3x",
+         "right": "15",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Divide both sides by 3: x = 5.",
+       "do": [
+        {
+         "op": "both",
+         "id": "e",
+         "text": "÷ 3",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "x",
+         "right": "5",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Check: 3 × 5 = 15, and 15 + 5 = 20.",
+       "do": [
+        {
+         "op": "color",
+         "id": "e",
+         "row": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "equation",
+       "at": "full",
+       "left": "4(x − 2)",
+       "right": "28",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve 4 times the difference of x and 2 equals 28."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 9,
+      "proof": "7 + 2 = 9",
+      "tiles": [
+       9,
+       5,
+       6.5
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "both",
+        "id": "e2",
+        "text": "÷ 4"
+       },
+       {
+        "op": "step",
+        "id": "e2",
+        "left": "x − 2",
+        "right": "7"
+       },
+       {
+        "op": "both",
+        "id": "e2",
+        "text": "+ 2"
+       },
+       {
+        "op": "step",
+        "id": "e2",
+        "left": "x",
+        "right": "9"
+       }
+      ],
+      "hint": "Divide both sides by 4 first.",
+      "not_yet": "Not quite yet. 28 ÷ 4 is 7, so x - 2 = 7. Add 2 to undo the minus: x = 9."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To solve, undo what was done to x, in reverse order. Undo the adding or subtracting first, then the multiplying. Do the same thing to both sides!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "equation",
+       "at": "full",
+       "left": "3x + 5",
+       "right": "20",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is x?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 5,
+      "proof": "15 ÷ 3 = 5",
+      "tiles": [
+       5,
+       15,
+       8
+      ],
+      "slip": 15,
+      "then": [
+       {
+        "op": "both",
+        "id": "e3",
+        "text": "− 5"
+       },
+       {
+        "op": "step",
+        "id": "e3",
+        "left": "3x",
+        "right": "15"
+       },
+       {
+        "op": "both",
+        "id": "e3",
+        "text": "÷ 3"
+       },
+       {
+        "op": "step",
+        "id": "e3",
+        "left": "x",
+        "right": "5"
+       }
+      ],
+      "hint": "Subtract 5 first, then divide by 3.",
+      "not_yet": "Not quite yet. 15 is 3x, not x. Divide by 3: x = 5.",
+      "after": [
+       {
+        "t": "Undo it backward!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Undo it backward."
+    }
+   ]
+  }
+ ]
+}

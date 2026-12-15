@@ -1,0 +1,359 @@
+{
+ "id": "g7-eea2-1",
+ "tag": "ALGEBRA · SAME VALUE, NEW LOOK",
+ "title": "One form can tell you more",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.EE.A.2-1",
+  "name": "Explain what an equivalent form reveals (a + 0.05a = 1.05a)",
+  "slip": "Mixes up the increase with the new amount"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A price goes up",
+  "problem": "A price p goes up 5%. Which shows the new price: 1.05p or 0.05p? Write \"p minus 20% of p\" as one term.",
+  "kid_answer": "",
+  "answer": "1.05p; 0.8p",
+  "open": true
+ },
+ "facts": [
+  "1 + 0.05 = 1.05",
+  "1.05 × 100 = 105",
+  "1 - 0.2 = 0.8",
+  "0.8 × 100 = 80"
+ ],
+ "trick": "Two forms can have the same value and still tell you different things. p + 0.05p shows the old price plus the raise. 1.05p shows the new price is 105% of the old one.",
+ "end": "Read what the form tells you!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a price.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A price p goes up 5%."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A price goes up 5%. What's the new price?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 0.05p the new price?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New price?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "0.05p is only 5% of p.",
+      "reply": {
+       "yes": [
+        "Lots of kids pick 0.05p.",
+        "That's just the increase, 5% of p. The new price is the old price plus the increase."
+       ],
+       "no": "Right! Let's build it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "New price: the old price plus 5% of it, p + 0.05p.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "l",
+         "piece": "liketerms",
+         "at": "full",
+         "terms": [
+          "p",
+          "0.05p"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "p is 1p, so they join: 1.05p.",
+       "do": [
+        {
+         "op": "sort",
+         "id": "l",
+         "when": 0.3
+        },
+        {
+         "op": "combine",
+         "id": "l",
+         "when": 0.6
+        }
+       ]
+      },
+      "1.05p shows the new price is 105% of the old price."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "l"
+      },
+      {
+       "op": "put",
+       "id": "l2",
+       "piece": "liketerms",
+       "at": "full",
+       "terms": [
+        "p",
+        "-0.2p"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Write p minus 20% of p as one term."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One term",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "0.8p",
+        "hear": "0.8p"
+       },
+       {
+        "id": "no",
+        "t": "0.2p",
+        "hear": "0.2p"
+       }
+      ],
+      "right": "ok",
+      "hint": "1p take away 0.2p.",
+      "not_yet": "Not quite yet. 0.2p is the part taken off. 1p minus 0.2p leaves 0.8p, which is 80% of p.",
+      "then": [
+       {
+        "op": "sort",
+        "id": "l2"
+       },
+       {
+        "op": "combine",
+        "id": "l2"
+       }
+      ],
+      "after": "0.8p! That's 80% of the price."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Two forms can have the same value and still tell you different things. p + 0.05p shows the old price plus the raise. 1.05p shows the new price is 105% of the old one!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "l2"
+      },
+      {
+       "op": "put",
+       "id": "l3",
+       "piece": "liketerms",
+       "at": "full",
+       "terms": [
+        "p",
+        "0.05p"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which shows the new price?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New price",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1.05p",
+        "hear": "1.05p"
+       },
+       {
+        "id": "no",
+        "t": "0.05p",
+        "hear": "0.05p"
+       }
+      ],
+      "right": "ok",
+      "hint": "Old price plus the increase.",
+      "not_yet": "Not quite yet. 0.05p is only the increase. The new price is p + 0.05p, which is 1.05p.",
+      "then": [
+       {
+        "op": "sort",
+        "id": "l3"
+       },
+       {
+        "op": "combine",
+        "id": "l3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Read what the form tells you!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read what the form tells you."
+    }
+   ]
+  }
+ ]
+}

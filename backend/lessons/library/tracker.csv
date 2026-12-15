@@ -933,15 +933,15 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 932,W.6.8-1,6,Reading/ELA,Writing,Gather and credit sources,Gather relevant information from multiple sources and assess credibility,done,6/W.6.8-1.json,pass,pass,2026-12-15 14:11,"writing lesson, checked frame by frame"
 933,W.6.8-2,6,Reading/ELA,Writing,Gather and credit sources,Quote or paraphrase and give basic bibliographic information,done,6/W.6.8-2.json,pass,pass,2026-12-15 14:13,"writing lesson, checked frame by frame"
 934,W.6.9-1,6,Reading/ELA,Writing,Use evidence from texts,Draw evidence from literary or informational texts to support analysis,done,6/W.6.9-1.json,pass,pass,2026-12-15 14:11,"writing lesson, checked frame by frame"
-935,7.EE.A.1-1,7,Math,Expressions & Equations,"Expand, factor, and combine linear expressions",Combine like terms with rational coefficients,todo,7/7.EE.A.1-1.json,,,,
-936,7.EE.A.1-2,7,Math,Expressions & Equations,"Expand, factor, and combine linear expressions",Expand expressions with negative coefficients,todo,7/7.EE.A.1-2.json,,,,
-937,7.EE.A.1-3,7,Math,Expressions & Equations,"Expand, factor, and combine linear expressions",Factor linear expressions (6x + 9 = 3(2x + 3)),todo,7/7.EE.A.1-3.json,,,,
-938,7.EE.A.2-1,7,Math,Expressions & Equations,Rewrite expressions in context,Explain what an equivalent form reveals (a + 0.05a = 1.05a),todo,7/7.EE.A.2-1.json,,,,
-939,7.EE.A.2-2,7,Math,Expressions & Equations,Rewrite expressions in context,Choose a form that answers the question,todo,7/7.EE.A.2-2.json,,,,
-940,7.EE.B.3-1,7,Math,Expressions & Equations,Multi-step real problems with rational numbers,"Convert between forms to solve (fractions, decimals, percents)",todo,7/7.EE.B.3-1.json,,,,
-941,7.EE.B.3-2,7,Math,Expressions & Equations,Multi-step real problems with rational numbers,Estimate to check reasonableness,todo,7/7.EE.B.3-2.json,,,,
-942,7.EE.B.4-1,7,Math,Expressions & Equations,Equations and inequalities from word problems,Solve px + q = r and p(x + q) = r,todo,7/7.EE.B.4-1.json,,,,
-943,7.EE.B.4-2,7,Math,Expressions & Equations,Equations and inequalities from word problems,Compare algebraic and arithmetic solutions,todo,7/7.EE.B.4-2.json,,,,
+935,7.EE.A.1-1,7,Math,Expressions & Equations,"Expand, factor, and combine linear expressions",Combine like terms with rational coefficients,done,7/7.EE.A.1-1.json,pass,pass,2026-12-15 14:16,"algebra lesson, checked frame by frame"
+936,7.EE.A.1-2,7,Math,Expressions & Equations,"Expand, factor, and combine linear expressions",Expand expressions with negative coefficients,done,7/7.EE.A.1-2.json,pass,pass,2026-12-15 14:16,"algebra lesson, checked frame by frame"
+937,7.EE.A.1-3,7,Math,Expressions & Equations,"Expand, factor, and combine linear expressions",Factor linear expressions (6x + 9 = 3(2x + 3)),done,7/7.EE.A.1-3.json,pass,pass,2026-12-15 14:20,"algebra lesson, checked frame by frame"
+938,7.EE.A.2-1,7,Math,Expressions & Equations,Rewrite expressions in context,Explain what an equivalent form reveals (a + 0.05a = 1.05a),done,7/7.EE.A.2-1.json,pass,pass,2026-12-15 14:17,"algebra lesson, checked frame by frame"
+939,7.EE.A.2-2,7,Math,Expressions & Equations,Rewrite expressions in context,Choose a form that answers the question,done,7/7.EE.A.2-2.json,pass,pass,2026-12-15 14:19,"algebra lesson, checked frame by frame"
+940,7.EE.B.3-1,7,Math,Expressions & Equations,Multi-step real problems with rational numbers,"Convert between forms to solve (fractions, decimals, percents)",done,7/7.EE.B.3-1.json,pass,pass,2026-12-15 14:21,"algebra lesson, checked frame by frame"
+941,7.EE.B.3-2,7,Math,Expressions & Equations,Multi-step real problems with rational numbers,Estimate to check reasonableness,done,7/7.EE.B.3-2.json,pass,pass,2026-12-15 14:18,"algebra lesson, checked frame by frame"
+942,7.EE.B.4-1,7,Math,Expressions & Equations,Equations and inequalities from word problems,Solve px + q = r and p(x + q) = r,done,7/7.EE.B.4-1.json,pass,pass,2026-12-15 14:18,"algebra lesson, checked frame by frame"
+943,7.EE.B.4-2,7,Math,Expressions & Equations,Equations and inequalities from word problems,Compare algebraic and arithmetic solutions,done,7/7.EE.B.4-2.json,pass,pass,2026-12-15 14:19,"algebra lesson, checked frame by frame"
 944,7.EE.B.4-3,7,Math,Expressions & Equations,Equations and inequalities from word problems,Solve px + q > r,todo,7/7.EE.B.4-3.json,,,,
 945,7.EE.B.4-4,7,Math,Expressions & Equations,Equations and inequalities from word problems,Graph and interpret the solution set,todo,7/7.EE.B.4-4.json,,,,
 946,7.G.A.1-1,7,Math,Geometry,Scale drawings,Find actual lengths from a scale drawing,todo,7/7.G.A.1-1.json,,,,

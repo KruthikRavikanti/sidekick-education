@@ -1,0 +1,370 @@
+{
+ "id": "g7-eea2-2",
+ "tag": "ALGEBRA · PICK THE FORM",
+ "title": "Choose the form that answers it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.EE.A.2-2",
+  "name": "Choose a form that answers the question",
+  "slip": "Sees no reason to rewrite"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Perimeter two ways",
+  "problem": "The perimeter of a rectangle is 2l + 2w. Which other form shows \"double the sum of the sides\"? Which form of the cost shows the price per item: 12n + 3n or 15n?",
+  "kid_answer": "",
+  "answer": "2(l + w); 15n",
+  "open": true
+ },
+ "facts": [
+  "12 + 3 = 15",
+  "2 × 1 = 2"
+ ],
+ "trick": "Equivalent forms have the same value, but each one shows something clearly. Pick the form that shows what the question asks about.",
+ "end": "Pick the form that shows it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a formula.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Perimeter = 2l + 2w"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's the perimeter of a rectangle."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do 2l + 2w and 2(l + w) give different perimeters?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Different?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Expand 2(l + w).",
+      "reply": {
+       "yes": [
+        "Lots of kids think a new form means a new value.",
+        "They're equal, just written two ways."
+       ],
+       "no": "Right! Same value, two looks."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Expand 2(l + w): 2 times l, plus 2 times w.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "distribute",
+         "at": "full",
+         "out": "2",
+         "terms": [
+          "l",
+          "w"
+         ]
+        },
+        {
+         "op": "arrow",
+         "id": "d",
+         "when": 0.4
+        },
+        {
+         "op": "multiply",
+         "id": "d",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "It's 2l + 2w. Same perimeter.",
+       "do": [
+        {
+         "op": "result",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      "But 2(l + w) shows it right away: double the sum of the sides."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Each item: $12, plus $3 shipping.",
+        "Cost: 12n + 3n or 15n"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which form shows the price per item?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Per item",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "15n",
+        "hear": "15n"
+       },
+       {
+        "id": "no",
+        "t": "12n + 3n",
+        "hear": "12n + 3n"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one shows one number for each item?",
+      "not_yet": "Not quite yet. 12n + 3n splits the cost in two. 15n shows each item costs 15 dollars in all.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "l",
+        "piece": "liketerms",
+        "at": "full",
+        "terms": [
+         "12n",
+         "3n"
+        ]
+       },
+       {
+        "op": "sort",
+        "id": "l"
+       },
+       {
+        "op": "combine",
+        "id": "l"
+       }
+      ],
+      "after": "15n! Each item costs 15 dollars."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Equivalent forms have the same value, but each one shows something clearly. Pick the form that shows what the question asks about!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "l"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "2l + 2w",
+        "2(l + w)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which form shows double the sum?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Double the sum",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2(l + w)",
+        "hear": "2(l + w)"
+       },
+       {
+        "id": "no",
+        "t": "2l + 2w",
+        "hear": "2l + 2w"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one shows a sum, then doubles it?",
+      "not_yet": "Not quite yet. 2l + 2w doubles each side by itself. 2(l + w) adds the sides, then doubles.",
+      "then": [],
+      "after": [
+       {
+        "t": "Pick the form that shows it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pick the form that shows it."
+    }
+   ]
+  }
+ ]
+}

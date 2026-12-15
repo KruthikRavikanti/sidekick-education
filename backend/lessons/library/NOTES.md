@@ -531,3 +531,9 @@
 - swapword needs 2 to 5 options.
 - The shared document in W.6.6-1 uses a real date (79 AD, the year Vesuvius erupted) and no name for the volcano.
 - The citation in W.6.8-2 (Lee, Ana. Ocean Tricks. Blue Wave Press, 2021) is a made-up sample for practice; the book does not exist.
+
+## Grade 7 math 1: expressions and two-step equations (7.EE.A.1-1 to 7.EE.B.4-2)
+
+- liketerms now takes fraction coefficients ("1/2a", "-3/4x"). They are added exactly, so one third x three times is exactly x, and a fraction shows stacked on its tile. Whole-number and decimal terms work as before. Five tests.
+- percentbar with unit "$" now writes cents with two decimals ($1.20, not $1.2); whole dollars stay whole ($20).
+- commonfactors with hide shows only the two numbers at first, which looks bare on a page. Put the expression on the page and bring the factors in during Watch.

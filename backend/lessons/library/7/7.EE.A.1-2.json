@@ -1,0 +1,365 @@
+{
+ "id": "g7-eea1-2",
+ "tag": "ALGEBRA · NEGATIVE OUTSIDE",
+ "title": "The sign reaches every term",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.EE.A.1-2",
+  "name": "Expand expressions with negative coefficients",
+  "slip": "Drops a sign when multiplying by a negative"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Expand it",
+  "problem": "Expand -2(3x - 4). Simplify 5 - (2x + 3).",
+  "kid_answer": "",
+  "answer": "-6x + 8; 2 - 2x",
+  "open": true
+ },
+ "facts": [
+  "-2 × 3 = -6",
+  "-2 × -4 = 8",
+  "5 - 3 = 2",
+  "5 + 3 = 8"
+ ],
+ "trick": "Multiply the outside number by every term inside, signs included. A negative times a negative is a positive. A minus sign before brackets means -1 times each term.",
+ "end": "Signs go to every term!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an expression.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "distribute",
+         "at": "full",
+         "out": "-2",
+         "terms": [
+          "3x",
+          "-4"
+         ]
+        }
+       ]
+      },
+      "Let's expand this."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does -2 times -4 give -8?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "-8?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A negative times a negative is...",
+      "reply": {
+       "yes": [
+        "Lots of kids drop the sign.",
+        "A negative times a negative is positive. -2 times -4 is 8."
+       ],
+       "no": "Right! Let's expand."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Multiply -2 by each term inside.",
+       "do": [
+        {
+         "op": "arrow",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "-2 times 3x is -6x. -2 times -4 is positive 8.",
+       "do": [
+        {
+         "op": "multiply",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So -2(3x - 4) is -6x + 8.",
+       "do": [
+        {
+         "op": "result",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "distribute",
+       "at": "full",
+       "out": "-1",
+       "terms": [
+        "2x",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Simplify 5 minus the sum of 2x and 3. The minus sign is -1 times everything inside."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Simplify",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2 - 2x",
+        "hear": "2 - 2x"
+       },
+       {
+        "id": "no",
+        "t": "8 - 2x",
+        "hear": "8 - 2x"
+       }
+      ],
+      "right": "ok",
+      "hint": "The minus reaches the 3 too.",
+      "not_yet": "Not quite yet. The minus sign reaches both terms: -2x and -3. Then 5 - 3 is 2, so it's 2 - 2x.",
+      "then": [
+       {
+        "op": "arrow",
+        "id": "d2"
+       },
+       {
+        "op": "multiply",
+        "id": "d2"
+       },
+       {
+        "op": "result",
+        "id": "d2"
+       }
+      ],
+      "after": "2 - 2x! The minus reached the 3."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Multiply the outside number by every term inside, signs included. A negative times a negative is a positive. A minus sign before brackets means -1 times each term!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "distribute",
+       "at": "full",
+       "out": "-2",
+       "terms": [
+        "3x",
+        "-4"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is -2(3x - 4)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Expand",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "-6x + 8",
+        "hear": "-6x + 8"
+       },
+       {
+        "id": "no",
+        "t": "-6x - 8",
+        "hear": "-6x - 8"
+       }
+      ],
+      "right": "ok",
+      "hint": "-2 times -4 is...",
+      "not_yet": "Not quite yet. -2 times -4 is positive 8, so it's -6x + 8.",
+      "then": [
+       {
+        "op": "arrow",
+        "id": "d3"
+       },
+       {
+        "op": "multiply",
+        "id": "d3"
+       },
+       {
+        "op": "result",
+        "id": "d3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Signs go to every term!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Signs go to every term."
+    }
+   ]
+  }
+ ]
+}

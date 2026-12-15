@@ -1,0 +1,357 @@
+{
+ "id": "g7-eeb3-2",
+ "tag": "PERCENT · DOES IT MAKE SENSE?",
+ "title": "Estimate first, then check",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.EE.B.3-2",
+  "name": "Estimate to check reasonableness",
+  "slip": "Doesn't check the answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The towel bar",
+  "problem": "A towel bar 9 3/4 inches long is centered on a door 27 1/2 inches wide. About how far is each end from the edge: 9 or 18 inches? Is 66 dollars reasonable for about 13 dollars × 5?",
+  "kid_answer": "",
+  "answer": "About 9 inches; yes",
+  "open": true
+ },
+ "facts": [
+  "28 - 10 = 18",
+  "18 ÷ 2 = 9",
+  "13 × 5 = 65",
+  "27.5 - 9.75 = 17.75",
+  "17.75 ÷ 2 = 8.875"
+ ],
+ "trick": "Round to friendly numbers and do the math in your head. If the real answer is far from your estimate, check your work.",
+ "end": "Round, then check!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a door.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "door: 27 1/2 inches",
+          "bar: 9 3/4 inches"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A towel bar sits in the middle of a door."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you check an answer with a quick estimate?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Estimate?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "A quick estimate catches big slips.",
+      "reply": {
+       "no": [
+        "Lots of kids skip it.",
+        "A quick estimate catches big slips before they count."
+       ],
+       "yes": "Yes! Let's estimate."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Round: the door is about 28 inches, the bar about 10.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "about 28 and about 10",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "28 - 10 = 18 inches left over.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "28 - 10 = 18"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Split between two ends: 18 ÷ 2 = 9. About 9 inches each.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "18 ÷ 2 = 9",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Answer: 66 dollars",
+        "Estimate: 13 × 5 = 65"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 66 dollars reasonable for about 13 dollars times 5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reasonable?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 66 close to 65?",
+      "not_yet": "Not quite yet. 13 times 5 is 65, and 66 is very close. It's reasonable.",
+      "then": [],
+      "after": "Yes! 66 is close to 65."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Round to friendly numbers and do the math in your head. If the real answer is far from your estimate, check your work!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "door about 28, bar about 10",
+        "28 - 10 = 18"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "About how far is each end from the edge?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About how far",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "9 inches",
+        "hear": "9 inches"
+       },
+       {
+        "id": "no",
+        "t": "18 inches",
+        "hear": "18 inches"
+       }
+      ],
+      "right": "ok",
+      "hint": "There are two ends to share the space.",
+      "not_yet": "Not quite yet. 18 inches is the space for both ends together. Each end gets half: about 9.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "18 ÷ 2 = 9"
+       }
+      ],
+      "after": [
+       {
+        "t": "Round, then check!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Round, then check."
+    }
+   ]
+  }
+ ]
+}

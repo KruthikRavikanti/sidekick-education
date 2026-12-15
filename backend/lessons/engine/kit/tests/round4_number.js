@@ -371,3 +371,24 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
 refuses('write: refuses a line that runs off the board', () => run('write', { lines: ['The experiment was conducted carefully, and it was super awesome.'] }));
 refuses('write: refuses an added line that runs off the board', () => run('write', { lines: ['ok'] }, [{ op: 'line', text: 'The experiment was conducted carefully, and it was super awesome.' }]));
 ok('write: a long line is fine at small size', run('write', { lines: ['The experiment was conducted carefully, and it was great.'], size: 'small' }).html.length > 0);
+
+// liketerms: fraction coefficients add exactly
+{
+  const r = run('liketerms', { terms: ['1/2a', '3', '3/2a'] }, [{ op: 'sort' }, { op: 'combine' }]);
+  ok('liketerms: 1/2a + 3/2a = 2a', r.s.T.length === 2 && r.s.T[0].c === 2 && r.s.T[0].v === 'a' && r.s.T[1].c === 3, r.s.T);
+  const q = run('liketerms', { terms: ['1/3x', '1/3x', '1/3x', '1'] }, [{ op: 'sort' }, { op: 'combine' }]);
+  ok('liketerms: thirds add to exactly 1x', q.s.T[0].c === 1 && q.text.includes('x'), q.s.T);
+  const h = run('liketerms', { terms: ['3/4x', '-1/4x'] }, [{ op: 'sort' }, { op: 'combine' }]);
+  ok('liketerms: 3/4x - 1/4x shows 1/2 stacked', h.html.includes('<span class="fr"><b>1</b><b>2</b></span>x'));
+  const w = run('liketerms', { terms: ['3x', '5', '-x', '2'] }, [{ op: 'sort' }, { op: 'combine' }]);
+  ok('liketerms: whole numbers unchanged', w.text.includes('2x') && w.text.includes('7'));
+  refuses('liketerms: refuses a zero bottom', () => run('liketerms', { terms: ['1/0x', '2'] }));
+}
+
+// percentbar: dollars keep two decimals
+{
+  const r = run('percentbar', { whole: 12, pct: 10, marks: 10, unit: '$' }, [{ op: 'label' }]);
+  ok('percentbar: $1.20, not $1.2', r.text.includes('$1.20') && !/\$1\.2(?!0)/.test(r.text), r.text.slice(0, 200));
+  const w = run('percentbar', { whole: 80, pct: 25, unit: '$' }, [{ op: 'label' }]);
+  ok('percentbar: whole dollars stay whole', w.text.includes('$20') && !w.text.includes('$20.00'));
+}
