@@ -1,0 +1,79 @@
+{
+  "id": "w-k-3-1",
+  "tag": "WRITING · TELL WHAT HAPPENED",
+  "title": "First, next, then",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "W.K.3-1", "name": "Tell about one or more events in order", "slip": "Lists things that are not connected"},
+  "source": {"label": "A problem like yours", "title": "My morning", "problem": "Draw and write about something you did today. What happened first? Next?", "kid_answer": "", "answer": "woke up, ate breakfast, rode the bus", "open": true},
+  "facts": [],
+  "trick": "Tell it like a path: first, next, then.",
+  "end": "First I woke up. Next I ate. Then I rode the bus!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "The page says, write about something you did today.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pn", "piece": "panels", "at": "full", "big": true, "captions": false, "panels": [{"icons": ["egg", "cup"], "t": "I ate breakfast."}, {"icons": ["bus"], "t": "I rode the bus."}, {"icons": ["bed", "sun"], "t": "I woke up."}]}]},
+        "What happened first? Next? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which writing tells about one morning?"},
+      {"turn": {"type": "choose", "ask": "One morning?",
+        "options": [{"id": "list", "t": "Cats purr. It rains.", "hear": "Cats purr. It rains."}, {"id": "day", "t": "I woke up. I ate.", "hear": "I woke up. Then I ate."}],
+        "right": "day",
+        "hint": "Which one is about the same morning?",
+        "reply": {
+          "list": ["Those are true, and lots of kids list different things.", "But writing about your day tells what happened, one thing after another."],
+          "day": "Yes! One thing led to the next."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "These pictures are mixed up. Let's put them in order.",
+        {"t": "First, I woke up.", "do": [{"op": "swap", "id": "pn", "i": 0, "j": 2, "when": 0.1}, {"op": "words", "id": "pn", "i": 0, "text": "First, I woke up.", "when": 0.4}]},
+        {"t": "Next, I ate breakfast.", "do": [{"op": "swap", "id": "pn", "i": 1, "j": 2, "when": 0.1}, {"op": "words", "id": "pn", "i": 1, "text": "Next, I ate breakfast.", "when": 0.4}]},
+        {"t": "Then, I rode the bus.", "do": [{"op": "words", "id": "pn", "i": 2, "text": "Then, I rode the bus.", "when": 0.3}, {"op": "numbers", "id": "pn", "show": true, "when": 0.6}]},
+        "First, next, then. Each part leads to the next part."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pn"}, {"op": "put", "id": "pn2", "piece": "panels", "at": "full", "big": true, "numbers": true, "panels": [{"icons": ["shoe"], "t": "I put on shoes."}, {"icons": ["tree"], "t": "I went to the park."}, {"icons": [], "t": ""}]}]},
+      {"say": "Your turn! I put on shoes. I went to the park. What happened next?"},
+      {"turn": {"type": "choose", "ask": "What came next?", "must": true,
+        "options": [{"id": "fish", "t": "Fish can swim.", "hear": "Fish can swim."}, {"id": "ball", "t": "I played ball.", "hear": "I played ball."}],
+        "right": "ball",
+        "hint": "What do you do at the park?",
+        "not_yet": "Not quite yet. That isn't about the trip to the park. What happened there?",
+        "then": [{"op": "pics", "id": "pn2", "i": 2, "icons": ["ball"]}, {"op": "words", "id": "pn2", "i": 2, "text": "I played ball."}],
+        "after": "Shoes, park, ball. It all goes together!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Tell it like a path: first, next, then!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pn2"}, {"op": "put", "id": "pc", "piece": "pictures", "at": "full", "count": false, "big": true, "groups": [{"n": 1, "icon": "bus", "label": "bus"}, {"n": 1, "icon": "bed", "label": "wake up"}, {"n": 1, "icon": "egg", "label": "eat"}]}]},
+      {"say": ["Now back to the problem.", "Tap the pictures in the order they happened."]},
+      {"turn": {"type": "order", "ask": "What happened first?", "items": ["icon:bus", "icon:bed", "icon:egg"], "right": [1, 2, 0],
+        "hint": "What do you do right when you wake?",
+        "not_yet": "Not quite yet. You wake up first, then eat.",
+        "then": [{"op": "putaway", "id": "pc"}, {"op": "put", "id": "pn3", "piece": "panels", "at": "full", "big": true, "numbers": true, "panels": [{"icons": ["bed", "sun"], "t": "First, I woke up."}, {"icons": ["egg", "cup"], "t": "Next, I ate."}, {"icons": ["bus"], "t": "Then, I rode the bus."}]}],
+        "after": [{"t": "First I woke up. Next I ate. Then I rode the bus!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "That's a story about your morning, in order."}
+    ]}
+  ]
+}

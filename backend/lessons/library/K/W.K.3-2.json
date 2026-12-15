@@ -1,0 +1,77 @@
+{
+  "id": "w-k-3-2",
+  "tag": "WRITING · HOW DID IT FEEL",
+  "title": "End with how you felt",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "W.K.3-2", "name": "React to what happened", "slip": "Leaves out any reaction or ending"},
+  "source": {"label": "A problem like yours", "title": "My day at the park", "problem": "I put on shoes. I went to the park. I played ball. Add how you felt about it.", "kid_answer": "", "answer": "It was fun!", "open": true},
+  "facts": [],
+  "trick": "End with a feeling: It was fun! I felt happy!",
+  "end": "It was fun! Now your story has an ending.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a story. I put on shoes. I went to the park. I played ball.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pn", "piece": "panels", "at": "full", "big": true, "panels": [{"icons": ["shoe"], "t": "I put on shoes."}, {"icons": ["tree"], "t": "I went to the park."}, {"icons": ["ball"], "t": "I played ball."}, {"icons": [], "t": ""}]}]},
+        "The page says, add how you felt about it. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What should go at the end?"},
+      {"turn": {"type": "choose", "ask": "The end says...",
+        "options": [{"id": "more", "t": "I ran.", "hear": "I ran."}, {"id": "felt", "t": "It was fun!", "hear": "It was fun!"}],
+        "right": "felt",
+        "hint": "The page asks how you felt.",
+        "reply": {
+          "more": ["That's one more thing that happened. Lots of kids stop there.", "But the page asks how you felt. A good ending tells that."],
+          "felt": "Yes! That tells how you felt."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "A story tells what happened. Then the ending tells how it felt.",
+        {"t": "Was the park fun? Yes! So I write, I felt happy!", "do": [{"op": "pics", "id": "pn", "i": 3, "icons": ["heart"], "when": 0.4}, {"op": "words", "id": "pn", "i": 3, "text": "I felt happy!", "when": 0.7}]},
+        {"t": "Happy, sad, scared, proud. Feeling words make a great ending.", "do": [{"op": "color", "id": "pn", "i": 3, "style": "sun", "when": 0.1}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pn"}, {"op": "put", "id": "pn2", "piece": "panels", "at": "full", "big": true, "panels": [{"icons": ["ball"], "t": "I lost my ball."}, {"icons": ["bed"], "t": "I looked under the bed."}, {"icons": ["ball"], "t": "I found it!"}, {"icons": [], "t": ""}]}]},
+      {"say": "Your turn! I lost my ball. I looked under the bed. I found it! How did it feel?"},
+      {"turn": {"type": "choose", "ask": "How did it feel?", "must": true,
+        "options": [{"id": "glad", "t": "I was so glad!", "hear": "I was so glad!"}, {"id": "bed", "t": "I made my bed.", "hear": "I made my bed."}],
+        "right": "glad",
+        "hint": "How do you feel when you find something?",
+        "not_yet": "Not quite yet. That's something you did. How did you feel?",
+        "then": [{"op": "pics", "id": "pn2", "i": 3, "icons": ["heart"]}, {"op": "words", "id": "pn2", "i": 3, "text": "I was so glad!"}, {"op": "color", "id": "pn2", "i": 3, "style": "sun"}],
+        "after": "I was so glad! That's a feeling ending."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "End with a feeling: It was fun! I felt happy!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pn2"}, {"op": "put", "id": "pn3", "piece": "panels", "at": "full", "big": true, "panels": [{"icons": ["shoe"], "t": "I put on shoes."}, {"icons": ["tree"], "t": "I went to the park."}, {"icons": ["ball"], "t": "I played ball."}, {"icons": [], "t": ""}]}]},
+      {"say": ["Now back to the problem.", "Add how you felt. Tap the words in order: It was fun!"]},
+      {"turn": {"type": "order", "ask": "Add the ending", "items": ["fun!", "It", "was"], "right": [1, 2, 0],
+        "hint": "Start with It.",
+        "not_yet": "Not quite yet. Start with It, then was.",
+        "then": [{"op": "pics", "id": "pn3", "i": 3, "icons": ["heart"]}, {"op": "words", "id": "pn3", "i": 3, "text": "It was fun!"}, {"op": "color", "id": "pn3", "i": 3, "style": "sun"}],
+        "after": [{"t": "It was fun! Now your story has an ending.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "What happened, then how it felt. That's a whole story!"}
+    ]}
+  ]
+}

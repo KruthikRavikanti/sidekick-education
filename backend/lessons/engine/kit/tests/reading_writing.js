@@ -39,3 +39,4 @@ r = run('storyrows', SR, [{ op: 'tagcol', col: 0, as: 'same' }, { op: 'clear' }]
 refuses('storyrows needs two rows', () => run('storyrows', { rows: [SR.rows[0]] }));
 refuses('storyrows rows match', () => run('storyrows', { rows: [SR.rows[0], { name: 'Sam', panels: [{ icons: ['kite'], text: 'a' }, { icons: ['kite'], text: 'b' }] }] }));
 refuses('storyrows text short', () => run('storyrows', { rows: [{ name: 'A', panels: [{ icons: ['kite'], text: 'this is far too long' }, { icons: ['kite'], text: 'b' }] }, { name: 'B', panels: [{ icons: ['kite'], text: 'a' }, { icons: ['kite'], text: 'b' }] }] }));
+r = run('panels', { panels: [{ icons: ['bed'], t: 'I woke up.' }, { icons: [], t: '' }], big: true }, [{ op: 'pics', i: 1, icons: ['heart'] }, { op: 'words', i: 1, text: 'It was fun!' }]); ok('panels big class', /class="pnl big"/.test(r.html)); has('panels pics words', r, 'It was fun!'); ok('panels pics set', r.s.P[1].ic[0] === 'heart');

@@ -1,0 +1,78 @@
+{
+  "id": "w-k-2-2",
+  "tag": "WRITING · TELL A TRUE THING",
+  "title": "Add a true thing about your topic",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "W.K.2-2", "name": "Supply some information about the topic", "slip": "Writes only a one-word label"},
+  "source": {"label": "A problem like yours", "title": "My animal", "problem": "This is a dog. Add one true thing about your animal.", "kid_answer": "", "answer": "Dogs can bark.", "open": true},
+  "facts": [],
+  "trick": "Ask: what does it do? What does it have?",
+  "end": "Dogs can bark. That's a true thing about dogs!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's some writing. This is a dog.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "sp", "piece": "storypage", "at": "full", "lines": ["This is a dog."], "icon": "dog", "bigpic": true}]},
+        "The page says, add one true thing about your animal. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which one tells a true thing about dogs?"},
+      {"turn": {"type": "choose", "ask": "A true thing?",
+        "options": [{"id": "label", "t": "dog", "hear": "dog"}, {"id": "fact", "t": "Dogs can bark.", "hear": "Dogs can bark."}],
+        "right": "fact",
+        "hint": "What does a dog do?",
+        "reply": {
+          "label": ["Dog is a label, and lots of kids write just one word.", "A true thing tells something more: what a dog does or has."],
+          "fact": "Yes! Let's find more true things."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "sp"}, {"op": "put", "id": "sp2", "piece": "storypage", "at": "full", "lines": ["Dogs can bark.", "Dogs have fur."], "icon": "dog"}]},
+      {"say": [
+        "To find a true thing, I ask two questions.",
+        {"t": "What does a dog do? Dogs can bark!", "do": [{"op": "light", "id": "sp2", "words": [1, 2], "when": 0.5}]},
+        {"t": "What does a dog have? Dogs have fur!", "do": [{"op": "light", "id": "sp2", "words": [1, 2, 4, 5], "when": 0.5}]},
+        "Each one tells the reader something new about dogs."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sp2"}, {"op": "put", "id": "sp3", "piece": "storypage", "at": "full", "lines": ["This is a cat."], "icon": "cat", "bigpic": true}]},
+      {"say": "Your turn! This is a cat. Which one tells a true thing about cats?"},
+      {"turn": {"type": "choose", "ask": "A true thing?", "must": true,
+        "options": [{"id": "purr", "t": "Cats can purr.", "hear": "Cats can purr."}, {"id": "label", "t": "cat", "hear": "cat"}],
+        "right": "purr",
+        "hint": "What does a cat do?",
+        "not_yet": "Not quite yet. That's only a label. What does a cat do?",
+        "after": "Cats can purr. That's a true thing!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Ask: what does it do? What does it have?"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sp3"}, {"op": "put", "id": "sp4", "piece": "storypage", "at": "full", "lines": ["This is a dog."], "icon": "dog", "bigpic": true}]},
+      {"say": ["Now back to the problem.", "Add a true thing. Tap the words in order: Dogs can bark."]},
+      {"turn": {"type": "order", "ask": "Add a true thing", "items": ["bark.", "Dogs", "can"], "right": [1, 2, 0],
+        "hint": "Start with Dogs.",
+        "not_yet": "Not quite yet. Start with Dogs, then can.",
+        "then": [{"op": "putaway", "id": "sp4"}, {"op": "put", "id": "sp5", "piece": "storypage", "at": "full", "lines": ["This is a dog.", "Dogs can bark."], "icon": "dog"}, {"op": "light", "id": "sp5", "words": [4, 5, 6]}],
+        "after": [{"t": "Dogs can bark. That's a true thing about dogs!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "A topic and a true thing. Now that's real writing!"}
+    ]}
+  ]
+}
