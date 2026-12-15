@@ -1,0 +1,469 @@
+{
+ "id": "g7-spa1-2",
+ "tag": "SAMPLES · RANDOM OR NOT",
+ "title": "Random beats big",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.A.1-2",
+  "name": "Know random sampling gives representative samples",
+  "slip": "Trusts a big sample of volunteers"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Online poll",
+  "problem": "Which is more trustworthy: 500 people who chose to answer an online poll, or 100 people picked at random? Does a bigger sample always mean a better sample?",
+  "kid_answer": "",
+  "answer": "The 100 picked at random; no, it must be random",
+  "open": true
+ },
+ "facts": [
+  "60 × 19 ÷ 20 = 57",
+  "60 × 4 ÷ 10 = 24"
+ ],
+ "trick": "A random sample is fair even when it is small. People who choose to answer often care more, so a big group of volunteers can still be biased.",
+ "end": "Random beats big!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a poll.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "sample",
+         "at": "full",
+         "rows": 6,
+         "cols": 10,
+         "marked": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          24,
+          37,
+          45,
+          52,
+          58
+         ],
+         "trait": "yes"
+        }
+       ]
+      },
+      "A poll asks 60 kids: should lunch be longer?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "500 people chose to answer. Is that more trustworthy than 100 picked at random?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The 500?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who chooses to answer a poll?",
+      "reply": {
+       "yes": [
+        "Lots of kids trust the bigger number.",
+        "People who choose to answer often feel strongly, so they don't look like everyone."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The kids who care most rush to answer. They sit up top.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "cells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "19 of 20 say yes, so we'd guess 57 of 60.",
+       "do": [
+        {
+         "op": "estimate",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Really, 24 say yes. A big sample, but biased.",
+       "do": [
+        {
+         "op": "truth",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now pick just 10 at random.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "sample",
+         "at": "full",
+         "rows": 6,
+         "cols": 10,
+         "marked": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          24,
+          37,
+          45,
+          52,
+          58
+         ],
+         "trait": "yes"
+        },
+        {
+         "op": "pick",
+         "id": "w",
+         "cells": [
+          3,
+          11,
+          22,
+          24,
+          31,
+          37,
+          44,
+          49,
+          53,
+          57
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "4 of 10 say yes, so about 24 of 60. Right on!",
+       "do": [
+        {
+         "op": "estimate",
+         "id": "w",
+         "when": 0.4
+        },
+        {
+         "op": "truth",
+         "id": "w",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "bigger sample = better?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does a bigger sample always mean a better sample?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always better?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it must be random",
+        "hear": "no, it must be random"
+       },
+       {
+        "id": "no",
+        "t": "yes, always",
+        "hear": "yes, always"
+       }
+      ],
+      "right": "ok",
+      "hint": "Think of the 20 kids who rushed to answer.",
+      "not_yet": "Not quite yet. The 20 volunteers were biased. A sample has to be random to be fair.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "only if it's random"
+       }
+      ],
+      "after": "Random beats big!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A random sample is fair even when it is small. People who choose to answer often care more, so a big group of volunteers can still be biased!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "500 volunteers or 100 at random?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is more trustworthy: 500 who chose to answer, or 100 picked at random?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Trust which?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "100 picked at random",
+        "hear": "100 picked at random"
+       },
+       {
+        "id": "no",
+        "t": "500 who chose to answer",
+        "hear": "500 who chose to answer"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who chooses to answer an online poll?",
+      "not_yet": "Not quite yet. People who choose to answer can be biased. The random 100 are fairer.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "random is fair"
+       }
+      ],
+      "after": [
+       {
+        "t": "Random beats big!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Random beats big."
+    }
+   ]
+  }
+ ]
+}

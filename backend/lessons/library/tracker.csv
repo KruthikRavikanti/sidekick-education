@@ -979,14 +979,14 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 978,7.RP.A.3-1,7,Math,Ratios & Proportional Relationships,Multistep ratio and percent problems,Solve percent increase and decrease problems,done,7/7.RP.A.3-1.json,pass,pass,2026-12-15 15:11,Grade 7 ratios and percents
 979,7.RP.A.3-2,7,Math,Ratios & Proportional Relationships,Multistep ratio and percent problems,"Solve tax, tip, discount, interest problems",done,7/7.RP.A.3-2.json,pass,pass,2026-12-15 15:11,Grade 7 ratios and percents
 980,7.RP.A.3-3,7,Math,Ratios & Proportional Relationships,Multistep ratio and percent problems,Find percent error,done,7/7.RP.A.3-3.json,pass,pass,2026-12-15 15:11,Grade 7 ratios and percents
-981,7.SP.A.1-1,7,Math,Statistics & Probability,Samples and populations,Know a sample can represent a population,todo,7/7.SP.A.1-1.json,,,,
-982,7.SP.A.1-2,7,Math,Statistics & Probability,Samples and populations,Know random sampling gives representative samples,todo,7/7.SP.A.1-2.json,,,,
-983,7.SP.A.2-1,7,Math,Statistics & Probability,Inferences from random samples,Estimate a population value from a sample,todo,7/7.SP.A.2-1.json,,,,
-984,7.SP.A.2-2,7,Math,Statistics & Probability,Inferences from random samples,Use multiple samples to judge variation,todo,7/7.SP.A.2-2.json,,,,
-985,7.SP.B.3-1,7,Math,Statistics & Probability,Compare two distributions visually,Judge overlap of two distributions,todo,7/7.SP.B.3-1.json,,,,
-986,7.SP.B.3-2,7,Math,Statistics & Probability,Compare two distributions visually,Express the difference in centers as a multiple of spread,todo,7/7.SP.B.3-2.json,,,,
-987,7.SP.B.4-1,7,Math,Statistics & Probability,Compare populations with center and spread,Use measures of center and variability to compare two samples,todo,7/7.SP.B.4-1.json,,,,
-988,7.SP.B.4-2,7,Math,Statistics & Probability,Compare populations with center and spread,Draw informal conclusions,todo,7/7.SP.B.4-2.json,,,,
+981,7.SP.A.1-1,7,Math,Statistics & Probability,Samples and populations,Know a sample can represent a population,done,7/7.SP.A.1-1.json,pass,pass,2026-12-15 15:19,Grade 7 sampling and comparing data
+982,7.SP.A.1-2,7,Math,Statistics & Probability,Samples and populations,Know random sampling gives representative samples,done,7/7.SP.A.1-2.json,pass,pass,2026-12-15 15:20,Grade 7 sampling and comparing data
+983,7.SP.A.2-1,7,Math,Statistics & Probability,Inferences from random samples,Estimate a population value from a sample,done,7/7.SP.A.2-1.json,pass,pass,2026-12-15 15:20,Grade 7 sampling and comparing data
+984,7.SP.A.2-2,7,Math,Statistics & Probability,Inferences from random samples,Use multiple samples to judge variation,done,7/7.SP.A.2-2.json,pass,pass,2026-12-15 15:24,Grade 7 sampling and comparing data
+985,7.SP.B.3-1,7,Math,Statistics & Probability,Compare two distributions visually,Judge overlap of two distributions,done,7/7.SP.B.3-1.json,pass,pass,2026-12-15 15:23,Grade 7 sampling and comparing data
+986,7.SP.B.3-2,7,Math,Statistics & Probability,Compare two distributions visually,Express the difference in centers as a multiple of spread,done,7/7.SP.B.3-2.json,pass,pass,2026-12-15 15:23,Grade 7 sampling and comparing data
+987,7.SP.B.4-1,7,Math,Statistics & Probability,Compare populations with center and spread,Use measures of center and variability to compare two samples,done,7/7.SP.B.4-1.json,pass,pass,2026-12-15 15:24,Grade 7 sampling and comparing data
+988,7.SP.B.4-2,7,Math,Statistics & Probability,Compare populations with center and spread,Draw informal conclusions,done,7/7.SP.B.4-2.json,pass,pass,2026-12-15 15:24,Grade 7 sampling and comparing data
 989,7.SP.C.5-1,7,Math,Statistics & Probability,Probability from 0 to 1,Express probability as a number from 0 to 1,todo,7/7.SP.C.5-1.json,,,,
 990,7.SP.C.5-2,7,Math,Statistics & Probability,Probability from 0 to 1,"Interpret near 0, near 1/2, near 1",todo,7/7.SP.C.5-2.json,,,,
 991,7.SP.C.6-1,7,Math,Statistics & Probability,Experimental probability,Estimate probability from long-run frequency,todo,7/7.SP.C.6-1.json,,,,

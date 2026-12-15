@@ -1,0 +1,436 @@
+{
+ "id": "g7-spa2-2",
+ "tag": "SAMPLES · THEY VARY",
+ "title": "Samples vary a little",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.A.2-2",
+  "name": "Use multiple samples to judge variation",
+  "slip": "Expects every sample to give the same number"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two samples",
+  "problem": "Two random samples of 40 give 10 walkers and 13 walkers. Is something off? Would you expect a third sample to give exactly 10?",
+  "kid_answer": "",
+  "answer": "No, samples vary a little; not necessarily",
+  "open": true
+ },
+ "facts": [
+  "60 × 3 ÷ 10 = 18",
+  "60 × 2 ÷ 10 = 12",
+  "10 + 5 = 15"
+ ],
+ "trick": "Each random sample is a little different, so their results vary. Many samples cluster around the true value.",
+ "end": "Samples vary a little!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two samples.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "sample 1: 10 walk",
+          "sample 2: 13 walk"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two random samples of 40 students."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The two samples don't match. Is one of them a mistake?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A mistake?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would two random handfuls be exactly the same?",
+      "reply": {
+       "yes": [
+        "Lots of kids expect samples to match exactly.",
+        "Random samples pick different kids, so they vary a little."
+       ],
+       "no": "Right! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's a crowd of 60. Pick 10 at random.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "sample",
+         "at": "full",
+         "rows": 6,
+         "cols": 10,
+         "marked": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          14,
+          25,
+          33,
+          41,
+          56
+         ],
+         "trait": "soccer"
+        },
+        {
+         "op": "pick",
+         "id": "w",
+         "cells": [
+          3,
+          14,
+          21,
+          27,
+          33,
+          38,
+          44,
+          49,
+          52,
+          58
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "3 of 10 like soccer, so about 18.",
+       "do": [
+        {
+         "op": "estimate",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Put them back and pick 10 more at random.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "w",
+         "when": 0.2
+        },
+        {
+         "op": "pick",
+         "id": "w",
+         "cells": [
+          2,
+          16,
+          20,
+          25,
+          34,
+          40,
+          47,
+          51,
+          55,
+          59
+         ],
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "This time 2 of 10, so about 12.",
+       "do": [
+        {
+         "op": "estimate",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Different, but both near the truth, 15.",
+       "do": [
+        {
+         "op": "truth",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "dotplot",
+       "at": "full",
+       "big": true,
+       "min": 7,
+       "max": 14,
+       "step": 1,
+       "counts": {
+        "8": 1,
+        "9": 2,
+        "10": 3,
+        "11": 3,
+        "12": 2,
+        "13": 1
+       },
+       "title": "walkers in each sample"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Here are 12 samples. Would a new sample give exactly 10?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exactly 10?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "not necessarily",
+        "hear": "not necessarily"
+       },
+       {
+        "id": "no",
+        "t": "yes, it must",
+        "hear": "yes, it must"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look how the samples spread out.",
+      "not_yet": "Not quite yet. The samples landed anywhere from 8 to 13. A new one could be any of those.",
+      "then": [
+       {
+        "op": "range",
+        "id": "y"
+       }
+      ],
+      "after": "Not necessarily!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each random sample is a little different, so their results vary. Many samples cluster around the true value!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "sample 1: 10 walk",
+        "sample 2: 13 walk"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Two samples gave 10 and 13 walkers. Is something off?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Something off?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, samples vary",
+        "hear": "no, samples vary"
+       },
+       {
+        "id": "no",
+        "t": "yes, one is a mistake",
+        "hear": "yes, one is a mistake"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do random samples ever match exactly?",
+      "not_yet": "Not quite yet. Random samples pick different people, so 10 and 13 are both fine.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "both are near the truth"
+       }
+      ],
+      "after": [
+       {
+        "t": "Samples vary a little!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Samples vary a little."
+    }
+   ]
+  }
+ ]
+}

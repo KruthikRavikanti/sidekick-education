@@ -1,0 +1,503 @@
+{
+ "id": "g7-spa1-1",
+ "tag": "SAMPLES · WHO TO ASK",
+ "title": "A fair sample is picked at random",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.A.1-1",
+  "name": "Know a sample can represent a population",
+  "slip": "Thinks any big group is a good sample"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Favorite sport",
+  "problem": "To learn the favorite sport of a whole school, is asking only the soccer team a good sample? Asking 50 students picked at random from the whole school: good sample?",
+  "kid_answer": "",
+  "answer": "No, it is biased; yes",
+  "open": true
+ },
+ "facts": [
+  "60 × 10 ÷ 10 = 60",
+  "60 × 3 ÷ 10 = 18",
+  "10 + 5 = 15"
+ ],
+ "trick": "A good sample looks like the whole group. Pick it at random from everyone, not from one group that sticks together.",
+ "end": "Pick at random from everyone!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a school.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "sample",
+         "at": "full",
+         "rows": 6,
+         "cols": 10,
+         "marked": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          14,
+          25,
+          33,
+          41,
+          56
+         ],
+         "trait": "soccer"
+        }
+       ]
+      },
+      "Here's a whole school. Orange dots like soccer best."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the soccer team a good sample, since it's a lot of people?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Good sample?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who is on the soccer team?",
+      "reply": {
+       "yes": [
+        "Lots of kids think more people is always better.",
+        "The soccer team all likes soccer. They don't look like the whole school."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Ask only the soccer team, sitting in the top row.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "cells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "All 10 like soccer, so we'd guess 60 out of 60.",
+       "do": [
+        {
+         "op": "estimate",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Really, only 15 like soccer. That sample was biased.",
+       "do": [
+        {
+         "op": "truth",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now pick 10 kids at random from everywhere.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "sample",
+         "at": "full",
+         "rows": 6,
+         "cols": 10,
+         "marked": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          14,
+          25,
+          33,
+          41,
+          56
+         ],
+         "trait": "soccer"
+        },
+        {
+         "op": "pick",
+         "id": "w",
+         "cells": [
+          3,
+          14,
+          21,
+          27,
+          33,
+          38,
+          44,
+          49,
+          52,
+          58
+         ],
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "3 of 10 like soccer, so about 18 of 60. That's close to 15!",
+       "do": [
+        {
+         "op": "estimate",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "sample",
+       "at": "full",
+       "rows": 6,
+       "cols": 10,
+       "marked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        25,
+        33,
+        41,
+        56
+       ],
+       "trait": "soccer"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 50 students picked at random from the whole school. Is that a good sample?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Good sample?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is anyone left out when you pick at random?",
+      "not_yet": "Not quite yet. Picking at random from everyone gives a sample that looks like the whole school.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "y",
+        "cells": [
+         3,
+         14,
+         21,
+         27,
+         33,
+         38,
+         44,
+         49,
+         52,
+         58
+        ]
+       },
+       {
+        "op": "estimate",
+        "id": "y"
+       }
+      ],
+      "after": "Yes, a fair sample!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A good sample looks like the whole group. Pick it at random from everyone, not from one group that sticks together!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sample",
+       "at": "full",
+       "rows": 6,
+       "cols": 10,
+       "marked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        25,
+        33,
+        41,
+        56
+       ],
+       "trait": "soccer"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "To learn the favorite sport of the whole school, is the soccer team a good sample?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Soccer team",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it's biased",
+        "hear": "no, it's biased"
+       },
+       {
+        "id": "no",
+        "t": "yes, it's a lot of people",
+        "hear": "yes, it's a lot of people"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do they look like the whole school?",
+      "not_yet": "Not quite yet. The soccer team all likes soccer, so the sample is biased.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "f",
+        "cells": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9
+        ]
+       },
+       {
+        "op": "estimate",
+        "id": "f"
+       },
+       {
+        "op": "truth",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Pick at random from everyone!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pick at random from everyone."
+    }
+   ]
+  }
+ ]
+}

@@ -568,3 +568,9 @@
 - percentchange takes names for its two bars (like actual and estimate) and a word for the percent (like error), so it also serves percent error. The default words are unchanged. Three tests.
 - Turn cards with three long choices do not fit; keep long choices to two.
 - A coordinate grid much taller than it is wide (like 0 to 4 across and 0 to 10 up) comes out thin. Give it a bigger y step so it is closer to square.
+
+## Grade 7 math 6: samples and comparing groups (7.SP.A.1-1 to 7.SP.B.4-2)
+
+- New piece twodots: two dot plots on one scale. It works out each group's mean, median, MAD, range and IQR from the data, shades the overlap (or says they just touch, or don't overlap), and measures how far apart the centers are, in MADs when both MADs match. Labels sit beside their lines so they stay readable. Four tests.
+- "gap" is banned, so the distance between two centers is called the distance or the difference. "wrong" is banned too: "Is one of them a mistake?", "Is something off?".
+- The checker can't tell whether a spoken count matches what a piece works out (a sample's count, say). Work the numbers out with the piece before writing the speech; one sample in 7.SP.A.2-2 had to be changed for this.

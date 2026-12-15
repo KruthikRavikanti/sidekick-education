@@ -474,3 +474,15 @@ ok('write: a long line is fine at small size', run('write', { lines: ['The exper
   ok('percentchange: default words unchanged', d.text.includes('was') && d.text.includes('25% less'), d.text);
   refuses('percentchange: refuses three names', () => run('percentchange', { from: 4, to: 5, names: ['a', 'b', 'c'] }));
 }
+
+// twodots: two groups compared by center and spread
+{
+  const T1 = { a: { label: 'Team A', data: [170, 174, 176, 180, 180, 184, 186, 190] }, b: { label: 'Team B', data: [180, 184, 186, 190, 190, 194, 196, 200] }, min: 165, max: 205, step: 5 };
+  const r = run('twodots', T1, [{ op: 'mean' }, { op: 'mad' }, { op: 'gap' }, { op: 'overlap' }]);
+  ok('twodots: means 180 and 190, MAD 5, 2 MADs apart', r.text.includes('mean 180') && r.text.includes('mean 190') && r.text.includes('MAD 5') && r.text.includes('10 apart = 2 MADs') && r.text.includes('overlap'), r.text);
+  const q = run('twodots', { a: { label: 'A', data: [76, 78, 80, 81, 83, 84, 86, 88] }, b: { label: 'B', data: [58, 62, 68, 72, 78, 82, 88, 92] }, min: 55, max: 95, step: 5 }, [{ op: 'median' }, { op: 'iqr' }]);
+  ok('twodots: medians 82 and 75, IQR 6 and 20', q.text.includes('median 82') && q.text.includes('median 75') && q.text.includes('IQR 6') && q.text.includes('IQR 20'), q.text);
+  const n = run('twodots', { a: { label: 'A', data: [1, 2, 3] }, b: { label: 'B', data: [7, 8, 9] }, min: 0, max: 10, step: 1 }, [{ op: 'overlap' }, { op: 'range' }]);
+  ok('twodots: no overlap, ranges 2', n.text.includes('no overlap') && n.text.includes('range 2'), n.text);
+  refuses('twodots: refuses data off the scale', () => run('twodots', { a: { data: [1, 2, 30] }, b: { data: [1, 2, 3] }, min: 0, max: 10, step: 1 }));
+}

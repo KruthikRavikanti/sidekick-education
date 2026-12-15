@@ -1,0 +1,462 @@
+{
+ "id": "g7-spb4-1",
+ "tag": "COMPARING DATA · CENTER AND SPREAD",
+ "title": "Center for higher, spread for steadier",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.B.4-1",
+  "name": "Use measures of center and variability to compare two samples",
+  "slip": "Compares one score from each group"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two classes",
+  "problem": "Class A: median 82, IQR 6. Class B: median 75, IQR 20. Which class scored higher overall, and which was more consistent? City X mean temp 70 with range 10; City Y mean 70 with range 40. Which is more variable?",
+  "kid_answer": "",
+  "answer": "Class A for both; City Y",
+  "open": true
+ },
+ "facts": [
+  "82 - 75 = 7",
+  "77 - 76 = 1",
+  "86 - 68 = 18",
+  "79 - 73 = 6",
+  "90 - 50 = 40",
+  "75 - 65 = 10"
+ ],
+ "trick": "Compare whole groups, not single people. The center tells which group is higher. The spread tells which is more consistent: a smaller spread is steadier.",
+ "end": "Center for higher, spread for steadier!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two classes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twodots",
+         "at": "full",
+         "a": {
+          "label": "Class A",
+          "data": [
+           76,
+           78,
+           80,
+           81,
+           83,
+           84,
+           86,
+           88
+          ]
+         },
+         "b": {
+          "label": "Class B",
+          "data": [
+           58,
+           62,
+           68,
+           72,
+           78,
+           82,
+           88,
+           92
+          ]
+         },
+         "min": 55,
+         "max": 95,
+         "step": 5
+        }
+       ]
+      },
+      "Test scores for two classes."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you compare the classes by picking one student from each?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One each?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is one student like the whole class?",
+      "reply": {
+       "yes": [
+        "Lots of kids compare just one score.",
+        "One student can be far from the rest. Compare the whole groups."
+       ],
+       "no": "Right! Compare whole groups."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's compare Class P and Class Q.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "twodots",
+         "at": "full",
+         "a": {
+          "label": "Class P",
+          "data": [
+           70,
+           72,
+           74,
+           75,
+           77,
+           78,
+           80,
+           82
+          ]
+         },
+         "b": {
+          "label": "Class Q",
+          "data": [
+           60,
+           66,
+           70,
+           74,
+           80,
+           84,
+           88,
+           94
+          ]
+         },
+         "min": 55,
+         "max": 95,
+         "step": 5
+        }
+       ]
+      },
+      {
+       "t": "The medians are 76 and 77, almost the same center.",
+       "do": [
+        {
+         "op": "median",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "But the middle half of Q is much wider: IQR 18 against 6.",
+       "do": [
+        {
+         "op": "iqr",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      "So Class P is more consistent."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twodots",
+       "at": "full",
+       "a": {
+        "label": "City X",
+        "data": [
+         65,
+         68,
+         70,
+         70,
+         72,
+         75
+        ]
+       },
+       "b": {
+        "label": "City Y",
+        "data": [
+         50,
+         60,
+         70,
+         70,
+         80,
+         90
+        ]
+       },
+       "min": 45,
+       "max": 95,
+       "step": 5
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Both cities have a mean of 70. Which is more variable?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More variable",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "City Y",
+        "hear": "City Y"
+       },
+       {
+        "id": "no",
+        "t": "City X",
+        "hear": "City X"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one spreads out more?",
+      "not_yet": "Not quite yet. City Y's range is 40, and City X's is only 10. City Y varies more.",
+      "then": [
+       {
+        "op": "mean",
+        "id": "y"
+       },
+       {
+        "op": "range",
+        "id": "y"
+       }
+      ],
+      "after": "City Y!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Compare whole groups, not single people. The center tells which group is higher. The spread tells which is more consistent: a smaller spread is steadier!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twodots",
+       "at": "full",
+       "a": {
+        "label": "Class A",
+        "data": [
+         76,
+         78,
+         80,
+         81,
+         83,
+         84,
+         86,
+         88
+        ]
+       },
+       "b": {
+        "label": "Class B",
+        "data": [
+         58,
+         62,
+         68,
+         72,
+         78,
+         82,
+         88,
+         92
+        ]
+       },
+       "min": 55,
+       "max": 95,
+       "step": 5
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Class A: median 82, IQR 6. Class B: median 75, IQR 20. What can you say about Class A?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Class A is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "higher and steadier",
+        "hear": "higher and steadier"
+       },
+       {
+        "id": "no",
+        "t": "higher, less steady",
+        "hear": "higher, less steady"
+       }
+      ],
+      "right": "ok",
+      "hint": "Compare the medians, then the IQRs.",
+      "not_yet": "Not quite yet. Class A's median is 82, higher than 75. Its IQR is 6, smaller than 20, so it's more consistent.",
+      "then": [
+       {
+        "op": "median",
+        "id": "f"
+       },
+       {
+        "op": "iqr",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Center for higher, spread for steadier!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Center for higher, spread for steadier."
+    }
+   ]
+  }
+ ]
+}

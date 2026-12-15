@@ -1,0 +1,476 @@
+{
+ "id": "g7-spb4-2",
+ "tag": "COMPARING DATA · FAIR CONCLUSIONS",
+ "title": "Tiny difference, big spread: can't tell",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.B.4-2",
+  "name": "Draw informal conclusions",
+  "slip": "Calls a tiny difference a clear win"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Who did better?",
+  "problem": "Class A's mean is 80.2 and Class B's is 80.0, from samples of 10. Can you say A is clearly better? Medians of 82 and 60 with small spreads: a real difference?",
+  "kid_answer": "",
+  "answer": "No, the difference is tiny compared with the variation; likely yes",
+  "open": true
+ },
+ "facts": [
+  "30.5 - 30 = 0.5",
+  "80.2 - 80 = 0.2",
+  "82 - 60 = 22"
+ ],
+ "trick": "A difference only counts if it is big compared with the spread. A tiny difference with lots of overlap could just be chance.",
+ "end": "Tiny difference, big spread: can't tell!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two classes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twodots",
+         "at": "full",
+         "a": {
+          "label": "Class A",
+          "data": [
+           70,
+           72,
+           75,
+           78,
+           80,
+           81,
+           83,
+           85,
+           88,
+           90
+          ]
+         },
+         "b": {
+          "label": "Class B",
+          "data": [
+           68,
+           72,
+           74,
+           78,
+           80,
+           80,
+           84,
+           86,
+           88,
+           90
+          ]
+         },
+         "min": 65,
+         "max": 95,
+         "step": 5
+        }
+       ]
+      },
+      "Two classes, 10 scores each."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Class A's mean is 0.2 higher. Is Class A clearly better?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Clearly better?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How big is 0.2 next to the spread?",
+      "reply": {
+       "yes": [
+        "Lots of kids call any difference a win.",
+        "0.2 is tiny next to how spread out the scores are."
+       ],
+       "no": "Right! Let's look closer."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here are two groups with means 30.5 and 30.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "twodots",
+         "at": "full",
+         "a": {
+          "label": "Group A",
+          "data": [
+           20,
+           24,
+           27,
+           30,
+           31,
+           33,
+           36,
+           43
+          ]
+         },
+         "b": {
+          "label": "Group B",
+          "data": [
+           19,
+           23,
+           27,
+           29,
+           31,
+           33,
+           36,
+           42
+          ]
+         },
+         "min": 15,
+         "max": 45,
+         "step": 5
+        },
+        {
+         "op": "mean",
+         "id": "w",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "The means differ by only 0.5, but each group spreads out a lot.",
+       "do": [
+        {
+         "op": "range",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "They overlap almost completely.",
+       "do": [
+        {
+         "op": "overlap",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      "So we can't say one group is really higher."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twodots",
+       "at": "full",
+       "a": {
+        "label": "Group A",
+        "data": [
+         78,
+         80,
+         81,
+         82,
+         82,
+         83,
+         84,
+         86
+        ]
+       },
+       "b": {
+        "label": "Group B",
+        "data": [
+         56,
+         58,
+         59,
+         60,
+         60,
+         61,
+         62,
+         64
+        ]
+       },
+       "min": 50,
+       "max": 90,
+       "step": 5
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Medians of 82 and 60, with small spreads. Is that a real difference?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Real difference?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "likely yes",
+        "hear": "likely yes"
+       },
+       {
+        "id": "no",
+        "t": "can't tell",
+        "hear": "can't tell"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do the groups overlap at all?",
+      "not_yet": "Not quite yet. The medians differ by 22, and the groups don't overlap at all. That's very likely a real difference.",
+      "then": [
+       {
+        "op": "median",
+        "id": "y"
+       },
+       {
+        "op": "overlap",
+        "id": "y"
+       }
+      ],
+      "after": "Likely yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A difference only counts if it is big compared with the spread. A tiny difference with lots of overlap could just be chance!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twodots",
+       "at": "full",
+       "a": {
+        "label": "Class A",
+        "data": [
+         70,
+         72,
+         75,
+         78,
+         80,
+         81,
+         83,
+         85,
+         88,
+         90
+        ]
+       },
+       "b": {
+        "label": "Class B",
+        "data": [
+         68,
+         72,
+         74,
+         78,
+         80,
+         80,
+         84,
+         86,
+         88,
+         90
+        ]
+       },
+       "min": 65,
+       "max": 95,
+       "step": 5
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Means of 80.2 and 80.0, from samples of 10. Is Class A clearly better?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A clearly better?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, too close to tell",
+        "hear": "no, too close to tell"
+       },
+       {
+        "id": "no",
+        "t": "yes, 80.2 is higher",
+        "hear": "yes, 80.2 is higher"
+       }
+      ],
+      "right": "ok",
+      "hint": "How big is 0.2 next to the spread?",
+      "not_yet": "Not quite yet. The difference is only 0.2, and the scores overlap almost completely. We can't say A is better.",
+      "then": [
+       {
+        "op": "mean",
+        "id": "f"
+       },
+       {
+        "op": "overlap",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Tiny difference, big spread: can't tell!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tiny difference, big spread: can't tell."
+    }
+   ]
+  }
+ ]
+}

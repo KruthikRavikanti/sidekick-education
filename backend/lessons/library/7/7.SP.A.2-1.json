@@ -1,0 +1,370 @@
+{
+ "id": "g7-spa2-1",
+ "tag": "SAMPLES · SCALE UP",
+ "title": "Scale the sample up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.A.2-1",
+  "name": "Estimate a population value from a sample",
+  "slip": "Gives the sample count as the answer for everyone"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Walking to school",
+  "problem": "In a random sample of 40 students, 10 walk to school. The school has 600 students. About how many walk? 6 of 30 sampled bulbs are defective. Estimate for 1,000 bulbs.",
+  "kid_answer": "",
+  "answer": "150; 200",
+  "open": true
+ },
+ "facts": [
+  "400 ÷ 20 = 20",
+  "3 × 20 = 60",
+  "6 × 1000 ÷ 30 = 200",
+  "600 ÷ 40 = 15",
+  "10 × 15 = 150"
+ ],
+ "trick": "A sample is a small copy of the whole group. Scale it up with equal ratios: the same fraction of everyone.",
+ "end": "Scale the sample up!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sample.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "10 of 40 walk",
+          "school: 600"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "In a sample of 40 students, 10 walk. The school has 600."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the answer for the whole school just 10?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just 10?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The sample is only 40 of the 600.",
+      "reply": {
+       "yes": [
+        "Lots of kids give the sample number.",
+        "10 is only for the 40 we asked. Scale up to all 600."
+       ],
+       "no": "Right! Let's scale up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try: 3 of 20 kids like spinach. The school has 400.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "proportion",
+         "at": "full",
+         "a": 3,
+         "b": 20,
+         "c": "?",
+         "d": 400,
+         "names": [
+          "spinach",
+          "kids"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "20 grows to 400. That's 20 times as many.",
+       "do": [
+        {
+         "op": "scale",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So the 3 grows 20 times too: 3 × 20 = 60.",
+       "do": [
+        {
+         "op": "solve",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "About 60 kids in the school like spinach."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "proportion",
+       "at": "full",
+       "a": 6,
+       "b": 30,
+       "c": "?",
+       "d": 1000,
+       "names": [
+        "defective",
+        "bulbs"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 6 of 30 sampled bulbs are defective. Estimate for 1,000 bulbs."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Defective",
+      "right": 200,
+      "proof": "6 × 1000 ÷ 30 = 200",
+      "tiles": [
+       200,
+       6,
+       600
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "cross",
+        "id": "y"
+       },
+       {
+        "op": "products",
+        "id": "y"
+       },
+       {
+        "op": "solve",
+        "id": "y"
+       }
+      ],
+      "hint": "Same fraction of 1,000 as of 30.",
+      "not_yet": "Not quite yet. 6 out of 30 is one fifth. One fifth of 1,000 is 200.",
+      "after": "About 200!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A sample is a small copy of the whole group. Scale it up with equal ratios: the same fraction of everyone!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "proportion",
+       "at": "full",
+       "a": 10,
+       "b": 40,
+       "c": "?",
+       "d": 600,
+       "names": [
+        "walk",
+        "students"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A sample of 40 has 10 walkers. About how many of the 600 students walk?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Walkers",
+      "right": 150,
+      "proof": "10 × 15 = 150",
+      "tiles": [
+       150,
+       10,
+       240
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "scale",
+        "id": "f"
+       },
+       {
+        "op": "solve",
+        "id": "f"
+       }
+      ],
+      "hint": "40 grows to 600. How many times as many?",
+      "not_yet": "Not quite yet. 600 is 15 times 40, so 10 × 15 = 150 walk.",
+      "after": [
+       {
+        "t": "Scale the sample up!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Scale the sample up."
+    }
+   ]
+  }
+ ]
+}

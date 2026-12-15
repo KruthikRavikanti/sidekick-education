@@ -1,0 +1,487 @@
+{
+ "id": "g7-spb3-1",
+ "tag": "COMPARING DATA · OVERLAP",
+ "title": "Look at the centers and the spread",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.B.3-1",
+  "name": "Judge overlap of two distributions",
+  "slip": "Compares only the centers"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two teams",
+  "problem": "Team A heights center at 180 cm and Team B at 190 cm; both spread about 5 cm. Do the plots overlap a lot or a little? Means 50 and 51 with spreads of 10. Overlap a lot or a little?",
+  "kid_answer": "",
+  "answer": "A little, the centers are 2 spreads apart; a lot",
+  "open": true
+ },
+ "facts": [
+  "32 - 20 = 12",
+  "12 ÷ 3 = 4",
+  "190 - 180 = 10",
+  "10 ÷ 5 = 2",
+  "51 - 50 = 1"
+ ],
+ "trick": "To compare two groups, look at how far apart the centers are. Then look at how spread out each group is. Far apart with small spreads means little overlap.",
+ "end": "Centers and spread!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two teams.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twodots",
+         "at": "full",
+         "a": {
+          "label": "Team A",
+          "data": [
+           170,
+           174,
+           176,
+           180,
+           180,
+           184,
+           186,
+           190
+          ]
+         },
+         "b": {
+          "label": "Team B",
+          "data": [
+           180,
+           184,
+           186,
+           190,
+           190,
+           194,
+           196,
+           200
+          ]
+         },
+         "min": 165,
+         "max": 205,
+         "step": 5
+        }
+       ]
+      },
+      "Heights of two teams, in centimeters."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Team B's center is higher. Is that all you need to know?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "All you need?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How spread out is each team?",
+      "reply": {
+       "yes": [
+        "Lots of kids look only at the centers.",
+        "The spread matters too. It tells how much the groups overlap."
+       ],
+       "no": "Right! Let's look at the spread."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here are two groups with centers 20 and 32.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "twodots",
+         "at": "full",
+         "a": {
+          "label": "Group A",
+          "data": [
+           14,
+           16,
+           18,
+           20,
+           20,
+           22,
+           24,
+           26
+          ]
+         },
+         "b": {
+          "label": "Group B",
+          "data": [
+           26,
+           28,
+           30,
+           32,
+           32,
+           34,
+           36,
+           38
+          ]
+         },
+         "min": 10,
+         "max": 40,
+         "step": 5
+        },
+        {
+         "op": "mean",
+         "id": "w",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Each spreads about 3 from its mean.",
+       "do": [
+        {
+         "op": "mad",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The centers are 12 apart. That's 4 spreads.",
+       "do": [
+        {
+         "op": "gap",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So they just touch, at 26.",
+       "do": [
+        {
+         "op": "overlap",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twodots",
+       "at": "full",
+       "a": {
+        "label": "Group A",
+        "data": [
+         30,
+         35,
+         45,
+         50,
+         50,
+         55,
+         65,
+         70
+        ]
+       },
+       "b": {
+        "label": "Group B",
+        "data": [
+         31,
+         36,
+         46,
+         51,
+         51,
+         56,
+         66,
+         71
+        ]
+       },
+       "min": 25,
+       "max": 75,
+       "step": 5
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Means 50 and 51, each spread about 10. Overlap a lot or a little?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Overlap",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a lot",
+        "hear": "a lot"
+       },
+       {
+        "id": "no",
+        "t": "a little",
+        "hear": "a little"
+       }
+      ],
+      "right": "ok",
+      "hint": "1 apart, with spreads of 10.",
+      "not_yet": "Not quite yet. The centers are only 1 apart, and each spreads 10, so they overlap a lot.",
+      "then": [
+       {
+        "op": "mean",
+        "id": "y"
+       },
+       {
+        "op": "overlap",
+        "id": "y"
+       }
+      ],
+      "after": "A lot!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To compare two groups, look at how far apart the centers are. Then look at how spread out each group is. Far apart with small spreads means little overlap!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twodots",
+       "at": "full",
+       "a": {
+        "label": "Team A",
+        "data": [
+         170,
+         174,
+         176,
+         180,
+         180,
+         184,
+         186,
+         190
+        ]
+       },
+       "b": {
+        "label": "Team B",
+        "data": [
+         180,
+         184,
+         186,
+         190,
+         190,
+         194,
+         196,
+         200
+        ]
+       },
+       "min": 165,
+       "max": 205,
+       "step": 5
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Team A centers at 180 and Team B at 190, each spread about 5. Overlap a lot or a little?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Overlap",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a little",
+        "hear": "a little"
+       },
+       {
+        "id": "no",
+        "t": "a lot",
+        "hear": "a lot"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many spreads apart are the centers?",
+      "not_yet": "Not quite yet. The centers are 10 apart, which is 2 spreads of 5. So they overlap only a little.",
+      "then": [
+       {
+        "op": "mean",
+        "id": "f"
+       },
+       {
+        "op": "mad",
+        "id": "f"
+       },
+       {
+        "op": "gap",
+        "id": "f"
+       },
+       {
+        "op": "overlap",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Centers and spread!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look at the centers and the spread."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+KIT.piece('twodots', {
+  spec: { what: 'Two dot plots on the same scale, one above the other, so two groups can be compared. The piece works out each group\'s mean, median, mean absolute deviation (MAD), range and interquartile range from the data, marks them, shades where the groups overlap, and measures how far apart the centers are, also as a number of MADs.', use: 'Comparing two groups of data, overlap, difference in centers as a multiple of the spread, which group is more consistent, drawing a fair conclusion from two samples.', params: { a: '{label, data}: the top group, 3 to 20 numbers', b: '{label, data}: the bottom group', min: 'left end of the scale', max: 'right end', step: 'gap between numbered marks (at most 20 marks)' }, ops: { mean: 'show: mark each mean', median: 'show: mark each median', mad: 'show: bracket one MAD each side of each mean', range: 'show: bracket each group from smallest to biggest', iqr: 'show: box each group from lower to upper quartile', overlap: 'show: shade where the two groups overlap', gap: 'show: measure from one center to the other (means, or medians if only they are showing), in MADs when both MADs are the same' }, parts: 'a, b, mean, median, mad, range, iqr, overlap, gap', sample: { params: { a: { label: 'Team A', data: [170, 174, 176, 180, 180, 184, 186, 190] }, b: { label: 'Team B', data: [180, 184, 186, 190, 190, 194, 196, 200] }, min: 165, max: 205, step: 5 }, ops: [{ op: 'mean' }, { op: 'mad' }, { op: 'gap' }, { op: 'overlap' }] }, group: 'Data and chance', version: 1 },
+  st(d) {
+    const s = d.slice().sort((x, y) => x - y), n = s.length, sum = s.reduce((a, v) => a + v, 0), mean = sum / n, med = (L) => { const m = L.length; return m % 2 ? L[(m - 1) / 2] : (L[m / 2 - 1] + L[m / 2]) / 2; };
+    const lo = s.slice(0, Math.floor(n / 2)), hi = s.slice(Math.ceil(n / 2));
+    return { s, mean: +mean.toPrecision(12), mad: +(s.reduce((a, v) => a + Math.abs(v - mean), 0) / n).toPrecision(12), median: med(s), q1: med(lo), q3: med(hi), lo: s[0], hi: s[n - 1] };
+  },
+  init(p) {
+    const min = +p.min, max = +p.max, step = +p.step || 1, g = (q, k) => { need(q && Array.isArray(q.data) && q.data.length >= 3 && q.data.length <= 20, 'twodots: ' + k + ' needs {label, data} with 3 to 20 numbers'); const d = q.data.map(Number); need(d.every((v) => isFinite(v) && v >= min && v <= max), 'twodots: every number in ' + k + ' must sit on the scale'); need(String(q.label || '').length <= 10, 'twodots: a label is 10 letters or fewer'); return { label: String(q.label || k.toUpperCase()), d }; };
+    need(isFinite(min) && isFinite(max) && max > min && step > 0 && (max - min) / step <= 20, 'twodots: min, max and step with at most 20 marks');
+    return { min, max, step, A: g(p.a, 'a'), B: g(p.b, 'b'), on: {} };
+  },
+  width() { return 660; },
+  draw(s) {
+    const L = 130, R = 630, x = (v) => +(L + (v - s.min) / (s.max - s.min) * (R - L)).toFixed(1), base = [124, 244], A = this.st(s.A.d), B = this.st(s.B.d), S = [A, B], G = [s.A, s.B], col = [C.orange, C.lime], on = s.on;
+    let h = '';
+    if (on.overlap) { const a = Math.max(A.lo, B.lo), b = Math.min(A.hi, B.hi); if (b >= a) h += `<g data-part="overlap" data-k="ov"><rect x="${+(Math.min(x(a), (x(a) + x(b)) / 2 - 6)).toFixed(1)}" y="36" width="${+Math.max(x(b) - x(a), 12).toFixed(1)}" height="${base[1] - 30}" rx="8" fill="${C.sun}" opacity=".18"/>${TX((x(a) + x(b)) / 2, 30, b > a ? 'overlap' : 'they just touch', 'sun')}</g>`; else h += `<g data-part="overlap" data-k="ov">${TX((x(A.hi) + x(B.lo)) / 2, 30, 'no overlap', 'sun')}</g>`; }
+    [0, 1].forEach((r) => {
+      const y0 = base[r], st = S[r], cnt = {}; h += `<g data-part="${r ? 'b' : 'a'}">` + LN(L - 6, y0 + 10, R + 6, y0 + 10, C.sand, 3) + TX(L - 18, y0 + 4, G[r].label, 'r');
+      st.s.forEach((v) => { const k = String(v); cnt[k] = (cnt[k] || 0) + 1; h += `<circle cx="${x(v)}" cy="${y0 - (cnt[k] - 1) * 16}" r="7" fill="${col[r]}"/>`; }); h += '</g>';
+      if (on.iqr) h += `<rect data-part="iqr" x="${x(st.q1)}" y="${y0 - 64}" width="${+(x(st.q3) - x(st.q1)).toFixed(1)}" height="72" rx="6" fill="none" stroke="${C.cream}" stroke-width="3" stroke-dasharray="7 5"/>` + TX(x(st.q3) + 8, y0 - 48, 'IQR ' + fnum4(st.q3 - st.q1), 'l');
+      if (on.range) h += `<g data-part="range">${LN(x(st.lo), y0 + 24, x(st.hi), y0 + 24, C.cream, 3)}${LN(x(st.lo), y0 + 18, x(st.lo), y0 + 30, C.cream, 3)}${LN(x(st.hi), y0 + 18, x(st.hi), y0 + 30, C.cream, 3)}${TX(x(st.hi) + 8, y0 + 30, 'range ' + fnum4(st.hi - st.lo), 's l')}</g>`;
+      if (on.mad) h += `<g data-part="mad">${LN(x(st.mean - st.mad), y0 - 70, x(st.mean + st.mad), y0 - 70, C.sun, 4)}${LN(x(st.mean - st.mad), y0 - 76, x(st.mean - st.mad), y0 - 64, C.sun, 4)}${LN(x(st.mean + st.mad), y0 - 76, x(st.mean + st.mad), y0 - 64, C.sun, 4)}${TX(x(st.mean + st.mad) + 8, y0 - 64, 'MAD ' + fnum4(st.mad), 'l sun')}</g>`;
+      if (on.mean) h += `<g data-part="mean">${LN(x(st.mean), y0 - 60, x(st.mean), y0 + 12, C.sun, 4)}${TX(x(st.mean) + 8, y0 - 44, 'mean ' + fnum4(st.mean), 'l sun')}</g>`;
+      if (on.median) h += `<g data-part="median">${LN(x(st.median), y0 - 60, x(st.median), y0 + 12, C.cream, 4, 'stroke-dasharray="6 4"')}${TX(x(st.median) - 8, y0 - 44, 'median ' + fnum4(st.median), 'r')}</g>`;
+    });
+    rng(Math.round((s.max - s.min) / s.step) + 1).forEach((i) => { const v = +(s.min + i * s.step).toPrecision(12); h += LN(x(v), base[1] + 10, x(v), base[1] + 18, C.sand, 2) + TX(x(v), base[1] + 40, fnum4(v), 's'); });
+    if (on.gap) { const useMed = on.median && !on.mean, ca = useMed ? A.median : A.mean, cb = useMed ? B.median : B.mean, d = +Math.abs(cb - ca).toPrecision(12), same = A.mad === B.mad && A.mad > 0, t = fnum4(d) + ' apart' + (same && !useMed ? ' = ' + fnum4(+(d / A.mad).toPrecision(12)) + ' MADs' : ''), y = base[1] + 70; h += `<g data-part="gap" data-k="gap">${LN(x(ca), y - 8, x(cb), y - 8, C.sun, 4)}${LN(x(ca), y - 16, x(ca), y, C.sun, 4)}${LN(x(cb), y - 16, x(cb), y, C.sun, 4)}${TX((x(ca) + x(cb)) / 2, y + 26, t, 'b sun')}</g>`; }
+    return SVG(660, on.gap ? 352 : 296, h);
+  },
+  ops: { mean(s, a) { s.on.mean = a.show !== false; }, median(s, a) { s.on.median = a.show !== false; }, mad(s, a) { s.on.mad = a.show !== false; }, range(s, a) { s.on.range = a.show !== false; }, iqr(s, a) { s.on.iqr = a.show !== false; }, overlap(s, a) { s.on.overlap = a.show !== false; }, gap(s, a) { s.on.gap = a.show !== false; } }
+});

@@ -1,0 +1,461 @@
+{
+ "id": "g7-spb3-2",
+ "tag": "COMPARING DATA · HOW FAR APART",
+ "title": "Measure the distance in spreads",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.B.3-2",
+  "name": "Express the difference in centers as a multiple of spread",
+  "slip": "Gives the difference but ignores the spread"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "In spreads",
+  "problem": "Means differ by 10 and the spread (MAD) of each is 5. The difference is how many times the spread? Means differ by 6, MAD is 4. How many MADs apart?",
+  "kid_answer": "",
+  "answer": "2; 1.5",
+  "open": true
+ },
+ "facts": [
+  "29 - 20 = 9",
+  "9 ÷ 3 = 3",
+  "6 ÷ 4 = 1.5",
+  "10 ÷ 5 = 2"
+ ],
+ "trick": "Divide the distance between the centers by the MAD. That tells how many spreads apart the groups are.",
+ "end": "Divide the distance by the spread!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two teams.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twodots",
+         "at": "full",
+         "a": {
+          "label": "Team A",
+          "data": [
+           170,
+           174,
+           176,
+           180,
+           180,
+           184,
+           186,
+           190
+          ]
+         },
+         "b": {
+          "label": "Team B",
+          "data": [
+           180,
+           184,
+           186,
+           190,
+           190,
+           194,
+           196,
+           200
+          ]
+         },
+         "min": 165,
+         "max": 205,
+         "step": 5
+        }
+       ]
+      },
+      "Two teams. Their means differ by 10, and each MAD is 5."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the answer just 10?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just 10?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The question asks how many spreads.",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at the difference.",
+        "Measure it in spreads: 10 is how many 5s?"
+       ],
+       "no": "Right! Measure it in spreads."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try means 20 and 29, each with a MAD of 3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "twodots",
+         "at": "full",
+         "a": {
+          "label": "Group A",
+          "data": [
+           14,
+           16,
+           18,
+           20,
+           20,
+           22,
+           24,
+           26
+          ]
+         },
+         "b": {
+          "label": "Group B",
+          "data": [
+           23,
+           25,
+           27,
+           29,
+           29,
+           31,
+           33,
+           35
+          ]
+         },
+         "min": 10,
+         "max": 40,
+         "step": 5
+        },
+        {
+         "op": "mean",
+         "id": "w",
+         "when": 0.4
+        },
+        {
+         "op": "mad",
+         "id": "w",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "The centers are 29 minus 20, or 9, apart.",
+       "do": [
+        {
+         "op": "gap",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      "Measure it in spreads: 9 ÷ 3 = 3.",
+      "So the centers are 3 MADs apart."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twodots",
+       "at": "full",
+       "a": {
+        "label": "Group A",
+        "data": [
+         12,
+         14,
+         18,
+         20,
+         20,
+         22,
+         26,
+         28
+        ]
+       },
+       "b": {
+        "label": "Group B",
+        "data": [
+         18,
+         20,
+         24,
+         26,
+         26,
+         28,
+         32,
+         34
+        ]
+       },
+       "min": 10,
+       "max": 36,
+       "step": 2
+      },
+      {
+       "op": "mean",
+       "id": "y"
+      },
+      {
+       "op": "mad",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Means differ by 6, and each MAD is 4. How many MADs apart?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "MADs apart",
+      "right": 1.5,
+      "proof": "6 ÷ 4 = 1.5",
+      "tiles": [
+       1.5,
+       6,
+       24
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "gap",
+        "id": "y"
+       }
+      ],
+      "hint": "Divide the distance by the MAD.",
+      "not_yet": "Not quite yet. 6 ÷ 4 = 1.5 MADs apart.",
+      "after": "1.5 MADs!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Divide the distance between the centers by the MAD. That tells how many spreads apart the groups are!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twodots",
+       "at": "full",
+       "a": {
+        "label": "Team A",
+        "data": [
+         170,
+         174,
+         176,
+         180,
+         180,
+         184,
+         186,
+         190
+        ]
+       },
+       "b": {
+        "label": "Team B",
+        "data": [
+         180,
+         184,
+         186,
+         190,
+         190,
+         194,
+         196,
+         200
+        ]
+       },
+       "min": 165,
+       "max": 205,
+       "step": 5
+      },
+      {
+       "op": "mean",
+       "id": "f"
+      },
+      {
+       "op": "mad",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The means differ by 10, and each MAD is 5. How many MADs apart?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "MADs apart",
+      "right": 2,
+      "proof": "10 ÷ 5 = 2",
+      "tiles": [
+       2,
+       10,
+       50
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "gap",
+        "id": "f"
+       }
+      ],
+      "hint": "Divide the distance by the MAD.",
+      "not_yet": "Not quite yet. 10 ÷ 5 = 2. The centers are 2 MADs apart.",
+      "after": [
+       {
+        "t": "Divide the distance by the spread!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Divide the distance by the spread."
+    }
+   ]
+  }
+ ]
+}
