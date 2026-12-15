@@ -5,6 +5,7 @@ import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
+import { gamePage, uploadPage } from "@/lib/kid-links";
 import type { GameRun } from "@/lib/game-types";
 import { RequireMode } from "./account-session";
 import { AccountShell, FormError } from "./account-ui";
@@ -13,7 +14,7 @@ import { loadPractice, startGameForSkill } from "./keep-practicing";
 
 type NextGame = { subskillId: string; title: string };
 
-function GameContent({ runId }: { runId: string }) {
+function GameContent({ runId, fromUpload }: { runId: string; fromUpload?: string }) {
   const [run, setRun] = useState<GameRun | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [stopped, setStopped] = useState<string | null>(null);
@@ -89,7 +90,7 @@ function GameContent({ runId }: { runId: string }) {
     try {
       const nextRun = await startGameForSkill(subskillId, signal);
       if (!signal.aborted)
-        router.push(`/kid/games/${encodeURIComponent(nextRun)}`);
+        router.push(gamePage(nextRun, returnTo));
     } catch (caught) {
       if (signal.aborted) return;
       setError(errorMessage(caught));
@@ -97,8 +98,14 @@ function GameContent({ runId }: { runId: string }) {
     }
   }
 
+  // Back goes to the page the child opened this game from (what was read, its lesson and game), carried in the
+  // address as ?upload=, so a game played again or the next game keeps it. Opened from home, back goes home.
+  const returnTo = fromUpload ?? null;
+  const myPage = uploadPage(returnTo);
+  const back = myPage ?? "/kid";
+
   return (
-    <AccountShell kind="kid" backHref="/kid">
+    <AccountShell kind="kid" backHref={back}>
       <section className="game-player">
         {!run && !error ? (
           <div className="game-waiting" role="status">
@@ -141,8 +148,8 @@ function GameContent({ runId }: { runId: string }) {
                       Next game: {next.other.title}
                     </button>
                   ) : null}
-                  <Link className="text-button" href="/kid">
-                    Done for today
+                  <Link className="text-button" href={back}>
+                    {myPage ? "Back to my page" : "Done for today"}
                   </Link>
                 </div>
               </div>
@@ -164,8 +171,8 @@ function GameContent({ runId }: { runId: string }) {
                   >
                     Start again
                   </button>
-                  <Link className="text-button" href="/kid">
-                    Back home
+                  <Link className="text-button" href={back}>
+                    {myPage ? "Back to my page" : "Back home"}
                   </Link>
                 </div>
               </div>
@@ -193,10 +200,10 @@ function GameContent({ runId }: { runId: string }) {
   );
 }
 
-export function GamePlayer({ runId }: { runId: string }) {
+export function GamePlayer({ runId, fromUpload }: { runId: string; fromUpload?: string }) {
   return (
     <RequireMode mode="kid">
-      <GameContent key={runId} runId={runId} />
+      <GameContent key={runId} runId={runId} fromUpload={fromUpload} />
     </RequireMode>
   );
 }

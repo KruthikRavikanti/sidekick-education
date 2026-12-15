@@ -38,6 +38,8 @@ async function uploadWork(page: Page, pageName: string) {
   await expect(page.getByText("1 PROBLEM READ", { exact: true })).toBeVisible();
   const uploadId = response.headers()["x-sidekick-upload-id"];
   expect(uploadId).toBeTruthy();
+  // The page's address names the upload, so coming back from its game lands here again.
+  await expect(page).toHaveURL(new RegExp(`/kid/homework\\?upload=${uploadId}$`));
   return uploadId;
 }
 
@@ -251,8 +253,8 @@ test("a waiting game stays hidden until a parent approves it, then the child pla
   await expect(card.getByRole("heading", { name: "Froggy's Bridge", exact: true })).toBeVisible();
   await expect(card.getByText("Know a/b is a copies of 1/b", { exact: true })).toBeVisible();
   await card.getByRole("button", { name: "Play", exact: true }).click();
-  await expect(page).toHaveURL(/\/kid\/games\/[0-9a-f]+$/);
-  const runId = page.url().split("/").pop()!;
+  await expect(page).toHaveURL(new RegExp(`/kid/games/[0-9a-f]+\\?upload=${uploadId}$`));
+  const runId = new URL(page.url()).pathname.split("/").pop()!;
   await expect(page.getByRole("heading", { name: "Froggy's Bridge", level: 1 })).toBeVisible();
 
   const rounds = await playToTheEnd(page);
@@ -301,15 +303,15 @@ test("a reading and words page leads to its own game", async ({ page, context })
   await expect(card).toBeVisible({ timeout: 20_000 });
   await expect(card.getByRole("heading", { name: loaded.title, exact: true })).toBeVisible();
   await card.getByRole("button", { name: "Play", exact: true }).click();
-  await expect(page).toHaveURL(/\/kid\/games\/[0-9a-f]+$/);
+  await expect(page).toHaveURL(new RegExp(`/kid/games/[0-9a-f]+\\?upload=${uploadId}$`));
   await expect(page.getByText("READING & WORDS · A SIDEKICK GAME")).toBeVisible();
-  const runId = page.url().split("/").pop()!;
+  const runId = new URL(page.url()).pathname.split("/").pop()!;
 
   // Leaving and coming back picks the same game up again instead of starting a second one.
   await uploadWork(page, "game-ela-work.png");
   await expect(card.getByRole("button", { name: "Keep playing", exact: true })).toBeVisible({ timeout: 20_000 });
   await card.getByRole("button", { name: "Keep playing", exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`/kid/games/${runId}$`));
+  await expect(page).toHaveURL(new RegExp(`/kid/games/${runId}\\?upload=${uploadId}$`));
 
   await playToTheEnd(page);
   await expect
@@ -329,11 +331,14 @@ test("a reading and words page leads to its own game", async ({ page, context })
   await expect(next.getByRole("heading", { name: "Nice playing! What next?" })).toBeVisible();
   // This child's work has pointed at one skill so far, so there is no other game to offer.
   await expect(next.getByRole("button", { name: /^Next game:/ })).toHaveCount(0);
-  await expect(next.getByRole("link", { name: "Done for today", exact: true })).toHaveAttribute("href", "/kid");
+  // Opened from the child's page, it leads back there: what was read, its lesson and its game.
+  await expect(next.getByRole("link", { name: "Back to my page", exact: true })).toHaveAttribute("href", `/kid/homework?upload=${uploadId}`);
   await next.getByRole("button", { name: "Play again", exact: true }).click();
-  await expect.poll(() => page.url().split("/").pop()).not.toBe(runId);
-  await expect(page).toHaveURL(/\/kid\/games\/[0-9a-f]+$/);
-  const secondRun = page.url().split("/").pop()!;
+  await expect.poll(() => new URL(page.url()).pathname.split("/").pop()).not.toBe(runId);
+  // A game played again still remembers the page it came from.
+  await expect(page).toHaveURL(new RegExp(`/kid/games/[0-9a-f]+\\?upload=${uploadId}$`));
+  const secondRun = new URL(page.url()).pathname.split("/").pop()!;
+  await expect(page.getByRole("link", { name: "Back", exact: true })).toHaveAttribute("href", `/kid/homework?upload=${uploadId}`);
   await expect(page.locator("iframe.game-frame")).toBeVisible();
 
   // Home now offers the game straight away, with no new upload, and says nothing about how the skill is going.
