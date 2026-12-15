@@ -1,0 +1,370 @@
+{
+ "id": "w-3-1-1",
+ "tag": "WRITING · OPINION PLAN",
+ "title": "Opinion, reasons, closing",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.1-1",
+  "name": "Introduce the topic, state an opinion, organize reasons",
+  "slip": "Gives reasons in no order"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Homework",
+  "problem": "Should students have homework? State your opinion and put your reasons in an order that makes sense.",
+  "kid_answer": "",
+  "answer": "Opinion first, then reasons one at a time, then a closing.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Say your opinion first. Give your reasons one at a time. End by saying your opinion again.",
+ "end": "Opinion, reasons, closing!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an opinion question.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Should students",
+          "have homework?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's plan an opinion paragraph together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where does your opinion go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The opinion goes...",
+      "options": [
+       {
+        "id": "start",
+        "t": "at the start",
+        "hear": "at the start"
+       },
+       {
+        "id": "end",
+        "t": "only at the end",
+        "hear": "only at the end"
+       }
+      ],
+      "right": "start",
+      "hint": "Tell the reader what you think right away.",
+      "reply": {
+       "end": [
+        "Lots of kids save the opinion, or drop reasons in any order.",
+        "Tell the reader what you think first. Then give your reasons."
+       ],
+       "start": "Yes! Let's build the plan."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "o",
+       "piece": "outline",
+       "at": "full",
+       "layers": [
+        {
+         "label": "Opinion",
+         "t": "Kids should have some homework."
+        },
+        {
+         "label": "Reason",
+         "t": "?"
+        },
+        {
+         "label": "Reason",
+         "t": "?"
+        },
+        {
+         "label": "Closing",
+         "t": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "First, the opinion: kids should have some homework.",
+       "do": [
+        {
+         "op": "color",
+         "id": "o",
+         "i": 0,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Then a reason: it helps us practice what we learned.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l1",
+         "value": "It helps us practice what we learned.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Then another reason: it shows our families what we're learning.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l2",
+         "value": "It shows our families what we learn.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Last, say the opinion again to close.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l3",
+         "value": "So a little homework is a good idea.",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "pg",
+       "piece": "paragraph",
+       "at": "full",
+       "cards": [
+        "So fall is the best!",
+        "Fall is the best season.",
+        "The leaves turn red."
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Put each sentence where it belongs."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "pg",
+      "right": {
+       "Fall is the best season.": 0,
+       "The leaves turn red.": 1,
+       "So fall is the best!": 2
+      },
+      "hint": "Which one tells the opinion first?",
+      "not_yet": "Not quite yet. The opinion opens. The reason goes in the middle. The closing ends it.",
+      "after": "Opinion, reason, closing!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say your opinion first. Give your reasons one at a time. End by saying your opinion again!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pg"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Should students",
+        "have homework?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Put the parts of an opinion paragraph in order."
+     ]
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Put the parts in order",
+      "items": [
+       "closing",
+       "opinion",
+       "reasons"
+      ],
+      "right": [
+       1,
+       2,
+       0
+      ],
+      "hint": "What do you tell the reader first?",
+      "not_yet": "Not quite yet. Opinion first, then reasons, then the closing.",
+      "after": [
+       {
+        "t": "Opinion, reasons, closing!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Opinion, reasons, closing."
+    }
+   ]
+  }
+ ]
+}

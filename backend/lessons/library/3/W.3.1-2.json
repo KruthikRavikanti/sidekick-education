@@ -1,0 +1,370 @@
+{
+ "id": "w-3-1-2",
+ "tag": "WRITING · REASONS",
+ "title": "Does it back you up?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.1-2",
+  "name": "Provide reasons that support the opinion",
+  "slip": "Gives reasons that do not support it"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Homework helps",
+  "problem": "Does \"homework is on paper\" support \"homework helps you learn\"?",
+  "kid_answer": "",
+  "answer": "No",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A reason must show why your opinion is true. Ask: does this prove my point?",
+ "end": "No! It doesn't show why.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an opinion and a fact.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Homework helps you learn.",
+          "Homework is on paper."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Does the second sentence back up the first? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does homework is on paper show that homework helps you learn?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Does it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does paper help you learn?",
+      "reply": {
+       "yes": [
+        "Lots of kids give any fact about the topic.",
+        "It's true that homework is on paper. But that doesn't show it helps you learn."
+       ],
+       "no": "Yes! Let's find reasons that do."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "a",
+       "piece": "argument",
+       "at": "full",
+       "claim": "Homework helps you learn",
+       "reasons": [
+        {
+         "t": "?",
+         "ev": []
+        },
+        {
+         "t": "?",
+         "ev": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "A reason tells why the opinion is true.",
+      {
+       "t": "Homework lets you practice new skills. That supports it.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "r0",
+         "value": "You practice new skills",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Going over work helps you remember it. That supports it too.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "r1",
+         "value": "Reviewing helps you remember",
+         "when": 0.4
+        }
+       ]
+      },
+      "On paper is just a fact about homework. It doesn't prove the point."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "argument",
+       "at": "full",
+       "claim": "Dogs make great pets",
+       "reasons": [
+        {
+         "t": "?",
+         "ev": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which reason supports the opinion?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A reason",
+      "must": true,
+      "options": [
+       {
+        "id": "fur",
+        "t": "dogs have fur",
+        "hear": "dogs have fur"
+       },
+       {
+        "id": "loyal",
+        "t": "dogs are loyal friends",
+        "hear": "dogs are loyal friends"
+       }
+      ],
+      "right": "loyal",
+      "hint": "Which one shows why they're great pets?",
+      "not_yet": "Not quite yet. Fur is true, but does it show they're great pets?",
+      "then": [
+       {
+        "op": "fill",
+        "id": "a2",
+        "slot": "r0",
+        "value": "Dogs are loyal friends"
+       }
+      ],
+      "after": "Loyal friends! That backs it up."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A reason must show why your opinion is true. Ask: does this prove my point!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Homework helps you learn.",
+        "Homework is on paper."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does homework is on paper support homework helps you learn?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Does it?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does paper help you learn?",
+      "not_yet": "Not quite yet. Paper doesn't show why homework helps you learn.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "It doesn't show why."
+       }
+      ],
+      "after": [
+       {
+        "t": "No! It doesn't show why.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A reason proves your point."
+    }
+   ]
+  }
+ ]
+}

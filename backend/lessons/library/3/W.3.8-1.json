@@ -1,0 +1,379 @@
+{
+ "id": "w-3-8-1",
+ "tag": "WRITING · TAKING NOTES",
+ "title": "Short notes, sorted",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.8-1",
+  "name": "Recall or gather information from print and digital sources; take brief notes and sort into categories",
+  "slip": "Copies whole sentences as notes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Penguin notes",
+  "problem": "Take short notes from the article and sort them under two headings.",
+  "kid_answer": "",
+  "answer": "Food: catch fish and squid. Home: icy Antarctica.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A note is a few key words, not a whole sentence. Sort your notes under headings.",
+ "end": "Short and sorted!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence from an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Emperor penguins dive deep into icy water to catch fish and squid.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "How do we take a note? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is copying the whole sentence a good note?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Good note?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Notes are short.",
+      "reply": {
+       "yes": [
+        "Lots of kids copy whole sentences.",
+        "A note keeps just the key words, in your own words."
+       ],
+       "no": "Yes! Let's find the key words."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Find the key words: catch fish and squid.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "catch fish and squid",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "My note: eat fish and squid. Short!",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "Food",
+          "Home"
+         ],
+         "cards": [
+          "eat fish and squid",
+          "live in icy Antarctica",
+          "raise chicks on the ice",
+          "dive deep for food"
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "Food notes go under Food.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "eat fish and squid",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "dive deep for food",
+         "bin": 0,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Where they live goes under Home.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "live in icy Antarctica",
+         "bin": 1,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "raise chicks on the ice",
+         "bin": 1,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "Food",
+        "Home"
+       ],
+       "cards": [
+        "build nests of moss",
+        "eat seeds",
+        "nest in trees"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! These notes are about a bird. Sort them."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b2",
+      "right": {
+       "build nests of moss": 1,
+       "eat seeds": 0,
+       "nest in trees": 1
+      },
+      "hint": "Is it about eating, or where they live?",
+      "not_yet": "Not quite yet. Seeds are food. Nests are home.",
+      "after": "Seeds under Food. Nests under Home!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A note is a few key words, not a whole sentence. Sort your notes under headings!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Emperor penguins dive deep into icy water to catch fish and squid.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is a better note?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A better note",
+      "must": true,
+      "options": [
+       {
+        "id": "short",
+        "t": "eat fish and squid",
+        "hear": "eat fish and squid"
+       },
+       {
+        "id": "long",
+        "t": "the whole sentence",
+        "hear": "the whole sentence"
+       }
+      ],
+      "right": "short",
+      "hint": "Notes are short.",
+      "not_yet": "Not quite yet. A note keeps only the key words.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "catch fish and squid",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Short and sorted!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Short notes, sorted."
+    }
+   ]
+  }
+ ]
+}

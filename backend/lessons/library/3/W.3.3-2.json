@@ -1,0 +1,370 @@
+{
+ "id": "w-3-3-2",
+ "tag": "WRITING · TALK AND FEELINGS",
+ "title": "Let them speak and feel",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.3-2",
+  "name": "Use dialogue and descriptions of actions, thoughts, feelings",
+  "slip": "Tells events with no detail"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Mia at the door",
+  "problem": "Add what she said: \"Mia opened the door. ___\"",
+  "kid_answer": "",
+  "answer": "\"Who's there?\" Mia called.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Bring a story to life with dialogue in quotation marks, and show what a character thinks and feels.",
+ "end": "Now Mia speaks!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Mia opened the door. [a]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What could Mia say? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one is dialogue?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Dialogue",
+      "options": [
+       {
+        "id": "felt",
+        "t": "Mia felt scared.",
+        "hear": "Mia felt scared."
+       },
+       {
+        "id": "said",
+        "t": "“Who's there?” Mia called.",
+        "hear": "Who's there? Mia called."
+       }
+      ],
+      "right": "said",
+      "hint": "Look for quotation marks.",
+      "reply": {
+       "felt": [
+        "Lots of kids tell what happened with no talking.",
+        "Mia felt scared tells a feeling. Dialogue is the words she says, in quotation marks."
+       ],
+       "said": "Yes! Let's add it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w1",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Mia opened the door."
+       ],
+       "size": "big"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "dialogue",
+       "at": "full",
+       "speaker": "Mia",
+       "said": "called",
+       "words": "Who's there?"
+      },
+      {
+       "op": "arrange",
+       "id": "d",
+       "tag": "last",
+       "when": 0.1
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Dialogue: who's there? Mia called. The quotation marks hold her words.",
+       "do": [
+        {
+         "op": "marks",
+         "id": "d",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now add a feeling. Show it: her heart pounded.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "Her heart pounded.",
+         "when": 0.4
+        }
+       ]
+      },
+      "Words and feelings help the reader be there with Mia."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Her heart pounded.",
+        "B: The door was red."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which line shows how Mia feels?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows a feeling",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one is about Mia, inside?",
+      "not_yet": "Not quite yet. A red door is a detail about the door. A pounding heart shows Mia is scared.",
+      "then": [],
+      "after": "A! A pounding heart shows she's scared."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Bring a story to life with dialogue in quotation marks, and show what a character thinks and feels!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Mia opened the door.",
+        "[a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Mia opened the door. Which line adds dialogue?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add dialogue",
+      "must": true,
+      "options": [
+       {
+        "id": "went",
+        "t": "Mia went in.",
+        "hear": "Mia went in."
+       },
+       {
+        "id": "said",
+        "t": "“Hello?” Mia whispered.",
+        "hear": "Hello? Mia whispered."
+       }
+      ],
+      "right": "said",
+      "hint": "Look for quotation marks.",
+      "not_yet": "Not quite yet. Mia went in is an action. Dialogue is what she says.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "“Hello?” Mia whispered."
+       }
+      ],
+      "after": [
+       {
+        "t": "Now Mia speaks!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Let them speak and feel."
+    }
+   ]
+  }
+ ]
+}

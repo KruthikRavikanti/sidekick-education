@@ -1,0 +1,361 @@
+{
+ "id": "w-3-1-3",
+ "tag": "WRITING · LINKING WORDS",
+ "title": "Because, so, therefore",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.1-3",
+  "name": "Use linking words (because, therefore, since)",
+  "slip": "Strings reasons with and"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Recess",
+  "problem": "Join with a linking word: \"I like recess. It gives me energy.\"",
+  "kid_answer": "",
+  "answer": "I like recess because it gives me energy.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Link a reason to your opinion with because, since, so, or therefore. And just adds. Because explains.",
+ "end": "Because!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "cb",
+         "piece": "combine",
+         "at": "full",
+         "a": "I like recess.",
+         "b": "It gives me energy.",
+         "joiners": [
+          "because",
+          "since",
+          "but"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "How can we join these? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word shows the second part is a reason?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Join with",
+      "options": [
+       {
+        "id": "because",
+        "t": "because",
+        "hear": "because"
+       },
+       {
+        "id": "but",
+        "t": "but",
+        "hear": "but"
+       }
+      ],
+      "right": "because",
+      "hint": "Why do you like recess?",
+      "reply": {
+       "but": [
+        "Lots of kids join every reason with and, or pick any joining word.",
+        "But shows something different. Because tells the reason."
+       ],
+       "because": "Yes! Let's join them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "I like recess because it gives me energy.",
+       "do": [
+        {
+         "op": "join",
+         "id": "cb",
+         "with": "because",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Since works too: since it gives me energy, I like recess.",
+       "do": [
+        {
+         "op": "split",
+         "id": "cb",
+         "when": 0.1
+        },
+        {
+         "op": "join",
+         "id": "cb",
+         "with": "since",
+         "front": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Therefore starts a new sentence: it gives me energy. Therefore, I like recess.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "cb"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "It gives me energy.",
+          "Therefore, I like recess."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "cb2",
+       "piece": "combine",
+       "at": "full",
+       "a": "It rained all day.",
+       "b": "We played inside.",
+       "joiners": [
+        "so",
+        "because"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which word joins these?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Join with",
+      "must": true,
+      "options": [
+       {
+        "id": "so",
+        "t": "so",
+        "hear": "so"
+       },
+       {
+        "id": "because",
+        "t": "because",
+        "hear": "because"
+       }
+      ],
+      "right": "so",
+      "hint": "Which part is the reason?",
+      "not_yet": "Not quite yet. The rain came first, so we played inside.",
+      "then": [
+       {
+        "op": "join",
+        "id": "cb2",
+        "with": "so"
+       }
+      ],
+      "after": "It rained all day, so we played inside!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Link a reason to your opinion with because, since, so, or therefore. And just adds. Because explains!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cb2"
+      },
+      {
+       "op": "put",
+       "id": "cb3",
+       "piece": "combine",
+       "at": "full",
+       "a": "I like recess.",
+       "b": "It gives me energy.",
+       "joiners": [
+        "and",
+        "because",
+        "but"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "I like recess. It gives me energy. Pick the joining word."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Join with...",
+      "tiles": [
+       "and",
+       "because",
+       "but"
+      ],
+      "right": "because",
+      "into": {
+       "id": "cb3",
+       "slot": "joiner"
+      },
+      "hint": "Which word gives the reason?",
+      "not_yet": "Not quite yet. Because tells why you like recess.",
+      "after": [
+       {
+        "t": "Because!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Because explains."
+    }
+   ]
+  }
+ ]
+}

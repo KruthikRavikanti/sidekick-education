@@ -1,0 +1,370 @@
+{
+ "id": "w-3-6-1",
+ "tag": "WRITING · TYPE IT UP",
+ "title": "Check, title, save",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.6-1",
+  "name": "Use technology to produce and publish writing; use keyboarding skills",
+  "slip": "Avoids typing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Typing a paragraph",
+  "problem": "Type a paragraph and use spell check. Then add a title and save it.",
+  "kid_answer": "",
+  "answer": "Fix the red-underlined words, add a title, and save.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "After typing, fix the words spell check marks. Make sure the fix is the word you meant. Add a title, then save.",
+ "end": "Saved!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a typed sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "I saw a beautful bird in the tree.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Let's check this typing together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "A word has a red squiggle under it. What does that mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The squiggle means...",
+      "options": [
+       {
+        "id": "spell",
+        "t": "it may be misspelled",
+        "hear": "it may be misspelled"
+       },
+       {
+        "id": "imp",
+        "t": "it's important",
+        "hear": "it's important"
+       }
+      ],
+      "right": "spell",
+      "hint": "Look closely at that word.",
+      "reply": {
+       "imp": [
+        "Lots of kids skip the red marks.",
+        "A red squiggle means spell check thinks the word may be misspelled."
+       ],
+       "spell": "Yes! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Spell check marks beautful.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "beautful",
+         "style": "circle",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "It's missing an i. Beautiful. Check that the fix is the word you meant.",
+       "do": [
+        {
+         "op": "replace",
+         "id": "t",
+         "match": "beautful",
+         "with": "beautiful",
+         "when": 0.5
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "beautiful",
+         "style": "hl",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Then add a title, and save your work.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "ck",
+         "piece": "checklist",
+         "at": "full",
+         "items": [
+          "Fix the marked words",
+          "Add a title",
+          "Save it"
+         ],
+         "done": [
+          0
+         ]
+        },
+        {
+         "op": "tick",
+         "id": "ck",
+         "i": 1,
+         "show": true,
+         "when": 0.4
+        },
+        {
+         "op": "tick",
+         "id": "ck",
+         "i": 2,
+         "show": true,
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "ck"
+      },
+      {
+       "op": "put",
+       "id": "kb",
+       "piece": "keyboard",
+       "at": "full"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Your title needs a capital letter. Tap the key you hold down to make one."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the key for a capital",
+      "on": "kb",
+      "value": "shift",
+      "hint": "It's on the side, with an arrow.",
+      "not_yet": "Not quite yet. Hold the shift key and tap the letter.",
+      "then": [
+       {
+        "op": "press",
+        "id": "kb",
+        "keys": "shift"
+       }
+      ],
+      "after": "Shift! Hold it for a capital letter."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "After typing, fix the words spell check marks. Make sure the fix is the word you meant. Add a title, then save!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "kb"
+      },
+      {
+       "op": "put",
+       "id": "ck3",
+       "piece": "checklist",
+       "at": "full",
+       "items": [
+        "Fix the marked words",
+        "Add a title",
+        "Save it"
+       ],
+       "done": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "You fixed the words and added a title. What comes last?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Last step",
+      "must": true,
+      "options": [
+       {
+        "id": "save",
+        "t": "save it",
+        "hear": "save it"
+       },
+       {
+        "id": "close",
+        "t": "close it",
+        "hear": "close it"
+       }
+      ],
+      "right": "save",
+      "hint": "How do you keep your work?",
+      "not_yet": "Not quite yet. If you close without saving, your work can be lost.",
+      "then": [
+       {
+        "op": "tick",
+        "id": "ck3",
+        "i": 2,
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Saved!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check, title, save."
+    }
+   ]
+  }
+ ]
+}

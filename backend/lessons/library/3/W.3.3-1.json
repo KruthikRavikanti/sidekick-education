@@ -1,0 +1,386 @@
+{
+ "id": "w-3-3-1",
+ "tag": "WRITING · STORY START",
+ "title": "Who, where, what's happening",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.3-1",
+  "name": "Establish a situation and narrator or characters; order events naturally",
+  "slip": "Starts in the middle with no setup"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Kai at the lake",
+  "problem": "Write the beginning of a story: who is in it, where, and what is happening.",
+  "kid_answer": "",
+  "answer": "Kai and his dog were at the lake when their boat began to drift away.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A story start tells who, where, and what is happening, so the reader isn't lost.",
+ "end": "Who, where, what!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's how someone started a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Then it broke."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Is this a good start? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does then it broke tell who and where?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who and where?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who? Where?",
+      "reply": {
+       "yes": [
+        "Lots of kids jump into the middle with no setup.",
+        "We don't know who, where, or what broke."
+       ],
+       "no": "Yes! Let's set it up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "outline",
+       "at": "full",
+       "layers": [
+        {
+         "label": "Who",
+         "t": "?"
+        },
+        {
+         "label": "Where",
+         "t": "?"
+        },
+        {
+         "label": "What happens",
+         "t": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Who is in it? Kai and his dog.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "f",
+         "slot": "l0",
+         "value": "Kai and his dog",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Where? At the lake.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "f",
+         "slot": "l1",
+         "value": "at the lake",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What's happening? Their boat begins to drift away.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "f",
+         "slot": "l2",
+         "value": "the boat drifts away",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now the start: Kai and his dog were at the lake when their boat began to drift away.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "f"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Kai and his dog were at the lake",
+          "when their boat began to drift away."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: It was so loud.",
+        "B: Lena sat in the noisy lunchroom."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which beginning tells who and where?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who and where",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one names a person and a place?",
+      "not_yet": "Not quite yet. A doesn't say who or where. B names Lena and the lunchroom.",
+      "then": [],
+      "after": "B! Lena, in the lunchroom."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A story start tells who, where, and what is happening, so the reader isn't lost!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Mia was nervous."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Mia was nervous. What is this beginning missing?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's missing...",
+      "must": true,
+      "options": [
+       {
+        "id": "where",
+        "t": "where she is",
+        "hear": "where she is"
+       },
+       {
+        "id": "who",
+        "t": "who it's about",
+        "hear": "who it's about"
+       }
+      ],
+      "right": "where",
+      "hint": "We know it's Mia. Do we know the place?",
+      "not_yet": "Not quite yet. We know who: Mia. We don't know where she is.",
+      "then": [],
+      "after": [
+       {
+        "t": "Who, where, what!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Who, where, and what's happening."
+    }
+   ]
+  }
+ ]
+}

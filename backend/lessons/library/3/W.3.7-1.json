@@ -1,0 +1,398 @@
+{
+ "id": "w-3-7-1",
+ "tag": "WRITING · RESEARCH",
+ "title": "Two sources, your own words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.7-1",
+  "name": "Conduct short research projects that build knowledge about a topic",
+  "slip": "Copies one source"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How bees make honey",
+  "problem": "Research \"How do bees make honey?\" with two sources. Which source gave which fact?",
+  "kid_answer": "",
+  "answer": "The book: bees bring nectar to the hive. The website: bees fan it dry into honey.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Use more than one source. Take each fact in your own words, and keep track of where it came from.",
+ "end": "The Bee Book!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two sources about bees.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Bee Book",
+          "text": "Bees sip nectar from flowers. They carry it back to the hive."
+         },
+         "right": {
+          "title": "Bee Website",
+          "text": "Bees fan their wings over the nectar. This dries it into thick honey."
+         },
+         "big": true
+        }
+       ]
+      },
+      "How do bees make honey? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is it okay to copy one source word for word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Copy it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Whose words would they be?",
+      "reply": {
+       "yes": [
+        "Lots of kids copy one source.",
+        "Use more than one source, and write the facts in your own words."
+       ],
+       "no": "Yes! Let's take notes."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The book says bees sip nectar and carry it to the hive.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "Bees sip nectar",
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "In my words: bees bring flower juice home. Source: Bee Book.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "notes",
+         "at": "full",
+         "big": true,
+         "source": "Bee Book",
+         "says": "Bees sip nectar from flowers.",
+         "mine": "?"
+        },
+        {
+         "op": "fill",
+         "id": "n",
+         "slot": "mine",
+         "value": "Bees bring flower juice home.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The website adds: bees fan their wings to dry it into honey.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "n"
+        },
+        {
+         "op": "put",
+         "id": "n2",
+         "piece": "notes",
+         "at": "full",
+         "big": true,
+         "source": "Bee Website",
+         "says": "Bees fan their wings over the nectar.",
+         "mine": "?"
+        },
+        {
+         "op": "fill",
+         "id": "n2",
+         "slot": "mine",
+         "value": "Wing fanning turns it into honey.",
+         "when": 0.5
+        }
+       ]
+      },
+      "Two sources, two facts, all in my own words."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Bee Book",
+        "text": "Bees sip nectar from flowers. They carry it back to the hive."
+       },
+       "right": {
+        "title": "Bee Website",
+        "text": "Bees fan their wings over the nectar. This dries it into thick honey."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which source said bees fan their wings?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It came from...",
+      "must": true,
+      "options": [
+       {
+        "id": "book",
+        "t": "Bee Book",
+        "hear": "Bee Book"
+       },
+       {
+        "id": "web",
+        "t": "Bee Website",
+        "hear": "Bee Website"
+       }
+      ],
+      "right": "web",
+      "hint": "Look for the word fan.",
+      "not_yet": "Not quite yet. Find fan their wings. Which source is it in?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "side": 1,
+        "match": "Bees fan",
+        "style": "sun"
+       }
+      ],
+      "after": "The Bee Website!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Use more than one source. Take each fact in your own words, and keep track of where it came from!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Bee Book",
+        "text": "Bees sip nectar from flowers. They carry it back to the hive."
+       },
+       "right": {
+        "title": "Bee Website",
+        "text": "Bees fan their wings over the nectar. This dries it into thick honey."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which source said bees carry nectar to the hive?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bees carry nectar home. Source:",
+      "must": true,
+      "options": [
+       {
+        "id": "book",
+        "t": "Bee Book",
+        "hear": "Bee Book"
+       },
+       {
+        "id": "web",
+        "t": "Bee Website",
+        "hear": "Bee Website"
+       }
+      ],
+      "right": "book",
+      "hint": "Which one talks about the hive?",
+      "not_yet": "Not quite yet. Find carry it back to the hive.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "side": 0,
+        "match": "They carry it",
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "The Bee Book!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Two sources, your own words."
+    }
+   ]
+  }
+ ]
+}

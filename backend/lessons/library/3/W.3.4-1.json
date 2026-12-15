@@ -1,0 +1,374 @@
+{
+ "id": "w-3-4-1",
+ "tag": "WRITING · FIT THE TASK",
+ "title": "Pick the right shape",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.4-1",
+  "name": "Produce writing where development and organization fit the task and purpose",
+  "slip": "Writes the same way for every task"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sandwich directions",
+  "problem": "You are writing directions to make a sandwich. Story form or numbered steps?",
+  "kid_answer": "",
+  "answer": "numbered steps",
+  "open": true
+ },
+ "facts": [],
+ "trick": "First ask: what am I writing, and why? Directions need steps. A thank-you note needs a greeting, a body, and a closing.",
+ "end": "Numbered steps!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a writing task.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "How to make a sandwich"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What shape should this writing take? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Directions for a sandwich: a story, or numbered steps?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Write it as...",
+      "options": [
+       {
+        "id": "story",
+        "t": "a story",
+        "hear": "a story"
+       },
+       {
+        "id": "steps",
+        "t": "numbered steps",
+        "hear": "numbered steps"
+       }
+      ],
+      "right": "steps",
+      "hint": "What helps someone follow along?",
+      "reply": {
+       "story": [
+        "Lots of kids write every task the same way.",
+        "Directions are easier to follow as steps, in order."
+       ],
+       "steps": "Yes! Let's write them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "line",
+       "id": "w",
+       "text": "1. Get two slices of bread.",
+       "when": 0.3
+      },
+      {
+       "op": "line",
+       "id": "w",
+       "text": "2. Spread the peanut butter.",
+       "when": 0.6
+      }
+     ]
+    },
+    {
+     "say": [
+      "Steps are short and in order, so the reader can follow.",
+      {
+       "t": "A thank-you note has a different shape: a greeting, a body, and a closing.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "lt",
+         "piece": "letter",
+         "at": "full",
+         "greeting": "Dear Aunt Rosa,",
+         "body": "Thank you for the art kit. I painted a sunset!",
+         "closing": "Love,",
+         "signature": "Eli"
+        }
+       ]
+      },
+      {
+       "t": "Greeting.",
+       "do": [
+        {
+         "op": "name",
+         "id": "lt",
+         "part": "greeting",
+         "show": true,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Body.",
+       "do": [
+        {
+         "op": "name",
+         "id": "lt",
+         "part": "body",
+         "show": true,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Closing.",
+       "do": [
+        {
+         "op": "name",
+         "id": "lt",
+         "part": "closing",
+         "show": true,
+         "when": 0.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "lt"
+      },
+      {
+       "op": "put",
+       "id": "lt2",
+       "piece": "letter",
+       "at": "full",
+       "greeting": "Dear Coach Kim,",
+       "body": "Thanks for teaching me to kick. I scored a goal!",
+       "closing": "Your player,",
+       "signature": "Noor"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the closing of this thank-you note."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the closing",
+      "on": "lt2",
+      "value": "closing",
+      "hint": "It comes right before the name at the end.",
+      "not_yet": "Not quite yet. The closing is near the bottom, before the name.",
+      "then": [
+       {
+        "op": "name",
+        "id": "lt2",
+        "part": "closing",
+        "show": true
+       }
+      ],
+      "after": "Your player! That's the closing."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "First ask: what am I writing, and why? Directions need steps. A thank-you note needs a greeting, a body, and a closing!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "lt2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "How to make a sandwich"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Directions to make a sandwich: story or numbered steps?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Write it as...",
+      "must": true,
+      "options": [
+       {
+        "id": "story",
+        "t": "a story",
+        "hear": "a story"
+       },
+       {
+        "id": "steps",
+        "t": "numbered steps",
+        "hear": "numbered steps"
+       }
+      ],
+      "right": "steps",
+      "hint": "What helps someone follow along?",
+      "not_yet": "Not quite yet. Directions work best as steps in order.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "1. Get two slices of bread."
+       }
+      ],
+      "after": [
+       {
+        "t": "Numbered steps!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Fit the writing to the task."
+    }
+   ]
+  }
+ ]
+}

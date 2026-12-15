@@ -1,0 +1,389 @@
+{
+ "id": "w-3-2-3",
+ "tag": "WRITING · LINKING FACTS",
+ "title": "Also, another, but",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.2-3",
+  "name": "Use linking words (also, another, but)",
+  "slip": "Uses no transitions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Owls at night",
+  "problem": "Add a linking word: \"Owls hunt at night. ___, they have big eyes.\"",
+  "kid_answer": "",
+  "answer": "Also",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Linking words connect facts. Also and another add one more. But shows a difference. For example gives an example.",
+ "end": "Also!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two facts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Owls hunt at night.",
+          "[a], they have big eyes."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which word links these facts? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word adds one more fact?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Adds a fact",
+      "options": [
+       {
+        "id": "also",
+        "t": "Also",
+        "hear": "Also"
+       },
+       {
+        "id": "but",
+        "t": "But",
+        "hear": "But"
+       }
+      ],
+      "right": "also",
+      "hint": "Is the second fact different, or one more?",
+      "reply": {
+       "but": [
+        "Lots of kids stack facts with no linking words, or pick any word.",
+        "But shows a difference. Big eyes is one more fact, so use also."
+       ],
+       "also": "Yes! Let's see more linking words."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Owls hunt at night. Also, they have big eyes. Also adds one more fact.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "a",
+         "value": "Also",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Another adds one more too.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "tr",
+         "piece": "transitions",
+         "at": "full",
+         "kinds": [
+          "add",
+          "contrast",
+          "example"
+         ],
+         "cards": [
+          "also",
+          "another",
+          "but",
+          "for example"
+         ]
+        },
+        {
+         "op": "tips",
+         "id": "tr",
+         "show": true,
+         "when": 0.2
+        },
+        {
+         "op": "drop",
+         "id": "tr",
+         "card": "also",
+         "bin": 0,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "tr",
+         "card": "another",
+         "bin": 0,
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "But shows a difference.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "tr",
+         "card": "but",
+         "bin": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "For example gives an example.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "tr",
+         "card": "for example",
+         "bin": 2,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tr"
+      },
+      {
+       "op": "put",
+       "id": "cb",
+       "piece": "combine",
+       "at": "full",
+       "a": "Owls can see far.",
+       "b": "They cannot move their eyes.",
+       "joiners": [
+        "but",
+        "so"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which word links these two facts?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Join with",
+      "must": true,
+      "options": [
+       {
+        "id": "but",
+        "t": "but",
+        "hear": "but"
+       },
+       {
+        "id": "so",
+        "t": "so",
+        "hear": "so"
+       }
+      ],
+      "right": "but",
+      "hint": "Is the second fact a surprise?",
+      "not_yet": "Not quite yet. Seeing far and not moving their eyes are different, so use but.",
+      "then": [
+       {
+        "op": "join",
+        "id": "cb",
+        "with": "but"
+       }
+      ],
+      "after": "Owls can see far, but they cannot move their eyes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Linking words connect facts. Also and another add one more. But shows a difference. For example gives an example!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cb"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Owls hunt at night.",
+        "[a], they have big eyes."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Owls hunt at night. Blank, they have big eyes."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Owls hunt at night. ___, they have big eyes.",
+      "tiles": [
+       "Also",
+       "But",
+       "First"
+      ],
+      "right": "Also",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "One more fact.",
+      "not_yet": "Not quite yet. Big eyes is one more fact. Which word adds?",
+      "after": [
+       {
+        "t": "Also!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Link your facts."
+    }
+   ]
+  }
+ ]
+}

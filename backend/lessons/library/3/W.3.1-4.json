@@ -1,0 +1,425 @@
+{
+ "id": "w-3-1-4",
+ "tag": "WRITING · CLOSING",
+ "title": "Say it again, no new reasons",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.1-4",
+  "name": "Provide a concluding statement",
+  "slip": "Restates nothing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Longer recess",
+  "problem": "Write a concluding sentence for: \"Recess should be longer.\"",
+  "kid_answer": "",
+  "answer": "That is why recess should be longer.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A closing says your opinion again in new words. It doesn't add a brand-new reason.",
+ "end": "So recess should be longer!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an opinion plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "o",
+         "piece": "outline",
+         "at": "full",
+         "layers": [
+          {
+           "label": "Opinion",
+           "t": "Recess should be longer."
+          },
+          {
+           "label": "Reason",
+           "t": "We need time to run and play."
+          },
+          {
+           "label": "Reason",
+           "t": "We focus better after a break."
+          },
+          {
+           "label": "Closing",
+           "t": "?"
+          }
+         ]
+        }
+       ]
+      },
+      "How should it end? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a closing bring up a brand-new reason?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New reason?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does a closing do?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop with no closing, or add a new idea at the end.",
+        "A closing wraps up. It says the opinion again, with no new reasons."
+       ],
+       "no": "Yes! Let's write one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A closing says the opinion again in new words.",
+       "do": [
+        {
+         "op": "color",
+         "id": "o",
+         "i": 0,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "That is why recess should be longer.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l3",
+         "value": "That is why recess should be longer.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Some closings also ask the reader to act.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "o"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "endings",
+         "at": "full",
+         "kinds": [
+          "restate",
+          "call to action"
+         ],
+         "cards": [
+          "That is why recess should be longer.",
+          "Let's ask the principal for more recess!"
+         ]
+        },
+        {
+         "op": "tips",
+         "id": "e",
+         "show": true,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Both wrap it up. Neither adds a new reason.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "That is why recess should be longer.",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "Let's ask the principal for more recess!",
+         "bin": 1,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "o2",
+       "piece": "outline",
+       "at": "full",
+       "layers": [
+        {
+         "label": "Opinion",
+         "t": "Dogs make great pets."
+        },
+        {
+         "label": "Reason",
+         "t": "They are loyal."
+        },
+        {
+         "label": "Closing",
+         "t": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence closes it best?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Closing",
+      "must": true,
+      "options": [
+       {
+        "id": "new",
+        "t": "Dogs need baths.",
+        "hear": "Dogs need baths."
+       },
+       {
+        "id": "again",
+        "t": "So dogs are great pets.",
+        "hear": "So dogs are great pets."
+       }
+      ],
+      "right": "again",
+      "hint": "Which one says the opinion again?",
+      "not_yet": "Not quite yet. Baths is a new idea. A closing says the opinion again.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "o2",
+        "slot": "l2",
+        "value": "So dogs are great pets."
+       }
+      ],
+      "after": "So dogs are great pets!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A closing says your opinion again in new words. It doesn't add a brand-new reason!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o2"
+      },
+      {
+       "op": "put",
+       "id": "o3",
+       "piece": "outline",
+       "at": "full",
+       "layers": [
+        {
+         "label": "Opinion",
+         "t": "Recess should be longer."
+        },
+        {
+         "label": "Reason",
+         "t": "We need time to run and play."
+        },
+        {
+         "label": "Reason",
+         "t": "We focus better after a break."
+        },
+        {
+         "label": "Closing",
+         "t": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence closes the opinion?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Closing",
+      "must": true,
+      "options": [
+       {
+        "id": "new",
+        "t": "Recess is at noon.",
+        "hear": "Recess is at noon."
+       },
+       {
+        "id": "again",
+        "t": "So recess should be longer.",
+        "hear": "So recess should be longer."
+       }
+      ],
+      "right": "again",
+      "hint": "Say the opinion again.",
+      "not_yet": "Not quite yet. Recess at noon is a new idea. Say the opinion again.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "o3",
+        "slot": "l3",
+        "value": "So recess should be longer."
+       }
+      ],
+      "after": [
+       {
+        "t": "So recess should be longer!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Say it again, with no new reasons."
+    }
+   ]
+  }
+ ]
+}

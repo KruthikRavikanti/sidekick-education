@@ -1,0 +1,345 @@
+{
+ "id": "w-3-5-1",
+ "tag": "WRITING · REVISE AND EDIT",
+ "title": "Ideas first, then fixes",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.5-1",
+  "name": "Develop and strengthen writing by planning, revising, and editing",
+  "slip": "Only fixes spelling"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The dog at the park",
+  "problem": "Is fixing spelling the same as revising ideas?",
+  "kid_answer": "",
+  "answer": "No",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Revising makes the ideas better: a stronger word, a new detail. Editing fixes spelling, capitals, and marks. Do both.",
+ "end": "Revising! A stronger verb.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a draft.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The dog went to the prak.",
+          "It was fun."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How can we make this better? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is fixing spelling the same as revising ideas?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does fixing prak make the story more exciting?",
+      "reply": {
+       "yes": [
+        "Lots of kids only fix spelling.",
+        "Fixing spelling is editing. Revising makes the ideas better."
+       ],
+       "no": "Yes! Let's do both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Revise: went is plain. Raced is stronger.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w",
+         "lines": [
+          "The dog raced to the prak.",
+          "It was fun."
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Revise: add a detail. It chased a red ball.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w",
+         "lines": [
+          "The dog raced to the prak.",
+          "It chased a red ball."
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Edit: fix the spelling. Prak is park.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w",
+         "lines": [
+          "The dog raced to the park.",
+          "It chased a red ball."
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      "Ideas first, then fixes."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "revise",
+        "edit"
+       ],
+       "cards": [
+        "add a detail",
+        "fix spelling",
+        "use a stronger verb",
+        "add a period"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them: revise or edit?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b2",
+      "right": {
+       "add a detail": 0,
+       "fix spelling": 1,
+       "use a stronger verb": 0,
+       "add a period": 1
+      },
+      "hint": "Does it change the ideas, or fix a mistake?",
+      "not_yet": "Not quite yet. Details and stronger verbs change the ideas. Spelling and periods are fixes.",
+      "after": "Revise the ideas. Edit the fixes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Revising makes the ideas better: a stronger word, a new detail. Editing fixes spelling, capitals, and marks. Do both!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The dog went to the park.",
+        "The dog raced to the park."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Changing went to raced. Is that revising or editing?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Went to raced is...",
+      "must": true,
+      "options": [
+       {
+        "id": "rev",
+        "t": "revising",
+        "hear": "revising"
+       },
+       {
+        "id": "edit",
+        "t": "editing",
+        "hear": "editing"
+       }
+      ],
+      "right": "rev",
+      "hint": "Does it make the idea stronger?",
+      "not_yet": "Not quite yet. A stronger verb makes the idea better. That's revising.",
+      "then": [],
+      "after": [
+       {
+        "t": "Revising! A stronger verb.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Revise ideas, then edit."
+    }
+   ]
+  }
+ ]
+}

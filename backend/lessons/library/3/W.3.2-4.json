@@ -1,0 +1,400 @@
+{
+ "id": "w-3-2-4",
+ "tag": "WRITING · REPORT CLOSING",
+ "title": "Wrap up the topic",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.2-4",
+  "name": "Provide a conclusion",
+  "slip": "Stops abruptly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Owl report",
+  "problem": "Which is a conclusion: \"Owls are amazing hunters\" or \"Owls eat mice\"?",
+  "kid_answer": "",
+  "answer": "Owls are amazing hunters.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A conclusion sums up the main idea. One more fact is not an ending.",
+ "end": "Amazing hunters!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A: Owls are amazing hunters.",
+          "B: Owls eat mice."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which one ends the report? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one sums up the whole report?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sums it up",
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one is just one more fact?",
+      "reply": {
+       "b": [
+        "Lots of kids just stop after the last fact.",
+        "Owls eat mice is one more fact. A conclusion sums up the main idea."
+       ],
+       "a": "Yes! Let's see where it goes."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "pg",
+       "piece": "paragraph",
+       "at": "full",
+       "cards": []
+      },
+      {
+       "op": "write",
+       "id": "pg",
+       "bin": 0,
+       "text": "Owls are skilled night hunters.",
+       "when": 0.1
+      },
+      {
+       "op": "write",
+       "id": "pg",
+       "bin": 1,
+       "text": "They have big eyes.",
+       "when": 0.2
+      },
+      {
+       "op": "write",
+       "id": "pg",
+       "bin": 1,
+       "text": "Their wings make no sound.",
+       "when": 0.3
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "The opening names the topic: skilled night hunters.",
+       "do": [
+        {
+         "op": "color",
+         "id": "pg",
+         "bin": 0,
+         "style": "ring",
+         "when": 0.3
+        }
+       ]
+      },
+      "The details back it up: big eyes, quiet wings.",
+      {
+       "t": "The closing sums it up: owls are amazing hunters.",
+       "do": [
+        {
+         "op": "color",
+         "id": "pg",
+         "bin": 0,
+         "style": "none",
+         "when": 0.1
+        },
+        {
+         "op": "write",
+         "id": "pg",
+         "bin": 2,
+         "text": "Owls are amazing hunters.",
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "pg",
+         "bin": 2,
+         "style": "ring",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pg"
+      },
+      {
+       "op": "put",
+       "id": "pg2",
+       "piece": "paragraph",
+       "at": "full",
+       "cards": []
+      },
+      {
+       "op": "write",
+       "id": "pg2",
+       "bin": 0,
+       "text": "Frogs are amazing animals."
+      },
+      {
+       "op": "write",
+       "id": "pg2",
+       "bin": 1,
+       "text": "They eat insects."
+      },
+      {
+       "op": "write",
+       "id": "pg2",
+       "bin": 1,
+       "text": "They live near ponds."
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence closes the frog paragraph?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Closing",
+      "must": true,
+      "options": [
+       {
+        "id": "legs",
+        "t": "Frogs have four legs.",
+        "hear": "Frogs have four legs."
+       },
+       {
+        "id": "why",
+        "t": "Frogs are so interesting!",
+        "hear": "Frogs are so interesting!"
+       }
+      ],
+      "right": "why",
+      "hint": "Which one sums it up?",
+      "not_yet": "Not quite yet. Four legs is one more fact. Sum up the topic.",
+      "then": [
+       {
+        "op": "write",
+        "id": "pg2",
+        "bin": 2,
+        "text": "Frogs are so interesting!"
+       }
+      ],
+      "after": "Frogs are so interesting! That wraps it up."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A conclusion sums up the main idea. One more fact is not an ending!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pg2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Owls are amazing hunters.",
+        "B: Owls eat mice."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is a conclusion?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Conclusion",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one sums it up?",
+      "not_yet": "Not quite yet. B is one more fact. A sums up the main idea.",
+      "then": [],
+      "after": [
+       {
+        "t": "Amazing hunters!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Sum up the main idea."
+    }
+   ]
+  }
+ ]
+}

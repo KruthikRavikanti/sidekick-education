@@ -1,0 +1,375 @@
+{
+ "id": "w-3-3-3",
+ "tag": "WRITING · TIME WORDS",
+ "title": "More than then",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.3-3",
+  "name": "Use time words to show order",
+  "slip": "Uses then repeatedly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Road trip",
+  "problem": "Replace the thens: \"We packed. Then we drove. Then we got a flat tire.\"",
+  "kid_answer": "",
+  "answer": "We packed. After that, we drove. Suddenly, we got a flat tire.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Then, then, then gets boring. Use time words that fit: after that, later, soon, suddenly, finally.",
+ "end": "After that, and suddenly!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "We packed. Then we drove.",
+          "Then we got a flat tire."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How can we make this better? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is it best to use then every time?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Then every time?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How does it sound?",
+      "reply": {
+       "yes": [
+        "Lots of kids use then over and over.",
+        "It works, but it gets boring. Other time words tell more."
+       ],
+       "no": "Yes! Let's try some."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "swapword",
+       "at": "full",
+       "text": "Then we got a flat tire.",
+       "spot": 0,
+       "options": [
+        "Suddenly",
+        "Later",
+        "Soon"
+       ],
+       "notes": [
+        "used again and again",
+        "it happened all at once",
+        "some time after",
+        "not long after"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Suddenly says it happened all at once. That fits a flat tire!",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 1,
+         "when": 0.3
+        },
+        {
+         "op": "note",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Later means some time after.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 2,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "For the drive: after that, we drove.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "We packed. After that, we drove.",
+          "Suddenly, we got a flat tire."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Now the order is clear, and it sounds better."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We fixed the tire.",
+        "[a], we got home."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! It took a long time. Which time word fits the end?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "___, we got home.",
+      "tiles": [
+       "Then",
+       "Finally"
+      ],
+      "right": "Finally",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Which word means at the very end, after a long wait?",
+      "not_yet": "Not quite yet. Finally tells it came at the very end.",
+      "after": "Finally, we got home!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Then, then, then gets boring. Use time words that fit: after that, later, soon, suddenly, finally!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: We packed. Then we drove.",
+        "Then we got a flat tire.",
+        "B: We packed. After that, we drove.",
+        "Suddenly, we got a flat tire."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one uses better time words?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one uses different time words?",
+      "not_yet": "Not quite yet. A says then again and again. B uses after that and suddenly.",
+      "then": [],
+      "after": [
+       {
+        "t": "After that, and suddenly!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use more than then."
+    }
+   ]
+  }
+ ]
+}

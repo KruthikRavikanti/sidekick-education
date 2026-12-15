@@ -1,0 +1,359 @@
+{
+ "id": "w-3-3-4",
+ "tag": "WRITING · STORY ENDINGS",
+ "title": "Wrap it up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.3-4",
+  "name": "Provide closure",
+  "slip": "Ends with The end"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The flat tire",
+  "problem": "Write an ending for the flat tire story.",
+  "kid_answer": "",
+  "answer": "We got home late, but we laughed the whole way.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A real ending wraps up the problem. Tell how it worked out, how it felt, or what was learned.",
+ "end": "A real ending!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's how someone ended a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "We got a flat tire.",
+          "The end."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Does this end the story? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the end a real ending?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Real ending?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Do we know what happened?",
+      "reply": {
+       "yes": [
+        "Lots of kids just write the end.",
+        "The end doesn't tell what happened. Did they get home?"
+       ],
+       "no": "Yes! Let's write a real one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "e",
+       "piece": "endings",
+       "at": "full",
+       "kinds": [
+        "feeling",
+        "lesson"
+       ],
+       "cards": [
+        "We got home late, but we laughed the whole way.",
+        "I learned to always pack a spare."
+       ]
+      },
+      {
+       "op": "tips",
+       "id": "e",
+       "show": true,
+       "when": 0.2
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Tell the feeling: we got home late, but we laughed the whole way.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "We got home late, but we laughed the whole way.",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Or share the lesson: I learned to always pack a spare.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "I learned to always pack a spare.",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      "Either one wraps it up. The end doesn't."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "endings",
+       "at": "full",
+       "kinds": [
+        "feeling",
+        "lesson"
+       ],
+       "cards": [
+        "I was so proud of my kite.",
+        "Now I know to check the wind first."
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort these endings for a kite story."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "e2",
+      "right": {
+       "I was so proud of my kite.": 0,
+       "Now I know to check the wind first.": 1
+      },
+      "hint": "Which one tells a feeling?",
+      "not_yet": "Not quite yet. Proud is a feeling. Now I know is a lesson.",
+      "after": "Proud: a feeling. Check the wind: a lesson!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A real ending wraps up the problem. Tell how it worked out, how it felt, or what was learned!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We got a flat tire.",
+        "How does it end?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is a real ending?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A real ending",
+      "must": true,
+      "options": [
+       {
+        "id": "end",
+        "t": "The end.",
+        "hear": "The end."
+       },
+       {
+        "id": "laugh",
+        "t": "We laughed the whole way home.",
+        "hear": "We laughed the whole way home."
+       }
+      ],
+      "right": "laugh",
+      "hint": "Which one tells how it worked out?",
+      "not_yet": "Not quite yet. The end tells nothing. How did the trip end?",
+      "then": [
+       {
+        "op": "set",
+        "id": "w3",
+        "lines": [
+         "We got a flat tire.",
+         "We laughed the whole way home."
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "A real ending!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Wrap it up."
+    }
+   ]
+  }
+ ]
+}

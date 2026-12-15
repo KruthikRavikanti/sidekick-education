@@ -208,3 +208,12 @@
 - Pictures must show what the words say: no hat for "hit the hay". Leave a side without a picture when none fits.
 - Fables are retold in our own words (Aesop is public domain). Stories are original.
 - "A piece of cake" is explained as "not hard at all" because "easy" is a word Sidekick never says.
+
+## Grade 3 writing (W.3)
+- The end line is the last thing the kid hears after the finish, so it must name the finish's answer, not the Watch example ("So recess should be longer!", "The Bee Book!").
+- An outline's layer labels can answer a "what comes next?" question. When the labels give it away, ask with an order turn on a plain board.
+- fivew always shows all six boxes; for just who, where and what, an outline with three labelled layers reads cleaner.
+- A filled sentence that runs long needs the blank on its own line, and an A/B pair of long sentences needs four short lines.
+- A step that only changes the board, with no words, flashes past in Watch. Put the change inside a spoken step.
+- Chip text and the text filled in after the answer must match word for word.
+- Facts checked: emperor penguins live in Antarctica, eat fish and squid, and raise chicks on the ice; owls cannot move their eyes; bees fan nectar dry into honey.

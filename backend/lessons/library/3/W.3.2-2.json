@@ -1,0 +1,363 @@
+{
+ "id": "w-3-2-2",
+ "tag": "WRITING · FACTS AND DEFINITIONS",
+ "title": "Facts, not opinions",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.2-2",
+  "name": "Develop with facts, definitions, details",
+  "slip": "Writes opinions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Owl facts",
+  "problem": "Add two facts and a definition to: \"Owls are hunters.\"",
+  "kid_answer": "",
+  "answer": "Owls hunt at night. They have sharp claws. A predator is an animal that hunts others.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A report uses facts you can check, and explains hard words with a definition. Save opinions for opinion writing.",
+ "end": "Facts and a definition!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence for a report.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Owls are hunters."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What can we add? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Fact or opinion: owls are cool."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Owls are cool",
+      "options": [
+       {
+        "id": "fact",
+        "t": "fact",
+        "hear": "fact"
+       },
+       {
+        "id": "op",
+        "t": "opinion",
+        "hear": "opinion"
+       }
+      ],
+      "right": "op",
+      "hint": "Can you check it?",
+      "reply": {
+       "fact": [
+        "Lots of kids add opinions to a report.",
+        "Cool is what someone thinks. You can't check it. A report needs facts."
+       ],
+       "op": "Yes! Let's find facts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "fact",
+        "opinion",
+        "definition"
+       ],
+       "cards": [
+        "Owls hunt at night.",
+        "Owls are cool.",
+        "A predator hunts other animals."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Owls hunt at night. You can check that. It's a fact.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "Owls hunt at night.",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Owls are cool is an opinion. Leave it out of a report.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "Owls are cool.",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A predator is an animal that hunts others. That's a definition. It explains a hard word.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "A predator hunts other animals.",
+         "bin": 2,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "fact",
+        "opinion"
+       ],
+       "cards": [
+        "Owls have sharp claws.",
+        "Owls are the best birds."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them: fact or opinion?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b2",
+      "right": {
+       "Owls have sharp claws.": 0,
+       "Owls are the best birds.": 1
+      },
+      "hint": "Which one can you check?",
+      "not_yet": "Not quite yet. Sharp claws can be checked. Best is an opinion.",
+      "after": "Claws: fact. Best birds: opinion!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A report uses facts you can check, and explains hard words with a definition. Save opinions for opinion writing!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Owls are hunters."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one adds a definition?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A definition",
+      "must": true,
+      "options": [
+       {
+        "id": "awe",
+        "t": "Owls are awesome.",
+        "hear": "Owls are awesome."
+       },
+       {
+        "id": "pred",
+        "t": "A predator hunts animals.",
+        "hear": "A predator hunts animals."
+       }
+      ],
+      "right": "pred",
+      "hint": "Which one explains a word?",
+      "not_yet": "Not quite yet. Awesome is an opinion. A definition explains a word.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "A predator hunts other animals."
+       }
+      ],
+      "after": [
+       {
+        "t": "Facts and a definition!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Facts you can check, and definitions."
+    }
+   ]
+  }
+ ]
+}

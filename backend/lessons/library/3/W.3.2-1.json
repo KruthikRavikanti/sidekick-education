@@ -1,0 +1,394 @@
+{
+ "id": "w-3-2-1",
+ "tag": "WRITING · REPORT PLAN",
+ "title": "Group facts that go together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.3.2-1",
+  "name": "Introduce a topic and group related information",
+  "slip": "Mixes topics in one paragraph"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Frogs",
+  "problem": "Write about frogs. Introduce the topic, and keep related facts together.",
+  "kid_answer": "",
+  "answer": "A topic sentence, then food facts together and home facts together.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Start with a sentence that names the topic. Then keep facts that go together side by side.",
+ "end": "Food facts together, home facts together!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some frog facts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "food",
+          "home"
+         ],
+         "cards": [
+          "eat insects",
+          "catch flies with long tongues",
+          "live near ponds",
+          "hide under logs"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "How do we group these frog facts? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which fact goes with frogs eat insects?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Goes with it",
+      "options": [
+       {
+        "id": "tongue",
+        "t": "catch flies with tongues",
+        "hear": "catch flies with tongues"
+       },
+       {
+        "id": "pond",
+        "t": "live near ponds",
+        "hear": "live near ponds"
+       }
+      ],
+      "right": "tongue",
+      "hint": "Which one is also about food?",
+      "reply": {
+       "pond": [
+        "Lots of kids mix all the facts together.",
+        "Ponds are about home. Catching flies is about food, so it goes with eating insects."
+       ],
+       "tongue": "Yes! Let's group them all."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Food facts go together: they eat insects,",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "eat insects",
+         "bin": 0,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "and catch flies with long tongues.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "catch flies with long tongues",
+         "bin": 0,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Home facts go together: near ponds, and under logs.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "live near ponds",
+         "bin": 1,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "hide under logs",
+         "bin": 1,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Start with a topic sentence: frogs are amazing animals. Then the food facts, then the home facts.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b"
+        },
+        {
+         "op": "put",
+         "id": "o",
+         "piece": "outline",
+         "at": "full",
+         "layers": [
+          {
+           "label": "Topic",
+           "t": "Frogs are amazing animals."
+          },
+          {
+           "label": "Food",
+           "t": "They eat insects and catch flies."
+          },
+          {
+           "label": "Home",
+           "t": "They live near ponds and logs."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "food",
+        "home"
+       ],
+       "cards": [
+        "sip nectar",
+        "nest in trees",
+        "eat seeds"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! These facts are about birds. Sort them."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b2",
+      "right": {
+       "sip nectar": 0,
+       "nest in trees": 1,
+       "eat seeds": 0
+      },
+      "hint": "Is it about eating or about where they live?",
+      "not_yet": "Not quite yet. Nectar and seeds are food. Nests are homes.",
+      "after": "Food together, home together!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start with a sentence that names the topic. Then keep facts that go together side by side!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "o3",
+       "piece": "outline",
+       "at": "full",
+       "layers": [
+        {
+         "label": "Topic",
+         "t": "?"
+        },
+        {
+         "label": "Food",
+         "t": "They eat insects and catch flies."
+        },
+        {
+         "label": "Home",
+         "t": "They live near ponds and logs."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence should start the paragraph?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Start with...",
+      "must": true,
+      "options": [
+       {
+        "id": "eat",
+        "t": "Frogs eat bugs.",
+        "hear": "Frogs eat bugs."
+       },
+       {
+        "id": "amazing",
+        "t": "Frogs are amazing animals.",
+        "hear": "Frogs are amazing animals."
+       }
+      ],
+      "right": "amazing",
+      "hint": "Which one names the whole topic?",
+      "not_yet": "Not quite yet. Eating bugs is one fact. The topic sentence names the whole topic.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "o3",
+        "slot": "l0",
+        "value": "Frogs are amazing animals."
+       }
+      ],
+      "after": [
+       {
+        "t": "Food facts together, home facts together!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Topic first. Group the facts."
+    }
+   ]
+  }
+ ]
+}
