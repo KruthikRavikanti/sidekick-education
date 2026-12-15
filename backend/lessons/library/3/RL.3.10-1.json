@@ -1,0 +1,387 @@
+{
+ "id": "rl-3-10-1",
+ "tag": "READING · ON YOUR OWN",
+ "title": "Sum it up, guess what's next",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.10-1",
+  "name": "Read literature at the high end of the grades 2-3 band independently",
+  "slip": "Needs constant support"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The brass key",
+  "problem": "Read the chapter on your own. Sum it up. What will happen next?",
+  "kid_answer": "",
+  "answer": "Sam hunts for what his key opens and finds a box with a brass lock. The key will open the box.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "After a chapter, sum it up in a sentence or two. Then use clues to guess what comes next.",
+ "end": "A sums it up!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a chapter to read on your own.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Chapter 1: The Brass Key",
+         "paragraphs": [
+          "Sam's grandma gave him a small brass key on his birthday. “It opens something special,” she said, and winked.",
+          "Sam tried every lock in the house. None of them fit. That night, he spotted an old wooden box under Grandma's bed. It had a tiny brass lock."
+         ]
+        }
+       ]
+      },
+      "Read the chapter on your own. Then let's sum it up together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is the chapter mostly about?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Mostly about...",
+      "options": [
+       {
+        "id": "party",
+        "t": "a birthday party",
+        "hear": "a birthday party"
+       },
+       {
+        "id": "key",
+        "t": "what a key opens",
+        "hear": "what a key opens"
+       }
+      ],
+      "right": "key",
+      "hint": "What does Sam spend the chapter doing?",
+      "reply": {
+       "party": [
+        "Lots of kids remember the first thing and stop.",
+        "The birthday starts it, but Sam spends the chapter hunting for what the key opens."
+       ],
+       "key": "Yes! Let's sum it up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Beginning: Grandma gives Sam a key that opens something special.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Sam's grandma gave",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Middle: none of the locks in the house fit.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "None of them fit",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "End: he finds a box with a tiny brass lock.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "It had a tiny",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Sum it up: Sam hunts for what his key opens, and finds a box.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "pn",
+         "piece": "panels",
+         "at": "full",
+         "big": true,
+         "panels": [
+          {
+           "icons": [
+            "key",
+            "gift"
+           ],
+           "t": "gets a key"
+          },
+          {
+           "icons": [
+            "house"
+           ],
+           "t": "no lock fits"
+          },
+          {
+           "icons": [
+            "box"
+           ],
+           "t": "finds a box"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pn"
+      },
+      {
+       "op": "put",
+       "id": "pn2",
+       "piece": "panels",
+       "at": "full",
+       "big": true,
+       "panels": [
+        {
+         "icons": [
+          "key"
+         ],
+         "t": "brass key"
+        },
+        {
+         "icons": [
+          "box"
+         ],
+         "t": "brass lock"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What do you predict will happen next?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Next...",
+      "must": true,
+      "options": [
+       {
+        "id": "box",
+        "t": "the key opens the box",
+        "hear": "the key opens the box"
+       },
+       {
+        "id": "swim",
+        "t": "Sam goes swimming",
+        "hear": "Sam goes swimming"
+       }
+      ],
+      "right": "box",
+      "hint": "Brass key, brass lock.",
+      "not_yet": "Not quite yet. Use the clues: a brass key and a box with a brass lock.",
+      "then": [],
+      "after": "That fits the clues! A brass key and a brass lock."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "After a chapter, sum it up in a sentence or two. Then use clues to guess what comes next!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pn2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Sam hunts for what his key opens.",
+        "B: Grandma winked at Sam."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one sums up the chapter?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The best summary",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one sums up the whole chapter?",
+      "not_yet": "Not quite yet. B is one small detail. A sums up the whole chapter.",
+      "then": [],
+      "after": [
+       {
+        "t": "A sums it up!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Sum it up, then predict."
+    }
+   ]
+  }
+ ]
+}

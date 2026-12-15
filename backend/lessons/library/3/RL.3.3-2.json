@@ -1,0 +1,371 @@
+{
+ "id": "rl-3-3-2",
+ "tag": "READING · CHOICES MATTER",
+ "title": "One choice leads to the next",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.3-2",
+  "name": "Explain how characters' actions drive events",
+  "slip": "Lists actions without linking them to events"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The open gate",
+  "problem": "How did Leo's choice change what happened next?",
+  "kid_answer": "",
+  "answer": "Because Leo left the gate open, his puppy ran out, so he had to search for her.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Link it: because the character did this, then that happened.",
+ "end": "The puppy ran out!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Leo left the gate open. His puppy ran out. Leo searched the whole street and found her at the park.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "How did Leo's choice change things? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Why did the puppy get out?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Because...",
+      "options": [
+       {
+        "id": "gate",
+        "t": "Leo left the gate open",
+        "hear": "Leo left the gate open"
+       },
+       {
+        "id": "hungry",
+        "t": "the puppy was hungry",
+        "hear": "the puppy was hungry"
+       }
+      ],
+      "right": "gate",
+      "hint": "Look at the first sentence.",
+      "reply": {
+       "hungry": [
+        "Lots of kids list what happened but miss the link.",
+        "The story never says hungry. Leo left the gate open, and that let the puppy out."
+       ],
+       "gate": "Yes! Let's link the events."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Leo's choice: he left the gate open.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "left the gate open",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Because of that, his puppy ran out.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "ce",
+         "piece": "causeeffect",
+         "at": "full",
+         "causes": [
+          "Leo left the gate open"
+         ],
+         "effects": [
+          "?"
+         ],
+         "signal": "so",
+         "big": true
+        },
+        {
+         "op": "fill",
+         "id": "ce",
+         "slot": "e0",
+         "value": "the puppy ran out",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "And because the puppy ran out, Leo had to search the street.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "ce"
+        },
+        {
+         "op": "put",
+         "id": "ce1",
+         "piece": "causeeffect",
+         "at": "full",
+         "causes": [
+          "the puppy ran out"
+         ],
+         "effects": [
+          "Leo searched the street"
+         ],
+         "signal": "so",
+         "big": true
+        }
+       ]
+      },
+      "One choice set off everything that came next."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "ce1"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Maya forgot her umbrella. On the way home, it poured.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Maya forgot her umbrella. So what happened?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "So...",
+      "must": true,
+      "options": [
+       {
+        "id": "wet",
+        "t": "she got soaked",
+        "hear": "she got soaked"
+       },
+       {
+        "id": "sun",
+        "t": "she got a sunburn",
+        "hear": "she got a sunburn"
+       }
+      ],
+      "right": "wet",
+      "hint": "It poured on the way home.",
+      "not_yet": "Not quite yet. It poured, and she had no umbrella.",
+      "then": [],
+      "after": "She got soaked! Her choice led to it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Link it: because the character did this, then that happened!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Leo left the gate open. His puppy ran out. Leo searched the whole street and found her at the park.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What did Leo's choice lead to?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Leo's choice led to...",
+      "must": true,
+      "options": [
+       {
+        "id": "pup",
+        "t": "the puppy running out",
+        "hear": "the puppy running out"
+       },
+       {
+        "id": "sun",
+        "t": "a sunny day",
+        "hear": "a sunny day"
+       }
+      ],
+      "right": "pup",
+      "hint": "What happened right after?",
+      "not_yet": "Not quite yet. The open gate let the puppy run out.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "His puppy ran out",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "The puppy ran out!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Because this, then that."
+    }
+   ]
+  }
+ ]
+}

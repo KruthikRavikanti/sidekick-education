@@ -1,0 +1,395 @@
+{
+ "id": "rl-3-3-1",
+ "tag": "READING · CHARACTERS",
+ "title": "What they're like inside",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.3-1",
+  "name": "Describe characters' traits, motivations, and feelings",
+  "slip": "Describes looks instead of traits"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Rosa",
+  "problem": "Describe Rosa's traits and what she wants. Use evidence.",
+  "kid_answer": "",
+  "answer": "She is hardworking and kind. She wants to win the spelling bee.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A trait is what someone is like inside, like brave or kind. Looks, like tall, are on the outside. Prove a trait with what they do.",
+ "end": "Hardworking!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a character.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Rosa wanted to win the spelling bee. She practiced every night. She even helped her friend study.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "What is Rosa like? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is brave a trait or a look?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Brave is...",
+      "options": [
+       {
+        "id": "trait",
+        "t": "a trait",
+        "hear": "a trait"
+       },
+       {
+        "id": "look",
+        "t": "a look",
+        "hear": "a look"
+       }
+      ],
+      "right": "trait",
+      "hint": "Can you see brave in a picture?",
+      "reply": {
+       "look": [
+        "Lots of kids describe how a character looks.",
+        "Brave is what someone is like inside. That's a trait."
+       ],
+       "trait": "Yes! Let's find Rosa's traits."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "What does Rosa want? To win the spelling bee. That's why she acts.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "wanted to win the spelling bee",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What does she do? She practices every night.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "cm",
+         "piece": "charactermap",
+         "at": "full",
+         "name": "Rosa",
+         "boxes": [
+          "Wants",
+          "Does"
+         ],
+         "trait": "?"
+        },
+        {
+         "op": "write",
+         "id": "cm",
+         "bin": 0,
+         "text": "win the spelling bee",
+         "when": 0.2
+        },
+        {
+         "op": "write",
+         "id": "cm",
+         "bin": 1,
+         "text": "practices every night",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Practicing every night shows she's hardworking.",
+       "do": [
+        {
+         "op": "trait",
+         "id": "cm",
+         "text": "hardworking",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "She helps her friend study too. That shows she's kind.",
+       "do": [
+        {
+         "op": "write",
+         "id": "cm",
+         "bin": 1,
+         "text": "helps a friend study",
+         "when": 0.3
+        },
+        {
+         "op": "trait",
+         "id": "cm",
+         "text": "hardworking and kind",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cm"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "trait",
+        "look"
+       ],
+       "cards": [
+        "brave",
+        "tall",
+        "kind",
+        "curly hair"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them: trait or look?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b2",
+      "right": {
+       "brave": 0,
+       "tall": 1,
+       "kind": 0,
+       "curly hair": 1
+      },
+      "hint": "Can you see it from the outside?",
+      "not_yet": "Not quite yet. Tall and curly hair are looks. Brave and kind are inside.",
+      "after": "Brave and kind are traits. Tall and curly hair are looks!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A trait is what someone is like inside, like brave or kind. Looks, like tall, are on the outside. Prove a trait with what they do!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "cm3",
+       "piece": "charactermap",
+       "at": "full",
+       "name": "Rosa",
+       "boxes": [
+        "Wants",
+        "Does"
+       ],
+       "trait": "?"
+      },
+      {
+       "op": "write",
+       "id": "cm3",
+       "bin": 0,
+       "text": "win the spelling bee"
+      },
+      {
+       "op": "write",
+       "id": "cm3",
+       "bin": 1,
+       "text": "practices every night"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What trait does practicing every night show?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rosa is...",
+      "must": true,
+      "options": [
+       {
+        "id": "tall",
+        "t": "tall",
+        "hear": "tall"
+       },
+       {
+        "id": "hard",
+        "t": "hardworking",
+        "hear": "hardworking"
+       }
+      ],
+      "right": "hard",
+      "hint": "What does practicing every night show?",
+      "not_yet": "Not quite yet. Tall is a look. What does practicing every night show?",
+      "then": [
+       {
+        "op": "trait",
+        "id": "cm3",
+        "text": "hardworking"
+       }
+      ],
+      "after": [
+       {
+        "t": "Hardworking!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Traits are inside. Prove them."
+    }
+   ]
+  }
+ ]
+}

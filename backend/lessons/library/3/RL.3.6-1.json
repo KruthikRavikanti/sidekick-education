@@ -1,0 +1,382 @@
+{
+ "id": "rl-3-6-1",
+ "tag": "READING · WHOSE VIEW?",
+ "title": "The narrator and me",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.6-1",
+  "name": "Distinguish their own point of view from the narrator's or characters'",
+  "slip": "Assumes the narrator thinks like they do"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The new kid",
+  "problem": "How does the narrator feel about the new kid? How do you feel? Are they the same?",
+  "kid_answer": "",
+  "answer": "The narrator doesn't like him at first. I might think he is just shy.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find how the narrator feels from their words. Then say how you feel. They can be different.",
+ "end": "Not the same, and that's okay!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what a narrator says.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "I didn't like the new kid at first. He was so quiet, and he sat alone at lunch.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "How does the narrator feel? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the narrator have to feel the way you do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same as me?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can two people see it differently?",
+      "reply": {
+       "yes": [
+        "Lots of kids think the narrator sees it their way.",
+        "The narrator has a view. You have yours. They can be different."
+       ],
+       "no": "Yes! Let's find each view."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The narrator says: I didn't like the new kid at first.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "I didn't like the new kid",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Why? He was quiet and sat alone.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "so quiet",
+         "style": "under",
+         "when": 0.4
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "sat alone",
+         "style": "under",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "So the narrator is unsure about him.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "tc",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "The narrator feels",
+          "I might feel"
+         ],
+         "cards": []
+        },
+        {
+         "op": "write",
+         "id": "tc",
+         "bin": 0,
+         "text": "unsure about him",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "You might see it another way: maybe he's just shy.",
+       "do": [
+        {
+         "op": "write",
+         "id": "tc",
+         "bin": 1,
+         "text": "he might be shy",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tc"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "I love rainy days. I splash in every puddle I see!",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How does this narrator feel about rain?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The narrator...",
+      "must": true,
+      "options": [
+       {
+        "id": "love",
+        "t": "loves rain",
+        "hear": "loves rain"
+       },
+       {
+        "id": "hate",
+        "t": "hates rain",
+        "hear": "hates rain"
+       }
+      ],
+      "right": "love",
+      "hint": "Look at the first sentence.",
+      "not_yet": "Not quite yet. You might not like rain, but this narrator says I love rainy days.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "I love rainy days",
+        "style": "hl"
+       }
+      ],
+      "after": "Loves rain! Even if you don't."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find how the narrator feels from their words. Then say how you feel. They can be different!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "I didn't like the new kid at first. He was so quiet, and he sat alone at lunch.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the narrator feel about the new kid?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The narrator feels...",
+      "must": true,
+      "options": [
+       {
+        "id": "unsure",
+        "t": "unsure about him",
+        "hear": "unsure about him"
+       },
+       {
+        "id": "best",
+        "t": "like best friends",
+        "hear": "like best friends"
+       }
+      ],
+      "right": "unsure",
+      "hint": "Look at the narrator's words.",
+      "not_yet": "Not quite yet. The narrator says I didn't like the new kid at first.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "I didn't like the new kid",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Not the same, and that's okay!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The narrator's view and mine can differ."
+    }
+   ]
+  }
+ ]
+}

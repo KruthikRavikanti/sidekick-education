@@ -1,0 +1,377 @@
+{
+ "id": "rl-3-2-1",
+ "tag": "READING · RETELL A FABLE",
+ "title": "Key events, in order",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.2-1",
+  "name": "Recount fables, folktales, and myths",
+  "slip": "Retells every detail"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The Lion and the Mouse",
+  "problem": "Retell this fable in a few sentences.",
+  "kid_answer": "",
+  "answer": "A lion lets a mouse go. Later, hunters trap the lion. The mouse chews the net and frees him.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A retelling keeps the key events in order and skips the little details.",
+ "end": "Spared, trapped, freed!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fable.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Lion and the Mouse",
+         "paragraphs": [
+          "A lion caught a little mouse. “Let me go, and one day I will help you,” the mouse squeaked. The lion laughed, but he let the mouse go.",
+          "Later, hunters trapped the lion in a net. The mouse heard him roar. It chewed through the ropes, and the lion was free."
+         ]
+        }
+       ]
+      },
+      "Let's retell this fable together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What makes a good retelling?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A good retelling...",
+      "options": [
+       {
+        "id": "all",
+        "t": "tells every detail",
+        "hear": "tells every detail"
+       },
+       {
+        "id": "key",
+        "t": "tells key events in order",
+        "hear": "tells key events in order"
+       }
+      ],
+      "right": "key",
+      "hint": "Short, and in order.",
+      "reply": {
+       "all": [
+        "Lots of kids retell every little thing.",
+        "A retelling keeps only the key events, in order."
+       ],
+       "key": "Yes! Let's find the key events."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Beginning: a lion catches a mouse, then lets it go.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "The lion laughed",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Middle: hunters trap the lion in a net.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Later, hunters",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "End: the mouse chews the ropes, and the lion is free.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "It chewed",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "That's the whole fable in three parts.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "sm",
+         "piece": "storymap",
+         "at": "full",
+         "boxes": [
+          "Beginning",
+          "Middle",
+          "End"
+         ],
+         "cards": []
+        },
+        {
+         "op": "write",
+         "id": "sm",
+         "bin": 0,
+         "text": "lion lets mouse go",
+         "when": 0.2
+        },
+        {
+         "op": "write",
+         "id": "sm",
+         "bin": 1,
+         "text": "lion trapped in net",
+         "when": 0.4
+        },
+        {
+         "op": "write",
+         "id": "sm",
+         "bin": 2,
+         "text": "mouse frees lion",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sm"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "passage",
+       "at": "full",
+       "title": "The Lion and the Mouse",
+       "paragraphs": [
+        "A lion caught a little mouse. “Let me go, and one day I will help you,” the mouse squeaked. The lion laughed, but he let the mouse go.",
+        "Later, hunters trapped the lion in a net. The mouse heard him roar. It chewed through the ropes, and the lion was free."
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Put the key events in order."
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "In order",
+      "items": [
+       "net chewed",
+       "mouse let go",
+       "lion trapped"
+      ],
+      "right": [
+       1,
+       2,
+       0
+      ],
+      "hint": "What happens first?",
+      "not_yet": "Not quite yet. First the lion lets the mouse go. Then the trap. Last, the mouse helps.",
+      "after": "Spared, trapped, freed!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A retelling keeps the key events in order and skips the little details!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: A lion lets a mouse go. Later, the mouse frees him.",
+        "B: The lion had a big mane. The mouse had a long tail."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is the better retelling?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better retelling",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which keeps the key events?",
+      "not_yet": "Not quite yet. B is about looks, not what happened. A tells the key events.",
+      "then": [],
+      "after": [
+       {
+        "t": "Spared, trapped, freed!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Key events, in order."
+    }
+   ]
+  }
+ ]
+}

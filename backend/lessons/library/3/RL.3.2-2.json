@@ -1,0 +1,389 @@
+{
+ "id": "rl-3-2-2",
+ "tag": "READING · THE MESSAGE",
+ "title": "Message plus proof",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.2-2",
+  "name": "Determine the central message and explain how key details convey it",
+  "slip": "States the message without supporting details"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The Boy Who Cried Wolf",
+  "problem": "What is the central message? Give a detail that shows it.",
+  "kid_answer": "",
+  "answer": "Tell the truth, or people won't believe you. No one came when the wolf was real.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The message is the lesson for everyone. Back it up with a detail from the story.",
+ "end": "Tell the truth!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fable.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "What is the message?",
+         "sentences": [
+          "A boy watching sheep yelled “Wolf!” as a joke.",
+          "The villagers ran to help, but there was no wolf.",
+          "He played the same trick again.",
+          "When a real wolf came, he yelled for help.",
+          "This time, no one believed him."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "What is the lesson? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which detail best shows that honesty matters?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best detail",
+      "options": [
+       {
+        "id": "joke",
+        "t": "he yelled as a joke",
+        "hear": "he yelled as a joke"
+       },
+       {
+        "id": "real",
+        "t": "no one believed him",
+        "hear": "no one believed him"
+       }
+      ],
+      "right": "real",
+      "hint": "What happened because he lied?",
+      "reply": {
+       "joke": [
+        "Lots of kids name a message but pick any detail.",
+        "The joke starts it. The detail that shows the lesson is what happened after: no one believed him."
+       ],
+       "real": "Yes! Let's build the message."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "He lied, and lied again.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 0,
+         "when": 0.3
+        },
+        {
+         "op": "light",
+         "id": "e",
+         "i": 2,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "When the wolf was real, no one believed him. That's the key detail.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 4,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The story is about honesty.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "th",
+         "piece": "theme",
+         "at": "full",
+         "big": true,
+         "topic": "honesty",
+         "learns": "?",
+         "message": "?"
+        }
+       ]
+      },
+      {
+       "t": "The boy learns that liars aren't believed.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "th",
+         "slot": "learns",
+         "value": "liars aren't believed",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The message for everyone: tell the truth, so people trust you.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "th",
+         "slot": "message",
+         "value": "tell the truth so people trust you",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "th"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Tap the detail that shows the message.",
+       "sentences": [
+        "A boy watching sheep yelled “Wolf!” as a joke.",
+        "The villagers ran to help, but there was no wolf.",
+        "He played the same trick again.",
+        "When a real wolf came, he yelled for help.",
+        "This time, no one believed him."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the detail that best shows tell the truth."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the best detail",
+      "on": "e2",
+      "right": [
+       4
+      ],
+      "hint": "What happened because he lied?",
+      "not_yet": "Not quite yet. Find what happened when he finally told the truth.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e2",
+        "i": 4
+       }
+      ],
+      "after": "No one believed him. That shows why the truth matters!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The message is the lesson for everyone. Back it up with a detail from the story!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What is the message?",
+       "sentences": [
+        "A boy watching sheep yelled “Wolf!” as a joke.",
+        "The villagers ran to help, but there was no wolf.",
+        "He played the same trick again.",
+        "When a real wolf came, he yelled for help.",
+        "This time, no one believed him."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the central message?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The message",
+      "must": true,
+      "options": [
+       {
+        "id": "sheep",
+        "t": "watch your sheep",
+        "hear": "watch your sheep"
+       },
+       {
+        "id": "truth",
+        "t": "tell the truth",
+        "hear": "tell the truth"
+       }
+      ],
+      "right": "truth",
+      "hint": "What did the boy learn?",
+      "not_yet": "Not quite yet. The boy lied, and then no one believed him.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 4
+       }
+      ],
+      "after": [
+       {
+        "t": "Tell the truth!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Message plus a detail that shows it."
+    }
+   ]
+  }
+ ]
+}

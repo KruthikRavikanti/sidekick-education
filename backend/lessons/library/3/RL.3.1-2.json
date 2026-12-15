@@ -1,0 +1,372 @@
+{
+ "id": "rl-3-1-2",
+ "tag": "READING · SAYS OR THINK?",
+ "title": "The story says, I think",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.1-2",
+  "name": "Tell the difference between what the text says and what they think",
+  "slip": "Mixes opinion with text evidence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Jo and the door",
+  "problem": "\"Jo slammed the door.\" \"I think Jo is rude.\" Which is from the text, and which is what I think?",
+  "kid_answer": "",
+  "answer": "The first is from the text. The second is what I think.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "What the text says, you can point to. What you think, you worked out yourself. Keep them apart.",
+ "end": "Text, then thinking!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence from a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Jo slammed the door and stomped up the stairs.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "What does the text say? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one does the text say?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The text says...",
+      "options": [
+       {
+        "id": "slam",
+        "t": "Jo slammed the door",
+        "hear": "Jo slammed the door"
+       },
+       {
+        "id": "rude",
+        "t": "Jo is rude",
+        "hear": "Jo is rude"
+       }
+      ],
+      "right": "slam",
+      "hint": "Can you point to it?",
+      "reply": {
+       "rude": [
+        "Lots of kids mix up what the story says and what they think.",
+        "The text never says rude. That's what you think. Slammed the door is right there."
+       ],
+       "slam": "Yes! Let's sort them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Jo slammed the door. We can point to that.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "slammed the door",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Jo stomped up the stairs. That's in the text too.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "stomped up the stairs",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Put them on the text side.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "tc",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "The text says",
+          "I think"
+         ],
+         "cards": []
+        },
+        {
+         "op": "write",
+         "id": "tc",
+         "bin": 0,
+         "text": "slammed the door",
+         "when": 0.3
+        },
+        {
+         "op": "write",
+         "id": "tc",
+         "bin": 0,
+         "text": "stomped up the stairs",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "I think Jo is angry. The text never says angry. I worked it out.",
+       "do": [
+        {
+         "op": "write",
+         "id": "tc",
+         "bin": 1,
+         "text": "Jo is angry",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tc"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Ben hid the cookie jar behind his back. His cheeks turned red.",
+       "size": "big",
+       "wide": 640
+      },
+      {
+       "op": "put",
+       "id": "tc2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "The text says",
+        "I think"
+       ],
+       "cards": [
+        "his cheeks turned red",
+        "Ben feels guilty"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them: what the text says, and what you think."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "tc2",
+      "right": {
+       "his cheeks turned red": 0,
+       "Ben feels guilty": 1
+      },
+      "hint": "Which one can you point to?",
+      "not_yet": "Not quite yet. Red cheeks are in the text. Guilty is what you worked out.",
+      "after": "Red cheeks: the text. Guilty: your thinking!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "What the text says, you can point to. What you think, you worked out yourself. Keep them apart!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "putaway",
+       "id": "tc2"
+      },
+      {
+       "op": "put",
+       "id": "tc3",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "The text says",
+        "I think"
+       ],
+       "cards": [
+        "Jo slammed the door",
+        "Jo is rude"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Sort them: what the text says, and what I think."
+     ]
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "tc3",
+      "right": {
+       "Jo slammed the door": 0,
+       "Jo is rude": 1
+      },
+      "hint": "Which one can you point to?",
+      "not_yet": "Not quite yet. Slammed the door is in the text. Rude is what someone thinks.",
+      "after": [
+       {
+        "t": "Text, then thinking!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Text you can point to. Thinking is yours."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "id": "rl-3-9-1",
+ "tag": "READING · STORIES IN A SERIES",
+ "title": "Same friends, new place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.9-1",
+  "name": "Compare themes, settings, and plots of stories by the same author about the same characters",
+  "slip": "Summarizes each story separately"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two Mo stories",
+  "problem": "Compare the setting, problem and theme of two Mo and Pip stories.",
+  "kid_answer": "",
+  "answer": "Same: Mo and Pip, a problem, keep trying. Different: snow or beach.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Compare across both stories: characters, setting, problem, and theme. Say what's the same and what's different.",
+ "end": "Same friends, same lesson, new place!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two stories about the same friends.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Mo and the Snow Day",
+          "text": "Mo and Pip build a snow fort. The sun melts it. They build it again, bigger."
+         },
+         "right": {
+          "title": "Mo and the Beach Day",
+          "text": "Mo and Pip build a sand castle. A wave knocks it down. They build it again, farther back."
+         },
+         "big": true
+        }
+       ]
+      },
+      "How are these two stories alike? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is the same in both stories?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same in both",
+      "options": [
+       {
+        "id": "set",
+        "t": "the setting",
+        "hear": "the setting"
+       },
+       {
+        "id": "char",
+        "t": "the characters",
+        "hear": "the characters"
+       }
+      ],
+      "right": "char",
+      "hint": "Who is in each one?",
+      "reply": {
+       "set": [
+        "Lots of kids sum up each story on its own.",
+        "The settings are different: snow and beach. The characters, Mo and Pip, are the same."
+       ],
+       "char": "Yes! Let's compare more."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Same characters: Mo and Pip.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "Mo and Pip build",
+         "style": "lime",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "Mo and Pip build",
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Same problem: what they build gets knocked down.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "The sun melts",
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "A wave knocks",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Same lesson: keep trying. They build it again.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "They build it again",
+         "style": "lime",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "They build it again",
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Different settings: a snowy yard, and a sandy beach.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "v",
+         "piece": "venn",
+         "at": "full",
+         "left": "Snow Day",
+         "right": "Beach Day",
+         "cards": [
+          "snowy yard",
+          "sandy beach",
+          "Mo and Pip",
+          "keep trying"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "v",
+         "card": "snowy yard",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "v",
+         "card": "sandy beach",
+         "bin": 2,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "v",
+         "card": "Mo and Pip",
+         "bin": 1,
+         "when": 0.7
+        },
+        {
+         "op": "drop",
+         "id": "v",
+         "card": "keep trying",
+         "bin": 1,
+         "when": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "v"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Mo and the Snow Day",
+        "text": "Mo and Pip build a snow fort. The sun melts it. They build it again, bigger."
+       },
+       "right": {
+        "title": "Mo and the Beach Day",
+        "text": "Mo and Pip build a sand castle. A wave knocks it down. They build it again, farther back."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is the lesson the same in both stories?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same lesson?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "What do Mo and Pip do each time?",
+      "not_yet": "Not quite yet. In both, they build it again. The lesson is the same.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "side": 0,
+        "match": "They build it again",
+        "style": "lime"
+       },
+       {
+        "op": "highlight",
+        "id": "t2",
+        "side": 1,
+        "match": "They build it again",
+        "style": "lime"
+       }
+      ],
+      "after": "Yes! In both, they keep trying."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Compare across both stories: characters, setting, problem, and theme. Say what's the same and what's different!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "v3",
+       "piece": "venn",
+       "at": "full",
+       "left": "Snow Day",
+       "right": "Beach Day",
+       "cards": [
+        "Mo and Pip",
+        "snow fort",
+        "sand castle",
+        "they keep trying"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Sort them: Snow Day, Beach Day, or both?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "v3",
+      "right": {
+       "Mo and Pip": 1,
+       "snow fort": 0,
+       "sand castle": 2,
+       "they keep trying": 1
+      },
+      "hint": "Is it in one story or both?",
+      "not_yet": "Not quite yet. The fort is only in Snow Day, the castle only in Beach Day. Mo and Pip, and trying again, are in both.",
+      "after": [
+       {
+        "t": "Same friends, same lesson, new place!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Compare across both stories."
+    }
+   ]
+  }
+ ]
+}

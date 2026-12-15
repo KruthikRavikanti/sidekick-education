@@ -1,0 +1,402 @@
+{
+ "id": "rl-3-5-2",
+ "tag": "READING · HOW PARTS CONNECT",
+ "title": "Each part builds on the last",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.5-2",
+  "name": "Describe how each part builds on earlier parts",
+  "slip": "Treats each part as separate"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ava and the bird",
+  "problem": "How does chapter 2 build on what happened in chapter 1?",
+  "kid_answer": "",
+  "answer": "Ava builds a nest box because she found a hurt bird in chapter 1.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Each part grows out of the one before. Ask: what from earlier makes this happen?",
+ "end": "She found the hurt bird!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what happens in each chapter.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "sm",
+         "piece": "storymap",
+         "at": "full",
+         "boxes": [
+          "Chapter 1",
+          "Chapter 2",
+          "Chapter 3"
+         ],
+         "cards": []
+        },
+        {
+         "op": "write",
+         "id": "sm",
+         "bin": 0,
+         "text": "Ava finds a hurt bird",
+         "when": 0.1
+        },
+        {
+         "op": "write",
+         "id": "sm",
+         "bin": 1,
+         "text": "Ava builds a nest box",
+         "when": 0.1
+        }
+       ]
+      },
+      "How does chapter 2 connect to chapter 1? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Why does Ava build a nest box in chapter 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Because...",
+      "options": [
+       {
+        "id": "bird",
+        "t": "she found a hurt bird",
+        "hear": "she found a hurt bird"
+       },
+       {
+        "id": "wood",
+        "t": "she likes wood",
+        "hear": "she likes wood"
+       }
+      ],
+      "right": "bird",
+      "hint": "Look back at chapter 1.",
+      "reply": {
+       "wood": [
+        "Lots of kids read each chapter on its own.",
+        "Look back. In chapter 1 she found a hurt bird. That's why she builds the box."
+       ],
+       "bird": "Yes! Let's see how it builds."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Chapter 1: Ava finds a hurt bird.",
+       "do": [
+        {
+         "op": "color",
+         "id": "sm",
+         "bin": 0,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Chapter 2 builds on it: she makes the bird a safe nest box.",
+       "do": [
+        {
+         "op": "color",
+         "id": "sm",
+         "bin": 1,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Chapter 3 builds on that: the bird heals and flies away.",
+       "do": [
+        {
+         "op": "write",
+         "id": "sm",
+         "bin": 2,
+         "text": "the bird flies away healed",
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "sm",
+         "bin": 2,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "Each part needs the one before it."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sm"
+      },
+      {
+       "op": "put",
+       "id": "sm2",
+       "piece": "storymap",
+       "at": "full",
+       "boxes": [
+        "Chapter 1",
+        "Chapter 2",
+        "Chapter 3"
+       ],
+       "cards": []
+      },
+      {
+       "op": "write",
+       "id": "sm2",
+       "bin": 0,
+       "text": "Ava finds a hurt bird"
+      },
+      {
+       "op": "write",
+       "id": "sm2",
+       "bin": 1,
+       "text": "Ava builds a nest box"
+      },
+      {
+       "op": "write",
+       "id": "sm2",
+       "bin": 2,
+       "text": "the bird flies away healed"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Why did the author put the hurt bird first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "So that...",
+      "must": true,
+      "options": [
+       {
+        "id": "why",
+        "t": "we know why Ava helps",
+        "hear": "we know why Ava helps"
+       },
+       {
+        "id": "short",
+        "t": "the book is shorter",
+        "hear": "the book is shorter"
+       }
+      ],
+      "right": "why",
+      "hint": "What would chapter 2 mean without chapter 1?",
+      "not_yet": "Not quite yet. Without the hurt bird, the nest box wouldn't make sense.",
+      "then": [],
+      "after": "So we know why Ava builds the box!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each part grows out of the one before. Ask: what from earlier makes this happen!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sm2"
+      },
+      {
+       "op": "put",
+       "id": "sm3",
+       "piece": "storymap",
+       "at": "full",
+       "boxes": [
+        "Chapter 1",
+        "Chapter 2",
+        "Chapter 3"
+       ],
+       "cards": []
+      },
+      {
+       "op": "write",
+       "id": "sm3",
+       "bin": 0,
+       "text": "Ava finds a hurt bird"
+      },
+      {
+       "op": "write",
+       "id": "sm3",
+       "bin": 1,
+       "text": "Ava builds a nest box"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does chapter 2 build on chapter 1?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Chapter 2 happens because...",
+      "must": true,
+      "options": [
+       {
+        "id": "bird",
+        "t": "she found a hurt bird",
+        "hear": "she found a hurt bird"
+       },
+       {
+        "id": "rain",
+        "t": "it rained",
+        "hear": "it rained"
+       }
+      ],
+      "right": "bird",
+      "hint": "Look back at chapter 1.",
+      "not_yet": "Not quite yet. In chapter 1, Ava found a hurt bird.",
+      "then": [
+       {
+        "op": "color",
+        "id": "sm3",
+        "bin": 0,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "She found the hurt bird!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask what from earlier makes it happen."
+    }
+   ]
+  }
+ ]
+}

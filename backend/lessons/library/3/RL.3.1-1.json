@@ -1,0 +1,353 @@
+{
+ "id": "rl-3-1-1",
+ "tag": "READING · PROVE IT",
+ "title": "Show where it says so",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.1-1",
+  "name": "Ask and answer questions, referring explicitly to the text",
+  "slip": "Answers without pointing to where it says so"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Nia's castle",
+  "problem": "Why was Nia upset? Find the sentence that shows it.",
+  "kid_answer": "",
+  "answer": "A wave washed her castle away.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Answer the question, then point to the sentence that proves it.",
+ "end": "The wave washed it away!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Why was Nia upset?",
+         "sentences": [
+          "Nia built a tall sand castle.",
+          "She smiled at her tall towers.",
+          "Then a big wave rushed in.",
+          "It washed her castle away.",
+          "Nia's eyes filled with tears."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Why was Nia upset? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How do we know Nia was upset?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "We know because...",
+      "options": [
+       {
+        "id": "tears",
+        "t": "her eyes filled with tears",
+        "hear": "her eyes filled with tears"
+       },
+       {
+        "id": "smile",
+        "t": "she smiled",
+        "hear": "she smiled"
+       }
+      ],
+      "right": "tears",
+      "hint": "Look at the last sentence.",
+      "reply": {
+       "smile": [
+        "Lots of kids answer without checking the story.",
+        "She smiled before the wave. At the end, her eyes filled with tears."
+       ],
+       "tears": "Yes! Now let's find why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Her eyes filled with tears. That shows she was upset.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 4,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Why? Look just before it. A big wave rushed in,",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "and it washed her castle away. That's the reason.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now we can show it in the story's own words.",
+       "do": [
+        {
+         "op": "quote",
+         "id": "e",
+         "i": 3,
+         "who": "The story",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "evidence",
+       "at": "full",
+       "question": "How did Nia feel before the wave?",
+       "sentences": [
+        "Nia built a tall sand castle.",
+        "She smiled at her tall towers.",
+        "Then a big wave rushed in.",
+        "It washed her castle away.",
+        "Nia's eyes filled with tears."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How did Nia feel before the wave? Tap the sentence that shows it."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the sentence",
+      "on": "e2",
+      "right": [
+       1
+      ],
+      "hint": "What did she do when she looked at her towers?",
+      "not_yet": "Not quite yet. Find what Nia did before the wave came.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e2",
+        "i": 1
+       }
+      ],
+      "after": "She smiled at her towers. She was proud and happy!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Answer the question, then point to the sentence that proves it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Why was Nia upset?",
+       "sentences": [
+        "Nia built a tall sand castle.",
+        "She smiled at her tall towers.",
+        "Then a big wave rushed in.",
+        "It washed her castle away.",
+        "Nia's eyes filled with tears."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why was Nia upset? Tap the sentence that tells you."
+     ]
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap why she was upset",
+      "on": "e3",
+      "right": [
+       3
+      ],
+      "hint": "What happened to her castle?",
+      "not_yet": "Not quite yet. Find the sentence that tells what happened to the castle.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 3
+       }
+      ],
+      "after": [
+       {
+        "t": "The wave washed it away!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Answer, then point to the proof."
+    }
+   ]
+  }
+ ]
+}

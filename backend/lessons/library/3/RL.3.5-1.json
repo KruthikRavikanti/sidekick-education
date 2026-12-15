@@ -1,0 +1,396 @@
+{
+ "id": "rl-3-5-1",
+ "tag": "READING · PARTS OF TEXTS",
+ "title": "Stanza, scene, chapter",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.5-1",
+  "name": "Use terms like chapter, scene, stanza",
+  "slip": "Mixes up the terms"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Parts of texts",
+  "problem": "A group of lines in a poem is a ___. A part of a play is a ___.",
+  "kid_answer": "",
+  "answer": "stanza; scene",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Poems have stanzas. Plays have scenes. Books have chapters.",
+ "end": "Stanza and scene!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two words to sort out.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "a group of lines in a poem: [a]",
+          "a part of a play: [b]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which word goes with which? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "A group of lines in a poem is called a..."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A group of lines",
+      "options": [
+       {
+        "id": "stanza",
+        "t": "stanza",
+        "hear": "stanza"
+       },
+       {
+        "id": "chapter",
+        "t": "chapter",
+        "hear": "chapter"
+       }
+      ],
+      "right": "stanza",
+      "hint": "Chapters are in books.",
+      "reply": {
+       "chapter": [
+        "Lots of kids mix up these words.",
+        "Chapters are parts of a book. In a poem, a group of lines is a stanza."
+       ],
+       "stanza": "Yes! Let's look at each one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "pm",
+       "piece": "poem",
+       "at": "full",
+       "lines": [
+        "The snow falls soft,",
+        "the trees stand still,",
+        "",
+        "a fox runs by",
+        "across the hill."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "This poem has two stanzas. Here's the first.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "pm",
+         "line": 0,
+         "style": "hl",
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "pm",
+         "line": 1,
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A space, then the second stanza.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "pm",
+         "when": 0.1
+        },
+        {
+         "op": "highlight",
+         "id": "pm",
+         "line": 2,
+         "style": "hl",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "pm",
+         "line": 3,
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A play is split into scenes. Each scene has its own place or time.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "pm"
+        },
+        {
+         "op": "put",
+         "id": "sc",
+         "piece": "script",
+         "at": "full",
+         "title": "Scene 1: The kitchen",
+         "lines": [
+          {
+           "who": "MAYA",
+           "t": "Who ate the last cookie?"
+          },
+          {
+           "who": "LEO",
+           "t": "Not me!",
+           "note": "hiding crumbs"
+          }
+         ]
+        }
+       ]
+      },
+      "A book is split into chapters."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sc"
+      },
+      {
+       "op": "put",
+       "id": "sc2",
+       "piece": "script",
+       "at": "full",
+       "title": "Scene 2: The park",
+       "lines": [
+        {
+         "who": "LEO",
+         "t": "Okay, it was me."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A part of a play is called a..."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A part of a play",
+      "must": true,
+      "options": [
+       {
+        "id": "scene",
+        "t": "scene",
+        "hear": "scene"
+       },
+       {
+        "id": "stanza",
+        "t": "stanza",
+        "hear": "stanza"
+       }
+      ],
+      "right": "scene",
+      "hint": "Look at the top.",
+      "not_yet": "Not quite yet. Stanzas are in poems. Plays have scenes.",
+      "then": [],
+      "after": "Scene! Scene 2 is a new place."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Poems have stanzas. Plays have scenes. Books have chapters!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sc2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "stanza",
+        "scene",
+        "chapter"
+       ],
+       "cards": [
+        "lines in a poem",
+        "part of a play",
+        "part of a book"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Match each part to its name."
+     ]
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Match them",
+      "on": "b3",
+      "right": {
+       "lines in a poem": 0,
+       "part of a play": 1,
+       "part of a book": 2
+      },
+      "hint": "Poem, play, book.",
+      "not_yet": "Not quite yet. Poems have stanzas. Plays have scenes. Books have chapters.",
+      "after": [
+       {
+        "t": "Stanza and scene!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Poem: stanza. Play: scene. Book: chapter."
+    }
+   ]
+  }
+ ]
+}

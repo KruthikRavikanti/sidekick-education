@@ -199,3 +199,12 @@
 - The webpage piece has no `indexOf`, so a tap turn on it uses `right` with the part's place in the list (address, menu, search, heading, link, sidebar, picture).
 - Long answer chips ("Octopuses have amazing ways to survive.") make the turn card fail the fit check. Put the shared start in the ask ("Octopuses have...") and keep the chips short.
 - Facts checked for these texts: seasons come from Earth's tilt; octopuses have no bones; camels' wide feet and long lashes; sloths' low-energy leaf diet; monarchs fly south to Mexico in fall; worker bees live about six weeks in summer.
+
+## Grade 3 literature (RL.3)
+- A Your page board must not print the answer, even with a question mark ("poem: stanza?"). Use blanks.
+- A turn with an empty board looks broken. Put the story, the map or the organizer back up before the turn.
+- poem line numbers skip the "" verse breaks: the first line of verse two is the next number after the last line of verse one.
+- A tchart beside a text piece shrinks to tiny print. For a sort next to a sentence, use big-print bins.
+- Pictures must show what the words say: no hat for "hit the hay". Leave a side without a picture when none fits.
+- Fables are retold in our own words (Aesop is public domain). Stories are original.
+- "A piece of cake" is explained as "not hard at all" because "easy" is a word Sidekick never says.

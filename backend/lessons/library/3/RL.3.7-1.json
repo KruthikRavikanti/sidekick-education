@@ -1,0 +1,352 @@
+{
+ "id": "rl-3-7-1",
+ "tag": "READING · PICTURES AND MOOD",
+ "title": "What the picture adds",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.7-1",
+  "name": "Explain how illustrations contribute to mood or emphasize aspects of a character or setting",
+  "slip": "Describes the picture only"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ana walks home",
+  "problem": "How does the picture add to the mood?",
+  "kid_answer": "",
+  "answer": "It shows night, the moon and an owl, so the walk feels quiet and a little spooky.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read the words, then read the picture. Ask: how does the picture make it feel?",
+ "end": "Quiet and spooky!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two pictures from a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "pn",
+         "piece": "panels",
+         "at": "full",
+         "big": true,
+         "panels": [
+          {
+           "icons": [
+            "person",
+            "house"
+           ],
+           "t": "Ana said goodbye."
+          },
+          {
+           "icons": [
+            "moon",
+            "owl",
+            "tree"
+           ],
+           "t": "Ana walked home alone."
+          }
+         ]
+        }
+       ]
+      },
+      "What does the picture add? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do the words say it is night?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Say it's night?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Read the words under the picture.",
+      "reply": {
+       "yes": [
+        "Lots of kids read only the words, or only name what's in the picture.",
+        "The words just say Ana walked home alone. The picture shows the moon."
+       ],
+       "no": "Yes! The picture tells us. Let's see how."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The words only say: Ana walked home alone.",
+       "do": [
+        {
+         "op": "color",
+         "id": "pn",
+         "i": 1,
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      "The picture shows the moon and an owl. It's night.",
+      "Dark, quiet, and alone. The picture makes the mood feel a little spooky.",
+      "The words alone don't give us that feeling. The picture does."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pn"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "Max ran outside."
+       ],
+       "icon": "sun",
+       "bigpic": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How does this picture make the mood feel?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The mood feels...",
+      "must": true,
+      "options": [
+       {
+        "id": "happy",
+        "t": "sunny and happy",
+        "hear": "sunny and happy"
+       },
+       {
+        "id": "spooky",
+        "t": "dark and spooky",
+        "hear": "dark and spooky"
+       }
+      ],
+      "right": "happy",
+      "hint": "Look at the picture.",
+      "not_yet": "Not quite yet. Look at the bright sun.",
+      "then": [],
+      "after": "Sunny and happy! The picture sets the mood."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read the words, then read the picture. Ask: how does the picture make it feel!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "pn3",
+       "piece": "panels",
+       "at": "full",
+       "big": true,
+       "panels": [
+        {
+         "icons": [
+          "person",
+          "house"
+         ],
+         "t": "Ana said goodbye."
+        },
+        {
+         "icons": [
+          "moon",
+          "owl",
+          "tree"
+         ],
+         "t": "Ana walked home alone."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the picture make the mood feel?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The mood feels...",
+      "must": true,
+      "options": [
+       {
+        "id": "spooky",
+        "t": "quiet and spooky",
+        "hear": "quiet and spooky"
+       },
+       {
+        "id": "silly",
+        "t": "loud and silly",
+        "hear": "loud and silly"
+       }
+      ],
+      "right": "spooky",
+      "hint": "Moon, owl, alone.",
+      "not_yet": "Not quite yet. Night, an owl, and walking alone feel quiet and spooky.",
+      "then": [
+       {
+        "op": "color",
+        "id": "pn3",
+        "i": 1,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Quiet and spooky!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The picture adds the feeling."
+    }
+   ]
+  }
+ ]
+}

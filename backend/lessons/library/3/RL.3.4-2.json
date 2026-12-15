@@ -1,0 +1,369 @@
+{
+ "id": "rl-3-4-2",
+ "tag": "READING · SAYINGS",
+ "title": "Not word for word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.4-2",
+  "name": "Tell literal from nonliteral language",
+  "slip": "Reads idioms literally"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cats and dogs",
+  "problem": "Which is nonliteral: \"It is raining hard\" or \"It is raining cats and dogs\"?",
+  "kid_answer": "",
+  "answer": "It is raining cats and dogs.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Literal means the words mean just what they say. Nonliteral means they stand for something else.",
+ "end": "Cats and dogs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A: It is raining hard.",
+          "B: It is raining cats and dogs."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which one is nonliteral? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one could not happen word for word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can't really happen",
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Do pets fall from clouds?",
+      "reply": {
+       "a": [
+        "Lots of kids read every saying word for word.",
+        "Rain can really fall hard. But cats and dogs can't fall from the sky."
+       ],
+       "b": "Yes! Let's see what it means."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "figure",
+       "at": "full",
+       "text": "It is raining cats and dogs.",
+       "says": "cats and dogs fall from the sky",
+       "means": "it is raining very hard",
+       "kind": "idiom",
+       "pic": "cat",
+       "pic2": "rain"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Word for word, cats and dogs fall from the sky.",
+       "do": [
+        {
+         "op": "says",
+         "id": "f",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What it really means: it's raining very hard.",
+       "do": [
+        {
+         "op": "means",
+         "id": "f",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A saying like this is an idiom. It's nonliteral.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "f",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "It is raining hard means just what it says. That's literal."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "figure",
+       "at": "full",
+       "text": "I'm tired. Time to hit the hay.",
+       "says": "punch a pile of hay",
+       "means": "go to bed",
+       "kind": "idiom",
+       "pic2": "bed"
+      },
+      {
+       "op": "says",
+       "id": "f2",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Say hit the hay in plain words."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Hit the hay means...",
+      "must": true,
+      "options": [
+       {
+        "id": "bed",
+        "t": "go to bed",
+        "hear": "go to bed"
+       },
+       {
+        "id": "punch",
+        "t": "punch some hay",
+        "hear": "punch some hay"
+       }
+      ],
+      "right": "bed",
+      "hint": "He's tired.",
+      "not_yet": "Not quite yet. No one punches hay. He's tired, so he's going to...",
+      "then": [
+       {
+        "op": "means",
+        "id": "f2",
+        "show": true
+       }
+      ],
+      "after": "Go to bed!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Literal means the words mean just what they say. Nonliteral means they stand for something else!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: It is raining hard.",
+        "B: It is raining cats and dogs."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is nonliteral?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Nonliteral",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one can't happen word for word?",
+      "not_yet": "Not quite yet. Rain can fall hard. Pets can't fall from clouds.",
+      "then": [],
+      "after": [
+       {
+        "t": "Cats and dogs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask: could it happen word for word?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,349 @@
+{
+ "id": "rl-3-4-1",
+ "tag": "READING · WHAT IT MEANS HERE",
+ "title": "Use the story to decide",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.3.4-1",
+  "name": "Determine meanings of words and phrases in a text",
+  "slip": "Uses a dictionary meaning that does not fit"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A piece of cake",
+  "problem": "\"The test was a piece of cake.\" What does that mean?",
+  "kid_answer": "",
+  "answer": "The test was not hard at all.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Some phrases don't mean what the words say. Use the rest of the story to work out what they mean.",
+ "end": "Not hard at all!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Tom finished first and grinned. “That test was a piece of cake!”",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "What does piece of cake mean here? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does it mean the test was made of cake?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Made of cake?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can you eat a test?",
+      "reply": {
+       "yes": [
+        "Lots of kids take every phrase word for word.",
+        "A test can't be cake. The phrase means something else here."
+       ],
+       "no": "Yes! Let's use the story to work it out."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Clues: Tom finished first, and he grinned.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "finished first and grinned",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The words say: a piece of cake.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "sm",
+         "piece": "saysmeans",
+         "at": "full",
+         "big": true,
+         "says": "“a piece of cake”",
+         "means": "?",
+         "how": "?"
+        }
+       ]
+      },
+      {
+       "t": "It means the test was not hard at all.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "sm",
+         "slot": "means",
+         "value": "the test was not hard at all",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "How we know: he finished first and grinned.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "sm",
+         "slot": "how",
+         "value": "he finished first and grinned",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sm"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Before the show, Lily had butterflies in her stomach.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How did Lily feel?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Lily felt...",
+      "must": true,
+      "options": [
+       {
+        "id": "nerv",
+        "t": "nervous",
+        "hear": "nervous"
+       },
+       {
+        "id": "hungry",
+        "t": "hungry",
+        "hear": "hungry"
+       }
+      ],
+      "right": "nerv",
+      "hint": "How might you feel before a show?",
+      "not_yet": "Not quite yet. There are no real butterflies. It's a feeling before a show.",
+      "then": [],
+      "after": "Nervous! That fluttery feeling."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some phrases don't mean what the words say. Use the rest of the story to work out what they mean!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "sm3",
+       "piece": "saysmeans",
+       "at": "full",
+       "big": true,
+       "says": "“a piece of cake”",
+       "means": "?",
+       "how": "he finished first and grinned"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A piece of cake means blank."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "A piece of cake means...",
+      "tiles": [
+       "made of cake",
+       "not hard at all",
+       "very long"
+      ],
+      "right": "not hard at all",
+      "into": {
+       "id": "sm3",
+       "slot": "means"
+      },
+      "hint": "Tom finished first and grinned.",
+      "not_yet": "Not quite yet. Use the clues: he finished first and grinned.",
+      "after": [
+       {
+        "t": "Not hard at all!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the story to decide."
+    }
+   ]
+  }
+ ]
+}
