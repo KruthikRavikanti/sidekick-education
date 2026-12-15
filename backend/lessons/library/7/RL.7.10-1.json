@@ -1,0 +1,400 @@
+{
+ "id": "rl-7-10-1",
+ "tag": "READING · A WHOLE CHAPTER",
+ "title": "Chunk it, then watch the change",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.7.10-1",
+  "name": "Read literature in the grades 6-8 band proficiently",
+  "slip": "Needs support with a long chapter"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Kai's move",
+  "problem": "Read the chapter and summarize it. How is Kai changing?",
+  "kid_answer": "",
+  "answer": "Kai wants to feel at home, but the farm feels empty; he helps a calf be born, names her and settles in; he goes from homesick to feeling at home",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A long chapter gets clearer in chunks. Sum up each part in a few words. Then compare how the main character acts at the start and at the end.",
+ "end": "Chunk it, then watch the change!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a chapter.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Farm",
+         "paragraphs": [
+          "Kai stared out the truck window at fields and more fields. In the city, his friends lived down the block. Here, the only sound was the wind.",
+          "That night, Aunt Rosa woke him. A cow was having her calf. Kai held the flashlight in the cold barn while the calf wobbled to its feet.",
+          "In the morning, Kai named the calf Pepper. For the first time since the move, he didn't count the days until winter break."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A chapter about Kai's move."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a summary tell every detail, like the flashlight?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every detail?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A summary keeps only the big events.",
+      "reply": {
+       "yes": [
+        "Lots of kids retell everything.",
+        "A summary keeps the big events and skips small details."
+       ],
+       "no": "Right! Big events only."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Chunk one: Kai moves to a farm and misses the city.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Chunk two: he helps a calf be born in the night.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Chunk three: he names the calf and stops counting the days.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Put together, that's the summary.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "summary",
+         "at": "full",
+         "big": true,
+         "somebody": "Kai",
+         "wanted": "to feel at home",
+         "but": "the farm feels empty",
+         "so": "he helps a calf be born",
+         "then": "he names her and settles in"
+        },
+        {
+         "op": "join",
+         "id": "s",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "a",
+       "piece": "changearc",
+       "at": "full",
+       "big": true,
+       "before": "?",
+       "event": "helps a calf be born",
+       "after": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How is Kai changing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Kai goes from",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "homesick to settled",
+        "hear": "homesick to settled"
+       },
+       {
+        "id": "no",
+        "t": "happy to homesick",
+        "hear": "happy to homesick"
+       }
+      ],
+      "right": "ok",
+      "hint": "How does he feel at the start? At the end?",
+      "not_yet": "Not quite yet. That's backward. He starts out missing the city and ends up naming the calf.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "a",
+        "slot": "before",
+        "value": "misses the city"
+       },
+       {
+        "op": "fill",
+        "id": "a",
+        "slot": "after",
+        "value": "starts to feel at home"
+       }
+      ],
+      "after": "Homesick to settled!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A long chapter gets clearer in chunks. Sum up each part in a few words. Then compare how the main character acts at the start and at the end!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "The Farm",
+       "paragraphs": [
+        "Kai stared out the truck window at fields and more fields. In the city, his friends lived down the block. Here, the only sound was the wind.",
+        "That night, Aunt Rosa woke him. A cow was having her calf. Kai held the flashlight in the cold barn while the calf wobbled to its feet.",
+        "In the morning, Kai named the calf Pepper. For the first time since the move, he didn't count the days until winter break."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the best summary?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Summary",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a calf helps Kai settle in",
+        "hear": "a calf helps Kai settle in"
+       },
+       {
+        "id": "no",
+        "t": "Kai holds a flashlight",
+        "hear": "Kai holds a flashlight"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one keeps the big events?",
+      "not_yet": "Not quite yet. The flashlight is a small detail. The big events: helping the calf helps Kai settle in.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "p3"
+       },
+       {
+        "op": "put",
+        "id": "s3",
+        "piece": "summary",
+        "at": "full",
+        "big": true,
+        "somebody": "Kai",
+        "wanted": "to feel at home",
+        "but": "the farm feels empty",
+        "so": "he helps a calf be born",
+        "then": "he names her and settles in"
+       },
+       {
+        "op": "join",
+        "id": "s3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Chunk it, then watch the change!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Chunk it, then watch the change."
+    }
+   ]
+  }
+ ]
+}

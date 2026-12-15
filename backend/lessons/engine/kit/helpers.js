@@ -9,6 +9,8 @@ const frac = (t) => { const m = String(t).match(/^([(−-]{0,2})(\d+)\/(\d+)([,.
 const PLACES = ['ones', 'tens', 'hundreds', 'thousands', 'ten-thousands'];
 const PIECES = {};
 const BK = { ones: 'O', tens: 'T', hundreds: 'H' };
+/* Splits text into sentences. A period after Mr, Mrs, Ms, Dr, St, Mt, Jr, Sr or vs does not end a sentence, and neither does one inside a number (3.5). A closing quote stays with its sentence, and a quote followed by a small letter ("Stop!" she said.) stays whole. */
+const SENTS = (text) => { const s = String(text || ''), out = [], re = /[.!?]+["'\u201d\u2019)]?(?=\s|$)/g; let start = 0, m; while ((m = re.exec(s))) { const end = m.index + m[0].length, word = (s.slice(start, end).match(/(\S+)$/) || [''])[0]; if (/^["'(]?(Mr|Mrs|Ms|Dr|St|Mt|Jr|Sr|vs)\.$/.test(word) || /^\s+[a-z]/.test(s.slice(end))) continue; out.push(s.slice(start, end)); start = end; } if (start < s.length) out.push(s.slice(start)); return out.map((x) => x.trim()).filter(Boolean); };
 const TOK = (line) => String(line).split(/\s+/).filter(Boolean);
 const slotOf = (t, i, li) => { const m = t.match(/^\[(\w*)\]$/); return m ? (m[1] || 'q' + li + '_' + i) : t === '?' ? 'q' + li + '_' + i : null; };
 const bare = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, '');

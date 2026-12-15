@@ -1,0 +1,410 @@
+{
+ "id": "rl-7-2-2",
+ "tag": "READING · OBJECTIVE SUMMARY",
+ "title": "Just what happened",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.7.2-2",
+  "name": "Write an objective summary",
+  "slip": "Includes opinions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Lena's volcano",
+  "problem": "Write an objective summary. Does \"I loved it\" belong?",
+  "kid_answer": "",
+  "answer": "Lena's volcano only fizzed, so she checked her notes, fixed the baking soda, and it worked at the fair; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An objective summary tells what happened, like a news report. Leave out what you loved, liked or thought.",
+ "end": "Just what happened!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Volcano",
+         "paragraphs": [
+          "Lena's volcano was supposed to erupt at the science fair, but in every test it only fizzed.",
+          "The night before the fair, she checked her notes and saw she had used half the baking soda she needed.",
+          "At the fair, the lava foamed over the top, and Lena explained to the judges why the mix mattered."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read about Lena's science fair."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does I loved it belong in an objective summary?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Belongs?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is that what happened, or how you felt?",
+      "reply": {
+       "yes": [
+        "Lots of kids add how they felt.",
+        "I loved it is an opinion. An objective summary tells only what happened."
+       ],
+       "no": "Right! Let's build it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Somebody: Lena. Wanted: a volcano that erupts. But: it only fizzed.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "summary",
+         "at": "full",
+         "big": true,
+         "somebody": "Lena",
+         "wanted": "a volcano that erupts",
+         "but": "it only fizzed",
+         "so": "?",
+         "then": "?"
+        }
+       ]
+      },
+      {
+       "t": "So: she fixed the mix. Then: it worked at the fair.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "so",
+         "value": "she fixed the mix",
+         "when": 0.4
+        },
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "then",
+         "value": "it worked at the fair",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Join them. No opinions, just what happened.",
+       "do": [
+        {
+         "op": "join",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "summary",
+        "opinion"
+       ],
+       "cards": [
+        "Lena found her mistake.",
+        "I loved this story.",
+        "At the fair, it worked.",
+        "Lena was the smartest kid."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence belongs in an objective summary?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Belongs",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Lena found her mistake.",
+        "hear": "Lena found her mistake."
+       },
+       {
+        "id": "no",
+        "t": "I loved this story.",
+        "hear": "I loved this story."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one tells what happened?",
+      "not_yet": "Not quite yet. I loved this story is how you felt. Lena found her mistake is what happened.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "b",
+        "card": "Lena found her mistake.",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "b",
+        "card": "At the fair, it worked.",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "b",
+        "card": "I loved this story.",
+        "bin": 1
+       },
+       {
+        "op": "drop",
+        "id": "b",
+        "card": "Lena was the smartest kid.",
+        "bin": 1
+       }
+      ],
+      "after": "Yes! That's what happened."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An objective summary tells what happened, like a news report. Leave out what you loved, liked or thought!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "The Volcano",
+       "paragraphs": [
+        "Lena's volcano was supposed to erupt at the science fair, but in every test it only fizzed.",
+        "The night before the fair, she checked her notes and saw she had used half the baking soda she needed.",
+        "At the fair, the lava foamed over the top, and Lena explained to the judges why the mix mattered."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is objective?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Objective",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "it fizzed, she fixed it",
+        "hear": "it fizzed, she fixed it"
+       },
+       {
+        "id": "no",
+        "t": "Lena was the smartest",
+        "hear": "Lena was the smartest"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one tells only what happened?",
+      "not_yet": "Not quite yet. The smartest is an opinion. The volcano fizzed, and she fixed it: that's what happened.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "p3"
+       },
+       {
+        "op": "put",
+        "id": "s3",
+        "piece": "summary",
+        "at": "full",
+        "big": true,
+        "somebody": "Lena",
+        "wanted": "a volcano that erupts",
+        "but": "it only fizzed",
+        "so": "she fixed the mix",
+        "then": "it worked at the fair"
+       },
+       {
+        "op": "join",
+        "id": "s3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Just what happened!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Just what happened."
+    }
+   ]
+  }
+ ]
+}

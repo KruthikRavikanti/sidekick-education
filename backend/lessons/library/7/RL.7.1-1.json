@@ -1,0 +1,396 @@
+{
+ "id": "rl-7-1-1",
+ "tag": "READING · SEVERAL PIECES OF EVIDENCE",
+ "title": "Stack up the proof",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.7.1-1",
+  "name": "Cite several pieces of evidence for explicit statements and inferences",
+  "slip": "Cites one piece"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Jade's goal",
+  "problem": "What motivates Jade? Cite at least two pieces of evidence. Is one quote \"several pieces of evidence\"?",
+  "kid_answer": "",
+  "answer": "She wants to follow her sister onto the team: the photo above her bed, the laps every morning, and \"I'm going to wear that jersey too\"; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Make your claim, then stack up the proof. Two or three lines that point the same way make your answer strong.",
+ "end": "Stack up the proof!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "What motivates Jade?",
+         "sentences": [
+          "Jade taped her sister's old team photo above her bed.",
+          "Every morning before school, she ran laps around the block.",
+          "\"I'm going to wear that jersey too,\" she told her mom.",
+          "She ate cereal and fed the cat."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Read about Jade."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is one quote enough to count as several pieces of evidence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Several?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Several means more than one.",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at one line.",
+        "Several means two or more lines that point the same way."
+       ],
+       "no": "Right! Let's stack them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's Ben. What motivates him?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "evidence",
+         "at": "full",
+         "question": "What motivates Ben?",
+         "sentences": [
+          "Ben counted the coins in his jar for the third time that week.",
+          "He offered to walk every dog on his street.",
+          "A picture of a red bike was taped to his mirror."
+         ],
+         "big": false
+        }
+       ]
+      },
+      {
+       "t": "He counts his coins again and again.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "He walks dogs to earn more.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "And a red bike hangs on his mirror.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "i": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      "Every line points one way: he's saving for that bike."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What motivates Jade?",
+       "sentences": [
+        "Jade taped her sister's old team photo above her bed.",
+        "Every morning before school, she ran laps around the block.",
+        "\"I'm going to wear that jersey too,\" she told her mom.",
+        "She ate cereal and fed the cat."
+       ],
+       "big": false
+      },
+      {
+       "op": "light",
+       "id": "y",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The photo is one clue. Which line is another?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Another clue",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "she ran laps",
+        "hear": "she ran laps"
+       },
+       {
+        "id": "no",
+        "t": "she fed the cat",
+        "hear": "she fed the cat"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which line helps her make the team?",
+      "not_yet": "Not quite yet. Feeding the cat doesn't connect to soccer. Running laps every morning does.",
+      "then": [
+       {
+        "op": "light",
+        "id": "y",
+        "i": 1
+       }
+      ],
+      "after": "Yes! Two clues now."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Make your claim, then stack up the proof. Two or three lines that point the same way make your answer strong!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What motivates Jade?",
+       "sentences": [
+        "Jade taped her sister's old team photo above her bed.",
+        "Every morning before school, she ran laps around the block.",
+        "\"I'm going to wear that jersey too,\" she told her mom.",
+        "She ate cereal and fed the cat."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What motivates Jade?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Jade wants",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "to follow her sister",
+        "hear": "to follow her sister"
+       },
+       {
+        "id": "no",
+        "t": "to fix up her room",
+        "hear": "to fix up her room"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at the photo, the laps and what she says.",
+      "not_yet": "Not quite yet. The photo, the laps and the jersey all point to her sister's team. She wants to follow her sister.",
+      "then": [
+       {
+        "op": "light",
+        "id": "f",
+        "i": 0
+       },
+       {
+        "op": "light",
+        "id": "f",
+        "i": 1
+       },
+       {
+        "op": "light",
+        "id": "f",
+        "i": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Stack up the proof!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Stack up the proof."
+    }
+   ]
+  }
+ ]
+}

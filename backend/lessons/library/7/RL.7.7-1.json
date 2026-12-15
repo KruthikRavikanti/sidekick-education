@@ -1,0 +1,339 @@
+{
+ "id": "rl-7-7-1",
+ "tag": "READING · BOOK AND FILM",
+ "title": "Name the technique, then its effect",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.7.7-1",
+  "name": "Compare a written story to its audio, filmed, staged, or multimedia version and analyze techniques",
+  "slip": "Lists differences only"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The dark hall",
+  "problem": "How does the film use lighting, sound or camera angles to tell this scene compared with the text? Is \"the hair color changed\" analysis?",
+  "kid_answer": "",
+  "answer": "A flickering bulb, music that grows louder and a close up on Ana's face build the fear that the book shows with her pounding heart; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Books use words. Films use light, sound and the camera. Name the technique, then say what it does to the viewer.",
+ "end": "Name the technique, then its effect!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a scene.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "The book",
+          "text": "Ana crept down the dark hall. Her heart pounded. Somewhere, a door creaked."
+         },
+         "right": {
+          "title": "The film",
+          "text": "One bulb flickers in the hall. Quiet music grows louder. The camera moves in close on Ana's face."
+         },
+         "big": true
+        }
+       ]
+      },
+      "The same scene, in a book and a film."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is noticing that the film changed Ana's hair color analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Analysis?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Analysis says how a technique affects us.",
+      "reply": {
+       "yes": [
+        "Lots of kids list differences.",
+        "Analysis says what a technique does, like how sound builds fear."
+       ],
+       "no": "Right! Let's analyze."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The book shows fear with words: her heart pounded.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "Her heart pounded",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The film uses light: one flickering bulb keeps us uneasy.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "One bulb flickers",
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "And sound: the music grows louder, so the fear builds.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "Quiet music grows",
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! What does the close up on Ana's face do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The close up",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "shows her fear up close",
+        "hear": "shows her fear up close"
+       },
+       {
+        "id": "no",
+        "t": "shows the whole house",
+        "hear": "shows the whole house"
+       }
+      ],
+      "right": "ok",
+      "hint": "How much can we see when the camera is close?",
+      "not_yet": "Not quite yet. Close up means we see only her face. It shows her fear up close.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t",
+        "side": 1,
+        "match": "The camera moves",
+        "style": "lime"
+       }
+      ],
+      "after": "Yes! We see her fear up close."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Books use words. Films use light, sound and the camera. Name the technique, then say what it does to the viewer!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is analysis?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Analysis",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "louder music builds fear",
+        "hear": "louder music builds fear"
+       },
+       {
+        "id": "no",
+        "t": "the film is longer",
+        "hear": "the film is longer"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says what a technique does?",
+      "not_yet": "Not quite yet. Longer is a difference, not analysis. Louder music building fear says what the technique does.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "t"
+       },
+       {
+        "op": "put",
+        "id": "f",
+        "piece": "twoversions",
+        "at": "full",
+        "big": true,
+        "text": "her heart pounded",
+        "other": "light, music, close up",
+        "both": "Ana is scared",
+        "labels": {
+         "text": "In the book",
+         "other": "In the film"
+        }
+       }
+      ],
+      "after": [
+       {
+        "t": "Name the technique, then its effect!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Name the technique, then its effect."
+    }
+   ]
+  }
+ ]
+}

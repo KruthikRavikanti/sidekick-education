@@ -27,6 +27,10 @@ Made by `python -m backend.lessons kit` from `kit/helpers.js`. Do not edit by ha
 - `frac(t)`  a mark after it, like 1/2, stays outside
 - `PLACES`: a list of 5 (ones, tens, hundreds, thousands, ten-thousands)
 - `BK`: holds ones, tens, hundreds
+
+**Splits text into sentences. A period after Mr, Mrs, Ms, Dr, St, Mt, Jr, Sr or vs does not end a sentence, and neither does one inside a number (3.5). A closing quote stays with its sentence, and a quote followed by a small letter ("Stop!" she said.) stays whole.**
+
+- `SENTS(text)`
 - `TOK(line)`
 - `slotOf(t, i, li)`
 - `bare(w)`

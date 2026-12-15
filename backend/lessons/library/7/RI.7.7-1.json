@@ -230,9 +230,12 @@
       "not_yet": "Not quite yet. The voice doesn't add facts. It adds emphasis and emotion.",
       "then": [
        {
-        "op": "line",
+        "op": "set",
         "id": "y",
-        "text": "emphasis and emotion"
+        "lines": [
+         "voice adds:",
+         "emphasis and emotion"
+        ]
        }
       ],
       "after": "Emphasis and emotion!"

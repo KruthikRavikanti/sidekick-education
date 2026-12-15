@@ -1,0 +1,387 @@
+{
+ "id": "rl-7-3-1",
+ "tag": "READING · SETTING AND PLOT",
+ "title": "The place pushes the plot",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.7.3-1",
+  "name": "Analyze how setting shapes characters or plot",
+  "slip": "Describes the setting separately"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Snowed in",
+  "problem": "How does the setting shape Rosa's choices and the plot? If the story were set in a busy city, then what?",
+  "kid_answer": "",
+  "answer": "The blizzard cuts the power, so Rosa sits by the fire with Grandma and hears her stories; in a city, Rosa might stay on her phone and never hear them",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Setting is more than where and when. Ask what the place makes the characters do, and what would change in a different place.",
+ "end": "The place pushes the plot!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Snowed In",
+         "paragraphs": [
+          "The blizzard hit the cabin on the first night. By morning, the power was out and the road was buried.",
+          "With no phone signal and nothing to plug in, Rosa sat by the fire with Grandma.",
+          "Grandma began telling stories about growing up on a farm, and Rosa listened until the candles burned low."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read about Rosa at the cabin."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is describing the snow enough to answer this?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does the snow make anything happen?",
+      "reply": {
+       "yes": [
+        "Lots of kids just describe the setting.",
+        "Show what the setting makes happen."
+       ],
+       "no": "Right! Let's link it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The blizzard knocks out the power.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "flow",
+         "at": "full",
+         "steps": [
+          "a blizzard",
+          "no power, no phone",
+          "?"
+         ],
+         "labels": [
+          "so",
+          "so"
+         ]
+        },
+        {
+         "op": "color",
+         "id": "w",
+         "i": 0,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "So Rosa can't use her phone or plug anything in.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So she sits with Grandma, and the stories begin.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "f2",
+         "value": "stories by the fire",
+         "when": 0.5
+        },
+        {
+         "op": "color",
+         "id": "w",
+         "i": 2,
+         "when": 0.7
+        }
+       ]
+      },
+      "The setting pushed the plot."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "In a busy city, Rosa would..."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! If the story were set in a busy city, what might change?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In a city",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "she'd stay on her phone",
+        "hear": "she'd stay on her phone"
+       },
+       {
+        "id": "no",
+        "t": "nothing would change",
+        "hear": "nothing would change"
+       }
+      ],
+      "right": "ok",
+      "hint": "Would the power go out?",
+      "not_yet": "Not quite yet. In a city, the power and phone would work, so Rosa might never sit and hear the stories.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "stay on her phone, no stories"
+       }
+      ],
+      "after": "Yes! The stories might never happen."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Setting is more than where and when. Ask what the place makes the characters do, and what would change in a different place!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "flow",
+       "at": "full",
+       "steps": [
+        "a blizzard",
+        "no power, no phone",
+        "?"
+       ],
+       "labels": [
+        "so",
+        "so"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the setting shape the plot?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The setting",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "traps them, so they talk",
+        "hear": "traps them, so they talk"
+       },
+       {
+        "id": "no",
+        "t": "is just cold",
+        "hear": "is just cold"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does the blizzard make Rosa do?",
+      "not_yet": "Not quite yet. The cold isn't the point. The blizzard traps them with no power, so Rosa and Grandma talk.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "f2",
+        "value": "stories by the fire"
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "i": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "The place pushes the plot!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The place pushes the plot."
+    }
+   ]
+  }
+ ]
+}

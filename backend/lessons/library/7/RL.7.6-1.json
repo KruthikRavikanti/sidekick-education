@@ -1,0 +1,346 @@
+{
+ "id": "rl-7-6-1",
+ "tag": "READING · TWO POINTS OF VIEW",
+ "title": "Two minds, one event",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.7.6-1",
+  "name": "Analyze how an author develops and contrasts points of view of different characters",
+  "slip": "Identifies one view only"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The birthday",
+  "problem": "How does the author contrast Nora's and Jay's views of the same day? Do the characters know the same things?",
+  "kid_answer": "",
+  "answer": "The author shows each one's thoughts: Nora thinks everyone forgot, while Jay is keeping a surprise party secret; no, only Jay and the reader know about the party",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When an author shows two characters, compare what each one thinks and knows. Often the reader knows more than one of them.",
+ "end": "Two minds, one event!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two views.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Nora",
+          "text": "Nobody said happy birthday today. Even Jay walked right past me. I guess they all forgot."
+         },
+         "right": {
+          "title": "Jay",
+          "text": "I had to walk past Nora fast, or I'd spill the secret. The party starts at six!"
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two friends, the same day."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is it enough to explain only Nora's view?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The question asks about two characters.",
+      "reply": {
+       "yes": [
+        "Lots of kids explain one view.",
+        "Compare both: what each one thinks and knows."
+       ],
+       "no": "Right! Let's compare."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Nora's side: she thinks everyone forgot her birthday.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "I guess they all forgot",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Jay's side: he walked past fast to keep a secret.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "I had to walk past",
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      "Same moment, two very different views."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Do Nora and Jay know the same things?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same things?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does Nora know about the party?",
+      "not_yet": "Not quite yet. Nora doesn't know about the party. Jay does, and so do we.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t",
+        "side": 1,
+        "match": "The party starts at six",
+        "style": "lime"
+       }
+      ],
+      "after": "No! We know more than Nora."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When an author shows two characters, compare what each one thinks and knows. Often the reader knows more than one of them!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Nora",
+        "text": "Nobody said happy birthday today. Even Jay walked right past me. I guess they all forgot."
+       },
+       "right": {
+        "title": "Jay",
+        "text": "I had to walk past Nora fast, or I'd spill the secret. The party starts at six!"
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the author contrast their views?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The author",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "shows both their thoughts",
+        "hear": "shows both their thoughts"
+       },
+       {
+        "id": "no",
+        "t": "shows only Nora",
+        "hear": "shows only Nora"
+       }
+      ],
+      "right": "ok",
+      "hint": "Whose thoughts do we read?",
+      "not_yet": "Not quite yet. We read Jay's thoughts too. The author shows both, so we see what Nora can't.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "side": 0,
+        "match": "I guess they all forgot",
+        "style": "sun"
+       },
+       {
+        "op": "highlight",
+        "id": "f",
+        "side": 1,
+        "match": "The party starts at six",
+        "style": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Two minds, one event!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Two minds, one event."
+    }
+   ]
+  }
+ ]
+}

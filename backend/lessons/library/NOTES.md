@@ -596,3 +596,11 @@
 - The evidence piece's title should be a question, not the claim, when the claim is also the first sentence; otherwise the same line shows twice.
 - The evidence piece has one light color. To show a sentence that does not belong, light it alone (unlight the others first), then put the light back on the ones that do.
 - Turn card choices about the author's view need to be short ("some homework helps" / "ban homework"); a full sentence on each side does not fit.
+
+## Grade 7 literature (RL.7.1-1 to RL.7.9-1)
+
+- New helper SENTS splits text into sentences for passage and twotexts. A period after Mr, Mrs, Ms, Dr, St, Mt, Jr, Sr or vs, or inside a number (3.5), no longer ends a sentence, and a quote followed by a small letter ("Stop!" she said.) stays whole. Across the library this changed only the one passage that needed it. Two tests.
+- A write piece blank (?) stays on the board when a line is added under it. To fill in a whole line, use set with the new lines (RI.7.7-1 had this; fixed).
+- The speech before a turn is shown one sentence at a time, so a final "Why?" can show alone. Put the whole question in one sentence.
+- ideatrack shows its first stop from the start; stop n=2 adds the next.
+- Turn card fit can pass on one run and fail on the next when the choices are near the limit. Keep choices well inside it (about 25 letters each at most).

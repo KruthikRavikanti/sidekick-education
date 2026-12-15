@@ -1,0 +1,432 @@
+{
+ "id": "rl-7-4-1",
+ "tag": "READING · SOUNDS AND MOOD",
+ "title": "Name it, then say what it does",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.7.4-1",
+  "name": "Analyze the effect of rhymes and repetitions of sounds on a section of a story, poem, or drama",
+  "slip": "Names devices with no effect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Snow poem",
+  "problem": "How does the repetition of sounds in this stanza affect its mood? Is naming \"alliteration\" enough?",
+  "kid_answer": "",
+  "answer": "The repeated soft s sounds make the mood calm and hushed, like falling snow; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When sounds repeat, name the device, then say what it does. Soft sounds can make a mood calm. Hard sounds can make it loud or tense.",
+ "end": "Name it, then say what it does!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a poem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "Slowly, softly, the snow slides down,",
+          "settling on the sleeping town."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Read this stanza out loud."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is naming alliteration enough to answer this?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does the sound do to the mood?",
+      "reply": {
+       "yes": [
+        "Lots of kids just name the device.",
+        "Say what it does to the mood too."
+       ],
+       "no": "Right! Name it, then say what it does."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's a different stanza. Listen to the b sounds.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "Big drums bang and boom,",
+          "bouncing off the room."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Big, bang, boom, bouncing. That's alliteration.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "w",
+         "line": 0,
+         "match": "Big",
+         "when": 0.1
+        },
+        {
+         "op": "highlight",
+         "id": "w",
+         "line": 0,
+         "match": "bang",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "w",
+         "line": 0,
+         "match": "boom",
+         "when": 0.5
+        },
+        {
+         "op": "highlight",
+         "id": "w",
+         "line": 1,
+         "match": "bouncing",
+         "when": 0.7
+        }
+       ]
+      },
+      "The hard b sounds hit like drumbeats.",
+      "So the mood feels loud and exciting."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "poem",
+       "at": "full",
+       "lines": [
+        "Slowly, softly, the snow slides down,",
+        "settling on the sleeping town."
+       ],
+       "size": "big"
+      },
+      {
+       "op": "highlight",
+       "id": "y",
+       "line": 0,
+       "match": "Slowly"
+      },
+      {
+       "op": "highlight",
+       "id": "y",
+       "line": 0,
+       "match": "softly"
+      },
+      {
+       "op": "highlight",
+       "id": "y",
+       "line": 0,
+       "match": "snow"
+      },
+      {
+       "op": "highlight",
+       "id": "y",
+       "line": 0,
+       "match": "slides"
+      },
+      {
+       "op": "highlight",
+       "id": "y",
+       "line": 1,
+       "match": "settling"
+      },
+      {
+       "op": "highlight",
+       "id": "y",
+       "line": 1,
+       "match": "sleeping"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What mood do these s sounds make?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The mood",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "calm and quiet",
+        "hear": "calm and quiet"
+       },
+       {
+        "id": "no",
+        "t": "loud and angry",
+        "hear": "loud and angry"
+       }
+      ],
+      "right": "ok",
+      "hint": "Say the s sounds out loud. Are they soft or hard?",
+      "not_yet": "Not quite yet. S sounds are soft, like a whisper. They make the mood calm and quiet, like falling snow.",
+      "then": [],
+      "after": "Calm and quiet!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When sounds repeat, name the device, then say what it does. Soft sounds can make a mood calm. Hard sounds can make it loud or tense!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "poem",
+       "at": "full",
+       "lines": [
+        "Slowly, softly, the snow slides down,",
+        "settling on the sleeping town."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is a full answer?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Full answer",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "soft s sounds make it hushed",
+        "hear": "soft s sounds make it hushed"
+       },
+       {
+        "id": "no",
+        "t": "it uses alliteration",
+        "hear": "it uses alliteration"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says what the sounds do?",
+      "not_yet": "Not quite yet. It uses alliteration only names it. A full answer says the soft s sounds make it hushed.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "line": 0,
+        "match": "Slowly"
+       },
+       {
+        "op": "highlight",
+        "id": "f",
+        "line": 0,
+        "match": "softly"
+       },
+       {
+        "op": "highlight",
+        "id": "f",
+        "line": 0,
+        "match": "snow"
+       },
+       {
+        "op": "highlight",
+        "id": "f",
+        "line": 0,
+        "match": "slides"
+       },
+       {
+        "op": "highlight",
+        "id": "f",
+        "line": 1,
+        "match": "settling"
+       },
+       {
+        "op": "highlight",
+        "id": "f",
+        "line": 1,
+        "match": "sleeping"
+       }
+      ],
+      "after": [
+       {
+        "t": "Name it, then say what it does!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Name it, then say what it does."
+    }
+   ]
+  }
+ ]
+}

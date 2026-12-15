@@ -1,0 +1,364 @@
+{
+ "id": "rl-7-9-1",
+ "tag": "READING · FICTION AND HISTORY",
+ "title": "Check the story against history",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.7.9-1",
+  "name": "Compare a fictional portrayal of a time, place, or character with a historical account",
+  "slip": "Assumes the fiction is accurate"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Gold rush",
+  "problem": "How does the novel use or change history compared with the factual account? Is everything in historical fiction true?",
+  "kid_answer": "",
+  "answer": "It keeps the real gold rush of 1849 but makes striking it rich look quick, while most gold seekers found very little; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Historical fiction mixes real times and places with made up events. Check it against a factual account to see what is real and what was changed.",
+ "end": "Check the story against history!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two texts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Novel",
+          "text": "It was 1849, and Lucy had just reached California. She dipped her pan in the river and struck gold. By supper, she was rich."
+         },
+         "right": {
+          "title": "History",
+          "text": "Most gold seekers in 1849 found very little gold. Many spent more on food and tools than they ever earned."
+         },
+         "big": true
+        }
+       ]
+      },
+      "A novel and a history book, the same year."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is everything in historical fiction true?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "All true?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Fiction means some parts are made up.",
+      "reply": {
+       "yes": [
+        "Lots of kids think it's all true.",
+        "Historical fiction uses a real time, but some events are made up."
+       ],
+       "no": "Right! Let's check it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "In the novel, Lucy strikes gold right away.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "She dipped her pan",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "By supper, she's rich.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "By supper",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "History says most gold seekers found very little.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "Most gold seekers",
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      "The novel made getting rich look quick. That part was changed."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "clear",
+       "id": "t"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does the novel keep true?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Kept true",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the gold rush",
+        "hear": "the gold rush"
+       },
+       {
+        "id": "no",
+        "t": "getting rich fast",
+        "hear": "getting rich fast"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look for what both texts share.",
+      "not_yet": "Not quite yet. Getting rich fast was changed. The gold rush of that year is real.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t",
+        "side": 0,
+        "match": "It was 1849",
+        "style": "lime"
+       }
+      ],
+      "after": "Yes! The time and place are real."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Historical fiction mixes real times and places with made up events. Check it against a factual account to see what is real and what was changed!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Novel",
+        "text": "It was 1849, and Lucy had just reached California. She dipped her pan in the river and struck gold. By supper, she was rich."
+       },
+       "right": {
+        "title": "History",
+        "text": "Most gold seekers in 1849 found very little gold. Many spent more on food and tools than they ever earned."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why might the author change history?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why change it",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "to make it exciting",
+        "hear": "to make it exciting"
+       },
+       {
+        "id": "no",
+        "t": "to give exact facts",
+        "hear": "to give exact facts"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is a novel trying to be a history book?",
+      "not_yet": "Not quite yet. A novel isn't a history book. Authors change events to make an exciting story.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "side": 0,
+        "match": "By supper",
+        "style": "sun"
+       },
+       {
+        "op": "highlight",
+        "id": "f",
+        "side": 1,
+        "match": "Most gold seekers",
+        "style": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Check the story against history!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check the story against history."
+    }
+   ]
+  }
+ ]
+}

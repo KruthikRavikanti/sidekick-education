@@ -1,0 +1,384 @@
+{
+ "id": "rl-7-5-1",
+ "tag": "READING · FORM AND MEANING",
+ "title": "The shape adds to the meaning",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.7.5-1",
+  "name": "Analyze how a drama's or poem's form or structure contributes to its meaning",
+  "slip": "Describes the form only"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Short lines",
+  "problem": "How does this poem's form (short lines) add to its meaning? What is a soliloquy?",
+  "kid_answer": "",
+  "answer": "The short lines make you pause after each one, like slow drips that will not stop; a speech where a character says their thoughts alone on stage",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Form is how a poem or play is built: line length, stanzas, who speaks. Ask what that shape does to the meaning.",
+ "end": "The shape adds to the meaning!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a poem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "Drip.",
+          "Drip.",
+          "The faucet",
+          "will not",
+          "stop."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Read this short poem."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is saying the lines are short a full answer?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Full answer?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What do the short lines make you do?",
+      "reply": {
+       "yes": [
+        "Lots of kids describe the form only.",
+        "Say what the form does: link it to the meaning."
+       ],
+       "no": "Right! Let's link it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each line is tiny. You pause at the end of every one.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 0,
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 1,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Drip, pause. Drip, pause. It feels like the slow drip.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "line": 4,
+         "when": 0.5
+        }
+       ]
+      },
+      "The short lines make you feel a drip that won't stop."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "script",
+       "at": "full",
+       "title": "Scene 3: The empty gym",
+       "lines": [
+        {
+         "who": "MIA",
+         "t": "Should I tell Coach I hurt my ankle?",
+         "note": "alone on stage, holding her shoe"
+        },
+        {
+         "who": "MIA",
+         "t": "If I do, I sit out the big game. If I don't, it could get worse."
+        }
+       ],
+       "big": true
+      },
+      {
+       "op": "highlight",
+       "id": "y",
+       "line": 0,
+       "part": "note"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Why is Mia alone on stage, saying her thoughts?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "so we hear her thoughts",
+        "hear": "so we hear her thoughts"
+       },
+       {
+        "id": "no",
+        "t": "Coach went home",
+        "hear": "Coach went home"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is anyone else on stage?",
+      "not_yet": "Not quite yet. Where Coach is doesn't matter here. She's alone so we hear what she's really thinking.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "y",
+        "line": 0,
+        "part": "line"
+       },
+       {
+        "op": "highlight",
+        "id": "y",
+        "line": 1,
+        "part": "line"
+       }
+      ],
+      "after": "Yes! We hear her private thoughts."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Form is how a poem or play is built: line length, stanzas, who speaks. Ask what that shape does to the meaning!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "script",
+       "at": "full",
+       "title": "Scene 3: The empty gym",
+       "lines": [
+        {
+         "who": "MIA",
+         "t": "Should I tell Coach I hurt my ankle?",
+         "note": "alone on stage, holding her shoe"
+        },
+        {
+         "who": "MIA",
+         "t": "If I do, I sit out the big game. If I don't, it could get worse."
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is a soliloquy?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A soliloquy is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "thoughts, alone on stage",
+        "hear": "thoughts, alone on stage"
+       },
+       {
+        "id": "no",
+        "t": "a talk between two",
+        "hear": "a talk between two"
+       }
+      ],
+      "right": "ok",
+      "hint": "Think of Mia in the empty gym.",
+      "not_yet": "Not quite yet. A soliloquy has no one to talk to. A character says their thoughts alone on stage.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "line": 0,
+        "part": "all"
+       },
+       {
+        "op": "highlight",
+        "id": "f",
+        "line": 1,
+        "part": "all"
+       }
+      ],
+      "after": [
+       {
+        "t": "The shape adds to the meaning!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The shape adds to the meaning."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,388 @@
+{
+ "id": "rl-7-2-1",
+ "tag": "READING · TRACE A THEME",
+ "title": "State it, then trace it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.7.2-1",
+  "name": "Determine a theme and analyze its development over the text",
+  "slip": "States the theme without tracing it"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The fence",
+  "problem": "State a theme and show how it develops at the beginning, middle and end. Is stating the theme the same as tracing it?",
+  "kid_answer": "",
+  "answer": "Working together matters more than a grudge: a fence fight at the beginning, stacking sandbags side by side in the middle, one shared garden at the end; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Say the theme in a sentence. Then trace it. Where does it first show up? How does it grow? How is it clear at the end?",
+ "end": "State it, then trace it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Fence",
+         "paragraphs": [
+          "Mr. Ortiz and Mrs. Lin had not spoken in years, all because of a fence.",
+          "Then the creek flooded. There was only one pile of sandbags, so the two of them stacked bags side by side.",
+          "By spring, the fence was gone. In its place grew one long garden, with a bench in the middle."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read about two neighbors."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is stating the theme the same as tracing it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Tracing shows where the theme shows up.",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at the theme.",
+        "Tracing shows how it builds at the beginning, middle and end."
+       ],
+       "no": "Right! Let's trace it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Theme: working together matters more than a grudge.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "ideatrack",
+         "at": "full",
+         "idea": "Teamwork beats a grudge",
+         "stops": [
+          {
+           "where": "beginning",
+           "how": "a grudge"
+          },
+          {
+           "where": "middle",
+           "how": "side by side"
+          },
+          {
+           "where": "end",
+           "how": "one garden"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Beginning: a fence keeps them apart. The grudge comes in.",
+       "do": [
+        {
+         "op": "color",
+         "id": "t",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Middle: the flood. They stack sandbags side by side.",
+       "do": [
+        {
+         "op": "color",
+         "id": "t",
+         "i": 0,
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "stop",
+         "id": "t",
+         "n": 2,
+         "when": 0.4
+        },
+        {
+         "op": "color",
+         "id": "t",
+         "i": 1,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "color",
+       "id": "t",
+       "i": 1,
+       "style": "none"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How does the end make the theme clear?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The end",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "one shared garden",
+        "hear": "one shared garden"
+       },
+       {
+        "id": "no",
+        "t": "a taller fence",
+        "hear": "a taller fence"
+       }
+      ],
+      "right": "ok",
+      "hint": "What replaces the fence?",
+      "not_yet": "Not quite yet. The fence is gone. One shared garden shows teamwork won.",
+      "then": [
+       {
+        "op": "stop",
+        "id": "t",
+        "n": 3
+       },
+       {
+        "op": "color",
+        "id": "t",
+        "i": 2
+       }
+      ],
+      "after": "One shared garden!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say the theme in a sentence. Then trace it. Where does it first show up? How does it grow? How is it clear at the end!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "ideatrack",
+       "at": "full",
+       "idea": "Teamwork beats a grudge",
+       "stops": [
+        {
+         "where": "beginning",
+         "how": "a grudge"
+        },
+        {
+         "where": "middle",
+         "how": "side by side"
+        },
+        {
+         "where": "end",
+         "how": "one garden"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one traces the theme?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tracing is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "grudge, teamwork, garden",
+        "hear": "grudge, teamwork, garden"
+       },
+       {
+        "id": "no",
+        "t": "teamwork is good",
+        "hear": "teamwork is good"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one shows the theme at each part?",
+      "not_yet": "Not quite yet. Teamwork is good only states it. Tracing shows the grudge, the teamwork, then the garden.",
+      "then": [
+       {
+        "op": "all",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "State it, then trace it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "State it, then trace it."
+    }
+   ]
+  }
+ ]
+}

@@ -499,3 +499,6 @@ ok('write: a long line is fine at small size', run('write', { lines: ['The exper
 // twoversions labels: custom box titles
 r = run('twoversions', { text: '?', other: '?', both: 'the same words', labels: { text: 'Reading it', other: 'Hearing it' } }, [{ op: 'fill', slot: 'other', value: 'a louder voice' }]); ok('twoversions labels', r.html.includes('Reading it') && r.html.includes('Hearing it') && r.html.includes('In both') && !r.html.includes('Only in the other'));
 refuses('twoversions long label', () => run('twoversions', { text: '?', labels: { text: 'A box title that is far too long to fit' } }));
+// sentence splitting keeps titles and decimals inside a sentence
+r = run('passage', { paragraphs: ['Mr. Ortiz and Mrs. Lin met. The fence was 3.5 feet tall. "Stop!" she said. It ended'] }); ok('passage titles', r.s.S.length === 4 && r.s.S[0].t === 'Mr. Ortiz and Mrs. Lin met.' && r.s.S[1].t === 'The fence was 3.5 feet tall.' && r.s.S[2].t === '"Stop!" she said.' && r.s.S[3].t === 'It ended', r.s.S.map((x) => x.t));
+r = run('twotexts', { left: { title: 'A', text: 'Dr. Lee came. He left.' }, right: { title: 'B', text: 'It rained.' } }); ok('twotexts titles', r.s.S.length === 3 && r.s.S[0].t === 'Dr. Lee came.', r.s.S.map((x) => x.t));
