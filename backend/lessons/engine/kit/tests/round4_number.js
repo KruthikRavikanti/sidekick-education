@@ -148,3 +148,9 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   refuses('anglecompare: wide angle with long sides', () => run('anglecompare', { angles: [{ deg: 40 }, { deg: 140, len: 'long' }] }, []));
   refuses('anglecompare: needs two angles', () => run('anglecompare', { angles: [{ deg: 40 }] }, []));
   refuses('anglecompare: stretch too long for a wide angle', () => run('anglecompare', { angles: [{ deg: 40 }, { deg: 130, len: 'short' }] }, [{ op: 'stretch', i: 1, len: 'long' }])); }
+
+// pie: wholes of different sizes
+{ let r = run('pie', { pies: [{ parts: 2, shaded: 1, label: 'Jo', size: 0.5 }, { parts: 3, shaded: 1, label: 'Lee' }] }, []);
+  ok('pie size: the small whole is smaller', r.s.pies[0].size === 0.5 && r.s.pies[1].size === 1);
+  ok('pie size: both labels drawn', r.text.includes('Jo') && r.text.includes('Lee'));
+  refuses('pie size: too small', () => run('pie', { pies: [{ parts: 2, size: 0.2 }] }, [])); }

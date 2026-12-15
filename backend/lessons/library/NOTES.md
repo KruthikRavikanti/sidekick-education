@@ -253,3 +253,9 @@
 - partials needs 2 to 4 rows in the problem. For partial quotients write ["852", "÷ 6"]. With more than about 5 working rows the print shrinks; in a finish keep only the chunks and the answer.
 - An area model at left and partials at right fit side by side, so each box can light up with its row.
 - Do not write a remainder of 0 on a long division; it reads as R0.
+
+## Grade 4 fractions, part 1 (4.NF.A, 4.NF.B.3)
+- pie takes size (0.4 to 1) on each circle, bottom-aligned, to show wholes that are not the same size (half of a small pizza next to a third of a big one).
+- fracscale draws shaded bars under each fraction. On a turn that asks for a missing top or bottom, the bars show the answer: use bars: false there.
+- mixed writes its amount as soon as pieces are added. In a Watch that builds the sum step by step, write form none before adding and write mixed on the last line.
+- Three chips with "of a mile" in them do not fit; two do.

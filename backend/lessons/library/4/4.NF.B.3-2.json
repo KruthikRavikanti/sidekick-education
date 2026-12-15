@@ -1,0 +1,416 @@
+{
+ "id": "4-nf-b-3-2",
+ "tag": "MATH · BREAKING APART FRACTIONS",
+ "title": "Many ways to make it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.B.3-2",
+  "name": "Decompose a fraction into a sum of unit fractions in more than one way",
+  "slip": "Thinks there is only one way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Five sixths",
+  "problem": "Write 5/6 as a sum of fractions in two different ways.",
+  "kid_answer": "",
+  "answer": "Such as 1/6 + 4/6 and 2/6 + 3/6",
+  "open": true
+ },
+ "facts": [
+  "1/6 + 4/6 = 5/6",
+  "2/6 + 3/6 = 5/6",
+  "1 + 4 = 5",
+  "2 + 3 = 5",
+  "1/4 + 1/4 + 1/4 = 3/4"
+ ],
+ "trick": "A fraction breaks into parts many ways. The tops must add up, and the bottom stays the same.",
+ "end": "1/6 + 4/6, and 2/6 + 3/6!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 5/6 on a number line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 0,
+         "max": 1,
+         "step": "1/6",
+         "den": 6
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": "5/6",
+         "label": "5/6",
+         "k": "e",
+         "when": 0.6
+        }
+       ]
+      },
+      "Let's break it apart together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is there just one way to break 5/6 into parts?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ways to break it",
+      "options": [
+       {
+        "id": "many",
+        "t": "many ways",
+        "hear": "many ways"
+       },
+       {
+        "id": "one",
+        "t": "just one way",
+        "hear": "just one way"
+       }
+      ],
+      "right": "many",
+      "hint": "Try different sized hops.",
+      "reply": {
+       "one": [
+        "Lots of kids stop after one way.",
+        "Any hops that land on 5/6 work. There are lots of ways."
+       ],
+       "many": "Yes! Let's find two."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "One way: hop 1/6, then hop 4/6.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 0,
+         "to": "1/6",
+         "label": "1/6",
+         "when": 0.3
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": "1/6",
+         "to": "5/6",
+         "label": "4/6",
+         "when": 0.7
+        }
+       ]
+      },
+      "1/6 plus 4/6 is 5/6.",
+      {
+       "t": "Another way: hop 2/6, then 3/6.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "n",
+         "what": "hops",
+         "when": 0.1
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 0,
+         "to": "2/6",
+         "label": "2/6",
+         "when": 0.4
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": "2/6",
+         "to": "5/6",
+         "label": "3/6",
+         "when": 0.8
+        }
+       ]
+      },
+      "2/6 plus 3/6 is 5/6 too. Different hops, same place."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 1,
+       "step": "1/4",
+       "den": 4
+      },
+      {
+       "op": "point",
+       "id": "n2",
+       "v": "3/4",
+       "label": "3/4",
+       "k": "e"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which shows 3/4 as unit fractions, each with a 1 on top?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3/4 is",
+      "must": true,
+      "options": [
+       {
+        "id": "u",
+        "t": "1/4 + 1/4 + 1/4",
+        "hear": "1/4 + 1/4 + 1/4"
+       },
+       {
+        "id": "x",
+        "t": "3 + 4",
+        "hear": "3 + 4"
+       }
+      ],
+      "right": "u",
+      "hint": "Three hops of 1/4.",
+      "not_yet": "Not quite yet. 3 + 4 is 7, a whole number. 3/4 is three hops of 1/4.",
+      "then": [
+       {
+        "op": "hop",
+        "id": "n2",
+        "from": 0,
+        "to": "1/4",
+        "label": "1/4"
+       },
+       {
+        "op": "hop",
+        "id": "n2",
+        "from": "1/4",
+        "to": "2/4",
+        "label": "1/4"
+       },
+       {
+        "op": "hop",
+        "id": "n2",
+        "from": "2/4",
+        "to": "3/4",
+        "label": "1/4"
+       }
+      ],
+      "after": "1/4 + 1/4 + 1/4!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A fraction breaks into parts many ways. The tops must add up, and the bottom stays the same!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 1,
+       "step": "1/6",
+       "den": 6
+      },
+      {
+       "op": "point",
+       "id": "n3",
+       "v": "5/6",
+       "label": "5/6",
+       "k": "e"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which shows 5/6 two different ways?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Two ways",
+      "must": true,
+      "options": [
+       {
+        "id": "two",
+        "t": "1/6 + 4/6, 2/6 + 3/6",
+        "hear": "1/6 + 4/6, 2/6 + 3/6"
+       },
+       {
+        "id": "bad",
+        "t": "5 + 6, 6 + 5",
+        "hear": "5 + 6, 6 + 5"
+       }
+      ],
+      "right": "two",
+      "hint": "Tops add to 5, bottoms stay 6.",
+      "not_yet": "Not quite yet. 5 + 6 adds whole numbers. Each part must be sixths, with tops that add to 5.",
+      "then": [
+       {
+        "op": "hop",
+        "id": "n3",
+        "from": 0,
+        "to": "1/6",
+        "label": "1/6"
+       },
+       {
+        "op": "hop",
+        "id": "n3",
+        "from": "1/6",
+        "to": "5/6",
+        "label": "4/6"
+       }
+      ],
+      "after": [
+       {
+        "t": "1/6 + 4/6, and 2/6 + 3/6!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tops add up, bottom stays."
+    }
+   ]
+  }
+ ]
+}

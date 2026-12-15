@@ -1,0 +1,376 @@
+{
+ "id": "4-nf-b-3-1",
+ "tag": "MATH · ADDING FRACTIONS",
+ "title": "Count the pieces",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.B.3-1",
+  "name": "Add and subtract as joining and separating parts of the same whole",
+  "slip": "Adds the bottom numbers too"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Fifths plus fifths",
+  "problem": "1/5 + 2/5 = ?",
+  "kid_answer": "",
+  "answer": "3/5",
+  "open": true
+ },
+ "facts": [
+  "1 + 2 = 3",
+  "1/5 + 2/5 = 3/5",
+  "5 + 5 = 10",
+  "7 - 3 = 4",
+  "7/8 - 3/8 = 4/8",
+  "7 + 3 = 10"
+ ],
+ "trick": "Adding fifths to fifths gives fifths. Add or take away the tops; the bottom names the piece size and stays the same.",
+ "end": "3/5!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sum of fractions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "1/5 + 2/5 = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's join the pieces together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "When you add fifths and fifths, what size are the pieces in the answer?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The pieces are",
+      "options": [
+       {
+        "id": "5",
+        "t": "still fifths",
+        "hear": "still fifths"
+       },
+       {
+        "id": "10",
+        "t": "tenths",
+        "hear": "tenths"
+       }
+      ],
+      "right": "5",
+      "hint": "Joining doesn't change the size of a piece.",
+      "reply": {
+       "10": [
+        "Lots of kids add the bottom numbers too.",
+        "The pieces don't shrink when you join them. Fifths plus fifths are still fifths."
+       ],
+       "5": "Yes! Still fifths."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 5,
+         "shaded": 1,
+         "label": "1/5"
+        },
+        {
+         "parts": 5,
+         "shaded": 2,
+         "label": "2/5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "1 fifth and 2 fifths.",
+      {
+       "t": "Join them: 3 fifths.",
+       "do": [
+        {
+         "op": "add",
+         "id": "b",
+         "parts": 5,
+         "shaded": 3,
+         "label": "3/5",
+         "when": 0.4
+        }
+       ]
+      },
+      "The pieces are still fifths. Only the count changed.",
+      "1/5 + 2/5 = 3/5."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 8,
+         "shaded": 7,
+         "label": "7/8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 7/8 take away 3/8. How many eighths are left?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Eighths left",
+      "right": 4,
+      "proof": "7 - 3 = 4",
+      "tiles": [
+       4,
+       10,
+       3
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "shade",
+        "id": "b2",
+        "bar": 0,
+        "n": 4
+       },
+       {
+        "op": "label",
+        "id": "b2",
+        "bar": 0,
+        "text": "4/8"
+       }
+      ],
+      "hint": "Take 3 pieces away from 7.",
+      "not_yet": "Not quite yet. 10 adds them. Take away: 7 eighths minus 3 eighths.",
+      "after": "4 eighths, 4/8!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Adding fifths to fifths gives fifths. Add or take away the tops; the bottom names the piece size and stays the same!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 5,
+         "shaded": 1,
+         "label": "1/5"
+        },
+        {
+         "parts": 5,
+         "shaded": 2,
+         "label": "2/5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 1/5 + 2/5?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1/5 + 2/5",
+      "must": true,
+      "options": [
+       {
+        "id": "35",
+        "t": "3/5",
+        "hear": "3/5"
+       },
+       {
+        "id": "310",
+        "t": "3/10",
+        "hear": "3/10"
+       }
+      ],
+      "right": "35",
+      "hint": "The pieces stay fifths.",
+      "not_yet": "Not quite yet. 3/10 adds the bottoms. Joining fifths gives fifths: 3/5.",
+      "then": [
+       {
+        "op": "add",
+        "id": "b3",
+        "parts": 5,
+        "shaded": 3,
+        "label": "3/5"
+       }
+      ],
+      "after": [
+       {
+        "t": "3/5!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Add the tops. The bottom stays."
+    }
+   ]
+  }
+ ]
+}

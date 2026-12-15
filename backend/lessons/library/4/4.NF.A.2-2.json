@@ -1,0 +1,399 @@
+{
+ "id": "4-nf-a-2-2",
+ "tag": "MATH · COMPARING FRACTIONS",
+ "title": "Check against half",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.A.2-2",
+  "name": "Compare using a benchmark like 1/2",
+  "slip": "Has no sense of fraction size"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "4/7 or 3/8?",
+  "problem": "Which is greater: 4/7 or 3/8? Use 1/2 to help.",
+  "kid_answer": "",
+  "answer": "4/7 (more than half; 3/8 is less than half)",
+  "open": true
+ },
+ "facts": [
+  "7 ÷ 2 = 3.5",
+  "4 > 3.5",
+  "8 ÷ 2 = 4",
+  "3 < 4",
+  "12 ÷ 2 = 6",
+  "5 < 6",
+  "4/7 > 3/8"
+ ],
+ "trick": "Half of the bottom number is the halfway mark. A top above it is more than 1/2; below it is less than 1/2.",
+ "end": "4/7 is greater!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two fractions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "comparesign",
+         "at": "full",
+         "left": "4/7",
+         "right": "3/8"
+        }
+       ]
+      },
+      "Let's use 1/2 to help."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Half of 7 is 3 and a half. Is 4/7 more or less than half?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4/7 is",
+      "options": [
+       {
+        "id": "more",
+        "t": "more than half",
+        "hear": "more than half"
+       },
+       {
+        "id": "less",
+        "t": "less than half",
+        "hear": "less than half"
+       }
+      ],
+      "right": "more",
+      "hint": "Is 4 bigger than 3 and a half?",
+      "reply": {
+       "less": [
+        "Lots of kids guess without a check.",
+        "Half of 7 is 3 and a half. 4 is more, so 4/7 is more than half."
+       ],
+       "more": "Yes! More than half."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "fractionwall",
+       "at": "full",
+       "rows": [
+        2,
+        7,
+        8
+       ]
+      },
+      {
+       "op": "color",
+       "id": "w",
+       "den": 2,
+       "n": 1,
+       "style": "lime",
+       "when": 0.3
+      },
+      {
+       "op": "line",
+       "id": "w",
+       "v": "1/2",
+       "when": 0.6
+      }
+     ]
+    },
+    {
+     "say": [
+      "The dashed line marks half.",
+      {
+       "t": "4/7 reaches past half.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "den": 7,
+         "n": 4,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "3/8 stops before half. Half of 8 is 4, and 3 is less.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "den": 8,
+         "n": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      "More than half beats less than half. So 4/7 is greater."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "fractionwall",
+       "at": "full",
+       "rows": [
+        2,
+        12
+       ]
+      },
+      {
+       "op": "color",
+       "id": "w2",
+       "den": 2,
+       "n": 1,
+       "style": "lime"
+      },
+      {
+       "op": "line",
+       "id": "w2",
+       "v": "1/2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Half of 12 is 6. Is 5/12 more or less than 1/2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5/12 is",
+      "must": true,
+      "options": [
+       {
+        "id": "less",
+        "t": "less than 1/2",
+        "hear": "less than 1/2"
+       },
+       {
+        "id": "more",
+        "t": "more than 1/2",
+        "hear": "more than 1/2"
+       }
+      ],
+      "right": "less",
+      "hint": "Is 5 more or less than 6?",
+      "not_yet": "Not quite yet. Half of 12 is 6, and 5 is less. So 5/12 is less than half.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w2",
+        "den": 12,
+        "n": 5
+       }
+      ],
+      "after": "Less than half!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Half of the bottom number is the halfway mark. A top above it is more than 1/2; below it is less than 1/2!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "4/7",
+       "right": "3/8"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sign goes between 4/7 and 3/8?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4/7 ? 3/8",
+      "must": true,
+      "options": [
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "less than"
+       },
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": "greater than"
+       },
+       {
+        "id": "eq",
+        "t": "=",
+        "hear": "equal to"
+       }
+      ],
+      "right": "gt",
+      "hint": "Check each against 1/2.",
+      "not_yet": "Not quite yet. 4/7 is more than half, and 3/8 is less than half. So 4/7 is greater.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s3",
+        "to": ">"
+       },
+       {
+        "op": "color",
+        "id": "s3",
+        "side": "left"
+       }
+      ],
+      "after": [
+       {
+        "t": "4/7 is greater!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check each against 1/2."
+    }
+   ]
+  }
+ ]
+}

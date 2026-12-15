@@ -1,0 +1,369 @@
+{
+ "id": "4-nf-a-1-1",
+ "tag": "MATH · EQUAL FRACTIONS",
+ "title": "Times top and bottom",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.A.1-1",
+  "name": "Multiply numerator and denominator by the same number",
+  "slip": "Adds the same number to both"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Thirds to twelfths",
+  "problem": "2/3 = ?/12",
+  "kid_answer": "",
+  "answer": "8",
+  "open": true
+ },
+ "facts": [
+  "3 × 4 = 12",
+  "2 × 4 = 8",
+  "2/3 = 8/12",
+  "3 + 9 = 12",
+  "2 + 9 = 11",
+  "4 × 3 = 12",
+  "3 × 3 = 9",
+  "3/4 = 9/12",
+  "3 + 6 = 9",
+  "4 + 6 = 10"
+ ],
+ "trick": "To make an equal fraction, multiply the top and the bottom by the same number. Each piece gets cut into that many smaller pieces.",
+ "end": "8 twelfths!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fraction with a missing top.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "fracscale",
+         "at": "full",
+         "num": 2,
+         "den": 3,
+         "bars": false
+        },
+        {
+         "op": "times",
+         "id": "f",
+         "k": 4,
+         "when": 0.6
+        },
+        {
+         "op": "ask",
+         "id": "f",
+         "part": "top",
+         "when": 0.8
+        }
+       ]
+      },
+      "Let's find the missing top together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "3 becomes 12. Did we times it by 4, or add 9?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 to 12",
+      "options": [
+       {
+        "id": "times",
+        "t": "times 4",
+        "hear": "times 4"
+       },
+       {
+        "id": "add",
+        "t": "add 9",
+        "hear": "add 9"
+       }
+      ],
+      "right": "times",
+      "hint": "Equal fractions cut every piece the same way.",
+      "reply": {
+       "add": [
+        "Lots of kids add the same number to the top and bottom.",
+        "Adding changes the size. Times 4 cuts every third into 4 pieces."
+       ],
+       "times": "Yes! Times 4."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "fracscale",
+       "at": "full",
+       "num": 2,
+       "den": 3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Here's 2/3.",
+      {
+       "t": "Cut every third into 4 pieces. Now there are 12 pieces.",
+       "do": [
+        {
+         "op": "times",
+         "id": "f2",
+         "k": 4,
+         "when": 0.4
+        }
+       ]
+      },
+      "The shaded part didn't change. The top gets times 4 too: 2 times 4 is 8.",
+      "So 2/3 = 8/12. Same amount, smaller pieces."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "fracscale",
+       "at": "full",
+       "num": 3,
+       "den": 4,
+       "bars": false
+      },
+      {
+       "op": "times",
+       "id": "f3",
+       "k": 3
+      },
+      {
+       "op": "ask",
+       "id": "f3",
+       "part": "bottom"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 3/4 = 9/?. What's the bottom number?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Bottom number",
+      "right": 12,
+      "proof": "4 × 3 = 12",
+      "tiles": [
+       12,
+       10,
+       16
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "ask",
+        "id": "f3"
+       }
+      ],
+      "hint": "3 became 9. What was it multiplied by?",
+      "not_yet": "Not quite yet. 10 adds 6. The top was times 3, so the bottom is 4 times 3.",
+      "after": "12!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To make an equal fraction, multiply the top and the bottom by the same number. Each piece gets cut into that many smaller pieces!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f3"
+      },
+      {
+       "op": "put",
+       "id": "f4",
+       "piece": "fracscale",
+       "at": "full",
+       "num": 2,
+       "den": 3,
+       "bars": false
+      },
+      {
+       "op": "times",
+       "id": "f4",
+       "k": 4
+      },
+      {
+       "op": "ask",
+       "id": "f4",
+       "part": "top"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "2/3 = ?/12. What is the top number?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Top number",
+      "right": 8,
+      "proof": "2 × 4 = 8",
+      "tiles": [
+       8,
+       11,
+       6
+      ],
+      "slip": 11,
+      "then": [
+       {
+        "op": "ask",
+        "id": "f4"
+       }
+      ],
+      "hint": "3 became 12 by times 4.",
+      "not_yet": "Not quite yet. 11 adds 9. Times the top by 4, just like the bottom.",
+      "after": [
+       {
+        "t": "8 twelfths!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same times on top and bottom."
+    }
+   ]
+  }
+ ]
+}

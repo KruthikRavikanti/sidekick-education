@@ -1,0 +1,395 @@
+{
+ "id": "4-nf-a-2-1",
+ "tag": "MATH · COMPARING FRACTIONS",
+ "title": "Same size pieces",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.A.2-1",
+  "name": "Compare by finding a common denominator or numerator",
+  "slip": "Compares only the tops"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "2/3 or 3/4?",
+  "problem": "Which is greater: 2/3 or 3/4?",
+  "kid_answer": "",
+  "answer": "3/4 (8/12 and 9/12)",
+  "open": true
+ },
+ "facts": [
+  "2/3 = 8/12",
+  "3/4 = 9/12",
+  "3 × 4 = 12",
+  "4 × 3 = 12",
+  "9 > 8",
+  "2/3 < 3/4",
+  "3/5 > 3/8"
+ ],
+ "trick": "To compare, make the pieces the same size first. Then the bigger top wins. Same tops? Then bigger pieces win.",
+ "end": "3/4 is greater!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two fractions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "comparesign",
+         "at": "full",
+         "left": "2/3",
+         "right": "3/4"
+        }
+       ]
+      },
+      "Which is greater? Let's check together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can we compare thirds and fourths just by looking at the tops?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Thirds and fourths",
+      "options": [
+       {
+        "id": "no",
+        "t": "no, match the pieces first",
+        "hear": "no, match the pieces first"
+       },
+       {
+        "id": "yes",
+        "t": "yes, look at the tops",
+        "hear": "yes, look at the tops"
+       }
+      ],
+      "right": "no",
+      "hint": "Thirds and fourths are different sizes.",
+      "reply": {
+       "yes": [
+        "Lots of kids look at the tops only.",
+        "Thirds are bigger than fourths, so tops alone don't tell us. Match the pieces first."
+       ],
+       "no": "Yes! Match them first."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 3,
+         "shaded": 2,
+         "label": "2/3"
+        },
+        {
+         "parts": 4,
+         "shaded": 3,
+         "label": "3/4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Cut each third into 4. 2/3 becomes 8/12.",
+       "do": [
+        {
+         "op": "split",
+         "id": "b",
+         "bar": 0,
+         "times": 4,
+         "when": 0.3
+        },
+        {
+         "op": "label",
+         "id": "b",
+         "bar": 0,
+         "text": "8/12",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Cut each fourth into 3. 3/4 becomes 9/12.",
+       "do": [
+        {
+         "op": "split",
+         "id": "b",
+         "bar": 1,
+         "times": 3,
+         "when": 0.3
+        },
+        {
+         "op": "label",
+         "id": "b",
+         "bar": 1,
+         "text": "9/12",
+         "when": 0.7
+        }
+       ]
+      },
+      "Now the pieces match. 9 twelfths is more than 8 twelfths.",
+      "So 3/4 is greater."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 5,
+         "shaded": 3,
+         "label": "3/5"
+        },
+        {
+         "parts": 8,
+         "shaded": 3,
+         "label": "3/8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 3/5 or 3/8: the tops match. Which is greater?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Greater",
+      "must": true,
+      "options": [
+       {
+        "id": "35",
+        "t": "3/5",
+        "hear": "3/5"
+       },
+       {
+        "id": "38",
+        "t": "3/8",
+        "hear": "3/8"
+       }
+      ],
+      "right": "35",
+      "hint": "Same number of pieces. Which pieces are bigger?",
+      "not_yet": "Not quite yet. Both have 3 pieces, but fifths are bigger than eighths. 3/5 is more.",
+      "then": [],
+      "after": "3/5! Fifths are bigger pieces."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To compare, make the pieces the same size first. Then the bigger top wins. Same tops? Then bigger pieces win!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "2/3",
+       "right": "3/4"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sign goes between 2/3 and 3/4?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2/3 ? 3/4",
+      "must": true,
+      "options": [
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "less than"
+       },
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": "greater than"
+       },
+       {
+        "id": "eq",
+        "t": "=",
+        "hear": "equal to"
+       }
+      ],
+      "right": "lt",
+      "hint": "Change both to twelfths.",
+      "not_yet": "Not quite yet. In twelfths, 2/3 is 8/12 and 3/4 is 9/12. So 2/3 is less.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s3",
+        "to": "<"
+       },
+       {
+        "op": "color",
+        "id": "s3",
+        "side": "right"
+       }
+      ],
+      "after": [
+       {
+        "t": "3/4 is greater!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Match the pieces, then compare."
+    }
+   ]
+  }
+ ]
+}

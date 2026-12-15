@@ -1,0 +1,379 @@
+{
+ "id": "4-nf-b-3-4",
+ "tag": "MATH · FRACTION STORIES",
+ "title": "Same size pieces",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.B.3-4",
+  "name": "Solve word problems with like-denominator fractions",
+  "slip": "Adds the bottom numbers too"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Mia's run",
+  "problem": "Mia ran 3/8 mile and then 4/8 mile. How far in all?",
+  "kid_answer": "",
+  "answer": "7/8 mile",
+  "open": true
+ },
+ "facts": [
+  "3 + 4 = 7",
+  "3/8 + 4/8 = 7/8",
+  "8 + 8 = 16",
+  "5 - 2 = 3",
+  "5/6 - 2/6 = 3/6",
+  "5 + 2 = 7",
+  "3/6 = 1/2"
+ ],
+ "trick": "In a story, find the whole first: miles, liters, pizzas. Same size pieces of the same whole? Add or take away the tops.",
+ "end": "7/8 mile!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a mile cut into eighths.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 0,
+         "max": 1,
+         "step": "1/8",
+         "den": 8
+        }
+       ]
+      },
+      "Let's follow Mia's run."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "3/8 mile plus 4/8 mile. What size are the pieces in the answer?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The answer is in",
+      "options": [
+       {
+        "id": "8",
+        "t": "eighths of a mile",
+        "hear": "eighths of a mile"
+       },
+       {
+        "id": "16",
+        "t": "sixteenths of a mile",
+        "hear": "sixteenths of a mile"
+       }
+      ],
+      "right": "8",
+      "hint": "The mile isn't cut any smaller.",
+      "reply": {
+       "16": [
+        "Lots of kids add the 8s.",
+        "The mile is still cut into eighths. Add the eighths: the bottom stays 8."
+       ],
+       "8": "Yes! Still eighths."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First Mia runs 3/8 mile.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 0,
+         "to": "3/8",
+         "label": "3/8",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Then 4/8 mile more.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": "3/8",
+         "to": "7/8",
+         "label": "4/8",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "She ends at 7/8. That's 7/8 mile in all.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": "7/8",
+         "label": "7/8",
+         "k": "e",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 6,
+         "shaded": 5,
+         "label": "jug"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A jug has 5/6 liter. You pour out 2/6 liter. How much is left?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Left in the jug",
+      "must": true,
+      "options": [
+       {
+        "id": "36",
+        "t": "3/6 liter",
+        "hear": "3/6 liter"
+       },
+       {
+        "id": "76",
+        "t": "7/6 liter",
+        "hear": "7/6 liter"
+       }
+      ],
+      "right": "36",
+      "hint": "Pouring out means take away.",
+      "not_yet": "Not quite yet. 7/6 adds. Pouring out takes away: 5 sixths minus 2 sixths.",
+      "then": [
+       {
+        "op": "shade",
+        "id": "b",
+        "bar": 0,
+        "n": 3
+       },
+       {
+        "op": "label",
+        "id": "b",
+        "bar": 0,
+        "text": "3/6"
+       }
+      ],
+      "after": "3/6 liter, which is half a liter!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In a story, find the whole first: miles, liters, pizzas. Same size pieces of the same whole? Add or take away the tops!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 1,
+       "step": "1/8",
+       "den": 8
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How far did Mia run in all?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How far in all",
+      "must": true,
+      "options": [
+       {
+        "id": "78",
+        "t": "7/8 mile",
+        "hear": "7/8 mile"
+       },
+       {
+        "id": "716",
+        "t": "7/16 mile",
+        "hear": "7/16 mile"
+       }
+      ],
+      "right": "78",
+      "hint": "Add the eighths.",
+      "not_yet": "Not quite yet. 7/16 adds the 8s. The mile stays in eighths: 3/8 + 4/8.",
+      "then": [
+       {
+        "op": "hop",
+        "id": "n3",
+        "from": 0,
+        "to": "3/8",
+        "label": "3/8"
+       },
+       {
+        "op": "hop",
+        "id": "n3",
+        "from": "3/8",
+        "to": "7/8",
+        "label": "4/8"
+       }
+      ],
+      "after": [
+       {
+        "t": "7/8 mile!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same whole, same pieces: add the tops."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "id": "4-nf-a-2-3",
+ "tag": "MATH · COMPARING FRACTIONS",
+ "title": "Same whole?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.A.2-3",
+  "name": "Know comparisons only work with the same whole",
+  "slip": "Compares fractions of different wholes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Small pizza, big pizza",
+  "problem": "Jo ate 1/2 of a small pizza. Lee ate 1/3 of a large pizza. Can you say Jo ate more?",
+  "kid_answer": "",
+  "answer": "No, the wholes are different sizes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Fractions only compare fairly when they are parts of the same size whole. Check the wholes first.",
+ "end": "No, the pizzas are different sizes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the two pizzas.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pie",
+         "at": "full",
+         "pies": [
+          {
+           "parts": 2,
+           "shaded": 1,
+           "label": "Jo",
+           "size": 0.5
+          },
+          {
+           "parts": 3,
+           "shaded": 1,
+           "label": "Lee"
+          }
+         ]
+        }
+       ]
+      },
+      "Who ate more? Let's look carefully."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To compare 1/2 and 1/3, what has to be true first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First",
+      "options": [
+       {
+        "id": "same",
+        "t": "the wholes match",
+        "hear": "the wholes match"
+       },
+       {
+        "id": "none",
+        "t": "nothing, half always wins",
+        "hear": "nothing, half always wins"
+       }
+      ],
+      "right": "same",
+      "hint": "Look at the two pizzas.",
+      "reply": {
+       "none": [
+        "Lots of kids just compare the fractions.",
+        "1/2 beats 1/3 only when the wholes are the same size."
+       ],
+       "same": "Yes! Check the wholes."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "1/2 is more than 1/3 when the wholes match.",
+      "But Jo's pizza is small, and Lee's is large.",
+      {
+       "t": "Look: Lee's third is bigger than Jo's half.",
+       "do": [
+        {
+         "op": "label",
+         "id": "p",
+         "pie": 0,
+         "text": "Jo: 1/2",
+         "when": 0.4
+        },
+        {
+         "op": "label",
+         "id": "p",
+         "pie": 1,
+         "text": "Lee: 1/3",
+         "when": 0.6
+        }
+       ]
+      },
+      "So we can't say Jo ate more. The wholes aren't the same."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "1/4 of a mile",
+        "1/4 of a foot"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 1/4 of a mile or 1/4 of a foot. Which is longer?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Longer",
+      "must": true,
+      "options": [
+       {
+        "id": "mile",
+        "t": "1/4 of a mile",
+        "hear": "1/4 of a mile"
+       },
+       {
+        "id": "foot",
+        "t": "1/4 of a foot",
+        "hear": "1/4 of a foot"
+       }
+      ],
+      "right": "mile",
+      "hint": "Which whole is longer: a mile or a foot?",
+      "not_yet": "Not quite yet. Both are 1/4, but a mile is much longer than a foot. So 1/4 of a mile is longer.",
+      "then": [],
+      "after": "1/4 of a mile! A mile is a much bigger whole."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Fractions only compare fairly when they are parts of the same size whole. Check the wholes first!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pie",
+       "at": "full",
+       "pies": [
+        {
+         "parts": 2,
+         "shaded": 1,
+         "label": "Jo",
+         "size": 0.5
+        },
+        {
+         "parts": 3,
+         "shaded": 1,
+         "label": "Lee"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Can you say Jo ate more?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Did Jo eat more?",
+      "must": true,
+      "options": [
+       {
+        "id": "no",
+        "t": "No, the wholes differ",
+        "hear": "No, the wholes differ"
+       },
+       {
+        "id": "yes",
+        "t": "Yes, 1/2 is more",
+        "hear": "Yes, 1/2 is more"
+       }
+      ],
+      "right": "no",
+      "hint": "Are the pizzas the same size?",
+      "not_yet": "Not quite yet. 1/2 is more than 1/3 only for the same size whole. These pizzas are different.",
+      "then": [
+       {
+        "op": "label",
+        "id": "p3",
+        "pie": 0,
+        "text": "Jo: 1/2"
+       },
+       {
+        "op": "label",
+        "id": "p3",
+        "pie": 1,
+        "text": "Lee: 1/3"
+       }
+      ],
+      "after": [
+       {
+        "t": "No, the pizzas are different sizes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check the wholes first."
+    }
+   ]
+  }
+ ]
+}

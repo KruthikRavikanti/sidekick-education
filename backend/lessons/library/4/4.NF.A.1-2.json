@@ -1,0 +1,401 @@
+{
+ "id": "4-nf-a-1-2",
+ "tag": "MATH · EQUAL FRACTIONS",
+ "title": "More pieces, same amount",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.A.1-2",
+  "name": "Explain with a model why the size stays the same",
+  "slip": "Thinks more pieces means more"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Is 3/6 the same as 1/2?",
+  "problem": "Use a drawing to explain why 1/2 = 3/6.",
+  "kid_answer": "",
+  "answer": "Each half is cut into 3, so 3 of 6 equal pieces are shaded: the same amount",
+  "open": true
+ },
+ "facts": [
+  "1 × 3 = 3",
+  "2 × 3 = 6",
+  "1/2 = 3/6",
+  "2 × 2 = 4",
+  "3 × 2 = 6",
+  "2/3 = 4/6"
+ ],
+ "trick": "Cutting pieces smaller changes how many pieces there are, not how much is shaded. Same shading means equal fractions.",
+ "end": "Same shading, so 1/2 = 3/6!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 1/2.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bars",
+         "at": "full",
+         "bars": [
+          {
+           "parts": 2,
+           "shaded": 1,
+           "label": "1/2"
+          }
+         ]
+        }
+       ]
+      },
+      "Let's draw it together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If we cut every piece into smaller pieces, does the shaded amount change?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The shaded amount",
+      "options": [
+       {
+        "id": "same",
+        "t": "stays the same",
+        "hear": "stays the same"
+       },
+       {
+        "id": "more",
+        "t": "gets bigger",
+        "hear": "gets bigger"
+       }
+      ],
+      "right": "same",
+      "hint": "Cutting doesn't add any paint.",
+      "reply": {
+       "more": [
+        "Lots of kids think more pieces means more.",
+        "Cutting makes more pieces, but each one is smaller. The shading stays the same."
+       ],
+       "same": "Yes! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 2,
+         "shaded": 1,
+         "label": "1/2"
+        },
+        {
+         "parts": 2,
+         "shaded": 1,
+         "label": "1/2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Here's 1/2, two times.",
+      {
+       "t": "Cut each half of the second bar into 3.",
+       "do": [
+        {
+         "op": "split",
+         "id": "b2",
+         "bar": 1,
+         "times": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now it has 6 pieces, and 3 are shaded: 3/6.",
+       "do": [
+        {
+         "op": "label",
+         "id": "b2",
+         "bar": 1,
+         "text": "3/6",
+         "when": 0.4
+        }
+       ]
+      },
+      "Look: the shading lines up. Same amount.",
+      "So 1/2 = 3/6. More pieces, same size."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 3,
+         "shaded": 2,
+         "label": "2/3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Cut each part of 2/3 in two. What fraction is it now?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's now",
+      "must": true,
+      "options": [
+       {
+        "id": "46",
+        "t": "4/6",
+        "hear": "4/6"
+       },
+       {
+        "id": "26",
+        "t": "2/6",
+        "hear": "2/6"
+       }
+      ],
+      "right": "46",
+      "hint": "Each shaded part becomes 2 parts.",
+      "not_yet": "Not quite yet. The 2 shaded parts each split in two: 4 shaded out of 6.",
+      "then": [
+       {
+        "op": "split",
+        "id": "b3",
+        "bar": 0,
+        "times": 2
+       },
+       {
+        "op": "label",
+        "id": "b3",
+        "bar": 0,
+        "text": "4/6"
+       }
+      ],
+      "after": "4/6! Same amount as 2/3."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Cutting pieces smaller changes how many pieces there are, not how much is shaded. Same shading means equal fractions!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b3"
+      },
+      {
+       "op": "put",
+       "id": "b4",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 2,
+         "shaded": 1,
+         "label": "1/2"
+        },
+        {
+         "parts": 2,
+         "shaded": 1,
+         "label": "1/2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why is 1/2 the same as 3/6?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why is 1/2 = 3/6?",
+      "must": true,
+      "options": [
+       {
+        "id": "same",
+        "t": "same shading, smaller pieces",
+        "hear": "same shading, smaller pieces"
+       },
+       {
+        "id": "more",
+        "t": "3/6 has more pieces",
+        "hear": "3/6 has more pieces"
+       }
+      ],
+      "right": "same",
+      "hint": "Look at how much is shaded.",
+      "not_yet": "Not quite yet. More pieces doesn't mean more. The shading covers the same amount.",
+      "then": [
+       {
+        "op": "split",
+        "id": "b4",
+        "bar": 1,
+        "times": 3
+       },
+       {
+        "op": "label",
+        "id": "b4",
+        "bar": 1,
+        "text": "3/6"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same shading, so 1/2 = 3/6!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same shading, same fraction."
+    }
+   ]
+  }
+ ]
+}
