@@ -1,9 +1,13 @@
 "use client";
 
+import { Play } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
 import type { GamePractice, GameRun, NextGame } from "@/lib/game-types";
+import { lessonPage } from "@/lib/kid-links";
+import type { LessonPractice } from "@/lib/lesson-types";
 import { FormError } from "./account-ui";
 
 // Starts a game for a skill from the child's earlier uploads. No new upload is needed.
@@ -23,6 +27,10 @@ export async function loadPractice(signal?: AbortSignal) {
   return api<GamePractice>("/api/games/kid/practice", { signal });
 }
 
+export async function loadLessons(signal?: AbortSignal) {
+  return api<LessonPractice>("/api/lessons/kid/practice", { signal });
+}
+
 export async function startNextGame(signal?: AbortSignal) {
   const run = await api<NextGame>("/api/games/kid/next", {
     method: "POST",
@@ -32,9 +40,12 @@ export async function startNextGame(signal?: AbortSignal) {
   return "ready" in run ? null : run.id;
 }
 
-// The row of games on the child's home screen. It says which game, never how a skill is going.
+type LessonItem = LessonPractice["items"][number];
+
+// The row of games and lessons on the child's home screen. It says which game or lesson, never how a skill is going.
 export function KeepPracticing() {
   const [practice, setPractice] = useState<GamePractice | null>(null);
+  const [lessons, setLessons] = useState<LessonPractice | null>(null);
   const [starting, setStarting] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const controller = useRef<AbortController | null>(null);
@@ -43,10 +54,15 @@ export function KeepPracticing() {
   useEffect(() => {
     const request = new AbortController();
     controller.current = request;
-    // The home screen works without this row, so a failed load just leaves it out.
+    // The home screen works without this row, so a failed load just leaves that part out.
     void loadPractice(request.signal)
       .then((result) => {
         if (!request.signal.aborted) setPractice(result);
+      })
+      .catch(() => undefined);
+    void loadLessons(request.signal)
+      .then((result) => {
+        if (!request.signal.aborted) setLessons(result);
       })
       .catch(() => undefined);
     return () => {
@@ -71,15 +87,51 @@ export function KeepPracticing() {
     }
   }
 
-  if (!practice?.enabled || practice.items.length === 0) return null;
+  const games = practice?.enabled ? practice.items : [];
+  const made = lessons?.enabled ? lessons.items : [];
+  if (games.length === 0 && made.length === 0) return null;
+  // A lesson not watched yet comes first, then the games, then lessons to watch again.
+  const fresh = made.filter((lesson) => !lesson.watched);
+  const again = made.filter((lesson) => lesson.watched);
+  const lessonCard = (lesson: LessonItem) => (
+    <li key={`lesson:${lesson.id}`}>
+      <Link
+        className="kid-practice-card"
+        href={lessonPage(lesson.id, "home")}
+        aria-disabled={starting !== null}
+        onClick={(event) => {
+          if (starting !== null) event.preventDefault();
+        }}
+      >
+        <span className="kid-practice-emoji kid-practice-lesson" aria-hidden="true">
+          <Play size={26} strokeWidth={2.4} fill="currentColor" />
+        </span>
+        <span className="kid-practice-words">
+          <strong>{lesson.title}</strong>
+          <span>
+            {lesson.problem ? `${lesson.problem} · ` : ""}About {lesson.minutes}{" "}
+            {lesson.minutes === 1 ? "minute" : "minutes"}
+          </span>
+        </span>
+        <span className="kid-practice-go">{lesson.watched ? "Watch again" : "Watch"}</span>
+      </Link>
+    </li>
+  );
   return (
     <section className="kid-practice" aria-labelledby="kid-practice-title">
       <div className="kid-practice-heading">
         <h2 id="kid-practice-title">Keep practicing</h2>
-        <p>Games picked from your work. Jump right in.</p>
+        <p>
+          {made.length === 0
+            ? "Games picked from your work. Jump right in."
+            : games.length === 0
+              ? "Lessons made from your work. Jump right in."
+              : "Games and lessons from your work. Jump right in."}
+        </p>
       </div>
       <ul className="kid-practice-list">
-        {practice.items.map((item) => (
+        {fresh.map(lessonCard)}
+        {games.map((item) => (
           <li key={item.targetSkill.id}>
             <button
               type="button"
@@ -100,6 +152,7 @@ export function KeepPracticing() {
             </button>
           </li>
         ))}
+        {again.map(lessonCard)}
       </ul>
       <FormError message={error} />
     </section>

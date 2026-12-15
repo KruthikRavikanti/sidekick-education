@@ -17,7 +17,7 @@ import { GameFrame, type GameFrameMessage } from "./game-frame";
  * empty origin, and a policy that blocks every network request from inside it.
  * The lesson's pictures, words and voice are all inside the page it is given.
  */
-function LessonContent({ lessonId }: { lessonId: string }) {
+function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromHome?: boolean }) {
   const [lesson, setLesson] = useState<LessonView | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [stopped, setStopped] = useState<string | null>(null);
@@ -107,7 +107,8 @@ function LessonContent({ lessonId }: { lessonId: string }) {
   }
 
   // Back goes to the page this lesson came from (what was read, its lesson and game), or home without one.
-  const myPage = uploadPage(lesson?.uploadId);
+  // Opened from the home screen, it goes home.
+  const myPage = fromHome ? null : uploadPage(lesson?.uploadId);
   const back = myPage ?? "/kid";
   const backLabel = myPage ? "Back to my page" : "Back home";
 
@@ -191,10 +192,10 @@ function LessonContent({ lessonId }: { lessonId: string }) {
   );
 }
 
-export function LessonPlayer({ lessonId }: { lessonId: string }) {
+export function LessonPlayer({ lessonId, fromHome = false }: { lessonId: string; fromHome?: boolean }) {
   return (
     <RequireMode mode="kid">
-      <LessonContent key={lessonId} lessonId={lessonId} />
+      <LessonContent key={lessonId} lessonId={lessonId} fromHome={fromHome} />
     </RequireMode>
   );
 }

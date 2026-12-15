@@ -192,6 +192,31 @@ test("the child comes back to their page from its lesson and its game", async ({
   await expect(page).toHaveURL(/\/kid\/homework$/);
 });
 
+test("a child's lessons wait on their home screen, and Back from one goes home", async ({ page, context }) => {
+  test.setTimeout(120_000);
+  const family = await createFamily(context);
+  const uploadId = await uploadWork(page, "game-math-work.png");
+  const stored = await readAndStoreLesson(family.kid.id, uploadId);
+
+  await page.goto("/kid");
+  const practice = page.getByRole("region", { name: "Keep practicing", exact: true });
+  await expect(practice).toBeVisible();
+  const card = practice.getByRole("link", { name: new RegExp(stored.title) });
+  await expect(card).toBeVisible();
+  await expect(card).toContainText("Watch");
+  await expect(card).toContainText(/About \d+ minutes?/);
+  await expect(practice).not.toContainText(/needs support|on track|not enough|wrong/i);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-home-lessons.png", fullPage: true });
+
+  await card.click();
+  await expect(page).toHaveURL(new RegExp(`/kid/lessons/${stored.id}\\?from=home$`));
+  await expect(page.locator("iframe.game-frame")).toBeVisible();
+  await page.getByRole("link", { name: "Back", exact: true }).click();
+  await expect(page).toHaveURL(/\/kid$/);
+  await expect(practice.getByRole("link", { name: new RegExp(stored.title) })).toBeVisible();
+});
+
 test("a lesson cannot be opened by another child or without a child session", async ({ page, context }) => {
   test.setTimeout(90_000);
   const family = await createFamily(context);

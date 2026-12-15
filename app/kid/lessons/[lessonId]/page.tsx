@@ -1,8 +1,16 @@
 import { LessonPlayer } from "@/components/lesson-player";
 import { requireAccount } from "@/lib/server-account";
 
-export default async function LessonPage({ params }: { params: Promise<{ lessonId: string }> }) {
+export default async function LessonPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ lessonId: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   await requireAccount("kid");
   const { lessonId } = await params;
-  return <LessonPlayer lessonId={lessonId} />;
+  const { from } = await searchParams;
+  // Opened from the home screen, Back goes home; otherwise to the page the lesson was made from.
+  return <LessonPlayer lessonId={lessonId} fromHome={from === "home"} />;
 }

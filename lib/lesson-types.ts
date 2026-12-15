@@ -15,6 +15,12 @@ export type LessonSuggestionData = {
   lesson: LessonCard | null;
   canRequest: boolean;
 };
+// The child's own lessons on their home screen, beside the games to keep practicing.
+export type LessonPractice = {
+  enabled: boolean;
+  // `watched`: they have watched it to the end at least once.
+  items: (LessonCard & { watched: boolean })[];
+};
 export type LessonView = LessonCard & {
   uploadId: string;
   messageToken: string;
