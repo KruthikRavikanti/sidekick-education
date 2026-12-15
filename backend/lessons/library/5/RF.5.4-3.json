@@ -1,0 +1,337 @@
+{
+ "id": "rf-5-4-3",
+ "tag": "READING · CATCH AND FIX",
+ "title": "Does that make sense?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.5.4-3",
+  "name": "Self-correct using context and rereading",
+  "slip": "Does not reread"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The dry desert",
+  "problem": "That sentence did not make sense the way you read it. What do you do? Read on and self-correct.",
+  "kid_answer": "",
+  "answer": "Stop, reread, and fix the word.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Keep asking: does that make sense? If not, stop. Look at the word again, use the rest of the sentence, and reread.",
+ "end": "Does that make sense?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence someone read.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "The dessert was so dry that no plants could grow.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Someone read this sentence. Let's check it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The sentence doesn't make sense the way it was read. What should you do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Then",
+      "options": [
+       {
+        "id": "ok",
+        "t": "reread and fix it",
+        "hear": "reread and fix it"
+       },
+       {
+        "id": "no",
+        "t": "keep going",
+        "hear": "keep going"
+       }
+      ],
+      "right": "ok",
+      "hint": "Would a dessert have plants?",
+      "reply": {
+       "no": [
+        "Lots of kids keep reading anyway.",
+        "If it doesn't make sense, the meaning is lost. Stop and reread."
+       ],
+       "ok": "Yes! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Wait. A dessert is a sweet treat. Plants don't grow there.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "dessert",
+         "style": "circle",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Look again: one s. It's desert, a dry place.",
+       "do": [
+        {
+         "op": "replace",
+         "id": "t",
+         "match": "dessert",
+         "with": "desert",
+         "when": 0.5
+        }
+       ]
+      },
+      "Reread the whole sentence. Now it makes sense."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Carlos rode his house across the river.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Someone read this. Which word needs fixing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fix",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "house",
+        "hear": "house"
+       },
+       {
+        "id": "no",
+        "t": "river",
+        "hear": "river"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can you ride a house?",
+      "not_yet": "Not quite yet. You can't ride a house. Look again: it's horse.",
+      "then": [
+       {
+        "op": "replace",
+        "id": "t2",
+        "match": "house",
+        "with": "horse"
+       }
+      ],
+      "after": "Horse! Now it makes sense."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Keep asking: does that make sense? If not, stop. Look at the word again, use the rest of the sentence, and reread!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "The dessert was so dry that no plants could grow.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What should you do when a sentence doesn't make sense?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "If it doesn't make sense",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "reread and fix it",
+        "hear": "reread and fix it"
+       },
+       {
+        "id": "no",
+        "t": "skip to the end",
+        "hear": "skip to the end"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does a good reader do?",
+      "not_yet": "Not quite yet. Skipping loses the meaning. Stop, reread and fix the word.",
+      "then": [
+       {
+        "op": "replace",
+        "id": "t3",
+        "match": "dessert",
+        "with": "desert"
+       }
+      ],
+      "after": [
+       {
+        "t": "Does that make sense?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Does that make sense?"
+    }
+   ]
+  }
+ ]
+}

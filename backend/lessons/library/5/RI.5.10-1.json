@@ -1,0 +1,384 @@
+{
+ "id": "ri-5-10-1",
+ "tag": "READING · TOUGH ARTICLES",
+ "title": "One paragraph at a time",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.5.10-1",
+  "name": "Read informational texts at the high end of grades 4-5 band independently",
+  "slip": "Avoids dense texts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Coral reefs",
+  "problem": "Read a grade 5 article and state two main ideas. What evidence stood out?",
+  "kid_answer": "",
+  "answer": "Reefs are homes for sea life; reefs are in danger from warm water",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A tough article is still just paragraphs. Read one at a time, and ask what each one is mostly about. That gives you the main ideas.",
+ "end": "One paragraph at a time!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a tough article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Coral reefs",
+         "paragraphs": [
+          "Coral reefs cover only a tiny part of the ocean floor. Yet a huge number of sea animals live there, hiding, feeding, and raising their young.",
+          "Today, many reefs are in danger. When ocean water gets too warm, corals lose the tiny algae that feed them and turn white. Without help, they can die."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "This one's packed. Let's read it one paragraph at a time."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this article have one main idea, or two?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Main ideas",
+      "options": [
+       {
+        "id": "two",
+        "t": "two",
+        "hear": "two"
+       },
+       {
+        "id": "one",
+        "t": "one",
+        "hear": "one"
+       }
+      ],
+      "right": "two",
+      "hint": "What is each paragraph mostly about?",
+      "reply": {
+       "one": [
+        "Lots of kids stop after the first big idea.",
+        "The first paragraph is about reefs as homes. The second is about the danger. That's two."
+       ],
+       "two": "Yes! Let's find them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph one, mostly: reefs are home to many sea animals.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "a huge number of sea animals live there",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Paragraph two, mostly: reefs are in danger.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "many reefs are in danger",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Two main ideas.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "1. Reefs are homes for sea life.",
+          "2. Reefs are in danger."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "passage",
+       "at": "full",
+       "title": "Coral reefs",
+       "paragraphs": [
+        "Today, many reefs are in danger. When ocean water gets too warm, corals lose the tiny algae that feed them and turn white. Without help, they can die."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which detail backs up reefs are in danger?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Backs it up",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "corals turn white",
+        "hear": "corals turn white"
+       },
+       {
+        "id": "no",
+        "t": "animals hide there",
+        "hear": "animals hide there"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which detail shows a problem?",
+      "not_yet": "Not quite yet. Hiding is about reefs as homes. Turning white shows the danger.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p2",
+        "match": "turn white",
+        "style": "hl"
+       }
+      ],
+      "after": "Yes! That's strong evidence."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A tough article is still just paragraphs. Read one at a time, and ask what each one is mostly about. That gives you the main ideas!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. Reefs are homes; reefs are in danger.",
+        "B. Corals are white; fish hide."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one gives the two main ideas?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Main ideas",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "One idea from each paragraph.",
+      "not_yet": "Not quite yet. B lists details. A gives what each paragraph is mostly about.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "1. Reefs are homes for sea life.",
+         "2. Reefs are in danger."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "One paragraph at a time!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One paragraph at a time."
+    }
+   ]
+  }
+ ]
+}

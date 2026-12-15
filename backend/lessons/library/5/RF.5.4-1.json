@@ -1,0 +1,361 @@
+{
+ "id": "rf-5-4-1",
+ "tag": "READING · READ TO UNDERSTAND",
+ "title": "Stop and sum it up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.5.4-1",
+  "name": "Read grade-level text with purpose and understanding",
+  "slip": "Reads without understanding"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The bee dance",
+  "problem": "Read this passage and summarize it. What is the author's point?",
+  "kid_answer": "",
+  "answer": "A bee that finds food dances to show the others the way; bees share where food is.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read with a question in mind. After each paragraph, stop and say it in a few words. Then ask: what is the author's point?",
+ "end": "Stop and sum it up!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short passage.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The bee dance",
+         "paragraphs": [
+          "When a honeybee finds flowers full of nectar, it flies back to the hive. There, it does a special dance.",
+          "The dance shows the other bees which way to fly and how far to go. Soon, many bees head straight to the flowers."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read it. Then let's sum it up together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is the passage mostly about?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Mostly about",
+      "options": [
+       {
+        "id": "ok",
+        "t": "how bees share food spots",
+        "hear": "how bees share food spots"
+       },
+       {
+        "id": "no",
+        "t": "what flowers look like",
+        "hear": "what flowers look like"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does the dance do?",
+      "reply": {
+       "no": [
+        "Lots of kids read every word but miss the point.",
+        "The passage never describes flowers. It's about how bees tell each other where food is."
+       ],
+       "ok": "Yes! Let's check each paragraph."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph one: a bee finds food and dances.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "special dance",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Paragraph two: the dance shows the others the way.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "which way to fly",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Put it together.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A bee that finds food",
+          "dances to show the way."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "The author's point: bees share where the food is."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Sea otters sleep floating on their backs. They often hold paws so they don't drift apart. Some wrap kelp around themselves to stay in place.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Read it. Which one sums it up best?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sums it up",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "otters stay put as they sleep",
+        "hear": "otters stay put as they sleep"
+       },
+       {
+        "id": "no",
+        "t": "otters float",
+        "hear": "otters float"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one covers the whole thing?",
+      "not_yet": "Not quite yet. Floating is one detail. The whole passage is about how otters stay in place while they sleep.",
+      "then": [],
+      "after": "Yes! Holding paws and kelp both keep them in place."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read with a question in mind. After each paragraph, stop and say it in a few words. Then ask: what is the author's point!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "The bee dance",
+       "paragraphs": [
+        "When a honeybee finds flowers full of nectar, it flies back to the hive. There, it does a special dance.",
+        "The dance shows the other bees which way to fly and how far to go. Soon, many bees head straight to the flowers."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one sums up the passage?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sums it up",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "dances show where food is",
+        "hear": "dances show where food is"
+       },
+       {
+        "id": "no",
+        "t": "bees live in hives",
+        "hear": "bees live in hives"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one covers both paragraphs?",
+      "not_yet": "Not quite yet. The hive is one detail. Both paragraphs are about the dance that shows where food is.",
+      "then": [],
+      "after": [
+       {
+        "t": "Stop and sum it up!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Stop and sum it up."
+    }
+   ]
+  }
+ ]
+}

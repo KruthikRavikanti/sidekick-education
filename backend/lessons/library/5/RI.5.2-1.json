@@ -1,0 +1,395 @@
+{
+ "id": "ri-5-2-1",
+ "tag": "READING · MORE THAN ONE MAIN IDEA",
+ "title": "Each big idea has its own details",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.5.2-1",
+  "name": "Determine two or more main ideas and explain how details support them",
+  "slip": "Finds only one"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bicycles",
+  "problem": "Name two main ideas of the article and a detail for each. Can an article have more than one main idea?",
+  "kid_answer": "",
+  "answer": "Bicycles changed travel (ride to a job far away); bicycles gave women freedom (went places on their own); yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An article can have more than one main idea. Find each one, then match it with the details that prove it.",
+ "end": "Each idea gets its details!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Bicycles",
+         "paragraphs": [
+          "When bicycles became popular in the 1890s, they changed how people traveled. A worker could ride to a job miles away instead of walking.",
+          "Bicycles also gave many women new freedom. They could go places on their own, and some began wearing looser clothes so they could ride."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Let's find every main idea, not just the first."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can an article have more than one main idea?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More than one?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look at both paragraphs.",
+      "reply": {
+       "no": [
+        "Lots of kids find just one.",
+        "This one has two big ideas, one in each paragraph."
+       ],
+       "yes": "Yes! Let's find both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Main idea one: bicycles changed how people traveled.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "changed how people traveled",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Its detail: a worker could ride to a job far away.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "ride to a job miles away",
+         "style": "under",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Main idea two: bicycles gave women new freedom.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "gave many women new freedom",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Its detail: they could go places on their own.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "go places on their own",
+         "style": "under",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Main idea:",
+        "bicycles gave women freedom"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which detail goes with this main idea?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Detail",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "went places on their own",
+        "hear": "went places on their own"
+       },
+       {
+        "id": "no",
+        "t": "rode to a job",
+        "hear": "rode to a job"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which detail is about women's freedom?",
+      "not_yet": "Not quite yet. Riding to a job goes with travel. Going places on their own shows freedom.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Bicycles gave women freedom:",
+         "they went places on their own."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "Yes! That proves it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An article can have more than one main idea. Find each one, then match it with the details that prove it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "Bicycles",
+       "paragraphs": [
+        "When bicycles became popular in the 1890s, they changed how people traveled. A worker could ride to a job miles away instead of walking.",
+        "Bicycles also gave many women new freedom. They could go places on their own, and some began wearing looser clothes so they could ride."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many main ideas does this article have?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Main ideas",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "two",
+        "hear": "two"
+       },
+       {
+        "id": "no",
+        "t": "one",
+        "hear": "one"
+       }
+      ],
+      "right": "ok",
+      "hint": "One in each paragraph.",
+      "not_yet": "Not quite yet. Travel is one big idea. Freedom for women is another. That's two.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "changed how people traveled",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "gave many women new freedom",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Each idea gets its details!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Each idea gets its details."
+    }
+   ]
+  }
+ ]
+}

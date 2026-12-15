@@ -407,3 +407,9 @@
 - combine `join` with `front: true` puts the joining word and the SECOND sentence (b) first. To get "Although I studied hard, I still missed some questions", a must be "I still missed some questions." and b "I studied hard." Getting this backwards flips the meaning. A scan of every front join in the library found the only other one (W.3.1-3) reads right.
 - The brief for L.5.6-1 said "I failed the quiz"; failed is banned, so the lesson uses "I still missed some questions".
 - When speech gives a pronunciation (bass rhymes with class / face), put it on the board too.
+
+## Grade 5 reading 1: fluency and main ideas (RF.5.4-1 to RI.5.2-1)
+
+- Six lessons: the bee dance summed up paragraph by paragraph; slowing down and reading in scoops for "The Mariana Trench, in the Pacific Ocean, is deeper than Mount Everest is tall"; dessert/desert and house/horse caught and fixed with text `replace`; quoting "For two years, almost no rain fell on the farms" and explaining it; coral reefs (homes, and in danger); bicycles in the 1890s (travel, and freedom for women).
+- Informational passages stick to well-known facts and avoid exact statistics (reefs: "a huge number of sea animals", not a percentage).
+- A misread word on a finish board must be fixed in the turn's `then`, or it stays wrong on screen after the right answer.

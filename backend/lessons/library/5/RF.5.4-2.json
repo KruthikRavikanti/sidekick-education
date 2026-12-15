@@ -1,0 +1,363 @@
+{
+ "id": "rf-5-4-2",
+ "tag": "READING · THE RIGHT SPEED",
+ "title": "Slow down for the hard part",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.5.4-2",
+  "name": "Read aloud with accuracy, rate, and expression",
+  "slip": "Reads too fast to understand"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Deeper than Everest",
+  "problem": "Read this passage aloud. Read this paragraph, slowing down for the hard part.",
+  "kid_answer": "",
+  "answer": "Reads at talking speed with expression, and slows down for the hard part.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read at the speed you talk. When a part is packed with names, numbers or new ideas, slow down and read it in scoops.",
+ "end": "Slow down for the hard part!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a passage to read aloud.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "We love learning about the ocean. The Mariana Trench, in the Pacific Ocean, is deeper than Mount Everest is tall.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Which part needs a slower voice? Let's find out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "When a part is hard, should you speed up or slow down?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At a hard part",
+      "options": [
+       {
+        "id": "slow",
+        "t": "slow down",
+        "hear": "slow down"
+       },
+       {
+        "id": "fast",
+        "t": "speed up",
+        "hear": "speed up"
+       }
+      ],
+      "right": "slow",
+      "hint": "Racing makes it hard to understand.",
+      "reply": {
+       "fast": [
+        "Lots of kids race to sound like good readers.",
+        "Racing through a hard part means missing what it says. Slow down there."
+       ],
+       "slow": "Yes! Let's find the hard part."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The first sentence is simple. Read it at talking speed.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "We love learning about the ocean.",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The second is packed with names. Slow down.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "We love learning about the ocean.",
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "The Mariana Trench",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Read it in scoops, a few words at a time.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "scoops",
+         "at": "full",
+         "text": "The Mariana Trench, in the Pacific Ocean, is deeper than Mount Everest is tall.",
+         "after": [
+          2,
+          6,
+          9,
+          13
+         ]
+        }
+       ]
+      },
+      "Smooth, not rushed. Then it makes sense."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "We went to the beach. The tide pool held sea anemones, sea stars, and hermit crabs.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which part should you slow down for?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Slow down for",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the tide pool part",
+        "hear": "the tide pool part"
+       },
+       {
+        "id": "no",
+        "t": "we went to the beach",
+        "hear": "we went to the beach"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which part has new words?",
+      "not_yet": "Not quite yet. We went to the beach is simple. The tide pool part has new words, so slow down there.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "The tide pool held",
+        "style": "hl"
+       }
+      ],
+      "after": "Yes! It's packed with new words."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read at the speed you talk. When a part is packed with names, numbers or new ideas, slow down and read it in scoops!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "scoops",
+       "at": "full",
+       "text": "The Mariana Trench, in the Pacific Ocean, is deeper than Mount Everest is tall.",
+       "after": [
+        2,
+        6,
+        9,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What happens when you read too fast?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Racing",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "loses the meaning",
+        "hear": "loses the meaning"
+       },
+       {
+        "id": "no",
+        "t": "is always best",
+        "hear": "is always best"
+       }
+      ],
+      "right": "ok",
+      "hint": "What gets lost when you race?",
+      "not_yet": "Not quite yet. Racing makes you miss the meaning. Read at talking speed, slower for hard parts.",
+      "then": [],
+      "after": [
+       {
+        "t": "Slow down for the hard part!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Slow down for the hard part."
+    }
+   ]
+  }
+ ]
+}

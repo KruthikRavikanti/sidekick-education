@@ -1,0 +1,377 @@
+{
+ "id": "ri-5-1-1",
+ "tag": "READING · QUOTE AND EXPLAIN",
+ "title": "The quote, then what it shows",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.5.1-1",
+  "name": "Quote accurately when explaining and inferring",
+  "slip": "Quotes without explaining"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The long drought",
+  "problem": "What does the author say caused the drought? Quote it and explain. Is a quote enough without explaining it?",
+  "kid_answer": "",
+  "answer": "An exact quote plus an explanation; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Copy the author's exact words inside quotation marks. Then explain what they show in your own words. A quote alone isn't enough.",
+ "end": "Quote, then explain!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "What caused the drought?",
+         "sentences": [
+          "For two years, almost no rain fell on the farms.",
+          "The rivers shrank, and the soil cracked.",
+          "Farmers began to worry about their crops."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Let's find the author's exact words."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a quote enough on its own, without explaining it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Quote alone?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does the reader know why you picked it?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop after the quote.",
+        "A quote shows the words. Your explanation shows why they answer the question."
+       ],
+       "no": "Right! Quote, then explain."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "This sentence tells the cause.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Copy it exactly, in quotation marks.",
+       "do": [
+        {
+         "op": "quote",
+         "id": "e",
+         "i": 0,
+         "who": "The author",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then explain: two years with almost no rain caused the drought.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The author says, \"For two years,",
+          "almost no rain fell on the farms.\"",
+          "So the drought came from no rain."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "evidence",
+       "at": "full",
+       "question": "How did the drought change the land?",
+       "sentences": [
+        "For two years, almost no rain fell on the farms.",
+        "The rivers shrank, and the soil cracked."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence should you quote?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Quote",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "The rivers shrank...",
+        "hear": "The rivers shrank..."
+       },
+       {
+        "id": "no",
+        "t": "For two years...",
+        "hear": "For two years..."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one shows the land changing?",
+      "not_yet": "Not quite yet. That one tells the cause. The rivers shrank, and the soil cracked shows the land changing.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e2",
+        "i": 1
+       },
+       {
+        "op": "quote",
+        "id": "e2",
+        "i": 1,
+        "who": "The author"
+       }
+      ],
+      "after": "Yes! Then explain: the land dried out."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Copy the author's exact words inside quotation marks. Then explain what they show in your own words. A quote alone isn't enough!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What caused the drought?",
+       "sentences": [
+        "For two years, almost no rain fell on the farms.",
+        "The rivers shrank, and the soil cracked.",
+        "Farmers began to worry about their crops."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What should you do after a quote?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "After a quote",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "explain what it shows",
+        "hear": "explain what it shows"
+       },
+       {
+        "id": "no",
+        "t": "stop there",
+        "hear": "stop there"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the quote explain itself?",
+      "not_yet": "Not quite yet. After the quote, explain what it shows in your own words.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 0
+       },
+       {
+        "op": "quote",
+        "id": "e3",
+        "i": 0,
+        "who": "The author"
+       }
+      ],
+      "after": [
+       {
+        "t": "Quote, then explain!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Quote, then explain."
+    }
+   ]
+  }
+ ]
+}
