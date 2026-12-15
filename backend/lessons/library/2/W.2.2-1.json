@@ -1,0 +1,363 @@
+{
+ "id": "w-2-2-1",
+ "tag": "WRITING · FACT WRITING",
+ "title": "Stick to the topic",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.2.2-1",
+  "name": "Introduce a topic and use facts and definitions to develop points",
+  "slip": "Writes a list of facts that don't go together"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Owls",
+  "problem": "Write about an animal: introduce it and give three facts.",
+  "kid_answer": "",
+  "answer": "a topic sentence and 3 owl facts",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Start with a sentence that names your topic. Every fact should be about that topic.",
+ "end": "Every fact is about owls!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the topic.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Owls"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's write a fact page about owls. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which fact belongs on a page about owls?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Belongs",
+      "options": [
+       {
+        "id": "hunt",
+        "t": "owls hunt at night",
+        "hear": "owls hunt at night"
+       },
+       {
+        "id": "pizza",
+        "t": "I like pizza",
+        "hear": "I like pizza"
+       }
+      ],
+      "right": "hunt",
+      "hint": "Is it about owls?",
+      "reply": {
+       "pizza": [
+        "Lots of kids write any fact that pops up.",
+        "Pizza isn't about owls. Every fact must be about the topic."
+       ],
+       "hunt": "Yes! Let's build the page."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "web",
+       "at": "full",
+       "center": "Owls",
+       "spokes": [
+        "?",
+        "?",
+        "?"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Start with a topic sentence: Owls are amazing night birds.",
+      {
+       "t": "Then facts about owls. They hunt at night.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "b",
+         "slot": "s0",
+         "value": "hunt at night",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "They have soft feathers.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "b",
+         "slot": "s1",
+         "value": "soft feathers",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "They can turn their heads far.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "b",
+         "slot": "s2",
+         "value": "turn heads far",
+         "when": 0.3
+        }
+       ]
+      },
+      "You can tell what a word means too. A predator is an animal that hunts."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "bn",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "about frogs",
+        "not about frogs"
+       ],
+       "cards": [
+        "frogs hop",
+        "I have a bike",
+        "frogs eat bugs"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort the facts for a page about frogs."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "About frogs?",
+      "on": "bn",
+      "right": {
+       "frogs hop": 0,
+       "I have a bike": 1,
+       "frogs eat bugs": 0
+      },
+      "hint": "Is it about frogs?",
+      "not_yet": "Not quite yet. Keep only the facts about frogs.",
+      "after": "Only frog facts on the frog page!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start with a sentence that names your topic. Every fact should be about that topic!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "bn"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Owls"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence starts a page about owls?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Start with...",
+      "must": true,
+      "options": [
+       {
+        "id": "topic",
+        "t": "Owls are night birds.",
+        "hear": "Owls are night birds."
+       },
+       {
+        "id": "then",
+        "t": "Then it flew.",
+        "hear": "Then it flew."
+       }
+      ],
+      "right": "topic",
+      "hint": "Which one names the topic?",
+      "not_yet": "Not quite yet. Start with a sentence that names the topic.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "Owls are night birds."
+       }
+      ],
+      "after": [
+       {
+        "t": "Every fact is about owls!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Name your topic, then stick to it."
+    }
+   ]
+  }
+ ]
+}

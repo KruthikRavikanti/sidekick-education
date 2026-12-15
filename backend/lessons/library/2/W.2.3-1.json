@@ -1,0 +1,361 @@
+{
+ "id": "w-2-3-1",
+ "tag": "WRITING · STORY DETAILS",
+ "title": "Help me see it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.2.3-1",
+  "name": "Recount a well-elaborated event or short sequence",
+  "slip": "Writes \"and then\" events with no details"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A surprise",
+  "problem": "Write about a time you were surprised. Tell what happened with details.",
+  "kid_answer": "",
+  "answer": "add what you saw and heard",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Add what you saw and heard. Details make a story come alive.",
+ "end": "Now we can picture it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the start of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I saw a dog.",
+          "And then I went home."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's make this story better. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which sentence tells more?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tells more",
+      "options": [
+       {
+        "id": "dog",
+        "t": "I saw a dog",
+        "hear": "I saw a dog"
+       },
+       {
+        "id": "puppy",
+        "t": "a tiny wet puppy",
+        "hear": "a tiny wet puppy"
+       }
+      ],
+      "right": "puppy",
+      "hint": "Which one can you picture?",
+      "reply": {
+       "dog": [
+        "Lots of kids write and then, and then, with no details.",
+        "I saw a dog is hard to picture. What did it look like?"
+       ],
+       "puppy": "Yes! Let's add details."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "r",
+       "piece": "revise",
+       "at": "full",
+       "before": "I saw a dog.",
+       "after": "I saw a tiny, wet puppy under the slide."
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "What did you see? A tiny, wet puppy. Where? Under the slide.",
+       "do": [
+        {
+         "op": "show",
+         "id": "r",
+         "what": "marks",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What did you hear? It whimpered softly.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "It whimpered softly."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Now the reader can see it and hear it."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The dog ran to me."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which detail adds a sound?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A sound",
+      "must": true,
+      "options": [
+       {
+        "id": "bark",
+        "t": "it barked loudly",
+        "hear": "it barked loudly"
+       },
+       {
+        "id": "dog",
+        "t": "it was a dog",
+        "hear": "it was a dog"
+       }
+      ],
+      "right": "bark",
+      "hint": "What could you hear?",
+      "not_yet": "Not quite yet. Pick the one you could hear.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "It barked loudly!"
+       }
+      ],
+      "after": "It barked loudly! Now we hear it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Add what you saw and heard. Details make a story come alive!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I saw a dog."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one tells more?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tells more",
+      "must": true,
+      "options": [
+       {
+        "id": "dog",
+        "t": "I saw a dog",
+        "hear": "I saw a dog"
+       },
+       {
+        "id": "puppy",
+        "t": "a tiny wet puppy",
+        "hear": "a tiny wet puppy"
+       }
+      ],
+      "right": "puppy",
+      "hint": "Which can you picture?",
+      "not_yet": "Not quite yet. Pick the one you can picture.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "I saw a tiny, wet puppy."
+       }
+      ],
+      "after": [
+       {
+        "t": "Now we can picture it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Add what you saw and heard."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,361 @@
+{
+ "id": "w-2-7-1",
+ "tag": "WRITING · RESEARCH",
+ "title": "In your own words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.2.7-1",
+  "name": "Take part in shared research (read books on one topic to write a report)",
+  "slip": "Copies sentences straight from the book"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Volcanoes",
+  "problem": "After reading about volcanoes, write facts in your own words.",
+  "kid_answer": "",
+  "answer": "facts written in your own words",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read it. Cover it. Say it your own way. Then write it.",
+ "end": "Your own words!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence from a book.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Volcanoes are openings in the Earth where hot melted rock comes out.",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "Let's take a note from this book. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which note is in your own words?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "My own words",
+      "options": [
+       {
+        "id": "copy",
+        "t": "copy it all",
+        "hear": "copy it all"
+       },
+       {
+        "id": "own",
+        "t": "hot rock comes out",
+        "hear": "hot rock comes out"
+       }
+      ],
+      "right": "own",
+      "hint": "Which one isn't copied?",
+      "reply": {
+       "copy": [
+        "Lots of kids copy sentences right from the book.",
+        "That's the author's words. Say it your own way."
+       ],
+       "own": "Yes! Let's check it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "pp",
+       "piece": "paraphrase",
+       "at": "full",
+       "source": "Volcanoes are openings in the Earth where hot melted rock comes out.",
+       "mine": "Volcanoes are openings in the Earth where hot rock comes out."
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "This note copies almost every word.",
+       "do": [
+        {
+         "op": "compare",
+         "id": "pp",
+         "when": 0.3
+        },
+        {
+         "op": "count",
+         "id": "pp",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Read it, cover it, then say it your way. Lava pours out of holes in the ground.",
+       "do": [
+        {
+         "op": "set",
+         "id": "pp",
+         "mine": "Lava pours out of holes in the ground.",
+         "when": 0.5
+        }
+       ]
+      },
+      "Write down which book it came from too."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pp"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Some volcanoes are found under the sea.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which note is in your own words?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "My own words",
+      "must": true,
+      "options": [
+       {
+        "id": "own",
+        "t": "there are sea ones",
+        "hear": "there are sea ones"
+       },
+       {
+        "id": "copy",
+        "t": "copy it",
+        "hear": "copy it"
+       }
+      ],
+      "right": "own",
+      "hint": "Which one isn't copied?",
+      "not_yet": "Not quite yet. That one copies the book. Say it your own way.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "under the sea",
+        "style": "hl"
+       }
+      ],
+      "after": "There are volcanoes in the sea! Your own words."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read it. Cover it. Say it your own way. Then write it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "pp3",
+       "piece": "paraphrase",
+       "at": "full",
+       "source": "Volcanoes are openings in the Earth where hot melted rock comes out.",
+       "mine": "Volcanoes are openings in the Earth where hot rock comes out."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which note is in your own words?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "My own words",
+      "must": true,
+      "options": [
+       {
+        "id": "copy",
+        "t": "copy it all",
+        "hear": "copy it all"
+       },
+       {
+        "id": "own",
+        "t": "hot rock comes out",
+        "hear": "hot rock comes out"
+       }
+      ],
+      "right": "own",
+      "hint": "Say it your way.",
+      "not_yet": "Not quite yet. Don't copy. Say it your own way.",
+      "then": [
+       {
+        "op": "set",
+        "id": "pp3",
+        "mine": "Lava pours out of holes in the ground."
+       },
+       {
+        "op": "compare",
+        "id": "pp3"
+       },
+       {
+        "op": "count",
+        "id": "pp3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Your own words!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read it, cover it, say it your way."
+    }
+   ]
+  }
+ ]
+}

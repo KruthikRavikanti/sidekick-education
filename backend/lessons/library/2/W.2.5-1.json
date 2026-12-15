@@ -1,0 +1,367 @@
+{
+ "id": "w-2-5-1",
+ "tag": "WRITING · REVISE",
+ "title": "Make it better, not just neater",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.2.5-1",
+  "name": "Strengthen writing by revising and editing with feedback",
+  "slip": "Only recopies the writing neatly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Revising",
+  "problem": "Is copying it neatly the same as revising?",
+  "kid_answer": "",
+  "answer": "No, revising changes the words.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Revising means making real changes: add a detail, then fix mistakes.",
+ "end": "No! Revising changes the words.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a first draft.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "we went to the park.",
+          "It was fun."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How can we make this better? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is copying it neatly the same as revising?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same thing?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does copying change the words?",
+      "reply": {
+       "yes": [
+        "Lots of kids just copy their work neatly.",
+        "Neat is nice, but the words stay the same. Revising changes the words."
+       ],
+       "no": "Yes! Let's revise it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "r",
+       "piece": "revise",
+       "at": "full",
+       "before": "We went to the park. It was fun.",
+       "after": "We went to the big park. We raced down the twisty slide!"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Revise: add details. Which park? What was fun?",
+       "do": [
+        {
+         "op": "show",
+         "id": "r",
+         "what": "marks",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Then edit: fix mistakes. We needs a capital.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "proofread",
+         "at": "full",
+         "text": "we went to the big park.",
+         "big": true
+        },
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 0,
+         "kind": "capital",
+         "when": 0.5
+        }
+       ]
+      },
+      "Revise to make it better. Edit to make it right."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I have a cat."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is revising?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Revising is...",
+      "must": true,
+      "options": [
+       {
+        "id": "detail",
+        "t": "add a detail",
+        "hear": "add a detail"
+       },
+       {
+        "id": "copy",
+        "t": "copy it neatly",
+        "hear": "copy it neatly"
+       }
+      ],
+      "right": "detail",
+      "hint": "Which one changes the words?",
+      "not_yet": "Not quite yet. Copying keeps the same words.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "I have a fluffy gray cat."
+       }
+      ],
+      "after": "Add a detail! I have a fluffy gray cat."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Revising means making real changes: add a detail, then fix mistakes!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "we went to the park.",
+        "It was fun."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is copying it neatly the same as revising?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same thing?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does copying change the words?",
+      "not_yet": "Not quite yet. Copying keeps the same words.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "Revise: change the words."
+       }
+      ],
+      "after": [
+       {
+        "t": "No! Revising changes the words.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Revising changes the words to make them better."
+    }
+   ]
+  }
+ ]
+}

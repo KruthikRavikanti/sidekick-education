@@ -1,0 +1,350 @@
+{
+ "id": "w-2-3-3",
+ "tag": "WRITING · TIME WORDS",
+ "title": "First, next, finally",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.2.3-3",
+  "name": "Use time words and provide closure",
+  "slip": "Has no ending"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Our trip",
+  "problem": "Which word shows the end: first or finally?",
+  "kid_answer": "",
+  "answer": "finally",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Time words keep events in order. Finally tells the reader it's the end.",
+ "end": "Finally!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the last sentence of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "[a], we went home."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which time word fits the end? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word shows the end?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The end",
+      "options": [
+       {
+        "id": "first",
+        "t": "first",
+        "hear": "first"
+       },
+       {
+        "id": "finally",
+        "t": "finally",
+        "hear": "finally"
+       }
+      ],
+      "right": "finally",
+      "hint": "Which word comes last?",
+      "reply": {
+       "first": [
+        "Lots of kids aren't sure which time word goes where.",
+        "First starts a story. Finally ends it."
+       ],
+       "finally": "Yes! Let's put the time words in order."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w1",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "First, we packed a picnic."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "First starts the story. First, we packed a picnic.",
+      {
+       "t": "Next tells what came after. Next, we ate by the lake.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "Next, we ate by the lake.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Finally ends it. Finally, we went home happy.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "Finally, we went home happy.",
+         "when": 0.4
+        }
+       ]
+      },
+      "An ending tells how it all turned out."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "tl",
+       "piece": "tiles",
+       "at": "full",
+       "kind": "word",
+       "tiles": [
+        "?",
+        "?",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Put the time words in order."
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Put them in order",
+      "items": [
+       "Finally",
+       "First",
+       "Next"
+      ],
+      "right": [
+       1,
+       2,
+       0
+      ],
+      "into": {
+       "id": "tl"
+      },
+      "hint": "Which one starts a story?",
+      "not_yet": "Not quite yet. First starts. Finally ends.",
+      "after": "First, next, finally!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Time words keep events in order. Finally tells the reader it's the end!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tl"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "[a], we went home."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which word shows the end?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The end",
+      "must": true,
+      "options": [
+       {
+        "id": "first",
+        "t": "first",
+        "hear": "first"
+       },
+       {
+        "id": "finally",
+        "t": "finally",
+        "hear": "finally"
+       }
+      ],
+      "right": "finally",
+      "hint": "Which word ends a story?",
+      "not_yet": "Not quite yet. Finally tells it's the end.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "Finally"
+       }
+      ],
+      "after": [
+       {
+        "t": "Finally!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use time words, and finish with an ending."
+    }
+   ]
+  }
+ ]
+}

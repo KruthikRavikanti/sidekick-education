@@ -1,0 +1,332 @@
+{
+ "id": "w-2-2-2",
+ "tag": "WRITING · CLOSING SENTENCE",
+ "title": "End with a wrap-up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.2.2-2",
+  "name": "Provide a concluding statement",
+  "slip": "Just stops without a closing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Owls",
+  "problem": "Which closes a piece about owls: \"Owls are amazing night hunters\" or \"Owls eat mice\"?",
+  "kid_answer": "",
+  "answer": "Owls are amazing night hunters.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A closing sentence sums up the whole topic. It isn't one more fact.",
+ "end": "Owls are amazing night hunters!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an owl fact page.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Owls are night birds.",
+          "They hunt in the dark.",
+          "They have soft feathers."
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "How should this owl page end? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which sentence closes the piece?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Closing",
+      "options": [
+       {
+        "id": "amazing",
+        "t": "owls are amazing",
+        "hear": "owls are amazing"
+       },
+       {
+        "id": "mice",
+        "t": "owls eat mice",
+        "hear": "owls eat mice"
+       }
+      ],
+      "right": "amazing",
+      "hint": "Which one sums up the whole topic?",
+      "reply": {
+       "mice": [
+        "Lots of kids add one more fact and stop.",
+        "Owls eat mice is a fact. A closing sentence sums up the whole topic."
+       ],
+       "amazing": "Yes! Let's add it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Read it. Owls are night birds. They hunt in the dark. They have soft feathers.",
+      "Owls eat mice is just one more fact.",
+      {
+       "t": "A closing sums it all up. Owls are amazing night hunters!",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "Owls are amazing night hunters!",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Frogs live near ponds.",
+        "They hop on strong legs.",
+        "They catch bugs with their tongues."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence closes the frog piece?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Closing",
+      "must": true,
+      "options": [
+       {
+        "id": "cool",
+        "t": "frogs are cool",
+        "hear": "frogs are cool"
+       },
+       {
+        "id": "hop",
+        "t": "frogs hop",
+        "hear": "frogs hop"
+       }
+      ],
+      "right": "cool",
+      "hint": "Which one sums up the topic?",
+      "not_yet": "Not quite yet. Frogs hop is one more fact. Which one sums it up?",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "Frogs are cool pond animals!"
+       }
+      ],
+      "after": "Frogs are cool pond animals!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A closing sentence sums up the whole topic. It isn't one more fact!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Owls are night birds.",
+        "They hunt in the dark.",
+        "They have soft feathers."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence closes the owl piece?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Closing",
+      "must": true,
+      "options": [
+       {
+        "id": "mice",
+        "t": "owls eat mice",
+        "hear": "owls eat mice"
+       },
+       {
+        "id": "amazing",
+        "t": "owls are amazing",
+        "hear": "owls are amazing"
+       }
+      ],
+      "right": "amazing",
+      "hint": "Sum up the topic.",
+      "not_yet": "Not quite yet. Pick the one that sums it all up.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "Owls are amazing night hunters!"
+       }
+      ],
+      "after": [
+       {
+        "t": "Owls are amazing night hunters!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "End with a sentence that sums it up."
+    }
+   ]
+  }
+ ]
+}

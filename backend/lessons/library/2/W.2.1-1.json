@@ -1,0 +1,359 @@
+{
+ "id": "w-2-1-1",
+ "tag": "WRITING · OPINIONS",
+ "title": "Say what you think",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.2.1-1",
+  "name": "Introduce the topic and state an opinion",
+  "slip": "Never says which side they are on"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Recess",
+  "problem": "Should kids have recess every day? Start by saying what you think.",
+  "kid_answer": "",
+  "answer": "Kids should have recess every day.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Start an opinion piece by saying what you think. Use words like I think or should.",
+ "end": "Kids should have recess!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the question.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Should kids have",
+          "recess every day?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's start an opinion piece. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one tells an opinion?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An opinion",
+      "options": [
+       {
+        "id": "need",
+        "t": "kids need recess",
+        "hear": "kids need recess"
+       },
+       {
+        "id": "ten",
+        "t": "it's at ten",
+        "hear": "it's at ten"
+       }
+      ],
+      "right": "need",
+      "hint": "Which one says what someone thinks?",
+      "reply": {
+       "ten": [
+        "Lots of kids start with a fact.",
+        "It's at ten is a fact. An opinion says what you think."
+       ],
+       "need": "Yes! Let's write it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "o",
+       "piece": "oreo",
+       "at": "full",
+       "big": true,
+       "opinion": "?",
+       "reason": "",
+       "example": "",
+       "again": ""
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Start by saying what you think, right away.",
+       "do": [
+        {
+         "op": "color",
+         "id": "o",
+         "slot": "opinion",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Kids should have recess every day.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "opinion",
+         "value": "Kids should have recess every day.",
+         "when": 0.3
+        }
+       ]
+      },
+      "Now the reader knows which side you're on. Words like should and I think help."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "What's the",
+        "best season?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence tells your opinion?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An opinion",
+      "must": true,
+      "options": [
+       {
+        "id": "best",
+        "t": "summer is best",
+        "hear": "summer is best"
+       },
+       {
+        "id": "june",
+        "t": "it's in June",
+        "hear": "it's in June"
+       }
+      ],
+      "right": "best",
+      "hint": "Which one says what you think?",
+      "not_yet": "Not quite yet. It's in June is a fact. Which one says what you think?",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "Summer is the best season!"
+       }
+      ],
+      "after": "Summer is the best! That's an opinion."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start an opinion piece by saying what you think. Use words like I think or should!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Should kids have",
+        "recess every day?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence starts an opinion piece about recess?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Start with...",
+      "must": true,
+      "options": [
+       {
+        "id": "ten",
+        "t": "recess is at ten",
+        "hear": "recess is at ten"
+       },
+       {
+        "id": "should",
+        "t": "kids should have it",
+        "hear": "kids should have it"
+       }
+      ],
+      "right": "should",
+      "hint": "Say which side you're on.",
+      "not_yet": "Not quite yet. Start by saying what you think.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "Kids should have recess every day."
+       }
+      ],
+      "after": [
+       {
+        "t": "Kids should have recess!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Say what you think, right at the start."
+    }
+   ]
+  }
+ ]
+}

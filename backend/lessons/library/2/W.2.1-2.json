@@ -1,0 +1,324 @@
+{
+ "id": "w-2-1-2",
+ "tag": "WRITING · REASONS",
+ "title": "Because and also",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.2.1-2",
+  "name": "Give reasons and use linking words (because, and, also)",
+  "slip": "Gives one reason or none"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Summer",
+  "problem": "Join: I like summer. It is warm.",
+  "kid_answer": "",
+  "answer": "I like summer because it is warm.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Because gives a reason. Also adds one more.",
+ "end": "I like summer because it is warm!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two short sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I like summer.",
+          "It is warm."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's join these with a linking word. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word joins them best?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Join with...",
+      "options": [
+       {
+        "id": "but",
+        "t": "but",
+        "hear": "but"
+       },
+       {
+        "id": "because",
+        "t": "because",
+        "hear": "because"
+       }
+      ],
+      "right": "because",
+      "hint": "It is warm is the reason.",
+      "reply": {
+       "but": [
+        "Lots of kids grab any joining word.",
+        "But shows a surprise. It is warm is the reason, so use because."
+       ],
+       "because": "Yes! Let's build reasons."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w1",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I like summer because it is warm."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Because tells the reason. I like summer because it is warm.",
+      {
+       "t": "Also adds a second reason. Also, there is no school!",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "Also, there is no school!",
+         "when": 0.4
+        }
+       ]
+      },
+      "Two reasons make an opinion stronger."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Kids need recess because they need to move.",
+        "[a], recess helps us make friends."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Add a second reason. Which word fits?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "___, recess helps",
+      "tiles": [
+       "Also",
+       "But"
+      ],
+      "right": "Also",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "You're adding one more reason.",
+      "not_yet": "Not quite yet. Also adds another reason.",
+      "after": "Also! Two reasons now."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Because gives a reason. Also adds one more!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I like summer [a]",
+        "it is warm."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "I like summer blank it is warm."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "I like summer ___ it is warm.",
+      "tiles": [
+       "but",
+       "because",
+       "so"
+      ],
+      "right": "because",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "It is warm is the reason.",
+      "not_yet": "Not quite yet. Which word gives a reason?",
+      "after": [
+       {
+        "t": "I like summer because it is warm!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Because gives a reason. Also adds one more."
+    }
+   ]
+  }
+ ]
+}

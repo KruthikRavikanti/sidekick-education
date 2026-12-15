@@ -1,0 +1,327 @@
+{
+ "id": "w-2-3-2",
+ "tag": "WRITING · FEELINGS",
+ "title": "How did you feel?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.2.3-2",
+  "name": "Include actions, thoughts, and feelings",
+  "slip": "Leaves out thoughts and feelings"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The box",
+  "problem": "Add a feeling: \"I opened the box. ___\"",
+  "kid_answer": "",
+  "answer": "I gasped. I felt so happy!",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Tell what you did, then what you thought and felt.",
+ "end": "I gasped with joy!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I opened the box."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What could come next? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which sentence adds a feeling?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A feeling",
+      "options": [
+       {
+        "id": "gasp",
+        "t": "I gasped with joy",
+        "hear": "I gasped with joy"
+       },
+       {
+        "id": "brown",
+        "t": "it was brown",
+        "hear": "it was brown"
+       }
+      ],
+      "right": "gasp",
+      "hint": "Which one shows how you felt?",
+      "reply": {
+       "brown": [
+        "Lots of kids tell only what happened.",
+        "It was brown tells about the box. How did you feel?"
+       ],
+       "gasp": "Yes! Let's add feelings and thoughts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "I opened the box. That's what I did.",
+      {
+       "t": "I gasped with joy! That's how I felt.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "I gasped with joy!",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "I thought: is it really for me? That's what I thought.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "Is it really for me?",
+         "when": 0.4
+        }
+       ]
+      },
+      "Feelings and thoughts help the reader feel it too."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I lost my tooth.",
+        "I felt [a]."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Pick a feeling word."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "I felt ___",
+      "tiles": [
+       "proud",
+       "table",
+       "green"
+      ],
+      "right": "proud",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Which one is a feeling?",
+      "not_yet": "Not quite yet. Pick a word that tells a feeling.",
+      "after": "I felt proud!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Tell what you did, then what you thought and felt!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I opened the box."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "I opened the box. Which sentence adds a feeling?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A feeling",
+      "must": true,
+      "options": [
+       {
+        "id": "brown",
+        "t": "it was brown",
+        "hear": "it was brown"
+       },
+       {
+        "id": "gasp",
+        "t": "I gasped with joy",
+        "hear": "I gasped with joy"
+       }
+      ],
+      "right": "gasp",
+      "hint": "How did you feel?",
+      "not_yet": "Not quite yet. Pick the one that shows a feeling.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "I gasped with joy!"
+       }
+      ],
+      "after": [
+       {
+        "t": "I gasped with joy!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tell what you felt and thought."
+    }
+   ]
+  }
+ ]
+}

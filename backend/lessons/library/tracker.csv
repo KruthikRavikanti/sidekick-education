@@ -374,18 +374,18 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 373,RL.2.6-1,2,Reading/ELA,Reading: Literature,Different points of view,Notice characters' different points of view and use voices when reading dialogue,done,2/RL.2.6-1.json,pass,pass,2026-12-15 03:56,"checked: checker, robot 7, contact sheet with Watch frames"
 374,RL.2.7-1,2,Reading/ELA,Reading: Literature,Use pictures and words to understand,"Use information from pictures and words to understand characters, setting, or plot",done,2/RL.2.7-1.json,pass,pass,2026-12-15 03:58,"checked: checker, robot 7, contact sheet with Watch frames"
 375,RL.2.9-1,2,Reading/ELA,Reading: Literature,Compare two versions of a story,Compare two or more versions of the same story (Cinderella from different cultures),done,2/RL.2.9-1.json,pass,pass,2026-12-15 03:57,"checked: checker, robot 7, contact sheet with Watch frames"
-376,W.2.1-1,2,Reading/ELA,Writing,Opinion pieces,Introduce the topic and state an opinion,todo,2/W.2.1-1.json,,,,
-377,W.2.1-2,2,Reading/ELA,Writing,Opinion pieces,"Give reasons and use linking words (because, and, also)",todo,2/W.2.1-2.json,,,,
-378,W.2.1-3,2,Reading/ELA,Writing,Opinion pieces,Provide a concluding statement,todo,2/W.2.1-3.json,,,,
-379,W.2.2-1,2,Reading/ELA,Writing,Informative pieces,Introduce a topic and use facts and definitions to develop points,todo,2/W.2.2-1.json,,,,
-380,W.2.2-2,2,Reading/ELA,Writing,Informative pieces,Provide a concluding statement,todo,2/W.2.2-2.json,,,,
-381,W.2.3-1,2,Reading/ELA,Writing,Narratives,Recount a well-elaborated event or short sequence,todo,2/W.2.3-1.json,,,,
-382,W.2.3-2,2,Reading/ELA,Writing,Narratives,"Include actions, thoughts, and feelings",todo,2/W.2.3-2.json,,,,
-383,W.2.3-3,2,Reading/ELA,Writing,Narratives,Use time words and provide closure,todo,2/W.2.3-3.json,,,,
-384,W.2.5-1,2,Reading/ELA,Writing,Revise and edit with help,Strengthen writing by revising and editing with feedback,todo,2/W.2.5-1.json,,,,
-385,W.2.6-1,2,Reading/ELA,Writing,Digital tools with help,Use digital tools to produce and publish writing with peers,todo,2/W.2.6-1.json,,,,
-386,W.2.7-1,2,Reading/ELA,Writing,Shared research,Take part in shared research (read books on one topic to write a report),todo,2/W.2.7-1.json,,,,
-387,W.2.8-1,2,Reading/ELA,Writing,Gather information to answer a question,Recall or gather information from sources to answer a question,todo,2/W.2.8-1.json,,,,
+376,W.2.1-1,2,Reading/ELA,Writing,Opinion pieces,Introduce the topic and state an opinion,done,2/W.2.1-1.json,pass,pass,2026-12-15 04:00,"opinion, oreo fill"
+377,W.2.1-2,2,Reading/ELA,Writing,Opinion pieces,"Give reasons and use linking words (because, and, also)",done,2/W.2.1-2.json,pass,pass,2026-12-15 04:01,because and also
+378,W.2.1-3,2,Reading/ELA,Writing,Opinion pieces,Provide a concluding statement,done,2/W.2.1-3.json,pass,pass,2026-12-15 04:01,"conclusion, oreo"
+379,W.2.2-1,2,Reading/ELA,Writing,Informative pieces,Introduce a topic and use facts and definitions to develop points,done,2/W.2.2-1.json,pass,pass,2026-12-15 04:05,"topic web, frog sort"
+380,W.2.2-2,2,Reading/ELA,Writing,Informative pieces,Provide a concluding statement,done,2/W.2.2-2.json,pass,pass,2026-12-15 04:02,closing sentence
+381,W.2.3-1,2,Reading/ELA,Writing,Narratives,Recount a well-elaborated event or short sequence,done,2/W.2.3-1.json,pass,pass,2026-12-15 04:06,"revise details, sound"
+382,W.2.3-2,2,Reading/ELA,Writing,Narratives,"Include actions, thoughts, and feelings",done,2/W.2.3-2.json,pass,pass,2026-12-15 04:02,feelings word turn
+383,W.2.3-3,2,Reading/ELA,Writing,Narratives,Use time words and provide closure,done,2/W.2.3-3.json,pass,pass,2026-12-15 04:06,first next finally order
+384,W.2.5-1,2,Reading/ELA,Writing,Revise and edit with help,Strengthen writing by revising and editing with feedback,done,2/W.2.5-1.json,pass,pass,2026-12-15 04:06,"revise vs recopy, proofread"
+385,W.2.6-1,2,Reading/ELA,Writing,Digital tools with help,Use digital tools to produce and publish writing with peers,done,2/W.2.6-1.json,pass,pass,2026-12-15 04:07,keyboard delete key
+386,W.2.7-1,2,Reading/ELA,Writing,Shared research,Take part in shared research (read books on one topic to write a report),done,2/W.2.7-1.json,pass,pass,2026-12-15 04:07,paraphrase compare
+387,W.2.8-1,2,Reading/ELA,Writing,Gather information to answer a question,Recall or gather information from sources to answer a question,done,2/W.2.8-1.json,pass,pass,2026-12-15 04:07,"contents, on-topic answer"
 388,3.G.A.1-1,3,Math,Geometry,Quadrilateral categories,"Know rhombuses, rectangles, and squares are quadrilaterals",todo,3/3.G.A.1-1.json,,,,
 389,3.G.A.1-2,3,Math,Geometry,Quadrilateral categories,Draw quadrilaterals that are not in those categories,todo,3/3.G.A.1-2.json,,,,
 390,3.G.A.2-1,3,Math,Geometry,Split shapes into equal areas,Partition a shape into parts with equal area,todo,3/3.G.A.2-1.json,,,,

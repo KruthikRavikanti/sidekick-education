@@ -1,0 +1,335 @@
+{
+ "id": "w-2-6-1",
+ "tag": "WRITING · TYPING",
+ "title": "Oops? Delete it!",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.2.6-1",
+  "name": "Use digital tools to produce and publish writing with peers",
+  "slip": "Avoids typing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Typing",
+  "problem": "Type three sentences and fix one mistake using the delete key.",
+  "kid_answer": "",
+  "answer": "use the delete key",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Typed a letter by mistake? Tap delete to erase it, then type the right one.",
+ "end": "Delete, then fix it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what someone typed.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I like dogz."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Oops! There's a mistake. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which key erases the last letter?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which key?",
+      "options": [
+       {
+        "id": "space",
+        "t": "space bar",
+        "hear": "space bar"
+       },
+       {
+        "id": "delete",
+        "t": "delete",
+        "hear": "delete"
+       }
+      ],
+      "right": "delete",
+      "hint": "It's at the top right.",
+      "reply": {
+       "space": [
+        "Lots of kids aren't sure how to fix typing.",
+        "The space bar adds a space. Delete erases the last letter."
+       ],
+       "delete": "Yes! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "k",
+       "piece": "keyboard",
+       "at": "full"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "The z is a mistake. Tap delete. It erases the last letter.",
+       "do": [
+        {
+         "op": "press",
+         "id": "k",
+         "keys": "delete",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now tap s. Dogs!",
+       "do": [
+        {
+         "op": "press",
+         "id": "k",
+         "keys": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Then a period to end it.",
+       "do": [
+        {
+         "op": "press",
+         "id": "k",
+         "keys": ".",
+         "when": 0.4
+        }
+       ]
+      },
+      "When it's done, you can save it or share it with a grown-up."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "clear",
+       "id": "k"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the delete key."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap delete",
+      "on": "k",
+      "value": "delete",
+      "hint": "Top right corner.",
+      "not_yet": "Not quite yet. Delete is at the top right.",
+      "then": [
+       {
+        "op": "press",
+        "id": "k",
+        "keys": "delete"
+       }
+      ],
+      "after": "Delete! It erases the last letter."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Typed a letter by mistake? Tap delete to erase it, then type the right one!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "k"
+      },
+      {
+       "op": "put",
+       "id": "k2",
+       "piece": "keyboard",
+       "at": "full"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which key fixes a typing mistake?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which key?",
+      "must": true,
+      "options": [
+       {
+        "id": "space",
+        "t": "space bar",
+        "hear": "space bar"
+       },
+       {
+        "id": "delete",
+        "t": "delete",
+        "hear": "delete"
+       }
+      ],
+      "right": "delete",
+      "hint": "It erases.",
+      "not_yet": "Not quite yet. Delete erases the last letter.",
+      "then": [
+       {
+        "op": "press",
+        "id": "k2",
+        "keys": "delete"
+       }
+      ],
+      "after": [
+       {
+        "t": "Delete, then fix it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use delete to fix it."
+    }
+   ]
+  }
+ ]
+}

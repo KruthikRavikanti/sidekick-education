@@ -1,0 +1,379 @@
+{
+ "id": "w-2-1-3",
+ "tag": "WRITING · WRAP IT UP",
+ "title": "Say it again at the end",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.2.1-3",
+  "name": "Provide a concluding statement",
+  "slip": "Ends with no conclusion"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Recess",
+  "problem": "Which is a conclusion: \"That is why recess matters\" or \"Recess is at ten\"?",
+  "kid_answer": "",
+  "answer": "That is why recess matters.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "End by saying your opinion again, in new words. That is why...",
+ "end": "That is why recess matters!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an opinion plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "o",
+         "piece": "oreo",
+         "at": "full",
+         "big": true,
+         "opinion": "Kids should have recess every day.",
+         "reason": "They need to move.",
+         "example": "We run and play tag.",
+         "again": "?"
+        }
+       ]
+      },
+      "How should this piece end? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which sentence makes a good ending?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The ending",
+      "options": [
+       {
+        "id": "why",
+        "t": "so recess matters",
+        "hear": "so recess matters"
+       },
+       {
+        "id": "ten",
+        "t": "it's at ten",
+        "hear": "it's at ten"
+       }
+      ],
+      "right": "why",
+      "hint": "An ending says your opinion again.",
+      "reply": {
+       "ten": [
+        "Lots of kids just stop, or add one more fact.",
+        "It's at ten is a fact. A conclusion says the opinion again."
+       ],
+       "why": "Yes! Let's finish it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The opinion: kids should have recess.",
+       "do": [
+        {
+         "op": "color",
+         "id": "o",
+         "slot": "opinion",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "A reason and an example back it up.",
+       "do": [
+        {
+         "op": "color",
+         "id": "o",
+         "slot": "opinion",
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "o",
+         "slot": "reason",
+         "when": 0.4
+        },
+        {
+         "op": "color",
+         "id": "o",
+         "slot": "example",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "The ending says the opinion again: that is why recess matters!",
+       "do": [
+        {
+         "op": "color",
+         "id": "o",
+         "slot": "reason",
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "o",
+         "slot": "example",
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "again",
+         "value": "That is why recess matters!",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "o2",
+       "piece": "oreo",
+       "at": "full",
+       "big": true,
+       "opinion": "Summer is the best season.",
+       "reason": "It is warm.",
+       "example": "We swim every day.",
+       "again": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence ends this piece?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The ending",
+      "must": true,
+      "options": [
+       {
+        "id": "best",
+        "t": "summer is the best",
+        "hear": "summer is the best"
+       },
+       {
+        "id": "hot",
+        "t": "it is hot",
+        "hear": "it is hot"
+       }
+      ],
+      "right": "best",
+      "hint": "Say the opinion again.",
+      "not_yet": "Not quite yet. The ending says the opinion again.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "o2",
+        "slot": "again",
+        "value": "That is why summer is the best!"
+       }
+      ],
+      "after": "That is why summer is the best!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "End by saying your opinion again, in new words. That is why..!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o2"
+      },
+      {
+       "op": "put",
+       "id": "o3",
+       "piece": "oreo",
+       "at": "full",
+       "big": true,
+       "opinion": "Kids should have recess every day.",
+       "reason": "They need to move.",
+       "example": "We run and play tag.",
+       "again": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence ends the recess piece?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The ending",
+      "must": true,
+      "options": [
+       {
+        "id": "ten",
+        "t": "it's at ten",
+        "hear": "it's at ten"
+       },
+       {
+        "id": "why",
+        "t": "so recess matters",
+        "hear": "so recess matters"
+       }
+      ],
+      "right": "why",
+      "hint": "Say the opinion again.",
+      "not_yet": "Not quite yet. End by saying the opinion again.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "o3",
+        "slot": "again",
+        "value": "That is why recess matters!"
+       }
+      ],
+      "after": [
+       {
+        "t": "That is why recess matters!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "End by saying your opinion again."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,386 @@
+{
+ "id": "w-2-8-1",
+ "tag": "WRITING · ANSWER A QUESTION",
+ "title": "Look it up, then answer",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.2.8-1",
+  "name": "Recall or gather information from sources to answer a question",
+  "slip": "Answers off topic"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Why volcanoes erupt",
+  "problem": "Question: Why do volcanoes erupt? Where will you look, and what did you find?",
+  "kid_answer": "",
+  "answer": "a volcano book",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find a source about your question. Then answer just that question.",
+ "end": "Hot rock builds up and bursts out!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a question.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Why do",
+          "volcanoes erupt?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Where can we find the answer? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where would you look?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Look in...",
+      "options": [
+       {
+        "id": "book",
+        "t": "a volcano book",
+        "hear": "a volcano book"
+       },
+       {
+        "id": "cook",
+        "t": "a cookbook",
+        "hear": "a cookbook"
+       }
+      ],
+      "right": "book",
+      "hint": "Which one is about volcanoes?",
+      "reply": {
+       "cook": [
+        "Lots of kids grab any book.",
+        "A cookbook won't tell about volcanoes. Pick a source about your question."
+       ],
+       "book": "Yes! Let's find the answer."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "i",
+       "piece": "contents",
+       "at": "full",
+       "kind": "contents",
+       "title": "All About Volcanoes",
+       "rows": [
+        [
+         "What is a volcano?",
+         "2"
+        ],
+        [
+         "Why volcanoes erupt",
+         "6"
+        ],
+        [
+         "Famous volcanoes",
+         "10"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Check the contents. Why volcanoes erupt, page 6.",
+       "do": [
+        {
+         "op": "color",
+         "id": "i",
+         "row": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Page 6 says: hot melted rock builds up underground. When the push gets too big, it bursts out!",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "i"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Hot melted rock builds up underground. When the push gets too big, it bursts out!",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "Answer just the question: volcanoes erupt because hot rock builds up and bursts out."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Hot melted rock builds up underground. When the push gets too big, it bursts out!",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which answer is on topic?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "On topic",
+      "must": true,
+      "options": [
+       {
+        "id": "burst",
+        "t": "rock bursts out",
+        "hear": "rock bursts out"
+       },
+       {
+        "id": "big",
+        "t": "volcanoes are big",
+        "hear": "volcanoes are big"
+       }
+      ],
+      "right": "burst",
+      "hint": "Does it answer why?",
+      "not_yet": "Not quite yet. Volcanoes are big doesn't say why they erupt.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "it bursts out",
+        "style": "hl"
+       }
+      ],
+      "after": "Rock bursts out! That answers why."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find a source about your question. Then answer just that question!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "i3",
+       "piece": "contents",
+       "at": "full",
+       "kind": "contents",
+       "title": "All About Volcanoes",
+       "rows": [
+        [
+         "What is a volcano?",
+         "2"
+        ],
+        [
+         "Why volcanoes erupt",
+         "6"
+        ],
+        [
+         "Famous volcanoes",
+         "10"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where would you look to find out why volcanoes erupt?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Look in...",
+      "must": true,
+      "options": [
+       {
+        "id": "cook",
+        "t": "a cookbook",
+        "hear": "a cookbook"
+       },
+       {
+        "id": "book",
+        "t": "a volcano book",
+        "hear": "a volcano book"
+       }
+      ],
+      "right": "book",
+      "hint": "Which one is about volcanoes?",
+      "not_yet": "Not quite yet. Pick a source about your question.",
+      "then": [
+       {
+        "op": "color",
+        "id": "i3",
+        "row": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Hot rock builds up and bursts out!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find a source, then answer just the question."
+    }
+   ]
+  }
+ ]
+}

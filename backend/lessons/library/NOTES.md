@@ -144,3 +144,12 @@
 - "cake" isn't an icon (gift, cupcake are). rain and snow wash out on the cream storypage; use umbrella to hint rain.
 - The charactermap trait line reads "Ana is ___", so the trait must fit that sentence (determined, not "keeps trying").
 - New poem size huge (38px) for one or two short lines. Lines over about 25 letters stay at big.
+
+## Grade 2 writing (W.2), Dec 15
+- Opinion lessons use the oreo piece: fill the opinion slot, then reason and example, then the again slot for the conclusion. Its own your-turn uses a second oreo with a new topic.
+- Writing "time words" order turns need a tiles piece with "?" tiles as the target; the order fills it.
+- A blank at the start of a write line is `[a], we went home.`, not underscores, so the Finish fill lands in it.
+- Paraphrase: the "mine" text must share almost no key words with the source, or the piece counts them as copied. "Lava pours out of holes in the ground" shows 0 of 4.
+- Keyboard now has a delete key (index 32, press "delete", tap value "delete").
+- "Wrong" slipped into a trick line ("a wrong letter"); say "a letter by mistake".
+- Problem answers in the top bar stay short (2 to 5 words); long model answers overflow the phone bar.
