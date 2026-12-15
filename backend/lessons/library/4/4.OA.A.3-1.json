@@ -1,0 +1,352 @@
+{
+ "id": "4-oa-a-3-1",
+ "tag": "MATH · MULTISTEP PROBLEMS",
+ "title": "One step at a time",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.OA.A.3-1",
+  "name": "Solve multistep problems with all four operations",
+  "slip": "Stops after the first step"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Markers for classes",
+  "problem": "A school buys 6 boxes of 24 markers and gives 30 to each of 4 classes. How many markers are left?",
+  "kid_answer": "",
+  "answer": "24",
+  "open": true
+ },
+ "facts": [
+  "6 × 24 = 144",
+  "4 × 30 = 120",
+  "144 - 120 = 24",
+  "15 × 8 = 120",
+  "120 - 45 = 75",
+  "120 + 45 = 165"
+ ],
+ "trick": "Big story? Make a plan. Work out one step and write it down. Then use it in the next step.",
+ "end": "24 markers left!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story with several steps.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "wordproblem",
+         "at": "full",
+         "text": "A school buys 6 boxes of 24 markers and gives 30 to each of 4 classes. How many markers are left?",
+         "big": true
+        }
+       ]
+      },
+      "Let's make a plan together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many steps does this problem take?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Steps",
+      "options": [
+       {
+        "id": "more",
+        "t": "more than one",
+        "hear": "more than one"
+       },
+       {
+        "id": "one",
+        "t": "just one",
+        "hear": "just one"
+       }
+      ],
+      "right": "more",
+      "hint": "Buy, give away, then what's left.",
+      "reply": {
+       "one": [
+        "Lots of kids stop after the first step.",
+        "There's buying, giving away and what's left: more than one step."
+       ],
+       "more": "Yes! Let's plan the steps."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Step 1: markers bought. 6 boxes of 24 is 144.",
+       "do": [
+        {
+         "op": "plan",
+         "id": "p",
+         "steps": [
+          "6 × 24 = 144 bought"
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Step 2: markers given. 4 classes get 30 each: 120.",
+       "do": [
+        {
+         "op": "plan",
+         "id": "p",
+         "steps": [
+          "6 × 24 = 144 bought",
+          "4 × 30 = 120 given"
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Step 3: what's left. 144 take away 120 is 24.",
+       "do": [
+        {
+         "op": "plan",
+         "id": "p",
+         "steps": [
+          "6 × 24 = 144 bought",
+          "4 × 30 = 120 given",
+          "144 - 120 = 24 left"
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      "24 markers are left."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "wordproblem",
+       "at": "full",
+       "text": "Tia earns 15 dollars a week for 8 weeks. She spends 45 dollars. How much is left?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Make a plan. How much does Tia have left?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Dollars left",
+      "right": 75,
+      "proof": "120 - 45 = 75",
+      "tiles": [
+       75,
+       120,
+       165
+      ],
+      "slip": 120,
+      "then": [
+       {
+        "op": "plan",
+        "id": "p2",
+        "steps": [
+         "15 × 8 = 120 earned",
+         "120 - 45 = 75 left"
+        ]
+       }
+      ],
+      "hint": "First, how much does she earn in 8 weeks?",
+      "not_yet": "Not quite yet. 120 is what she earns. She spends 45 of it, so take that away.",
+      "after": "75 dollars!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Big story? Make a plan. Work out one step and write it down. Then use it in the next step!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "wordproblem",
+       "at": "full",
+       "text": "A school buys 6 boxes of 24 markers and gives 30 to each of 4 classes. How many markers are left?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many markers are left?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Markers left",
+      "right": 24,
+      "proof": "144 - 120 = 24",
+      "tiles": [
+       24,
+       144,
+       264
+      ],
+      "slip": 144,
+      "then": [
+       {
+        "op": "plan",
+        "id": "p3",
+        "steps": [
+         "6 × 24 = 144 bought",
+         "4 × 30 = 120 given",
+         "144 - 120 = 24 left"
+        ]
+       }
+      ],
+      "hint": "Bought, then given away, then what's left.",
+      "not_yet": "Not quite yet. 144 is how many they bought. Then 120 go to the classes. Take those away.",
+      "after": [
+       {
+        "t": "24 markers left!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Plan the steps, then follow them."
+    }
+   ]
+  }
+ ]
+}

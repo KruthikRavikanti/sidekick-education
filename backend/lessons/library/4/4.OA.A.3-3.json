@@ -1,0 +1,358 @@
+{
+ "id": "4-oa-a-3-3",
+ "tag": "MATH · DOES IT MAKE SENSE?",
+ "title": "Estimate to check",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.OA.A.3-3",
+  "name": "Use estimation to check reasonableness",
+  "slip": "Accepts answers without checking"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Check an answer",
+  "problem": "A student says 6 × 24 - 4 × 30 = 264. Estimate to check.",
+  "kid_answer": "",
+  "answer": "No, about 150 - 120 = 30; exact is 24",
+  "open": true
+ },
+ "facts": [
+  "6 × 25 = 150",
+  "4 × 30 = 120",
+  "150 - 120 = 30",
+  "6 × 24 = 144",
+  "144 - 120 = 24",
+  "7 × 8 = 56",
+  "56 > 50",
+  "264 > 30"
+ ],
+ "trick": "Before you trust an answer, round and estimate. If the answer is far from the estimate, check it again.",
+ "end": "No, it should be about 30!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an answer to check.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "6 × 24 - 4 × 30 = 264?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Does that make sense? Let's check."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What's a quick way to see if 264 makes sense?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Quick check",
+      "options": [
+       {
+        "id": "est",
+        "t": "estimate",
+        "hear": "estimate"
+       },
+       {
+        "id": "trust",
+        "t": "just trust it",
+        "hear": "just trust it"
+       }
+      ],
+      "right": "est",
+      "hint": "Round the numbers.",
+      "reply": {
+       "trust": [
+        "Lots of kids trust the first answer.",
+        "A quick estimate can catch a big mistake."
+       ],
+       "est": "Yes! Estimate."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "6 × 24 is about 6 × 25: 150.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "6 × 25 = 150",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "4 × 30 is 120.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "4 × 30 = 120",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "150 take away 120 is about 30.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "150 - 120 = 30",
+         "when": 0.4
+        }
+       ]
+      },
+      "264 is way too big. Something slipped.",
+      "The real answer is 144 take away 120: 24. Close to 30."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "50 students, 8 to a van",
+        "7 vans?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 7 vans enough for 50 students, 8 to a van?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "7 vans",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes, 7 × 8 = 56",
+        "hear": "yes, 7 × 8 = 56"
+       },
+       {
+        "id": "no",
+        "t": "no, too few",
+        "hear": "no, too few"
+       }
+      ],
+      "right": "yes",
+      "hint": "How many seats do 7 vans have?",
+      "not_yet": "Not quite yet. 7 vans have 7 × 8 = 56 seats. That's enough for 50.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "7 × 8 = 56"
+       }
+      ],
+      "after": "Yes! 56 seats is enough."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Before you trust an answer, round and estimate. If the answer is far from the estimate, check it again!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "6 × 24 - 4 × 30 = 264?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does 264 make sense?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is 264 right?",
+      "must": true,
+      "options": [
+       {
+        "id": "no",
+        "t": "no, it should be near 30",
+        "hear": "no, it should be near 30"
+       },
+       {
+        "id": "yes",
+        "t": "yes, it's right",
+        "hear": "yes, it's right"
+       }
+      ],
+      "right": "no",
+      "hint": "Estimate: 6 × 25 and 4 × 30.",
+      "not_yet": "Not quite yet. The estimate is about 150 - 120 = 30. 264 is much too big.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "about 150 - 120 = 30"
+       }
+      ],
+      "after": [
+       {
+        "t": "No, it should be about 30!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Estimate before you trust it."
+    }
+   ]
+  }
+ ]
+}

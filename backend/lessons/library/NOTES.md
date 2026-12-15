@@ -265,3 +265,8 @@
 - hundredths with lines: false shows only the ten columns (tenths); switch the lines on to show each tenth is 10 hundredths.
 - A numberline tap turn names the right tick with value: [0.5].
 - Decimal number turns work with tiles like 0.62, 6.2, 0.062.
+
+## Grade 4 comparing and multistep problems (4.OA.A)
+- wordproblem needs big: true, or the story prints tiny on a phone. Its plan op takes the full list of steps each time; call it with one more step per line to build the plan.
+- A spoken line must read well aloud: "Is means equals", never "Is: =".
+- "Left behind" is a banned use of behind. Say "What about the other 2?"

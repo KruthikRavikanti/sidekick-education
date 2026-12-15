@@ -1,0 +1,435 @@
+{
+ "id": "4-oa-a-2-3",
+ "tag": "MATH · MORE THAN OR TIMES AS MANY",
+ "title": "Add or copy?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.OA.A.2-3",
+  "name": "Tell multiplicative from additive comparison",
+  "slip": "Uses the same operation for both"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two kinds of more",
+  "problem": "Which needs multiplication: \"Ana has 5 more than Ben's 8\" or \"Ana has 5 times as many as Ben's 8\"?",
+  "kid_answer": "",
+  "answer": "The second one",
+  "open": true
+ },
+ "facts": [
+  "8 + 5 = 13",
+  "5 × 8 = 40",
+  "3 × 9 = 27",
+  "9 + 3 = 12"
+ ],
+ "trick": "\"More than\" means add on. \"Times as many\" means make copies, so multiply.",
+ "end": "Times as many: multiply!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "5 more than 8",
+          "5 times as many as 8"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two kinds of more. Let's look."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "More than: does that mean add, or multiply?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More than means",
+      "options": [
+       {
+        "id": "add",
+        "t": "add",
+        "hear": "add"
+       },
+       {
+        "id": "mult",
+        "t": "multiply",
+        "hear": "multiply"
+       }
+      ],
+      "right": "add",
+      "hint": "It's just a few extra.",
+      "reply": {
+       "mult": [
+        "Lots of kids mix the two up.",
+        "More than adds a few on. Times as many makes copies."
+       ],
+       "add": "Yes! More than adds."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "Ben",
+         "segs": [
+          {
+           "w": 1,
+           "t": "8"
+          }
+         ]
+        },
+        {
+         "label": "more",
+         "segs": [
+          {
+           "w": 1,
+           "t": "8"
+          },
+          {
+           "w": 0.6,
+           "t": "5"
+          }
+         ],
+         "total": "?"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Ben has 8.",
+      {
+       "t": "5 more than 8: add 5 on. 13.",
+       "do": [
+        {
+         "op": "total",
+         "id": "t",
+         "bar": 1,
+         "text": "13",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "5 times as many as 8: 5 copies of 8.",
+       "do": [
+        {
+         "op": "add",
+         "id": "t",
+         "label": "times",
+         "segs": [
+          {
+           "w": 1,
+           "t": "8"
+          },
+          {
+           "w": 1,
+           "t": "8"
+          },
+          {
+           "w": 1,
+           "t": "8"
+          },
+          {
+           "w": 1,
+           "t": "8"
+          },
+          {
+           "w": 1,
+           "t": "8"
+          }
+         ],
+         "total": "?",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "5 times 8 is 40.",
+       "do": [
+        {
+         "op": "total",
+         "id": "t",
+         "bar": 2,
+         "text": "40",
+         "when": 0.5
+        }
+       ]
+      },
+      "Times as many is the one that multiplies."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "Ben",
+         "segs": [
+          {
+           "w": 1,
+           "t": "9"
+          }
+         ]
+        },
+        {
+         "label": "Ana",
+         "segs": [
+          {
+           "w": 1,
+           "t": "9"
+          },
+          {
+           "w": 1,
+           "t": "9"
+          },
+          {
+           "w": 1,
+           "t": "9"
+          }
+         ],
+         "total": "?"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Ben has 9. Ana has 3 times as many. How many does Ana have?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Ana has",
+      "right": 27,
+      "proof": "3 × 9 = 27",
+      "tiles": [
+       27,
+       12,
+       39
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "total",
+        "id": "t2",
+        "bar": 1,
+        "text": "27"
+       }
+      ],
+      "hint": "3 copies of 9.",
+      "not_yet": "Not quite yet. 12 is 3 more than 9. Times as many means 3 copies of 9.",
+      "after": "27!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "\"More than\" means add on. \"Times as many\" means make copies, so multiply!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "5 more than 8",
+        "5 times as many as 8"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one needs multiplication?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Needs multiplication",
+      "must": true,
+      "options": [
+       {
+        "id": "times",
+        "t": "5 times as many as 8",
+        "hear": "5 times as many as 8"
+       },
+       {
+        "id": "more",
+        "t": "5 more than 8",
+        "hear": "5 more than 8"
+       }
+      ],
+      "right": "times",
+      "hint": "Which one makes copies?",
+      "not_yet": "Not quite yet. 5 more than 8 just adds 5. Times as many makes copies, so it multiplies.",
+      "then": [],
+      "after": [
+       {
+        "t": "Times as many: multiply!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "More than: add. Times as many: multiply."
+    }
+   ]
+  }
+ ]
+}

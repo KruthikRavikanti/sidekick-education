@@ -1,0 +1,332 @@
+{
+ "id": "4-oa-a-1-2",
+ "tag": "MATH · TIMES AS MANY",
+ "title": "Words to equations",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.OA.A.1-2",
+  "name": "Write comparison statements as equations",
+  "slip": "Writes a plus sign"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "18 and 6",
+  "problem": "Write an equation: 18 is 3 times as many as 6.",
+  "kid_answer": "",
+  "answer": "18 = 3 × 6",
+  "open": true
+ },
+ "facts": [
+  "3 × 6 = 18",
+  "8 × 5 = 40",
+  "3 + 6 = 9",
+  "8 + 5 = 13"
+ ],
+ "trick": "\"Is\" becomes equals, and \"times as many as\" becomes ×. 18 is 3 times as many as 6 turns into 18 = 3 × 6.",
+ "end": "18 = 3 × 6!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence to turn into math.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "18 is 3 times as many as 6."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's write it as an equation."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Times as many turns into which sign?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Times as many is",
+      "options": [
+       {
+        "id": "x",
+        "t": "×",
+        "hear": "times"
+       },
+       {
+        "id": "p",
+        "t": "+",
+        "hear": "plus"
+       }
+      ],
+      "right": "x",
+      "hint": "Times means equal groups.",
+      "reply": {
+       "p": [
+        "Lots of kids write a plus sign.",
+        "3 + 6 is only 9. Times as many is a times sign."
+       ],
+       "x": "Yes! A times sign."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Is becomes an equals sign.",
+      "Times as many becomes a times sign.",
+      {
+       "t": "So it's 18 = 3 × 6.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "18 = 3 × 6",
+         "when": 0.4
+        }
+       ]
+      },
+      "Check: 3 times 6 is 18. True!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "40 is 8 times as many as 5."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which equation says 40 is 8 times as many as 5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The equation",
+      "must": true,
+      "options": [
+       {
+        "id": "x",
+        "t": "40 = 8 × 5",
+        "hear": "40 = 8 × 5"
+       },
+       {
+        "id": "p",
+        "t": "40 = 8 + 5",
+        "hear": "40 = 8 + 5"
+       }
+      ],
+      "right": "x",
+      "hint": "Times as many becomes ×.",
+      "not_yet": "Not quite yet. 8 + 5 is 13, not 40. Times as many is ×: 40 = 8 × 5.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "40 = 8 × 5"
+       }
+      ],
+      "after": "40 = 8 × 5!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "\"Is\" becomes equals, and \"times as many as\" becomes ×. 18 is 3 times as many as 6 turns into 18 = 3 × 6!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "18 is 3 times as many as 6."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which equation says 18 is 3 times as many as 6?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The equation",
+      "must": true,
+      "options": [
+       {
+        "id": "x",
+        "t": "18 = 3 × 6",
+        "hear": "18 = 3 × 6"
+       },
+       {
+        "id": "p",
+        "t": "18 = 3 + 6",
+        "hear": "18 = 3 + 6"
+       }
+      ],
+      "right": "x",
+      "hint": "Is becomes =. Times as many becomes ×.",
+      "not_yet": "Not quite yet. 3 + 6 is 9. Times as many is ×: 18 = 3 × 6.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "18 = 3 × 6"
+       }
+      ],
+      "after": [
+       {
+        "t": "18 = 3 × 6!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Is means equals. Times as many means times."
+    }
+   ]
+  }
+ ]
+}

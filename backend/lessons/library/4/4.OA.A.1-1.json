@@ -1,0 +1,411 @@
+{
+ "id": "4-oa-a-1-1",
+ "tag": "MATH · TIMES AS MANY",
+ "title": "Copies, not more",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.OA.A.1-1",
+  "name": "Read 35 = 5 x 7 as '35 is 5 times as many as 7'",
+  "slip": "Reads times as many as more than"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "35 and 7",
+  "problem": "35 = 5 × 7. Finish: 35 is ___ times as many as 7.",
+  "kid_answer": "",
+  "answer": "5",
+  "open": true
+ },
+ "facts": [
+  "5 × 7 = 35",
+  "35 ÷ 7 = 5",
+  "35 - 7 = 28",
+  "4 × 6 = 24",
+  "24 ÷ 4 = 6",
+  "24 - 4 = 20"
+ ],
+ "trick": "\"Times as many\" means copies. 35 = 5 × 7 says 35 is 5 copies of 7: 5 times as many as 7.",
+ "end": "5 times as many!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a times fact.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "35 = 5 × 7",
+          "35 is [a] times as many as 7"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's read it together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does times as many mean more by adding, or by making copies?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Times as many means",
+      "options": [
+       {
+        "id": "copies",
+        "t": "making copies",
+        "hear": "making copies"
+       },
+       {
+        "id": "add",
+        "t": "adding a bit",
+        "hear": "adding a bit"
+       }
+      ],
+      "right": "copies",
+      "hint": "Times is about equal groups.",
+      "reply": {
+       "add": [
+        "Lots of kids read it as more than.",
+        "Times as many means copies. 5 times as many as 7 is 5 sevens."
+       ],
+       "copies": "Yes! Copies."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "7",
+         "segs": [
+          {
+           "w": 1,
+           "t": "7"
+          }
+         ]
+        },
+        {
+         "label": "35",
+         "segs": [
+          {
+           "w": 1,
+           "t": "7"
+          },
+          {
+           "w": 1,
+           "t": "7"
+          },
+          {
+           "w": 1,
+           "t": "7"
+          },
+          {
+           "w": 1,
+           "t": "7"
+          },
+          {
+           "w": 1,
+           "t": "7"
+          }
+         ],
+         "total": "35"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Here's 7.",
+      "35 is 5 copies of 7.",
+      "So 35 is 5 times as many as 7.",
+      "That's what 35 = 5 × 7 says."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "24",
+         "segs": [
+          {
+           "w": 1,
+           "t": "?"
+          },
+          {
+           "w": 1,
+           "t": "?"
+          },
+          {
+           "w": 1,
+           "t": "?"
+          },
+          {
+           "w": 1,
+           "t": "?"
+          }
+         ],
+         "total": "24"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 24 = 4 × 6. So 24 is 4 times as many as what?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "4 times as many as",
+      "right": 6,
+      "proof": "24 ÷ 4 = 6",
+      "tiles": [
+       6,
+       4,
+       20
+      ],
+      "slip": 20,
+      "then": [
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 0,
+        "t": "6"
+       },
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 1,
+        "t": "6"
+       },
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 2,
+        "t": "6"
+       },
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 3,
+        "t": "6"
+       }
+      ],
+      "hint": "24 = 4 × 6. Which number gets copied?",
+      "not_yet": "Not quite yet. 20 is 24 take away 4. 24 is 4 copies of 6.",
+      "after": "6! 24 is 4 sixes."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "\"Times as many\" means copies. 35 = 5 × 7 says 35 is 5 copies of 7: 5 times as many as 7!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "35 = 5 × 7",
+        "35 is [a] times as many as 7"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "35 is how many times as many as 7?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Times as many",
+      "right": 5,
+      "proof": "35 ÷ 7 = 5",
+      "tiles": [
+       5,
+       28,
+       7
+      ],
+      "slip": 28,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "5"
+       }
+      ],
+      "hint": "How many 7s make 35?",
+      "not_yet": "Not quite yet. 28 is how much more. Times as many means copies: 35 is 5 sevens.",
+      "after": [
+       {
+        "t": "5 times as many!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Times as many means copies."
+    }
+   ]
+  }
+ ]
+}

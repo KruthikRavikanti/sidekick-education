@@ -1,0 +1,356 @@
+{
+ "id": "4-oa-a-3-2",
+ "tag": "MATH · REMAINDERS IN STORIES",
+ "title": "What does the story ask?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.OA.A.3-2",
+  "name": "Interpret remainders in context",
+  "slip": "Ignores the leftovers when they still count"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Vans for students",
+  "problem": "50 students ride in vans that hold 8. How many vans are needed?",
+  "kid_answer": "",
+  "answer": "7",
+  "open": true
+ },
+ "facts": [
+  "6 × 8 = 48",
+  "50 - 48 = 2",
+  "6 + 1 = 7",
+  "7 × 8 = 56"
+ ],
+ "trick": "After dividing, ask what the story wants. Everyone needs a seat? Add a group for the leftovers. Only full groups? Leave them out.",
+ "end": "7 vans!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the students.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "l",
+         "piece": "leftover",
+         "at": "full",
+         "total": 50,
+         "size": 8,
+         "things": "students",
+         "groups": "vans"
+        }
+       ]
+      },
+      "Let's pack the vans together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "6 vans hold 48 students. What about the other 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The other 2",
+      "options": [
+       {
+        "id": "van",
+        "t": "they need a van too",
+        "hear": "they need a van too"
+       },
+       {
+        "id": "home",
+        "t": "they stay home",
+        "hear": "they stay home"
+       }
+      ],
+      "right": "van",
+      "hint": "Everyone rides.",
+      "reply": {
+       "home": [
+        "Lots of kids drop the leftovers.",
+        "Every student rides, so the last 2 need a van too."
+       ],
+       "van": "Yes! One more van."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Fill the vans: 6 full vans.",
+       "do": [
+        {
+         "op": "pack",
+         "id": "l",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "2 students are left over.",
+       "do": [
+        {
+         "op": "write",
+         "id": "l",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      "They need a ride too, so add 1 more van.",
+      {
+       "t": "7 vans are needed.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "l",
+         "q": "needed",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "l"
+      },
+      {
+       "op": "put",
+       "id": "l2",
+       "piece": "leftover",
+       "at": "full",
+       "total": 50,
+       "size": 8,
+       "things": "cookies",
+       "groups": "bags"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 50 cookies are packed 8 to a bag. How many full bags?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Full bags",
+      "must": true,
+      "options": [
+       {
+        "id": "6",
+        "t": "6 bags",
+        "hear": "6 bags"
+       },
+       {
+        "id": "7",
+        "t": "7 bags",
+        "hear": "7 bags"
+       }
+      ],
+      "right": "6",
+      "hint": "Only full bags count.",
+      "not_yet": "Not quite yet. The 7th bag would have only 2 cookies. It asks for full bags.",
+      "then": [
+       {
+        "op": "pack",
+        "id": "l2",
+        "show": true
+       },
+       {
+        "op": "answer",
+        "id": "l2",
+        "q": "full"
+       }
+      ],
+      "after": "6 full bags!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "After dividing, ask what the story wants. Everyone needs a seat? Add a group for the leftovers. Only full groups? Leave them out!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "l2"
+      },
+      {
+       "op": "put",
+       "id": "l3",
+       "piece": "leftover",
+       "at": "full",
+       "total": 50,
+       "size": 8,
+       "things": "students",
+       "groups": "vans"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many vans are needed?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Vans needed",
+      "right": 7,
+      "proof": "6 + 1 = 7",
+      "tiles": [
+       7,
+       6,
+       8
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "pack",
+        "id": "l3",
+        "show": true
+       },
+       {
+        "op": "answer",
+        "id": "l3",
+        "q": "needed"
+       }
+      ],
+      "hint": "Every student needs a seat.",
+      "not_yet": "Not quite yet. 6 vans leave 2 students with no ride. They need 1 more van.",
+      "after": [
+       {
+        "t": "7 vans!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask what the story wants."
+    }
+   ]
+  }
+ ]
+}

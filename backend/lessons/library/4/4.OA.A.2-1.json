@@ -1,0 +1,434 @@
+{
+ "id": "4-oa-a-2-1",
+ "tag": "MATH · TIMES AS MANY STORIES",
+ "title": "Copies of Jay's",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.OA.A.2-1",
+  "name": "Solve 'times as many' problems with multiplication",
+  "slip": "Adds the numbers"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Jay and Kim",
+  "problem": "Jay has 6 marbles. Kim has 4 times as many. How many does Kim have?",
+  "kid_answer": "",
+  "answer": "24",
+  "open": true
+ },
+ "facts": [
+  "4 × 6 = 24",
+  "6 + 4 = 10",
+  "5 × 3 = 15",
+  "3 + 5 = 8",
+  "4 × 6 = 6 + 6 + 6 + 6"
+ ],
+ "trick": "\"Times as many\" in a story means multiply: make that many copies of the first amount.",
+ "end": "24 marbles!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a marble story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "wordproblem",
+         "at": "full",
+         "text": "Jay has 6 marbles. Kim has 4 times as many. How many does Kim have?",
+         "big": true
+        }
+       ]
+      },
+      "Let's read it together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Kim has 4 times as many. Do we add 4, or make 4 copies of 6?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4 times as many",
+      "options": [
+       {
+        "id": "copies",
+        "t": "4 copies of 6",
+        "hear": "4 copies of 6"
+       },
+       {
+        "id": "add",
+        "t": "add 4",
+        "hear": "add 4"
+       }
+      ],
+      "right": "copies",
+      "hint": "Times means copies.",
+      "reply": {
+       "add": [
+        "Lots of kids add the numbers in a story.",
+        "Times as many means copies: 4 groups of Jay's 6."
+       ],
+       "copies": "Yes! 4 copies."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "Jay",
+         "segs": [
+          {
+           "w": 1,
+           "t": "6"
+          }
+         ]
+        },
+        {
+         "label": "Kim",
+         "segs": [
+          {
+           "w": 1,
+           "t": "6"
+          },
+          {
+           "w": 1,
+           "t": "6"
+          },
+          {
+           "w": 1,
+           "t": "6"
+          },
+          {
+           "w": 1,
+           "t": "6"
+          }
+         ],
+         "total": "?"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Jay has 6.",
+      "Kim has 4 times as many: 4 copies of 6.",
+      {
+       "t": "4 times 6 is 24.",
+       "do": [
+        {
+         "op": "total",
+         "id": "t",
+         "bar": 1,
+         "text": "24",
+         "when": 0.4
+        }
+       ]
+      },
+      "Kim has 24 marbles."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "pen",
+         "segs": [
+          {
+           "w": 1,
+           "t": "$3"
+          }
+         ]
+        },
+        {
+         "label": "book",
+         "segs": [
+          {
+           "w": 1,
+           "t": "$3"
+          },
+          {
+           "w": 1,
+           "t": "$3"
+          },
+          {
+           "w": 1,
+           "t": "$3"
+          },
+          {
+           "w": 1,
+           "t": "$3"
+          },
+          {
+           "w": 1,
+           "t": "$3"
+          }
+         ],
+         "total": "?"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A pen costs 3 dollars. A book costs 5 times as much. How much is the book?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Book, in dollars",
+      "right": 15,
+      "proof": "5 × 3 = 15",
+      "tiles": [
+       15,
+       8,
+       35
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "total",
+        "id": "t2",
+        "bar": 1,
+        "text": "$15"
+       }
+      ],
+      "hint": "5 copies of 3.",
+      "not_yet": "Not quite yet. 8 adds. 5 times as much means 5 copies of 3 dollars.",
+      "after": "15 dollars!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "\"Times as many\" in a story means multiply: make that many copies of the first amount!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "Jay",
+         "segs": [
+          {
+           "w": 1,
+           "t": "6"
+          }
+         ]
+        },
+        {
+         "label": "Kim",
+         "segs": [
+          {
+           "w": 1,
+           "t": "6"
+          },
+          {
+           "w": 1,
+           "t": "6"
+          },
+          {
+           "w": 1,
+           "t": "6"
+          },
+          {
+           "w": 1,
+           "t": "6"
+          }
+         ],
+         "total": "?"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many marbles does Kim have?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Kim's marbles",
+      "right": 24,
+      "proof": "4 × 6 = 24",
+      "tiles": [
+       24,
+       10,
+       46
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "total",
+        "id": "t3",
+        "bar": 1,
+        "text": "24"
+       }
+      ],
+      "hint": "4 copies of 6.",
+      "not_yet": "Not quite yet. 10 adds 6 and 4. Times as many: 4 copies of 6.",
+      "after": [
+       {
+        "t": "24 marbles!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Times as many? Multiply."
+    }
+   ]
+  }
+ ]
+}
