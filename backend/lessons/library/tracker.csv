@@ -266,14 +266,14 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 265,2.G.A.3-2,2,Math,Geometry,"Halves, thirds, and fourths","Describe shares with halves, thirds, fourths, a third of",done,2/2.G.A.3-2.json,pass,pass,2026-12-15 02:07,a third is one share
 266,2.G.A.3-3,2,Math,Geometry,"Halves, thirds, and fourths","Know a whole is 2 halves, 3 thirds, 4 fourths",done,2/2.G.A.3-3.json,pass,pass,2026-12-15 02:07,3 thirds make a whole
 267,2.G.A.3-4,2,Math,Geometry,"Halves, thirds, and fourths",Know equal shares of the same whole can look different,done,2/2.G.A.3-4.json,pass,pass,2026-12-15 02:10,"halves of the same whole, different shapes; geoboard areas"
-268,2.MD.A.1-1,2,Math,Measurement & Data,Measure length with tools,"Choose a ruler, yardstick, meter stick, or tape",todo,2/2.MD.A.1-1.json,,,,
-269,2.MD.A.1-2,2,Math,Measurement & Data,Measure length with tools,Start measuring at 0,todo,2/2.MD.A.1-2.json,,,,
-270,2.MD.A.2-1,2,Math,Measurement & Data,Measure with two different units,Measure the same object in two units,todo,2/2.MD.A.2-1.json,,,,
-271,2.MD.A.2-2,2,Math,Measurement & Data,Measure with two different units,Explain why a smaller unit gives a bigger number,todo,2/2.MD.A.2-2.json,,,,
-272,2.MD.A.3-1,2,Math,Measurement & Data,Estimate lengths,"Use benchmark lengths (an inch, a foot, a meter)",todo,2/2.MD.A.3-1.json,,,,
-273,2.MD.A.3-2,2,Math,Measurement & Data,Estimate lengths,"Estimate in inches, feet, centimeters, and meters",todo,2/2.MD.A.3-2.json,,,,
-274,2.MD.A.4-1,2,Math,Measurement & Data,How much longer,Measure two objects and find the difference,todo,2/2.MD.A.4-1.json,,,,
-275,2.MD.A.4-2,2,Math,Measurement & Data,How much longer,Express the difference in a standard unit,todo,2/2.MD.A.4-2.json,,,,
+268,2.MD.A.1-1,2,Math,Measurement & Data,Measure length with tools,"Choose a ruler, yardstick, meter stick, or tape",done,2/2.MD.A.1-1.json,pass,pass,2026-12-15 02:13,tool length matches the thing
+269,2.MD.A.1-2,2,Math,Measurement & Data,Measure length with tools,Start measuring at 0,done,2/2.MD.A.1-2.json,pass,pass,2026-12-15 02:13,start at 0 or count from the start
+270,2.MD.A.2-1,2,Math,Measurement & Data,Measure with two different units,Measure the same object in two units,done,2/2.MD.A.2-1.json,pass,pass,2026-12-15 02:13,feet and inches double line
+271,2.MD.A.2-2,2,Math,Measurement & Data,Measure with two different units,Explain why a smaller unit gives a bigger number,done,2/2.MD.A.2-2.json,pass,pass,2026-12-15 02:15,double units vs small units; unitline double
+272,2.MD.A.3-1,2,Math,Measurement & Data,Estimate lengths,"Use benchmark lengths (an inch, a foot, a meter)",done,2/2.MD.A.3-1.json,pass,pass,2026-12-15 02:17,benchmark cards: inch and foot
+273,2.MD.A.3-2,2,Math,Measurement & Data,Estimate lengths,"Estimate in inches, feet, centimeters, and meters",done,2/2.MD.A.3-2.json,pass,pass,2026-12-15 02:16,estimate with a ruler picture
+274,2.MD.A.4-1,2,Math,Measurement & Data,How much longer,Measure two objects and find the difference,done,2/2.MD.A.4-1.json,pass,pass,2026-12-15 02:14,how much longer: subtract
+275,2.MD.A.4-2,2,Math,Measurement & Data,How much longer,Express the difference in a standard unit,done,2/2.MD.A.4-2.json,pass,pass,2026-12-15 02:15,number plus unit
 276,2.MD.B.5-1,2,Math,Measurement & Data,Length word problems,Solve add and subtract length problems with same units,todo,2/2.MD.B.5-1.json,,,,
 277,2.MD.B.5-2,2,Math,Measurement & Data,Length word problems,Use drawings like rulers to solve,todo,2/2.MD.B.5-2.json,,,,
 278,2.MD.B.6-1,2,Math,Measurement & Data,Numbers on a number line,Place whole numbers on a number line with equal spacing,todo,2/2.MD.B.6-1.json,,,,

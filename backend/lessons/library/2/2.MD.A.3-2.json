@@ -1,0 +1,385 @@
+{
+ "id": "2-md-a-3-2",
+ "tag": "MATH · ESTIMATE",
+ "title": "Does that make sense?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.A.3-2",
+  "name": "Estimate in inches, feet, centimeters, and meters",
+  "slip": "Gives estimates that are far off"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A new pencil",
+  "problem": "About how long is a new pencil: 7 inches, 7 feet, or 70 inches?",
+  "kid_answer": "",
+  "answer": "about 7 inches",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Picture the unit, then picture how many fit.",
+ "end": "About 7 inches!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two units.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "benchmark",
+         "at": "full",
+         "units": [
+          "inch",
+          "foot"
+         ],
+         "thing": "a new pencil"
+        }
+       ]
+      },
+      "How long is a new pencil? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "About how long is a new pencil?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About how long?",
+      "options": [
+       {
+        "id": "7in",
+        "t": "7 inches",
+        "hear": "7 inches"
+       },
+       {
+        "id": "7ft",
+        "t": "7 feet",
+        "hear": "7 feet"
+       },
+       {
+        "id": "70in",
+        "t": "70 inches",
+        "hear": "70 inches"
+       }
+      ],
+      "right": "7in",
+      "hint": "Is a pencil taller than you?",
+      "reply": {
+       "7ft": [
+        "7 feet is taller than a grown-up! Lots of kids guess without picturing the unit.",
+        "Let's picture an inch."
+       ],
+       "70in": [
+        "70 inches is taller than a grown-up! Lots of kids guess without picturing the unit.",
+        "Let's picture an inch."
+       ],
+       "7in": "Yes! Let's check it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "An inch is about the top part of your thumb.",
+       "do": [
+        {
+         "op": "show",
+         "id": "b",
+         "unit": "inch",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "u",
+       "piece": "ruler",
+       "at": "full",
+       "unit": "in",
+       "length": 10,
+       "marks": 1,
+       "from": 0,
+       "to": 7
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Here is a new pencil on an inch ruler. It ends near 7.",
+       "do": [
+        {
+         "op": "show",
+         "id": "u",
+         "v": 7,
+         "label": "about 7",
+         "when": 0.4
+        }
+       ]
+      },
+      "About 7 inches. 7 feet would be taller than a grown-up! 7 inches makes sense."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "u"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "benchmark",
+       "at": "full",
+       "units": [
+        "centimeter",
+        "meter"
+       ],
+       "thing": "your hand"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! About how wide is your hand?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About how wide?",
+      "must": true,
+      "options": [
+       {
+        "id": "m",
+        "t": "8 meters",
+        "hear": "8 meters"
+       },
+       {
+        "id": "cm",
+        "t": "8 centimeters",
+        "hear": "8 centimeters"
+       }
+      ],
+      "right": "cm",
+      "hint": "A meter is a big step.",
+      "not_yet": "Not quite yet. 8 meters is bigger than a room! Picture a centimeter.",
+      "then": [
+       {
+        "op": "show",
+        "id": "b2"
+       },
+       {
+        "op": "pick",
+        "id": "b2",
+        "unit": "centimeter"
+       }
+      ],
+      "after": "About 8 centimeters!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Picture the unit, then picture how many fit!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "benchmark",
+       "at": "full",
+       "units": [
+        "inch",
+        "foot"
+       ],
+       "thing": "a new pencil"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "About how long is a new pencil?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About how long?",
+      "must": true,
+      "options": [
+       {
+        "id": "7ft",
+        "t": "7 feet",
+        "hear": "7 feet"
+       },
+       {
+        "id": "7in",
+        "t": "7 inches",
+        "hear": "7 inches"
+       },
+       {
+        "id": "70in",
+        "t": "70 inches",
+        "hear": "70 inches"
+       }
+      ],
+      "right": "7in",
+      "then": [
+       {
+        "op": "show",
+        "id": "b3"
+       },
+       {
+        "op": "pick",
+        "id": "b3",
+        "unit": "inch"
+       }
+      ],
+      "hint": "About 7 paper clips long.",
+      "not_yet": "Not quite yet. Is a pencil taller than you? Picture inches.",
+      "after": [
+       {
+        "t": "About 7 inches!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check that your estimate makes sense."
+    }
+   ]
+  }
+ ]
+}

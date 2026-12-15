@@ -1,0 +1,389 @@
+{
+ "id": "2-md-a-2-1",
+ "tag": "MATH · TWO UNITS",
+ "title": "Same thing, two numbers",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.A.2-1",
+  "name": "Measure the same object in two units",
+  "slip": "Thinks the object changed length"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The desk",
+  "problem": "A desk is 2 feet long. It is also 24 inches long. Did the desk change size?",
+  "kid_answer": "",
+  "answer": "No. Only the unit changed.",
+  "open": true
+ },
+ "facts": [
+  "12 + 12 = 24",
+  "3 + 3 + 3 = 9"
+ ],
+ "trick": "Same thing, different unit. The thing stays the same size.",
+ "end": "No! Same desk, just a different unit.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are feet and inches lined up.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "doubleline",
+         "at": "full",
+         "top": {
+          "label": "feet",
+          "values": [
+           0,
+           1,
+           2
+          ]
+         },
+         "bottom": {
+          "label": "inches",
+          "values": [
+           0,
+           12,
+           24
+          ]
+         }
+        }
+       ]
+      },
+      "2 feet or 24 inches. Did the desk change? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Did the desk change size?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Did it change?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is it the same desk?",
+      "reply": {
+       "yes": [
+        "Lots of kids think a bigger number means a bigger desk.",
+        "But it's the same desk. Only the unit changed."
+       ],
+       "no": "Yes! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The desk ends at 2 feet.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "d",
+         "from": 0,
+         "to": 2,
+         "label": "desk",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "On the inch line, that same spot is 24 inches.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 2,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      "Same desk, same end. One foot is 12 inches, so 2 feet is 24 inches."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "yards",
+        "values": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       "bottom": {
+        "label": "feet",
+        "values": [
+         0,
+         3,
+         6,
+         9
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A rope is 3 yards, or 9 feet. Is it the same rope?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same rope?",
+      "must": true,
+      "options": [
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "yes",
+      "hint": "3 yards lands on 9 feet.",
+      "not_yet": "Not quite yet. The rope didn't change. Only the unit did.",
+      "then": [
+       {
+        "op": "color",
+        "id": "d2",
+        "i": 3,
+        "style": "sun"
+       }
+      ],
+      "after": "Yes! 3 yards and 9 feet are the same length."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Same thing, different unit. The thing stays the same size!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "feet",
+        "values": [
+         0,
+         1,
+         2
+        ]
+       },
+       "bottom": {
+        "label": "inches",
+        "values": [
+         0,
+         12,
+         24
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A desk is 2 feet, or 24 inches. Did it change size?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Did it change?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "then": [
+       {
+        "op": "hop",
+        "id": "d3",
+        "from": 0,
+        "to": 2,
+        "label": "desk"
+       },
+       {
+        "op": "color",
+        "id": "d3",
+        "i": 2,
+        "style": "sun"
+       }
+      ],
+      "hint": "Same desk, new unit.",
+      "not_yet": "Not quite yet. It's the same desk. Only the unit changed.",
+      "after": [
+       {
+        "t": "No! Same desk, just a different unit.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The unit changes. The thing does not."
+    }
+   ]
+  }
+ ]
+}

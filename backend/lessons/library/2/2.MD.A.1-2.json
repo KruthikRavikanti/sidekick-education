@@ -1,0 +1,347 @@
+{
+ "id": "2-md-a-1-2",
+ "tag": "MATH · START AT ZERO",
+ "title": "Where does it start?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.A.1-2",
+  "name": "Start measuring at 0",
+  "slip": "Reads the end mark, even when it does not start at 0"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The straw",
+  "problem": "A straw starts at the 2 mark and ends at the 9 mark on an inch ruler. How long is it?",
+  "kid_answer": "",
+  "answer": "7 inches",
+  "open": true
+ },
+ "facts": [
+  "9 - 2 = 7",
+  "2 + 7 = 9"
+ ],
+ "trick": "Count the inches from where it starts. Or slide it to 0.",
+ "end": "7 inches! From 2 to 9.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a straw on an inch ruler.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "ruler",
+         "at": "full",
+         "unit": "in",
+         "length": 10,
+         "marks": 1,
+         "from": 2,
+         "to": 9
+        }
+       ]
+      },
+      "The straw starts at 2 and ends at 9. How long is it? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How long is the straw?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How long?",
+      "options": [
+       {
+        "id": "nine",
+        "t": "9 inches",
+        "hear": "9 inches"
+       },
+       {
+        "id": "seven",
+        "t": "7 inches",
+        "hear": "7 inches"
+       }
+      ],
+      "right": "seven",
+      "hint": "Does it start at 0?",
+      "reply": {
+       "nine": [
+        "Lots of kids just read the end mark.",
+        "But the straw starts at 2, not 0. Let's count the inches it covers."
+       ],
+       "seven": "Yes! Let's check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "It starts at 2.",
+       "do": [
+        {
+         "op": "show",
+         "id": "r",
+         "v": 2,
+         "label": "start",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Count the inches to the end: 3, 4, 5, 6, 7, 8, 9. That's 7 inches.",
+       "do": [
+        {
+         "op": "show",
+         "id": "r",
+         "v": 9,
+         "label": "end",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Or slide it to 0. Now it ends at 7.",
+       "do": [
+        {
+         "op": "bar",
+         "id": "r",
+         "from": 0,
+         "to": 7,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "r2",
+       "piece": "ruler",
+       "at": "full",
+       "unit": "in",
+       "length": 10,
+       "marks": 1,
+       "from": 0,
+       "to": 5
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This ribbon starts at 0. How long is it?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How long?",
+      "right": 5,
+      "proof": "5 - 0 = 5",
+      "tiles": [
+       4,
+       5,
+       6
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "show",
+        "id": "r2",
+        "v": 5,
+        "label": "5 in"
+       }
+      ],
+      "hint": "It starts at 0. Read the end.",
+      "not_yet": "Not quite yet. Start at 0 and count the inches."
+     }
+    },
+    {
+     "say": "5 inches! When it starts at 0, the end mark tells you."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Count the inches from where it starts. Or slide it to 0!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r2"
+      },
+      {
+       "op": "put",
+       "id": "r3",
+       "piece": "ruler",
+       "at": "full",
+       "unit": "in",
+       "length": 10,
+       "marks": 1,
+       "from": 2,
+       "to": 9
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The straw goes from 2 to 9. How many inches long?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How long?",
+      "right": 7,
+      "proof": "9 - 2 = 7",
+      "tiles": [
+       9,
+       7,
+       11
+      ],
+      "slip": 9,
+      "then": [
+       {
+        "op": "bar",
+        "id": "r3",
+        "from": 0,
+        "to": 7
+       }
+      ],
+      "hint": "It starts at 2. Count from 2 to 9.",
+      "not_yet": "Not quite yet. That's the end mark. It starts at 2, not 0.",
+      "after": [
+       {
+        "t": "7 inches! From 2 to 9.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Start at 0, or count from the start."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+ "id": "2-md-a-2-2",
+ "tag": "MATH · SMALL UNITS",
+ "title": "Smaller unit, bigger number",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.A.2-2",
+  "name": "Explain why a smaller unit gives a bigger number",
+  "slip": "Thinks a bigger unit gives a bigger number"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The book",
+  "problem": "You measure a book in inches and then in centimeters. Which gives the bigger number?",
+  "kid_answer": "",
+  "answer": "centimeters, because they are smaller",
+  "open": true
+ },
+ "facts": [
+  "4 + 4 = 8",
+  "12 + 12 = 24",
+  "24 + 12 = 36"
+ ],
+ "trick": "Small units: you need more of them. More units means a bigger number.",
+ "end": "Centimeters! Smaller units, bigger number.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two units.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "benchmark",
+         "at": "full",
+         "units": [
+          "inch",
+          "centimeter"
+         ],
+         "thing": "a book"
+        }
+       ]
+      },
+      "Inches or centimeters. Which number will be bigger? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which gives the bigger number?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bigger number?",
+      "options": [
+       {
+        "id": "in",
+        "t": "inches",
+        "hear": "inches"
+       },
+       {
+        "id": "cm",
+        "t": "centimeters",
+        "hear": "centimeters"
+       }
+      ],
+      "right": "cm",
+      "hint": "Which unit is smaller?",
+      "reply": {
+       "in": [
+        "Lots of kids think a bigger unit gives a bigger number.",
+        "It's the other way! Small units: you need more of them."
+       ],
+       "cm": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A centimeter is tiny. An inch is bigger.",
+       "do": [
+        {
+         "op": "show",
+         "id": "b",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "u",
+       "piece": "unitline",
+       "at": "full",
+       "name": "book",
+       "len": 8,
+       "lay": "double"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Big units: 4 of them cover the book.",
+       "do": [
+        {
+         "op": "count",
+         "id": "u",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Small units: now it takes 8!",
+       "do": [
+        {
+         "op": "lay",
+         "id": "u",
+         "how": "even",
+         "when": 0.3
+        },
+        {
+         "op": "count",
+         "id": "u",
+         "when": 0.6
+        }
+       ]
+      },
+      "Same book. Smaller unit, bigger number."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "u"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "feet",
+        "values": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       "bottom": {
+        "label": "inches",
+        "values": [
+         0,
+         12,
+         24,
+         36
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A door measured in feet and in inches. Which number is bigger?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bigger number?",
+      "must": true,
+      "options": [
+       {
+        "id": "ft",
+        "t": "feet",
+        "hear": "feet"
+       },
+       {
+        "id": "in",
+        "t": "inches",
+        "hear": "inches"
+       }
+      ],
+      "right": "in",
+      "hint": "Inches are smaller than feet.",
+      "not_yet": "Not quite yet. Feet are big units. Which unit is smaller?",
+      "then": [
+       {
+        "op": "color",
+        "id": "d",
+        "i": 3,
+        "style": "sun"
+       }
+      ],
+      "after": "Inches! 3 feet is 36 inches."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Small units: you need more of them. More units means a bigger number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "u2",
+       "piece": "unitline",
+       "at": "full",
+       "name": "book",
+       "len": 8,
+       "lay": "double"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The book in inches, then centimeters. Which number is bigger?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bigger number?",
+      "must": true,
+      "options": [
+       {
+        "id": "in",
+        "t": "inches",
+        "hear": "inches"
+       },
+       {
+        "id": "cm",
+        "t": "centimeters",
+        "hear": "centimeters"
+       }
+      ],
+      "right": "cm",
+      "then": [
+       {
+        "op": "lay",
+        "id": "u2",
+        "how": "even"
+       },
+       {
+        "op": "count",
+        "id": "u2"
+       }
+      ],
+      "hint": "Smaller units, more of them.",
+      "not_yet": "Not quite yet. Centimeters are smaller, so you need more.",
+      "after": [
+       {
+        "t": "Centimeters! Smaller units, bigger number.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Smaller units give bigger numbers."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "id": "2-md-a-4-2",
+ "tag": "MATH · SAY THE UNIT",
+ "title": "Always add the unit",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.A.4-2",
+  "name": "Express the difference in a standard unit",
+  "slip": "Leaves off the unit"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Stick and straw",
+  "problem": "A stick is 12 cm and a straw is 4 cm. How much shorter is the straw? Include the unit.",
+  "kid_answer": "",
+  "answer": "8 cm",
+  "open": true
+ },
+ "facts": [
+  "12 - 4 = 8",
+  "10 - 6 = 4",
+  "4 + 8 = 12"
+ ],
+ "trick": "A number alone isn't enough. Say the unit: 8 what? 8 cm!",
+ "end": "8 centimeters!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a stick and a straw.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "l",
+         "piece": "lengths",
+         "at": "full",
+         "items": [
+          {
+           "name": "stick",
+           "len": 12,
+           "color": "orange"
+          },
+          {
+           "name": "straw",
+           "len": 4,
+           "color": "lime"
+          }
+         ]
+        }
+       ]
+      },
+      "How much shorter is the straw? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which answer is complete?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Complete answer?",
+      "options": [
+       {
+        "id": "n",
+        "t": "8",
+        "hear": "8"
+       },
+       {
+        "id": "u",
+        "t": "8 cm",
+        "hear": "8 cm"
+       }
+      ],
+      "right": "u",
+      "hint": "8 what?",
+      "reply": {
+       "n": [
+        "Lots of kids stop at the number.",
+        "But 8 what? 8 cm, 8 feet, 8 miles? The unit tells the size."
+       ],
+       "u": "Yes! Let's check it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Line them up. The straw stops at 4. The stick goes to 12.",
+       "do": [
+        {
+         "op": "measure",
+         "id": "l",
+         "when": 0.2
+        },
+        {
+         "op": "label",
+         "id": "l",
+         "when": 0.5
+        }
+       ]
+      },
+      "12 minus 4 is 8.",
+      "8 what? They were measured in centimeters. So it's 8 centimeters."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "l"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "10 - 6 = 4 [u]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A rope is 10 feet. A string is 6 feet. Pick the unit."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Which unit?",
+      "tiles": [
+       "cm",
+       "feet"
+      ],
+      "right": "feet",
+      "into": {
+       "id": "w",
+       "slot": "u"
+      },
+      "hint": "What unit were they measured in?",
+      "not_yet": "Not quite yet. They were measured in feet."
+     }
+    },
+    {
+     "say": "4 feet! Number and unit."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A number alone isn't enough. Say the unit: 8 what? 8 cm!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "12 - 4 = [a]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How much shorter is the straw? Include the unit."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "The answer",
+      "tiles": [
+       "8",
+       "8 cm"
+      ],
+      "right": "8 cm",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Number and unit.",
+      "not_yet": "Not quite yet. 8 what? Add the unit.",
+      "after": [
+       {
+        "t": "8 centimeters!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Write the number and the unit."
+    }
+   ]
+  }
+ ]
+}

@@ -97,3 +97,4 @@
 - page and pointofview take big: true too. Icons that wash out on cream pages: snow, rain, rock, bed. Pick colorful ones (sun, dog, owl, bee).
 - write piece: filled blanks make lines longer than the width guess, so keep any line with a blank under about 20 characters, or put the blank on its own line. keyboard now has a shift key (tap value shift).
 - polygon and geoboard take big: true. A geoboard is height-limited on the board, so big mostly helps the area legend.
+- benchmark cards have fixed pictures (an inch is the top part of a thumb). Say what the card shows. unitline has lay double (every unit twice as long).

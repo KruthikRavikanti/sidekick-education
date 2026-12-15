@@ -1,0 +1,346 @@
+{
+ "id": "2-md-a-3-1",
+ "tag": "MATH · HOW BIG IS A UNIT?",
+ "title": "Know your units",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.A.3-1",
+  "name": "Use benchmark lengths (an inch, a foot, a meter)",
+  "slip": "Has no sense of how big a unit is"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Paper clip",
+  "problem": "About how long is a paper clip: 1 inch or 1 foot?",
+  "kid_answer": "",
+  "answer": "about 1 inch",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Picture each unit. An inch is the top of your thumb. A foot is a ruler.",
+ "end": "About 1 inch!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two units.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "benchmark",
+         "at": "full",
+         "units": [
+          "inch",
+          "foot"
+         ],
+         "thing": "a paper clip"
+        }
+       ]
+      },
+      "How long is a paper clip? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "About how long is a paper clip?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About how long?",
+      "options": [
+       {
+        "id": "in",
+        "t": "1 inch",
+        "hear": "1 inch"
+       },
+       {
+        "id": "ft",
+        "t": "1 foot",
+        "hear": "1 foot"
+       }
+      ],
+      "right": "in",
+      "hint": "A foot is as long as a ruler.",
+      "reply": {
+       "ft": [
+        "Lots of kids don't have a picture of each unit yet.",
+        "A foot is as long as a whole ruler. A paper clip is much smaller."
+       ],
+       "in": "Yes! Let's look at the units."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's what each unit is like.",
+       "do": [
+        {
+         "op": "show",
+         "id": "b",
+         "when": 0.3
+        }
+       ]
+      },
+      "An inch is about the top part of your thumb.",
+      {
+       "t": "A paper clip is about that long. So about 1 inch.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "b",
+         "unit": "inch",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "benchmark",
+       "at": "full",
+       "units": [
+        "centimeter",
+        "meter"
+       ],
+       "thing": "a door"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! About how tall is a door?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About how tall?",
+      "must": true,
+      "options": [
+       {
+        "id": "cm",
+        "t": "2 centimeters",
+        "hear": "2 centimeters"
+       },
+       {
+        "id": "m",
+        "t": "2 meters",
+        "hear": "2 meters"
+       }
+      ],
+      "right": "m",
+      "hint": "A centimeter is tiny, like a fingernail.",
+      "not_yet": "Not quite yet. 2 centimeters is tiny. A door is tall.",
+      "then": [
+       {
+        "op": "show",
+        "id": "b2"
+       },
+       {
+        "op": "pick",
+        "id": "b2",
+        "unit": "meter"
+       }
+      ],
+      "after": "About 2 meters!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Picture each unit. An inch is the top of your thumb. A foot is a ruler!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "benchmark",
+       "at": "full",
+       "units": [
+        "inch",
+        "foot"
+       ],
+       "thing": "a paper clip"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "About how long is a paper clip?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About how long?",
+      "must": true,
+      "options": [
+       {
+        "id": "ft",
+        "t": "1 foot",
+        "hear": "1 foot"
+       },
+       {
+        "id": "in",
+        "t": "1 inch",
+        "hear": "1 inch"
+       }
+      ],
+      "right": "in",
+      "then": [
+       {
+        "op": "show",
+        "id": "b3"
+       },
+       {
+        "op": "pick",
+        "id": "b3",
+        "unit": "inch"
+       }
+      ],
+      "hint": "Think of a ruler. Is a clip that long?",
+      "not_yet": "Not quite yet. A foot is a whole ruler. A clip is small.",
+      "after": [
+       {
+        "t": "About 1 inch!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Picture the unit before you guess."
+    }
+   ]
+  }
+ ]
+}

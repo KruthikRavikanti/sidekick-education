@@ -1,0 +1,365 @@
+{
+ "id": "2-md-a-4-1",
+ "tag": "MATH · HOW MUCH LONGER?",
+ "title": "Find the difference",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.A.4-1",
+  "name": "Measure two objects and find the difference",
+  "slip": "Adds the lengths"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two ribbons",
+  "problem": "A red ribbon is 12 inches. A blue ribbon is 7 inches. How much longer is the red ribbon?",
+  "kid_answer": "",
+  "answer": "5 inches",
+  "open": true
+ },
+ "facts": [
+  "12 - 7 = 5",
+  "7 + 5 = 12",
+  "12 + 7 = 19",
+  "11 - 6 = 5",
+  "6 + 5 = 11"
+ ],
+ "trick": "How much longer? Line them up and find the extra part. Subtract.",
+ "end": "5 inches longer!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two ribbons.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "l",
+         "piece": "lengths",
+         "at": "full",
+         "items": [
+          {
+           "name": "red",
+           "len": 12,
+           "color": "orange"
+          },
+          {
+           "name": "blue",
+           "len": 7,
+           "color": "sun"
+          }
+         ]
+        }
+       ]
+      },
+      "How much longer is the red ribbon? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How much longer is the red ribbon?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How much longer?",
+      "options": [
+       {
+        "id": "add",
+        "t": "19 inches",
+        "hear": "19 inches"
+       },
+       {
+        "id": "sub",
+        "t": "5 inches",
+        "hear": "5 inches"
+       }
+      ],
+      "right": "sub",
+      "hint": "Find the extra part of red.",
+      "reply": {
+       "add": [
+        "12 plus 7 is 19, and lots of kids add the lengths.",
+        "But how much longer means the extra part. Let's line them up."
+       ],
+       "sub": "Yes! Let's see the extra part."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Line up the ends.",
+       "do": [
+        {
+         "op": "align",
+         "id": "l",
+         "when": 0.2
+        },
+        {
+         "op": "measure",
+         "id": "l",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Blue stops at 7. Red keeps going to 12.",
+       "do": [
+        {
+         "op": "label",
+         "id": "l",
+         "when": 0.3
+        }
+       ]
+      },
+      "The extra part is 8, 9, 10, 11, 12. That's 5 inches. 12 minus 7 is 5."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "l"
+      },
+      {
+       "op": "put",
+       "id": "l2",
+       "piece": "lengths",
+       "at": "full",
+       "items": [
+        {
+         "name": "pen",
+         "len": 11,
+         "color": "lime"
+        },
+        {
+         "name": "crayon",
+         "len": 6,
+         "color": "sun"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A pen is 11 centimeters. A crayon is 6. How much longer is the pen?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How much longer?",
+      "right": 5,
+      "proof": "11 - 6 = 5",
+      "tiles": [
+       17,
+       5,
+       6
+      ],
+      "slip": 17,
+      "then": [
+       {
+        "op": "measure",
+        "id": "l2"
+       },
+       {
+        "op": "label",
+        "id": "l2"
+       }
+      ],
+      "hint": "Subtract: 11 minus 6.",
+      "not_yet": "Not quite yet. That adds them. Find the extra part: subtract."
+     }
+    },
+    {
+     "say": "5 centimeters longer!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "How much longer? Line them up and find the extra part. Subtract!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "l2"
+      },
+      {
+       "op": "put",
+       "id": "l3",
+       "piece": "lengths",
+       "at": "full",
+       "items": [
+        {
+         "name": "red",
+         "len": 12,
+         "color": "orange"
+        },
+        {
+         "name": "blue",
+         "len": 7,
+         "color": "sun"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How much longer is the red ribbon?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How much longer?",
+      "right": 5,
+      "proof": "12 - 7 = 5",
+      "tiles": [
+       19,
+       5,
+       7
+      ],
+      "slip": 19,
+      "then": [
+       {
+        "op": "measure",
+        "id": "l3"
+       },
+       {
+        "op": "label",
+        "id": "l3"
+       }
+      ],
+      "hint": "12 minus 7.",
+      "not_yet": "Not quite yet. That adds them. Subtract to find the extra part.",
+      "after": [
+       {
+        "t": "5 inches longer!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Subtract to find how much longer."
+    }
+   ]
+  }
+ ]
+}
