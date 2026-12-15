@@ -1,0 +1,366 @@
+{
+ "id": "ri-3-4-1",
+ "tag": "READING · SUBJECT WORDS",
+ "title": "The text explains it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.3.4-1",
+  "name": "Determine meanings of general academic and domain-specific words",
+  "slip": "Uses everyday meanings for science words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Adapt",
+  "problem": "\"Animals adapt, or change over time, to survive.\" What does adapt mean?",
+  "kid_answer": "",
+  "answer": "change over time to survive",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Science texts often explain a word right after it. Look for or, which means, and commas.",
+ "end": "Change over time to survive!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence from a science book.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "cc",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "Animals adapt, or change over time, to survive.",
+         "word": "adapt,",
+         "clues": [
+          [
+           2,
+           5
+          ]
+         ],
+         "kind": "definition",
+         "meaning": "?"
+        }
+       ]
+      },
+      "What does adapt mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does adapt mean here?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Adapt means...",
+      "options": [
+       {
+        "id": "move",
+        "t": "move to a new home",
+        "hear": "move to a new home"
+       },
+       {
+        "id": "change",
+        "t": "change over time",
+        "hear": "change over time"
+       }
+      ],
+      "right": "change",
+      "hint": "Read the words right after it.",
+      "reply": {
+       "move": [
+        "Lots of kids guess from what a word means at home.",
+        "But the text tells you right after the word: or change over time."
+       ],
+       "change": "Yes! Let's see how the text tells you."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the science word: adapt.",
+       "do": [
+        {
+         "op": "word",
+         "id": "cc",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Right after it comes or. Or tells you what it means.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "cc",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The text gives the meaning itself. That's a definition clue.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "cc",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Adapt means change over time to survive.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "cc",
+         "value": "change over time",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cc"
+      },
+      {
+       "op": "put",
+       "id": "cc2",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "The Earth rotates, or spins, once a day.",
+       "word": "rotates,",
+       "clues": [
+        [
+         3,
+         4
+        ]
+       ],
+       "kind": "definition",
+       "meaning": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does rotates mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rotates means...",
+      "must": true,
+      "options": [
+       {
+        "id": "spins",
+        "t": "spins",
+        "hear": "spins"
+       },
+       {
+        "id": "shines",
+        "t": "shines",
+        "hear": "shines"
+       }
+      ],
+      "right": "spins",
+      "hint": "Look right after or.",
+      "not_yet": "Not quite yet. The text tells you: or spins.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "cc2"
+       },
+       {
+        "op": "fill",
+        "id": "cc2",
+        "value": "spins"
+       }
+      ],
+      "after": "Spins! The text told us."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Science texts often explain a word right after it. Look for or, which means, and commas!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cc2"
+      },
+      {
+       "op": "put",
+       "id": "cc3",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "Animals adapt, or change over time, to survive.",
+       "word": "adapt,",
+       "clues": [
+        [
+         2,
+         5
+        ]
+       ],
+       "kind": "definition",
+       "meaning": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does adapt mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Adapt means...",
+      "tiles": [
+       "move away",
+       "change over time",
+       "eat more"
+      ],
+      "right": "change over time",
+      "into": {
+       "id": "cc3",
+       "slot": "meaning"
+      },
+      "hint": "Look right after or.",
+      "not_yet": "Not quite yet. The text says it right after or.",
+      "after": [
+       {
+        "t": "Change over time to survive!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look for or after a science word."
+    }
+   ]
+  }
+ ]
+}

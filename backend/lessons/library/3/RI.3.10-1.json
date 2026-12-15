@@ -1,0 +1,371 @@
+{
+ "id": "ri-3-10-1",
+ "tag": "READING · ON YOUR OWN",
+ "title": "A paragraph at a time",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.3.10-1",
+  "name": "Read informational texts at the high end of the grades 2-3 band independently",
+  "slip": "Avoids nonfiction"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Octopus",
+  "problem": "Read the article on your own. What is the main idea?",
+  "kid_answer": "",
+  "answer": "Octopuses have amazing ways to survive.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read a paragraph at a time. After each one, ask: what did I learn? Then ask what it all adds up to.",
+ "end": "Amazing ways to survive!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article to read on your own.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Clever octopus",
+         "paragraphs": [
+          "An octopus is a sea animal with eight arms. Each arm is covered in suckers that grip and taste.",
+          "An octopus can change color to hide from enemies. It has no bones, so it can squeeze into tiny cracks. Octopuses have amazing ways to survive."
+         ]
+        }
+       ]
+      },
+      "Read it on your own, one paragraph at a time. Then let's check together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is the article mostly about?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Mostly about...",
+      "options": [
+       {
+        "id": "arms",
+        "t": "octopus arms",
+        "hear": "octopus arms"
+       },
+       {
+        "id": "survive",
+        "t": "how octopuses survive",
+        "hear": "how octopuses survive"
+       }
+      ],
+      "right": "survive",
+      "hint": "What do all the facts add up to?",
+      "reply": {
+       "arms": [
+        "Lots of kids stop at the first fact.",
+        "Arms come first, but every fact shows how an octopus survives."
+       ],
+       "survive": "Yes! Let's check each paragraph."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph one: suckers on the arms grip and taste.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Each arm",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Paragraph two: it changes color to hide, and squeezes into cracks.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "An octopus can change",
+         "style": "hl",
+         "when": 0.4
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "It has no bones",
+         "style": "hl",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Put it together: octopuses have amazing ways to survive.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Octopuses have amazing",
+         "style": "under",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: An octopus can change color.",
+        "B: An octopus is a kind of fish."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one did you learn from the article?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "I learned...",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Look back at paragraph two.",
+      "not_yet": "Not quite yet. The article says an octopus can change color. It never says it's a fish.",
+      "then": [],
+      "after": "A! An octopus can change color to hide."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read a paragraph at a time. After each one, ask: what did I learn? Then ask what it all adds up to!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "Clever octopus",
+       "paragraphs": [
+        "An octopus is a sea animal with eight arms. Each arm is covered in suckers that grip and taste.",
+        "An octopus can change color to hide from enemies. It has no bones, so it can squeeze into tiny cracks. Octopuses have amazing ways to survive."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the main idea?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Octopuses have...",
+      "must": true,
+      "options": [
+       {
+        "id": "arms",
+        "t": "eight arms",
+        "hear": "eight arms"
+       },
+       {
+        "id": "survive",
+        "t": "amazing ways to survive",
+        "hear": "amazing ways to survive"
+       }
+      ],
+      "right": "survive",
+      "hint": "What do all the facts add up to?",
+      "not_yet": "Not quite yet. Eight arms is one fact. What do all the facts show?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "Octopuses have amazing",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Amazing ways to survive!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A paragraph at a time, then put it together."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,373 @@
+{
+ "id": "ri-3-2-2",
+ "tag": "READING · KEY DETAILS",
+ "title": "Does it back up the main idea?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.3.2-2",
+  "name": "Recount key details and explain how they support the main idea",
+  "slip": "Lists details unrelated to the main idea"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Slow sloths",
+  "problem": "Main idea: sloths move slowly to save energy. Which details support it?",
+  "kid_answer": "",
+  "answer": "eat low-energy leaves; rest much of the day",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A key detail tells why the main idea is true. A fun fact can be true and still not back it up.",
+ "end": "Leaves and rest!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a main idea.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Sloths move slowly",
+          "to save energy."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which details back this up? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "A sloth's fur can look green. Does that show why sloths move slowly?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Does it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does green fur save energy?",
+      "reply": {
+       "yes": [
+        "Lots of kids list any fact they found.",
+        "Green fur is true and fun, but it doesn't show why sloths are slow."
+       ],
+       "no": "Yes! Let's find details that do."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "wb",
+       "piece": "web",
+       "at": "full",
+       "center": "slow to save energy",
+       "spokes": [
+        "?",
+        "?"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Sloths eat leaves, which give them very little energy. That backs it up.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "wb",
+         "slot": "s0",
+         "value": "eat low-energy leaves",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "They rest for much of the day. That saves energy too.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "wb",
+         "slot": "s1",
+         "value": "rest much of the day",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Green fur is fun to know, but it doesn't tell why they're slow.",
+       "do": [
+        {
+         "op": "add",
+         "id": "wb",
+         "text": "fur can look green",
+         "when": 0.4
+        },
+        {
+         "op": "color",
+         "id": "wb",
+         "i": 2,
+         "style": "orange",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "wb"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Owls are good",
+        "night hunters."
+       ],
+       "size": "big"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "supports it",
+        "just interesting"
+       ],
+       "cards": [
+        "big eyes see in the dark",
+        "owls lay eggs",
+        "quiet wings"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Owls are good night hunters. Sort the details."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b2",
+      "right": {
+       "big eyes see in the dark": 0,
+       "owls lay eggs": 1,
+       "quiet wings": 0
+      },
+      "hint": "Which ones help an owl hunt at night?",
+      "not_yet": "Not quite yet. Laying eggs is true, but it doesn't help an owl hunt at night.",
+      "after": "Big eyes and quiet wings help owls hunt at night!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A key detail tells why the main idea is true. A fun fact can be true and still not back it up!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "supports it",
+        "just interesting"
+       ],
+       "cards": [
+        "eat low-energy leaves",
+        "fur can look green",
+        "rest much of the day"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Sloths move slowly to save energy. Sort the details."
+     ]
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b3",
+      "right": {
+       "eat low-energy leaves": 0,
+       "fur can look green": 1,
+       "rest much of the day": 0
+      },
+      "hint": "Which ones show why sloths are slow?",
+      "not_yet": "Not quite yet. Green fur is just interesting. Leaves and rest explain the slow speed.",
+      "after": [
+       {
+        "t": "Leaves and rest!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Key details back up the main idea."
+    }
+   ]
+  }
+ ]
+}

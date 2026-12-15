@@ -1,0 +1,382 @@
+{
+ "id": "ri-3-6-1",
+ "tag": "READING · WHOSE VIEW?",
+ "title": "The author's view and mine",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.3.6-1",
+  "name": "Distinguish their own point of view from the author's",
+  "slip": "Assumes the author agrees with them"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Zoos",
+  "problem": "What does the author think about zoos? What do you think?",
+  "kid_answer": "",
+  "answer": "The author thinks zoos are good for animals. I can think something else.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find what the author thinks from the words. Your view can be different. Keep the two apart.",
+ "end": "Zoos are good, says the author!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what an author wrote.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Zoos keep animals safe. Many zoos help animals that are in danger. Zoos also teach visitors to care about wild animals.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "What does the author think? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the author have to agree with you?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Agree?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can two people think different things?",
+      "reply": {
+       "yes": [
+        "Lots of kids think the author sees it their way.",
+        "The author has a view. You have yours. They can be different."
+       ],
+       "no": "Yes! Let's find the author's view."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Look at the author's words: keep animals safe,",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "keep animals safe",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "help animals in danger, and teach visitors.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "help animals that are in danger",
+         "style": "hl",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "teach visitors",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "So the author thinks zoos are good for animals.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "tc",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "The author thinks",
+          "I might think"
+         ],
+         "cards": []
+        },
+        {
+         "op": "write",
+         "id": "tc",
+         "bin": 0,
+         "text": "zoos are good for animals",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "You might think wild animals belong in the wild. That's your view, and that's fine.",
+       "do": [
+        {
+         "op": "write",
+         "id": "tc",
+         "bin": 1,
+         "text": "animals belong in the wild",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tc"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Homework is helpful. It lets you practice what you learned. It also shows your family what you are doing.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does this author think about homework?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The author thinks...",
+      "must": true,
+      "options": [
+       {
+        "id": "help",
+        "t": "it's helpful",
+        "hear": "it's helpful"
+       },
+       {
+        "id": "bore",
+        "t": "it's boring",
+        "hear": "it's boring"
+       }
+      ],
+      "right": "help",
+      "hint": "Look at the first sentence.",
+      "not_yet": "Not quite yet. You might find it boring, but what does the author say?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "Homework is helpful",
+        "style": "hl"
+       }
+      ],
+      "after": "Helpful! That's the author's view, even if yours is different."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find what the author thinks from the words. Your view can be different. Keep the two apart!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Zoos keep animals safe. Many zoos help animals that are in danger. Zoos also teach visitors to care about wild animals.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the author think about zoos?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The author thinks zoos...",
+      "must": true,
+      "options": [
+       {
+        "id": "good",
+        "t": "are good for animals",
+        "hear": "are good for animals"
+       },
+       {
+        "id": "close",
+        "t": "should close",
+        "hear": "should close"
+       }
+      ],
+      "right": "good",
+      "hint": "Look at the author's words.",
+      "not_yet": "Not quite yet. The author says zoos keep animals safe and help them.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "keep animals safe",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Zoos are good, says the author!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The author's view and mine can differ."
+    }
+   ]
+  }
+ ]
+}

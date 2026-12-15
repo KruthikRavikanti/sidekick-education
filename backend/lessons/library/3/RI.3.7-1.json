@@ -1,0 +1,390 @@
+{
+ "id": "ri-3-7-1",
+ "tag": "READING · WORDS AND PICTURES",
+ "title": "What the map adds",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.3.7-1",
+  "name": "Use maps, photos, and diagrams along with the words to show understanding",
+  "slip": "Ignores visuals"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Monarch trip",
+  "problem": "The text says monarchs fly to Mexico each fall. Use the map too: which way do they fly?",
+  "kid_answer": "",
+  "answer": "south, from Canada to Mexico",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Words tell some facts. Maps and diagrams show more. Use both.",
+ "end": "South!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what the text says.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Every fall, monarch butterflies",
+          "make a long trip to Mexico,",
+          "where it is warm."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which way do they fly? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do the words tell you which way they fly?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Do they?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look for north or south in the words.",
+      "reply": {
+       "yes": [
+        "Lots of kids skip the map.",
+        "The words say Mexico, but not which way. The map shows that."
+       ],
+       "no": "Yes! Let's use the map."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "m",
+       "piece": "map",
+       "at": "full",
+       "cols": 3,
+       "rows": 4,
+       "things": [
+        {
+         "icon": "butterfly",
+         "name": "Canada",
+         "cell": "B1"
+        },
+        {
+         "icon": "sun",
+         "name": "Mexico",
+         "cell": "B4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Many monarchs start in Canada, at the top of the map.",
+       "do": [
+        {
+         "op": "color",
+         "id": "m",
+         "cell": "B1",
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Mexico is at the bottom.",
+       "do": [
+        {
+         "op": "color",
+         "id": "m",
+         "cell": "B4",
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The arrow says the top is north. So they fly south.",
+       "do": [
+        {
+         "op": "path",
+         "id": "m",
+         "cells": [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      "The words told us where. The map showed us which way."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "diagram",
+       "at": "full",
+       "kind": "watercycle",
+       "labels": [
+        "evaporation",
+        "condensation",
+        "collection"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The words say rain falls from clouds. Tap the part of the diagram that shows it."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the rain",
+      "on": "d2",
+      "value": "precipitation",
+      "hint": "Look under the cloud.",
+      "not_yet": "Not quite yet. Find where water falls from the cloud.",
+      "then": [
+       {
+        "op": "label",
+        "id": "d2",
+        "part": "precipitation",
+        "show": true
+       }
+      ],
+      "after": "Precipitation! The diagram shows the rain and names it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Words tell some facts. Maps and diagrams show more. Use both!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "map",
+       "at": "full",
+       "cols": 3,
+       "rows": 4,
+       "things": [
+        {
+         "icon": "butterfly",
+         "name": "Canada",
+         "cell": "B1"
+        },
+        {
+         "icon": "sun",
+         "name": "Mexico",
+         "cell": "B4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which way do monarchs fly in fall?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "They fly...",
+      "must": true,
+      "options": [
+       {
+        "id": "north",
+        "t": "north",
+        "hear": "north"
+       },
+       {
+        "id": "south",
+        "t": "south",
+        "hear": "south"
+       }
+      ],
+      "right": "south",
+      "hint": "Which way is Mexico on the map?",
+      "not_yet": "Not quite yet. Mexico is at the bottom, and the bottom is south.",
+      "then": [
+       {
+        "op": "path",
+        "id": "m3",
+        "cells": [
+         "B1",
+         "B2",
+         "B3",
+         "B4"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "South!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the words and the picture."
+    }
+   ]
+  }
+ ]
+}

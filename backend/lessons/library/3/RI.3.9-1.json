@@ -1,0 +1,384 @@
+{
+ "id": "ri-3-9-1",
+ "tag": "READING · TWO TEXTS",
+ "title": "Big points, not small details",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.3.9-1",
+  "name": "Compare and contrast the most important points and details of two texts on the same topic",
+  "slip": "Compares minor details"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two recycling texts",
+  "problem": "What important point do both recycling texts share? What is different?",
+  "kid_answer": "",
+  "answer": "Both: it keeps trash out of landfills. Different: new things vs saving trees.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Compare the big points first. Then the small details.",
+ "end": "Out of landfills!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two texts about recycling.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Recycling Helps",
+          "text": "Recycling turns old things into new things. It keeps trash out of landfills. Old cans can become new cans."
+         },
+         "right": {
+          "title": "Why Recycle?",
+          "text": "Recycling saves trees and other resources. It keeps trash out of landfills. Old paper can become new paper."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two texts about recycling. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which important point is in both texts?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In both",
+      "options": [
+       {
+        "id": "land",
+        "t": "less trash in landfills",
+        "hear": "less trash in landfills"
+       },
+       {
+        "id": "cans",
+        "t": "new cans",
+        "hear": "new cans"
+       }
+      ],
+      "right": "land",
+      "hint": "Check both texts.",
+      "reply": {
+       "cans": [
+        "Lots of kids compare small details.",
+        "Cans are only in one text, and it's a small detail. Look for a big point in both."
+       ],
+       "land": "Yes! Let's compare."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Both say recycling keeps trash out of landfills. That's a big shared point.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "It keeps trash",
+         "style": "lime",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "It keeps trash",
+         "style": "lime",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Different big points: one says old things become new. The other says it saves trees.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "Recycling turns",
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "Recycling saves",
+         "style": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Cans and paper are small examples. They matter less.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "Old cans",
+         "style": "hl",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "Old paper",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "big point",
+        "small detail"
+       ],
+       "cards": [
+        "saves trees",
+        "paper becomes paper"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them: big point or small detail?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b2",
+      "right": {
+       "saves trees": 0,
+       "paper becomes paper": 1
+      },
+      "hint": "Which one is one small example?",
+      "not_yet": "Not quite yet. Paper is one small example. Saving trees is a big point.",
+      "after": "Saving trees is the big point. Paper is a small example."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Compare the big points first. Then the small details!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Recycling Helps",
+        "text": "Recycling turns old things into new things. It keeps trash out of landfills. Old cans can become new cans."
+       },
+       "right": {
+        "title": "Why Recycle?",
+        "text": "Recycling saves trees and other resources. It keeps trash out of landfills. Old paper can become new paper."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What important point do both texts share?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In both",
+      "must": true,
+      "options": [
+       {
+        "id": "cans",
+        "t": "new cans",
+        "hear": "new cans"
+       },
+       {
+        "id": "land",
+        "t": "less trash in landfills",
+        "hear": "less trash in landfills"
+       }
+      ],
+      "right": "land",
+      "hint": "Check both texts.",
+      "not_yet": "Not quite yet. Find the big point both texts share.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "side": 0,
+        "match": "It keeps trash",
+        "style": "lime"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "side": 1,
+        "match": "It keeps trash",
+        "style": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Out of landfills!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Compare big points first."
+    }
+   ]
+  }
+ ]
+}

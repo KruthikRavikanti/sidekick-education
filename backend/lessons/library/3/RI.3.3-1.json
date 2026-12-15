@@ -1,0 +1,367 @@
+{
+ "id": "ri-3-3-1",
+ "tag": "READING · CAUSE AND EFFECT",
+ "title": "Why did it happen?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.3.3-1",
+  "name": "Describe relationships between events, ideas, or steps using time, sequence, cause and effect words",
+  "slip": "Reverses cause and effect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The flood",
+  "problem": "\"The river flooded because it rained for days.\" What is the cause? What is the effect?",
+  "kid_answer": "",
+  "answer": "cause: rain for days; effect: the flood",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The cause is why it happened. The effect is what happened. Because points to the cause.",
+ "end": "Rain, then the flood!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "The river flooded because it rained for days.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "What is the cause? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What happened first, the rain or the flood?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First",
+      "options": [
+       {
+        "id": "rain",
+        "t": "the rain",
+        "hear": "the rain"
+       },
+       {
+        "id": "flood",
+        "t": "the flood",
+        "hear": "the flood"
+       }
+      ],
+      "right": "rain",
+      "hint": "Can a flood make it rain?",
+      "reply": {
+       "flood": [
+        "Lots of kids mix up the cause and the effect.",
+        "The flood is in the sentence first, but the rain came first. The rain caused it."
+       ],
+       "rain": "Yes! Let's name the cause and the effect."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Look for the word because. It points to the cause.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "because",
+         "style": "circle",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The cause: it rained for days.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "ce",
+         "piece": "causeeffect",
+         "at": "full",
+         "causes": [
+          "?"
+         ],
+         "effects": [
+          "?"
+         ],
+         "signal": "so",
+         "big": true
+        },
+        {
+         "op": "fill",
+         "id": "ce",
+         "slot": "c0",
+         "value": "rain for days",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The effect: the river flooded.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "ce",
+         "slot": "e0",
+         "value": "the river flooded",
+         "when": 0.4
+        }
+       ]
+      },
+      "Read it the other way: it rained for days, so the river flooded."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "ce"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "The plant died because it got no water.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the cause?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The cause",
+      "must": true,
+      "options": [
+       {
+        "id": "water",
+        "t": "it got no water",
+        "hear": "it got no water"
+       },
+       {
+        "id": "died",
+        "t": "the plant died",
+        "hear": "the plant died"
+       }
+      ],
+      "right": "water",
+      "hint": "Which part comes after because?",
+      "not_yet": "Not quite yet. The plant dying is what happened. Why did it happen?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "because",
+        "style": "circle"
+       }
+      ],
+      "after": "No water! That's the cause."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The cause is why it happened. The effect is what happened. Because points to the cause!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "The river flooded because it rained for days.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the cause?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The cause",
+      "must": true,
+      "options": [
+       {
+        "id": "flood",
+        "t": "the river flooded",
+        "hear": "the river flooded"
+       },
+       {
+        "id": "rain",
+        "t": "it rained for days",
+        "hear": "it rained for days"
+       }
+      ],
+      "right": "rain",
+      "hint": "Because points to the cause.",
+      "not_yet": "Not quite yet. The flood is the effect. What made it happen?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "because",
+        "style": "circle"
+       }
+      ],
+      "after": [
+       {
+        "t": "Rain, then the flood!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Because points to the cause."
+    }
+   ]
+  }
+ ]
+}

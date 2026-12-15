@@ -111,6 +111,9 @@ Made by `python -m backend.lessons kit` from `kit/helpers.js`. Do not edit by ha
 
 - `ORG(dflt, arrows)`
 
+**The organizer look, shared by every piece built on ORG (storymap, tchart), so a lesson that uses only one of them still gets it.**
+
+
 **Fill-in forms: labelled boxes with blanks, and an optional sentence the piece builds from what is in them.**
 
 - `CAP(t)`

@@ -1,0 +1,366 @@
+{
+ "id": "ri-3-5-1",
+ "tag": "READING · FIND IT FAST",
+ "title": "Use the page parts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.3.5-1",
+  "name": "Use text features and search tools (key words, sidebars, hyperlinks) to find information",
+  "slip": "Reads everything instead of scanning"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Honeybees page",
+  "problem": "Use the page to find how long a worker bee lives.",
+  "kid_answer": "",
+  "answer": "about six weeks in summer",
+  "open": true
+ },
+ "facts": [],
+ "trick": "To find one fact fast, don't read every word. Check the heading, the sidebar, links, and the search box.",
+ "end": "The sidebar had it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a web page.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "wp",
+         "piece": "webpage",
+         "at": "full",
+         "address": "kidsbugs.example/bees",
+         "tabs": [
+          "Home",
+          "Bugs",
+          "Games"
+         ],
+         "title": "Honeybees",
+         "text": "Honeybees live in hives and make honey. Read about [how bees make honey].",
+         "side": "Fast fact: a worker bee lives about six weeks in summer.",
+         "icon": "bee"
+        }
+       ]
+      },
+      "How long does a worker bee live? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To find one fact fast, should you read every word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every word?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is there a faster way?",
+      "reply": {
+       "yes": [
+        "Lots of kids read the whole page, top to bottom.",
+        "Page parts help you jump right to the fact."
+       ],
+       "no": "Yes! Let's use the page parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The heading tells what the page is about: honeybees.",
+       "do": [
+        {
+         "op": "name",
+         "id": "wp",
+         "part": "heading",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "A sidebar holds extra facts. Here's how long a worker bee lives.",
+       "do": [
+        {
+         "op": "name",
+         "id": "wp",
+         "part": "sidebar",
+         "show": true,
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "wp",
+         "part": "sidebar",
+         "style": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "A link takes you to another page about one idea.",
+       "do": [
+        {
+         "op": "name",
+         "id": "wp",
+         "part": "link",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The search box finds pages with your key words.",
+       "do": [
+        {
+         "op": "name",
+         "id": "wp",
+         "part": "search",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "wp"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "You want to learn",
+        "what owls eat."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which key words would you type in the search box?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Search for",
+      "must": true,
+      "options": [
+       {
+        "id": "key",
+        "t": "what owls eat",
+        "hear": "what owls eat"
+       },
+       {
+        "id": "vague",
+        "t": "cool birds",
+        "hear": "cool birds"
+       }
+      ],
+      "right": "key",
+      "hint": "Which words match what you want to know?",
+      "not_yet": "Not quite yet. Cool birds is too wide. Use the words for what you want: owls and eat.",
+      "then": [],
+      "after": "What owls eat! Short and exact."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To find one fact fast, don't read every word. Check the heading, the sidebar, links, and the search box!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "wp3",
+       "piece": "webpage",
+       "at": "full",
+       "address": "kidsbugs.example/bees",
+       "tabs": [
+        "Home",
+        "Bugs",
+        "Games"
+       ],
+       "title": "Honeybees",
+       "text": "Honeybees live in hives and make honey. Read about [how bees make honey].",
+       "side": "Fast fact: a worker bee lives about six weeks in summer.",
+       "icon": "bee"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Tap the part that tells how long a worker bee lives."
+     ]
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the part with the fact",
+      "on": "wp3",
+      "right": [
+       5
+      ],
+      "hint": "Extra facts sit at the side.",
+      "not_yet": "Not quite yet. Look for the fast fact at the side.",
+      "then": [
+       {
+        "op": "color",
+        "id": "wp3",
+        "part": "sidebar",
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "The sidebar had it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the page parts to find it fast."
+    }
+   ]
+  }
+ ]
+}

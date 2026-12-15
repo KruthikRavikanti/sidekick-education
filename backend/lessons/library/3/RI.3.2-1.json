@@ -1,0 +1,372 @@
+{
+ "id": "ri-3-2-1",
+ "tag": "READING · MAIN IDEA",
+ "title": "What do the details add up to?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.3.2-1",
+  "name": "Determine the main idea",
+  "slip": "Picks the first sentence or a detail"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Camels",
+  "problem": "What is the main idea of this paragraph?",
+  "kid_answer": "",
+  "answer": "Camels are built for life in the desert.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The main idea is what all the details add up to. It isn't always the first sentence.",
+ "end": "Built for the desert!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a paragraph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Desert camels",
+         "paragraphs": [
+          "Camels can go many days without drinking water. Their wide feet keep them from sinking into the sand. Long eyelashes keep blowing sand out of their eyes. Camels are built for life in the desert."
+         ]
+        }
+       ]
+      },
+      "What is the main idea? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the main idea always the first sentence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always first?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Read to the end.",
+      "reply": {
+       "yes": [
+        "Lots of kids pick the first sentence every time.",
+        "Sometimes the main idea comes last. Read every sentence first."
+       ],
+       "no": "Yes! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The first sentence is a detail: camels can go days without water.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Camels can go",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Wide feet and long eyelashes are details too.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Their wide feet",
+         "style": "hl",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Long eyelashes",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "What do they add up to?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "wb",
+         "piece": "web",
+         "at": "full",
+         "center": "?",
+         "spokes": [
+          "no water for days",
+          "wide feet",
+          "long eyelashes"
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "Camels are built for life in the desert. That's the last sentence, and it's the main idea.",
+       "do": [
+        {
+         "op": "center",
+         "id": "wb",
+         "text": "built for the desert",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "wb"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Tap the main idea.",
+       "sentences": [
+        "Penguins can't fly.",
+        "But they are amazing swimmers.",
+        "Their wings work like flippers.",
+        "They dive deep to catch fish."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the sentence that tells the main idea."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the main idea",
+      "on": "e2",
+      "right": [
+       1
+      ],
+      "hint": "Which sentence do the others back up?",
+      "not_yet": "Not quite yet. Flippers and diving deep both show one thing. Which sentence says it?",
+      "then": [
+       {
+        "op": "light",
+        "id": "e2",
+        "i": 1
+       }
+      ],
+      "after": "They are amazing swimmers! The other sentences back it up."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The main idea is what all the details add up to. It isn't always the first sentence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "Desert camels",
+       "paragraphs": [
+        "Camels can go many days without drinking water. Their wide feet keep them from sinking into the sand. Long eyelashes keep blowing sand out of their eyes. Camels are built for life in the desert."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the main idea?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Camels are...",
+      "must": true,
+      "options": [
+       {
+        "id": "water",
+        "t": "days without water",
+        "hear": "days without water"
+       },
+       {
+        "id": "built",
+        "t": "built for the desert",
+        "hear": "built for the desert"
+       }
+      ],
+      "right": "built",
+      "hint": "What do all the details add up to?",
+      "not_yet": "Not quite yet. Going without water is one detail. What do they all show?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "Camels are built",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Built for the desert!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Add up the details."
+    }
+   ]
+  }
+ ]
+}

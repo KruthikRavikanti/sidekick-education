@@ -192,3 +192,10 @@
 - `replace` swaps the whole token, punctuation included: replace "dessert" with "desert." to keep the period.
 - An order turn's card must fit its ask: three items of about 12 letters each is the limit at full width.
 - When a poem is highlighted line by line, `clear` before each new line so only the line being read is lit.
+
+## Grade 3 informational reading (RI.3)
+- Kit fix: tchart drew as loose text because the organizer CSS lived in storymap.js, and a lesson page only carries the pieces it uses. The shared organizer CSS now sits in helpers.js. A one-off audit found no other piece or helper that leans on CSS from a different piece.
+- An evidence piece with four long sentences fails the phone check in big print once a quotation is added; keep big print for short sentences only.
+- The webpage piece has no `indexOf`, so a tap turn on it uses `right` with the part's place in the list (address, menu, search, heading, link, sidebar, picture).
+- Long answer chips ("Octopuses have amazing ways to survive.") make the turn card fail the fit check. Put the shared start in the ask ("Octopuses have...") and keep the chips short.
+- Facts checked for these texts: seasons come from Earth's tilt; octopuses have no bones; camels' wide feet and long lashes; sloths' low-energy leaf diet; monarchs fly south to Mexico in fall; worker bees live about six weeks in summer.
