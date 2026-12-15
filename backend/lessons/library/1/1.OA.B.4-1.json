@@ -1,0 +1,356 @@
+{
+ "id": "1-oa-b-4-1",
+ "tag": "MATH · THINK ADDITION",
+ "title": "Take away by thinking add",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.B.4-1",
+  "name": "Solve 10 - 8 by thinking 8 + ? = 10",
+  "slip": "Doesn't use adding to help subtract"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Think addition",
+  "problem": "Use 8 + ? = 10 to solve 10 - 8.",
+  "kid_answer": "",
+  "answer": "2",
+  "open": true
+ },
+ "facts": [
+  "8 + 2 = 10",
+  "10 - 8 = 2",
+  "9 + 6 = 15",
+  "15 - 9 = 6",
+  "10 + 8 = 18",
+  "8 + 1 = 9",
+  "9 + 1 = 10",
+  "10 + 1 = 11",
+  "11 + 1 = 12",
+  "12 + 1 = 13",
+  "13 + 1 = 14",
+  "14 + 1 = 15"
+ ],
+ "trick": "To take away, ask: what do I add to get back to the whole?",
+ "end": "2! 8 and 2 make 10.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 10, cut into 8 and a missing part.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "",
+           "segs": [
+            {
+             "w": 8,
+             "t": "8"
+            },
+            {
+             "w": 2,
+             "t": "?"
+            }
+           ],
+           "total": "10"
+          }
+         ]
+        }
+       ]
+      },
+      "10 take away 8. Can adding help? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can 8 plus something equals 10 help us solve 10 minus 8?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can adding help?",
+      "options": [
+       {
+        "id": "no",
+        "t": "No",
+        "hear": "No, only counting back"
+       },
+       {
+        "id": "yes",
+        "t": "Yes",
+        "hear": "Yes, 8 plus something is 10"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look at the bar. 8 and what make 10?",
+      "reply": {
+       "no": [
+        "Lots of kids think taking away only means counting back.",
+        "But adding and taking away are partners. The missing part is the answer!"
+       ],
+       "yes": "Yes! Let's find the missing part."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "10 minus 8 asks: 8 and what make 10?",
+      {
+       "t": "Start at 8. Hop up to 10.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "np",
+         "piece": "numberpath",
+         "at": "full",
+         "to": 12,
+         "on": 8
+        }
+       ]
+      },
+      {
+       "t": "One, two hops.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "np",
+         "n": 2,
+         "when": 0.3
+        }
+       ]
+      },
+      "8 plus 2 is 10. So 10 minus 8 is 2."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "np"
+      },
+      {
+       "op": "put",
+       "id": "np2",
+       "piece": "numberpath",
+       "at": "full",
+       "to": 16,
+       "on": 9
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 15 minus 9. Think: 9 plus what is 15? Hop from 9 up to 15."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Hop to 15",
+      "on": "np2",
+      "right": 15,
+      "hint": "Hop one square at a time and count your hops.",
+      "not_yet": "Not quite yet. Stop right on 15.",
+      "after": "6 hops! 9 plus 6 is 15, so 15 minus 9 is 6."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To take away, ask: what do I add to get back to the whole!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "np2"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 8,
+           "t": "8"
+          },
+          {
+           "w": 2,
+           "t": "?"
+          }
+         ],
+         "total": "10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Use 8 plus something equals 10 to solve 10 minus 8."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "10 - 8 = ?",
+      "right": 2,
+      "proof": "10 - 8 = 2",
+      "tiles": [
+       18,
+       2,
+       3
+      ],
+      "slip": 18,
+      "then": [
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 1,
+        "t": "2"
+       }
+      ],
+      "hint": "8 plus what is 10?",
+      "not_yet": "Not quite yet. Think 8 plus something makes 10.",
+      "after": [
+       {
+        "t": "2! 8 and 2 make 10.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Every take-away fact has an adding fact hiding inside."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "id": "1-oa-c-5-2",
+ "tag": "MATH · COUNT BACK",
+ "title": "Count back from 12",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.C.5-2",
+  "name": "Count back to subtract small numbers",
+  "slip": "Counts the start number as the first step back"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Count back",
+  "problem": "12 - 3 = ?",
+  "kid_answer": "",
+  "answer": "9",
+  "open": true
+ },
+ "facts": [
+  "12 - 3 = 9",
+  "11 - 2 = 9",
+  "12 - 1 = 11",
+  "11 - 1 = 10",
+  "10 - 1 = 9",
+  "8 + 1 = 9",
+  "9 + 1 = 10",
+  "10 + 1 = 11",
+  "11 + 1 = 12",
+  "12 + 1 = 13",
+  "13 + 1 = 14",
+  "14 + 1 = 15"
+ ],
+ "trick": "Stand on the big number. Count only the hops back.",
+ "end": "9! 11, 10, 9.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number path. The counter is on 12.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "np",
+         "piece": "numberpath",
+         "at": "full",
+         "to": 15,
+         "on": 12
+        }
+       ]
+      },
+      "12 minus 3. Let's count back. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think 12 minus 3 is?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "12 - 3 = ?",
+      "options": [
+       {
+        "id": "ten",
+        "t": "10",
+        "hear": "10"
+       },
+       {
+        "id": "right",
+        "t": "9",
+        "hear": "9"
+       }
+      ],
+      "right": "right",
+      "hint": "We're on 12. Where does the first hop back land?",
+      "reply": {
+       "ten": [
+        "Lots of kids say 12, 11, 10, counting the 12 as a step.",
+        "But we're standing on 12. The first hop back lands on 11."
+       ],
+       "right": "Yes! Let's hop back to check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Stand on 12. Don't count it.",
+      {
+       "t": "Hop back one: 11.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "np",
+         "n": -1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Hop back two: 10.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "np",
+         "n": -1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Hop back three: 9.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "np",
+         "n": -1,
+         "when": 0.4
+        }
+       ]
+      },
+      "3 hops back from 12 lands on 9."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "np"
+      },
+      {
+       "op": "put",
+       "id": "np2",
+       "piece": "numberpath",
+       "at": "full",
+       "to": 15,
+       "on": 11
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 11 minus 2. Start on 11 and hop back 2."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "11 - 2",
+      "on": "np2",
+      "right": 9,
+      "hint": "First hop back lands on 10.",
+      "not_yet": "Not quite yet. Hop back just 2 from 11.",
+      "after": "9! 10, 9."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Stand on the big number. Count only the hops back!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "np2"
+      },
+      {
+       "op": "put",
+       "id": "np3",
+       "piece": "numberpath",
+       "at": "full",
+       "to": 15,
+       "on": 12
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "12 minus 3. Count back."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "12 - 3 = ?",
+      "right": 9,
+      "proof": "12 - 3 = 9",
+      "tiles": [
+       10,
+       9,
+       15
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "hop",
+        "id": "np3",
+        "n": -3
+       }
+      ],
+      "hint": "Start on 12: 11, 10, 9.",
+      "not_yet": "Not quite yet. Don't count the 12. Hop back 3 times.",
+      "after": [
+       {
+        "t": "9! 11, 10, 9.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count back the hops, not the number you start on."
+    }
+   ]
+  }
+ ]
+}

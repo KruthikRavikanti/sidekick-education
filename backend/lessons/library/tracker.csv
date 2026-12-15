@@ -169,10 +169,10 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 168,1.OA.B.3-1,1,Math,Operations & Algebraic Thinking,Use properties to add and subtract,Switch the order of addends (3 + 8 = 8 + 3),done,1/1.OA.B.3-1.json,pass,pass,2026-12-15 00:41,switch order: tape bars same length
 169,1.OA.B.3-2,1,Math,Operations & Algebraic Thinking,Use properties to add and subtract,Group addends to make tens (2 + 6 + 4 = 2 + 10),done,1/1.OA.B.3-2.json,pass,pass,2026-12-15 00:41,group to make ten in any order
 170,1.OA.B.3-3,1,Math,Operations & Algebraic Thinking,Use properties to add and subtract,Know subtraction is not commutative,done,1/1.OA.B.3-3.json,pass,pass,2026-12-15 00:41,subtraction order matters; cookies
-171,1.OA.B.4-1,1,Math,Operations & Algebraic Thinking,Subtraction as finding a missing addend,Solve 10 - 8 by thinking 8 + ? = 10,todo,1/1.OA.B.4-1.json,,,,
-172,1.OA.B.4-2,1,Math,Operations & Algebraic Thinking,Subtraction as finding a missing addend,Use fact families to check answers,todo,1/1.OA.B.4-2.json,,,,
-173,1.OA.C.5-1,1,Math,Operations & Algebraic Thinking,Count on and count back,Count on from the larger addend,todo,1/1.OA.C.5-1.json,,,,
-174,1.OA.C.5-2,1,Math,Operations & Algebraic Thinking,Count on and count back,Count back to subtract small numbers,todo,1/1.OA.C.5-2.json,,,,
+171,1.OA.B.4-1,1,Math,Operations & Algebraic Thinking,Subtraction as finding a missing addend,Solve 10 - 8 by thinking 8 + ? = 10,done,1/1.OA.B.4-1.json,pass,pass,2026-12-15 00:45,think addition; hop up
+172,1.OA.B.4-2,1,Math,Operations & Algebraic Thinking,Subtraction as finding a missing addend,Use fact families to check answers,done,1/1.OA.B.4-2.json,pass,pass,2026-12-15 00:44,fact family: whole first when taking away
+173,1.OA.C.5-1,1,Math,Operations & Algebraic Thinking,Count on and count back,Count on from the larger addend,done,1/1.OA.C.5-1.json,pass,pass,2026-12-15 00:43,"count on: start on 8, count hops"
+174,1.OA.C.5-2,1,Math,Operations & Algebraic Thinking,Count on and count back,Count back to subtract small numbers,done,1/1.OA.C.5-2.json,pass,pass,2026-12-15 00:44,"count back: hops, not the start"
 175,1.OA.C.6-1,1,Math,Operations & Algebraic Thinking,Add and subtract within 20,Add and subtract within 10 fluently,todo,1/1.OA.C.6-1.json,,,,
 176,1.OA.C.6-2,1,Math,Operations & Algebraic Thinking,Add and subtract within 20,Make ten to add (8 + 6 = 8 + 2 + 4),todo,1/1.OA.C.6-2.json,,,,
 177,1.OA.C.6-3,1,Math,Operations & Algebraic Thinking,Add and subtract within 20,Use doubles and near doubles (6 + 7 = 6 + 6 + 1),todo,1/1.OA.C.6-3.json,,,,

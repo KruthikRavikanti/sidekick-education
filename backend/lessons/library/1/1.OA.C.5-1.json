@@ -1,0 +1,327 @@
+{
+ "id": "1-oa-c-5-1",
+ "tag": "MATH · COUNT ON",
+ "title": "Start on 8, then hop",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.C.5-1",
+  "name": "Count on from the larger addend",
+  "slip": "Counts the start number as the first hop"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Count on",
+  "problem": "8 + 3 = ?",
+  "kid_answer": "",
+  "answer": "11",
+  "open": true
+ },
+ "facts": [
+  "8 + 3 = 11",
+  "9 + 2 = 11",
+  "8 + 1 = 9",
+  "9 + 1 = 10",
+  "10 + 1 = 11",
+  "11 + 1 = 12",
+  "12 + 1 = 13",
+  "13 + 1 = 14",
+  "14 + 1 = 15"
+ ],
+ "trick": "Say the big number, then count the hops: one, two, three.",
+ "end": "11! 9, 10, 11.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number path. The counter is on 8.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "np",
+         "piece": "numberpath",
+         "at": "full",
+         "to": 15,
+         "on": 8
+        }
+       ]
+      },
+      "8 plus 3. Let's count on. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think 8 plus 3 is?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "8 + 3 = ?",
+      "options": [
+       {
+        "id": "ten",
+        "t": "10",
+        "hear": "10"
+       },
+       {
+        "id": "right",
+        "t": "11",
+        "hear": "11"
+       }
+      ],
+      "right": "right",
+      "hint": "We're already on 8. Where does the first hop land?",
+      "reply": {
+       "ten": [
+        "Lots of kids say 8, 9, 10, counting the 8 as a hop.",
+        "But we're already standing on 8. The first hop lands on 9."
+       ],
+       "right": "Yes! Let's hop to check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Stand on 8. Don't count it, we're already here.",
+      {
+       "t": "Hop one: 9.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "np",
+         "n": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Hop two: 10.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "np",
+         "n": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Hop three: 11.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "np",
+         "n": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      "3 hops from 8 lands on 11."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "np"
+      },
+      {
+       "op": "put",
+       "id": "np2",
+       "piece": "numberpath",
+       "at": "full",
+       "to": 15,
+       "on": 9
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 9 plus 2. Start on 9 and hop 2."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "9 + 2",
+      "on": "np2",
+      "right": 11,
+      "hint": "First hop lands on 10.",
+      "not_yet": "Not quite yet. Hop just 2 from 9.",
+      "after": "11! 10, 11."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say the big number, then count the hops: one, two, three!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "np2"
+      },
+      {
+       "op": "put",
+       "id": "np3",
+       "piece": "numberpath",
+       "at": "full",
+       "to": 15,
+       "on": 8
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "8 plus 3. Count on."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "8 + 3 = ?",
+      "right": 11,
+      "proof": "8 + 3 = 11",
+      "tiles": [
+       10,
+       11,
+       12
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "hop",
+        "id": "np3",
+        "n": 3
+       }
+      ],
+      "hint": "Start on 8: 9, 10, 11.",
+      "not_yet": "Not quite yet. Don't count the 8. Hop 3 times from 8.",
+      "after": [
+       {
+        "t": "11! 9, 10, 11.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Start on the bigger number. Count only the hops."
+    }
+   ]
+  }
+ ]
+}

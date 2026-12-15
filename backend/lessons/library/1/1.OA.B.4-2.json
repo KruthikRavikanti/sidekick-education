@@ -1,0 +1,435 @@
+{
+ "id": "1-oa-b-4-2",
+ "tag": "MATH · FACT FAMILIES",
+ "title": "The whole goes in the right spot",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.B.4-2",
+  "name": "Use fact families to check answers",
+  "slip": "Puts the whole in the wrong spot"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Fact family",
+  "problem": "Write the 4 facts in the family for 6, 7, 13.",
+  "kid_answer": "",
+  "answer": "6 + 7 = 13, 7 + 6 = 13, 13 - 6 = 7, 13 - 7 = 6",
+  "open": true
+ },
+ "facts": [
+  "6 + 7 = 13",
+  "7 + 6 = 13",
+  "13 - 6 = 7",
+  "13 - 7 = 6",
+  "4 + 9 = 13",
+  "9 + 4 = 13",
+  "13 - 4 = 9",
+  "13 - 9 = 4"
+ ],
+ "trick": "Find the whole. It goes last when you add, and first when you take away.",
+ "end": "13 - 7 = 6! The whole goes first.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a bar: 6 and 7 make 13.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "",
+           "segs": [
+            {
+             "w": 6,
+             "t": "6"
+            },
+            {
+             "w": 7,
+             "t": "7"
+            }
+           ],
+           "total": "13"
+          }
+         ]
+        }
+       ]
+      },
+      "Here's the family for 6, 7, and 13. Which facts belong? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which fact is true?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is true?",
+      "options": [
+       {
+        "id": "wrong",
+        "t": "13 + 6 = 7",
+        "hear": "13 plus 6 equals 7"
+       },
+       {
+        "id": "right",
+        "t": "13 - 6 = 7",
+        "hear": "13 minus 6 equals 7"
+       }
+      ],
+      "right": "right",
+      "hint": "Can 13 plus 6 be only 7?",
+      "reply": {
+       "wrong": [
+        "Lots of kids mix up where the whole goes.",
+        "13 plus 6 would be way more than 7! When you start with the whole, you take away."
+       ],
+       "right": "Yes! Let's find the whole family."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "13 is the whole. It's the biggest.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0total",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "When we add the parts, the whole comes last.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0total",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s0",
+         "style": "glow",
+         "when": 0.3
+        },
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s1",
+         "style": "glow",
+         "when": 0.5
+        }
+       ]
+      },
+      "6 plus 7 is 13. 7 plus 6 is 13.",
+      {
+       "t": "When we take away, the whole comes first.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s0",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s1",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0total",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      "13 minus 6 is 7. 13 minus 7 is 6.",
+      {
+       "t": "Four facts, one family.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0total",
+         "style": "off",
+         "when": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 4,
+           "t": "4"
+          },
+          {
+           "w": 9,
+           "t": "9"
+          }
+         ],
+         "total": "13"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Here's the family for 4, 9, and 13. Which fact belongs?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which belongs?",
+      "must": true,
+      "options": [
+       {
+        "id": "wrong",
+        "t": "9 - 4 = 13",
+        "hear": "9 minus 4 equals 13"
+       },
+       {
+        "id": "right",
+        "t": "13 - 9 = 4",
+        "hear": "13 minus 9 equals 4"
+       }
+      ],
+      "right": "right",
+      "hint": "Taking away starts with the whole.",
+      "not_yet": "Not quite yet. 9 minus 4 can't be 13. Start with the whole.",
+      "after": "13 - 9 = 4! It starts with the whole."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the whole. It goes last when you add, and first when you take away!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 6,
+           "t": "6"
+          },
+          {
+           "w": 7,
+           "t": "7"
+          }
+         ],
+         "total": "13"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which fact belongs in the family for 6, 7, and 13?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which belongs?",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "7 - 6 = 13",
+        "hear": "7 minus 6 equals 13"
+       },
+       {
+        "id": "right",
+        "t": "13 - 7 = 6",
+        "hear": "13 minus 7 equals 6"
+       },
+       {
+        "id": "c",
+        "t": "13 + 7 = 6",
+        "hear": "13 plus 7 equals 6"
+       }
+      ],
+      "right": "right",
+      "then": [
+       {
+        "op": "mark",
+        "id": "t3",
+        "part": "b0total",
+        "style": "glow"
+       }
+      ],
+      "hint": "The whole, 13, goes first when you take away.",
+      "not_yet": "Not quite yet. Where should the whole go?",
+      "after": [
+       {
+        "t": "13 - 7 = 6! The whole goes first.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Fact families help you check: the whole is always the biggest."
+    }
+   ]
+  }
+ ]
+}
