@@ -1,0 +1,402 @@
+{
+ "id": "g5-nbtb6-1",
+ "tag": "DIVIDING · TWO-DIGIT DIVISORS",
+ "title": "Round the divisor to guess",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.B.6-1",
+  "name": "Divide up to 4-digit by 2-digit numbers",
+  "slip": "Struggles to estimate each quotient digit"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "1,944 divided by 24",
+  "problem": "1,944 ÷ 24 = ? 3,072 ÷ 12 = ?",
+  "kid_answer": "",
+  "answer": "81; 256",
+  "open": true
+ },
+ "facts": [
+  "24 × 8 = 192",
+  "194 - 192 = 2",
+  "24 × 1 = 24",
+  "24 × 9 = 216",
+  "25 × 8 = 200",
+  "24 × 81 = 1,944",
+  "12 × 2 = 24",
+  "30 - 24 = 6",
+  "12 × 5 = 60",
+  "67 - 60 = 7",
+  "12 × 6 = 72",
+  "12 × 256 = 3,072",
+  "3,072 ÷ 12 = 256",
+  "1,944 ÷ 24 = 81",
+  "19 < 24"
+ ],
+ "trick": "To guess each digit, round the divisor to a friendly number, like 24 to 25. Try the guess, and if it's too big, go down one.",
+ "end": "Round to guess, then check!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a division.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "longdiv",
+         "at": "full",
+         "dividend": 1944,
+         "divisor": 24
+        }
+       ]
+      },
+      "Let's divide together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many 24s fit in 194? Think of 24 as about 25."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "24s in 194",
+      "options": [
+       {
+        "id": "8",
+        "t": "8",
+        "hear": "8"
+       },
+       {
+        "id": "9",
+        "t": "9",
+        "hear": "9"
+       }
+      ],
+      "right": "8",
+      "hint": "8 × 25 = 200.",
+      "reply": {
+       "9": [
+        "Lots of kids guess too big.",
+        "9 × 24 = 216, which is more than 194. Try 8: 8 × 24 = 192."
+       ],
+       "8": "Yes! Let's write it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "24 won't go into 19, so use 194. About 8 times.",
+       "do": [
+        {
+         "op": "digit",
+         "id": "d",
+         "pos": 2,
+         "d": 8,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "8 times 24 is 192. 194 minus 192 leaves 2.",
+       "do": [
+        {
+         "op": "work",
+         "id": "d",
+         "text": "192",
+         "end": 2,
+         "minus": true,
+         "when": 0.3
+        },
+        {
+         "op": "rule",
+         "id": "d",
+         "end": 2,
+         "len": 3,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Bring down the 4: 24. That's one 24.",
+       "do": [
+        {
+         "op": "work",
+         "id": "d",
+         "text": "24",
+         "end": 3,
+         "when": 0.3
+        },
+        {
+         "op": "digit",
+         "id": "d",
+         "pos": 3,
+         "d": 1,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Nothing left. 1,944 divided by 24 is 81.",
+       "do": [
+        {
+         "op": "work",
+         "id": "d",
+         "text": "24",
+         "end": 3,
+         "minus": true,
+         "when": 0.3
+        },
+        {
+         "op": "rule",
+         "id": "d",
+         "end": 3,
+         "len": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "longdiv",
+       "at": "full",
+       "dividend": 3072,
+       "divisor": 12
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 3,072 divided by 12?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Quotient",
+      "right": 256,
+      "proof": "3,072 ÷ 12 = 256",
+      "tiles": [
+       256,
+       246,
+       26
+      ],
+      "slip": 26,
+      "then": [
+       {
+        "op": "digit",
+        "id": "d2",
+        "pos": 1,
+        "d": 2
+       },
+       {
+        "op": "digit",
+        "id": "d2",
+        "pos": 2,
+        "d": 5
+       },
+       {
+        "op": "digit",
+        "id": "d2",
+        "pos": 3,
+        "d": 6
+       }
+      ],
+      "hint": "12 into 30, then 67, then 72.",
+      "not_yet": "Not quite yet. 12 goes into 30 twice, into 67 five times, and into 72 six times: 256.",
+      "after": "256!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To guess each digit, round the divisor to a friendly number, like 24 to 25. Try the guess, and if it's too big, go down one!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "longdiv",
+       "at": "full",
+       "dividend": 1944,
+       "divisor": 24
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 1,944 ÷ 24?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Quotient",
+      "right": 81,
+      "proof": "1,944 ÷ 24 = 81",
+      "tiles": [
+       81,
+       91,
+       8
+      ],
+      "slip": 91,
+      "then": [
+       {
+        "op": "digit",
+        "id": "d3",
+        "pos": 2,
+        "d": 8
+       },
+       {
+        "op": "digit",
+        "id": "d3",
+        "pos": 3,
+        "d": 1
+       }
+      ],
+      "hint": "How many 24s in 194?",
+      "not_yet": "Not quite yet. 9 × 24 = 216 is too big, so it's 8, then 1: 81.",
+      "after": [
+       {
+        "t": "Round to guess, then check!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Round to guess, then check."
+    }
+   ]
+  }
+ ]
+}

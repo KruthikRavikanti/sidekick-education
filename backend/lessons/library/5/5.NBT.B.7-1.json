@@ -1,0 +1,350 @@
+{
+ "id": "g5-nbtb7-1",
+ "tag": "DECIMALS · ADDING AND SUBTRACTING",
+ "title": "Line up the points",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.B.7-1",
+  "name": "Add and subtract decimals",
+  "slip": "Lines up digits on the right instead of the decimal point"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3.4 + 12.75",
+  "problem": "3.4 + 12.75 = ? 8 - 2.36 = ?",
+  "kid_answer": "",
+  "answer": "16.15; 5.64",
+  "open": true
+ },
+ "facts": [
+  "3.40 + 12.75 = 16.15",
+  "8.00 - 2.36 = 5.64",
+  "3.4 = 3.40",
+  "8 = 8.00"
+ ],
+ "trick": "Line up the decimal points, not the right edges. Fill empty places with zeros so every row has the same places.",
+ "end": "Points in a line!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a decimal sum.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "partials",
+         "at": "full",
+         "rows": [
+          "3.4",
+          "+ 12.75"
+         ]
+        }
+       ]
+      },
+      "Look at how these line up. Let's check together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are the decimal points lined up here?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Points lined up?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at where each point sits.",
+      "reply": {
+       "yes": [
+        "Lots of kids line up the right edges.",
+        "Look again: the 4 sits under the 5. Tenths must line up with tenths."
+       ],
+       "no": "Right! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Write 3.4 as 3.40. Now the points line up.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "p1",
+         "piece": "partials",
+         "at": "full",
+         "rows": [
+          "3.40",
+          "+ 12.75"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Add place by place: 16.15.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "p1",
+         "when": 0.3
+        },
+        {
+         "op": "answer",
+         "id": "p1",
+         "text": "16.15",
+         "when": 0.7
+        }
+       ]
+      },
+      "Tenths under tenths, hundredths under hundredths."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p1"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "partials",
+       "at": "full",
+       "rows": [
+        "8.00",
+        "− 2.36"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 8 is 8.00. What is 8 minus 2.36?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "8 − 2.36",
+      "right": 5.64,
+      "proof": "8.00 - 2.36 = 5.64",
+      "tiles": [
+       5.64,
+       6.36,
+       5.74
+      ],
+      "slip": 6.36,
+      "then": [
+       {
+        "op": "rule",
+        "id": "p2"
+       },
+       {
+        "op": "answer",
+        "id": "p2",
+        "text": "5.64"
+       }
+      ],
+      "hint": "Regroup from the 8 ones.",
+      "not_yet": "Not quite yet. With the points lined up, 8.00 - 2.36 = 5.64.",
+      "after": "5.64!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Line up the decimal points, not the right edges. Fill empty places with zeros so every row has the same places!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "partials",
+       "at": "full",
+       "rows": [
+        "3.40",
+        "+ 12.75"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 3.4 + 12.75?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3.4 + 12.75",
+      "right": 16.15,
+      "proof": "3.40 + 12.75 = 16.15",
+      "tiles": [
+       16.15,
+       12.79,
+       13.09
+      ],
+      "slip": 13.09,
+      "then": [
+       {
+        "op": "rule",
+        "id": "p3"
+       },
+       {
+        "op": "answer",
+        "id": "p3",
+        "text": "16.15"
+       }
+      ],
+      "hint": "Write 3.4 as 3.40 first.",
+      "not_yet": "Not quite yet. Line up the points: 3.40 + 12.75 = 16.15.",
+      "after": [
+       {
+        "t": "Points in a line!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Line up the points."
+    }
+   ]
+  }
+ ]
+}

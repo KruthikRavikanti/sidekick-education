@@ -1,0 +1,386 @@
+{
+ "id": "g5-nbtb5-1",
+ "tag": "MULTIPLYING · TWO ROWS",
+ "title": "The zero holds the place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.B.5-1",
+  "name": "Multiply multi-digit numbers fluently",
+  "slip": "Forgets the placeholder zero in the second row"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "347 times 26",
+  "problem": "347 x 26 = ? 508 x 43 = ?",
+  "kid_answer": "",
+  "answer": "9,022; 21,844",
+  "open": true
+ },
+ "facts": [
+  "347 × 6 = 2,082",
+  "347 × 20 = 6,940",
+  "2,082 + 6,940 = 9,022",
+  "347 × 2 = 694",
+  "2,082 + 694 = 2,776",
+  "508 × 3 = 1,524",
+  "508 × 40 = 20,320",
+  "1,524 + 20,320 = 21,844",
+  "508 × 4 = 2,032",
+  "1,524 + 2,032 = 3,556"
+ ],
+ "trick": "The second row multiplies by tens, so it starts with a zero in the ones place. Then add the two rows.",
+ "end": "The zero holds the place!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a product.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "partials",
+         "at": "full",
+         "rows": [
+          "347",
+          "× 26"
+         ]
+        }
+       ]
+      },
+      "Let's multiply together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The 2 in 26 means 2 tens. Should the second row end in a zero?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A zero first?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "347 × 20 is bigger than 347 × 2.",
+      "reply": {
+       "no": [
+        "Lots of kids forget the zero.",
+        "The 2 is 2 tens. 347 × 20 = 6,940, not 694."
+       ],
+       "yes": "Yes! Let's see it work."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First row: 347 times 6 is 2,082.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "text": "2,082",
+         "note": "347 × 6",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Second row: 347 times 20 is 6,940. The zero holds the ones place.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "text": "6,940",
+         "note": "347 × 20",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Add the rows: 9,022.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "p",
+         "when": 0.2
+        },
+        {
+         "op": "answer",
+         "id": "p",
+         "text": "9,022",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "partials",
+       "at": "full",
+       "rows": [
+        "508",
+        "× 43"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 508 times 43?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Product",
+      "right": 21844,
+      "proof": "1,524 + 20,320 = 21,844",
+      "tiles": [
+       21844,
+       3556,
+       20320
+      ],
+      "slip": 3556,
+      "then": [
+       {
+        "op": "row",
+        "id": "p2",
+        "text": "1,524",
+        "note": "508 × 3"
+       },
+       {
+        "op": "row",
+        "id": "p2",
+        "text": "20,320",
+        "note": "508 × 40"
+       },
+       {
+        "op": "rule",
+        "id": "p2"
+       },
+       {
+        "op": "answer",
+        "id": "p2",
+        "text": "21,844"
+       }
+      ],
+      "hint": "The second row is 508 × 40, so it ends in a zero.",
+      "not_yet": "Not quite yet. 3,556 forgets the zero. 508 × 40 = 20,320, then 1,524 + 20,320 = 21,844.",
+      "after": "21,844!",
+      "commas": true
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The second row multiplies by tens, so it starts with a zero in the ones place. Then add the two rows!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "partials",
+       "at": "full",
+       "rows": [
+        "347",
+        "× 26"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 347 × 26?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Product",
+      "right": 9022,
+      "proof": "2,082 + 6,940 = 9,022",
+      "tiles": [
+       9022,
+       2776,
+       9122
+      ],
+      "slip": 2776,
+      "then": [
+       {
+        "op": "row",
+        "id": "p3",
+        "text": "2,082",
+        "note": "347 × 6"
+       },
+       {
+        "op": "row",
+        "id": "p3",
+        "text": "6,940",
+        "note": "347 × 20"
+       },
+       {
+        "op": "rule",
+        "id": "p3"
+       },
+       {
+        "op": "answer",
+        "id": "p3",
+        "text": "9,022"
+       }
+      ],
+      "hint": "Second row: 347 × 20.",
+      "not_yet": "Not quite yet. 2,776 forgets the zero in the second row. 2,082 + 6,940 = 9,022.",
+      "commas": true,
+      "after": [
+       {
+        "t": "The zero holds the place!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The zero holds the place."
+    }
+   ]
+  }
+ ]
+}

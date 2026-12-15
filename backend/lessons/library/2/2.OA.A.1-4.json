@@ -23,7 +23,7 @@
   "45 + 27 = 72"
  ],
  "trick": "Write the story in order. Put a question mark where the story doesn't tell you.",
- "end": "45 - ? = 27!",
+ "end": "Mark the part the story doesn't say!",
  "parts": [
   {
    "name": "Your page",
@@ -350,7 +350,7 @@
       ],
       "after": [
        {
-        "t": "45 - ? = 27!",
+        "t": "Mark the part the story doesn't say!",
         "do": [
          {
           "op": "slip",

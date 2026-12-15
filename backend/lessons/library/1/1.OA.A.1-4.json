@@ -22,7 +22,7 @@
   "5 + 12 = 17"
  ],
  "trick": "Follow the story in order. Put the box where the story doesn't say.",
- "end": "5 + ? = 12!",
+ "end": "Box the part the story doesn't say!",
  "parts": [
   {
    "name": "Your page",
@@ -386,7 +386,7 @@
       "not_yet": "Not quite yet. Follow the story: had 5, got some, now 12.",
       "after": [
        {
-        "t": "5 + ? = 12!",
+        "t": "Box the part the story doesn't say!",
         "do": [
          {
           "op": "slip",

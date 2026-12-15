@@ -1,0 +1,433 @@
+{
+ "id": "g5-nbtb6-2",
+ "tag": "DIVIDING · EASY CHUNKS",
+ "title": "Big chunk, then what's left",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.B.6-2",
+  "name": "Explain with area models or equations",
+  "slip": "Cannot connect steps to the model"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "672 divided by 16",
+  "problem": "Explain how to find 672 ÷ 16 using easier chunks. 16 x ? = 672",
+  "kid_answer": "",
+  "answer": "42; 42",
+  "open": true
+ },
+ "facts": [
+  "16 × 40 = 640",
+  "672 - 640 = 32",
+  "16 × 2 = 32",
+  "40 + 2 = 42",
+  "640 + 32 = 672",
+  "16 × 42 = 672"
+ ],
+ "trick": "Take a big friendly chunk, like 16 × 40. See what's left, and take another chunk. Add the chunks: that's the answer.",
+ "end": "Chunks add up!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a division to break up.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "672 ÷ 16 = ?",
+          "16 × ? = 672"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's break it into chunks together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Could you start with 16 times 40?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Start with 16 × 40?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "16 × 40 = 640, which is less than 672.",
+      "reply": {
+       "no": [
+        "Lots of kids don't see how chunks fit the problem.",
+        "16 × 40 = 640 is a big, friendly chunk of 672. It's one part of the box."
+       ],
+       "yes": "Yes! Let's build the box."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Chunk one: 16 times 40 is 640.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "areamodel",
+         "at": "full",
+         "cols": [
+          40
+         ],
+         "rows": [
+          16
+         ]
+        },
+        {
+         "op": "reveal",
+         "id": "a",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "672 minus 640 leaves 32.",
+       "do": [
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "672 - 640 = 32"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Chunk two: 16 times 2 is 32.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "putaway",
+         "id": "w1"
+        },
+        {
+         "op": "put",
+         "id": "a2",
+         "piece": "areamodel",
+         "at": "full",
+         "cols": [
+          40,
+          2
+         ],
+         "rows": [
+          16
+         ]
+        },
+        {
+         "op": "reveal",
+         "id": "a2",
+         "when": 0.4
+        },
+        {
+         "op": "total",
+         "id": "a2",
+         "when": 0.8
+        }
+       ]
+      },
+      "The sides on top add up: 40 plus 2 is 42. So 672 divided by 16 is 42."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "areamodel",
+       "at": "full",
+       "cols": [
+        40
+       ],
+       "rows": [
+        16
+       ]
+      },
+      {
+       "op": "reveal",
+       "id": "a3"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 16 times 40 is 640. How much of 672 is left?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "672 - 640",
+      "right": 32,
+      "proof": "672 - 640 = 32",
+      "tiles": [
+       32,
+       42,
+       12
+      ],
+      "slip": 42,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "a3"
+       },
+       {
+        "op": "put",
+        "id": "a4",
+        "piece": "areamodel",
+        "at": "full",
+        "cols": [
+         40,
+         2
+        ],
+        "rows": [
+         16
+        ]
+       },
+       {
+        "op": "reveal",
+        "id": "a4"
+       },
+       {
+        "op": "total",
+        "id": "a4"
+       }
+      ],
+      "hint": "Take 640 away from 672.",
+      "not_yet": "Not quite yet. 672 - 640 = 32. That's what the next chunk must cover.",
+      "after": "32! One more chunk: 16 × 2."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Take a big friendly chunk, like 16 × 40. See what's left, and take another chunk. Add the chunks: that's the answer!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a4"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "16 × ? = 672"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What number times 16 makes 672?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "16 × ? = 672",
+      "right": 42,
+      "proof": "40 + 2 = 42",
+      "tiles": [
+       42,
+       40,
+       32
+      ],
+      "slip": 40,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "a5",
+        "piece": "areamodel",
+        "at": "full",
+        "cols": [
+         40,
+         2
+        ],
+        "rows": [
+         16
+        ]
+       },
+       {
+        "op": "reveal",
+        "id": "a5"
+       },
+       {
+        "op": "total",
+        "id": "a5"
+       }
+      ],
+      "hint": "Add the chunks: 40 and 2.",
+      "not_yet": "Not quite yet. 40 is just the first chunk. Add the second: 40 + 2 = 42.",
+      "after": [
+       {
+        "t": "Chunks add up!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Chunks add up."
+    }
+   ]
+  }
+ ]
+}

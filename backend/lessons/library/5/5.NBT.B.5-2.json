@@ -1,0 +1,375 @@
+{
+ "id": "g5-nbtb5-2",
+ "tag": "MULTIPLYING · ESTIMATE TO CHECK",
+ "title": "Round, then check",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.B.5-2",
+  "name": "Estimate to check products",
+  "slip": "Accepts products off by a power of 10"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Checking 347 × 26",
+  "problem": "A student says 347 x 26 = 90,220. Estimate to check. Estimate 612 x 48.",
+  "kid_answer": "",
+  "answer": "No, about 300 x 30 = 9,000; about 600 x 50 = 30,000",
+  "open": true
+ },
+ "facts": [
+  "300 × 30 = 9,000",
+  "600 × 50 = 30,000",
+  "347 × 26 = 9,022",
+  "9,000 × 10 = 90,000"
+ ],
+ "trick": "Round each number to its first digit and multiply. If an answer is about 10 times too big or too small, check it again.",
+ "end": "Round, then check!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an answer to check.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "347 × 26 = 90,220?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Is this answer right? Let's check together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Could 347 times 26 really be 90,220?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "90,220 OK?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Round: about 300 times 30.",
+      "reply": {
+       "yes": [
+        "Lots of kids trust an answer without checking.",
+        "Round first: 300 times 30 is only 9,000. 90,220 is about 10 times too big."
+       ],
+       "no": "Right! Let's prove it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Round each number to its first digit: 300 and 30.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "estimate",
+         "at": "full",
+         "a": 347,
+         "b": 26,
+         "sign": "×",
+         "to": "front"
+        },
+        {
+         "op": "round",
+         "id": "e",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "300 times 30 is 9,000.",
+       "do": [
+        {
+         "op": "work",
+         "id": "e",
+         "when": 0.5
+        }
+       ]
+      },
+      "90,220 is about 10 times too big. Check the zeros again.",
+      {
+       "t": "The real answer, 9,022, is close to 9,000.",
+       "do": [
+        {
+         "op": "exact",
+         "id": "e",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "estimate",
+       "at": "full",
+       "a": 612,
+       "b": 48,
+       "sign": "×",
+       "to": "front"
+      },
+      {
+       "op": "round",
+       "id": "e2"
+      },
+      {
+       "op": "ask",
+       "id": "e2",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Round 612 and 48. What is the estimate?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Estimate",
+      "right": 30000,
+      "proof": "600 × 50 = 30,000",
+      "tiles": [
+       30000,
+       3000,
+       300000
+      ],
+      "slip": 3000,
+      "then": [
+       {
+        "op": "ask",
+        "id": "e2",
+        "show": false
+       },
+       {
+        "op": "work",
+        "id": "e2"
+       }
+      ],
+      "hint": "600 times 50: 6 times 5, then the zeros.",
+      "not_yet": "Not quite yet. 6 × 5 = 30, and 600 × 50 has three zeros: 30,000.",
+      "after": "30,000!",
+      "commas": true
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Round each number to its first digit and multiply. If an answer is about 10 times too big or too small, check it again!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "estimate",
+       "at": "full",
+       "a": 347,
+       "b": 26,
+       "sign": "×",
+       "to": "front"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "About how much is 347 × 26?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "347 × 26 is about",
+      "must": true,
+      "options": [
+       {
+        "id": "9k",
+        "t": "9,000",
+        "hear": "9,000"
+       },
+       {
+        "id": "90k",
+        "t": "90,000",
+        "hear": "90,000"
+       }
+      ],
+      "right": "9k",
+      "hint": "Round to 300 and 30.",
+      "not_yet": "Not quite yet. 300 × 30 = 9,000, so 90,220 is too big.",
+      "then": [
+       {
+        "op": "round",
+        "id": "e3"
+       },
+       {
+        "op": "work",
+        "id": "e3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Round, then check!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Round, then check."
+    }
+   ]
+  }
+ ]
+}

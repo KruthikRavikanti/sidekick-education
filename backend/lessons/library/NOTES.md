@@ -356,3 +356,10 @@
 - `write` has no color action; add a line instead ("hundredths: 5 > 0").
 - `expanded` color places count digits from the left including the leading 0 (in 0.305 the 5 is place 3).
 - Rounding proofs must be plain arithmetic that ends in the answer: 3.478 + 0.002 = 3.48, 0.849 - 0.049 = 0.8.
+
+## Grade 5 math 4: multiplying, dividing, adding and multiplying decimals (5.NBT.B.5-1 to 5.NBT.B.7-2)
+
+- Six lessons: the placeholder zero in 347 × 26; estimating to catch 90,220; dividing 1,944 by 24 by rounding the divisor; 672 ÷ 16 in chunks on an area model; lining up points for 3.4 + 12.75; 0.6 × 0.4 on a fracarea square (6/10 by 4/10 overlaps in 24 hundredths).
+- The speech splitter breaks at every question mark, so a spoken line must never hold an equation with a ? blank ("What number makes 16 × ? = 672?" left "= 672?" alone). Say "What number times 16 makes 672?" instead. A scan found two old turn "after" lines that spoke "5 + ? = 12!" and "45 - ? = 27!" (1.OA.A.1-4, 2.OA.A.1-4); both now say what to do in words and were rechecked.
+- In partials rows use the real minus sign (− 2.36), not a hyphen.
+- "easy" is banned even in "easy chunk": say "friendly".
