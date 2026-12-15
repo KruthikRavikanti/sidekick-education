@@ -14,3 +14,6 @@
   290 px zone.
 - Every zone is 290 px tall. A piece taller than that is shrunk, so lay things out wide.
 - blocks labels now say "1 ten", "1 one".
+- New piece `matchrows`: two rows (n up to 12, icon, label, wide, big); pair, extra, line, count; tap groups r0 and r1.
+- towers colors: sun, lime, orange. Taps on towers count across all towers, so a tap turn can't target one tower.
+- No fork or spoon icons: pick objects that have icons (dogs and bones, cats and hats, fish and ducks).

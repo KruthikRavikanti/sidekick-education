@@ -1,0 +1,95 @@
+{
+  "id": "k-cc-c-6-1",
+  "tag": "MATH · COMPARING GROUPS",
+  "title": "Match them up to see which has more",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.C.6-1", "name": "Compare groups by matching objects one to one", "slip": "Picks the row that looks longer or has bigger things"},
+  "source": {"label": "A problem like yours", "title": "Which has more?", "problem": "Row A or Row B: which has more balls?", "kid_answer": "", "answer": "Row B", "open": true},
+  "facts": ["5 < 7", "7 - 5 = 2", "6 < 8", "8 - 6 = 2", "4 = 4"],
+  "trick": "Match them up. The row with extras has more.",
+  "end": "Row B! It has extras.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Row A has big balls. Row B has small balls.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "m", "piece": "matchrows", "at": "full", "rows": [{"n": 5, "icon": "ball", "label": "Row A", "wide": true, "big": true}, {"n": 7, "icon": "ball", "label": "Row B"}]}]},
+        "Which row has more balls? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Take a look. Which row do you think has more?"},
+      {"turn": {"type": "choose", "ask": "Which row has more?",
+        "options": [{"id": "a", "t": "Row A", "hear": "Row A, with the big balls"}, {"id": "b", "t": "Row B", "hear": "Row B, with the small balls"}],
+        "right": "b",
+        "hint": "Big balls take up lots of room. Does that mean there are more of them?",
+        "reply": {
+          "a": ["Row A does look longer. Lots of kids pick it.", "Let's match the balls up and see."],
+          "b": "Let's match them up and check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Match one ball in row A with one ball in row B.", "do": [{"op": "pair", "id": "m", "n": 1, "when": 0.5}]},
+        {"t": "Keep matching, one with one.", "do": [{"op": "pair", "id": "m", "n": 2, "when": 0.3}, {"op": "pair", "id": "m", "n": 2, "when": 0.7}]},
+        {"t": "Every ball in row A has a partner. But look at row B.", "do": [{"op": "extra", "id": "m", "show": true, "when": 0.6}]},
+        "Two balls in row B have no partner. So row B has more."
+      ]},
+      {"wait": 400},
+      {"say": [
+        {"t": "Line them up, and you can see it.", "do": [{"op": "line", "id": "m", "when": 0.4}]},
+        "Big or small, spread out or close, matching tells the truth."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "m"}, {"op": "put", "id": "f", "piece": "matchrows", "at": "full", "rows": [{"n": 6, "icon": "fish", "label": "fish", "wide": true, "big": true}, {"n": 8, "icon": "duck", "label": "ducks"}]}]},
+      {"say": [
+        {"t": "Here are fish and ducks. Let's match them up.", "do": [{"op": "pair", "id": "f", "when": 0.7}]},
+        "Your turn! Tap the ducks that have no partner."
+      ]},
+      {"turn": {"type": "tap", "ask": "Tap the ducks with no partner.", "on": "f", "group": "r1", "right": [6, 7],
+        "hint": "Follow the lines. Which ducks have no line?",
+        "not_yet": "Not quite yet. Find the ducks at the end with no line to a fish.",
+        "then": [{"op": "extra", "id": "f", "show": true}],
+        "after": "Two ducks have no partner. So there are more ducks."}},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "f"}, {"op": "put", "id": "c", "piece": "matchrows", "at": "full", "rows": [{"n": 4, "icon": "cat", "label": "cats", "wide": true, "big": true}, {"n": 4, "icon": "hat", "label": "hats"}]}, {"op": "pair", "id": "c"}]},
+      {"say": "Now cats and hats. Every cat gets a hat. Which has more?"},
+      {"turn": {"type": "choose", "ask": "Cats or hats?",
+        "options": [{"id": "cats", "t": "More cats"}, {"id": "hats", "t": "More hats"}, {"id": "same", "t": "The same"}],
+        "right": "same", "must": true,
+        "hint": "Is anything left with no partner?",
+        "not_yet": "Not quite yet. Every cat has a hat, and every hat has a cat.",
+        "after": "The same! Nothing is left over, so they match."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Match them up. The row with extras has more!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "put", "id": "m2", "piece": "matchrows", "at": "full", "rows": [{"n": 5, "icon": "ball", "label": "Row A", "wide": true, "big": true}, {"n": 7, "icon": "ball", "label": "Row B"}]}, {"op": "pair", "id": "m2"}]},
+      {"say": ["Now back to the problem.", "The balls are matched up. Which row has more?"]},
+      {"turn": {"type": "choose", "ask": "Which row has more?", "must": true,
+        "options": [{"id": "a", "t": "Row A"}, {"id": "b", "t": "Row B"}],
+        "right": "b",
+        "hint": "Which row has balls with no partner?",
+        "not_yet": "Not quite yet. Look for the balls with no line.",
+        "then": [{"op": "extra", "id": "m2", "show": true}, {"op": "line", "id": "m2"}],
+        "after": [{"t": "Row B! It has extras.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "The longer row isn't always the one with more. Matching shows you."}
+    ]}
+  ]
+}

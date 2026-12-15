@@ -1,0 +1,88 @@
+{
+  "id": "k-cc-c-7-1",
+  "tag": "MATH · COMPARING NUMBERS",
+  "title": "Later when you count means greater",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.C.7-1", "name": "Use counting order to tell which number is greater", "slip": "Picks the number that is written bigger"},
+  "source": {"label": "A problem like yours", "title": "Which is greater?", "problem": "Which is greater: 4 or 7?", "kid_answer": "", "answer": "7", "open": true},
+  "facts": ["7 > 4", "4 < 7", "9 > 6", "6 < 9", "4 + 3 = 7"],
+  "trick": "The number you say later when you count is greater.",
+  "end": "7! Seven comes later.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Which number is greater, four or seven?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "a", "piece": "write", "at": "left", "lines": ["4"], "size": "big"}, {"op": "put", "id": "b", "piece": "write", "at": "right", "lines": ["7"], "size": "small"}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "The four is written really big. Which number do you think is greater?"},
+      {"turn": {"type": "choose", "ask": "Which is greater?",
+        "options": [{"id": "4", "t": "4", "hear": "four"}, {"id": "7", "t": "7", "hear": "seven"}],
+        "right": "7",
+        "hint": "Big writing doesn't make a number bigger. Think about counting.",
+        "reply": {
+          "4": ["The four does look bigger. Lots of kids pick it.", "But how big we write a number doesn't change it. Let's count and see."],
+          "7": "Let's count and see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "a"}, {"op": "putaway", "id": "b"}, {"op": "put", "id": "p", "piece": "numberpath", "at": "full", "to": 10, "on": 0}]},
+      {"wait": 300},
+      {"say": [
+        {"t": "Count with me. One, two, three, four.", "do": [{"op": "go", "id": "p", "to": 4, "when": 0.8}, {"op": "color", "id": "p", "n": 4, "style": "sun", "when": 0.85}]},
+        {"t": "Five, six, seven.", "do": [{"op": "hop", "id": "p", "n": 1, "when": 0.2}, {"op": "hop", "id": "p", "n": 1, "when": 0.5}, {"op": "hop", "id": "p", "n": 1, "when": 0.8}, {"op": "color", "id": "p", "n": 7, "style": "lime", "when": 0.85}]},
+        "We say seven later than four.",
+        "A number we say later is greater. So seven is greater than four."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "p"}, {"op": "go", "id": "p", "to": 0}, {"op": "color", "id": "p", "n": [6, 9], "style": "sun"}]},
+      {"say": "Your turn! Six or nine. Tap the greater number."},
+      {"turn": {"type": "tap", "ask": "Tap the greater: 6 or 9.", "on": "p", "value": 9,
+        "hint": "Which one do you say later when you count?",
+        "not_yet": "Not quite yet. Count along. Which do you reach later, six or nine?",
+        "then": [{"op": "color", "id": "p", "n": 9, "style": "lime"}],
+        "after": "Nine! You say it later, so it's greater."}},
+      {"wait": 300},
+      {"do": [{"op": "clear", "id": "p"}, {"op": "color", "id": "p", "n": [6, 9], "style": "sun"}]},
+      {"say": "Now tap the one that is less, six or nine."},
+      {"turn": {"type": "tap", "ask": "Tap the lesser: 6 or 9.", "on": "p", "value": 6,
+        "hint": "The number you say first is less.",
+        "not_yet": "Not quite yet. Which do you say first when you count?",
+        "then": [{"op": "color", "id": "p", "n": 6, "style": "lime"}],
+        "after": "Six! You say it first, so it's less."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "The number you say later when you count is greater!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "a2", "piece": "write", "at": "left", "lines": ["4"], "size": "big"}, {"op": "put", "id": "b2", "piece": "write", "at": "right", "lines": ["7"], "size": "small"}]},
+      {"say": ["Now back to the problem.", "Which number is greater, four or seven?"]},
+      {"turn": {"type": "choose", "ask": "Which is greater?", "must": true,
+        "options": [{"id": "4", "t": "4"}, {"id": "7", "t": "7"}],
+        "right": "7",
+        "hint": "Which one do you say later when you count?",
+        "not_yet": "Not quite yet. Count one, two, three, four, and keep going. Which comes later?",
+        "then": [{"op": "mark", "id": "b2", "part": "l0", "style": "sun"}],
+        "after": [{"t": "Seven! Seven comes later, so it's greater.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Small writing, big number. Counting tells you which is greater."}
+    ]}
+  ]
+}

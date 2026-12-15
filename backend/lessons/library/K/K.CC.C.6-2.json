@@ -1,0 +1,91 @@
+{
+  "id": "k-cc-c-6-2",
+  "tag": "MATH · COMPARING GROUPS",
+  "title": "Count each group to compare",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.C.6-2", "name": "Compare groups by counting each", "slip": "Picks the group with bigger things or more room"},
+  "source": {"label": "A problem like yours", "title": "Which has more?", "problem": "Which group has more stars?", "kid_answer": "", "answer": "Group 2", "open": true},
+  "facts": ["6 < 9", "9 > 6", "8 > 5", "5 < 8", "3 + 3 = 6", "4 + 5 = 9"],
+  "trick": "Count each group. The bigger number has more.",
+  "end": "Group 2! Nine is more than six.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are two groups of stars.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "m", "piece": "matchrows", "at": "full", "rows": [{"n": 6, "icon": "star", "label": "Group 1", "wide": true, "big": true}, {"n": 9, "icon": "star", "label": "Group 2"}]}]},
+        "Which group has more stars? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Group one has big stars spread out. Which group do you think has more?"},
+      {"turn": {"type": "choose", "ask": "Which group has more?",
+        "options": [{"id": "1", "t": "Group 1", "hear": "Group one, the big stars"}, {"id": "2", "t": "Group 2", "hear": "Group two, the small stars"}],
+        "right": "2",
+        "hint": "Bigger stars don't mean more stars. How could you check?",
+        "reply": {
+          "1": ["Big stars take up lots of room, so lots of kids pick that group.", "Let's count each one and see."],
+          "2": "Let's count each group and check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Count group one. One, two, three, four, five, six.", "do": [{"op": "mark", "id": "m", "part": "r0", "style": "glow", "when": 0.2}]},
+        {"t": "Now count group two. One, two, three, four, five, six, seven, eight, nine.", "do": [{"op": "mark", "id": "m", "part": "r0", "style": "off", "when": 0.05}, {"op": "mark", "id": "m", "part": "r1", "style": "glow", "when": 0.2}]},
+        {"t": "Six and nine.", "do": [{"op": "mark", "id": "m", "part": "r1", "style": "off", "when": 0.05}, {"op": "count", "id": "m", "show": true, "when": 0.3}]}
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "m"}, {"op": "put", "id": "t", "piece": "towers", "at": "full", "towers": [{"n": 6, "color": "sun", "label": "Group 1"}, {"n": 9, "color": "lime", "label": "Group 2"}]}]},
+      {"say": [
+        {"t": "Stack the stars into towers, and look.", "do": [{"op": "mark", "id": "t", "part": "t1", "style": "glow", "when": 0.6}]},
+        "Nine is taller than six. When we count, nine comes later. So nine is more."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "t", "part": "t1", "style": "off"}, {"op": "putaway", "id": "t"}, {"op": "put", "id": "d", "piece": "matchrows", "at": "full", "rows": [{"n": 8, "label": "top"}, {"n": 5, "label": "bottom", "wide": true, "big": true}]}]},
+      {"say": "Your turn! Count the dots in the bottom row. Tap each one as you count."},
+      {"turn": {"type": "tap", "ask": "Count the bottom row.", "on": "d", "group": "r1", "count": 5,
+        "hint": "Tap each dot in the bottom row once.",
+        "not_yet": "Not quite yet. Tap every dot in the bottom row.",
+        "then": [{"op": "count", "id": "d", "show": true}],
+        "after": "Five dots on the bottom. The top row has eight."}},
+      {"wait": 300},
+      {"say": "Eight dots or five dots. Which row has fewer?"},
+      {"turn": {"type": "choose", "ask": "Which row has fewer?", "must": true,
+        "options": [{"id": "top", "t": "Top, 8"}, {"id": "bottom", "t": "Bottom, 5"}],
+        "right": "bottom",
+        "hint": "Fewer means less of them. Which number is smaller?",
+        "not_yet": "Not quite yet. Five comes before eight when we count, so five is fewer.",
+        "after": "The bottom row! Five is fewer than eight, even though those dots are bigger."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Count each group. The bigger number has more!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "d"}, {"op": "put", "id": "m2", "piece": "matchrows", "at": "full", "rows": [{"n": 6, "icon": "star", "label": "Group 1", "wide": true, "big": true}, {"n": 9, "icon": "star", "label": "Group 2"}], "numbers": true}]},
+      {"say": ["Now back to the problem.", "Six stars and nine stars. Which group has more?"]},
+      {"turn": {"type": "choose", "ask": "Which group has more?", "must": true,
+        "options": [{"id": "1", "t": "Group 1"}, {"id": "2", "t": "Group 2"}],
+        "right": "2",
+        "hint": "Nine or six. Which number is bigger?",
+        "not_yet": "Not quite yet. Group two has nine. Nine is more than six.",
+        "then": [{"op": "pair", "id": "m2"}, {"op": "extra", "id": "m2", "show": true}],
+        "after": [{"t": "Group two! Nine is more than six.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Count each group, then the bigger number wins."}
+    ]}
+  ]
+}

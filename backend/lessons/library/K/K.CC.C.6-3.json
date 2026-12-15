@@ -1,0 +1,92 @@
+{
+  "id": "k-cc-c-6-3",
+  "tag": "MATH · MORE AND FEWER",
+  "title": "More, fewer, or the same",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.C.6-3", "name": "Use the words more, fewer, and the same", "slip": "Points to the bigger group when asked which has fewer"},
+  "source": {"label": "A problem like yours", "title": "More or fewer", "problem": "3 orange cubes, 7 green cubes. Which has fewer?", "kid_answer": "", "answer": "orange", "open": true},
+  "facts": ["3 < 7", "7 > 3", "7 - 4 = 3", "6 < 10", "10 - 6 = 4"],
+  "trick": "Fewer means the smaller group.",
+  "end": "Orange! Three is fewer.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are three orange cubes and seven green cubes.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "t", "piece": "towers", "at": "full", "towers": [{"n": 3, "color": "orange", "label": "orange"}, {"n": 7, "color": "lime", "label": "green"}]}]},
+        "Which color has fewer? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Listen closely to the question. Which color has fewer cubes?"},
+      {"turn": {"type": "choose", "ask": "Which has fewer?",
+        "options": [{"id": "orange", "t": "Orange", "hear": "Orange"}, {"id": "green", "t": "Green", "hear": "Green"}],
+        "right": "orange",
+        "hint": "Fewer means less of them.",
+        "reply": {
+          "green": ["Green has more cubes. Lots of kids mix up more and fewer.", "Let's look at what each word means."],
+          "orange": "Let's look at what each word means."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "More means a bigger amount. The green tower is taller, so green has more.", "do": [{"op": "mark", "id": "t", "part": "t1", "style": "glow", "when": 0.5}]},
+        {"t": "Fewer means a smaller amount. The orange tower is shorter, so orange has fewer.", "do": [{"op": "mark", "id": "t", "part": "t1", "style": "off", "when": 0.05}, {"op": "mark", "id": "t", "part": "t0", "style": "glow", "when": 0.5}]}
+      ]},
+      {"wait": 300},
+      {"say": [
+        {"t": "The same means just as many. Take four green cubes off.", "do": [{"op": "mark", "id": "t", "part": "t0", "style": "off", "when": 0.05}, {"op": "take", "id": "t", "tower": 1, "n": 4, "when": 0.6}]},
+        "Now both towers have three. They're the same."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "t"}, {"op": "put", "id": "m", "piece": "matchrows", "at": "full", "rows": [{"n": 6, "icon": "dog", "label": "dogs", "wide": true}, {"n": 10, "icon": "bone", "label": "bones"}]}]},
+      {"say": [
+        {"t": "Here are dogs and bones. Let's give each dog a bone.", "do": [{"op": "pair", "id": "m", "when": 0.7}]},
+        "Your turn! Tap the bones that have no dog."
+      ]},
+      {"turn": {"type": "tap", "ask": "Tap the bones with no dog.", "on": "m", "group": "r1", "right": [6, 7, 8, 9],
+        "hint": "Follow the lines. Which bones have no line?",
+        "not_yet": "Not quite yet. Find every bone at the end with no line.",
+        "then": [{"op": "extra", "id": "m", "show": true}],
+        "after": "Four bones are left over."}},
+      {"wait": 300},
+      {"say": "Are there more bones or more dogs?"},
+      {"turn": {"type": "choose", "ask": "More bones or more dogs?", "must": true,
+        "options": [{"id": "bones", "t": "More bones"}, {"id": "dogs", "t": "More dogs"}],
+        "right": "bones",
+        "hint": "The bones had some left over.",
+        "not_yet": "Not quite yet. The group with extras has more.",
+        "after": "More bones! And that means fewer dogs."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Fewer means the smaller group. More means the bigger group!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "m"}, {"op": "put", "id": "t2", "piece": "towers", "at": "full", "towers": [{"n": 3, "color": "orange", "label": "orange"}, {"n": 7, "color": "lime", "label": "green"}]}]},
+      {"say": ["Now back to the problem.", "Three orange cubes and seven green cubes. Which color has fewer?"]},
+      {"turn": {"type": "choose", "ask": "Which has fewer?", "must": true,
+        "options": [{"id": "orange", "t": "Orange"}, {"id": "green", "t": "Green"}],
+        "right": "orange",
+        "hint": "Fewer is the smaller group. Which tower is shorter?",
+        "not_yet": "Not quite yet. Fewer means less of them. Look for the shorter tower.",
+        "then": [{"op": "mark", "id": "t2", "part": "t0", "style": "glow"}],
+        "after": [{"t": "Orange! Three is fewer than seven.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "More, fewer, and the same. You know all three."}
+    ]}
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "k-cc-c-7-2",
+  "tag": "MATH · COMPARING NUMBERS",
+  "title": "Picture the amounts",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.C.7-2", "name": "Compare numerals by picturing the amounts", "slip": "Guesses without picturing how many each number is"},
+  "source": {"label": "A problem like yours", "title": "Which is greater?", "problem": "Which is greater: 8 or 5?", "kid_answer": "", "answer": "8", "open": true},
+  "facts": ["8 > 5", "5 + 3 = 8", "3 < 10", "8 - 5 = 3"],
+  "trick": "Picture each number. The bigger amount is greater.",
+  "end": "8! Eight fills more.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Which number is greater, eight or five?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "tiles", "at": "full", "tiles": ["8", "5"], "kind": "word"}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Before you choose, try to picture eight things, and five things."},
+      {"turn": {"type": "choose", "ask": "Which is greater?",
+        "options": [{"id": "8", "t": "8", "hear": "eight"}, {"id": "5", "t": "5", "hear": "five"}],
+        "right": "8",
+        "hint": "Which would give you more cookies, eight or five?",
+        "reply": {
+          "5": ["Two numbers on a page can be hard to tell apart.", "Let's picture them and see."],
+          "8": "Let's picture both and check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "put", "id": "c", "piece": "counters", "at": "full", "groups": [{"n": 8, "label": "8", "color": "sun"}, {"n": 5, "label": "5", "color": "orange"}], "layout": "tenframe", "count": false}]},
+      {"wait": 300},
+      {"say": [
+        {"t": "Here is eight. A full row of five, and three more.", "do": [{"op": "mark", "id": "c", "part": "g0", "style": "glow", "when": 0.5}]},
+        {"t": "Here is five. Just one full row.", "do": [{"op": "mark", "id": "c", "part": "g0", "style": "off", "when": 0.05}, {"op": "mark", "id": "c", "part": "g1", "style": "glow", "when": 0.4}]},
+        {"t": "Eight has three more. It fills more of its frame.", "do": [{"op": "mark", "id": "c", "part": "g1", "style": "off", "when": 0.05}, {"op": "mark", "id": "c", "part": "g0", "style": "glow", "when": 0.5}]},
+        "So eight is greater than five."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "c", "part": "g0", "style": "off"}, {"op": "putaway", "id": "c"}, {"op": "put", "id": "b", "piece": "beads", "at": "full", "rows": 1, "left": [0]}]},
+      {"say": "Your turn! Picture three. Slide three beads over."},
+      {"turn": {"type": "adjust", "ask": "Slide over 3 beads.", "on": "b", "right": 3,
+        "hint": "Press the button once for each bead. Stop at three.",
+        "not_yet": "Not quite yet. Slide over just three beads.",
+        "after": "Three beads. That's what three looks like."}},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "c2", "piece": "counters", "at": "full", "groups": [{"n": 3, "label": "3", "color": "orange"}, {"n": 10, "label": "10", "color": "sun"}], "layout": "tenframe", "count": false}]},
+      {"say": "Here are three and ten. Which is less?"},
+      {"turn": {"type": "choose", "ask": "Which is less?", "must": true,
+        "options": [{"id": "3", "t": "3"}, {"id": "10", "t": "10"}],
+        "right": "3",
+        "hint": "Less means the smaller amount. Which frame has fewer?",
+        "not_yet": "Not quite yet. Look at the frames. Which one has fewer?",
+        "after": "Three! Ten fills the whole frame. Three is much less."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Picture each number. The bigger amount is the greater number!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c2"}, {"op": "put", "id": "w2", "piece": "tiles", "at": "full", "tiles": ["8", "5"], "kind": "word"}]},
+      {"say": ["Now back to the problem.", "Picture eight and picture five. Which number is greater?"]},
+      {"turn": {"type": "choose", "ask": "Which is greater?", "must": true,
+        "options": [{"id": "8", "t": "8"}, {"id": "5", "t": "5"}],
+        "right": "8",
+        "hint": "Eight is a full row of five and three more.",
+        "not_yet": "Not quite yet. Picture them. Which one is more things?",
+        "then": [{"op": "style", "id": "w2", "tiles": [0], "style": "lime"}],
+        "after": [{"t": "Eight! Eight fills more.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "When you picture the amounts, the greater one shows itself."}
+    ]}
+  ]
+}
