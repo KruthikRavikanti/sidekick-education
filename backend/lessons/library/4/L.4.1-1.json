@@ -1,0 +1,365 @@
+{
+ "id": "l-4-1-1",
+ "tag": "GRAMMAR · WHO, WHICH, WHERE",
+ "title": "Point back to the right thing",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.1-1",
+  "name": "Use relative pronouns and adverbs (who, whose, where, why)",
+  "slip": "Uses which for people"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The girl who won",
+  "problem": "The girl ___ won is my friend. (who or which)",
+  "kid_answer": "",
+  "answer": "who",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Who points back to a person. Which points to a thing. Where points to a place. Whose shows who owns something.",
+ "end": "Who!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence to finish.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The girl [a] won",
+          "is my friend."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Who or which? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Who is for people, and which is for things. Is the girl a person or a thing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The girl is",
+      "options": [
+       {
+        "id": "p",
+        "t": "a person",
+        "hear": "a person"
+       },
+       {
+        "id": "t",
+        "t": "a thing",
+        "hear": "a thing"
+       }
+      ],
+      "right": "p",
+      "hint": "She won something.",
+      "reply": {
+       "t": [
+        "Lots of kids use which for anybody.",
+        "The girl is a person, so the word that points back to her is who."
+       ],
+       "p": "Yes! A person."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "r",
+       "piece": "refers",
+       "at": "full",
+       "text": "The girl who won is my friend.",
+       "from": 2,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Who points back to the girl, a person.",
+       "do": [
+        {
+         "op": "point",
+         "id": "r",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Where points back to a place: the park.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r"
+        },
+        {
+         "op": "put",
+         "id": "r2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The park where we play",
+          "is big."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Which points back to a thing.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r2"
+        },
+        {
+         "op": "put",
+         "id": "r3",
+         "piece": "refers",
+         "at": "full",
+         "text": "The book which I read was funny.",
+         "from": 2,
+         "to": 1
+        },
+        {
+         "op": "point",
+         "id": "r3",
+         "show": true,
+         "when": 0.6
+        }
+       ]
+      },
+      "Match the word to what it points at."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r3"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The park [a] we play",
+        "is big."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The park blank we play is big. Where or who?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "The park ___ we play",
+      "tiles": [
+       "where",
+       "who"
+      ],
+      "right": "where",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "A park is a place.",
+      "not_yet": "Not quite yet. Who is for people. A park is a place, so it's where.",
+      "after": "Where! A park is a place."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Who points back to a person. Which points to a thing. Where points to a place. Whose shows who owns something!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The girl [a] won",
+        "is my friend."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The girl blank won is my friend. Who or which?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "The girl ___ won",
+      "tiles": [
+       "who",
+       "which"
+      ],
+      "right": "who",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "A girl is a person.",
+      "not_yet": "Not quite yet. Which is for things. The girl is a person: who.",
+      "after": [
+       {
+        "t": "Who!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Person, who. Thing, which. Place, where."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,479 @@
+{
+ "id": "l-4-1-6",
+ "tag": "GRAMMAR · SOUND-ALIKE WORDS",
+ "title": "Same sound, different job",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.1-6",
+  "name": "Use frequently confused words correctly (to, too, two; there, their)",
+  "slip": "Swaps the sound-alike words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "There, their, they're",
+  "problem": "___ going to ___ house over ___. (their, there, they're)",
+  "kid_answer": "",
+  "answer": "They're; their; there",
+  "open": true
+ },
+ "facts": [],
+ "trick": "They're means they are. Their means it belongs to them. There is a place. Read the sentence and pick the meaning that fits.",
+ "end": "They're, their, there!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence to finish.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "[a] going to [b] house",
+          "over [c]."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Three words that sound the same. Let's sort them out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "They're, with the little mark, is short for what?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "They're means",
+      "options": [
+       {
+        "id": "ta",
+        "t": "they are",
+        "hear": "they are"
+       },
+       {
+        "id": "tr",
+        "t": "there are",
+        "hear": "there are"
+       }
+      ],
+      "right": "ta",
+      "hint": "The mark stands for a missing letter.",
+      "reply": {
+       "tr": [
+        "Lots of kids mix these up.",
+        "They're is they are squished together. The mark takes the place of the a."
+       ],
+       "ta": "Yes! They are."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "soundalike",
+       "at": "full",
+       "words": [
+        {
+         "w": "their",
+         "means": "belongs to them"
+        },
+        {
+         "w": "there",
+         "means": "a place"
+        },
+        {
+         "w": "they're",
+         "means": "they are"
+        }
+       ],
+       "sentence": "? going to the park."
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what each one means.",
+       "do": [
+        {
+         "op": "means",
+         "id": "s",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "They are going to the park: they're.",
+       "do": [
+        {
+         "op": "use",
+         "id": "s",
+         "i": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Something that belongs to them: their.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "s2",
+         "piece": "soundalike",
+         "at": "full",
+         "words": [
+          {
+           "w": "their",
+           "means": "belongs to them"
+          },
+          {
+           "w": "there",
+           "means": "a place"
+          },
+          {
+           "w": "they're",
+           "means": "they are"
+          }
+         ],
+         "sentence": "It is ? dog."
+        },
+        {
+         "op": "means",
+         "id": "s2",
+         "show": true,
+         "when": 0.2
+        },
+        {
+         "op": "use",
+         "id": "s2",
+         "i": 0,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "A place: there.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s2"
+        },
+        {
+         "op": "put",
+         "id": "s3",
+         "piece": "soundalike",
+         "at": "full",
+         "words": [
+          {
+           "w": "their",
+           "means": "belongs to them"
+          },
+          {
+           "w": "there",
+           "means": "a place"
+          },
+          {
+           "w": "they're",
+           "means": "they are"
+          }
+         ],
+         "sentence": "We sat over ?."
+        },
+        {
+         "op": "means",
+         "id": "s3",
+         "show": true,
+         "when": 0.2
+        },
+        {
+         "op": "use",
+         "id": "s3",
+         "i": 1,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s3"
+      },
+      {
+       "op": "put",
+       "id": "s4",
+       "piece": "soundalike",
+       "at": "full",
+       "words": [
+        {
+         "w": "to",
+         "means": "toward a place"
+        },
+        {
+         "w": "too",
+         "means": "also, or more than enough"
+        },
+        {
+         "w": "two",
+         "means": "the number 2"
+        }
+       ],
+       "sentence": "I have ? apples."
+      }
+     ]
+    },
+    {
+     "say": "Your turn! I have blank apples. Which word fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "I have ___ apples",
+      "must": true,
+      "options": [
+       {
+        "id": "two",
+        "t": "two",
+        "hear": "two"
+       },
+       {
+        "id": "too",
+        "t": "too",
+        "hear": "too"
+       },
+       {
+        "id": "to",
+        "t": "to",
+        "hear": "to"
+       }
+      ],
+      "right": "two",
+      "hint": "How many apples?",
+      "not_yet": "Not quite yet. The sentence is telling how many apples. The number word is two.",
+      "then": [
+       {
+        "op": "use",
+        "id": "s4",
+        "i": 2
+       }
+      ],
+      "after": "Two! The number 2."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "They're means they are. Their means it belongs to them. There is a place. Read the sentence and pick the meaning that fits!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s4"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "[a] going to [b] house",
+        "over [c]."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which words fill the three blanks?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The three words",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "They're, their, there",
+        "hear": "They're, their, there"
+       },
+       {
+        "id": "x",
+        "t": "There, they're, their",
+        "hear": "There, they're, their"
+       }
+      ],
+      "right": "r",
+      "hint": "They are going, the house belongs to them, over in a place.",
+      "not_yet": "Not quite yet. They are going: they're. Belongs to them: their. A place: there.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "w2",
+        "slot": "a",
+        "value": "They're"
+       },
+       {
+        "op": "fill",
+        "id": "w2",
+        "slot": "b",
+        "value": "their"
+       },
+       {
+        "op": "fill",
+        "id": "w2",
+        "slot": "c",
+        "value": "there"
+       }
+      ],
+      "after": [
+       {
+        "t": "They're, their, there!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read it, then pick the meaning."
+    }
+   ]
+  }
+ ]
+}

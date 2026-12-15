@@ -1,0 +1,336 @@
+{
+ "id": "l-4-2-3",
+ "tag": "WRITING · COMMAS",
+ "title": "Two thoughts, one comma",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.2-3",
+  "name": "Use a comma before a coordinating conjunction in a compound sentence",
+  "slip": "Leaves the comma out"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Play but rain",
+  "problem": "Add a comma: \"I wanted to play but it was raining.\"",
+  "kid_answer": "",
+  "answer": "I wanted to play, but it was raining.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When and, but, or or joins two complete thoughts, put a comma before the joining word. If the second part can't stand alone, no comma.",
+ "end": "A comma before but!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence that needs a comma.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "commas",
+         "at": "full",
+         "job": "joined",
+         "parts": [
+          "I wanted to play",
+          "but",
+          "it was raining"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Where does the comma go? Let's check."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is it was raining a complete thought by itself?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It was raining",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Does it have who and what happens?",
+      "reply": {
+       "no": [
+        "Lots of kids don't check.",
+        "It was raining has who, it, and what happens. It's complete."
+       ],
+       "yes": "Yes! Two complete thoughts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "I wanted to play is a complete thought. So is it was raining.",
+      {
+       "t": "Two complete thoughts joined by but.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "m",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Put a comma before but.",
+       "do": [
+        {
+         "op": "place",
+         "id": "m",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I ran and jumped."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does I ran and jumped need a comma?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A comma?",
+      "must": true,
+      "options": [
+       {
+        "id": "no",
+        "t": "no, jumped isn't a whole thought",
+        "hear": "no, jumped isn't a whole thought"
+       },
+       {
+        "id": "yes",
+        "t": "yes, before and",
+        "hear": "yes, before and"
+       }
+      ],
+      "right": "no",
+      "hint": "Is jumped a complete thought by itself?",
+      "not_yet": "Not quite yet. Jumped has no who. It's one thought with two actions, so no comma.",
+      "then": [],
+      "after": "No comma! One thought, two actions."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When and, but, or or joins two complete thoughts, put a comma before the joining word. If the second part can't stand alone, no comma!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "commas",
+       "at": "full",
+       "job": "joined",
+       "parts": [
+        "I wanted to play",
+        "but",
+        "it was raining"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does the comma go?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The comma goes",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "after play",
+        "hear": "after play"
+       },
+       {
+        "id": "x",
+        "t": "after but",
+        "hear": "after but"
+       }
+      ],
+      "right": "r",
+      "hint": "It goes before the joining word.",
+      "not_yet": "Not quite yet. The comma goes before the joining word, right after play.",
+      "then": [
+       {
+        "op": "place",
+        "id": "m3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "A comma before but!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Two whole thoughts? Comma before the joiner."
+    }
+   ]
+  }
+ ]
+}

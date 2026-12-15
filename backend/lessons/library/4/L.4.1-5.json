@@ -1,0 +1,354 @@
+{
+ "id": "l-4-1-5",
+ "tag": "GRAMMAR · COMPLETE SENTENCES",
+ "title": "One thought, one sentence",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.1-5",
+  "name": "Write complete sentences; fix fragments and run-ons",
+  "slip": "Writes run-ons and fragments"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "I ran home I ate dinner",
+  "problem": "Fix the run-on: \"I ran home I ate dinner.\"",
+  "kid_answer": "",
+  "answer": "I ran home, and I ate dinner. (or two sentences)",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A sentence needs who and what happens. Two complete thoughts stuck together need a comma and a joining word, or two sentences.",
+ "end": "I ran home, and I ate dinner!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence to check.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "sentencecheck",
+         "at": "full",
+         "who": "I",
+         "does": "ran home",
+         "who2": "I",
+         "does2": "ate dinner"
+        }
+       ]
+      },
+      "Let's check it together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many complete thoughts are in: I ran home I ate dinner?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Complete thoughts",
+      "options": [
+       {
+        "id": "two",
+        "t": "two",
+        "hear": "two"
+       },
+       {
+        "id": "one",
+        "t": "one",
+        "hear": "one"
+       }
+      ],
+      "right": "two",
+      "hint": "Who did what, then who did what?",
+      "reply": {
+       "one": [
+        "Lots of kids run thoughts together.",
+        "I ran home is one. I ate dinner is another. That's two."
+       ],
+       "two": "Yes! Two."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Two complete thoughts stuck together. That's a run-on.",
+       "do": [
+        {
+         "op": "check",
+         "id": "s",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "One fix: a comma and a joining word.",
+       "do": [
+        {
+         "op": "mend",
+         "id": "s",
+         "how": "join",
+         "word": "and",
+         "when": 0.4
+        }
+       ]
+      },
+      "I ran home, and I ate dinner.",
+      {
+       "t": "Another fix: two sentences.",
+       "do": [
+        {
+         "op": "mend",
+         "id": "s",
+         "how": "stop",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Because it rained."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is this a complete sentence: Because it rained?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Complete?",
+      "must": true,
+      "options": [
+       {
+        "id": "no",
+        "t": "no, it's a fragment",
+        "hear": "no, it's a fragment"
+       },
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "no",
+      "hint": "Because what? It leaves you waiting.",
+      "not_yet": "Not quite yet. Because it rained leaves you waiting: what happened? It's a fragment.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w",
+        "text": "Because it rained, we stayed in."
+       }
+      ],
+      "after": "A fragment! It needs the rest."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A sentence needs who and what happens. Two complete thoughts stuck together need a comma and a joining word, or two sentences!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "sentencecheck",
+       "at": "full",
+       "who": "I",
+       "does": "ran home",
+       "who2": "I",
+       "does2": "ate dinner"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which fixes the run-on?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The fix",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "I ran home, and I ate dinner.",
+        "hear": "I ran home, and I ate dinner."
+       },
+       {
+        "id": "x",
+        "t": "I ran home I ate dinner.",
+        "hear": "I ran home I ate dinner."
+       }
+      ],
+      "right": "r",
+      "hint": "Two thoughts need a comma and a joining word.",
+      "not_yet": "Not quite yet. That's still two thoughts stuck together. Add a comma and and.",
+      "then": [
+       {
+        "op": "check",
+        "id": "s3",
+        "show": true
+       },
+       {
+        "op": "mend",
+        "id": "s3",
+        "how": "join",
+        "word": "and"
+       }
+      ],
+      "after": [
+       {
+        "t": "I ran home, and I ate dinner!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Two thoughts? Join them right, or split them."
+    }
+   ]
+  }
+ ]
+}

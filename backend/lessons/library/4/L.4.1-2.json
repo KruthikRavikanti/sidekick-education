@@ -1,0 +1,362 @@
+{
+ "id": "l-4-1-2",
+ "tag": "GRAMMAR · STILL GOING ON",
+ "title": "Was, is, will be",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.1-2",
+  "name": "Form and use progressive verb tenses (I was walking)",
+  "slip": "Mixes tenses"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Walking in the rain",
+  "problem": "Finish: \"I ___ (walk) when it started to rain.\"",
+  "kid_answer": "",
+  "answer": "was walking",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Still going on? Use a helper and -ing. Was walking is past, am walking is now, will be walking is later.",
+ "end": "Was walking!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence to finish.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I [a] when it",
+          "started to rain."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's find the right form together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "When the rain started, was the walking already over, or still going on?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The walking was",
+      "options": [
+       {
+        "id": "going",
+        "t": "still going on",
+        "hear": "still going on"
+       },
+       {
+        "id": "over",
+        "t": "already over",
+        "hear": "already over"
+       }
+      ],
+      "right": "going",
+      "hint": "The rain started in the middle of the walk.",
+      "reply": {
+       "over": [
+        "Lots of kids pick the plain past.",
+        "The walk was still happening when the rain began. That's still going on in the past."
+       ],
+       "going": "Yes! Still going on."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "v",
+       "piece": "verbforms",
+       "at": "full",
+       "base": "walk",
+       "subject": "I",
+       "rest": "home",
+       "rows": [
+        "simple",
+        "going"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Here's walk in every time.",
+      {
+       "t": "Still going on in the past: was walking.",
+       "do": [
+        {
+         "op": "light",
+         "id": "v",
+         "row": "going",
+         "col": "past",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Still going on now: am walking.",
+       "do": [
+        {
+         "op": "light",
+         "id": "v",
+         "row": "going",
+         "col": "present",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Still going on later: will be walking.",
+       "do": [
+        {
+         "op": "light",
+         "id": "v",
+         "row": "going",
+         "col": "future",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The rain came in the middle of the walk, in the past. So: was walking.",
+       "do": [
+        {
+         "op": "light",
+         "id": "v",
+         "row": "going",
+         "col": "past",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "v"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Tomorrow at noon",
+        "I [a] lunch."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tomorrow at noon I blank lunch. Which fits?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Tomorrow at noon",
+      "tiles": [
+       "will be eating",
+       "was eating"
+      ],
+      "right": "will be eating",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Tomorrow is later.",
+      "not_yet": "Not quite yet. Was eating is in the past. Tomorrow is later: will be eating.",
+      "after": "Will be eating!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Still going on? Use a helper and -ing. Was walking is past, am walking is now, will be walking is later!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I [a] when it",
+        "started to rain."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "I blank when it started to rain. Which fits?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "I ___ when it rained",
+      "tiles": [
+       "was walking",
+       "will be walking"
+      ],
+      "right": "was walking",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "The rain started in the past.",
+      "not_yet": "Not quite yet. Will be walking is later. The rain started in the past: was walking.",
+      "after": [
+       {
+        "t": "Was walking!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Still going on? Helper plus -ing."
+    }
+   ]
+  }
+ ]
+}

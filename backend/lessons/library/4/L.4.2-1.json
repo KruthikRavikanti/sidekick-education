@@ -1,0 +1,406 @@
+{
+ "id": "l-4-2-1",
+ "tag": "WRITING · CAPITAL LETTERS",
+ "title": "Names get capitals",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.2-1",
+  "name": "Use correct capitalization",
+  "slip": "Capitalizes common nouns"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "New York City",
+  "problem": "Fix: my aunt lives in new york city.",
+  "kid_answer": "",
+  "answer": "My aunt lives in New York City.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Capitals go on the first word of a sentence and on names: people, places, days and months. Plain naming words stay small.",
+ "end": "My aunt lives in New York City!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence to fix.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "proofread",
+         "at": "full",
+         "text": "my aunt lives in new york city",
+         "big": true
+        }
+       ]
+      },
+      "Let's fix the capitals together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which words get capitals?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Capitals go on",
+      "options": [
+       {
+        "id": "r",
+        "t": "the first word and names",
+        "hear": "the first word and names"
+       },
+       {
+        "id": "x",
+        "t": "every noun",
+        "hear": "every noun"
+       }
+      ],
+      "right": "r",
+      "hint": "Is aunt a name?",
+      "reply": {
+       "x": [
+        "Lots of kids capitalize every noun.",
+        "Only names and the first word get capitals. Aunt and city aren't names here."
+       ],
+       "r": "Yes! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The first word gets a capital: My.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 0,
+         "kind": "capital",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "New York City is the name of a place, so each word gets a capital.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 4,
+         "kind": "capital",
+         "when": 0.3
+        },
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 5,
+         "kind": "capital",
+         "when": 0.5
+        },
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 6,
+         "kind": "capital",
+         "when": 0.7
+        }
+       ]
+      },
+      "Aunt isn't a name here, so it stays small.",
+      {
+       "t": "My aunt lives in New York City.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 6,
+         "kind": "end",
+         "when": 0.2
+        },
+        {
+         "op": "clean",
+         "id": "p",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "proofread",
+       "at": "full",
+       "text": "the river is wide",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Should river get a capital in: the river is wide?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "River",
+      "must": true,
+      "options": [
+       {
+        "id": "no",
+        "t": "no, it's not a name",
+        "hear": "no, it's not a name"
+       },
+       {
+        "id": "yes",
+        "t": "yes, it's a place",
+        "hear": "yes, it's a place"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it name one special river?",
+      "not_yet": "Not quite yet. River is a plain naming word. A name like the Mississippi River would get capitals.",
+      "then": [
+       {
+        "op": "fix",
+        "id": "p2",
+        "i": 0,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p2",
+        "i": 3,
+        "kind": "end"
+       },
+       {
+        "op": "clean",
+        "id": "p2",
+        "show": true
+       }
+      ],
+      "after": "No! River is not a name."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Capitals go on the first word of a sentence and on names: people, places, days and months. Plain naming words stay small!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "proofread",
+       "at": "full",
+       "text": "my aunt lives in new york city",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which words get capitals?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Capitals on",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "My, New, York, City",
+        "hear": "My, New, York, City"
+       },
+       {
+        "id": "x",
+        "t": "My, Aunt, New, York, City",
+        "hear": "My, Aunt, New, York, City"
+       }
+      ],
+      "right": "r",
+      "hint": "Only the first word and the name.",
+      "not_yet": "Not quite yet. Aunt isn't a name here. Capitals go on My and New York City.",
+      "then": [
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 0,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 4,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 5,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 6,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 6,
+        "kind": "end"
+       },
+       {
+        "op": "clean",
+        "id": "p3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "My aunt lives in New York City!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "First word and names get capitals."
+    }
+   ]
+  }
+ ]
+}

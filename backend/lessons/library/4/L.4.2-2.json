@@ -1,0 +1,401 @@
+{
+ "id": "l-4-2-2",
+ "tag": "WRITING · SPEECH MARKS",
+ "title": "Wrap the spoken words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.2-2",
+  "name": "Use commas and quotation marks for direct speech and quotations",
+  "slip": "Misplaces the quotation marks"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The coach said",
+  "problem": "Punctuate: The coach said keep trying",
+  "kid_answer": "",
+  "answer": "The coach said, \"Keep trying.\"",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Quotation marks wrap only the words someone says. A comma sits between the talker and the words, and the end mark goes inside.",
+ "end": "The coach said, \"Keep trying.\"",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with talking in it.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The coach said",
+          "keep trying"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's punctuate it together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which words did the coach say out loud?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spoken words",
+      "options": [
+       {
+        "id": "kt",
+        "t": "keep trying",
+        "hear": "keep trying"
+       },
+       {
+        "id": "cs",
+        "t": "the coach said",
+        "hear": "the coach said"
+       }
+      ],
+      "right": "kt",
+      "hint": "What would you hear the coach shout?",
+      "reply": {
+       "cs": [
+        "Lots of kids wrap the whole line.",
+        "The coach said tells who's talking. The spoken words are keep trying."
+       ],
+       "kt": "Yes! Those get the marks."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "dialogue",
+       "at": "full",
+       "speaker": "The coach",
+       "said": "said",
+       "words": "Keep trying",
+       "big": true
+      },
+      {
+       "op": "arrange",
+       "id": "d",
+       "tag": "first",
+       "when": 0.3
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "The spoken words go inside quotation marks.",
+       "do": [
+        {
+         "op": "marks",
+         "id": "d",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "The talker comes first, so a comma goes after said.",
+      "The spoken words start with a capital: Keep.",
+      {
+       "t": "The end mark goes inside the quotation marks.",
+       "do": [
+        {
+         "op": "rules",
+         "id": "d",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I love it said Jo"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! I love it, said Jo. The words come first. Where does the comma go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The comma goes",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "inside the marks",
+        "hear": "inside the marks"
+       },
+       {
+        "id": "x",
+        "t": "outside the marks",
+        "hear": "outside the marks"
+       }
+      ],
+      "right": "r",
+      "hint": "Does the comma go inside or outside the marks?",
+      "not_yet": "Not quite yet. When the words come first, the comma goes inside the quotation marks.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "d2",
+        "piece": "dialogue",
+        "at": "full",
+        "speaker": "Jo",
+        "said": "said",
+        "words": "I love it",
+        "big": true
+       },
+       {
+        "op": "arrange",
+        "id": "d2",
+        "tag": "last"
+       },
+       {
+        "op": "marks",
+        "id": "d2",
+        "show": true
+       }
+      ],
+      "after": "\"I love it,\" said Jo!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Quotation marks wrap only the words someone says. A comma sits between the talker and the words, and the end mark goes inside!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The coach said",
+        "keep trying"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What goes after said?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "After said, put",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "a comma",
+        "hear": "a comma"
+       },
+       {
+        "id": "x",
+        "t": "nothing",
+        "hear": "nothing"
+       }
+      ],
+      "right": "r",
+      "hint": "Comma after said, capital K.",
+      "not_yet": "Not quite yet. It needs a comma after said, and the spoken words start with a capital.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "d3",
+        "piece": "dialogue",
+        "at": "full",
+        "speaker": "The coach",
+        "said": "said",
+        "words": "Keep trying",
+        "big": true
+       },
+       {
+        "op": "arrange",
+        "id": "d3",
+        "tag": "first"
+       },
+       {
+        "op": "marks",
+        "id": "d3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "The coach said, \"Keep trying.\"",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Wrap only the spoken words."
+    }
+   ]
+  }
+ ]
+}

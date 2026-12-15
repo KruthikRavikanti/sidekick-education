@@ -602,16 +602,16 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 601,4.OA.C.5-1,4,Math,Operations & Algebraic Thinking,Generate patterns from a rule,Generate a number or shape pattern from a rule,done,4/4.OA.C.5-1.json,pass,pass,2026-12-15 08:13,add 4 hops on a number line; times 3 rule
 602,4.OA.C.5-2,4,Math,Operations & Algebraic Thinking,Generate patterns from a rule,Find features not stated in the rule (odd/even),done,4/4.OA.C.5-2.json,pass,pass,2026-12-15 08:13,odd numbers lit; add 3 flips odd and even
 603,4.OA.C.5-3,4,Math,Operations & Algebraic Thinking,Generate patterns from a rule,Use input-output tables,done,4/4.OA.C.5-3.json,pass,pass,2026-12-15 08:14,number machine forward and backward
-604,L.4.1-1,4,Reading/ELA,Language,Grammar and usage,"Use relative pronouns and adverbs (who, whose, where, why)",todo,4/L.4.1-1.json,,,,
-605,L.4.1-2,4,Reading/ELA,Language,Grammar and usage,Form and use progressive verb tenses (I was walking),todo,4/L.4.1-2.json,,,,
-606,L.4.1-3,4,Reading/ELA,Language,Grammar and usage,"Use modal auxiliaries (can, may, must)",todo,4/L.4.1-3.json,,,,
-607,L.4.1-4,4,Reading/ELA,Language,Grammar and usage,Order adjectives conventionally (a small red bag),todo,4/L.4.1-4.json,,,,
-608,L.4.1-5,4,Reading/ELA,Language,Grammar and usage,Write complete sentences; fix fragments and run-ons,todo,4/L.4.1-5.json,,,,
-609,L.4.1-6,4,Reading/ELA,Language,Grammar and usage,"Use frequently confused words correctly (to, too, two; there, their)",todo,4/L.4.1-6.json,,,,
-610,L.4.2-1,4,Reading/ELA,Language,"Capitals, punctuation, spelling",Use correct capitalization,todo,4/L.4.2-1.json,,,,
-611,L.4.2-2,4,Reading/ELA,Language,"Capitals, punctuation, spelling",Use commas and quotation marks for direct speech and quotations,todo,4/L.4.2-2.json,,,,
-612,L.4.2-3,4,Reading/ELA,Language,"Capitals, punctuation, spelling",Use a comma before a coordinating conjunction in a compound sentence,todo,4/L.4.2-3.json,,,,
-613,L.4.2-4,4,Reading/ELA,Language,"Capitals, punctuation, spelling",Spell grade-appropriate words correctly,todo,4/L.4.2-4.json,,,,
+604,L.4.1-1,4,Reading/ELA,Language,Grammar and usage,"Use relative pronouns and adverbs (who, whose, where, why)",done,4/L.4.1-1.json,pass,pass,2026-12-15 08:24,"who, where, which point back; refers for who and which"
+605,L.4.1-2,4,Reading/ELA,Language,Grammar and usage,Form and use progressive verb tenses (I was walking),done,4/L.4.1-2.json,pass,pass,2026-12-15 08:24,"verbforms grid: was, am, will be walking"
+606,L.4.1-3,4,Reading/ELA,Language,Grammar and usage,"Use modal auxiliaries (can, may, must)",done,4/L.4.1-3.json,pass,pass,2026-12-15 08:25,"can able, may allowed, must have to"
+607,L.4.1-4,4,Reading/ELA,Language,Grammar and usage,Order adjectives conventionally (a small red bag),done,4/L.4.1-4.json,pass,pass,2026-12-15 08:25,adjorder: size before color
+608,L.4.1-5,4,Reading/ELA,Language,Grammar and usage,Write complete sentences; fix fragments and run-ons,done,4/L.4.1-5.json,pass,pass,2026-12-15 08:25,sentencecheck: run-on mended two ways; fragment
+609,L.4.1-6,4,Reading/ELA,Language,Grammar and usage,"Use frequently confused words correctly (to, too, two; there, their)",done,4/L.4.1-6.json,pass,pass,2026-12-15 08:26,"soundalike their, there, they're; two"
+610,L.4.2-1,4,Reading/ELA,Language,"Capitals, punctuation, spelling",Use correct capitalization,done,4/L.4.2-1.json,pass,pass,2026-12-15 08:26,proofread capitals for New York City
+611,L.4.2-2,4,Reading/ELA,Language,"Capitals, punctuation, spelling",Use commas and quotation marks for direct speech and quotations,done,4/L.4.2-2.json,pass,pass,2026-12-15 08:26,dialogue big: comma and marks
+612,L.4.2-3,4,Reading/ELA,Language,"Capitals, punctuation, spelling",Use a comma before a coordinating conjunction in a compound sentence,done,4/L.4.2-3.json,pass,pass,2026-12-15 08:27,commas big: comma before but
+613,L.4.2-4,4,Reading/ELA,Language,"Capitals, punctuation, spelling",Spell grade-appropriate words correctly,done,4/L.4.2-4.json,pass,pass,2026-12-15 08:27,"spell in parts: be cause, dif fer ent"
 614,L.4.3-1,4,Reading/ELA,Language,Precise words and punctuation for effect,Choose words and phrases to convey ideas precisely,todo,4/L.4.3-1.json,,,,
 615,L.4.3-2,4,Reading/ELA,Language,Precise words and punctuation for effect,Choose punctuation for effect,todo,4/L.4.3-2.json,,,,
 616,L.4.3-3,4,Reading/ELA,Language,Precise words and punctuation for effect,Tell when formal vs informal English fits,todo,4/L.4.3-3.json,,,,

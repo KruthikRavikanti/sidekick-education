@@ -1,0 +1,368 @@
+{
+ "id": "l-4-2-4",
+ "tag": "WRITING · SPELLING",
+ "title": "Spell it in parts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.2-4",
+  "name": "Spell grade-appropriate words correctly",
+  "slip": "Spells by sound"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Tricky words",
+  "problem": "Spell: because, different, favorite, beautiful.",
+  "kid_answer": "",
+  "answer": "because, different, favorite, beautiful",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Say a long word slowly, part by part, and spell each part. Look for a smaller word inside, like cause in because.",
+ "end": "Different: dif, fer, ent!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some tricky words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Tricky words",
+          "to spell"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's spell them in parts."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is the right spelling?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spelled right",
+      "options": [
+       {
+        "id": "r",
+        "t": "because",
+        "hear": "because"
+       },
+       {
+        "id": "x",
+        "t": "becuz",
+        "hear": "becuz"
+       }
+      ],
+      "right": "r",
+      "hint": "There's a word inside: cause.",
+      "reply": {
+       "x": [
+        "Lots of kids spell it how it sounds.",
+        "Because has the word cause inside: be, cause."
+       ],
+       "r": "Yes! Let's look inside the words."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "be + cause"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Because has cause inside: be, cause.",
+      {
+       "t": "Different has three parts: dif, fer, ent. Say each one.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w2",
+         "text": "dif + fer + ent",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Favorite: fa, vor, ite.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w2",
+         "text": "fa + vor + ite",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Beautiful starts with beau, then ti, then ful with one l.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w2",
+         "text": "beau + ti + ful",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Which spelling",
+        "is right?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is the right spelling?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spelled right",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "surprise",
+        "hear": "surprise"
+       },
+       {
+        "id": "x",
+        "t": "suprise",
+        "hear": "suprise"
+       }
+      ],
+      "right": "r",
+      "hint": "Say the first part slowly: sur.",
+      "not_yet": "Not quite yet. The first part is sur, with an r: sur, prise.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "sur + prise"
+       }
+      ],
+      "after": "Surprise! Sur, prise."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say a long word slowly, part by part, and spell each part. Look for a smaller word inside, like cause in because!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w3"
+      },
+      {
+       "op": "put",
+       "id": "w4",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Which spelling",
+        "is right?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the right spelling?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spelled right",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "different",
+        "hear": "different"
+       },
+       {
+        "id": "x",
+        "t": "diffrent",
+        "hear": "diffrent"
+       }
+      ],
+      "right": "r",
+      "hint": "Say all three parts.",
+      "not_yet": "Not quite yet. Different has three parts: dif, fer, ent. Don't skip the middle one.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w4",
+        "text": "dif + fer + ent"
+       }
+      ],
+      "after": [
+       {
+        "t": "Different: dif, fer, ent!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Say it slowly, part by part."
+    }
+   ]
+  }
+ ]
+}

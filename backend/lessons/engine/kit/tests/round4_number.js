@@ -154,3 +154,15 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   ok('pie size: the small whole is smaller', r.s.pies[0].size === 0.5 && r.s.pies[1].size === 1);
   ok('pie size: both labels drawn', r.text.includes('Jo') && r.text.includes('Lee'));
   refuses('pie size: too small', () => run('pie', { pies: [{ parts: 2, size: 0.2 }] }, [])); }
+
+// adjorder shows US spelling and takes either spelling in
+{ let r = run('adjorder', { words: [{ w: 'red', kind: 'color' }, { w: 'small', kind: 'size' }], noun: 'bag', first: 'a' }, [{ op: 'kinds' }]);
+  ok('adjorder: the label reads color', r.text.includes('color') && !r.text.includes('colour')); }
+
+// big print for commas and dialogue
+{ let r = run('commas', { job: 'joined', parts: ['I wanted to play', 'but', 'it was raining'], big: true }, []);
+  ok('commas big', r.html.includes('cma big'));
+  r = run('dialogue', { speaker: 'Jo', said: 'said', words: 'I love it', big: true }, []);
+  ok('dialogue big', r.html.includes('dlg big'));
+  r = run('dialogue', { speaker: 'Jo', said: 'said', words: 'I love it' }, []);
+  ok('dialogue default stays small', !r.html.includes('dlg big')); }

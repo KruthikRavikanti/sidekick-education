@@ -275,3 +275,11 @@
 - factorpairs lists the factors, which gives away "list the factors" and "prime or composite" questions. On those turns show just the number in big print, and put factorpairs up after the answer.
 - factorpairs with every: true lists 1 to n in one row; at 24 the numbers are too small on a phone.
 - hundredchart hop can't start at 0; light the multiples with color n: [6, 12, ...].
+
+## Grade 4 language (L.4.1, L.4.2)
+- US spelling on the board: adjorder now shows color (it takes color or colour in), sentencecheck says period, circleeq says center. The specs (line 2 of each piece) still use some British spellings; only the writer reads those.
+- commas and dialogue take big: true (40px), or the sentence prints about 12px on a phone.
+- refers labels its pointing word "pronoun". Where is a relative adverb, so show a where example as plain text, not with refers.
+- A spelling turn's board must not print the word being spelled. Keep it neutral ("Which spelling is right?") and add the parts after the answer.
+- "gap" is a banned word too: say "a sentence to finish".
+- A choice chip that holds a whole punctuated sentence does not fit; ask where the comma goes, or which words get capitals.

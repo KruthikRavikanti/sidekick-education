@@ -1,0 +1,334 @@
+{
+ "id": "l-4-1-3",
+ "tag": "GRAMMAR · CAN, MAY, MUST",
+ "title": "Able, allowed, have to",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.4.1-3",
+  "name": "Use modal auxiliaries (can, may, must)",
+  "slip": "Uses can to ask permission"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "May I go?",
+  "problem": "___ I go to the restroom? (asking permission: Can or May)",
+  "kid_answer": "",
+  "answer": "May",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Can means able to. May asks if you are allowed. Must means you have to.",
+ "end": "May!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a question to finish.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "[a] I go to",
+          "the restroom?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Can or may? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can is about being able. What is may about?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "May is about",
+      "options": [
+       {
+        "id": "perm",
+        "t": "being allowed",
+        "hear": "being allowed"
+       },
+       {
+        "id": "strong",
+        "t": "being strong",
+        "hear": "being strong"
+       }
+      ],
+      "right": "perm",
+      "hint": "Think of asking a teacher.",
+      "reply": {
+       "strong": [
+        "Lots of kids mix can and may.",
+        "May asks if you're allowed. Can is if you're able."
+       ],
+       "perm": "Yes! Being allowed."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "can: able to"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Can means you are able to. A fish can swim.",
+      {
+       "t": "May asks if you are allowed.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w2",
+         "text": "may: allowed to",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Must means you have to.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w2",
+         "text": "must: have to",
+         "when": 0.4
+        }
+       ]
+      },
+      "Asking to go? You're asking if you're allowed. So: may."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "You [a] wear a helmet.",
+        "(It's the rule.)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! You blank wear a helmet. It's the rule. May or must?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "You ___ wear a helmet",
+      "tiles": [
+       "must",
+       "may"
+      ],
+      "right": "must",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "A rule means you have to.",
+      "not_yet": "Not quite yet. May lets you choose. A rule means you have to: must.",
+      "after": "Must!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Can means able to. May asks if you are allowed. Must means you have to!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w3"
+      },
+      {
+       "op": "put",
+       "id": "w4",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "[a] I go to",
+        "the restroom?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Blank I go to the restroom?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "___ I go?",
+      "tiles": [
+       "May",
+       "Can"
+      ],
+      "right": "May",
+      "into": {
+       "id": "w4",
+       "slot": "a"
+      },
+      "hint": "You're asking to be allowed.",
+      "not_yet": "Not quite yet. Can asks if you're able. Asking to be allowed is may.",
+      "after": [
+       {
+        "t": "May!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Able: can. Allowed: may. Have to: must."
+    }
+   ]
+  }
+ ]
+}
