@@ -1,0 +1,401 @@
+{
+ "id": "4-nf-b-4-2",
+ "tag": "MATH · TIMES A FRACTION",
+ "title": "Groups of pieces",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.B.4-2",
+  "name": "Multiply a fraction by a whole number (3 x 2/5 = 6/5)",
+  "slip": "Multiplies the top and the bottom"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3 groups of 2/5",
+  "problem": "3 × 2/5 = ?",
+  "kid_answer": "",
+  "answer": "6/5 (or 1 1/5)",
+  "open": true
+ },
+ "facts": [
+  "3 × 2 = 6",
+  "3 × 2/5 = 6/5",
+  "6/5 = 1 + 1/5",
+  "3 × 5 = 15",
+  "4 × 3 = 12",
+  "4 × 3/8 = 12/8",
+  "4 × 8 = 32",
+  "12/8 = 1 + 4/8"
+ ],
+ "trick": "A whole number times a fraction is groups of pieces. Multiply the top to count the pieces; the bottom names the piece size, so it stays.",
+ "end": "6/5, which is 1 1/5!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fraction times a whole number.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3 × 2/5 = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's count the pieces together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "3 × 2/5 means 3 groups of 2/5. Do the pieces stay fifths?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The pieces",
+      "options": [
+       {
+        "id": "5",
+        "t": "stay fifths",
+        "hear": "stay fifths"
+       },
+       {
+        "id": "15",
+        "t": "become fifteenths",
+        "hear": "become fifteenths"
+       }
+      ],
+      "right": "5",
+      "hint": "Copying pieces doesn't cut them smaller.",
+      "reply": {
+       "15": [
+        "Lots of kids multiply the bottom too.",
+        "Making 3 groups doesn't cut the pieces smaller. They stay fifths."
+       ],
+       "5": "Yes! Still fifths."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 5,
+         "shaded": 2,
+         "label": "2/5"
+        },
+        {
+         "parts": 5,
+         "shaded": 2,
+         "label": "2/5"
+        },
+        {
+         "parts": 5,
+         "shaded": 2,
+         "label": "2/5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "3 groups of 2/5.",
+      "Count the shaded fifths: 2, 4, 6.",
+      "6 fifths. The pieces stayed fifths: 6/5.",
+      {
+       "t": "6 fifths is 1 whole and 1 fifth more.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "mixed",
+         "at": "full",
+         "whole": 1,
+         "num": 1,
+         "den": 5,
+         "form": "both"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 8,
+         "shaded": 3,
+         "label": "3/8"
+        },
+        {
+         "parts": 8,
+         "shaded": 3,
+         "label": "3/8"
+        },
+        {
+         "parts": 8,
+         "shaded": 3,
+         "label": "3/8"
+        },
+        {
+         "parts": 8,
+         "shaded": 3,
+         "label": "3/8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 4 × 3/8?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4 × 3/8",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "12/8",
+        "hear": "12/8"
+       },
+       {
+        "id": "x",
+        "t": "12/32",
+        "hear": "12/32"
+       }
+      ],
+      "right": "r",
+      "hint": "Count the shaded eighths in all 4 groups.",
+      "not_yet": "Not quite yet. 12/32 cuts the pieces smaller. They stay eighths: 4 × 3 = 12 eighths.",
+      "then": [],
+      "after": "12/8, which is 1 1/2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A whole number times a fraction is groups of pieces. Multiply the top to count the pieces; the bottom names the piece size, so it stays!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 5,
+         "shaded": 2,
+         "label": "2/5"
+        },
+        {
+         "parts": 5,
+         "shaded": 2,
+         "label": "2/5"
+        },
+        {
+         "parts": 5,
+         "shaded": 2,
+         "label": "2/5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 3 × 2/5?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 × 2/5",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "6/5",
+        "hear": "6/5"
+       },
+       {
+        "id": "x",
+        "t": "6/15",
+        "hear": "6/15"
+       }
+      ],
+      "right": "r",
+      "hint": "Multiply the top only.",
+      "not_yet": "Not quite yet. 6/15 multiplies the bottom too. The pieces stay fifths: 3 × 2 = 6 fifths.",
+      "then": [
+       {
+        "op": "label",
+        "id": "b3",
+        "bar": 0,
+        "text": "2/5"
+       }
+      ],
+      "after": [
+       {
+        "t": "6/5, which is 1 1/5!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Times the top. The bottom stays."
+    }
+   ]
+  }
+ ]
+}

@@ -259,3 +259,9 @@
 - fracscale draws shaded bars under each fraction. On a turn that asks for a missing top or bottom, the bars show the answer: use bars: false there.
 - mixed writes its amount as soon as pieces are added. In a Watch that builds the sum step by step, write form none before adding and write mixed on the last line.
 - Three chips with "of a mile" in them do not fit; two do.
+
+## Grade 4 fractions, part 2 (4.NF.B.4, 4.NF.C)
+- The checker reads a fact left to right: write a fraction divided by a fraction with brackets, "(3/4) ÷ (1/4) = 3".
+- hundredths with lines: false shows only the ten columns (tenths); switch the lines on to show each tenth is 10 hundredths.
+- A numberline tap turn names the right tick with value: [0.5].
+- Decimal number turns work with tiles like 0.62, 6.2, 0.062.

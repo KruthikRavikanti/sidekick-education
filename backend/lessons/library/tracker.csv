@@ -579,15 +579,15 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 578,4.NF.B.3-2,4,Math,Number & Operations: Fractions,Add and subtract fractions with like denominators,Decompose a fraction into a sum of unit fractions in more than one way,done,4/4.NF.B.3-2.json,pass,pass,2026-12-15 07:50,"hops on a number line, two ways to 5/6"
 579,4.NF.B.3-3,4,Math,Number & Operations: Fractions,Add and subtract fractions with like denominators,Add and subtract mixed numbers with like denominators,done,4/4.NF.B.3-3.json,pass,pass,2026-12-15 07:50,mixed bars: trade 5 fifths for a whole
 580,4.NF.B.3-4,4,Math,Number & Operations: Fractions,Add and subtract fractions with like denominators,Solve word problems with like-denominator fractions,done,4/4.NF.B.3-4.json,pass,pass,2026-12-15 07:51,Mia's run as hops; jug as a bar
-581,4.NF.B.4-1,4,Math,Number & Operations: Fractions,Multiply a fraction by a whole number,Know a/b is a x 1/b,todo,4/4.NF.B.4-1.json,,,,
-582,4.NF.B.4-2,4,Math,Number & Operations: Fractions,Multiply a fraction by a whole number,Multiply a fraction by a whole number (3 x 2/5 = 6/5),todo,4/4.NF.B.4-2.json,,,,
-583,4.NF.B.4-3,4,Math,Number & Operations: Fractions,Multiply a fraction by a whole number,Solve word problems multiplying a fraction by a whole number,todo,4/4.NF.B.4-3.json,,,,
-584,4.NF.C.5-1,4,Math,Number & Operations: Fractions,Tenths and hundredths,Rewrite tenths as hundredths (3/10 = 30/100),todo,4/4.NF.C.5-1.json,,,,
-585,4.NF.C.5-2,4,Math,Number & Operations: Fractions,Tenths and hundredths,Add tenths and hundredths,todo,4/4.NF.C.5-2.json,,,,
-586,4.NF.C.6-1,4,Math,Number & Operations: Fractions,Decimal notation,Write tenths and hundredths as decimals,todo,4/4.NF.C.6-1.json,,,,
-587,4.NF.C.6-2,4,Math,Number & Operations: Fractions,Decimal notation,Place decimals on a number line,todo,4/4.NF.C.6-2.json,,,,
-588,4.NF.C.7-1,4,Math,Number & Operations: Fractions,Compare decimals,Compare decimals to hundredths by size,todo,4/4.NF.C.7-1.json,,,,
-589,4.NF.C.7-2,4,Math,Number & Operations: Fractions,Compare decimals,Know comparisons need the same whole,todo,4/4.NF.C.7-2.json,,,,
+581,4.NF.B.4-1,4,Math,Number & Operations: Fractions,Multiply a fraction by a whole number,Know a/b is a x 1/b,done,4/4.NF.B.4-1.json,pass,pass,2026-12-15 07:54,a bar shaded a piece at a time: 3/4 is 3 copies of 1/4
+582,4.NF.B.4-2,4,Math,Number & Operations: Fractions,Multiply a fraction by a whole number,Multiply a fraction by a whole number (3 x 2/5 = 6/5),done,4/4.NF.B.4-2.json,pass,pass,2026-12-15 07:53,"3 groups of 2/5 as bars, then 1 1/5"
+583,4.NF.B.4-3,4,Math,Number & Operations: Fractions,Multiply a fraction by a whole number,Solve word problems multiplying a fraction by a whole number,done,4/4.NF.B.4-3.json,pass,pass,2026-12-15 07:53,5 kids x 3/4 sandwich on mixed bars
+584,4.NF.C.5-1,4,Math,Number & Operations: Fractions,Tenths and hundredths,Rewrite tenths as hundredths (3/10 = 30/100),done,4/4.NF.C.5-1.json,pass,pass,2026-12-15 07:54,hundredths grid: 3 columns are 30 small squares
+585,4.NF.C.5-2,4,Math,Number & Operations: Fractions,Tenths and hundredths,Add tenths and hundredths,done,4/4.NF.C.5-2.json,pass,pass,2026-12-15 07:54,"make tenths into hundredths, then add"
+586,4.NF.C.6-1,4,Math,Number & Operations: Fractions,Decimal notation,Write tenths and hundredths as decimals,done,4/4.NF.C.6-1.json,pass,pass,2026-12-15 07:55,place value chart: 0.07 needs a 0 in the tenths
+587,4.NF.C.6-2,4,Math,Number & Operations: Fractions,Decimal notation,Place decimals on a number line,done,4/4.NF.C.6-2.json,pass,pass,2026-12-15 07:56,zoomline from 0 to 1; tap 0.5
+588,4.NF.C.7-1,4,Math,Number & Operations: Fractions,Compare decimals,Compare decimals to hundredths by size,done,4/4.NF.C.7-1.json,pass,pass,2026-12-15 07:56,two hundredths grids: tenths first
+589,4.NF.C.7-2,4,Math,Number & Operations: Fractions,Compare decimals,Know comparisons need the same whole,done,4/4.NF.C.7-2.json,pass,pass,2026-12-15 07:56,same decimal of different cups; 0.40 = 0.4
 590,4.OA.A.1-1,4,Math,Operations & Algebraic Thinking,Multiplication as comparison,Read 35 = 5 x 7 as '35 is 5 times as many as 7',todo,4/4.OA.A.1-1.json,,,,
 591,4.OA.A.1-2,4,Math,Operations & Algebraic Thinking,Multiplication as comparison,Write comparison statements as equations,todo,4/4.OA.A.1-2.json,,,,
 592,4.OA.A.2-1,4,Math,Operations & Algebraic Thinking,Multiplicative comparison word problems,Solve 'times as many' problems with multiplication,todo,4/4.OA.A.2-1.json,,,,

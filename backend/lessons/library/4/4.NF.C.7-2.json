@@ -1,0 +1,336 @@
+{
+ "id": "4-nf-c-7-2",
+ "tag": "MATH · COMPARING DECIMALS",
+ "title": "Same cup?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.C.7-2",
+  "name": "Know comparisons need the same whole",
+  "slip": "Compares parts of different wholes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Small cup, big cup",
+  "problem": "0.3 of a small cup and 0.3 of a large cup: the same amount?",
+  "kid_answer": "",
+  "answer": "No, the wholes are different",
+  "open": true
+ },
+ "facts": [
+  "0.4 = 0.40",
+  "0.40 = 40/100",
+  "0.4 = 4/10"
+ ],
+ "trick": "The same decimal of different wholes is a different amount. Decimals only compare fairly when the wholes match.",
+ "end": "No, the cups are different sizes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two cups.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pie",
+         "at": "full",
+         "pies": [
+          {
+           "parts": 10,
+           "shaded": 3,
+           "label": "small cup",
+           "size": 0.5
+          },
+          {
+           "parts": 10,
+           "shaded": 3,
+           "label": "large cup"
+          }
+         ]
+        }
+       ]
+      },
+      "Same decimal, two cups. Let's look."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To compare 0.3 and 0.3 fairly, what has to match?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What must match",
+      "options": [
+       {
+        "id": "whole",
+        "t": "the wholes",
+        "hear": "the wholes"
+       },
+       {
+        "id": "none",
+        "t": "nothing",
+        "hear": "nothing"
+       }
+      ],
+      "right": "whole",
+      "hint": "Look at the two cups.",
+      "reply": {
+       "none": [
+        "Lots of kids see the same number and stop.",
+        "The decimal is a part of a whole. Different wholes mean different amounts."
+       ],
+       "whole": "Yes! The wholes."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Both cups show 0.3: 3 tenths.",
+      "But the large cup is bigger.",
+      "So its 3 tenths hold more.",
+      "Same decimal, different amounts, because the wholes are different."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "0.40",
+       "right": "0.4"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Same whole this time. Which sign goes between 0.40 and 0.4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.40 ? 0.4",
+      "must": true,
+      "options": [
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "less than"
+       },
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": "greater than"
+       },
+       {
+        "id": "eq",
+        "t": "=",
+        "hear": "equal to"
+       }
+      ],
+      "right": "eq",
+      "hint": "0.4 is 4 tenths. 0.40 is 40 hundredths.",
+      "not_yet": "Not quite yet. 4 tenths and 40 hundredths are the same amount. The extra 0 changes nothing.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s",
+        "to": "="
+       }
+      ],
+      "after": "Equal! 0.40 = 0.4."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The same decimal of different wholes is a different amount. Decimals only compare fairly when the wholes match!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pie",
+       "at": "full",
+       "pies": [
+        {
+         "parts": 10,
+         "shaded": 3,
+         "label": "small cup",
+         "size": 0.5
+        },
+        {
+         "parts": 10,
+         "shaded": 3,
+         "label": "large cup"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 0.3 of a small cup the same as 0.3 of a large cup?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same amount?",
+      "must": true,
+      "options": [
+       {
+        "id": "no",
+        "t": "No, the wholes differ",
+        "hear": "No, the wholes differ"
+       },
+       {
+        "id": "yes",
+        "t": "Yes, both are 0.3",
+        "hear": "Yes, both are 0.3"
+       }
+      ],
+      "right": "no",
+      "hint": "Are the cups the same size?",
+      "not_yet": "Not quite yet. Both are 0.3, but of different cups. The large cup's 0.3 holds more.",
+      "then": [],
+      "after": [
+       {
+        "t": "No, the cups are different sizes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same decimal? Check the wholes."
+    }
+   ]
+  }
+ ]
+}

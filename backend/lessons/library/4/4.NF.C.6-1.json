@@ -1,0 +1,344 @@
+{
+ "id": "4-nf-c-6-1",
+ "tag": "MATH · DECIMALS",
+ "title": "Mind the tenths place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.C.6-1",
+  "name": "Write tenths and hundredths as decimals",
+  "slip": "Writes 0.7 for 7/100"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Hundredths as a decimal",
+  "problem": "Write 7/100 as a decimal.",
+  "kid_answer": "",
+  "answer": "0.07",
+  "open": true
+ },
+ "facts": [
+  "7 ÷ 100 = 0.07",
+  "7 ÷ 10 = 0.7",
+  "62 ÷ 100 = 0.62",
+  "6 × 10 = 60",
+  "60 + 2 = 62",
+  "62 ÷ 10 = 6.2"
+ ],
+ "trick": "The first place after the point is tenths, the second is hundredths. A number of hundredths with no tenths needs a 0 in the tenths place.",
+ "end": "0.07!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are 7 hundredths.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "h",
+         "piece": "hundredths",
+         "at": "full",
+         "n": 7,
+         "label": "none"
+        }
+       ]
+      },
+      "Let's write it as a decimal together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In 0.7, which place is the 7 in?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In 0.7, the 7 is in the",
+      "options": [
+       {
+        "id": "t",
+        "t": "tenths place",
+        "hear": "tenths place"
+       },
+       {
+        "id": "h",
+        "t": "hundredths place",
+        "hear": "hundredths place"
+       }
+      ],
+      "right": "t",
+      "hint": "The first place after the point.",
+      "reply": {
+       "h": [
+        "Lots of kids think so.",
+        "The first place after the point is tenths. So 0.7 means 7 tenths, not 7 hundredths."
+       ],
+       "t": "Yes! So 0.7 is 7 tenths."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "ones",
+        "tenths",
+        "hundredths"
+       ],
+       "counts": {
+        "hundredths": 7
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "7/100 is 7 hundredths. No tenths at all.",
+      "So the hundredths place gets 7.",
+      "The tenths place is empty, so it gets a 0.",
+      {
+       "t": "0.07.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "h2",
+         "piece": "hundredths",
+         "at": "full",
+         "n": 7,
+         "label": "decimal"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h2"
+      },
+      {
+       "op": "put",
+       "id": "h3",
+       "piece": "hundredths",
+       "at": "full",
+       "n": 62,
+       "label": "none"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Write 62/100 as a decimal."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "62/100 is",
+      "right": 0.62,
+      "proof": "62 ÷ 100 = 0.62",
+      "tiles": [
+       0.62,
+       6.2,
+       0.062
+      ],
+      "slip": 6.2,
+      "then": [
+       {
+        "op": "label",
+        "id": "h3",
+        "as": "decimal"
+       }
+      ],
+      "hint": "62 hundredths is 6 tenths and 2 hundredths.",
+      "not_yet": "Not quite yet. 6.2 is more than 6 wholes. 62 hundredths is 6 tenths and 2 hundredths: 0.62.",
+      "after": "0.62!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The first place after the point is tenths, the second is hundredths. A number of hundredths with no tenths needs a 0 in the tenths place!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h3"
+      },
+      {
+       "op": "put",
+       "id": "h4",
+       "piece": "hundredths",
+       "at": "full",
+       "n": 7,
+       "label": "none"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Write 7/100 as a decimal."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "7/100 is",
+      "right": 0.07,
+      "proof": "7 ÷ 100 = 0.07",
+      "tiles": [
+       0.07,
+       0.7,
+       7
+      ],
+      "slip": 0.7,
+      "then": [
+       {
+        "op": "label",
+        "id": "h4",
+        "as": "decimal"
+       }
+      ],
+      "hint": "No tenths, so a 0 goes in the tenths place.",
+      "not_yet": "Not quite yet. 0.7 is 7 tenths, much more. 7 hundredths needs a 0 in the tenths place: 0.07.",
+      "after": [
+       {
+        "t": "0.07!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No tenths? Write a 0 there."
+    }
+   ]
+  }
+ ]
+}

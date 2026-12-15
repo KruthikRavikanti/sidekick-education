@@ -1,0 +1,382 @@
+{
+ "id": "4-nf-c-5-1",
+ "tag": "MATH · TENTHS AND HUNDREDTHS",
+ "title": "Cut each tenth in ten",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.C.5-1",
+  "name": "Rewrite tenths as hundredths (3/10 = 30/100)",
+  "slip": "Thinks 3/10 and 30/100 are different amounts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Tenths to hundredths",
+  "problem": "3/10 = ?/100",
+  "kid_answer": "",
+  "answer": "30",
+  "open": true
+ },
+ "facts": [
+  "3 × 10 = 30",
+  "10 × 10 = 100",
+  "3/10 = 30/100",
+  "7 × 10 = 70",
+  "7/10 = 70/100",
+  "7 + 10 = 17",
+  "3 + 10 = 13"
+ ],
+ "trick": "Each tenth is cut into 10 hundredths. So tenths times 10 gives hundredths: 3/10 = 30/100, the same amount.",
+ "end": "30 hundredths!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fraction with a missing top.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "fracscale",
+         "at": "full",
+         "num": 3,
+         "den": 10,
+         "bars": false
+        },
+        {
+         "op": "times",
+         "id": "f",
+         "k": 10,
+         "when": 0.6
+        },
+        {
+         "op": "ask",
+         "id": "f",
+         "part": "top",
+         "when": 0.8
+        }
+       ]
+      },
+      "Let's find the missing top together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "3/10 and 30/100: same amount, or different?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3/10 and 30/100",
+      "options": [
+       {
+        "id": "same",
+        "t": "the same amount",
+        "hear": "the same amount"
+       },
+       {
+        "id": "diff",
+        "t": "different amounts",
+        "hear": "different amounts"
+       }
+      ],
+      "right": "same",
+      "hint": "Cut each tenth into 10 smaller pieces.",
+      "reply": {
+       "diff": [
+        "Lots of kids think 30 is more than 3.",
+        "30 hundredths are just 3 tenths cut smaller. Same amount."
+       ],
+       "same": "Yes! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "h",
+       "piece": "hundredths",
+       "at": "full",
+       "n": 30,
+       "label": "none"
+      },
+      {
+       "op": "lines",
+       "id": "h",
+       "show": false,
+       "when": 0.3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Here are 3 tenths: 3 columns.",
+      {
+       "t": "Each tenth is a column of 10 small squares.",
+       "do": [
+        {
+         "op": "lines",
+         "id": "h",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "3 columns of 10 is 30 small squares.",
+      {
+       "t": "So 3/10 = 30/100.",
+       "do": [
+        {
+         "op": "label",
+         "id": "h",
+         "as": "fraction",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "h2",
+       "piece": "hundredths",
+       "at": "full",
+       "n": 70,
+       "label": "none"
+      },
+      {
+       "op": "lines",
+       "id": "h2",
+       "show": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 7/10 = ?/100. What's the top number?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Hundredths",
+      "right": 70,
+      "proof": "7 × 10 = 70",
+      "tiles": [
+       70,
+       7,
+       17
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "lines",
+        "id": "h2",
+        "show": true
+       },
+       {
+        "op": "label",
+        "id": "h2",
+        "as": "fraction"
+       }
+      ],
+      "hint": "Each tenth is 10 hundredths.",
+      "not_yet": "Not quite yet. 7 hundredths is much less. 7 tenths is 7 columns of 10: 70 hundredths.",
+      "after": "70 hundredths!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each tenth is cut into 10 hundredths. So tenths times 10 gives hundredths: 3/10 = 30/100, the same amount!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "fracscale",
+       "at": "full",
+       "num": 3,
+       "den": 10,
+       "bars": false
+      },
+      {
+       "op": "times",
+       "id": "f3",
+       "k": 10
+      },
+      {
+       "op": "ask",
+       "id": "f3",
+       "part": "top"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "3/10 = ?/100. What is the top number?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Top number",
+      "right": 30,
+      "proof": "3 × 10 = 30",
+      "tiles": [
+       30,
+       3,
+       13
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "ask",
+        "id": "f3"
+       }
+      ],
+      "hint": "Each tenth is 10 hundredths.",
+      "not_yet": "Not quite yet. 3 hundredths is tiny. 3 tenths is 3 columns of 10: 30.",
+      "after": [
+       {
+        "t": "30 hundredths!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tenths times 10 make hundredths."
+    }
+   ]
+  }
+ ]
+}

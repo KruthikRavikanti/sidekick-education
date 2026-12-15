@@ -1,0 +1,395 @@
+{
+ "id": "4-nf-b-4-1",
+ "tag": "MATH · UNIT FRACTIONS",
+ "title": "Copies of one piece",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.B.4-1",
+  "name": "Know a/b is a x 1/b",
+  "slip": "Writes 3/4 as 3 x 4"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Fourths as copies",
+  "problem": "3/4 = ? × 1/4",
+  "kid_answer": "",
+  "answer": "3",
+  "open": true
+ },
+ "facts": [
+  "3 × 1/4 = 3/4",
+  "2 × 1/4 = 2/4",
+  "5 × 1/8 = 5/8",
+  "3 × 4 = 12",
+  "(3/4) ÷ (1/4) = 3"
+ ],
+ "trick": "Any fraction is copies of one piece. 3/4 is 3 copies of 1/4, so 3/4 = 3 × 1/4.",
+ "end": "3 × 1/4!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fraction to rewrite.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3/4 = [a] × 1/4"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's count the pieces together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 3/4 the same as 3 times 4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3/4 and 3 × 4",
+      "options": [
+       {
+        "id": "no",
+        "t": "no, it's 3 fourths",
+        "hear": "no, it's 3 fourths"
+       },
+       {
+        "id": "yes",
+        "t": "yes, the same",
+        "hear": "yes, the same"
+       }
+      ],
+      "right": "no",
+      "hint": "3 × 4 is 12, a big number.",
+      "reply": {
+       "yes": [
+        "Lots of kids read the 4 as a number to multiply.",
+        "3 × 4 is 12. But 3/4 is less than 1: it's 3 pieces that are each 1/4."
+       ],
+       "no": "Yes! 3 pieces of 1/4."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 4,
+         "shaded": 0,
+         "label": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "1/4 is one piece.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "b",
+         "bar": 0,
+         "n": 1,
+         "when": 0.4
+        },
+        {
+         "op": "label",
+         "id": "b",
+         "bar": 0,
+         "text": "1/4",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Two pieces: 2 × 1/4 is 2/4.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "b",
+         "bar": 0,
+         "n": 2,
+         "when": 0.4
+        },
+        {
+         "op": "label",
+         "id": "b",
+         "bar": 0,
+         "text": "2/4",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Three pieces: 3 × 1/4 is 3/4.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "b",
+         "bar": 0,
+         "n": 3,
+         "when": 0.4
+        },
+        {
+         "op": "label",
+         "id": "b",
+         "bar": 0,
+         "text": "3/4",
+         "when": 0.6
+        }
+       ]
+      },
+      "So 3/4 is 3 copies of 1/4."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 8,
+         "shaded": 5,
+         "label": "5/8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Write 5/8 as a whole number times a unit fraction."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5/8 is",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "5 × 1/8",
+        "hear": "5 × 1/8"
+       },
+       {
+        "id": "x",
+        "t": "5 × 8",
+        "hear": "5 × 8"
+       },
+       {
+        "id": "f",
+        "t": "8 × 1/5",
+        "hear": "8 × 1/5"
+       }
+      ],
+      "right": "r",
+      "hint": "Count the shaded eighths.",
+      "not_yet": "Not quite yet. 5/8 is 5 pieces, and each piece is 1/8. So 5 × 1/8.",
+      "then": [],
+      "after": "5 × 1/8!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Any fraction is copies of one piece. 3/4 is 3 copies of 1/4, so 3/4 = 3 × 1/4!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "3/4 = [a] × 1/4"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "3/4 is how many copies of 1/4?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Copies of 1/4",
+      "right": 3,
+      "proof": "(3/4) ÷ (1/4) = 3",
+      "tiles": [
+       3,
+       4,
+       12
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "3"
+       }
+      ],
+      "hint": "How many fourths are in 3/4?",
+      "not_yet": "Not quite yet. 4 is the number of pieces in a whole. 3/4 has 3 of them.",
+      "after": [
+       {
+        "t": "3 × 1/4!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count the copies of one piece."
+    }
+   ]
+  }
+ ]
+}

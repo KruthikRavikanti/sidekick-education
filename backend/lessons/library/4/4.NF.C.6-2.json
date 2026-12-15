@@ -1,0 +1,350 @@
+{
+ "id": "4-nf-c-6-2",
+ "tag": "MATH · DECIMALS ON A LINE",
+ "title": "Between 0 and 1",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.C.6-2",
+  "name": "Place decimals on a number line",
+  "slip": "Places 0.5 between 5 and 6"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Where does 0.5 go?",
+  "problem": "Place 0.5 on a number line from 0 to 1.",
+  "kid_answer": "",
+  "answer": "Halfway between 0 and 1",
+  "open": true
+ },
+ "facts": [
+  "0.5 < 1",
+  "0.25 < 0.5",
+  "5 × 0.1 = 0.5"
+ ],
+ "trick": "A decimal less than 1 lives between 0 and 1. Zoom in on that step: it splits into 10 tenths, and 0.5 is 5 of them.",
+ "end": "Halfway between 0 and 1!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line from 0 to 1.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 0,
+         "max": 1,
+         "step": 0.1,
+         "labels": "ends"
+        }
+       ]
+      },
+      "Where does 0.5 go? Let's look together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 0.5 less than 1, or more than 1?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.5 is",
+      "options": [
+       {
+        "id": "less",
+        "t": "less than 1",
+        "hear": "less than 1"
+       },
+       {
+        "id": "more",
+        "t": "more than 1",
+        "hear": "more than 1"
+       }
+      ],
+      "right": "less",
+      "hint": "0 point something is less than 1.",
+      "reply": {
+       "more": [
+        "Lots of kids see the 5 and think of five.",
+        "0.5 means 5 tenths: less than one whole."
+       ],
+       "less": "Yes! Less than 1."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "z",
+       "piece": "zoomline",
+       "at": "full",
+       "from": 0,
+       "step": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "0.5 is less than 1, so it's not between 5 and 6.",
+      {
+       "t": "Zoom in on the step from 0 to 1. It splits into 10 tenths.",
+       "do": [
+        {
+         "op": "zoom",
+         "id": "z",
+         "at": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Count 5 tenths: 0.5. That's halfway.",
+       "do": [
+        {
+         "op": "point",
+         "id": "z",
+         "v": 0.5,
+         "label": "0.5",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "z"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 1,
+       "step": 0.25
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 0.25 closer to 0 or to 1?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.25 is closer to",
+      "must": true,
+      "options": [
+       {
+        "id": "0",
+        "t": "0",
+        "hear": "0"
+       },
+       {
+        "id": "1",
+        "t": "1",
+        "hear": "1"
+       }
+      ],
+      "right": "0",
+      "hint": "Halfway is 0.5. Is 0.25 before or after it?",
+      "not_yet": "Not quite yet. Halfway is 0.5, and 0.25 is less than that. So it's closer to 0.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n2",
+        "v": 0.25,
+        "label": "0.25",
+        "k": "a"
+       }
+      ],
+      "after": "Closer to 0!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A decimal less than 1 lives between 0 and 1. Zoom in on that step: it splits into 10 tenths, and 0.5 is 5 of them!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 1,
+       "step": 0.1,
+       "labels": "ends"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Tap where 0.5 goes on the line."
+     ]
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap where 0.5 goes",
+      "on": "n3",
+      "value": [
+       0.5
+      ],
+      "hint": "5 of the 10 steps from 0.",
+      "not_yet": "Not quite yet. 0.5 is 5 tenths: count 5 steps from 0, halfway to 1.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n3",
+        "v": 0.5,
+        "label": "0.5",
+        "k": "a"
+       }
+      ],
+      "after": [
+       {
+        "t": "Halfway between 0 and 1!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Less than 1? It lives between 0 and 1."
+    }
+   ]
+  }
+ ]
+}

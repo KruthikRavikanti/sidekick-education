@@ -1,0 +1,403 @@
+{
+ "id": "4-nf-b-4-3",
+ "tag": "MATH · FRACTION STORIES",
+ "title": "Groups in a story",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.B.4-3",
+  "name": "Solve word problems multiplying a fraction by a whole number",
+  "slip": "Adds instead of multiplying"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sandwiches for 5 kids",
+  "problem": "Each of 5 kids eats 3/4 of a sandwich. How many sandwiches are eaten?",
+  "kid_answer": "",
+  "answer": "15/4 (or 3 3/4)",
+  "open": true
+ },
+ "facts": [
+  "5 × 3 = 15",
+  "5 × 3/4 = 15/4",
+  "15/4 = 3 + 3/4",
+  "5 + 3/4 = 23/4",
+  "4 × 2 = 8",
+  "4 × 2/3 = 8/3",
+  "8/3 = 2 + 2/3",
+  "4 + 2/3 = 14/3"
+ ],
+ "trick": "Same amount for each of several people? That's groups, so multiply: people times the fraction.",
+ "end": "15/4, which is 3 3/4 sandwiches!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sandwich story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "5 kids",
+          "3/4 sandwich each"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "5 kids each eat 3/4. Is that 5 groups of 3/4, or 5 plus 3/4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's",
+      "options": [
+       {
+        "id": "g",
+        "t": "5 groups of 3/4",
+        "hear": "5 groups of 3/4"
+       },
+       {
+        "id": "p",
+        "t": "5 plus 3/4",
+        "hear": "5 plus 3/4"
+       }
+      ],
+      "right": "g",
+      "hint": "Each kid gets the same amount.",
+      "reply": {
+       "p": [
+        "Lots of kids add the numbers in a story.",
+        "Each kid eats 3/4. 5 kids means 5 groups of 3/4."
+       ],
+       "g": "Yes! 5 groups."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "m",
+       "piece": "mixed",
+       "at": "full",
+       "whole": 0,
+       "num": 3,
+       "den": 4,
+       "form": "none"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Kid 1 eats 3/4.",
+      {
+       "t": "Kid 2, kid 3, kid 4, kid 5.",
+       "do": [
+        {
+         "op": "add",
+         "id": "m",
+         "n": 3,
+         "when": 0.2
+        },
+        {
+         "op": "add",
+         "id": "m",
+         "n": 3,
+         "when": 0.4
+        },
+        {
+         "op": "add",
+         "id": "m",
+         "n": 3,
+         "when": 0.6
+        },
+        {
+         "op": "add",
+         "id": "m",
+         "n": 3,
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "5 × 3 is 15 fourths: 15/4.",
+       "do": [
+        {
+         "op": "write",
+         "id": "m",
+         "form": "improper",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "That's 3 whole sandwiches and 3/4 more.",
+       "do": [
+        {
+         "op": "write",
+         "id": "m",
+         "form": "both",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "m2",
+       "piece": "mixed",
+       "at": "full",
+       "whole": 0,
+       "num": 2,
+       "den": 3,
+       "form": "none"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A recipe needs 2/3 cup of milk. How much for 4 batches?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4 batches",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "8/3 cups",
+        "hear": "8/3 cups"
+       },
+       {
+        "id": "p",
+        "t": "4 2/3 cups",
+        "hear": "4 2/3 cups"
+       }
+      ],
+      "right": "r",
+      "hint": "4 groups of 2/3.",
+      "not_yet": "Not quite yet. 4 2/3 adds. 4 batches is 4 groups of 2/3: 4 × 2 = 8 thirds.",
+      "then": [
+       {
+        "op": "add",
+        "id": "m2",
+        "n": 6
+       },
+       {
+        "op": "write",
+        "id": "m2",
+        "form": "both"
+       }
+      ],
+      "after": "8/3 cups, which is 2 2/3!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Same amount for each of several people? That's groups, so multiply: people times the fraction!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m2"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "mixed",
+       "at": "full",
+       "whole": 0,
+       "num": 3,
+       "den": 4,
+       "form": "none"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many sandwiches are eaten?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sandwiches",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "15/4",
+        "hear": "15/4"
+       },
+       {
+        "id": "p",
+        "t": "5 3/4",
+        "hear": "5 3/4"
+       }
+      ],
+      "right": "r",
+      "hint": "5 groups of 3/4.",
+      "not_yet": "Not quite yet. 5 3/4 adds. 5 kids each eat 3/4: 5 × 3 = 15 fourths.",
+      "then": [
+       {
+        "op": "add",
+        "id": "m3",
+        "n": 12
+       },
+       {
+        "op": "write",
+        "id": "m3",
+        "form": "both"
+       }
+      ],
+      "after": [
+       {
+        "t": "15/4, which is 3 3/4 sandwiches!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same amount each? Multiply."
+    }
+   ]
+  }
+ ]
+}

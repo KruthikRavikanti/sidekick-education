@@ -1,0 +1,367 @@
+{
+ "id": "4-nf-c-7-1",
+ "tag": "MATH · COMPARING DECIMALS",
+ "title": "Tenths first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.C.7-1",
+  "name": "Compare decimals to hundredths by size",
+  "slip": "Thinks longer decimals are greater"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "0.5 or 0.25?",
+  "problem": "Which is greater: 0.5 or 0.25?",
+  "kid_answer": "",
+  "answer": "0.5",
+  "open": true
+ },
+ "facts": [
+  "0.5 > 0.25",
+  "0.5 = 0.50",
+  "50 > 25",
+  "0.6 > 0.58",
+  "0.6 = 0.60",
+  "60 > 58",
+  "25 > 5"
+ ],
+ "trick": "Compare the tenths first, then the hundredths. Or give both numbers two places: 0.5 is 0.50, and 50 hundredths beats 25.",
+ "end": "0.5 is greater!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two decimals.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "comparesign",
+         "at": "full",
+         "left": "0.5",
+         "right": "0.25"
+        }
+       ]
+      },
+      "Which is greater? Let's check together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 0.25 bigger just because 25 is bigger than 5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.25 and 0.5",
+      "options": [
+       {
+        "id": "no",
+        "t": "no, check the tenths",
+        "hear": "no, check the tenths"
+       },
+       {
+        "id": "yes",
+        "t": "yes, 25 beats 5",
+        "hear": "yes, 25 beats 5"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at the first place after the point.",
+      "reply": {
+       "yes": [
+        "Lots of kids think more digits means bigger.",
+        "After the point, check the tenths first: 5 tenths beats 2 tenths."
+       ],
+       "no": "Yes! Tenths first."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "h",
+       "piece": "hundredths",
+       "at": "left",
+       "n": 50,
+       "label": "decimal"
+      },
+      {
+       "op": "put",
+       "id": "h2",
+       "piece": "hundredths",
+       "at": "right",
+       "n": 25,
+       "label": "decimal"
+      }
+     ]
+    },
+    {
+     "say": [
+      "0.5 is 5 tenths: 5 columns.",
+      "0.25 is 2 tenths and 5 hundredths.",
+      "5 columns covers more than 2 and a half.",
+      "So 0.5 is greater. It's the same as 0.50, and 50 beats 25."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "putaway",
+       "id": "h2"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "0.6",
+       "right": "0.58"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sign goes between 0.6 and 0.58?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.6 ? 0.58",
+      "must": true,
+      "options": [
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "less than"
+       },
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": "greater than"
+       },
+       {
+        "id": "eq",
+        "t": "=",
+        "hear": "equal to"
+       }
+      ],
+      "right": "gt",
+      "hint": "Compare the tenths: 6 and 5.",
+      "not_yet": "Not quite yet. Tenths first: 6 tenths beats 5 tenths. 0.6 is 0.60, and 60 beats 58.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s2",
+        "to": ">"
+       },
+       {
+        "op": "color",
+        "id": "s2",
+        "side": "left"
+       }
+      ],
+      "after": "Greater than! 0.60 beats 0.58."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Compare the tenths first, then the hundredths. Or give both numbers two places: 0.5 is 0.50, and 50 hundredths beats 25!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "0.5",
+       "right": "0.25"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sign goes between 0.5 and 0.25?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.5 ? 0.25",
+      "must": true,
+      "options": [
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "less than"
+       },
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": "greater than"
+       },
+       {
+        "id": "eq",
+        "t": "=",
+        "hear": "equal to"
+       }
+      ],
+      "right": "gt",
+      "hint": "Tenths first: 5 and 2.",
+      "not_yet": "Not quite yet. 25 is bigger than 5, but compare tenths: 5 tenths beats 2 tenths.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s3",
+        "to": ">"
+       },
+       {
+        "op": "color",
+        "id": "s3",
+        "side": "left"
+       }
+      ],
+      "after": [
+       {
+        "t": "0.5 is greater!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tenths first, then hundredths."
+    }
+   ]
+  }
+ ]
+}

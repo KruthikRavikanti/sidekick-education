@@ -1,0 +1,368 @@
+{
+ "id": "4-nf-c-5-2",
+ "tag": "MATH · ADDING TENTHS AND HUNDREDTHS",
+ "title": "Make them hundredths",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.NF.C.5-2",
+  "name": "Add tenths and hundredths",
+  "slip": "Adds the tops and the bottoms"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Tenths plus hundredths",
+  "problem": "3/10 + 4/100 = ?",
+  "kid_answer": "",
+  "answer": "34/100",
+  "open": true
+ },
+ "facts": [
+  "3/10 = 30/100",
+  "30 + 4 = 34",
+  "3/10 + 4/100 = 34/100",
+  "10 + 100 = 110",
+  "3 + 4 = 7",
+  "5/10 = 50/100",
+  "50 + 25 = 75",
+  "5 + 25 = 30"
+ ],
+ "trick": "Change the tenths into hundredths first. Then add the hundredths. The bottom stays 100.",
+ "end": "34/100!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sum of tenths and hundredths.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3/10 + 4/100"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's add them together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can we add tenths and hundredths right away?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tenths and hundredths",
+      "options": [
+       {
+        "id": "no",
+        "t": "no, make them hundredths",
+        "hear": "no, make them hundredths"
+       },
+       {
+        "id": "yes",
+        "t": "yes, add tops and bottoms",
+        "hear": "yes, add tops and bottoms"
+       }
+      ],
+      "right": "no",
+      "hint": "The pieces are different sizes.",
+      "reply": {
+       "yes": [
+        "Lots of kids add tops and bottoms.",
+        "A tenth is much bigger than a hundredth. Make them the same size first."
+       ],
+       "no": "Yes! Make them hundredths."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "h",
+       "piece": "hundredths",
+       "at": "full",
+       "n": 0,
+       "label": "fraction"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "3/10 is 3 columns: 30 hundredths.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "h",
+         "n": 30,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Add 4 more hundredths.",
+       "do": [
+        {
+         "op": "add",
+         "id": "h",
+         "n": 4,
+         "when": 0.4
+        }
+       ]
+      },
+      "30 plus 4 is 34 hundredths.",
+      "So 3/10 + 4/100 = 34/100."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "h2",
+       "piece": "hundredths",
+       "at": "full",
+       "n": 50,
+       "label": "none"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 5/10 + 25/100?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5/10 + 25/100",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "75/100",
+        "hear": "75/100"
+       },
+       {
+        "id": "x",
+        "t": "30/110",
+        "hear": "30/110"
+       }
+      ],
+      "right": "r",
+      "hint": "5/10 is 50 hundredths.",
+      "not_yet": "Not quite yet. 30/110 adds tops and bottoms. 5/10 is 50/100. Then add 25 hundredths.",
+      "then": [
+       {
+        "op": "add",
+        "id": "h2",
+        "n": 25
+       },
+       {
+        "op": "label",
+        "id": "h2",
+        "as": "fraction"
+       }
+      ],
+      "after": "75/100!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Change the tenths into hundredths first. Then add the hundredths. The bottom stays 100!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h2"
+      },
+      {
+       "op": "put",
+       "id": "h3",
+       "piece": "hundredths",
+       "at": "full",
+       "n": 0,
+       "label": "none"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 3/10 + 4/100?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3/10 + 4/100",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "34/100",
+        "hear": "34/100"
+       },
+       {
+        "id": "x",
+        "t": "7/110",
+        "hear": "7/110"
+       }
+      ],
+      "right": "r",
+      "hint": "Change 3/10 to hundredths first.",
+      "not_yet": "Not quite yet. 7/110 adds tops and bottoms. 3/10 is 30/100, plus 4/100.",
+      "then": [
+       {
+        "op": "shade",
+        "id": "h3",
+        "n": 34
+       },
+       {
+        "op": "label",
+        "id": "h3",
+        "as": "fraction"
+       }
+      ],
+      "after": [
+       {
+        "t": "34/100!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Make them hundredths, then add."
+    }
+   ]
+  }
+ ]
+}
