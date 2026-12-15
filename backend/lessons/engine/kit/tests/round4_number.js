@@ -281,3 +281,34 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   refuses('sharedoc refuses a reply with no comment', () => run('sharedoc', { lines: ['One.', 'Two.'] }, [{ op: 'reply', text: 'Hi' }]));
   refuses('sharedoc refuses a comment on a missing line', () => run('sharedoc', { lines: ['One.', 'Two.'], comment: { t: 'Hm', line: 4 } }, []));
   refuses('sharedoc refuses one line', () => run('sharedoc', { lines: ['One.'] }, [])); }
+
+// exponents print as raised numbers, not carets
+{ const r = run('simplify', { expr: '2 + 3 ^ 2 × 4' }, [{ op: 'all' }]);
+  ok('simplify 2 + 3^2 × 4 is 38', r.s.rows[r.s.rows.length - 1].join(' ') === '38');
+  const f = run('simplify', { expr: '2 + 3 ^ 2 × 4' }, []);
+  ok('simplify shows no caret', f.html.indexOf('^') < 0 && /sfpw[^>]*>2</.test(f.html));
+  const g = run('formula', { formula: 'A = s ^ 2', values: { s: 6 } }, [{ op: 'sub' }]);
+  ok('formula shows no caret', g.html.indexOf('^') < 0 && /fmpw[^>]*>2</.test(g.html)); }
+
+// powers with a fraction base
+{ const r = run('powers', { base: '1/2', exp: 3 }, [{ op: 'open' }, { op: 'value' }]);
+  ok('powers (1/2)^3 is 1/8', P.powers.vtext(r.s) === '1/8' && Math.abs(P.powers.value(r.s) - 0.125) < 1e-12);
+  ok('powers fraction base draws stacked fractions', (r.html.match(/class="fr"/g) || []).length === 5, r.html);
+  const t = run('powers', { base: '2/3', exp: 2 }, [{ op: 'value' }]);
+  ok('powers (2/3)^2 is 4/9', P.powers.vtext(t.s) === '4/9');
+  ok('powers whole base still works', P.powers.value(run('powers', { base: 3, exp: 4 }, []).s) === 81);
+  refuses('powers refuses (1/12)^6', () => run('powers', { base: '1/12', exp: 6 }, []));
+  refuses('powers refuses a word base', () => run('powers', { base: 'x', exp: 2 }, [])); }
+
+// wordmath: words to math, with the order flip shown
+{ const less = { chunks: [{ t: '5', m: '5', at: 2 }, { t: 'less than', m: '−', at: 1 }, { t: 'y', m: 'y', at: 0 }] };
+  const r = run('wordmath', less, [{ op: 'all' }, { op: 'write' }]);
+  ok('wordmath 5 less than y is y − 5', P.wordmath.expr(r.s) === 'y − 5' && r.text.indexOf('y − 5') >= 0, P.wordmath.expr(r.s));
+  const g = P.wordmath.lay(r.s);
+  ok('wordmath lines cross for less than', g.tx[0] < g.tx[2] && g.mx[0].x > g.mx[2].x);
+  const b = run('wordmath', less, [{ op: 'link', i: 2 }]);
+  ok('wordmath hides math that is not joined', (b.html.match(/wmq/g) || []).length === 2);
+  const k = run('wordmath', { chunks: [{ t: 'the product of 4 and n', m: '4n' }, { t: 'plus', m: '+' }, { t: '7', m: '7' }] }, [{ op: 'write' }]);
+  ok('wordmath keeps order when at is left out', P.wordmath.expr(k.s) === '4n + 7');
+  refuses('wordmath refuses a repeated place', () => run('wordmath', { chunks: [{ t: 'a', m: 'a', at: 0 }, { t: 'b', m: 'b', at: 0 }] }, []));
+  refuses('wordmath refuses one chunk', () => run('wordmath', { chunks: [{ t: 'a', m: 'a' }] }, [])); }

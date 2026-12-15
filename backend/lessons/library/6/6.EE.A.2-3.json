@@ -1,0 +1,352 @@
+{
+ "id": "g6-eea2-3",
+ "tag": "EXPRESSIONS · PLUG IT IN",
+ "title": "Side by side means times",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.A.2-3",
+  "name": "Evaluate expressions and formulas for given values",
+  "slip": "Writes 3x as 34"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3x when x = 4",
+  "problem": "Find 3x when x = 4. Use the area formula A = s² when s = 6.",
+  "kid_answer": "",
+  "answer": "12; 36",
+  "open": true
+ },
+ "facts": [
+  "3 × 4 = 12",
+  "6 × 6 = 36",
+  "6 × 2 = 12"
+ ],
+ "trick": "A number next to a letter means multiply: 3x is 3 × x. Swap in the value, then do the math.",
+ "end": "3x means 3 × x!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Find 3x when x = 4."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What does 3x mean? Let's work it out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "When x is 4, is 3x the number 34?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "34?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does a number next to a letter mean?",
+      "reply": {
+       "yes": [
+        "Lots of kids glue the digits together.",
+        "3x means 3 times x. Side by side means multiply."
+       ],
+       "no": "Right! Side by side means times."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "3x means 3 times x.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "formula",
+         "at": "full",
+         "formula": "3x = 3 × x",
+         "values": {
+          "x": 4
+         }
+        }
+       ]
+      },
+      {
+       "t": "Swap in 4 for x.",
+       "do": [
+        {
+         "op": "sub",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "3 × 4 is 12.",
+       "do": [
+        {
+         "op": "work",
+         "id": "f",
+         "text": "3x = 12",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "formula",
+       "at": "full",
+       "formula": "A = s ^ 2",
+       "values": {
+        "s": 6
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The area of a square is A = s squared. Find A when s is 6."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "A = ?",
+      "right": 36,
+      "proof": "6 × 6 = 36",
+      "tiles": [
+       36,
+       12,
+       62
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "sub",
+        "id": "f2"
+       },
+       {
+        "op": "work",
+        "id": "f2",
+        "text": "A = 36"
+       }
+      ],
+      "hint": "s squared means s × s.",
+      "not_yet": "Not quite yet. s squared isn't s × 2. It's s × s: 6 × 6 = 36."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A number next to a letter means multiply: 3x is 3 × x. Swap in the value, then do the math!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "formula",
+       "at": "full",
+       "formula": "3x = 3 × x",
+       "values": {
+        "x": 4
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 3x when x = 4?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3x when x = 4",
+      "right": 12,
+      "proof": "3 × 4 = 12",
+      "tiles": [
+       12,
+       34,
+       7
+      ],
+      "slip": 34,
+      "then": [
+       {
+        "op": "sub",
+        "id": "f3"
+       },
+       {
+        "op": "work",
+        "id": "f3",
+        "text": "3x = 12"
+       }
+      ],
+      "hint": "3x means 3 × x.",
+      "not_yet": "Not quite yet. Don't glue 3 and 4 together. 3x means 3 × 4, which is 12.",
+      "after": [
+       {
+        "t": "3x means 3 × x!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "3x means 3 times x."
+    }
+   ]
+  }
+ ]
+}

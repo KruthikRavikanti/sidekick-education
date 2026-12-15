@@ -445,3 +445,13 @@
 - `web` without big prints the spokes too small; use big with spokes of about 15 letters.
 - The paraphrase piece writes its own count (6 of the 6 key words), so the speech says the same number.
 - leads and the other kinds pieces print small; after sorting, put the chosen line on a big write board.
+
+## Grade 6 math 1 and 2: exponents, expressions, equivalence, solutions (6.EE.A.1-1 to 6.EE.B.5-2)
+
+- Lessons for Grade 6 go in `library/6/`.
+- simplify and formula used to print a power as a caret (3 ^ 2). Both now raise the exponent (styles `sfpw`, `fmpw`), so the expression is still written with ^ in params, like "2 + 3 ^ 2 × 4".
+- powers takes a fraction base, like "1/2", and writes (1/2)³ = 1/8 with stacked fractions.
+- The board fonts have only ¹ ² ³ as raised digits. Write x² or 5³ in board text, but use the powers, simplify or formula piece for higher exponents.
+- New kit piece `wordmath`: phrase chunks on top, math boxes below, lines between. When the math order differs (5 less than y is y − 5), the lines cross.
+- checksolution rows were too small to read on a phone; rows are now taller with bigger numbers.
+- Say "3 times the sum of 2 and x", not "3 times 2 plus x", because the spoken version loses the parentheses.

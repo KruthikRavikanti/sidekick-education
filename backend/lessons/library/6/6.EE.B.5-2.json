@@ -1,0 +1,335 @@
+{
+ "id": "g6-eeb5-2",
+ "tag": "EQUATIONS · CHECK IT",
+ "title": "Swap it in and see",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.B.5-2",
+  "name": "Substitute values to check",
+  "slip": "Wants the sides to be equal in an inequality"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "2x + 1 > 12",
+  "problem": "Is 6 a solution of 2x + 1 > 12? Substitute to check. Is 3 a solution of 4x − 2 = 10?",
+  "kid_answer": "",
+  "answer": "Yes, 13 > 12. Yes, 12 − 2 = 10.",
+  "open": true
+ },
+ "facts": [
+  "2 × 6 = 12",
+  "12 + 1 = 13",
+  "2 × 5 = 10",
+  "10 + 1 = 11",
+  "4 × 3 = 12",
+  "12 - 2 = 10"
+ ],
+ "trick": "Swap the value in for x and work out the left side. Then ask: is the sentence true? For greater than, the left side just has to be bigger.",
+ "end": "Swap in, then ask: true?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an inequality.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "cs",
+         "piece": "checksolution",
+         "at": "full",
+         "sentence": "2x + 1 > 12"
+        }
+       ]
+      },
+      "Is 6 a solution? Let's check."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "For this greater than sentence, does the left side have to equal 12?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equal 12?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does greater than mean?",
+      "reply": {
+       "yes": [
+        "Lots of kids think the sides must match.",
+        "Greater than means bigger. Any left side above 12 makes it true."
+       ],
+       "no": "Right! It just has to be bigger."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Put 6 in for x: 2 × 6, plus 1, is 13.",
+       "do": [
+        {
+         "op": "try",
+         "id": "cs",
+         "x": 6,
+         "when": 0.5
+        }
+       ]
+      },
+      "Is 13 greater than 12? Yes. True, so 6 is a solution.",
+      {
+       "t": "Try 5: 2 × 5, plus 1, is 11.",
+       "do": [
+        {
+         "op": "try",
+         "id": "cs",
+         "x": 5,
+         "when": 0.5
+        }
+       ]
+      },
+      "11 is not greater than 12, so 5 is not a solution."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cs"
+      },
+      {
+       "op": "put",
+       "id": "cs2",
+       "piece": "checksolution",
+       "at": "full",
+       "sentence": "4x - 2 = 10"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 3 a solution of 4x minus 2 equals 10?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A solution?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "4 × 3, then take away 2.",
+      "not_yet": "Not quite yet. 4 × 3 is 12, and 12 − 2 is 10. Both sides are 10, so yes.",
+      "then": [
+       {
+        "op": "try",
+        "id": "cs2",
+        "x": 3
+       }
+      ],
+      "after": "Yes! Both sides are 10."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Swap the value in for x and work out the left side. Then ask: is the sentence true? For greater than, the left side just has to be bigger!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cs2"
+      },
+      {
+       "op": "put",
+       "id": "cs3",
+       "piece": "checksolution",
+       "at": "full",
+       "sentence": "2x + 1 > 12"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 6 a solution of 2x + 1 > 12?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "6 a solution?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Put 6 in for x.",
+      "not_yet": "Not quite yet. 2 × 6 + 1 is 13, and 13 is greater than 12. True.",
+      "then": [
+       {
+        "op": "try",
+        "id": "cs3",
+        "x": 6
+       }
+      ],
+      "after": [
+       {
+        "t": "Swap in, then ask: true?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Swap in, then ask: true?"
+    }
+   ]
+  }
+ ]
+}

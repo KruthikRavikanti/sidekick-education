@@ -1,0 +1,385 @@
+{
+ "id": "g6-eea3-2",
+ "tag": "EXPRESSIONS · LIKE TERMS",
+ "title": "Only like terms join",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.A.3-2",
+  "name": "Combine like terms (y + y + y = 3y)",
+  "slip": "Joins unlike terms"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "y + y + y",
+  "problem": "Simplify y + y + y. Simplify 4a + 3 + 2a.",
+  "kid_answer": "",
+  "answer": "3y; 6a + 3",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 + 1 = 3",
+  "4 + 2 = 6",
+  "4 + 3 + 2 = 9",
+  "5 + 1 = 6",
+  "2 + 4 = 6",
+  "5 + 2 + 1 + 4 = 12"
+ ],
+ "trick": "Terms with the same letter join, like apples with apples. A number with no letter can't join a letter term.",
+ "end": "Same letter, same pile!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an expression.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "liketerms",
+         "at": "full",
+         "terms": [
+          "y",
+          "y",
+          "y"
+         ]
+        }
+       ]
+      },
+      "How can we write this shorter? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is y + y + y the same as y × y × y?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Adding three y's, or multiplying them?",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up adding and multiplying letters.",
+        "Adding three y's is 3 times y: 3y. Multiplying would be y cubed."
+       ],
+       "no": "Right! Adding three y's is 3y."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Three y's added, like 3 apples: 3y.",
+       "do": [
+        {
+         "op": "sort",
+         "id": "t",
+         "when": 0.2
+        },
+        {
+         "op": "combine",
+         "id": "t",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Now 4a + 3 + 2a.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "t1",
+         "piece": "liketerms",
+         "at": "full",
+         "terms": [
+          "4a",
+          "3",
+          "2a"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Slide the a terms together.",
+       "do": [
+        {
+         "op": "sort",
+         "id": "t1",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "4a and 2a make 6a. The 3 has no a, so it stays: 6a + 3.",
+       "do": [
+        {
+         "op": "combine",
+         "id": "t1",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t1"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "liketerms",
+       "at": "full",
+       "terms": [
+        "5x",
+        "2",
+        "x",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Simplify 5x + 2 + x + 4."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Simplified",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "6x + 6",
+        "hear": "6 x plus 6"
+       },
+       {
+        "id": "no",
+        "t": "12x",
+        "hear": "12 x"
+       }
+      ],
+      "right": "ok",
+      "hint": "x terms join x terms. Numbers join numbers.",
+      "not_yet": "Not quite yet. 2 and 4 have no x, so they can't join the x terms. 5x + x = 6x, and 2 + 4 = 6.",
+      "then": [
+       {
+        "op": "sort",
+        "id": "t2"
+       },
+       {
+        "op": "combine",
+        "id": "t2"
+       }
+      ],
+      "after": "6x + 6! Like with like."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Terms with the same letter join, like apples with apples. A number with no letter can't join a letter term!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "liketerms",
+       "at": "full",
+       "terms": [
+        "4a",
+        "3",
+        "2a"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 4a + 3 + 2a simplified?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4a + 3 + 2a",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "6a + 3",
+        "hear": "6 a plus 3"
+       },
+       {
+        "id": "no",
+        "t": "9a",
+        "hear": "9 a"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can the 3 join the a terms?",
+      "not_yet": "Not quite yet. The 3 has no a, so it stays on its own. 4a + 2a = 6a, then + 3.",
+      "then": [
+       {
+        "op": "sort",
+        "id": "t3"
+       },
+       {
+        "op": "combine",
+        "id": "t3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same letter, same pile!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same letter, same pile."
+    }
+   ]
+  }
+ ]
+}

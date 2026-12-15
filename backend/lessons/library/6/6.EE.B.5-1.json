@@ -1,0 +1,343 @@
+{
+ "id": "g6-eeb5-1",
+ "tag": "EQUATIONS · WHAT A SOLUTION IS",
+ "title": "It makes the sentence true",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.B.5-1",
+  "name": "Know a solution makes an equation or inequality true",
+  "slip": "Picks the number on the right"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "x + 7 = 12",
+  "problem": "Which value makes x + 7 = 12 true: 5, 12, or 19? Is x = 4 a solution of 3x = 15?",
+  "kid_answer": "",
+  "answer": "5; no",
+  "open": true
+ },
+ "facts": [
+  "12 + 7 = 19",
+  "19 + 7 = 26",
+  "5 + 7 = 12",
+  "12 - 7 = 5",
+  "3 × 4 = 12",
+  "3 × 5 = 15"
+ ],
+ "trick": "A solution is the value that makes both sides equal. Put it in for x and check. The number on the right is not the answer by itself.",
+ "end": "Put it in and check!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "cs",
+         "piece": "checksolution",
+         "at": "full",
+         "sentence": "x + 7 = 12"
+        }
+       ]
+      },
+      "Which number is the solution? Let's think."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the solution 12, the number on the right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is it 12?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What is 12 + 7?",
+      "reply": {
+       "yes": [
+        "Lots of kids pick the number on the right.",
+        "12 + 7 is 19, not 12. The solution is the x that makes both sides equal."
+       ],
+       "no": "Right! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A solution makes the sentence true. Try 12: 12 + 7 is 19. Not true.",
+       "do": [
+        {
+         "op": "try",
+         "id": "cs",
+         "x": 12,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Try 19: 19 + 7 is 26. Not true.",
+       "do": [
+        {
+         "op": "try",
+         "id": "cs",
+         "x": 19,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Try 5: 5 + 7 is 12. True! 5 is the solution.",
+       "do": [
+        {
+         "op": "try",
+         "id": "cs",
+         "x": 5,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cs"
+      },
+      {
+       "op": "put",
+       "id": "cs2",
+       "piece": "checksolution",
+       "at": "full",
+       "sentence": "3x = 15"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is x = 4 a solution of 3x = 15?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A solution?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Put 4 in for x: 3 × 4.",
+      "not_yet": "Not quite yet. 3 × 4 is 12, not 15. So 4 isn't a solution.",
+      "then": [
+       {
+        "op": "try",
+        "id": "cs2",
+        "x": 4
+       },
+       {
+        "op": "try",
+        "id": "cs2",
+        "x": 5
+       }
+      ],
+      "after": "Right! 3 × 4 is 12. The solution is 5."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A solution is the value that makes both sides equal. Put it in for x and check. The number on the right is not the answer by itself!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cs2"
+      },
+      {
+       "op": "put",
+       "id": "cs3",
+       "piece": "checksolution",
+       "at": "full",
+       "sentence": "x + 7 = 12"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which value makes x + 7 = 12 true?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "The solution",
+      "right": 5,
+      "proof": "12 - 7 = 5",
+      "tiles": [
+       5,
+       12,
+       19
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "try",
+        "id": "cs3",
+        "x": 5
+       }
+      ],
+      "hint": "Which one plus 7 makes 12?",
+      "not_yet": "Not quite yet. 12 + 7 is 19. Try each one: only 5 + 7 makes 12.",
+      "after": [
+       {
+        "t": "Put it in and check!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Put it in and check."
+    }
+   ]
+  }
+ ]
+}

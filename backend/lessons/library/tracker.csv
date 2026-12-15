@@ -794,18 +794,18 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 793,W.5.7-1,5,Reading/ELA,Writing,Short research using several sources,Conduct short research projects using several sources,done,5/W.5.7-1.json,pass,pass,2026-12-15 12:03,"web of three sources that agree, then name them"
 794,W.5.8-1,5,Reading/ELA,Writing,"Summarize, paraphrase, list sources",Summarize or paraphrase information in notes and finished work; list sources,done,5/W.5.8-1.json,pass,pass,2026-12-15 12:03,paraphrase piece counts shared key words
 795,W.5.9-1,5,Reading/ELA,Writing,Use evidence from texts,"Draw evidence from texts to support analysis, reflection, research",done,5/W.5.9-1.json,pass,pass,2026-12-15 12:00,argument boxes: a story detail under each claim
-796,6.EE.A.1-1,6,Math,Expressions & Equations,Exponents,Write repeated multiplication with exponents,todo,6/6.EE.A.1-1.json,,,,
-797,6.EE.A.1-2,6,Math,Expressions & Equations,Exponents,Evaluate expressions with whole-number exponents,todo,6/6.EE.A.1-2.json,,,,
-798,6.EE.A.2-1,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables",Write expressions from words ('5 less than y' = y - 5),todo,6/6.EE.A.2-1.json,,,,
-799,6.EE.A.2-2,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables","Name parts of an expression: term, factor, coefficient",todo,6/6.EE.A.2-2.json,,,,
-800,6.EE.A.2-3,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables",Evaluate expressions and formulas for given values,todo,6/6.EE.A.2-3.json,,,,
-801,6.EE.A.2-4,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables","Use order of operations, including exponents",todo,6/6.EE.A.2-4.json,,,,
-802,6.EE.A.3-1,6,Math,Expressions & Equations,Equivalent expressions with properties,Apply the distributive property (3(2 + x) = 6 + 3x),todo,6/6.EE.A.3-1.json,,,,
-803,6.EE.A.3-2,6,Math,Expressions & Equations,Equivalent expressions with properties,Combine like terms (y + y + y = 3y),todo,6/6.EE.A.3-2.json,,,,
-804,6.EE.A.4-1,6,Math,Expressions & Equations,Tell when expressions are equivalent,Test expressions with values to see if they are equivalent,todo,6/6.EE.A.4-1.json,,,,
-805,6.EE.A.4-2,6,Math,Expressions & Equations,Tell when expressions are equivalent,Explain equivalence with properties,todo,6/6.EE.A.4-2.json,,,,
-806,6.EE.B.5-1,6,Math,Expressions & Equations,What solving means,Know a solution makes an equation or inequality true,todo,6/6.EE.B.5-1.json,,,,
-807,6.EE.B.5-2,6,Math,Expressions & Equations,What solving means,Substitute values to check,todo,6/6.EE.B.5-2.json,,,,
+796,6.EE.A.1-1,6,Math,Expressions & Equations,Exponents,Write repeated multiplication with exponents,done,6/6.EE.A.1-1.json,pass,pass,2026-12-15 12:09,"powers piece: base, exponent counts copies, 125 not 15"
+797,6.EE.A.1-2,6,Math,Expressions & Equations,Exponents,Evaluate expressions with whole-number exponents,done,6/6.EE.A.1-2.json,pass,pass,2026-12-15 12:09,simplify with raised exponents; powers with a fraction base
+798,6.EE.A.2-1,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables",Write expressions from words ('5 less than y' = y - 5),done,6/6.EE.A.2-1.json,pass,pass,2026-12-15 12:11,new wordmath piece: lines cross for less than
+799,6.EE.A.2-2,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables","Name parts of an expression: term, factor, coefficient",done,6/6.EE.A.2-2.json,pass,pass,2026-12-15 12:10,"exprparts: term, variable, coefficient, constant"
+800,6.EE.A.2-3,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables",Evaluate expressions and formulas for given values,done,6/6.EE.A.2-3.json,pass,pass,2026-12-15 12:10,"formula: 3x = 3 × x, then A = s squared"
+801,6.EE.A.2-4,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables","Use order of operations, including exponents",done,6/6.EE.A.2-4.json,pass,pass,2026-12-15 12:11,"simplify after swapping in, square only the x"
+802,6.EE.A.3-1,6,Math,Expressions & Equations,Equivalent expressions with properties,Apply the distributive property (3(2 + x) = 6 + 3x),done,6/6.EE.A.3-1.json,pass,pass,2026-12-15 12:16,"distribute arcs to every term, check with x = 1"
+803,6.EE.A.3-2,6,Math,Expressions & Equations,Equivalent expressions with properties,Combine like terms (y + y + y = 3y),done,6/6.EE.A.3-2.json,pass,pass,2026-12-15 12:17,"liketerms: y + y + y, then 4a + 3 + 2a"
+804,6.EE.A.4-1,6,Math,Expressions & Equations,Tell when expressions are equivalent,Test expressions with values to see if they are equivalent,done,6/6.EE.A.4-1.json,pass,pass,2026-12-15 12:17,table tests at two values; one miss means not equivalent
+805,6.EE.A.4-2,6,Math,Expressions & Equations,Tell when expressions are equivalent,Explain equivalence with properties,done,6/6.EE.A.4-2.json,pass,pass,2026-12-15 12:17,distribute as the reason; 6(x + 2) vs 6(x + 12)
+806,6.EE.B.5-1,6,Math,Expressions & Equations,What solving means,Know a solution makes an equation or inequality true,done,6/6.EE.B.5-1.json,pass,pass,2026-12-15 12:18,"checksolution tries 12, 19, 5"
+807,6.EE.B.5-2,6,Math,Expressions & Equations,What solving means,Substitute values to check,done,6/6.EE.B.5-2.json,pass,pass,2026-12-15 12:18,checksolution for an inequality and an equation
 808,6.EE.B.6-1,6,Math,Expressions & Equations,Variables in real problems,Use a variable for an unknown number,todo,6/6.EE.B.6-1.json,,,,
 809,6.EE.B.6-2,6,Math,Expressions & Equations,Variables in real problems,Know a variable can stand for any number in a set,todo,6/6.EE.B.6-2.json,,,,
 810,6.EE.B.7-1,6,Math,Expressions & Equations,Solve one-step equations,Solve x + p = q,todo,6/6.EE.B.7-1.json,,,,

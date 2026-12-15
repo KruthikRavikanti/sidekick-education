@@ -1,0 +1,396 @@
+{
+ "id": "g6-eea4-2",
+ "tag": "EXPRESSIONS · SAY WHY",
+ "title": "A property proves it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.A.4-2",
+  "name": "Explain equivalence with properties",
+  "slip": "Can only test numbers"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "4(n + 2)",
+  "problem": "Explain why 4(n + 2) and 4n + 8 are equivalent without testing numbers. Which is equivalent to 6x + 12: 6(x + 2) or 6(x + 12)?",
+  "kid_answer": "",
+  "answer": "The distributive property: 4 times n plus 4 times 2. 6(x + 2).",
+  "open": true
+ },
+ "facts": [
+  "4 × 2 = 8",
+  "6 × 2 = 12",
+  "6 × 12 = 72"
+ ],
+ "trick": "Testing numbers can show two expressions match. A property shows why they always match. The distributive property spreads the outside number over each term.",
+ "end": "A property says why!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two expressions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "4(n + 2)",
+          "4n + 8"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "These match. Can we say why without testing? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you show these are equal without trying any numbers?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Without numbers?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Is there a rule that turns one into the other?",
+      "reply": {
+       "no": [
+        "Lots of kids think testing is the only way.",
+        "A property, a rule that always works, can show it."
+       ],
+       "yes": "Yes! Let's use a property."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The distributive property: the 4 multiplies each term inside.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "distribute",
+         "at": "full",
+         "out": "4",
+         "terms": [
+          "n",
+          "2"
+         ]
+        },
+        {
+         "op": "arrow",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "4 times n is 4n, and 4 times 2 is 8.",
+       "do": [
+        {
+         "op": "multiply",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So 4 times the sum of n and 2 is always 4n + 8.",
+       "do": [
+        {
+         "op": "result",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      "That's the reason: the distributive property."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Which equals 6x + 12?",
+        "A. 6(x + 2)",
+        "B. 6(x + 12)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one equals 6x + 12?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equals 6x + 12",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Spread the 6 over each term. Which gives 12?",
+      "not_yet": "Not quite yet. 6 times the sum of x and 12 is 6x + 72. 6 times the sum of x and 2 is 6x + 12.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "d2",
+        "piece": "distribute",
+        "at": "full",
+        "out": "6",
+        "terms": [
+         "x",
+         "2"
+        ]
+       },
+       {
+        "op": "arrow",
+        "id": "d2"
+       },
+       {
+        "op": "multiply",
+        "id": "d2"
+       },
+       {
+        "op": "result",
+        "id": "d2"
+       }
+      ],
+      "after": "A! 6 × 2 is 12."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Testing numbers can show two expressions match. A property shows why they always match. The distributive property spreads the outside number over each term!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "distribute",
+       "at": "full",
+       "out": "4",
+       "terms": [
+        "n",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why are 4(n + 2) and 4n + 8 equivalent?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why equal?",
+      "must": true,
+      "options": [
+       {
+        "id": "dist",
+        "t": "the distributive property",
+        "hear": "the distributive property"
+       },
+       {
+        "id": "look",
+        "t": "they look alike",
+        "hear": "they look alike"
+       }
+      ],
+      "right": "dist",
+      "hint": "What spreads the 4 over the terms?",
+      "not_yet": "Not quite yet. Looking alike isn't a reason. The distributive property turns 4 times the sum of n and 2 into 4n + 8.",
+      "then": [
+       {
+        "op": "arrow",
+        "id": "d3"
+       },
+       {
+        "op": "multiply",
+        "id": "d3"
+       },
+       {
+        "op": "result",
+        "id": "d3"
+       }
+      ],
+      "after": [
+       {
+        "t": "A property says why!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A property says why."
+    }
+   ]
+  }
+ ]
+}

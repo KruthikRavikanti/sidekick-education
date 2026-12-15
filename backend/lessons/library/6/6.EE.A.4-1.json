@@ -1,0 +1,442 @@
+{
+ "id": "g6-eea4-1",
+ "tag": "EXPRESSIONS · TEST THEM",
+ "title": "One match isn't enough",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.A.4-1",
+  "name": "Test expressions with values to see if they are equivalent",
+  "slip": "Stops after one match"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Same or not?",
+  "problem": "Are 2(x + 3) and 2x + 6 equivalent? Test x = 1 and x = 5. Are 3x + 2 and 5x equivalent? Test x = 1 and x = 2.",
+  "kid_answer": "",
+  "answer": "Yes, both give 8 and 16. No, they are equal at x = 1 only.",
+  "open": true
+ },
+ "facts": [
+  "1 + 3 = 4",
+  "2 × 4 = 8",
+  "2 × 1 = 2",
+  "2 + 6 = 8",
+  "5 + 3 = 8",
+  "2 × 8 = 16",
+  "2 × 5 = 10",
+  "10 + 6 = 16",
+  "3 × 1 = 3",
+  "3 + 2 = 5",
+  "5 × 1 = 5",
+  "3 × 2 = 6",
+  "6 + 2 = 8",
+  "5 × 2 = 10"
+ ],
+ "trick": "Equivalent means equal for every value of x. Test more than one value. One match can be luck, but one miss means they are not equivalent.",
+ "end": "Test more than one!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two expressions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "x",
+          "2(x + 3)",
+          "2x + 6"
+         ],
+         "rows": [
+          [
+           1,
+           "[a]",
+           "[b]"
+          ],
+          [
+           5,
+           "[c]",
+           "[d]"
+          ]
+         ]
+        }
+       ]
+      },
+      "Do these two always give the same number? Let's test."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If two expressions match for one value of x, are they always equivalent?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could one match be luck?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop after one match.",
+        "Equivalent means equal for every value. One match can be luck, so test more."
+       ],
+       "no": "Right! Let's test a few."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "x = 1: 2 times 4 is 8.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "a",
+         "value": 8,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "And 2 + 6 is 8. Same.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "b",
+         "value": 8,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "x = 5: 2 times 8 is 16.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "c",
+         "value": 16,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "And 10 + 6 is 16. Same again.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "d",
+         "value": 16,
+         "when": 0.5
+        }
+       ]
+      },
+      "They match every time, because the 2 multiplies both the x and the 3."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "x",
+        "3x + 2",
+        "5x"
+       ],
+       "rows": [
+        [
+         1,
+         5,
+         5
+        ],
+        [
+         2,
+         "[g]",
+         "[h]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! At x = 1, both give 5. Test x = 2. Are they equivalent?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equivalent?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Work out both at x = 2.",
+      "not_yet": "Not quite yet. At x = 2, 3x + 2 is 8 but 5x is 10. One miss means not equivalent.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "t2",
+        "slot": "g",
+        "value": 8
+       },
+       {
+        "op": "fill",
+        "id": "t2",
+        "slot": "h",
+        "value": 10
+       }
+      ],
+      "after": "Right! They split at x = 2."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Equivalent means equal for every value of x. Test more than one value. One match can be luck, but one miss means they are not equivalent!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "x",
+        "2(x + 3)",
+        "2x + 6"
+       ],
+       "rows": [
+        [
+         1,
+         "[a]",
+         "[b]"
+        ],
+        [
+         5,
+         "[c]",
+         "[d]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Are 2(x + 3) and 2x + 6 equivalent?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equivalent?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Test x = 1 and x = 5.",
+      "not_yet": "Not quite yet. Both give 8 at x = 1 and 16 at x = 5. The 2 multiplies both the x and the 3: 2x + 6.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "t3",
+        "slot": "a",
+        "value": 8
+       },
+       {
+        "op": "fill",
+        "id": "t3",
+        "slot": "b",
+        "value": 8
+       },
+       {
+        "op": "fill",
+        "id": "t3",
+        "slot": "c",
+        "value": 16
+       },
+       {
+        "op": "fill",
+        "id": "t3",
+        "slot": "d",
+        "value": 16
+       }
+      ],
+      "after": [
+       {
+        "t": "Test more than one!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Test more than one."
+    }
+   ]
+  }
+ ]
+}

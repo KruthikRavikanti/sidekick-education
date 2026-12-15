@@ -1,0 +1,348 @@
+{
+ "id": "g6-eea1-2",
+ "tag": "EXPONENTS · WORKING IT OUT",
+ "title": "Powers first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.A.1-2",
+  "name": "Evaluate expressions with whole-number exponents",
+  "slip": "Treats 3² as 6"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Squares in a problem",
+  "problem": "2 + 3² × 4 = ? (1/2)³ = ?",
+  "kid_answer": "",
+  "answer": "38; 1/8",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "9 × 4 = 36",
+  "2 + 36 = 38",
+  "3 × 2 = 6",
+  "6 × 4 = 24",
+  "2 + 24 = 26",
+  "2 + 3 = 5",
+  "5 × 5 = 25",
+  "25 × 4 = 100",
+  "2 × 2 × 2 = 8"
+ ],
+ "trick": "Do the power first: 3² is 3 × 3, which is 9. Then multiply, then add.",
+ "end": "Powers first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "simplify",
+         "at": "full",
+         "expr": "2 + 3 ^ 2 × 4"
+        }
+       ]
+      },
+      "Where do you start? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 3 squared equal to 6?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is it 6?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Squared means two 3s multiplied.",
+      "reply": {
+       "yes": [
+        "Lots of kids double the base.",
+        "3 squared is 3 × 3, which is 9. Not 3 × 2."
+       ],
+       "no": "Right! It's 9. Let's go on."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Powers come first. 3 squared is 3 × 3, which is 9.",
+       "do": [
+        {
+         "op": "hint",
+         "id": "s",
+         "when": 0.3
+        },
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Then multiply: 9 × 4 is 36.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then add: 2 + 36 is 38.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      "Powers, then multiply, then add."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "powers",
+       "at": "full",
+       "base": "1/2",
+       "exp": 3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is one half, cubed?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1/2 cubed",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1/8",
+        "hear": "one eighth"
+       },
+       {
+        "id": "no",
+        "t": "3/2",
+        "hear": "three halves"
+       }
+      ],
+      "right": "ok",
+      "hint": "Cubed means three halves multiplied together.",
+      "not_yet": "Not quite yet. 3/2 is 1/2 times 3. Cubed means 1/2 × 1/2 × 1/2, which is 1/8.",
+      "then": [
+       {
+        "op": "open",
+        "id": "p2"
+       },
+       {
+        "op": "value",
+        "id": "p2"
+       }
+      ],
+      "after": "One eighth! Half of a half of a half."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Do the power first: 3² is 3 × 3, which is 9. Then multiply, then add!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "simplify",
+       "at": "full",
+       "expr": "2 + 3 ^ 2 × 4"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 2 + 3 squared × 4?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Work it out",
+      "right": 38,
+      "proof": "2 + 36 = 38",
+      "tiles": [
+       38,
+       26,
+       100
+      ],
+      "slip": 26,
+      "then": [
+       {
+        "op": "all",
+        "id": "s3"
+       }
+      ],
+      "hint": "Do 3 squared first: 3 × 3.",
+      "not_yet": "Not quite yet. 3 squared is 9, not 6. Then 9 × 4 is 36, and 2 + 36 is 38.",
+      "after": [
+       {
+        "t": "Powers first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Powers first."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "id": "g6-eea2-2",
+ "tag": "EXPRESSIONS · NAME THE PARTS",
+ "title": "Term, coefficient, constant",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.A.2-2",
+  "name": "Name parts of an expression: term, factor, coefficient",
+  "slip": "Mixes up the parts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3x + 7",
+  "problem": "In 3x + 7, what is the 3 called? How many terms are in 2a + 5b + 9?",
+  "kid_answer": "",
+  "answer": "The coefficient; 3",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 + 1 = 3",
+  "1 + 1 + 1 + 1 + 1 = 5"
+ ],
+ "trick": "Terms are the parts split by + and − signs. A number stuck to a letter is the coefficient. A number alone is the constant.",
+ "end": "Split at the signs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an expression.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "exprparts",
+         "at": "full",
+         "expr": "3x + 7"
+        }
+       ]
+      },
+      "Let's name every part of this."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the 3 in 3x called the variable?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The variable?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which part is the letter?",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up the parts.",
+        "The variable is the letter, x. The 3 in front of it has its own name."
+       ],
+       "no": "Right! Let's name each part."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Terms are the parts split by the + sign: 3x and 7.",
+       "do": [
+        {
+         "op": "name",
+         "id": "e",
+         "kind": "term",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The letter is the variable: x.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "e",
+         "when": 0.1
+        },
+        {
+         "op": "name",
+         "id": "e",
+         "kind": "variable",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The number stuck to the letter is the coefficient: 3.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "e",
+         "when": 0.1
+        },
+        {
+         "op": "name",
+         "id": "e",
+         "kind": "coefficient",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A number on its own is the constant: 7.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "e",
+         "when": 0.1
+        },
+        {
+         "op": "name",
+         "id": "e",
+         "kind": "constant",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "exprparts",
+       "at": "full",
+       "expr": "2a + 5b + 9"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many terms are in 2a + 5b + 9?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Terms",
+      "right": 3,
+      "proof": "1 + 1 + 1 = 3",
+      "tiles": [
+       3,
+       5,
+       2
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "name",
+        "id": "e2",
+        "kind": "term"
+       },
+       {
+        "op": "count",
+        "id": "e2"
+       }
+      ],
+      "hint": "Terms are split by the + signs.",
+      "not_yet": "Not quite yet. Don't count every number and letter. Count the parts between the + signs: 2a, 5b and 9."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Terms are the parts split by + and − signs. A number stuck to a letter is the coefficient. A number alone is the constant!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "exprparts",
+       "at": "full",
+       "expr": "3x + 7"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "In 3x + 7, what is the 3 called?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The 3 is the",
+      "must": true,
+      "options": [
+       {
+        "id": "co",
+        "t": "coefficient",
+        "hear": "coefficient"
+       },
+       {
+        "id": "var",
+        "t": "variable",
+        "hear": "variable"
+       },
+       {
+        "id": "con",
+        "t": "constant",
+        "hear": "constant"
+       }
+      ],
+      "right": "co",
+      "hint": "It's the number stuck to the letter.",
+      "not_yet": "Not quite yet. The variable is x, and the constant is 7. The 3 stuck to x is the coefficient.",
+      "then": [
+       {
+        "op": "name",
+        "id": "e3",
+        "kind": "coefficient"
+       }
+      ],
+      "after": [
+       {
+        "t": "Split at the signs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Split at the signs."
+    }
+   ]
+  }
+ ]
+}

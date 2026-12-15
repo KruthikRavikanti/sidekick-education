@@ -1,0 +1,425 @@
+{
+ "id": "g6-eea2-1",
+ "tag": "EXPRESSIONS · WORDS TO MATH",
+ "title": "Less than flips the order",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.A.2-1",
+  "name": "Write expressions from words ('5 less than y' = y - 5)",
+  "slip": "Writes 5 - y"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "5 less than y",
+  "problem": "Write an expression for \"5 less than y\". Write an expression for \"the product of 4 and n, plus 7\".",
+  "kid_answer": "",
+  "answer": "y − 5; 4n + 7",
+  "open": true
+ },
+ "facts": [
+  "12 - 5 = 7",
+  "4 × 3 = 12",
+  "12 + 7 = 19"
+ ],
+ "trick": "Less than and more than flip the order. 5 less than y starts with y, then takes 5 away. Product means multiply.",
+ "end": "Less than flips it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a phrase.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "5 less than y"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do we write this with math? Let's think."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 5 less than y written 5 − y?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5 − y?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "5 less than 12 is 7. Is that 5 − 12?",
+      "reply": {
+       "yes": [
+        "Lots of kids write the numbers in the order they hear them.",
+        "Less than flips the order. Start with y, then take 5 away."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Less than means take away from the number that comes after.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "wordmath",
+         "at": "full",
+         "chunks": [
+          {
+           "t": "5",
+           "m": "5",
+           "at": 2
+          },
+          {
+           "t": "less than",
+           "m": "−",
+           "at": 1
+          },
+          {
+           "t": "y",
+           "m": "y",
+           "at": 0
+          }
+         ]
+        },
+        {
+         "op": "color",
+         "id": "m",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So start with y.",
+       "do": [
+        {
+         "op": "link",
+         "id": "m",
+         "i": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Take away 5.",
+       "do": [
+        {
+         "op": "link",
+         "id": "m",
+         "i": 1,
+         "when": 0.3
+        },
+        {
+         "op": "link",
+         "id": "m",
+         "i": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "The lines cross: y − 5.",
+       "do": [
+        {
+         "op": "color",
+         "id": "m",
+         "i": 1,
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "write",
+         "id": "m",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Check with a number: 5 less than 12 is 7, and 12 − 5 is 7.",
+       "do": []
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "m2",
+       "piece": "wordmath",
+       "at": "full",
+       "chunks": [
+        {
+         "t": "the product of 4 and n",
+         "m": "4n"
+        },
+        {
+         "t": "plus",
+         "m": "+"
+        },
+        {
+         "t": "7",
+         "m": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Write the product of 4 and n, plus 7."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Expression",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4n + 7",
+        "hear": "4 n plus 7"
+       },
+       {
+        "id": "no",
+        "t": "4 + n + 7",
+        "hear": "4 plus n plus 7"
+       }
+      ],
+      "right": "ok",
+      "hint": "Product means multiply.",
+      "not_yet": "Not quite yet. Product means multiply: 4 times n is 4n. Then plus 7.",
+      "then": [
+       {
+        "op": "write",
+        "id": "m2"
+       }
+      ],
+      "after": "4n + 7! Multiply, then add."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Less than and more than flip the order. 5 less than y starts with y, then takes 5 away. Product means multiply!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m2"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "wordmath",
+       "at": "full",
+       "chunks": [
+        {
+         "t": "5",
+         "m": "5",
+         "at": 2
+        },
+        {
+         "t": "less than",
+         "m": "−",
+         "at": 1
+        },
+        {
+         "t": "y",
+         "m": "y",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which expression is 5 less than y?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5 less than y",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "y − 5",
+        "hear": "y minus 5"
+       },
+       {
+        "id": "no",
+        "t": "5 − y",
+        "hear": "5 minus y"
+       }
+      ],
+      "right": "ok",
+      "hint": "5 less than 12 is 7. Which order gives 7?",
+      "not_yet": "Not quite yet. 5 − y starts at 5. Start with y and take 5 away: y − 5.",
+      "then": [
+       {
+        "op": "write",
+        "id": "m3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Less than flips it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Less than flips it."
+    }
+   ]
+  }
+ ]
+}

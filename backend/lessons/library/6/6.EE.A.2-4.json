@@ -1,0 +1,356 @@
+{
+ "id": "g6-eea2-4",
+ "tag": "EXPRESSIONS · ORDER WITH LETTERS",
+ "title": "Swap in, then the order",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.A.2-4",
+  "name": "Use order of operations, including exponents",
+  "slip": "Squares the whole term"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "2 + 3x²",
+  "problem": "Find 2 + 3x² when x = 2. Find 20 − 2(x + 3) when x = 4.",
+  "kid_answer": "",
+  "answer": "14; 6",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 = 4",
+  "3 × 4 = 12",
+  "2 + 12 = 14",
+  "3 × 2 = 6",
+  "6 × 6 = 36",
+  "2 + 36 = 38",
+  "4 + 3 = 7",
+  "2 × 7 = 14",
+  "20 - 14 = 6",
+  "20 - 2 = 18",
+  "18 × 7 = 126"
+ ],
+ "trick": "Swap in the number, then follow the order: parentheses, powers, multiply and divide, add and subtract. In 3x², only the x is squared.",
+ "end": "Swap, then the order!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Find 2 + 3x²",
+          "when x = 2."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Where does the square go? Let's work it out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In 3x squared, does the square go on all of 3x, or just on x?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Squared",
+      "options": [
+       {
+        "id": "x",
+        "t": "just x",
+        "hear": "just x"
+       },
+       {
+        "id": "all",
+        "t": "all of 3x",
+        "hear": "all of 3x"
+       }
+      ],
+      "right": "x",
+      "hint": "The small 2 sits right next to the x.",
+      "reply": {
+       "all": [
+        "Lots of kids square the whole term.",
+        "The 2 sits on the x only. 3x squared means 3 × x × x."
+       ],
+       "x": "Right! Just x. Let's work it out."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Swap in 2 for x: 2 + 3 × 2 squared.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "simplify",
+         "at": "full",
+         "expr": "2 + 3 × 2 ^ 2"
+        }
+       ]
+      },
+      {
+       "t": "Power first: 2 squared is 4.",
+       "do": [
+        {
+         "op": "hint",
+         "id": "s",
+         "when": 0.3
+        },
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Then multiply: 3 × 4 is 12.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then add: 2 + 12 is 14.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "simplify",
+       "at": "full",
+       "expr": "20 − 2 × ( 4 + 3 )"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Here it is with 4 in place of x. Work it out."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Work it out",
+      "right": 6,
+      "proof": "20 - 14 = 6",
+      "tiles": [
+       6,
+       126,
+       42
+      ],
+      "slip": 126,
+      "then": [
+       {
+        "op": "all",
+        "id": "s2"
+       }
+      ],
+      "hint": "Parentheses first: 4 + 3.",
+      "not_yet": "Not quite yet. Don't go left to right. Start inside the parentheses: 7. Then 2 × 7 = 14. Then 20 - 14 = 6."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Swap in the number, then follow the order: parentheses, powers, multiply and divide, add and subtract. In 3x², only the x is squared!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "simplify",
+       "at": "full",
+       "expr": "2 + 3 × 2 ^ 2"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 2 + 3x² when x = 2?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "2 + 3x², x = 2",
+      "right": 14,
+      "proof": "2 + 12 = 14",
+      "tiles": [
+       14,
+       38,
+       20
+      ],
+      "slip": 38,
+      "then": [
+       {
+        "op": "all",
+        "id": "s3"
+       }
+      ],
+      "hint": "Square only the x: 2 × 2.",
+      "not_yet": "Not quite yet. Only the x is squared: 2 × 2 = 4. Then 3 × 4 = 12, and 2 + 12 = 14.",
+      "after": [
+       {
+        "t": "Swap, then the order!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Swap, then the order."
+    }
+   ]
+  }
+ ]
+}

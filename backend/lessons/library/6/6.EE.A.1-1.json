@@ -1,0 +1,363 @@
+{
+ "id": "g6-eea1-1",
+ "tag": "EXPONENTS · WHAT THE SMALL NUMBER MEANS",
+ "title": "Count the copies",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.EE.A.1-1",
+  "name": "Write repeated multiplication with exponents",
+  "slip": "Multiplies base by exponent"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "5 × 5 × 5",
+  "problem": "Write 5 × 5 × 5 using an exponent. What is 3 to the 4th power?",
+  "kid_answer": "",
+  "answer": "5³; 81",
+  "open": true
+ },
+ "facts": [
+  "5 × 5 = 25",
+  "25 × 5 = 125",
+  "5 × 5 × 5 = 125",
+  "5 × 3 = 15",
+  "3 × 3 = 9",
+  "9 × 3 = 27",
+  "27 × 3 = 81",
+  "3 × 3 × 3 × 3 = 81",
+  "3 × 4 = 12"
+ ],
+ "trick": "The small raised number counts how many times the base is multiplied. 5³ means three 5s multiplied, not 5 × 3.",
+ "end": "Count the copies!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "5 × 5 × 5"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How can we write this in a shorter way? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does 5 to the 3rd power mean 5 × 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5 × 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does the small 3 count?",
+      "reply": {
+       "yes": [
+        "Lots of kids multiply the two numbers.",
+        "5 × 3 is 15. The 3 counts how many 5s are multiplied."
+       ],
+       "no": "Right! Let's see what it means."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The 5 is the base: the number being multiplied.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "powers",
+         "at": "full",
+         "base": 5,
+         "exp": 3
+        }
+       ]
+      },
+      {
+       "t": "The small raised 3 is the exponent. It counts the copies: three 5s.",
+       "do": [
+        {
+         "op": "open",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "5 × 5 is 25, and 25 × 5 is 125.",
+       "do": [
+        {
+         "op": "value",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "So 5 to the 3rd power is 125, not 15."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "powers",
+       "at": "full",
+       "base": 3,
+       "exp": 4
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 3 to the 4th power?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3 to the 4th",
+      "right": 81,
+      "proof": "3 × 3 × 3 × 3 = 81",
+      "tiles": [
+       81,
+       12,
+       64
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "open",
+        "id": "p2"
+       },
+       {
+        "op": "value",
+        "id": "p2"
+       }
+      ],
+      "hint": "Multiply four 3s: 3 × 3, then × 3, then × 3.",
+      "not_yet": "Not quite yet. That's 3 × 4. Multiply four 3s: 9, then 27, then 81."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The small raised number counts how many times the base is multiplied. 5³ means three 5s multiplied, not 5 × 3!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "5 × 5 × 5"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which power is 5 × 5 × 5?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "As a power",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "5 to the 3rd",
+        "hear": "5 to the third"
+       },
+       {
+        "id": "no",
+        "t": "3 to the 5th",
+        "hear": "3 to the fifth"
+       }
+      ],
+      "right": "ok",
+      "hint": "What number is copied? How many copies?",
+      "not_yet": "Not quite yet. The copied number, 5, is the base. There are 3 copies, so the exponent is 3.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "p3",
+        "piece": "powers",
+        "at": "full",
+        "base": 5,
+        "exp": 3,
+        "open": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Count the copies!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count the copies."
+    }
+   ]
+  }
+ ]
+}
