@@ -1,0 +1,395 @@
+{
+ "id": "rl-5-10-1",
+ "tag": "READING · A WHOLE CHAPTER",
+ "title": "What happened, and what it means",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.5.10-1",
+  "name": "Read literature at the high end of grades 4-5 band independently",
+  "slip": "Needs support"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The recital",
+  "problem": "Read a chapter of a grade 5 novel and summarize it. What theme is developing?",
+  "kid_answer": "",
+  "answer": "Leo got nervous and missed a note but kept playing to the end; keep going even after a mistake",
+  "open": true
+ },
+ "facts": [],
+ "trick": "After a chapter, sum it up: who wanted what, what got in the way, and what they did. Then ask what the character's choice teaches.",
+ "end": "Sum it up, then find the lesson!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a chapter.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The recital",
+         "paragraphs": [
+          "Leo had practiced his piano piece for weeks. At the recital, his hands shook. He missed a note and almost stopped.",
+          "Then he remembered his teacher's words: keep going, no matter what. He played to the end, and the crowd clapped."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read the chapter. Then let's sum it up."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What did Leo do after he missed a note?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Leo",
+      "options": [
+       {
+        "id": "ok",
+        "t": "kept playing",
+        "hear": "kept playing"
+       },
+       {
+        "id": "no",
+        "t": "stopped",
+        "hear": "stopped"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read the second paragraph.",
+      "reply": {
+       "no": [
+        "Lots of kids lose track in a longer piece.",
+        "He almost stopped, but he remembered his teacher and kept going."
+       ],
+       "ok": "Yes! Let's sum it up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Who wanted what? Leo wanted to play his piece well.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "summary",
+         "at": "full",
+         "big": true,
+         "somebody": "Leo",
+         "wanted": "to play well",
+         "but": "?",
+         "so": "?",
+         "then": "?"
+        }
+       ]
+      },
+      {
+       "t": "But his hands shook, and he missed a note.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "but",
+         "value": "he missed a note",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So he kept going, and the crowd clapped.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "so",
+         "value": "he kept going",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "then",
+         "value": "the crowd clapped",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Put it together.",
+       "do": [
+        {
+         "op": "join",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The lesson that's developing: keep going, even after a mistake.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Keep going,",
+          "even after a mistake."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "passage",
+       "at": "full",
+       "title": "The recital",
+       "paragraphs": [
+        "Then he remembered his teacher's words: keep going, no matter what. He played to the end, and the crowd clapped."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What theme is developing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Theme",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "keep going after a mistake",
+        "hear": "keep going after a mistake"
+       },
+       {
+        "id": "no",
+        "t": "pianos are hard",
+        "hear": "pianos are hard"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does Leo's choice teach?",
+      "not_yet": "Not quite yet. That's about pianos, not a lesson. Leo's choice teaches: keep going after a mistake.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p2",
+        "match": "keep going, no matter what",
+        "style": "hl"
+       }
+      ],
+      "after": "Yes! Keep going."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "After a chapter, sum it up: who wanted what, what got in the way, and what they did. Then ask what the character's choice teaches!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. Leo missed a note but",
+        "kept playing to the end.",
+        "B. Leo practiced for weeks."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one sums up the chapter?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best summary",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one tells the whole chapter?",
+      "not_yet": "Not quite yet. B is one detail. A tells what Leo wanted, what got in the way, and what he did.",
+      "then": [],
+      "after": [
+       {
+        "t": "Sum it up, then find the lesson!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Sum it up, then find the lesson."
+    }
+   ]
+  }
+ ]
+}

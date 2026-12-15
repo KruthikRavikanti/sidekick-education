@@ -421,3 +421,10 @@
 - twotexts `highlight` (side, match, style sun | lime) lights a whole sentence; use it so Watch shows which account or source says what.
 - When a lesson uses the structures piece, word the choices the way its cards do ("events in order", "alike and different").
 - A your-turn board must not state the answer (it said "...so the Wrights could pay for tests"); write Event A and Event B and ask for the link.
+
+## Grade 5 reading 3: evidence, blending, quotes, theme, summaries (RI.5.8-1 to RL.5.2-2)
+
+- Six lessons: matching evidence to three points with pairs (more fun is backed only by a feeling); blending three hurricane sources; Maya's exact quote; Leo's recital (somebody-wanted-but-so-then, then the lesson); courage is a topic, "courage means trying even when you're afraid" is a theme; the fox and the crow summed up with opinions left out.
+- pairs `color` on a left card hides its link line. Link without coloring when the line matters.
+- When speech states a lesson or theme, give it its own board after the summary rather than leaving only the summary up.
+- Summaries and themes: two-sentence choices go on the board as A and B.

@@ -1,0 +1,362 @@
+{
+ "id": "rl-5-2-1",
+ "tag": "READING · THEME",
+ "title": "A topic is a word. A theme is a lesson.",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.5.2-1",
+  "name": "Determine a theme from how characters respond to challenges or how a speaker reflects",
+  "slip": "States a topic as a theme"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The deep end",
+  "problem": "What is the theme, based on how the character responds to the challenge? Which is a theme: \"courage\" or \"courage means acting even when afraid\"?",
+  "kid_answer": "",
+  "answer": "Courage means trying even when you're afraid; the second",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A topic is one word, like courage. A theme is a whole sentence: what the story says about that topic. Look at how the character faces the hard part.",
+ "end": "Make it a sentence!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Nia was scared of the deep end. Her friends were already swimming there. She took a breath, held the wall, and moved out slowly. By the end of summer, she swam across.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "What lesson does Nia's story teach? Let's find out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is courage by itself a theme?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Courage alone",
+      "options": [
+       {
+        "id": "topic",
+        "t": "just a topic",
+        "hear": "just a topic"
+       },
+       {
+        "id": "theme",
+        "t": "a theme",
+        "hear": "a theme"
+       }
+      ],
+      "right": "topic",
+      "hint": "A theme says something about it.",
+      "reply": {
+       "theme": [
+        "Lots of kids name a topic as the theme.",
+        "Courage is the topic. The theme says what the story teaches about courage."
+       ],
+       "topic": "Right! Let's build the theme."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The topic: courage.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "h",
+         "piece": "theme",
+         "at": "full",
+         "big": true,
+         "topic": "courage",
+         "learns": "?",
+         "message": "?"
+        }
+       ]
+      },
+      {
+       "t": "How Nia faces it: she was scared, but she tried slowly.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "h",
+         "slot": "learns",
+         "value": "she can be brave while scared",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The theme, as a sentence: courage means trying even when you're afraid.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "h",
+         "slot": "message",
+         "value": "Courage means trying even when afraid.",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "friendship"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is friendship a theme, or a topic?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Friendship is",
+      "must": true,
+      "options": [
+       {
+        "id": "topic",
+        "t": "a topic",
+        "hear": "a topic"
+       },
+       {
+        "id": "theme",
+        "t": "a theme",
+        "hear": "a theme"
+       }
+      ],
+      "right": "topic",
+      "hint": "Is it a full sentence?",
+      "not_yet": "Not quite yet. Friendship is just a word, so it's a topic. A theme says something about it.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Topic: friendship",
+         "Theme: real friends help",
+         "when things are hard."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "A topic! A theme needs a sentence."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A topic is one word, like courage. A theme is a whole sentence: what the story says about that topic. Look at how the character faces the hard part!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. courage",
+        "B. Courage means trying",
+        "even when you're afraid."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is a theme?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is a theme?",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one is a full lesson?",
+      "not_yet": "Not quite yet. A is just a word. B says what the story teaches.",
+      "then": [],
+      "after": [
+       {
+        "t": "Make it a sentence!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Make it a sentence."
+    }
+   ]
+  }
+ ]
+}

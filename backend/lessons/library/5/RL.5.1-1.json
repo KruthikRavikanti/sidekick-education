@@ -1,0 +1,364 @@
+{
+ "id": "rl-5-1-1",
+ "tag": "READING · EXACT QUOTES",
+ "title": "Copy it word for word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.5.1-1",
+  "name": "Quote accurately from the text when explaining and inferring",
+  "slip": "Paraphrases loosely or misquotes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The last cookie",
+  "problem": "Why does the character lie? Quote the sentence that shows it. Is \"she said she was sad or something\" an accurate quote?",
+  "kid_answer": "",
+  "answer": "An answer with an exact quote in quotation marks; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A quote copies the author's words exactly, inside quotation marks. If you change the words, it's not a quote. Then explain what it shows.",
+ "end": "Word for word!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Why does Maya lie?",
+         "sentences": [
+          "Max asked if Maya had eaten the last cookie.",
+          "\"No,\" Maya said, brushing crumbs off her shirt.",
+          "She didn't want him to be upset."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Why does Maya lie? Let's find the exact words."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is she said she was sad or something an exact quote?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exact quote?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Are those the author's words?",
+      "reply": {
+       "yes": [
+        "Lots of kids quote loosely.",
+        "Those aren't the author's words. A quote must match the text exactly."
+       ],
+       "no": "Right! Let's copy the real words."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "This sentence shows why she lies.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Copy it exactly, in quotation marks.",
+       "do": [
+        {
+         "op": "quote",
+         "id": "e",
+         "i": 2,
+         "who": "The story",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then explain: she lies so her brother won't be upset.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "\"She didn't want him",
+          "to be upset.\"",
+          "She lies to protect his feelings."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. \"She didn't want him to be upset.\"",
+        "B. \"She wanted him to be happy.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is an exact quote from the story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exact quote",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Check it against the story, word for word.",
+      "not_yet": "Not quite yet. B changes the words. A matches the story exactly.",
+      "then": [],
+      "after": "A! Word for word."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A quote copies the author's words exactly, inside quotation marks. If you change the words, it's not a quote. Then explain what it shows!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Why does Maya lie?",
+       "sentences": [
+        "Max asked if Maya had eaten the last cookie.",
+        "\"No,\" Maya said, brushing crumbs off her shirt.",
+        "She didn't want him to be upset."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does an exact quote do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An exact quote",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "copies every word",
+        "hear": "copies every word"
+       },
+       {
+        "id": "no",
+        "t": "says it about the same",
+        "hear": "says it about the same"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can you change the words?",
+      "not_yet": "Not quite yet. About the same isn't a quote. A quote copies every word.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 2
+       },
+       {
+        "op": "quote",
+        "id": "e3",
+        "i": 2,
+        "who": "The story"
+       }
+      ],
+      "after": [
+       {
+        "t": "Word for word!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Word for word."
+    }
+   ]
+  }
+ ]
+}

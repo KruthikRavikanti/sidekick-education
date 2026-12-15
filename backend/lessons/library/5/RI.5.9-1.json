@@ -1,0 +1,333 @@
+{
+ "id": "ri-5-9-1",
+ "tag": "READING · BLEND YOUR SOURCES",
+ "title": "Mix them, don't list them",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.5.9-1",
+  "name": "Integrate information from several texts on the same topic",
+  "slip": "Reports texts one at a time"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Hurricanes",
+  "problem": "Use three sources to write a paragraph about hurricanes. Did you report one source at a time or blend them?",
+  "kid_answer": "",
+  "answer": "Blends all three",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't write source one says, source two says. Find how the facts connect, then weave them into sentences of your own.",
+ "end": "Weave them together!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three sources.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "1. Hurricanes form over warm ocean water.",
+          "2. Their winds can knock down trees.",
+          "3. Forecasters track them so people",
+          "can get ready."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Three sources about hurricanes. Let's write one paragraph."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you report each source one at a time, or blend them?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Then",
+      "options": [
+       {
+        "id": "ok",
+        "t": "blend them",
+        "hear": "blend them"
+       },
+       {
+        "id": "no",
+        "t": "one at a time",
+        "hear": "one at a time"
+       }
+      ],
+      "right": "ok",
+      "hint": "A paragraph flows.",
+      "reply": {
+       "no": [
+        "Lots of kids list each source in turn.",
+        "Source one says, source two says sounds choppy. Blending shows how the facts connect."
+       ],
+       "ok": "Yes! Let's weave them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Look for how the facts connect.",
+      "They form over warm water, and they're dangerous. That's why forecasters track them.",
+      {
+       "t": "Weave it together.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Hurricanes form over warm water,",
+          "and their winds can knock down trees.",
+          "So forecasters track them",
+          "to help people get ready."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "One paragraph, all three sources."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Source 1 says they form over water.",
+        "Source 2 says winds knock down trees.",
+        "Source 3 says forecasters track them."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Did this writer blend the sources?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "This writer",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "listed them one at a time",
+        "hear": "listed them one at a time"
+       },
+       {
+        "id": "no",
+        "t": "blended them",
+        "hear": "blended them"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at how each line starts.",
+      "not_yet": "Not quite yet. Each line starts with a source. That's one at a time, not blended.",
+      "then": [],
+      "after": "Right! It's a list, not a blend."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't write source one says, source two says. Find how the facts connect, then weave them into sentences of your own!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. Source 1 says... Source 2 says...",
+        "B. Hurricanes form over warm water,",
+        "so forecasters track their strong winds."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which paragraph blends the sources?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better paragraph",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one weaves the facts together?",
+      "not_yet": "Not quite yet. A lists the sources. B connects the facts into one idea.",
+      "then": [],
+      "after": [
+       {
+        "t": "Weave them together!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Weave them together."
+    }
+   ]
+  }
+ ]
+}

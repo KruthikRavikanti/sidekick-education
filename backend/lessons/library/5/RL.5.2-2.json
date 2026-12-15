@@ -1,0 +1,379 @@
+{
+ "id": "rl-5-2-2",
+ "tag": "READING · SUMMARY WITHOUT OPINIONS",
+ "title": "Just what happened",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.5.2-2",
+  "name": "Summarize the text",
+  "slip": "Includes opinions in the summary"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The fox and the crow",
+  "problem": "Summarize the story without your opinion. Does \"It was a great book\" belong in a summary?",
+  "kid_answer": "",
+  "answer": "A summary with no opinions; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A summary tells only what happened. What you think, like it was great or the fox was mean, stays out.",
+ "end": "Facts in, feelings out!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fable.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "A crow sat in a tree with a piece of cheese. A fox wanted it. He told the crow she had a lovely voice. When she opened her beak to sing, the cheese fell, and the fox grabbed it.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Let's sum up this fable, with no opinions."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does it was a great story belong in a summary?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Great story?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is it something that happened?",
+      "reply": {
+       "yes": [
+        "Lots of kids add what they think.",
+        "That's your opinion. A summary tells only what happened."
+       ],
+       "no": "Right! Let's sort."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sort: what happened, or an opinion?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "in the summary",
+          "leave it out"
+         ],
+         "cards": [
+          "the fox tricks the crow",
+          "the cheese falls",
+          "I loved this fable"
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "The fox tricks the crow. That happened.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "the fox tricks the crow",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The cheese falls. That happened too.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "the cheese falls",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "I loved this fable is an opinion. Leave it out.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "I loved this fable",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The summary: a fox tricks a crow into singing, so she drops her cheese.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A fox tricks a crow into singing,",
+          "so she drops her cheese."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "in the summary",
+        "leave it out"
+       ],
+       "cards": [
+        "the fox grabs it",
+        "the fox was so mean"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort these two."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b2",
+      "right": {
+       "the fox grabs it": 0,
+       "the fox was so mean": 1
+      },
+      "hint": "Which one is what you think?",
+      "not_yet": "Not quite yet. The fox grabbing the cheese happened. So mean is an opinion.",
+      "after": "Yes! Facts in, feelings out."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A summary tells only what happened. What you think, like it was great or the fox was mean, stays out!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. A fox tricks a crow, and",
+        "she drops her cheese.",
+        "B. The fox was mean, and",
+        "it was the best fable ever."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is the better summary?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better summary",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one has no opinion?",
+      "not_yet": "Not quite yet. B adds what someone thinks. A tells only what happened.",
+      "then": [],
+      "after": [
+       {
+        "t": "Facts in, feelings out!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Facts in, feelings out."
+    }
+   ]
+  }
+ ]
+}

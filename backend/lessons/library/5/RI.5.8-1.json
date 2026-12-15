@@ -1,0 +1,396 @@
+{
+ "id": "ri-5-8-1",
+ "tag": "READING · WHICH EVIDENCE GOES WHERE?",
+ "title": "Match each fact to its point",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.5.8-1",
+  "name": "Explain how an author uses reasons and evidence, identifying which support which points",
+  "slip": "Mismatches evidence and points"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Walk to school",
+  "problem": "Match each piece of evidence to the point it supports. Which point has the weakest support?",
+  "kid_answer": "",
+  "answer": "Healthier: exercise keeps hearts strong; cleaner air: fewer car fumes; more fun is weakest (only I like it)",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Each point needs its own evidence. Match them up. A point backed only by the author's feelings has the weakest support.",
+ "end": "Match it, then test it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an opinion article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Kids should walk or bike to school. Walking is exercise, and exercise keeps hearts strong. Fewer cars at drop-off means fewer fumes in the air. It's also more fun, because I like it.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Which evidence backs which point? Let's match them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Fewer car fumes backs which point?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fewer fumes backs",
+      "options": [
+       {
+        "id": "ok",
+        "t": "cleaner air",
+        "hear": "cleaner air"
+       },
+       {
+        "id": "no",
+        "t": "healthier hearts",
+        "hear": "healthier hearts"
+       }
+      ],
+      "right": "ok",
+      "hint": "Fumes are in the air.",
+      "reply": {
+       "no": [
+        "Lots of kids mix up which evidence goes where.",
+        "Fumes are about the air, not hearts. It backs cleaner air."
+       ],
+       "ok": "Yes! Let's match them all."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Three points, three pieces of evidence.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "pairs",
+         "at": "full",
+         "left": [
+          "healthier",
+          "cleaner air",
+          "more fun"
+         ],
+         "right": [
+          "fewer car fumes",
+          "the author likes it",
+          "exercise keeps hearts strong"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Healthier goes with exercise keeps hearts strong.",
+       "do": [
+        {
+         "op": "link",
+         "id": "m",
+         "l": 0,
+         "r": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Cleaner air goes with fewer car fumes.",
+       "do": [
+        {
+         "op": "link",
+         "id": "m",
+         "l": 1,
+         "r": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "More fun is backed only by the author liking it.",
+       "do": [
+        {
+         "op": "link",
+         "id": "m",
+         "l": 2,
+         "r": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      "A feeling isn't strong evidence."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Which point has",
+        "the weakest support?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which point has the weakest support?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Weakest",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "more fun",
+        "hear": "more fun"
+       },
+       {
+        "id": "no",
+        "t": "cleaner air",
+        "hear": "cleaner air"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which point is backed only by a feeling?",
+      "not_yet": "Not quite yet. Cleaner air has a real reason: fewer fumes. More fun is backed only by I like it.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "t2",
+        "piece": "text",
+        "at": "full",
+        "text": "Kids should walk or bike to school. Walking is exercise, and exercise keeps hearts strong. Fewer cars at drop-off means fewer fumes in the air. It's also more fun, because I like it.",
+        "size": "big",
+        "wide": 640
+       },
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "because I like it",
+        "style": "hl"
+       }
+      ],
+      "after": "More fun! Only a feeling backs it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each point needs its own evidence. Match them up. A point backed only by the author's feelings has the weakest support!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "pairs",
+       "at": "full",
+       "left": [
+        "healthier",
+        "cleaner air",
+        "more fun"
+       ],
+       "right": [
+        "fewer car fumes",
+        "the author likes it",
+        "exercise keeps hearts strong"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which point does exercise keeps hearts strong back?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exercise keeps hearts strong backs",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "healthier",
+        "hear": "healthier"
+       },
+       {
+        "id": "no",
+        "t": "more fun",
+        "hear": "more fun"
+       }
+      ],
+      "right": "ok",
+      "hint": "Hearts are about health.",
+      "not_yet": "Not quite yet. Strong hearts are about health. It backs healthier.",
+      "then": [
+       {
+        "op": "link",
+        "id": "m3",
+        "l": 0,
+        "r": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Match it, then test it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Match it, then test it."
+    }
+   ]
+  }
+ ]
+}
