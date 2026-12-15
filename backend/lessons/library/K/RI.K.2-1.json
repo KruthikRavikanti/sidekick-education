@@ -1,0 +1,81 @@
+{
+  "id": "ri-k-2-1",
+  "tag": "READING · MAIN TOPIC",
+  "title": "What is it mostly about?",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RI.K.2-1", "name": "Identify the main topic", "slip": "Names one small detail as the topic"},
+  "source": {"label": "A problem like yours", "title": "Topic", "problem": "Is the book mostly about frogs or about ponds?", "kid_answer": "", "answer": "frogs", "open": true},
+  "facts": [],
+  "trick": "Ask: what does almost every sentence talk about?",
+  "end": "Frogs! Every sentence talks about frogs.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Listen to this little book.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "What is it mostly about?", "sentences": ["Frogs live near ponds.", "Frogs eat bugs.", "Frogs can jump far."]}]},
+        "Frogs live near ponds. Frogs eat bugs. Frogs can jump far.",
+        "Is it mostly about frogs, or about ponds? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think the book is mostly about?"},
+      {"turn": {"type": "choose", "ask": "Mostly about...",
+        "options": [{"id": "frogs", "t": "frogs", "hear": "frogs"}, {"id": "ponds", "t": "ponds", "hear": "ponds"}],
+        "right": "frogs",
+        "hint": "Which word comes up in every sentence?",
+        "reply": {
+          "ponds": ["Ponds come up in the book, so lots of kids pick them.", "But ponds are in just one sentence. Let's look at all of them."],
+          "frogs": "Yes. Let's check every sentence."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "ev"}, {"op": "put", "id": "wb", "piece": "web", "at": "full", "center": "?", "spokes": ["live near ponds", "eat bugs", "jump far"]}]},
+      {"say": [
+        "Look at what each sentence tells about.",
+        "Live near ponds. Who lives near ponds? Frogs.",
+        "Eat bugs. Frogs. Jump far. Frogs.",
+        {"t": "Every sentence is about frogs. So frogs is the main topic.", "do": [{"op": "center", "id": "wb", "text": "frogs", "when": 0.5}]},
+        "Ponds is just one detail."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wb"}, {"op": "put", "id": "ev2", "piece": "evidence", "at": "full", "big": true, "question": "What is it mostly about?", "sentences": ["Dogs can run fast.", "Dogs like bones.", "Some dogs swim in a lake."]}]},
+      {"say": "Your turn! Dogs can run fast. Dogs like bones. Some dogs swim in a lake. What is it mostly about?"},
+      {"turn": {"type": "choose", "ask": "Mostly about...", "must": true,
+        "options": [{"id": "lake", "t": "a lake", "hear": "a lake"}, {"id": "dogs", "t": "dogs", "hear": "dogs"}, {"id": "bones", "t": "bones", "hear": "bones"}],
+        "right": "dogs",
+        "hint": "Which word is in every sentence?",
+        "not_yet": "Not quite yet. A lake and bones are just details. What is every sentence about?",
+        "after": "Dogs! Every sentence tells about dogs."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Ask: what does almost every sentence talk about?"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev2"}, {"op": "put", "id": "ev3", "piece": "evidence", "at": "full", "big": true, "question": "What is it mostly about?", "sentences": ["Frogs live near ponds.", "Frogs eat bugs.", "Frogs can jump far."]}]},
+      {"say": ["Now back to the problem.", "Is the book mostly about frogs or about ponds?"]},
+      {"turn": {"type": "choose", "ask": "Mostly about...", "must": true,
+        "options": [{"id": "frogs", "t": "frogs", "hear": "frogs"}, {"id": "ponds", "t": "ponds", "hear": "ponds"}],
+        "right": "frogs",
+        "hint": "Every sentence talks about the same animal.",
+        "not_yet": "Not quite yet. Ponds is in only one sentence.",
+        "after": [{"t": "Frogs! Every sentence talks about frogs.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "The main topic is the big thing the whole book is about."}
+    ]}
+  ]
+}

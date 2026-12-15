@@ -1,0 +1,80 @@
+{
+  "id": "ri-k-2-2",
+  "tag": "READING · RETELL",
+  "title": "Tell what the book said",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RI.K.2-2", "name": "Retell key details", "slip": "Adds details that weren't in the book"},
+  "source": {"label": "A problem like yours", "title": "Retell", "problem": "Tell two things you learned from the book about bees.", "kid_answer": "", "answer": "Bees live in a hive. Bees make honey.", "open": true},
+  "facts": [],
+  "trick": "Retell only what the book said. Check each detail against the book.",
+  "end": "A hive and honey. Both were in the book!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a little book about bees.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "All about bees", "sentences": ["Bees live in a hive.", "Bees make honey.", "Bees help flowers grow."]}]},
+        "Bees live in a hive. Bees make honey. Bees help flowers grow.",
+        "Tell two things you learned. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Someone said, bees can sting and bees are yellow. Were those in this book?"},
+      {"turn": {"type": "choose", "ask": "In the book?",
+        "options": [{"id": "yes", "t": "yes", "hear": "yes"}, {"id": "no", "t": "no", "hear": "no"}],
+        "right": "no",
+        "hint": "Listen to the book again. Does it say sting or yellow?",
+        "reply": {
+          "yes": ["Those are true about bees, so lots of kids add them.", "But retelling means telling what this book said. Let's check."],
+          "no": "Right! Let's find what the book did say."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "To retell, go back to the book.",
+        {"t": "The book said bees live in a hive.", "do": [{"op": "light", "id": "ev", "i": 0, "style": "sun", "when": 0.4}]},
+        {"t": "The book said bees make honey.", "do": [{"op": "light", "id": "ev", "i": 1, "style": "sun", "when": 0.4}]},
+        "Those are two things we learned. Both are right there in the book.",
+        "Stinging and being yellow might be true, but this book didn't say them."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev"}, {"op": "put", "id": "ev2", "piece": "evidence", "at": "full", "big": true, "question": "All about snails", "sentences": ["Snails move very slowly.", "Snails carry a shell on their back.", "Snails like wet places."]}]},
+      {"say": "Your turn! Snails move very slowly. Snails carry a shell on their back. Snails like wet places. Which of these did the book say?"},
+      {"turn": {"type": "pick", "ask": "Tap what it said",
+        "options": [{"id": "slow", "t": "they're slow"}, {"id": "shell", "t": "they carry a shell"}, {"id": "eat", "t": "they eat leaves"}],
+        "right": ["slow", "shell"],
+        "hint": "Check each one against the book.",
+        "not_yet": "Not quite yet. The book didn't say anything about eating.",
+        "after": "Slow and a shell. Both came from the book!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Retell only what the book said. Check each detail against the book!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev2"}, {"op": "put", "id": "ev3", "piece": "evidence", "at": "full", "big": true, "question": "All about bees", "sentences": ["Bees live in a hive.", "Bees make honey.", "Bees help flowers grow."]}]},
+      {"say": ["Now back to the problem.", "Tap two things this bee book told us."]},
+      {"turn": {"type": "pick", "ask": "Tap what it said",
+        "options": [{"id": "hive", "t": "they live in a hive"}, {"id": "sting", "t": "they can sting"}, {"id": "honey", "t": "they make honey"}],
+        "right": ["hive", "honey"],
+        "hint": "Check each one against the book.",
+        "not_yet": "Not quite yet. The book didn't say anything about stinging.",
+        "after": [{"t": "A hive and honey. Both were in the book!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "A good retell sticks to what the book said."}
+    ]}
+  ]
+}

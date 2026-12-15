@@ -94,9 +94,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 93,RF.K.4-1,K,Reading/ELA,Reading: Foundational Skills,Read emergent texts with purpose,Read emergent-reader texts with purpose and understanding,done,K/RF.K.4-1.json,pass,pass,2026-12-14 23:18,pages change; check the first letter; storypage pattern book
 94,RI.K.1-1,K,Reading/ELA,Reading: Informational Text,Questions about key details in nonfiction,Ask and answer questions about key details in an informational text,done,K/RI.K.1-1.json,pass,pass,2026-12-14 23:20,answer from the book; evidence big tap
 95,RI.K.10-1,K,Reading/ELA,Reading: Informational Text,Group reading of informational texts,Engage in group reading of informational texts with purpose,done,K/RI.K.10-1.json,pass,pass,2026-12-14 23:20,"ask first, listen for the answer; bee book"
-96,RI.K.2-1,K,Reading/ELA,Reading: Informational Text,Main topic of a nonfiction text,Identify the main topic,todo,K/RI.K.2-1.json,,,,
-97,RI.K.2-2,K,Reading/ELA,Reading: Informational Text,Main topic of a nonfiction text,Retell key details,todo,K/RI.K.2-2.json,,,,
-98,RI.K.3-1,K,Reading/ELA,Reading: Informational Text,Connections between ideas,"Describe the connection between two people, events, or ideas",todo,K/RI.K.3-1.json,,,,
+96,RI.K.2-1,K,Reading/ELA,Reading: Informational Text,Main topic of a nonfiction text,Identify the main topic,done,K/RI.K.2-1.json,pass,pass,2026-12-14 23:21,main topic is in every sentence; web center
+97,RI.K.2-2,K,Reading/ELA,Reading: Informational Text,Main topic of a nonfiction text,Retell key details,done,K/RI.K.2-2.json,pass,pass,2026-12-14 23:23,retell only what the book said; pick
+98,RI.K.3-1,K,Reading/ELA,Reading: Informational Text,Connections between ideas,"Describe the connection between two people, events, or ideas",done,K/RI.K.3-1.json,pass,pass,2026-12-14 23:24,connection says how; flow tadpole to frog
 99,RI.K.4-1,K,Reading/ELA,Reading: Informational Text,Unknown words in nonfiction,Ask and answer questions about unknown words,todo,K/RI.K.4-1.json,,,,
 100,RI.K.5-1,K,Reading/ELA,Reading: Informational Text,Parts of a book,"Identify the front cover, back cover, and title page",todo,K/RI.K.5-1.json,,,,
 101,RI.K.6-1,K,Reading/ELA,Reading: Informational Text,Author and illustrator in nonfiction,Name the author and illustrator and their roles,todo,K/RI.K.6-1.json,,,,

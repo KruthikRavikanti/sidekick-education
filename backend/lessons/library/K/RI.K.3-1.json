@@ -1,0 +1,80 @@
+{
+  "id": "ri-k-3-1",
+  "tag": "READING · HOW THINGS CONNECT",
+  "title": "A tadpole grows into a frog",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RI.K.3-1", "name": "Describe the connection between two people, events, or ideas", "slip": "Names both things but not how they connect"},
+  "source": {"label": "A problem like yours", "title": "Connect them", "problem": "How are tadpoles and frogs connected?", "kid_answer": "", "answer": "A tadpole grows into a frog.", "open": true},
+  "facts": [],
+  "trick": "Say how one thing leads to or turns into the other.",
+  "end": "A tadpole grows into a frog. That's the connection!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "The book says, a tadpole grows legs. Then it turns into a frog.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "Tadpoles and frogs", "sentences": ["A tadpole lives in water.", "A tadpole grows legs.", "Then it turns into a frog."]}]},
+        "How are tadpoles and frogs connected? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which answer tells how they're connected?"},
+      {"turn": {"type": "choose", "ask": "Connected how?",
+        "options": [{"id": "list", "t": "tadpoles, frogs", "hear": "tadpoles and frogs"}, {"id": "grows", "t": "grows into a frog", "hear": "a tadpole grows into a frog"}],
+        "right": "grows",
+        "hint": "Which one says what happens between them?",
+        "reply": {
+          "list": ["That names them both, and lots of kids stop there.", "But a connection says how they go together."],
+          "grows": "Yes. Let's see the connection."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "ev"}, {"op": "put", "id": "fl", "piece": "flow", "at": "full", "steps": ["tadpole", "grows legs", "frog"]}]},
+      {"say": [
+        "First there's a tadpole.",
+        "It grows legs.",
+        "Then it becomes a frog.",
+        "So the connection is, a tadpole grows into a frog. That's the same animal, just older!"
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "fl"}, {"op": "put", "id": "ev2", "piece": "evidence", "at": "full", "big": true, "question": "Rain and puddles", "sentences": ["Rain falls from clouds.", "The rain fills a hole in the road.", "Now there is a puddle."]}]},
+      {"say": "Your turn! Rain falls. It fills a hole in the road. Now there's a puddle. How are rain and puddles connected?"},
+      {"turn": {"type": "choose", "ask": "Connected how?", "must": true,
+        "options": [{"id": "makes", "t": "rain makes puddles", "hear": "rain makes puddles"}, {"id": "list", "t": "rain and puddles", "hear": "rain and puddles"}],
+        "right": "makes",
+        "hint": "What does the rain do?",
+        "not_yet": "Not quite yet. Say how one leads to the other.",
+        "after": "Rain makes puddles. That's how they connect!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Say how one thing leads to or turns into the other!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev2"}, {"op": "put", "id": "fl2", "piece": "flow", "at": "full", "steps": ["tadpole", "?", "frog"]}]},
+      {"say": ["Now back to the problem.", "How are tadpoles and frogs connected?"]},
+      {"turn": {"type": "choose", "ask": "Connected how?", "must": true,
+        "options": [{"id": "list", "t": "tadpoles, frogs", "hear": "tadpoles and frogs"}, {"id": "grows", "t": "grows into a frog", "hear": "a tadpole grows into a frog"}],
+        "right": "grows",
+        "hint": "What happens to a tadpole?",
+        "not_yet": "Not quite yet. Say what the tadpole turns into.",
+        "then": [{"op": "fill", "id": "fl2", "slot": "f1", "value": "grows legs"}],
+        "after": [{"t": "A tadpole grows into a frog. That's the connection!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "A connection tells how two things go together."}
+    ]}
+  ]
+}
