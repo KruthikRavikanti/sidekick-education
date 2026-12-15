@@ -1,0 +1,359 @@
+{
+ "id": "g8-fb4-2",
+ "tag": "FUNCTIONS · FROM A DESCRIPTION",
+ "title": "Per hour goes with x",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.F.B.4-2",
+  "name": "Write a linear function from a description",
+  "slip": "Swaps the slope and the intercept"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The plumber",
+  "problem": "A plumber charges $40 to come plus $25 per hour. Write a function for the cost. A candle is 20 cm and burns 2 cm per hour. Write a function for its height.",
+  "kid_answer": "",
+  "answer": "y = 25x + 40; y = 20 − 2x",
+  "open": true
+ },
+ "facts": [
+  "25 × 2 + 40 = 90",
+  "25 + 40 = 65",
+  "20 − 2 × 3 = 14"
+ ],
+ "trick": "The amount that repeats each hour is the rate: it goes with x. The one-time amount is the start: it stands on its own.",
+ "end": "Per hour goes with x!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a description.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "$40 to come",
+          "plus $25 per hour"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's what the plumber charges."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the cost y = 40x + 25?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "40x + 25?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which amount happens every hour?",
+      "reply": {
+       "yes": [
+        "Lots of kids swap them.",
+        "The $25 comes every hour, so it goes with x. The $40 is once."
+       ],
+       "no": "Right! Let's build it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "$25 every hour: that's the rate, 25x.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w",
+         "lines": [
+          "per hour: 25x"
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "$40 once, to come: that's the start, plus 40.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "once: + 40",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So y = 25x + 40. For 2 hours: 25 times 2 plus 40 is 90 dollars.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "y = 25x + 40",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "candle: 20 cm tall",
+        "burns 2 cm per hour"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which function gives the candle's height?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Height",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "y = 20 − 2x",
+        "hear": "y = 20 − 2x"
+       },
+       {
+        "id": "no",
+        "t": "y = 20x − 2",
+        "hear": "y = 20x − 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which amount changes every hour?",
+      "not_yet": "Not quite yet. The candle loses 2 cm each hour, so −2 goes with x. It starts at 20.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "y = 20 − 2x"
+       }
+      ],
+      "after": "Yes! It starts at 20 and loses 2 each hour."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The amount that repeats each hour is the rate: it goes with x. The one-time amount is the start: it stands on its own!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "$40 to come",
+        "plus $25 per hour"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which function gives the cost?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cost",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "y = 25x + 40",
+        "hear": "y = 25x + 40"
+       },
+       {
+        "id": "no",
+        "t": "y = 40x + 25",
+        "hear": "y = 40x + 25"
+       }
+      ],
+      "right": "ok",
+      "hint": "The per-hour amount goes with x.",
+      "not_yet": "Not quite yet. That charges $40 every hour. The $25 repeats, so y = 25x + 40.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "per hour: 25x",
+         "once: + 40",
+         "y = 25x + 40"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Per hour goes with x!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Per hour goes with x."
+    }
+   ]
+  }
+ ]
+}

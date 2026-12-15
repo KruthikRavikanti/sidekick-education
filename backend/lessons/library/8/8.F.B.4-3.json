@@ -1,0 +1,346 @@
+{
+ "id": "g8-fb4-3",
+ "tag": "FUNCTIONS · WHAT THE NUMBERS MEAN",
+ "title": "Say it with units",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.F.B.4-3",
+  "name": "Interpret rate and initial value in context",
+  "slip": "Gives numbers without meaning"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Plumber and candle",
+  "problem": "In y = 25x + 40 for the plumber, what do 25 and 40 mean? In y = 20 − 2x for the candle, what does −2 mean?",
+  "kid_answer": "",
+  "answer": "25 dollars per hour; 40 dollars to show up; the candle gets 2 cm shorter each hour",
+  "open": true
+ },
+ "facts": [
+  "25 × 1 + 40 = 65",
+  "25 × 2 + 40 = 90",
+  "90 − 65 = 25"
+ ],
+ "trick": "Say what each number means, with its units. The rate is how much changes for each one of x. The initial value is the amount when x is 0.",
+ "end": "Say it with units!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a function.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "y = 25x + 40"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "The plumber's cost: x is hours, y is dollars."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does 25 mean the plumber charges $25 in all?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "$25 in all?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What is 25 multiplied by?",
+      "reply": {
+       "yes": [
+        "Lots of kids read it as a total.",
+        "25 is multiplied by the hours. It's $25 for every hour."
+       ],
+       "no": "Right! Let's say what each means."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "25 goes with x, the hours: $25 for every hour.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "25: dollars per hour",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "40 stands alone: the cost when x is 0. $40 just to show up.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "40: dollars to show up",
+         "when": 0.5
+        }
+       ]
+      },
+      "1 hour costs 65 dollars, and 2 hours cost 90. Each hour adds 25."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "candle: y = 20 − 2x",
+        "x is hours, y is cm"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does the negative 2 mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "−2 means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2 cm shorter each hour",
+        "hear": "2 cm shorter each hour"
+       },
+       {
+        "id": "no",
+        "t": "2 hours left",
+        "hear": "2 hours left"
+       }
+      ],
+      "right": "ok",
+      "hint": "It goes with x, the hours.",
+      "not_yet": "Not quite yet. −2 goes with x, so each hour changes the height by −2: 2 cm shorter.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "−2: 2 cm shorter each hour"
+       }
+      ],
+      "after": "Yes! 2 cm shorter each hour."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say what each number means, with its units. The rate is how much changes for each one of x. The initial value is the amount when x is 0!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "y = 25x + 40"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does 40 mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "40 means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "$40 to show up",
+        "hear": "$40 to show up"
+       },
+       {
+        "id": "no",
+        "t": "$40 per hour",
+        "hear": "$40 per hour"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 40 multiplied by the hours?",
+      "not_yet": "Not quite yet. 40 isn't multiplied by x, so it doesn't repeat. It's the $40 to show up.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "25: dollars per hour"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "text": "40: dollars to show up"
+       }
+      ],
+      "after": [
+       {
+        "t": "Say it with units!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Say it with units."
+    }
+   ]
+  }
+ ]
+}

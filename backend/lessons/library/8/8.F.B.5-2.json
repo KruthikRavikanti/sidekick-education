@@ -1,0 +1,476 @@
+{
+ "id": "g8-fb5-2",
+ "tag": "FUNCTIONS · SKETCH A STORY",
+ "title": "Graph what changes, not the path",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.F.B.5-2",
+  "name": "Sketch a graph from a story",
+  "slip": "Draws the path, not the relationship"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "To the store",
+  "problem": "Sketch a graph: you walk to a store at a steady pace, stay 10 minutes, then walk home faster. Sketch the water level in a tub filling steadily, then draining fast.",
+  "kid_answer": "",
+  "answer": "Rise, flat part, then a steeper fall back to zero; steady rise, then a steep drop",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Graph how the amount changes over time. Steady means a straight slope, staying means flat, faster means steeper.",
+ "end": "Graph what changes, not the path!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 10,
+         "ymin": 0,
+         "ymax": 6,
+         "ystep": 1,
+         "xlabel": "time",
+         "ylabel": "distance from home",
+         "big": true
+        }
+       ]
+      },
+      "Let's sketch a trip to the store."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should the graph look like a map of the path to the store?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A map?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The graph shows distance over time.",
+      "reply": {
+       "yes": [
+        "Lots of kids draw the path.",
+        "The graph shows how far from home you are as time goes by."
+       ],
+       "no": "Right! Let's sketch it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Walk to the store at a steady pace: a straight line up.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          4,
+          5
+         ],
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Stay 10 minutes: the distance doesn't change. Flat.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          4,
+          5
+         ],
+         "to": [
+          6,
+          5
+         ],
+         "color": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Walk home faster: a steeper line, back down to 0.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          6,
+          5
+         ],
+         "to": [
+          8,
+          0
+         ],
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A tub fills slowly and steadily,",
+        "then drains fast."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which graph fits the water level?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The graph",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "slow rise, steep drop",
+        "hear": "slow rise, steep drop"
+       },
+       {
+        "id": "no",
+        "t": "steep rise, slow drop",
+        "hear": "steep rise, slow drop"
+       }
+      ],
+      "right": "ok",
+      "hint": "Filling is slow. Draining is fast.",
+      "not_yet": "Not quite yet. Slow filling is a gentle rise, and fast draining is a steep drop.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "coordgrid",
+        "at": "full",
+        "xmin": 0,
+        "xmax": 10,
+        "ymin": 0,
+        "ymax": 6,
+        "ystep": 1,
+        "xlabel": "time",
+        "ylabel": "water level",
+        "big": true
+       },
+       {
+        "op": "segment",
+        "id": "y2",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         6,
+         5
+        ],
+        "color": "sun"
+       },
+       {
+        "op": "segment",
+        "id": "y2",
+        "from": [
+         6,
+         5
+        ],
+        "to": [
+         8,
+         0
+        ],
+        "color": "lime"
+       }
+      ],
+      "after": "Yes! A gentle rise, then a steep drop."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Graph how the amount changes over time. Steady means a straight slope, staying means flat, faster means steeper!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 10,
+       "ymin": 0,
+       "ymax": 6,
+       "ystep": 1,
+       "xlabel": "time",
+       "ylabel": "distance from home",
+       "big": true
+      },
+      {
+       "op": "segment",
+       "id": "f",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        4,
+        5
+       ]
+      },
+      {
+       "op": "segment",
+       "id": "f",
+       "from": [
+        4,
+        5
+       ],
+       "to": [
+        6,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the walk home look?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Walking home",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "steeper, down to 0",
+        "hear": "steeper, down to 0"
+       },
+       {
+        "id": "no",
+        "t": "flat",
+        "hear": "flat"
+       }
+      ],
+      "right": "ok",
+      "hint": "Faster means steeper. Where do you end up?",
+      "not_yet": "Not quite yet. Flat means staying put. Walking home faster is a steeper line back down to 0.",
+      "then": [
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         4,
+         5
+        ],
+        "color": "sun"
+       },
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         4,
+         5
+        ],
+        "to": [
+         6,
+         5
+        ],
+        "color": "lime"
+       },
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         6,
+         5
+        ],
+        "to": [
+         8,
+         0
+        ],
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Graph what changes, not the path!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Graph what changes, not the path."
+    }
+   ]
+  }
+ ]
+}

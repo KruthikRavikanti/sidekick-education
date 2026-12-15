@@ -1,0 +1,439 @@
+{
+ "id": "g8-fa1-2",
+ "tag": "FUNCTIONS · ON A GRAPH",
+ "title": "Sweep up and down",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.F.A.1-2",
+  "name": "Tell functions from non-functions in tables and graphs",
+  "slip": "Uses the side-to-side line test"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Graphs",
+  "problem": "A graph is a vertical line. Is it a function? A graph is a horizontal line. Function?",
+  "kid_answer": "",
+  "answer": "No; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Sweep an up-and-down line across the graph. If it ever crosses twice, one input has two outputs: not a function.",
+ "end": "Sweep up and down!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "functiontest",
+         "at": "full",
+         "points": [
+          [
+           2,
+           -4
+          ],
+          [
+           2,
+           -2
+          ],
+          [
+           2,
+           0
+          ],
+          [
+           2,
+           2
+          ],
+          [
+           2,
+           4
+          ]
+         ]
+        }
+       ]
+      },
+      "A graph that goes straight up and down."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do you check a graph with a side-to-side line?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Side to side?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Inputs are x. Which line holds one x?",
+      "reply": {
+       "yes": [
+        "Lots of kids use a side-to-side line.",
+        "Each x is an input, so sweep an up-and-down line. It holds one x at a time."
+       ],
+       "no": "Right! Up and down."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "This curve lies on its side. Sweep an up-and-down line.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "functiontest",
+         "at": "full",
+         "shape": "sideways"
+        },
+        {
+         "op": "sweep",
+         "id": "w",
+         "x": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "At x = 2 it crosses twice: two outputs. Not a function.",
+       "do": [
+        {
+         "op": "verdict",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "This one opens up. A side-to-side line would cross twice, but that's not the test.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "functiontest",
+         "at": "full",
+         "shape": "parabola"
+        }
+       ]
+      },
+      {
+       "t": "Up and down, it crosses once everywhere. A function.",
+       "do": [
+        {
+         "op": "sweep",
+         "id": "w2",
+         "x": 2,
+         "when": 0.3
+        },
+        {
+         "op": "verdict",
+         "id": "w2",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "functiontest",
+       "at": "full",
+       "points": [
+        [
+         -4,
+         3
+        ],
+        [
+         -2,
+         3
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         4,
+         3
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A flat, side-to-side line. Is it a function?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Function?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Sweep up and down. Does it ever cross twice?",
+      "not_yet": "Not quite yet. An up-and-down line crosses a flat line just once. It's a function.",
+      "then": [
+       {
+        "op": "sweep",
+        "id": "y",
+        "x": 0
+       },
+       {
+        "op": "verdict",
+        "id": "y"
+       }
+      ],
+      "after": "Yes! Every x has one y."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Sweep an up-and-down line across the graph. If it ever crosses twice, one input has two outputs: not a function!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "functiontest",
+       "at": "full",
+       "points": [
+        [
+         2,
+         -4
+        ],
+        [
+         2,
+         -2
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         4
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is a straight up-and-down line a function?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Function?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Hold an up-and-down line at x = 2. How many crossings?",
+      "not_yet": "Not quite yet. At x = 2 the line crosses again and again. One input, many outputs: not a function.",
+      "then": [
+       {
+        "op": "sweep",
+        "id": "f",
+        "x": 2
+       },
+       {
+        "op": "verdict",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Sweep up and down!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Sweep up and down."
+    }
+   ]
+  }
+ ]
+}

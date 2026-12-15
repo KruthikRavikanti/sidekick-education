@@ -1,0 +1,494 @@
+{
+ "id": "g8-fb5-1",
+ "tag": "FUNCTIONS · READ THE GRAPH",
+ "title": "Up, flat, down tell a story",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.F.B.5-1",
+  "name": "Describe where a graph increases, decreases, or stays constant",
+  "slip": "Reads a distance graph as a picture of a hill"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A walk",
+  "problem": "A distance-time graph rises, goes flat, then rises again. What happened during the flat part? On a distance-from-home graph, what does a line going down mean?",
+  "kid_answer": "",
+  "answer": "The person stopped; coming back toward home",
+  "open": true
+ },
+ "facts": [],
+ "trick": "On a distance graph, up means moving farther away. Flat means not moving. Down means coming back. It is not a picture of hills.",
+ "end": "Up, flat, down tell a story!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 8,
+         "ymin": 0,
+         "ymax": 8,
+         "ystep": 1,
+         "xlabel": "time",
+         "ylabel": "distance",
+         "big": true
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          3,
+          4
+         ]
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          3,
+          4
+         ],
+         "to": [
+          5,
+          4
+         ]
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          5,
+          4
+         ],
+         "to": [
+          8,
+          8
+         ]
+        }
+       ]
+      },
+      "A graph of someone's walk."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the flat part mean the path was flat?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A flat path?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The graph shows distance and time.",
+      "reply": {
+       "yes": [
+        "Lots of kids read it as a picture of hills.",
+        "Flat means the distance didn't change. The person stopped."
+       ],
+       "no": "Right! Let's read it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Going up: as time passes, the distance grows. Walking away.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          3,
+          4
+         ],
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Flat: time passes, but the distance stays the same. Stopped.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          3,
+          4
+         ],
+         "to": [
+          5,
+          4
+         ],
+         "color": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Up again: walking again.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          5,
+          4
+         ],
+         "to": [
+          8,
+          8
+         ],
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 8,
+       "ymin": 0,
+       "ymax": 8,
+       "ystep": 1,
+       "xlabel": "time",
+       "ylabel": "distance from home",
+       "big": true
+      },
+      {
+       "op": "segment",
+       "id": "y",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        3,
+        6
+       ]
+      },
+      {
+       "op": "segment",
+       "id": "y",
+       "from": [
+        3,
+        6
+       ],
+       "to": [
+        7,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! On a distance-from-home graph, what does the part going down mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Going down",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "coming back home",
+        "hear": "coming back home"
+       },
+       {
+        "id": "no",
+        "t": "walking downhill",
+        "hear": "walking downhill"
+       }
+      ],
+      "right": "ok",
+      "hint": "What happens to the distance from home?",
+      "not_yet": "Not quite yet. The graph isn't a hill. The distance from home shrinks, so the person is coming back.",
+      "then": [
+       {
+        "op": "segment",
+        "id": "y",
+        "from": [
+         3,
+         6
+        ],
+        "to": [
+         7,
+         0
+        ],
+        "color": "sun"
+       }
+      ],
+      "after": "Yes! Coming back toward home."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "On a distance graph, up means moving farther away. Flat means not moving. Down means coming back. It is not a picture of hills!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 8,
+       "ymin": 0,
+       "ymax": 8,
+       "ystep": 1,
+       "xlabel": "time",
+       "ylabel": "distance",
+       "big": true
+      },
+      {
+       "op": "segment",
+       "id": "f",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        3,
+        4
+       ]
+      },
+      {
+       "op": "segment",
+       "id": "f",
+       "from": [
+        3,
+        4
+       ],
+       "to": [
+        5,
+        4
+       ]
+      },
+      {
+       "op": "segment",
+       "id": "f",
+       "from": [
+        5,
+        4
+       ],
+       "to": [
+        8,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What happened during the flat part?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Flat part",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the person stopped",
+        "hear": "the person stopped"
+       },
+       {
+        "id": "no",
+        "t": "a flat road",
+        "hear": "a flat road"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the distance change during the flat part?",
+      "not_yet": "Not quite yet. The graph isn't a picture of the road. Flat means the distance didn't change: the person stopped.",
+      "then": [
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         3,
+         4
+        ],
+        "to": [
+         5,
+         4
+        ],
+        "color": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Up, flat, down tell a story!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Up, flat, down tell a story."
+    }
+   ]
+  }
+ ]
+}

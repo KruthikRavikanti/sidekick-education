@@ -1,0 +1,345 @@
+{
+ "id": "g8-fa2-2",
+ "tag": "FUNCTIONS · STARTING VALUES",
+ "title": "Start is y when x is 0",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.F.A.2-2",
+  "name": "Compare initial values",
+  "slip": "Confuses the initial value with the rate"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Where they start",
+  "problem": "For A: y = 3x + 1 and B's table (0, 2), (1, 6), (2, 10), which has the greater starting value? In y = 2x + 9, what is the initial value?",
+  "kid_answer": "",
+  "answer": "B (2 compared with 1); 9",
+  "open": true
+ },
+ "facts": [
+  "3 × 0 + 1 = 1",
+  "2 × 0 + 9 = 9",
+  "2 − 1 = 1"
+ ],
+ "trick": "The initial value is y when x is 0: where the function starts. In y = mx + b it is b, the number on its own. In a table, find the row where x is 0.",
+ "end": "Start is y when x is 0!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two functions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A: y = 3x + 1",
+          "B: (0, 2), (1, 6), (2, 10)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two functions. Where does each one start?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is A's starting value 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Start at 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What is y when x is 0?",
+      "reply": {
+       "yes": [
+        "Lots of kids pick the number in front of x.",
+        "3 is how fast A grows. Put in x = 0 and you get the start: 1."
+       ],
+       "no": "Right! Let's find the starts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "For A, put in 0: 3 times 0 plus 1 is 1.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w",
+         "lines": [
+          "A: 3 × 0 + 1 = 1",
+          "B: (0, 2), (1, 6), (2, 10)"
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "For B, the table has x = 0 with y = 2.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w",
+         "lines": [
+          "A: 3 × 0 + 1 = 1",
+          "B: x = 0 gives 2"
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      "2 is more than 1, so B starts higher."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "y = 2x + 9"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In y = 2x + 9, what is the initial value?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Initial value",
+      "right": 9,
+      "proof": "2 × 0 + 9 = 9",
+      "tiles": [
+       9,
+       2,
+       11
+      ],
+      "slip": 2,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "x = 0: y = 9"
+       }
+      ],
+      "hint": "Put in x = 0.",
+      "not_yet": "Not quite yet. 2 is the rate. When x is 0, y = 2 × 0 + 9 = 9.",
+      "after": "9!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The initial value is y when x is 0: where the function starts. In y = mx + b it is b, the number on its own. In a table, find the row where x is 0!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: y = 3x + 1",
+        "B: (0, 2), (1, 6), (2, 10)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which starts higher?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Starts higher",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B, starts at 2",
+        "hear": "B, starts at 2"
+       },
+       {
+        "id": "no",
+        "t": "A, starts at 3",
+        "hear": "A, starts at 3"
+       }
+      ],
+      "right": "ok",
+      "hint": "Put x = 0 into A.",
+      "not_yet": "Not quite yet. A starts at 1, since 3 is its rate. B starts at 2, so B starts higher.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "A: 3 × 0 + 1 = 1",
+         "B: x = 0 gives 2"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Start is y when x is 0!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Start is y when x is 0."
+    }
+   ]
+  }
+ ]
+}

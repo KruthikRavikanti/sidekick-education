@@ -1049,7 +1049,7 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1048,W.7.8-1,7,Reading/ELA,Writing,Credible sources and citations,Use search terms effectively and assess credibility and accuracy,done,7/W.7.8-1.json,pass,pass,2026-12-15 16:31,Grade 7 writing
 1049,W.7.8-2,7,Reading/ELA,Writing,Credible sources and citations,Quote or paraphrase while avoiding plagiarism and following a citation format,done,7/W.7.8-2.json,pass,pass,2026-12-15 16:30,Grade 7 writing
 1050,W.7.9-1,7,Reading/ELA,Writing,Use evidence from texts,Draw evidence from texts to support analysis,done,7/W.7.9-1.json,pass,pass,2026-12-15 16:32,Grade 7 writing
-1051,8.EE.A.1-1,8,Math,Expressions & Equations,Integer exponent properties,Apply product and quotient rules,done,8/8.EE.A.1-1.json,pass,pass,2026-12-15 16:46,Grade 8 exponents
+1051,8.EE.A.1-1,8,Math,Expressions & Equations,Integer exponent properties,Apply product and quotient rules,done,8/8.EE.A.1-1.json,pass,pass,2026-12-15 17:04,Grade 8 exponents
 1052,8.EE.A.1-2,8,Math,Expressions & Equations,Integer exponent properties,Use zero and negative exponents,done,8/8.EE.A.1-2.json,pass,pass,2026-12-15 16:46,Grade 8 exponents
 1053,8.EE.A.2-1,8,Math,Expressions & Equations,Square and cube roots,Solve x^2 = p and x^3 = p,done,8/8.EE.A.2-1.json,pass,pass,2026-12-15 16:46,Grade 8 exponents
 1054,8.EE.A.2-2,8,Math,Expressions & Equations,Square and cube roots,Know perfect squares and cubes,done,8/8.EE.A.2-2.json,pass,pass,2026-12-15 16:47,Grade 8 exponents
@@ -1071,17 +1071,17 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1070,8.EE.C.8-2,8,Math,Expressions & Equations,Systems of two linear equations,Solve systems by graphing and estimation,done,8/8.EE.C.8-2.json,pass,pass,2026-12-15 17:02,Grade 8 equations and systems
 1071,8.EE.C.8-3,8,Math,Expressions & Equations,Systems of two linear equations,Solve systems by substitution and elimination,done,8/8.EE.C.8-3.json,pass,pass,2026-12-15 16:59,Grade 8 equations and systems
 1072,8.EE.C.8-4,8,Math,Expressions & Equations,Systems of two linear equations,Write and solve systems from word problems,done,8/8.EE.C.8-4.json,pass,pass,2026-12-15 17:01,Grade 8 equations and systems
-1073,8.F.A.1-1,8,Math,Functions,What a function is,Know a function gives exactly one output per input,todo,8/8.F.A.1-1.json,,,,
-1074,8.F.A.1-2,8,Math,Functions,What a function is,Tell functions from non-functions in tables and graphs,todo,8/8.F.A.1-2.json,,,,
-1075,8.F.A.2-1,8,Math,Functions,Compare functions in different forms,"Compare rates of change across tables, graphs, equations, words",todo,8/8.F.A.2-1.json,,,,
-1076,8.F.A.2-2,8,Math,Functions,Compare functions in different forms,Compare initial values,todo,8/8.F.A.2-2.json,,,,
-1077,8.F.A.3-1,8,Math,Functions,Linear vs nonlinear functions,Know y = mx + b graphs as a line,todo,8/8.F.A.3-1.json,,,,
-1078,8.F.A.3-2,8,Math,Functions,Linear vs nonlinear functions,Give examples of nonlinear functions,todo,8/8.F.A.3-2.json,,,,
-1079,8.F.B.4-1,8,Math,Functions,Model with linear functions,Find rate of change and initial value from two points or a table,todo,8/8.F.B.4-1.json,,,,
-1080,8.F.B.4-2,8,Math,Functions,Model with linear functions,Write a linear function from a description,todo,8/8.F.B.4-2.json,,,,
-1081,8.F.B.4-3,8,Math,Functions,Model with linear functions,Interpret rate and initial value in context,todo,8/8.F.B.4-3.json,,,,
-1082,8.F.B.5-1,8,Math,Functions,Describe graphs qualitatively,"Describe where a graph increases, decreases, or stays constant",todo,8/8.F.B.5-1.json,,,,
-1083,8.F.B.5-2,8,Math,Functions,Describe graphs qualitatively,Sketch a graph from a story,todo,8/8.F.B.5-2.json,,,,
+1073,8.F.A.1-1,8,Math,Functions,What a function is,Know a function gives exactly one output per input,done,8/8.F.A.1-1.json,pass,pass,2026-12-15 17:06,Grade 8 functions
+1074,8.F.A.1-2,8,Math,Functions,What a function is,Tell functions from non-functions in tables and graphs,done,8/8.F.A.1-2.json,pass,pass,2026-12-15 17:07,Grade 8 functions
+1075,8.F.A.2-1,8,Math,Functions,Compare functions in different forms,"Compare rates of change across tables, graphs, equations, words",done,8/8.F.A.2-1.json,pass,pass,2026-12-15 17:07,Grade 8 functions
+1076,8.F.A.2-2,8,Math,Functions,Compare functions in different forms,Compare initial values,done,8/8.F.A.2-2.json,pass,pass,2026-12-15 17:07,Grade 8 functions
+1077,8.F.A.3-1,8,Math,Functions,Linear vs nonlinear functions,Know y = mx + b graphs as a line,done,8/8.F.A.3-1.json,pass,pass,2026-12-15 17:11,Grade 8 functions
+1078,8.F.A.3-2,8,Math,Functions,Linear vs nonlinear functions,Give examples of nonlinear functions,done,8/8.F.A.3-2.json,pass,pass,2026-12-15 17:10,Grade 8 functions
+1079,8.F.B.4-1,8,Math,Functions,Model with linear functions,Find rate of change and initial value from two points or a table,done,8/8.F.B.4-1.json,pass,pass,2026-12-15 17:11,Grade 8 functions
+1080,8.F.B.4-2,8,Math,Functions,Model with linear functions,Write a linear function from a description,done,8/8.F.B.4-2.json,pass,pass,2026-12-15 17:08,Grade 8 functions
+1081,8.F.B.4-3,8,Math,Functions,Model with linear functions,Interpret rate and initial value in context,done,8/8.F.B.4-3.json,pass,pass,2026-12-15 17:09,Grade 8 functions
+1082,8.F.B.5-1,8,Math,Functions,Describe graphs qualitatively,"Describe where a graph increases, decreases, or stays constant",done,8/8.F.B.5-1.json,pass,pass,2026-12-15 17:11,Grade 8 functions
+1083,8.F.B.5-2,8,Math,Functions,Describe graphs qualitatively,Sketch a graph from a story,done,8/8.F.B.5-2.json,pass,pass,2026-12-15 17:09,Grade 8 functions
 1084,8.G.A.1-1,8,Math,Geometry,Properties of rigid motions,Know rigid motions keep lines and lengths,todo,8/8.G.A.1-1.json,,,,
 1085,8.G.A.1-2,8,Math,Geometry,Properties of rigid motions,Know rigid motions keep angle measures,todo,8/8.G.A.1-2.json,,,,
 1086,8.G.A.1-3,8,Math,Geometry,Properties of rigid motions,Know parallel lines stay parallel,todo,8/8.G.A.1-3.json,,,,

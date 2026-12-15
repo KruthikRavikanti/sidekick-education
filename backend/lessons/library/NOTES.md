@@ -632,3 +632,11 @@
 - equation keeps every step; ST(id, both, left, right) in the generator adds a both-sides note and the next line together.
 - Facts must be plain arithmetic: "5x − 2x = 3x" is refused; write "5 − 2 = 3".
 - A you-try question must match what is on the board at that moment (the page problem), not the second problem.
+- Note: an older piece, exprule, also opens powers into factors (times, divide, and power of a power) but draws small and plain. For the product and quotient rules use powerrule; use exprule only for a power of a power until it is brought up to the same look.
+
+## Grade 8 math 4: functions (8.F.A.1-1 to 8.F.B.5-2)
+
+- To keep a coordgrid close to square, choose ystep so that ymax ÷ ystep is about xmax (0 to 4 across and 0 to 16 up: ystep 4).
+- When two graphs share a grid, give each its own color, and match the colors of their points.
+- functiontest starts with its line at x = −6, reading "crosses nowhere". That shows on the page before any sweep; it does no harm, but sweep early if the page asks a question about the graph.
+- segment draws one piece of a story graph; drawing it again with a color lights that piece.

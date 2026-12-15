@@ -1,0 +1,344 @@
+{
+ "id": "g8-fa2-1",
+ "tag": "FUNCTIONS · COMPARE RATES",
+ "title": "Compare the steps, not the values",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.F.A.2-1",
+  "name": "Compare rates of change across tables, graphs, equations, words",
+  "slip": "Compares y-values instead of rates"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two functions",
+  "problem": "Function A: y = 3x + 1. Function B's table: (0, 2), (1, 6), (2, 10). Which has the greater rate of change? A: y = 5x. B: (1, 3), (2, 6). Which has the greater rate?",
+  "kid_answer": "",
+  "answer": "B (4 compared with 3); A",
+  "open": true
+ },
+ "facts": [
+  "6 − 2 = 4",
+  "10 − 6 = 4",
+  "6 − 3 = 3",
+  "4 − 3 = 1"
+ ],
+ "trick": "The rate of change is how much y changes when x goes up 1. In an equation it is the number in front of x. In a table, subtract y-values one step apart.",
+ "end": "Compare the steps, not the values!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two functions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A: y = 3x + 1",
+          "B: (0, 2), (1, 6), (2, 10)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two functions, written two ways."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "B's y-values reach 10. Is 10 its rate of change?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rate 10?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How much does y change each step?",
+      "reply": {
+       "yes": [
+        "Lots of kids compare the y-values.",
+        "The rate is the change for each step, not the biggest value."
+       ],
+       "no": "Right! Let's find the steps."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A: the number in front of x is 3. y grows 3 each step.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w",
+         "lines": [
+          "A: y = 3x + 1",
+          "rate 3"
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "B: 2, then 6, then 10. Each step adds 4.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "B: 2, 6, 10: up 4 each step",
+         "when": 0.5
+        }
+       ]
+      },
+      "4 is more than 3, so B has the greater rate of change."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: y = 5x",
+        "B: (1, 3), (2, 6)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is B's rate of change?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "B's rate",
+      "right": 3,
+      "proof": "6 − 3 = 3",
+      "tiles": [
+       3,
+       6,
+       5
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "B: up 3 each step"
+       }
+      ],
+      "hint": "x goes up 1. How much does y go up?",
+      "not_yet": "Not quite yet. 6 is a y-value. y goes from 3 to 6, so the rate is 6 − 3 = 3.",
+      "after": "3! A's rate is 5, so A is greater."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The rate of change is how much y changes when x goes up 1. In an equation it is the number in front of x. In a table, subtract y-values one step apart!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: y = 3x + 1",
+        "B: (0, 2), (1, 6), (2, 10)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which has the greater rate of change?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Greater rate",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B, up 4 a step",
+        "hear": "B, up 4 a step"
+       },
+       {
+        "id": "no",
+        "t": "A, up 3 a step",
+        "hear": "A, up 3 a step"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find B's step: 6 minus 2.",
+      "not_yet": "Not quite yet. A goes up 3 each step. B goes up 4 each step, so B is greater.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "A: y = 3x + 1, rate 3",
+         "B: 2, 6, 10: up 4 each step"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Compare the steps, not the values!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Compare the steps, not the values."
+    }
+   ]
+  }
+ ]
+}

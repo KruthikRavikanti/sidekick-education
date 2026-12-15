@@ -1,0 +1,407 @@
+{
+ "id": "g8-fb4-1",
+ "tag": "FUNCTIONS · RATE FROM TWO POINTS",
+ "title": "Change in y over change in x",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.F.B.4-1",
+  "name": "Find rate of change and initial value from two points or a table",
+  "slip": "Divides the change in x by the change in y"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two points",
+  "problem": "A line passes through (2, 7) and (5, 16). What is the rate of change? A table has x = 0, 2, 4 and y = 5, 9, 13. What is the rate of change?",
+  "kid_answer": "",
+  "answer": "3; 2",
+  "open": true
+ },
+ "facts": [
+  "16 − 7 = 9",
+  "5 − 2 = 3",
+  "9 ÷ 3 = 3",
+  "9 − 5 = 4",
+  "2 − 0 = 2",
+  "4 ÷ 2 = 2",
+  "3 ÷ 9 = 1/3"
+ ],
+ "trick": "Rate of change is the change in y divided by the change in x: rise over run. Y goes on top.",
+ "end": "Change in y over change in x!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 6,
+         "ymin": 0,
+         "ymax": 18,
+         "ystep": 3,
+         "xlabel": "x",
+         "ylabel": "y",
+         "big": true
+        },
+        {
+         "op": "line",
+         "id": "g",
+         "through": [
+          [
+           0,
+           1
+          ],
+          [
+           5.67,
+           18
+          ]
+         ]
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 2,
+         "y": 7,
+         "label": "(2, 7)"
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 5,
+         "y": 16,
+         "label": "(5, 16)"
+        }
+       ]
+      },
+      "A line through two points."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the rate of change 3 over 9: the change in x over the change in y?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 over 9?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which change goes on top?",
+      "reply": {
+       "yes": [
+        "Lots of kids flip it.",
+        "The change in y goes on top: 9 over 3."
+       ],
+       "no": "Right! y goes on top."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "From (2, 7) to (5, 16): x changes by 3, y changes by 9.",
+       "do": [
+        {
+         "op": "rise",
+         "id": "g",
+         "from": [
+          2,
+          7
+         ],
+         "to": [
+          5,
+          16
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      "Change in y over change in x: 9 ÷ 3 is 3.",
+      "Every step right, y goes up 3."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "x: 0, 2, 4",
+        "y: 5, 9, 13"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! x goes up by 2 and y goes up by 4. What is the rate of change?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Rate",
+      "right": 2,
+      "proof": "4 ÷ 2 = 2",
+      "tiles": [
+       2,
+       4,
+       0.5
+      ],
+      "slip": 0.5,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "4 ÷ 2 = 2 per step of 1"
+       }
+      ],
+      "hint": "Change in y over change in x.",
+      "not_yet": "Not quite yet. That puts x on top. y over x: 4 ÷ 2 = 2.",
+      "after": "2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Rate of change is the change in y divided by the change in x: rise over run. Y goes on top!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 18,
+       "ystep": 3,
+       "xlabel": "x",
+       "ylabel": "y",
+       "big": true
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "through": [
+        [
+         0,
+         1
+        ],
+        [
+         5.67,
+         18
+        ]
+       ]
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 2,
+       "y": 7,
+       "label": "(2, 7)"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 5,
+       "y": 16,
+       "label": "(5, 16)"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the rate of change?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rate",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3",
+        "hear": "3"
+       },
+       {
+        "id": "no",
+        "t": "1/3",
+        "hear": "1/3"
+       }
+      ],
+      "right": "ok",
+      "hint": "Put the change in y on top.",
+      "not_yet": "Not quite yet. One third flips it. Change in y, 9, over change in x, 3, is 3.",
+      "then": [
+       {
+        "op": "rise",
+        "id": "f",
+        "from": [
+         2,
+         7
+        ],
+        "to": [
+         5,
+         16
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Change in y over change in x!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Change in y over change in x."
+    }
+   ]
+  }
+ ]
+}
