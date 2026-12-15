@@ -1,0 +1,79 @@
+{
+  "id": "rf-k-2-4",
+  "tag": "READING · SOUNDS IN WORDS",
+  "title": "The sound, not the name",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RF.K.2-4", "name": "Isolate first, middle, and last sounds in CVC words", "slip": "Says the letter's name instead of its sound"},
+  "source": {"label": "A problem like yours", "title": "First sound", "problem": "What is the first sound in sun?", "kid_answer": "", "answer": "sss", "open": true},
+  "facts": [],
+  "trick": "Every letter has a name and a sound. Words are made of the sounds.",
+  "end": "Sss! The snake sound starts sun.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Sun. What is the first sound?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "sb", "piece": "soundboxes", "at": "left", "n": 3, "letters": ["s", "u", "n"]}, {"op": "put", "id": "p", "piece": "pictures", "at": "right", "groups": [{"n": 1, "icon": "sun"}], "count": false, "big": true}, {"op": "color", "id": "sb", "i": 0, "style": "sun"}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Is the first sound in sun, ess, or sss, like a snake?"},
+      {"turn": {"type": "choose", "ask": "First sound in sun?",
+        "options": [{"id": "name", "t": "ess", "hear": "ess"}, {"id": "sound", "t": "sss", "hear": "sss, like a snake"}],
+        "right": "sound",
+        "hint": "Say sun slowly. What do you hear at the very start?",
+        "reply": {
+          "name": ["Ess is the letter's name. Lots of kids say the name.", "But a word is made of sounds. Listen."],
+          "sound": "Yes! Let's hear why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "Every letter has a name and a sound.",
+        "This letter's name is ess. Its sound is sss, like a snake.",
+        "Say sun slowly. Sss, un. You hear the sound, not the name.",
+        {"t": "The last sound is nnn.", "do": [{"op": "color", "id": "sb", "i": 0, "style": "none", "when": 0.05}, {"op": "color", "id": "sb", "i": 2, "style": "sun", "when": 0.3}]},
+        {"t": "The middle sound is uh.", "do": [{"op": "color", "id": "sb", "i": 2, "style": "none", "when": 0.05}, {"op": "color", "id": "sb", "i": 1, "style": "sun", "when": 0.3}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sb"}, {"op": "putaway", "id": "p"}, {"op": "put", "id": "sb2", "piece": "soundboxes", "at": "left", "n": 3, "letters": ["b", "u", "s"]}, {"op": "put", "id": "p2", "piece": "pictures", "at": "right", "groups": [{"n": 1, "icon": "bus"}], "count": false, "big": true}, {"op": "color", "id": "sb2", "i": 2, "style": "sun"}]},
+      {"say": "Your turn! Bus. What is the last sound?"},
+      {"turn": {"type": "choose", "ask": "Last sound in bus?", "must": true,
+        "options": [{"id": "name", "t": "ess", "hear": "ess"}, {"id": "sound", "t": "sss", "hear": "sss"}],
+        "right": "sound",
+        "hint": "Say bus slowly. Listen to the very end.",
+        "not_yet": "Not quite yet. Ess is the name. Bus ends with the snake sound.",
+        "after": "Sss! Bus ends with sss."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Every letter has a name and a sound. Words are made of the sounds!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sb2"}, {"op": "putaway", "id": "p2"}, {"op": "put", "id": "sb3", "piece": "soundboxes", "at": "left", "n": 3, "letters": ["s", "u", "n"]}, {"op": "put", "id": "p3", "piece": "pictures", "at": "right", "groups": [{"n": 1, "icon": "sun"}], "count": false, "big": true}, {"op": "color", "id": "sb3", "i": 0, "style": "sun"}]},
+      {"say": ["Now back to the problem.", "Sun. What is the first sound?"]},
+      {"turn": {"type": "choose", "ask": "First sound in sun?", "must": true,
+        "options": [{"id": "name", "t": "ess", "hear": "ess"}, {"id": "sound", "t": "sss", "hear": "sss, like a snake"}],
+        "right": "sound",
+        "hint": "The sound, not the name.",
+        "not_yet": "Not quite yet. Ess is the letter's name. What sound starts sun?",
+        "after": [{"t": "Sss! The snake sound starts sun.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Listen for sounds, and words open up."}
+    ]}
+  ]
+}

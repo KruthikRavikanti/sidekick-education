@@ -85,9 +85,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 84,RF.K.2-1,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Recognize and produce rhyming words,done,K/RF.K.2-1.json,pass,pass,2026-12-14 23:10,rhymes match at the end; wordfamily at; car star jar
 85,RF.K.2-2,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,"Count, say, blend, and segment syllables",done,K/RF.K.2-2.json,pass,pass,2026-12-14 23:10,clap every beat; syllables banana elephant
 86,RF.K.2-3,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Blend and segment onsets and rimes (c-at),done,K/RF.K.2-3.json,pass,pass,2026-12-14 23:11,blend onset and rime; take away first sound
-87,RF.K.2-4,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,"Isolate first, middle, and last sounds in CVC words",todo,K/RF.K.2-4.json,,,,
-88,RF.K.2-5,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Add or change sounds to make new words (cat to bat),todo,K/RF.K.2-5.json,,,,
-89,RF.K.3-1,K,Reading/ELA,Reading: Foundational Skills,Phonics and word recognition,Know the most common sound for each consonant,todo,K/RF.K.3-1.json,,,,
+87,RF.K.2-4,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,"Isolate first, middle, and last sounds in CVC words",done,K/RF.K.2-4.json,pass,pass,2026-12-14 23:12,"sound not name; first, middle, last in sun and bus"
+88,RF.K.2-5,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Add or change sounds to make new words (cat to bat),done,K/RF.K.2-5.json,pass,pass,2026-12-14 23:12,"change one sound; wordladder cat bat, pin pan"
+89,RF.K.3-1,K,Reading/ELA,Reading: Foundational Skills,Phonics and word recognition,Know the most common sound for each consonant,done,K/RF.K.3-1.json,pass,pass,2026-12-14 23:13,"clean consonant sounds, no uh; m s f"
 90,RF.K.3-2,K,Reading/ELA,Reading: Foundational Skills,Phonics and word recognition,Know long and short sounds for the five vowels,todo,K/RF.K.3-2.json,,,,
 91,RF.K.3-3,K,Reading/ELA,Reading: Foundational Skills,Phonics and word recognition,"Read common high-frequency words by sight (the, of, to, you)",todo,K/RF.K.3-3.json,,,,
 92,RF.K.3-4,K,Reading/ELA,Reading: Foundational Skills,Phonics and word recognition,Tell similar words apart by the letters that differ (cat vs cut),todo,K/RF.K.3-4.json,,,,

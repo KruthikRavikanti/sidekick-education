@@ -1,0 +1,80 @@
+{
+  "id": "rf-k-2-5",
+  "tag": "READING · CHANGE ONE SOUND",
+  "title": "Change just one sound",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RF.K.2-5", "name": "Add or change sounds to make new words (cat to bat)", "slip": "Changes the whole word instead of one sound"},
+  "source": {"label": "A problem like yours", "title": "New word", "problem": "Say cat. Change the c to b. What word?", "kid_answer": "", "answer": "bat", "open": true},
+  "facts": [],
+  "trick": "Swap one sound, keep the rest. A new word pops out.",
+  "end": "Bat! Only the first sound changed.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Say cat. Now change the c to b.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "wl", "piece": "wordladder", "at": "full", "words": ["cat"]}]},
+        "What word do you get? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Cat. Change c to b. What word do you think it makes?"},
+      {"turn": {"type": "choose", "ask": "Change c to b...",
+        "options": [{"id": "bat", "t": "bat", "hear": "bat"}, {"id": "ball", "t": "ball", "hear": "ball"}],
+        "right": "bat",
+        "hint": "Keep the at part. Just change the start.",
+        "reply": {
+          "ball": ["Ball starts with b, so lots of kids pick it.", "But ball changes the whole word. We change just one sound."],
+          "bat": "Yes. Let's watch it change."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "Cat. C, a, t.",
+        {"t": "Take away c. Put in b. Keep a and t.", "do": [{"op": "step", "id": "wl", "word": "bat", "when": 0.5}, {"op": "changed", "id": "wl", "show": true, "when": 0.7}]},
+        "B, a, t. Bat!",
+        "Only one sound changed. The rest stayed the same."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wl"}, {"op": "put", "id": "wl2", "piece": "wordladder", "at": "full", "words": ["pin"]}]},
+      {"say": "Your turn! Pin. Change the middle sound, ih, to a. What word?"},
+      {"turn": {"type": "choose", "ask": "Change i to a...", "must": true,
+        "options": [{"id": "pan", "t": "pan", "hear": "pan"}, {"id": "pen", "t": "pen", "hear": "pen"}, {"id": "cup", "t": "cup", "hear": "cup"}],
+        "right": "pan",
+        "hint": "Keep p and n. Put a in the middle.",
+        "not_yet": "Not quite yet. P, a, n. Keep the first and last sounds.",
+        "then": [{"op": "step", "id": "wl2", "word": "pan"}, {"op": "changed", "id": "wl2", "show": true}],
+        "after": "Pan! Only the middle changed."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Swap one sound, keep the rest. A new word pops out!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wl2"}, {"op": "put", "id": "wl3", "piece": "wordladder", "at": "full", "words": ["cat"]}]},
+      {"say": ["Now back to the problem.", "Cat. Change c to b. What word?"]},
+      {"turn": {"type": "choose", "ask": "Change c to b...", "must": true,
+        "options": [{"id": "bat", "t": "bat", "hear": "bat"}, {"id": "ball", "t": "ball", "hear": "ball"}, {"id": "cab", "t": "cab", "hear": "cab"}],
+        "right": "bat",
+        "hint": "Only the first sound changes.",
+        "not_yet": "Not quite yet. Keep at. Put b at the start.",
+        "then": [{"op": "step", "id": "wl3", "word": "bat"}, {"op": "changed", "id": "wl3", "show": true}],
+        "after": [{"t": "Bat! Only the first sound changed.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "One little change makes a whole new word."}
+    ]}
+  ]
+}

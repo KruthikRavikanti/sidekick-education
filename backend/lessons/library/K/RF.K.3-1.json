@@ -1,0 +1,87 @@
+{
+  "id": "rf-k-3-1",
+  "tag": "READING · LETTER SOUNDS",
+  "title": "Mmm, not muh",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RF.K.3-1", "name": "Know the most common sound for each consonant", "slip": "Adds an uh to the end of a letter sound"},
+  "source": {"label": "A problem like yours", "title": "Letter sound", "problem": "What sound does m make?", "kid_answer": "", "answer": "mmm", "open": true},
+  "facts": [],
+  "trick": "Say the sound short and clean. No uh on the end.",
+  "end": "Mmm! Lips together, no uh.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's the letter m, like in moon.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pr", "piece": "picturerow", "at": "full", "items": ["moon", "sun", "fish"], "names": true}, {"op": "letter", "id": "pr", "which": "first"}]},
+        "What sound does m make? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which is the sound of m? Muh, or mmm?"},
+      {"turn": {"type": "choose", "ask": "The sound of m",
+        "options": [{"id": "muh", "t": "muh", "hear": "muh"}, {"id": "mmm", "t": "mmm", "hear": "mmm"}],
+        "right": "mmm",
+        "hint": "Say moon slowly. Do you hear muh at the start?",
+        "reply": {
+          "muh": ["Lots of kids add an uh to letter sounds.", "But moon doesn't start with muh. Listen."],
+          "mmm": "Yes. Let's hear why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "Press your lips together and hum. Mmm.",
+        "Moon starts with mmm, not muh. If we said muh, moon would sound like muh oon.",
+        {"t": "Sun starts with sss. Not suh.", "do": [{"op": "color", "id": "pr", "name": "sun", "style": "sun", "when": 0.3}]},
+        {"t": "Fish starts with fff. Not fuh.", "do": [{"op": "color", "id": "pr", "name": "sun", "style": "none", "when": 0.05}, {"op": "color", "id": "pr", "name": "fish", "style": "sun", "when": 0.3}]},
+        "Short and clean. No uh on the end."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "color", "id": "pr", "name": "fish", "style": "none"}, {"op": "color", "id": "pr", "name": "sun", "style": "sun"}]},
+      {"say": "Your turn! Which is the sound of s, like in sun?"},
+      {"turn": {"type": "choose", "ask": "The sound of s", "must": true,
+        "options": [{"id": "suh", "t": "suh", "hear": "suh"}, {"id": "sss", "t": "sss", "hear": "sss"}],
+        "right": "sss",
+        "hint": "Sun starts like a snake.",
+        "not_yet": "Not quite yet. Leave the uh off. Just the hiss.",
+        "after": "Sss! Clean, like a snake."}},
+      {"do": [{"op": "color", "id": "pr", "name": "sun", "style": "none"}, {"op": "color", "id": "pr", "name": "fish", "style": "sun"}]},
+      {"say": "And f, like in fish?"},
+      {"turn": {"type": "choose", "ask": "The sound of f", "must": true,
+        "options": [{"id": "fff", "t": "fff", "hear": "fff"}, {"id": "fuh", "t": "fuh", "hear": "fuh"}],
+        "right": "fff",
+        "hint": "Top teeth on your bottom lip. Blow.",
+        "not_yet": "Not quite yet. No uh. Just blow air.",
+        "after": "Fff! Like air from a tire."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Say the sound short and clean. No uh on the end!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "color", "id": "pr", "name": "fish", "style": "none"}, {"op": "color", "id": "pr", "name": "moon", "style": "sun"}]},
+      {"say": ["Now back to the problem.", "What sound does m make?"]},
+      {"turn": {"type": "choose", "ask": "The sound of m", "must": true,
+        "options": [{"id": "muh", "t": "muh", "hear": "muh"}, {"id": "mmm", "t": "mmm", "hear": "mmm"}],
+        "right": "mmm",
+        "hint": "Lips together. Hum.",
+        "not_yet": "Not quite yet. Leave the uh off.",
+        "after": [{"t": "Mmm! Lips together, no uh.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Clean sounds blend into words much better."}
+    ]}
+  ]
+}
