@@ -674,3 +674,11 @@
 - The `voice` piece (first used here) labels doer, action and receiver and flips between active and passive; `drop` removes the doer, which is the clearest picture of why a writer might choose passive.
 - Speech can never contain a dash character, but the board can. For the dash lesson, say "a dash" and show the mark on the board.
 - Long quotes on a `write` board must be split into short lines.
+
+## Grade 8 informational reading (RI.8.1-1 to RI.8.9-1)
+
+- Passages stay at 60 to 75 words in three short paragraphs so `passage` with big print stays readable.
+- Shared texts: city trees (evidence, development, summary), the octopus article (reading on your own), the later school start (the other side), the skate park argument (irrelevant evidence), the two bridge texts (fact against interpretation).
+- `argument` with `counter` and `rebut` shows "admit it, then answer it" well after the passage has been read.
+- A `tchart` with written "+" and "−" cards works for weighing two media; keep each card to about 20 letters.
+- "easy" is banned even in "easy to picture"; say "helps you picture".

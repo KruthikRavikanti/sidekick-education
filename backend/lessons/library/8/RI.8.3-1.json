@@ -1,0 +1,344 @@
+{
+ "id": "ri-8-3-1",
+ "tag": "READING · CONNECTIONS",
+ "title": "Find what the comparison connects",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.8.3-1",
+  "name": "Analyze how a text makes connections and distinctions among individuals, ideas, or events (comparisons, analogies, categories)",
+  "slip": "Describes each idea alone"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The heart as a pump",
+  "problem": "How does the author use an analogy to connect two ideas? Is an analogy a kind of comparison?",
+  "kid_answer": "",
+  "answer": "The author compares the heart to a pump: both push liquid through tubes, which explains how blood moves; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An analogy connects something new to something you know. Ask what the two share, and what that helps you understand.",
+ "end": "Find what the comparison connects!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "text",
+         "at": "full",
+         "text": "Your heart works like a pump. Each squeeze pushes blood through tubes, just as a pump pushes water through pipes.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Here's part of an article about the heart."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the author think your heart is made of metal?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Metal heart?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Why compare it to a pump at all?",
+      "reply": {
+       "yes": [
+        "Lots of kids take it too literally.",
+        "The author borrows one thing a pump does to explain the heart."
+       ],
+       "no": "Right! It's a comparison."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The author connects two things: a heart and a pump.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "analogy",
+         "at": "full",
+         "a": "heart",
+         "b": "blood",
+         "c": "pump",
+         "d": "water",
+         "link": "pushes it through tubes"
+        }
+       ]
+      },
+      {
+       "t": "What do they share? Each pushes a liquid through tubes.",
+       "do": [
+        {
+         "op": "link",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "Most people know how a pump works. So the analogy helps you picture the heart.",
+      "That's the point of the connection: using something familiar to explain something new."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "analogy  =  comparison?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is an analogy a kind of comparison?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A comparison?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it show how two things are alike?",
+      "not_yet": "Not quite yet. An analogy shows how two things are alike, so it is a comparison, one that explains.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "it compares to explain"
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An analogy connects something new to something you know. Ask what the two share, and what that helps you understand!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "analogy",
+       "at": "full",
+       "a": "heart",
+       "b": "blood",
+       "c": "pump",
+       "d": "water",
+       "link": "pushes it through tubes"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the heart and pump analogy connect?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It connects",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "both push liquid",
+        "hear": "both push liquid"
+       },
+       {
+        "id": "no",
+        "t": "both are metal",
+        "hear": "both are metal"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does a pump do?",
+      "not_yet": "Not quite yet. The heart isn't metal. Both push liquid through tubes, and that's the connection.",
+      "then": [
+       {
+        "op": "link",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Find what the comparison connects!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Both push liquid through tubes."
+    }
+   ]
+  }
+ ]
+}

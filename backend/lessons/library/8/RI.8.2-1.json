@@ -1,0 +1,422 @@
+{
+ "id": "ri-8-2-1",
+ "tag": "READING · HOW AN IDEA GROWS",
+ "title": "Show how each part backs the big idea",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.8.2-1",
+  "name": "Determine a central idea and analyze its development, including relationships to supporting ideas",
+  "slip": "Lists ideas without showing how they connect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "City trees",
+  "problem": "Trace how the central idea develops and how the supporting ideas relate to it. Is a list of facts a development?",
+  "kid_answer": "",
+  "answer": "Paragraph 1 brings in the idea that trees are worth it; paragraphs 2 and 3 each give a reason, then the end ties them together; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find the central idea. Then ask what each paragraph does for it: brings it in, gives a reason, or ties it up.",
+ "end": "Show how each part backs the big idea!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Trees Pay Us Back",
+         "paragraphs": [
+          "Planting trees costs a city money, and some people ask if it's worth it. It is: city trees pay us back.",
+          "First, trees cool the streets. Their shade can make a block feel much cooler on a summer day.",
+          "Trees also clean the air. Their leaves catch dust, so people nearby breathe easier. Cooler, cleaner streets are healthier streets."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Here's an article about city trees."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is listing the facts in order the same as showing how the idea develops?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same thing?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Development is about how the parts connect.",
+      "reply": {
+       "yes": [
+        "Lots of kids just list facts.",
+        "Development means showing how each part supports the big idea."
+       ],
+       "no": "Right! Show the connections."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The central idea comes in first: city trees are worth the cost.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "It is: city trees",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Paragraph two gives the first reason: trees cool the streets.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "First, trees cool",
+         "style": "under",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Paragraph three adds a second reason, clean air, then ties it all together.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Cooler, cleaner streets",
+         "style": "under",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Here's the path of the idea.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "ideatrack",
+         "at": "full",
+         "idea": "City trees are worth it",
+         "stops": [
+          {
+           "where": "Paragraph 1",
+           "how": "brings it in"
+          },
+          {
+           "where": "Paragraph 2",
+           "how": "first reason"
+          },
+          {
+           "where": "Paragraph 3",
+           "how": "second reason"
+          },
+          {
+           "where": "Last line",
+           "how": "ties it up"
+          }
+         ]
+        },
+        {
+         "op": "all",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "passage",
+       "at": "full",
+       "title": "Trees Pay Us Back",
+       "paragraphs": [
+        "Planting trees costs a city money, and some people ask if it's worth it. It is: city trees pay us back.",
+        "First, trees cool the streets. Their shade can make a block feel much cooler on a summer day.",
+        "Trees also clean the air. Their leaves catch dust, so people nearby breathe easier. Cooler, cleaner streets are healthier streets."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How does the last sentence relate to the central idea?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Last sentence",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "ties it up",
+        "hear": "ties it up"
+       },
+       {
+        "id": "no",
+        "t": "starts a new topic",
+        "hear": "starts a new topic"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read it: cooler, cleaner streets are healthier.",
+      "not_yet": "Not quite yet. It joins both reasons, cooler and cleaner, to back the big idea. It ties it up.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "y",
+        "match": "Cooler, cleaner streets",
+        "style": "hl"
+       }
+      ],
+      "after": "It ties it up!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the central idea. Then ask what each paragraph does for it: brings it in, gives a reason, or ties it up!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "passage",
+       "at": "full",
+       "title": "Trees Pay Us Back",
+       "paragraphs": [
+        "Planting trees costs a city money, and some people ask if it's worth it. It is: city trees pay us back.",
+        "First, trees cool the streets. Their shade can make a block feel much cooler on a summer day.",
+        "Trees also clean the air. Their leaves catch dust, so people nearby breathe easier. Cooler, cleaner streets are healthier streets."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does paragraph 2 do for the central idea?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Paragraph 2",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "gives a reason",
+        "hear": "gives a reason"
+       },
+       {
+        "id": "no",
+        "t": "new topic",
+        "hear": "new topic"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does cooling help prove trees are worth it?",
+      "not_yet": "Not quite yet. Cooler streets are a reason trees are worth the cost. It backs the big idea.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "ideatrack",
+        "at": "full",
+        "idea": "City trees are worth it",
+        "stops": [
+         {
+          "where": "Paragraph 1",
+          "how": "brings it in"
+         },
+         {
+          "where": "Paragraph 2",
+          "how": "first reason"
+         },
+         {
+          "where": "Paragraph 3",
+          "how": "second reason"
+         }
+        ]
+       },
+       {
+        "op": "all",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Show how each part backs the big idea!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Show how each part backs the big idea."
+    }
+   ]
+  }
+ ]
+}

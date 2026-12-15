@@ -1,0 +1,388 @@
+{
+ "id": "ri-8-10-1",
+ "tag": "READING · GRADE 8 ARTICLES",
+ "title": "Sum up each part, then the whole",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.8.10-1",
+  "name": "Read literary nonfiction at the high end of grades 6-8 band independently",
+  "slip": "Gets lost in a harder article"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Smart octopuses",
+  "problem": "Read the article and state its central idea. Was the argument sound?",
+  "kid_answer": "",
+  "answer": "Octopuses are very smart, with a brain unlike ours that can teach us about intelligence; yes, it gives tests as evidence",
+  "open": true
+ },
+ "facts": [],
+ "trick": "In a harder article, stop after each paragraph and say its point in a few words. Then put the points together to find the central idea.",
+ "end": "Sum up each part, then the whole!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Clever Octopus",
+         "paragraphs": [
+          "An octopus has no bones, yet it is one of the smartest animals in the sea. In tests, octopuses have opened jars to reach food.",
+          "Much of an octopus's brainpower is spread through its eight arms. Each arm can touch and taste on its own.",
+          "Scientists are still learning how such a different brain works. Octopuses may help us understand what being smart really means."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Here's an article about octopuses."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you read a hard article straight through without stopping?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Never stop?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What helps you keep track?",
+      "reply": {
+       "yes": [
+        "Lots of kids push through and get lost.",
+        "Stop after each paragraph and say its point in a few words."
+       ],
+       "no": "Right! Stop and sum up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph one: octopuses are very smart. They open jars.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Paragraph two: their brainpower is spread through their arms.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Paragraph three: their different brain can teach us about being smart.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 2,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Put it together for the central idea.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Octopuses are smart in a way",
+          "unlike us, and can teach us",
+          "what being smart means."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "passage",
+       "at": "full",
+       "title": "The Clever Octopus",
+       "paragraphs": [
+        "An octopus has no bones, yet it is one of the smartest animals in the sea. In tests, octopuses have opened jars to reach food.",
+        "Much of an octopus's brainpower is spread through its eight arms. Each arm can touch and taste on its own.",
+        "Scientists are still learning how such a different brain works. Octopuses may help us understand what being smart really means."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does the author back up the claim that octopuses are smart?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Backed up?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, with tests",
+        "hear": "yes, with tests"
+       },
+       {
+        "id": "no",
+        "t": "no, just a feeling",
+        "hear": "no, just a feeling"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look for something you could check.",
+      "not_yet": "Not quite yet. The author points to tests where octopuses opened jars. That's evidence.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "y",
+        "match": "In tests",
+        "style": "hl"
+       }
+      ],
+      "after": "Yes! Tests back it up."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In a harder article, stop after each paragraph and say its point in a few words. Then put the points together to find the central idea!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "passage",
+       "at": "full",
+       "title": "The Clever Octopus",
+       "paragraphs": [
+        "An octopus has no bones, yet it is one of the smartest animals in the sea. In tests, octopuses have opened jars to reach food.",
+        "Much of an octopus's brainpower is spread through its eight arms. Each arm can touch and taste on its own.",
+        "Scientists are still learning how such a different brain works. Octopuses may help us understand what being smart really means."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the central idea?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Central idea",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "octopuses are smart",
+        "hear": "octopuses are smart"
+       },
+       {
+        "id": "no",
+        "t": "octopuses have arms",
+        "hear": "octopuses have arms"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does every paragraph point to?",
+      "not_yet": "Not quite yet. Arms are a detail. Every paragraph points to how smart octopuses are.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Octopuses are smart in a way",
+         "unlike us, and can teach us",
+         "what being smart means."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Sum up each part, then the whole!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Sum up each part, then the whole."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,384 @@
+{
+ "id": "ri-8-2-2",
+ "tag": "READING · OBJECTIVE SUMMARY",
+ "title": "Report it, don't judge it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.8.2-2",
+  "name": "Write an objective summary",
+  "slip": "Puts opinions in a summary"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sum it up",
+  "problem": "Write an objective summary of the article. Does a summary judge the text?",
+  "kid_answer": "",
+  "answer": "Cities should plant trees because they cool streets and clean the air, with no opinions added; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An objective summary tells the central idea and the main reasons in your own words. It doesn't say whether you agree.",
+ "end": "Report it, don't judge it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Trees Pay Us Back",
+         "paragraphs": [
+          "Planting trees costs a city money, and some people ask if it's worth it. It is: city trees pay us back.",
+          "First, trees cool the streets. Their shade can make a block feel much cooler on a summer day.",
+          "Trees also clean the air. Their leaves catch dust, so people nearby breathe easier. Cooler, cleaner streets are healthier streets."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Let's sum up the tree article."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a summary say whether the article is convincing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Judge it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Objective means no opinions.",
+      "reply": {
+       "yes": [
+        "Lots of kids add their verdict.",
+        "A summary reports what the text says. Judging it is a different job."
+       ],
+       "no": "Right! Just report it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's sort some sentences.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "summary",
+          "opinion"
+         ],
+         "cards": [
+          "Trees cool city streets.",
+          "This article is boring.",
+          "Leaves catch dust.",
+          "Every city must plant trees!"
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "Trees cool city streets: that's what the text says. Summary.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Trees cool city streets.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "This article is boring: that's a judgment. Opinion.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "This article is boring.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Leaves catch dust is from the text. Every city must plant trees is my opinion.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Leaves catch dust.",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Every city must plant trees!",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"The author makes a weak case.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does \"the author makes a weak case\" belong in an objective summary?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Belongs?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it judges",
+        "hear": "no, it judges"
+       },
+       {
+        "id": "no",
+        "t": "yes, it's short",
+        "hear": "yes, it's short"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is weak a fact from the text, or a judgment?",
+      "not_yet": "Not quite yet. Weak is your judgment of the text, so it doesn't belong in an objective summary.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "weak is a judgment"
+       }
+      ],
+      "after": "No! It judges."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An objective summary tells the central idea and the main reasons in your own words. It doesn't say whether you agree!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Trees cost money, but they pay cities back. They cool the streets and clean the air."
+       },
+       "right": {
+        "title": "B",
+        "text": "This amazing article proves every city should plant trees now."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which summary is objective, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Objective",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one has no judging words?",
+      "not_yet": "Not quite yet. B says amazing and should, which are opinions. A sticks to what the text says.",
+      "then": [],
+      "after": [
+       {
+        "t": "Report it, don't judge it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Report it, don't judge it."
+    }
+   ]
+  }
+ ]
+}

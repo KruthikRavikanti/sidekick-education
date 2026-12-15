@@ -1,0 +1,393 @@
+{
+ "id": "ri-8-5-1",
+ "tag": "READING · PARAGRAPH STRUCTURE",
+ "title": "Give each sentence a job",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.8.5-1",
+  "name": "Analyze the structure of a specific paragraph, including the role of sentences in developing a key concept",
+  "slip": "Summarizes instead of naming each sentence's role"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Libraries today",
+  "problem": "What role does each sentence play in developing the paragraph's key concept? Is a summary the same as naming roles?",
+  "kid_answer": "",
+  "answer": "The first makes the claim, the second gives examples, the third explains why they matter; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "In a strong paragraph, each sentence has a job. Look for the claim, the examples, and the explanation of why they matter.",
+ "end": "Give each sentence a job!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a paragraph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Key concept: libraries do more than lend books.",
+         "sentences": [
+          "Libraries are more than places to borrow books.",
+          "Many lend laptops and help people apply for jobs.",
+          "That matters because not every family has a computer at home."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Here's a paragraph about libraries."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is retelling the paragraph the same as naming each sentence's job?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A job is what the sentence does, like claim or example.",
+      "reply": {
+       "yes": [
+        "Lots of kids just retell it.",
+        "Naming roles means saying what each sentence does for the big idea."
+       ],
+       "no": "Right! Name the jobs."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's sort the three sentences by job.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "claim",
+          "example",
+          "explanation"
+         ],
+         "cards": [
+          "Libraries are more than places to borrow books.",
+          "Many lend laptops and help people apply for jobs.",
+          "That matters because not every family has a computer at home."
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "The first states the key idea. That's the claim.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Libraries are more than places to borrow books.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The second shows what libraries do: laptops and job help. Examples.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Many lend laptops and help people apply for jobs.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The third says why it matters. That's the explanation.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "That matters because not every family has a computer at home.",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"That matters because not every",
+        "family has a computer at home.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What job does this sentence do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Its job",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "explanation",
+        "hear": "explanation"
+       },
+       {
+        "id": "no",
+        "t": "claim",
+        "hear": "claim"
+       },
+       {
+        "id": "no2",
+        "t": "example",
+        "hear": "example"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look for the word because.",
+      "not_yet": "Not quite yet. Because tells why the examples matter. That's an explanation.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "it tells why"
+       }
+      ],
+      "after": "Explanation!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In a strong paragraph, each sentence has a job. Look for the claim, the examples, and the explanation of why they matter!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Key concept: libraries do more than lend books.",
+       "sentences": [
+        "Libraries are more than places to borrow books.",
+        "Many lend laptops and help people apply for jobs.",
+        "That matters because not every family has a computer at home."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What job does the first sentence do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First sentence",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "claim",
+        "hear": "claim"
+       },
+       {
+        "id": "no",
+        "t": "example",
+        "hear": "example"
+       },
+       {
+        "id": "no2",
+        "t": "explanation",
+        "hear": "explanation"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which sentence states the key idea?",
+      "not_yet": "Not quite yet. The first sentence states the key idea that the others support. That's the claim.",
+      "then": [
+       {
+        "op": "light",
+        "id": "f",
+        "i": 0,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Give each sentence a job!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The claim. Give each sentence a job."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "id": "ri-8-4-1",
+ "tag": "READING · WORD CHOICE",
+ "title": "Say what the word does",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.8.4-1",
+  "name": "Analyze the impact of word choices, including analogies or allusions, on meaning and tone",
+  "slip": "Names a word without explaining its effect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A choked river",
+  "problem": "How does the author's word choice shape the tone toward the river? Is naming a word analysis?",
+  "kid_answer": "",
+  "answer": "Words like choked make the river sound like it is suffering, so the tone is sad and angry; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't just name a word. Say what feeling it gives and how it shapes the tone. Try swapping it to hear the difference.",
+ "end": "Say what the word does!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "swapword",
+         "at": "full",
+         "text": "The river is choked with trash.",
+         "spot": 3,
+         "options": [
+          "filled",
+          "dotted"
+         ],
+         "big": true,
+         "notes": [
+          "struggling to breathe",
+          "plain, just full",
+          "only a little"
+         ]
+        }
+       ]
+      },
+      "The river is choked with trash."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is saying \"the author uses the word choked\" an analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Analysis?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does choked make you feel?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at naming the word.",
+        "An analysis says what the word does: choked makes the river sound like it can't breathe."
+       ],
+       "no": "Right! Say what it does."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Choked makes the river sound like a living thing that can't breathe.",
+       "do": [
+        {
+         "op": "note",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Swap in filled. Now it's just a fact, with no feeling.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "p",
+         "i": 1,
+         "when": 0.3
+        },
+        {
+         "op": "note",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "So choked sets a sad, angry tone. The author wants us to care.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "p",
+         "i": 0,
+         "when": 0.4
+        },
+        {
+         "op": "note",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "The author uses the word choked."
+       },
+       "right": {
+        "title": "B",
+        "text": "Choked makes the river seem to suffer, so we feel upset."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is an analysis, A or B?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Analysis",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says what the word does?",
+      "not_yet": "Not quite yet. A only names the word. B says what it does to the tone.",
+      "then": [],
+      "after": "B! It explains the effect."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't just name a word. Say what feeling it gives and how it shapes the tone. Try swapping it to hear the difference!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "swapword",
+       "at": "full",
+       "text": "The river is choked with trash.",
+       "spot": 3,
+       "options": [
+        "filled",
+        "dotted"
+       ],
+       "big": true,
+       "notes": [
+        "struggling to breathe",
+        "plain, just full",
+        "only a little"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What tone does the word choked create?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Choked makes it",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "sad and angry",
+        "hear": "sad and angry"
+       },
+       {
+        "id": "no",
+        "t": "calm and cheerful",
+        "hear": "calm and cheerful"
+       }
+      ],
+      "right": "ok",
+      "hint": "How would a choked river feel?",
+      "not_yet": "Not quite yet. Choked makes the river sound like it's suffering, so the tone is sad and angry.",
+      "then": [
+       {
+        "op": "note",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Say what the word does!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Sad and angry. Say what the word does."
+    }
+   ]
+  }
+ ]
+}

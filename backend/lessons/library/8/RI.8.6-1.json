@@ -1,0 +1,398 @@
+{
+ "id": "ri-8-6-1",
+ "tag": "READING · THE OTHER SIDE",
+ "title": "Admit it, then answer it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.8.6-1",
+  "name": "Determine the author's point of view and how they acknowledge and respond to conflicting evidence",
+  "slip": "Misses the counterargument"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Later school start",
+  "problem": "How does the author acknowledge and respond to conflicting evidence? Did the author mention the other side?",
+  "kid_answer": "",
+  "answer": "The author admits that worries about buses and sports are fair, then answers that schools that switched found fixes; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Strong authors admit what the other side says, then answer it. Look for words like some people worry, but, and however.",
+ "end": "Admit it, then answer it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an argument.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Let Us Sleep",
+         "paragraphs": [
+          "Our school should start an hour later. Teens' bodies are set to fall asleep late, so early classes cut their sleep short.",
+          "Some people worry that a later start would mess up buses and sports. Those worries are fair. But schools that switched found fixes, like sharing buses.",
+          "A small change is worth it if students are awake enough to learn."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Here's an argument about school start times."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this author mention what the other side thinks?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Other side?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look for \"some people.\"",
+      "reply": {
+       "no": [
+        "Look again.",
+        "Paragraph two starts with what some people worry about."
+       ],
+       "yes": "Right! Let's see how they answer it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The author's point of view: school should start later.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Our school should start",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then the other side: some people worry about buses and sports.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Some people worry",
+         "style": "under",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The author admits it: those worries are fair.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Those worries are fair",
+         "style": "under",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then answers it: schools that switched found fixes.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "argument",
+         "at": "full",
+         "claim": "School should start later",
+         "reasons": [
+          {
+           "t": "Teens fall asleep late",
+           "ev": []
+          }
+         ]
+        },
+        {
+         "op": "counter",
+         "id": "w",
+         "t": "Buses and sports get harder",
+         "when": 0.2
+        },
+        {
+         "op": "rebut",
+         "id": "w",
+         "t": "Schools that switched found fixes",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "passage",
+       "at": "full",
+       "title": "Let Us Sleep",
+       "paragraphs": [
+        "Our school should start an hour later. Teens' bodies are set to fall asleep late, so early classes cut their sleep short.",
+        "Some people worry that a later start would mess up buses and sports. Those worries are fair. But schools that switched found fixes, like sharing buses.",
+        "A small change is worth it if students are awake enough to learn."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which words show the author admits the other side has a point?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Admits it",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "worries are fair",
+        "hear": "worries are fair"
+       },
+       {
+        "id": "no",
+        "t": "worth it",
+        "hear": "worth it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look in paragraph two.",
+      "not_yet": "Not quite yet. A small change is worth it is the author's own view. Those worries are fair admits the other side.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "y",
+        "match": "Those worries are fair",
+        "style": "hl"
+       }
+      ],
+      "after": "Those worries are fair!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Strong authors admit what the other side says, then answer it. Look for words like some people worry, but, and however!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "argument",
+       "at": "full",
+       "claim": "School should start later",
+       "reasons": [
+        {
+         "t": "Teens fall asleep late",
+         "ev": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the author handle the other side?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The author",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "admits, then answers",
+        "hear": "admits, then answers"
+       },
+       {
+        "id": "no",
+        "t": "ignores it",
+        "hear": "ignores it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the author say anything after admitting the worries?",
+      "not_yet": "Not quite yet. The author admits the worries are fair, then answers: schools found fixes.",
+      "then": [
+       {
+        "op": "counter",
+        "id": "f",
+        "t": "Buses and sports get harder"
+       },
+       {
+        "op": "rebut",
+        "id": "f",
+        "t": "Schools that switched found fixes"
+       }
+      ],
+      "after": [
+       {
+        "t": "Admit it, then answer it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Admits it, then answers it."
+    }
+   ]
+  }
+ ]
+}

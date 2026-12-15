@@ -1,0 +1,322 @@
+{
+ "id": "ri-8-9-1",
+ "tag": "READING · TEXTS THAT DISAGREE",
+ "title": "Fact or interpretation?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.8.9-1",
+  "name": "Analyze two texts with conflicting information on the same topic and identify where they disagree",
+  "slip": "Picks a side without looking at how they disagree"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The old bridge",
+  "problem": "Where do the two texts disagree: on facts or on interpretation? Can both be right if they disagree on a fact?",
+  "kid_answer": "",
+  "answer": "They disagree on a fact (the year it opened) and on interpretation (waste or worth it); no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When two texts disagree, ask what kind of disagreement it is. Facts can be checked, so only one can be right. Interpretations are judgments, so each needs its reasons weighed.",
+ "end": "Fact or interpretation?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two texts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Text A",
+          "text": "The Elm Street bridge opened in 1925. It was too narrow from the start, a waste of the town's money."
+         },
+         "right": {
+          "title": "Text B",
+          "text": "The Elm Street bridge opened in 1931. It gave farmers a fast road to market and was worth every penny."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two texts about the same bridge."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do these two texts agree about everything?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Agree?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Compare the years and the opinions.",
+      "reply": {
+       "yes": [
+        "Look again.",
+        "They disagree on the year it opened, and on whether it was worth it."
+       ],
+       "no": "Right! Let's sort the disagreements."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Text A says the bridge opened in 1925. Text B says 1931.",
+      "That's a fact. It can be checked, so both can't be right.",
+      "Text A calls it a waste. Text B says it was worth every penny.",
+      "That's interpretation: a judgment. We weigh each side's reasons."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Text A: opened in 1925",
+        "Text B: opened in 1931"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Can both texts be right about the year?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Both right?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, check a source",
+        "hear": "no, check a source"
+       },
+       {
+        "id": "no",
+        "t": "yes, both",
+        "hear": "yes, both"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can a bridge open in two different years?",
+      "not_yet": "Not quite yet. A fact has one answer. Check a trusted source, like town records.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "check town records"
+       }
+      ],
+      "after": "No! Check a source."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When two texts disagree, ask what kind of disagreement it is. Facts can be checked, so only one can be right. Interpretations are judgments, so each needs its reasons weighed!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Text A",
+        "text": "The Elm Street bridge opened in 1925. It was too narrow from the start, a waste of the town's money."
+       },
+       "right": {
+        "title": "Text B",
+        "text": "The Elm Street bridge opened in 1931. It gave farmers a fast road to market and was worth every penny."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is \"waste or worth it\" a fact or an interpretation?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Waste or worth it",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "interpretation",
+        "hear": "interpretation"
+       },
+       {
+        "id": "no",
+        "t": "fact",
+        "hear": "fact"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can you look up whether it was worth it?",
+      "not_yet": "Not quite yet. Worth it or a waste is a judgment, so it's an interpretation.",
+      "then": [],
+      "after": [
+       {
+        "t": "Fact or interpretation?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "An interpretation."
+    }
+   ]
+  }
+ ]
+}

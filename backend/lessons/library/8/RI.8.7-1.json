@@ -1,0 +1,378 @@
+{
+ "id": "ri-8-7-1",
+ "tag": "READING · DIFFERENT MEDIA",
+ "title": "Weigh both sides of each",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.8.7-1",
+  "name": "Evaluate the advantages and disadvantages of different mediums for presenting a topic",
+  "slip": "States a favorite instead of weighing both"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Video or article",
+  "problem": "What are the advantages and disadvantages of a video and an article for learning to tie a knot? Is \"I like videos\" an evaluation?",
+  "kid_answer": "",
+  "answer": "A video shows each move but is hard to skim; an article lets you reread at your own pace but can't show motion; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Every medium has strengths and weaknesses. Name what each does well and what it does poorly for this topic.",
+ "end": "Weigh both sides of each!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the question.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "Video",
+          "Article"
+         ],
+         "cards": []
+        }
+       ]
+      },
+      "Learning to tie a knot: a video or an article?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is \"I like videos better\" an evaluation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An evaluation?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it give reasons for the topic?",
+      "reply": {
+       "yes": [
+        "Lots of kids just name a favorite.",
+        "An evaluation weighs what each medium does well and poorly."
+       ],
+       "no": "Right! Weigh both sides."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A video can show each move of your hands. That's an advantage for a knot.",
+       "do": [
+        {
+         "op": "write",
+         "id": "p",
+         "bin": 0,
+         "text": "+ shows each move",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "But it's hard to skim or find one step again.",
+       "do": [
+        {
+         "op": "write",
+         "id": "p",
+         "bin": 0,
+         "text": "− hard to skim",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "An article lets you reread and go at your own pace.",
+       "do": [
+        {
+         "op": "write",
+         "id": "p",
+         "bin": 1,
+         "text": "+ reread at your pace",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "But words can't show motion well.",
+       "do": [
+        {
+         "op": "write",
+         "id": "p",
+         "bin": 1,
+         "text": "− can't show motion",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "Video",
+        "Article"
+       ],
+       "cards": []
+      },
+      {
+       "op": "write",
+       "id": "y",
+       "bin": 0,
+       "text": "+ shows each move"
+      },
+      {
+       "op": "write",
+       "id": "y",
+       "bin": 1,
+       "text": "+ reread at your pace"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What's a disadvantage of the article for learning a knot?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Article minus",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "can't show motion",
+        "hear": "can't show motion"
+       },
+       {
+        "id": "no",
+        "t": "you can reread it",
+        "hear": "you can reread it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is rereading good or bad?",
+      "not_yet": "Not quite yet. Rereading is an advantage. The trouble is that words can't show the motion.",
+      "then": [
+       {
+        "op": "write",
+        "id": "y",
+        "bin": 1,
+        "text": "− can't show motion"
+       }
+      ],
+      "after": "It can't show motion!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every medium has strengths and weaknesses. Name what each does well and what it does poorly for this topic!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "Video",
+        "Article"
+       ],
+       "cards": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is an advantage of a video for this topic?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Video plus",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "shows each move",
+        "hear": "shows each move"
+       },
+       {
+        "id": "no",
+        "t": "it's more fun",
+        "hear": "it's more fun"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which reason fits learning a knot?",
+      "not_yet": "Not quite yet. More fun is a preference. Showing each move is what helps you learn a knot.",
+      "then": [
+       {
+        "op": "write",
+        "id": "f",
+        "bin": 0,
+        "text": "+ shows each move"
+       }
+      ],
+      "after": [
+       {
+        "t": "Weigh both sides of each!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It shows each move."
+    }
+   ]
+  }
+ ]
+}

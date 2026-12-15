@@ -1,0 +1,372 @@
+{
+ "id": "ri-8-8-1",
+ "tag": "READING · JUDGE THE ARGUMENT",
+ "title": "Does it really support the reason?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.8.8-1",
+  "name": "Evaluate whether reasoning is sound and evidence relevant and sufficient; recognize irrelevant evidence",
+  "slip": "Accepts every piece of evidence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A skate park",
+  "problem": "Which evidence in this argument is irrelevant? Is the reasoning sound? Is a celebrity's opinion relevant to a science claim?",
+  "kid_answer": "",
+  "answer": "A famous singer loving skating is irrelevant; the rest of the reasoning is sound; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Test each piece of evidence: does it support the reason it sits under? If not, it's irrelevant, even if it's true.",
+ "end": "Does it really support the reason?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an argument.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Our town should build a skate park",
+         "reasons": [
+          {
+           "t": "Kids need a safe place to skate",
+           "ev": [
+            "Now they skate in busy parking lots",
+            "A famous singer loves skating"
+           ]
+          },
+          {
+           "t": "It would bring people together",
+           "ev": [
+            "Parks with skate areas draw families"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "An argument for a skate park."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If a piece of evidence is true, is it always relevant?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it have to connect to the reason?",
+      "reply": {
+       "yes": [
+        "Lots of kids accept any true fact.",
+        "A fact can be true and still not support the reason."
+       ],
+       "no": "Right! Let's test each one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Reason one: kids need a safe place to skate.",
+       "do": [
+        {
+         "op": "color",
+         "id": "t",
+         "slot": "r0",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now they skate in busy parking lots. That shows the danger. Relevant.",
+       "do": [
+        {
+         "op": "color",
+         "id": "t",
+         "slot": "e0_0",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A famous singer loves skating. Does that show kids need a safe place? No.",
+       "do": [
+        {
+         "op": "color",
+         "id": "t",
+         "slot": "e0_1",
+         "when": 0.5
+        }
+       ]
+      },
+      "So that one is irrelevant. The rest connects, so the reasoning is mostly sound."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Claim: This vitamin cures colds.",
+        "Evidence: A movie star says so."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is a movie star's opinion relevant evidence for a health claim?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Relevant?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is a movie star an expert on colds?",
+      "not_yet": "Not quite yet. Being famous doesn't make someone an expert. A health claim needs tests and data.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "Ask: what do the tests show?"
+       }
+      ],
+      "after": "No! Fame isn't evidence."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Test each piece of evidence: does it support the reason it sits under? If not, it's irrelevant, even if it's true!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "argument",
+       "at": "full",
+       "claim": "Our town should build a skate park",
+       "reasons": [
+        {
+         "t": "Kids need a safe place to skate",
+         "ev": [
+          "Now they skate in busy parking lots",
+          "A famous singer loves skating"
+         ]
+        },
+        {
+         "t": "It would bring people together",
+         "ev": [
+          "Parks with skate areas draw families"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which evidence is irrelevant?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Irrelevant",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a singer loves skating",
+        "hear": "a singer loves skating"
+       },
+       {
+        "id": "no",
+        "t": "kids skate in lots",
+        "hear": "kids skate in lots"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one doesn't show kids need a safe place?",
+      "not_yet": "Not quite yet. Kids skating in busy lots shows the danger. A singer loving skating doesn't support the reason.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "slot": "e0_1"
+       }
+      ],
+      "after": [
+       {
+        "t": "Does it really support the reason?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The singer. Test each piece."
+    }
+   ]
+  }
+ ]
+}

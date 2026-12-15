@@ -1,0 +1,391 @@
+{
+ "id": "ri-8-1-1",
+ "tag": "READING · STRONGEST EVIDENCE",
+ "title": "Pick the proof that hits hardest",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.8.1-1",
+  "name": "Cite the evidence that most strongly supports analysis",
+  "slip": "Picks weak or vague evidence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "City trees",
+  "problem": "The author claims city trees make neighborhoods healthier. Which piece of evidence most strongly supports the claim? Why? Is a vague statement strong evidence?",
+  "kid_answer": "",
+  "answer": "Streets with shade trees stay much cooler on hot days, because it is specific and ties straight to health; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Strong evidence is specific, and it connects straight to the claim. Vague or off-topic sentences don't prove much.",
+ "end": "Pick the proof that hits hardest!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a claim.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Claim: City trees make neighborhoods healthier.",
+         "sentences": [
+          "Many people enjoy looking at trees.",
+          "Streets with shade trees stay much cooler on hot days.",
+          "Trees are tall and green.",
+          "Leaves catch dust, so people breathe cleaner air."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Here's a claim and four sentences."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does every true sentence about trees support this claim equally well?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "All equal?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does \"trees are tall\" show anything about health?",
+      "reply": {
+       "yes": [
+        "Lots of kids grab any true sentence.",
+        "Some sentences are true but don't prove the claim. Look for specific, connected ones."
+       ],
+       "no": "Right! Some hit harder."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Trees are tall and green is true, but it says nothing about health.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 2,
+         "style": "none",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Many people enjoy trees is vague. It's about liking trees, not health.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 0,
+         "style": "none",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Cleaner air helps people breathe. That's connected to health.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 3,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Cooler streets on hot days is specific too. Heat can make people sick.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 1,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Claim: City trees make neighborhoods healthier.",
+       "sentences": [
+        "Many people enjoy looking at trees.",
+        "Streets with shade trees stay much cooler on hot days.",
+        "Trees are tall and green.",
+        "Leaves catch dust, so people breathe cleaner air."
+       ],
+       "big": false
+      },
+      {
+       "op": "light",
+       "id": "y",
+       "i": 0,
+       "style": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is \"Many people enjoy looking at trees\" strong evidence for this claim?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strong?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it's vague",
+        "hear": "no, it's vague"
+       },
+       {
+        "id": "no",
+        "t": "yes, it's true",
+        "hear": "yes, it's true"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it say anything about health?",
+      "not_yet": "Not quite yet. It's true, but vague, and it's about enjoying trees, not health.",
+      "then": [
+       {
+        "op": "light",
+        "id": "y",
+        "i": 0,
+        "style": "none"
+       },
+       {
+        "op": "light",
+        "id": "y",
+        "i": 3,
+        "style": "sun"
+       }
+      ],
+      "after": "No! It's vague."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Strong evidence is specific, and it connects straight to the claim. Vague or off-topic sentences don't prove much!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Claim: City trees make neighborhoods healthier.",
+       "sentences": [
+        "Trees are tall and green.",
+        "Leaves catch dust, so people breathe cleaner air."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which evidence most strongly supports the claim?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strongest",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "cleaner air to breathe",
+        "hear": "cleaner air to breathe"
+       },
+       {
+        "id": "no",
+        "t": "trees are tall and green",
+        "hear": "trees are tall and green"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one connects to health?",
+      "not_yet": "Not quite yet. Tall and green is true, but it doesn't touch health. Cleaner air does.",
+      "then": [
+       {
+        "op": "light",
+        "id": "f",
+        "i": 1,
+        "style": "sun"
+       },
+       {
+        "op": "quote",
+        "id": "f",
+        "i": 1,
+        "who": "The author"
+       }
+      ],
+      "after": [
+       {
+        "t": "Pick the proof that hits hardest!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pick the proof that hits hardest."
+    }
+   ]
+  }
+ ]
+}
