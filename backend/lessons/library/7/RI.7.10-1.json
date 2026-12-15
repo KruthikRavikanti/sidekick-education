@@ -1,0 +1,372 @@
+{
+ "id": "ri-7-10-1",
+ "tag": "READING · GRADE 7 ARTICLES",
+ "title": "Chunk it, then name the ideas",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.7.10-1",
+  "name": "Read literary nonfiction in the grades 6-8 band proficiently",
+  "slip": "Gets lost in a longer article"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bees in trouble",
+  "problem": "Read the article and state two central ideas. Was the evidence convincing?",
+  "kid_answer": "",
+  "answer": "Bees help grow much of our food, and bees face real dangers; a judgment with reasons",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A grade 7 article can carry two big ideas. Read it in chunks, and after each chunk, say its point in a few words.",
+ "end": "Chunk it, then name the ideas!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Why Bees Matter",
+         "paragraphs": [
+          "Many of the fruits and vegetables we eat need bees. Bees carry pollen from flower to flower, and that is how plants make fruit and seeds.",
+          "But bees are in trouble. They are losing the wildflowers they feed on, and pesticides and diseases are killing many of them. Scientists say we can help by planting flowers and using fewer sprays."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Here's an article about bees."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If a paragraph is hard, should you just keep going and hope?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Keep going?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What could you do instead?",
+      "reply": {
+       "yes": [
+        "Lots of kids push on and get lost.",
+        "Stop after each chunk and say its point in a few words."
+       ],
+       "no": "Right! Chunk it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph one, in a few words: we need bees to grow food.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Paragraph two: bees are in danger, and we can help.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "So the article has two central ideas.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "1. Bees help grow our food.",
+          "2. Bees face real dangers."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "passage",
+       "at": "full",
+       "title": "Why Bees Matter",
+       "paragraphs": [
+        "Many of the fruits and vegetables we eat need bees. Bees carry pollen from flower to flower, and that is how plants make fruit and seeds.",
+        "But bees are in trouble. They are losing the wildflowers they feed on, and pesticides and diseases are killing many of them. Scientists say we can help by planting flowers and using fewer sprays."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What makes evidence more convincing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Convincing",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "specific facts from experts",
+        "hear": "specific facts from experts"
+       },
+       {
+        "id": "no",
+        "t": "the author's feelings",
+        "hear": "the author's feelings"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which kind could you check?",
+      "not_yet": "Not quite yet. Feelings can't be checked. Specific facts, like what scientists say, convince readers.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "y",
+        "match": "Scientists say",
+        "style": "hl"
+       }
+      ],
+      "after": "Facts you can check!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A grade 7 article can carry two big ideas. Read it in chunks, and after each chunk, say its point in a few words!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "passage",
+       "at": "full",
+       "title": "Why Bees Matter",
+       "paragraphs": [
+        "Many of the fruits and vegetables we eat need bees. Bees carry pollen from flower to flower, and that is how plants make fruit and seeds.",
+        "But bees are in trouble. They are losing the wildflowers they feed on, and pesticides and diseases are killing many of them. Scientists say we can help by planting flowers and using fewer sprays."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the two central ideas?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Two ideas",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "bees help us; bees need help",
+        "hear": "bees help us; bees need help"
+       },
+       {
+        "id": "no",
+        "t": "bees have wings",
+        "hear": "bees have wings"
+       }
+      ],
+      "right": "ok",
+      "hint": "Say each paragraph's point in a few words.",
+      "not_yet": "Not quite yet. Wings are a detail. Paragraph one says we need bees, and paragraph two says they're in danger.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "1. Bees help grow our food.",
+         "2. Bees face real dangers."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Chunk it, then name the ideas!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Chunk it, then name the ideas."
+    }
+   ]
+  }
+ ]
+}

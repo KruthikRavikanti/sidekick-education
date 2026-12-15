@@ -1,0 +1,392 @@
+{
+ "id": "ri-7-2-2",
+ "tag": "READING · OBJECTIVE SUMMARY",
+ "title": "Just the facts, in your own words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.7.2-2",
+  "name": "Write an objective summary",
+  "slip": "Puts opinions in a summary"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sum it up",
+  "problem": "Write an objective summary. Is \"this idea is silly\" objective?",
+  "kid_answer": "",
+  "answer": "A summary with no opinions; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An objective summary tells the main ideas in your own words, with no opinions. Leave out words like silly, great or scary.",
+ "end": "Just the facts!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Living With Volcanoes",
+         "paragraphs": [
+          "Volcanoes can be deadly. Hot ash can bury whole towns, and lava destroys everything in its path.",
+          "Yet people have farmed near volcanoes for thousands of years. Old ash breaks down into rich soil, and crops grow well in it.",
+          "Today scientists watch volcanoes closely, so farmers can use the soil and still escape in time."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Let's sum up the volcano article."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a summary say what you think of the article?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Your opinion?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Objective means no opinions.",
+      "reply": {
+       "yes": [
+        "Lots of kids add what they think.",
+        "An objective summary keeps your opinions out."
+       ],
+       "no": "Right! Just the facts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's sort some sentences: facts, or opinions?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "objective",
+          "opinion"
+         ],
+         "cards": [
+          "Volcanic ash makes rich soil.",
+          "Volcanoes are awesome!",
+          "Scientists watch volcanoes.",
+          "Nobody should live there."
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "Volcanic ash makes rich soil: that's from the article. Objective.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Volcanic ash makes rich soil.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Volcanoes are awesome: that's a feeling. Opinion.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Volcanoes are awesome!",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Scientists watch volcanoes is a fact. Nobody should live there is an opinion.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Scientists watch volcanoes.",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Nobody should live there.",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"This idea is silly.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is \"this idea is silly\" objective?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Objective?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is silly a fact, or a feeling?",
+      "not_yet": "Not quite yet. Silly is the writer's opinion, so it isn't objective.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "silly is an opinion"
+       }
+      ],
+      "after": "Not objective!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An objective summary tells the main ideas in your own words, with no opinions. Leave out words like silly, great or scary!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Volcanoes can destroy towns, but their ash makes rich soil. Scientists watch them so farmers stay safe."
+       },
+       "right": {
+        "title": "B",
+        "text": "Volcanoes are scary. Nobody should ever live near one."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which summary is objective, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Objective",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one has no feeling words?",
+      "not_yet": "Not quite yet. B says scary and nobody should, which are opinions. A sticks to the facts.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "side": 0,
+        "match": "Volcanoes can destroy",
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Just the facts!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Just the facts, in your own words."
+    }
+   ]
+  }
+ ]
+}

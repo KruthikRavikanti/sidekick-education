@@ -1,0 +1,406 @@
+{
+ "id": "ri-7-3-1",
+ "tag": "READING · HOW THINGS CONNECT",
+ "title": "Show what led to what",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.7.3-1",
+  "name": "Analyze interactions between individuals, events, and ideas",
+  "slip": "Describes each person and event on its own"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The bicycle",
+  "problem": "How did the bicycle influence the people and events in the article? Finish: Because of ___, ___ changed.",
+  "kid_answer": "",
+  "answer": "Cheap bicycles let people, especially women, travel on their own, which even changed fashion; because of bicycles, women's clothes changed",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't just list the people and events. Show how one led to another, using words like because, so and led to.",
+ "end": "Show what led to what!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "A Ride to Freedom",
+         "paragraphs": [
+          "In the 1890s, bicycles became cheap enough for many families. Suddenly, people could travel miles without a horse.",
+          "Women gained the most. They could ride to work or visit friends on their own. Riding even changed fashion: many women chose shorter skirts and looser clothes so they could pedal freely."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Here's an article about the bicycle."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is it enough to say what bicycles were, and what women wore?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How are those two things connected?",
+      "reply": {
+       "yes": [
+        "Lots of kids describe each part on its own.",
+        "The key is how one led to the other."
+       ],
+       "no": "Right! Let's connect them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Start with the event: bicycles got cheap.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "flow",
+         "at": "full",
+         "steps": [
+          "cheap bicycles",
+          "?",
+          "?",
+          "?"
+         ],
+         "labels": [
+          "led to",
+          "so",
+          "so"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "That led to people traveling without a horse.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "f1",
+         "value": "travel without a horse",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So women could ride to work and see friends on their own.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "f2",
+         "value": "women go on their own",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So fashion changed, to clothes they could pedal in.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "f3",
+         "value": "new clothes for riding",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Because of ___,",
+        "___ changed."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Finish it: because of something, something changed."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Finish it",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "bicycles; women's clothes",
+        "hear": "bicycles; women's clothes"
+       },
+       {
+        "id": "no",
+        "t": "clothes; bicycles",
+        "hear": "clothes; bicycles"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which came first?",
+      "not_yet": "Not quite yet. Bicycles came first, and they led to the new clothes.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Because of bicycles,",
+         "women's clothes changed."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "Yes, that's the link!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't just list the people and events. Show how one led to another, using words like because, so and led to!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "passage",
+       "at": "full",
+       "title": "A Ride to Freedom",
+       "paragraphs": [
+        "In the 1890s, bicycles became cheap enough for many families. Suddenly, people could travel miles without a horse.",
+        "Women gained the most. They could ride to work or visit friends on their own. Riding even changed fashion: many women chose shorter skirts and looser clothes so they could pedal freely."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How did the bicycle influence the people in the article?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Influence",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "bikes gave women freedom",
+        "hear": "bikes gave women freedom"
+       },
+       {
+        "id": "no",
+        "t": "bikes were cheap",
+        "hear": "bikes were cheap"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which answer shows an effect on people?",
+      "not_yet": "Not quite yet. Cheap is just a fact about bikes. The influence is what bikes did for people: they gave women freedom.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "flow",
+        "at": "full",
+        "steps": [
+         "cheap bicycles",
+         "travel without a horse",
+         "women go on their own",
+         "new clothes for riding"
+        ],
+        "labels": [
+         "led to",
+         "so",
+         "so"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Show what led to what!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Show what led to what."
+    }
+   ]
+  }
+ ]
+}

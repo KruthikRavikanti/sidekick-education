@@ -1,0 +1,421 @@
+{
+ "id": "ri-7-1-1",
+ "tag": "READING · SEVERAL PIECES OF EVIDENCE",
+ "title": "Cite more than one",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.7.1-1",
+  "name": "Cite several pieces of evidence for explicit statements and inferences",
+  "slip": "Cites only one piece of evidence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Plastic straws",
+  "problem": "What does the author conclude about plastic straws? Cite several pieces of evidence. Is one fact enough?",
+  "kid_answer": "",
+  "answer": "Small straws cause big harm: they are used once, hard to recycle, and found inside sea animals; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "One quote is a start, but a strong answer cites several pieces of evidence. Pick ones that each show a different part of the idea.",
+ "end": "Cite more than one!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "What does the author conclude about plastic straws?",
+         "sentences": [
+          "Plastic straws seem too small to matter, but they add up.",
+          "Most straws are used for a few minutes, then thrown away.",
+          "They are too light for many recycling machines to sort.",
+          "So many end up in landfills, rivers and the ocean.",
+          "Sea turtles and seabirds have been found with plastic inside them."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Here's part of an article about straws."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is one piece of evidence enough to back up an answer?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One is enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would a reader be convinced by just one?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop after one quote.",
+        "Several pieces make the case much stronger."
+       ],
+       "no": "Right! Let's find several."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's another article. The author's point: gardens do more than grow vegetables.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "evidence",
+         "at": "full",
+         "question": "What does the author conclude about school gardens?",
+         "sentences": [
+          "School gardens do more than grow vegetables.",
+          "Students who garden often try more vegetables at lunch.",
+          "They learn science by watching seeds sprout and grow.",
+          "Working together in the dirt also builds friendships."
+         ],
+         "big": false
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "i": 0,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Evidence one: students try more vegetables.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "i": 1,
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Evidence two: they learn science. Evidence three: they make friends.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "i": 2,
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "i": 3,
+         "style": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      "Each piece shows a different reason. Together they prove the point."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What does the author conclude about plastic straws?",
+       "sentences": [
+        "Plastic straws seem too small to matter, but they add up.",
+        "Most straws are used for a few minutes, then thrown away.",
+        "They are too light for many recycling machines to sort.",
+        "So many end up in landfills, rivers and the ocean.",
+        "Sea turtles and seabirds have been found with plastic inside them."
+       ],
+       "big": false
+      },
+      {
+       "op": "light",
+       "id": "y",
+       "i": 4,
+       "style": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is this one sentence enough to show the author's conclusion?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, cite more",
+        "hear": "no, cite more"
+       },
+       {
+        "id": "no",
+        "t": "yes, one is enough",
+        "hear": "yes, one is enough"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it show why straws are a problem in more than one way?",
+      "not_yet": "Not quite yet. One fact shows one part. More sentences show straws are used once and hard to recycle too.",
+      "then": [
+       {
+        "op": "light",
+        "id": "y",
+        "i": 1,
+        "style": "sun"
+       },
+       {
+        "op": "light",
+        "id": "y",
+        "i": 2,
+        "style": "sun"
+       }
+      ],
+      "after": "Cite more!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "One quote is a start, but a strong answer cites several pieces of evidence. Pick ones that each show a different part of the idea!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What does the author conclude about plastic straws?",
+       "sentences": [
+        "Plastic straws seem too small to matter, but they add up.",
+        "Most straws are used for a few minutes, then thrown away.",
+        "They are too light for many recycling machines to sort.",
+        "So many end up in landfills, rivers and the ocean.",
+        "Sea turtles and seabirds have been found with plastic inside them."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which evidence best supports the author's conclusion?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best evidence",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "used once, hard to recycle",
+        "hear": "used once, hard to recycle, and found inside animals"
+       },
+       {
+        "id": "no",
+        "t": "seem too small to matter",
+        "hear": "seem too small to matter"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which group shows the harm in several ways?",
+      "not_yet": "Not quite yet. \"Too small to matter\" is what people think. The three facts show the harm.",
+      "then": [
+       {
+        "op": "light",
+        "id": "f",
+        "i": 1,
+        "style": "sun"
+       },
+       {
+        "op": "light",
+        "id": "f",
+        "i": 2,
+        "style": "sun"
+       },
+       {
+        "op": "light",
+        "id": "f",
+        "i": 4,
+        "style": "sun"
+       },
+       {
+        "op": "quote",
+        "id": "f",
+        "i": 4,
+        "who": "The author"
+       }
+      ],
+      "after": [
+       {
+        "t": "Cite more than one!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Cite more than one."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,398 @@
+{
+ "id": "ri-7-2-1",
+ "tag": "READING · TWO CENTRAL IDEAS",
+ "title": "Track each idea through the text",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.7.2-1",
+  "name": "Determine two or more central ideas and analyze their development",
+  "slip": "Finds only one central idea"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Volcanoes",
+  "problem": "Identify two central ideas and how each develops. Can a text have two central ideas?",
+  "kid_answer": "",
+  "answer": "Volcanoes are dangerous; volcanoes help farmers, and both come together in the last paragraph; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A text can have two central ideas. Find where each one comes in, where it grows, and where it comes back.",
+ "end": "Track each idea through the text!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Living With Volcanoes",
+         "paragraphs": [
+          "Volcanoes can be deadly. Hot ash can bury whole towns, and lava destroys everything in its path.",
+          "Yet people have farmed near volcanoes for thousands of years. Old ash breaks down into rich soil, and crops grow well in it.",
+          "Today scientists watch volcanoes closely, so farmers can use the soil and still escape in time."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Here's an article about volcanoes."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can an article have two central ideas?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Two?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Does every paragraph make the same point?",
+      "reply": {
+       "no": [
+        "Lots of kids stop at the first idea.",
+        "Many articles build two big ideas side by side."
+       ],
+       "yes": "Right! Let's track them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Idea one: volcanoes are dangerous. It comes in right away.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Volcanoes can be deadly",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Idea two: volcanoes help farmers. It comes in with \"Yet.\"",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Yet people have farmed",
+         "style": "under",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Let's track idea one through the text.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "ideatrack",
+         "at": "full",
+         "idea": "Volcanoes are dangerous",
+         "stops": [
+          {
+           "where": "Paragraph 1",
+           "how": "brings it in"
+          },
+          {
+           "where": "Paragraph 3",
+           "how": "answers it"
+          }
+         ]
+        },
+        {
+         "op": "all",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "passage",
+       "at": "full",
+       "title": "Living With Volcanoes",
+       "paragraphs": [
+        "Volcanoes can be deadly. Hot ash can bury whole towns, and lava destroys everything in its path.",
+        "Yet people have farmed near volcanoes for thousands of years. Old ash breaks down into rich soil, and crops grow well in it.",
+        "Today scientists watch volcanoes closely, so farmers can use the soil and still escape in time."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Where does the idea that volcanoes help farmers first come in?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Comes in",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "paragraph 2",
+        "hear": "paragraph 2"
+       },
+       {
+        "id": "no",
+        "t": "paragraph 1",
+        "hear": "paragraph 1"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look for the word Yet.",
+      "not_yet": "Not quite yet. Paragraph one is all danger. Paragraph two starts the farming idea.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "y",
+        "match": "Yet people have farmed",
+        "style": "hl"
+       }
+      ],
+      "after": "Paragraph 2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A text can have two central ideas. Find where each one comes in, where it grows, and where it comes back!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "passage",
+       "at": "full",
+       "title": "Living With Volcanoes",
+       "paragraphs": [
+        "Volcanoes can be deadly. Hot ash can bury whole towns, and lava destroys everything in its path.",
+        "Yet people have farmed near volcanoes for thousands of years. Old ash breaks down into rich soil, and crops grow well in it.",
+        "Today scientists watch volcanoes closely, so farmers can use the soil and still escape in time."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the idea that volcanoes help farmers develop?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Idea two grows",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "rich soil, then safe farming",
+        "hear": "rich soil, then safe farming"
+       },
+       {
+        "id": "no",
+        "t": "it never comes back",
+        "hear": "it never comes back"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read the last paragraph again.",
+      "not_yet": "Not quite yet. Paragraph 3 builds on it: scientists help farmers use the soil safely.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "ideatrack",
+        "at": "full",
+        "idea": "Volcanoes help farmers",
+        "stops": [
+         {
+          "where": "Paragraph 2",
+          "how": "brings it in"
+         },
+         {
+          "where": "Paragraph 3",
+          "how": "builds on it"
+         }
+        ]
+       },
+       {
+        "op": "all",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Track each idea through the text!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Track each idea through the text."
+    }
+   ]
+  }
+ ]
+}

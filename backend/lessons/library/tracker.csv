@@ -1010,11 +1010,11 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1009,L.7.5-2,7,Reading/ELA,Language,Figurative language and connotation,"Use relationships between words (synonym/antonym, analogy)",done,7/L.7.5-2.json,pass,pass,2026-12-15 15:42,Grade 7 language: word choice and vocabulary
 1010,L.7.5-3,7,Reading/ELA,Language,Figurative language and connotation,"Distinguish connotations (refined, respectful, polite, diplomatic)",done,7/L.7.5-3.json,pass,pass,2026-12-15 15:42,Grade 7 language: word choice and vocabulary
 1011,L.7.6-1,7,Reading/ELA,Language,Academic and domain words,Acquire and use grade-appropriate academic and domain-specific words,done,7/L.7.6-1.json,pass,pass,2026-12-15 15:44,Grade 7 language: word choice and vocabulary
-1012,RI.7.1-1,7,Reading/ELA,Reading: Informational Text,Cite several pieces of evidence,Cite several pieces of evidence for explicit statements and inferences,todo,7/RI.7.1-1.json,,,,
-1013,RI.7.10-1,7,Reading/ELA,Reading: Informational Text,Read grades 6-8 informational texts,Read literary nonfiction in the grades 6-8 band proficiently,todo,7/RI.7.10-1.json,,,,
-1014,RI.7.2-1,7,Reading/ELA,Reading: Informational Text,Two or more central ideas,Determine two or more central ideas and analyze their development,todo,7/RI.7.2-1.json,,,,
-1015,RI.7.2-2,7,Reading/ELA,Reading: Informational Text,Two or more central ideas,Write an objective summary,todo,7/RI.7.2-2.json,,,,
-1016,RI.7.3-1,7,Reading/ELA,Reading: Informational Text,"Interactions between individuals, events, ideas","Analyze interactions between individuals, events, and ideas",todo,7/RI.7.3-1.json,,,,
+1012,RI.7.1-1,7,Reading/ELA,Reading: Informational Text,Cite several pieces of evidence,Cite several pieces of evidence for explicit statements and inferences,done,7/RI.7.1-1.json,pass,pass,2026-12-15 15:49,Grade 7 informational reading 1
+1013,RI.7.10-1,7,Reading/ELA,Reading: Informational Text,Read grades 6-8 informational texts,Read literary nonfiction in the grades 6-8 band proficiently,done,7/RI.7.10-1.json,pass,pass,2026-12-15 15:49,Grade 7 informational reading 1
+1014,RI.7.2-1,7,Reading/ELA,Reading: Informational Text,Two or more central ideas,Determine two or more central ideas and analyze their development,done,7/RI.7.2-1.json,pass,pass,2026-12-15 15:48,Grade 7 informational reading 1
+1015,RI.7.2-2,7,Reading/ELA,Reading: Informational Text,Two or more central ideas,Write an objective summary,done,7/RI.7.2-2.json,pass,pass,2026-12-15 15:48,Grade 7 informational reading 1
+1016,RI.7.3-1,7,Reading/ELA,Reading: Informational Text,"Interactions between individuals, events, ideas","Analyze interactions between individuals, events, and ideas",done,7/RI.7.3-1.json,pass,pass,2026-12-15 15:48,Grade 7 informational reading 1
 1017,RI.7.4-1,7,Reading/ELA,Reading: Informational Text,Word choice and tone,Analyze the impact of a specific word choice on meaning and tone,todo,7/RI.7.4-1.json,,,,
 1018,RI.7.5-1,7,Reading/ELA,Reading: Informational Text,Structure of a text,"Analyze the structure an author uses, including how sections contribute to the whole",todo,7/RI.7.5-1.json,,,,
 1019,RI.7.6-1,7,Reading/ELA,Reading: Informational Text,Author's position vs others,Determine the author's point of view and how they distinguish it from others,todo,7/RI.7.6-1.json,,,,
