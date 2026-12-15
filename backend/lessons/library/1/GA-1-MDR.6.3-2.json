@@ -1,0 +1,371 @@
+{
+ "id": "ga-1-mdr-6-3-2",
+ "tag": "MATH · COMPARE COINS",
+ "title": "Bigger coin, not always more money",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "GA-1-MDR.6.3-2",
+  "name": "Compare values of pennies, nickels, dimes, quarters",
+  "slip": "Compares coins by size"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Dime or nickel",
+  "problem": "Which is worth more: a dime or a nickel?",
+  "kid_answer": "",
+  "answer": "a dime",
+  "open": true
+ },
+ "facts": [
+  "10 - 5 = 5",
+  "10 + 10 + 5 = 25"
+ ],
+ "trick": "Know each coin by its value, not its size: penny 1, nickel 5, dime 10, quarter 25.",
+ "end": "A dime! 10 cents is more than 5.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a dime and a nickel.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "coins",
+         "at": "full",
+         "coins": [
+          "d",
+          "n"
+         ],
+         "values": false,
+         "names": true
+        }
+       ]
+      },
+      "Which is worth more: a dime or a nickel? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which do you think is worth more?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Worth more?",
+      "options": [
+       {
+        "id": "n",
+        "t": "the nickel",
+        "hear": "the nickel"
+       },
+       {
+        "id": "d",
+        "t": "the dime",
+        "hear": "the dime"
+       }
+      ],
+      "right": "d",
+      "hint": "How many cents is each one?",
+      "reply": {
+       "n": [
+        "The nickel is bigger, so lots of kids pick it.",
+        "But size doesn't tell a coin's value. Let's look at the cents."
+       ],
+       "d": "Yes! Let's see the cents."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The dime is small, but it's worth 10 cents.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "c2",
+         "piece": "coins",
+         "at": "full",
+         "coins": [
+          "d",
+          "n"
+         ],
+         "names": true
+        }
+       ]
+      },
+      "The nickel is bigger, but it's worth only 5 cents.",
+      "So the dime is worth more. Smallest coin, but not the smallest value!",
+      {
+       "t": "From least to most: penny 1, nickel 5, dime 10, quarter 25.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c2",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "c3",
+         "piece": "coins",
+         "at": "full",
+         "coins": [
+          "p",
+          "n",
+          "d",
+          "q"
+         ],
+         "names": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c3"
+      },
+      {
+       "op": "put",
+       "id": "c4",
+       "piece": "coins",
+       "at": "full",
+       "coins": [
+        "q",
+        "p",
+        "d",
+        "n"
+       ],
+       "values": false,
+       "names": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap them in order, from least to most."
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Least to most",
+      "items": [
+       "quarter",
+       "penny",
+       "dime",
+       "nickel"
+      ],
+      "right": [
+       1,
+       3,
+       2,
+       0
+      ],
+      "hint": "Penny 1, nickel 5, dime 10, quarter 25.",
+      "not_yet": "Not quite yet. Start with the coin worth 1 cent.",
+      "after": "Penny, nickel, dime, quarter!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Know each coin by its value, not its size: penny 1, nickel 5, dime 10, quarter 25!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c4"
+      },
+      {
+       "op": "put",
+       "id": "c5",
+       "piece": "coins",
+       "at": "full",
+       "coins": [
+        "d",
+        "n"
+       ],
+       "values": false,
+       "names": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is worth more: a dime or a nickel?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Worth more?",
+      "must": true,
+      "options": [
+       {
+        "id": "d",
+        "t": "the dime",
+        "hear": "the dime"
+       },
+       {
+        "id": "n",
+        "t": "the nickel",
+        "hear": "the nickel"
+       }
+      ],
+      "right": "d",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "c5"
+       },
+       {
+        "op": "put",
+        "id": "c6",
+        "piece": "coins",
+        "at": "full",
+        "coins": [
+         "d",
+         "n"
+        ],
+        "names": true
+       }
+      ],
+      "hint": "Dime 10 cents, nickel 5 cents.",
+      "not_yet": "Not quite yet. Bigger doesn't mean more. Which is 10 cents?",
+      "after": [
+       {
+        "t": "A dime! 10 cents is more than 5.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Learn each coin by its value. Size can trick you."
+    }
+   ]
+  }
+ ]
+}

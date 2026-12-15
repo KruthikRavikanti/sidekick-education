@@ -1,0 +1,355 @@
+{
+ "id": "ga-1-mdr-6-3-1",
+ "tag": "MATH · THE QUARTER",
+ "title": "A quarter is 25 cents",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "GA-1-MDR.6.3-1",
+  "name": "Identify the quarter and its value",
+  "slip": "Thinks a quarter is worth 4 cents"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Quarter",
+  "problem": "How many cents is a quarter worth?",
+  "kid_answer": "",
+  "answer": "25",
+  "open": true
+ },
+ "facts": [
+  "5 + 5 + 5 + 5 + 5 = 25",
+  "5 + 5 = 10",
+  "10 + 5 = 15",
+  "15 + 5 = 20",
+  "20 + 5 = 25"
+ ],
+ "trick": "A quarter is the big coin worth 25 cents. Four of them make a dollar.",
+ "end": "25 cents!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a quarter.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "coins",
+         "at": "full",
+         "coins": [
+          "q"
+         ],
+         "values": false,
+         "names": true
+        }
+       ]
+      },
+      "How many cents is a quarter worth? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many cents do you think a quarter is worth?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A quarter is worth...",
+      "options": [
+       {
+        "id": "four",
+        "t": "4 cents",
+        "hear": "4 cents"
+       },
+       {
+        "id": "right",
+        "t": "25 cents",
+        "hear": "25 cents"
+       }
+      ],
+      "right": "right",
+      "hint": "It's worth more than a dime.",
+      "reply": {
+       "four": [
+        "Quarter sounds like four, so lots of kids say 4 cents.",
+        "But a quarter is worth 25 cents. Let's see why."
+       ],
+       "right": "Yes! Let's check it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A quarter is worth 25 cents.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "c2",
+         "piece": "coins",
+         "at": "full",
+         "coins": [
+          "q"
+         ],
+         "names": true
+        }
+       ]
+      },
+      {
+       "t": "That's the same as 5 nickels: 5, 10, 15, 20, 25.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c2",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "c3",
+         "piece": "coins",
+         "at": "full",
+         "coins": [
+          "n",
+          "n",
+          "n",
+          "n",
+          "n"
+         ],
+         "total": true
+        }
+       ]
+      },
+      "It's called a quarter because 4 quarters make a whole dollar."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c3"
+      },
+      {
+       "op": "put",
+       "id": "c4",
+       "piece": "coins",
+       "at": "full",
+       "coins": [
+        "d",
+        "q",
+        "n"
+       ],
+       "values": false,
+       "names": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the coin worth 25 cents."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap 25 cents",
+      "on": "c4",
+      "right": [
+       1
+      ],
+      "hint": "It's the biggest of these three.",
+      "not_yet": "Not quite yet. Look for the quarter.",
+      "after": "The quarter! 25 cents."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A quarter is the big coin worth 25 cents. Four of them make a dollar!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c4"
+      },
+      {
+       "op": "put",
+       "id": "c5",
+       "piece": "coins",
+       "at": "full",
+       "coins": [
+        "q"
+       ],
+       "values": false,
+       "names": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many cents is a quarter worth?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "A quarter is worth",
+      "right": 25,
+      "proof": "5 + 5 + 5 + 5 + 5 = 25",
+      "tiles": [
+       4,
+       25,
+       5
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "c5"
+       },
+       {
+        "op": "put",
+        "id": "c6",
+        "piece": "coins",
+        "at": "full",
+        "coins": [
+         "q"
+        ],
+        "names": true
+       }
+      ],
+      "hint": "The same as 5 nickels.",
+      "not_yet": "Not quite yet. Quarter doesn't mean 4 cents. Count 5 nickels.",
+      "after": [
+       {
+        "t": "25 cents!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A quarter is worth 25 cents."
+    }
+   ]
+  }
+ ]
+}

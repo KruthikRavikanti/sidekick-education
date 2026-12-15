@@ -182,11 +182,11 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 181,1.OA.D.7-3,1,Math,Operations & Algebraic Thinking,Meaning of the equal sign,Read equations written in different formats,done,1/1.OA.D.7-3.json,pass,pass,2026-12-15 00:52,box makes it balance
 182,1.OA.D.8-1,1,Math,Operations & Algebraic Thinking,Find the unknown in an equation,Find the unknown in a + ? = c,done,1/1.OA.D.8-1.json,pass,pass,2026-12-15 00:52,missing addend: count up
 183,1.OA.D.8-2,1,Math,Operations & Algebraic Thinking,Find the unknown in an equation,Find the unknown in ? - b = c,done,1/1.OA.D.8-2.json,pass,pass,2026-12-15 00:50,missing start: put back what was taken
-184,GA-1-MDR.6.3-1,1,Math,,Coins including quarters (Georgia grade 1),Identify the quarter and its value,todo,1/GA-1-MDR.6.3-1.json,,,,
-185,GA-1-MDR.6.3-2,1,Math,,Coins including quarters (Georgia grade 1),"Compare values of pennies, nickels, dimes, quarters",todo,1/GA-1-MDR.6.3-2.json,,,,
-186,GA-1-PAR.3.1-1,1,Math,,Repeating patterns with a core of 3 (Georgia grade 1),Predict what comes later in a repeating pattern,todo,1/GA-1-PAR.3.1-1.json,,,,
-187,GA-1-PAR.3.2-1,1,Math,,"Growing and shrinking patterns by 1s, 2s, 5s, 10s (Georgia grade 1)",Describe how a pattern grows or shrinks,todo,1/GA-1-PAR.3.2-1.json,,,,
-188,GA-1-PAR.3.2-2,1,Math,,"Growing and shrinking patterns by 1s, 2s, 5s, 10s (Georgia grade 1)",Extend skip-counting patterns forward and backward,todo,1/GA-1-PAR.3.2-2.json,,,,
+184,GA-1-MDR.6.3-1,1,Math,,Coins including quarters (Georgia grade 1),Identify the quarter and its value,done,1/GA-1-MDR.6.3-1.json,pass,pass,2026-12-15 00:54,quarter is 25 cents
+185,GA-1-MDR.6.3-2,1,Math,,Coins including quarters (Georgia grade 1),"Compare values of pennies, nickels, dimes, quarters",done,1/GA-1-MDR.6.3-2.json,pass,pass,2026-12-15 00:55,value not size; order coins
+186,GA-1-PAR.3.1-1,1,Math,,Repeating patterns with a core of 3 (Georgia grade 1),Predict what comes later in a repeating pattern,done,1/GA-1-PAR.3.1-1.json,pass,pass,2026-12-15 00:54,repeat unit to predict 8th
+187,GA-1-PAR.3.2-1,1,Math,,"Growing and shrinking patterns by 1s, 2s, 5s, 10s (Georgia grade 1)",Describe how a pattern grows or shrinks,done,1/GA-1-PAR.3.2-1.json,pass,pass,2026-12-15 00:54,growing pattern rule
+188,GA-1-PAR.3.2-2,1,Math,,"Growing and shrinking patterns by 1s, 2s, 5s, 10s (Georgia grade 1)",Extend skip-counting patterns forward and backward,done,1/GA-1-PAR.3.2-2.json,pass,pass,2026-12-15 00:54,keep the same skip jump
 189,L.1.1-1,1,Reading/ELA,Language,Grammar and usage,Print all letters correctly,todo,1/L.1.1-1.json,,,,
 190,L.1.1-10,1,Reading/ELA,Language,Grammar and usage,"Write simple and compound sentences, statements, questions, commands, exclamations",todo,1/L.1.1-10.json,,,,
 191,L.1.1-2,1,Reading/ELA,Language,Grammar and usage,"Use common, proper, and possessive nouns",todo,1/L.1.1-2.json,,,,

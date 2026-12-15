@@ -1,0 +1,389 @@
+{
+ "id": "ga-1-par-3-1-1",
+ "tag": "MATH · PATTERNS AHEAD",
+ "title": "Find the part that repeats",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "GA-1-PAR.3.1-1",
+  "name": "Predict what comes later in a repeating pattern",
+  "slip": "Can only name the very next one"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Color pattern",
+  "problem": "The pattern is orange, yellow, green, orange, yellow, green. What color is the 8th one?",
+  "kid_answer": "",
+  "answer": "yellow",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find the part that repeats. Then keep saying it until you reach the spot.",
+ "end": "Yellow! The 8th one is yellow.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the color pattern.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pattern",
+         "at": "full",
+         "items": [
+          "circle:orange",
+          "circle:sun",
+          "circle:lime",
+          "circle:orange",
+          "circle:sun",
+          "circle:lime",
+          "?",
+          "?"
+         ]
+        }
+       ]
+      },
+      "Orange, yellow, green, orange, yellow, green. What color is the 8th one? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What color do you think the 8th one is?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The 8th one?",
+      "options": [
+       {
+        "id": "o",
+        "t": "orange",
+        "hear": "orange"
+       },
+       {
+        "id": "y",
+        "t": "yellow",
+        "hear": "yellow"
+       }
+      ],
+      "right": "y",
+      "hint": "Orange is the 7th. Keep going one more.",
+      "reply": {
+       "o": [
+        "Orange comes next, so lots of kids pick it. That's the 7th one!",
+        "We need to keep going to the 8th."
+       ],
+       "y": "Yes! Let's check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The part that repeats is orange, yellow, green.",
+       "do": [
+        {
+         "op": "unit",
+         "id": "p",
+         "n": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "After green it starts again. 7th: orange.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "p6",
+         "value": "circle:orange",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "8th: yellow.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "p7",
+         "value": "circle:sun",
+         "when": 0.3
+        }
+       ]
+      },
+      "Keep saying the repeating part until you reach the spot you need."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pattern",
+       "at": "full",
+       "items": [
+        "star:sun",
+        "heart:orange",
+        "star:sun",
+        "heart:orange",
+        "?",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Star, heart, star, heart. What is the 6th one?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The 6th one?",
+      "must": true,
+      "options": [
+       {
+        "id": "s",
+        "t": "star",
+        "hear": "star"
+       },
+       {
+        "id": "h",
+        "t": "heart",
+        "hear": "heart"
+       }
+      ],
+      "right": "h",
+      "hint": "The 5th is a star. What comes after a star?",
+      "not_yet": "Not quite yet. The 5th is a star. The 6th comes after it.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "p2",
+        "slot": "p4",
+        "value": "star:sun"
+       },
+       {
+        "op": "fill",
+        "id": "p2",
+        "slot": "p5",
+        "value": "heart:orange"
+       }
+      ],
+      "after": "Heart! Star, heart, star, heart, star, heart."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the part that repeats. Then keep saying it until you reach the spot!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pattern",
+       "at": "full",
+       "items": [
+        "circle:orange",
+        "circle:sun",
+        "circle:lime",
+        "circle:orange",
+        "circle:sun",
+        "circle:lime",
+        "?",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What color is the 8th one?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The 8th one?",
+      "must": true,
+      "options": [
+       {
+        "id": "o",
+        "t": "orange",
+        "hear": "orange"
+       },
+       {
+        "id": "y",
+        "t": "yellow",
+        "hear": "yellow"
+       },
+       {
+        "id": "g",
+        "t": "green",
+        "hear": "green"
+       }
+      ],
+      "right": "y",
+      "then": [
+       {
+        "op": "unit",
+        "id": "p3",
+        "n": 3
+       },
+       {
+        "op": "fill",
+        "id": "p3",
+        "slot": "p6",
+        "value": "circle:orange"
+       },
+       {
+        "op": "fill",
+        "id": "p3",
+        "slot": "p7",
+        "value": "circle:sun"
+       }
+      ],
+      "hint": "7th is orange. Then?",
+      "not_yet": "Not quite yet. Say the pattern: orange, yellow, green, and keep going to 8.",
+      "after": [
+       {
+        "t": "Yellow! The 8th one is yellow.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A repeating pattern lets you see far ahead."
+    }
+   ]
+  }
+ ]
+}

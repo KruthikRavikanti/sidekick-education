@@ -1,0 +1,395 @@
+{
+ "id": "ga-1-par-3-2-2",
+ "tag": "MATH · SKIP COUNT ON",
+ "title": "Keep the same jump",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "GA-1-PAR.3.2-2",
+  "name": "Extend skip-counting patterns forward and backward",
+  "slip": "Switches to counting by ones"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Skip count",
+  "problem": "5, 10, 15, __, __",
+  "kid_answer": "",
+  "answer": "20 and 25",
+  "open": true
+ },
+ "facts": [
+  "5 + 5 = 10",
+  "10 + 5 = 15",
+  "15 + 5 = 20",
+  "20 + 5 = 25",
+  "15 + 1 = 16",
+  "16 + 1 = 17",
+  "50 - 10 = 40",
+  "40 - 10 = 30",
+  "30 - 10 = 20",
+  "20 - 10 = 10",
+  "30 - 1 = 29",
+  "29 - 1 = 28"
+ ],
+ "trick": "Find the jump. Keep making the same jump.",
+ "end": "20 and 25!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a skip counting pattern.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pattern",
+         "at": "full",
+         "items": [
+          5,
+          10,
+          15,
+          "?",
+          "?"
+         ]
+        }
+       ]
+      },
+      "5, 10, 15, then what? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What comes next?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Next two?",
+      "options": [
+       {
+        "id": "ones",
+        "t": "16, 17",
+        "hear": "16, 17"
+       },
+       {
+        "id": "fives",
+        "t": "20, 25",
+        "hear": "20, 25"
+       }
+      ],
+      "right": "fives",
+      "hint": "How big is the jump from 5 to 10?",
+      "reply": {
+       "ones": [
+        "Lots of kids switch to counting by ones.",
+        "But this pattern jumps by 5 each time. Keep the same jump."
+       ],
+       "fives": "Yes! Let's check the jumps."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "5 to 10: plus 5. 10 to 15: plus 5.",
+       "do": [
+        {
+         "op": "jumps",
+         "id": "p",
+         "text": "+ 5",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Keep jumping by 5. 15 plus 5 is 20.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "p3",
+         "value": 20,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "20 plus 5 is 25.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "p4",
+         "value": 25,
+         "when": 0.5
+        }
+       ]
+      },
+      "Same jump every time."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pattern",
+       "at": "full",
+       "items": [
+        50,
+        40,
+        30,
+        "?",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 50, 40, 30. What are the next two?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Next two?",
+      "must": true,
+      "options": [
+       {
+        "id": "ones",
+        "t": "29, 28",
+        "hear": "29, 28"
+       },
+       {
+        "id": "tens",
+        "t": "20, 10",
+        "hear": "20, 10"
+       }
+      ],
+      "right": "tens",
+      "hint": "How big is the jump from 50 to 40?",
+      "not_yet": "Not quite yet. It goes back by 10 each time.",
+      "then": [
+       {
+        "op": "jumps",
+        "id": "p2",
+        "text": "− 10"
+       },
+       {
+        "op": "fill",
+        "id": "p2",
+        "slot": "p3",
+        "value": 20
+       },
+       {
+        "op": "fill",
+        "id": "p2",
+        "slot": "p4",
+        "value": 10
+       }
+      ],
+      "after": "20, 10! Back 10 each time."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the jump. Keep making the same jump!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pattern",
+       "at": "full",
+       "items": [
+        5,
+        10,
+        15,
+        "?",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "5, 10, 15. What are the next two?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Next two?",
+      "must": true,
+      "options": [
+       {
+        "id": "fives",
+        "t": "20, 25",
+        "hear": "20, 25"
+       },
+       {
+        "id": "ones",
+        "t": "16, 17",
+        "hear": "16, 17"
+       }
+      ],
+      "right": "fives",
+      "then": [
+       {
+        "op": "jumps",
+        "id": "p3",
+        "text": "+ 5"
+       },
+       {
+        "op": "fill",
+        "id": "p3",
+        "slot": "p3",
+        "value": 20
+       },
+       {
+        "op": "fill",
+        "id": "p3",
+        "slot": "p4",
+        "value": 25
+       }
+      ],
+      "hint": "Jump by 5, not by 1.",
+      "not_yet": "Not quite yet. Keep the same jump of 5.",
+      "after": [
+       {
+        "t": "20 and 25!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Skip counting keeps the same jump, forward or back."
+    }
+   ]
+  }
+ ]
+}

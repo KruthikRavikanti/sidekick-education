@@ -1,0 +1,355 @@
+{
+ "id": "ga-1-par-3-2-1",
+ "tag": "MATH · GROWING PATTERNS",
+ "title": "What changes each time?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "GA-1-PAR.3.2-1",
+  "name": "Describe how a pattern grows or shrinks",
+  "slip": "Only sees repeating patterns"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Number rule",
+  "problem": "2, 4, 6, 8. What is the rule?",
+  "kid_answer": "",
+  "answer": "Add 2 each time",
+  "open": true
+ },
+ "facts": [
+  "2 + 2 = 4",
+  "4 + 2 = 6",
+  "6 + 2 = 8",
+  "30 - 5 = 25",
+  "25 - 5 = 20",
+  "20 - 5 = 15"
+ ],
+ "trick": "Look from one number to the next. What changed? That's the rule.",
+ "end": "Add 2 each time!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number pattern.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "sequence",
+         "at": "full",
+         "terms": [
+          2,
+          4,
+          6,
+          8
+         ]
+        }
+       ]
+      },
+      "2, 4, 6, 8. What is the rule? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think the rule is?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The rule?",
+      "options": [
+       {
+        "id": "rep",
+        "t": "it repeats",
+        "hear": "it repeats"
+       },
+       {
+        "id": "add",
+        "t": "add 2",
+        "hear": "add 2 each time"
+       }
+      ],
+      "right": "add",
+      "hint": "Do any numbers come back again?",
+      "reply": {
+       "rep": [
+        "Lots of kids look for things that repeat.",
+        "But these numbers never come back. They grow! Let's see how much."
+       ],
+       "add": "Yes! Let's check each step."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Look from each number to the next.",
+      {
+       "t": "2 to 4: plus 2. 4 to 6: plus 2. 6 to 8: plus 2.",
+       "do": [
+        {
+         "op": "gaps",
+         "id": "s",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      "It grows by 2 every time. The rule is add 2.",
+      {
+       "t": "So next comes 10.",
+       "do": [
+        {
+         "op": "extend",
+         "id": "s",
+         "n": 1,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "sequence",
+       "at": "full",
+       "terms": [
+        30,
+        25,
+        20,
+        15
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 30, 25, 20, 15. What is the rule?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The rule?",
+      "must": true,
+      "options": [
+       {
+        "id": "add",
+        "t": "add 5",
+        "hear": "add 5 each time"
+       },
+       {
+        "id": "sub",
+        "t": "take away 5",
+        "hear": "take away 5 each time"
+       }
+      ],
+      "right": "sub",
+      "hint": "Are the numbers getting bigger or smaller?",
+      "not_yet": "Not quite yet. The numbers get smaller each time.",
+      "then": [
+       {
+        "op": "gaps",
+        "id": "s2",
+        "show": true
+       }
+      ],
+      "after": "Take away 5 each time! It shrinks."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look from one number to the next. What changed? That's the rule!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "sequence",
+       "at": "full",
+       "terms": [
+        2,
+        4,
+        6,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "2, 4, 6, 8. What is the rule?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The rule?",
+      "must": true,
+      "options": [
+       {
+        "id": "one",
+        "t": "add 1",
+        "hear": "add 1"
+       },
+       {
+        "id": "two",
+        "t": "add 2",
+        "hear": "add 2"
+       },
+       {
+        "id": "rep",
+        "t": "it repeats",
+        "hear": "it repeats"
+       }
+      ],
+      "right": "two",
+      "then": [
+       {
+        "op": "gaps",
+        "id": "s3",
+        "show": true
+       }
+      ],
+      "hint": "2 to 4 is how many?",
+      "not_yet": "Not quite yet. Look from 2 to 4. How much did it grow?",
+      "after": [
+       {
+        "t": "Add 2 each time!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Growing patterns change by the same amount each time."
+    }
+   ]
+  }
+ ]
+}
