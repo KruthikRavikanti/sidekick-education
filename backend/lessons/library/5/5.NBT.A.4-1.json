@@ -1,0 +1,359 @@
+{
+ "id": "g5-nbta4-1",
+ "tag": "DECIMALS · ROUNDING",
+ "title": "Find the two neighbors",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.A.4-1",
+  "name": "Round decimals to any place",
+  "slip": "Rounds to the wrong place"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Rounding 3.478",
+  "problem": "Round 3.478 to the nearest hundredth. Round 12.65 to the nearest tenth.",
+  "kid_answer": "",
+  "answer": "3.48; 12.7",
+  "open": true
+ },
+ "facts": [
+  "3.47 + 0.005 = 3.475",
+  "3.475 < 3.478",
+  "12.6 + 0.05 = 12.65",
+  "3.478 + 0.002 = 3.48",
+  "12.65 + 0.05 = 12.7"
+ ],
+ "trick": "Find the place you're rounding to. Name the two numbers it sits between at that place, then pick the closer one. Halfway rounds up.",
+ "end": "Two neighbors, pick the closer!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number to round.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Round 3.478",
+          "to the nearest hundredth"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which way does it go? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Rounding 3.478 to the nearest hundredth: which two numbers is it between?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Between",
+      "options": [
+       {
+        "id": "h",
+        "t": "3.47 and 3.48",
+        "hear": "3.47 and 3.48"
+       },
+       {
+        "id": "t",
+        "t": "3.4 and 3.5",
+        "hear": "3.4 and 3.5"
+       }
+      ],
+      "right": "h",
+      "hint": "Hundredths have two places after the point.",
+      "reply": {
+       "t": [
+        "Lots of kids round to a different place.",
+        "3.4 and 3.5 are tenths. Hundredths are 3.47 and 3.48."
+       ],
+       "h": "Yes! Let's see which one is closer."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the line from 3.47 to 3.48, in thousandths.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "z",
+         "piece": "zoomline",
+         "at": "full",
+         "from": 3.4,
+         "step": 0.01
+        },
+        {
+         "op": "zoom",
+         "id": "z",
+         "at": 3.47,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "3.478 sits here, past the halfway mark, 3.475.",
+       "do": [
+        {
+         "op": "point",
+         "id": "z",
+         "v": 3.475,
+         "label": "3.475",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "z",
+         "v": 3.478,
+         "label": "3.478",
+         "when": 0.7
+        }
+       ]
+      },
+      "So it's closer to 3.48. 3.478 rounds to 3.48."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "z"
+      },
+      {
+       "op": "put",
+       "id": "z2",
+       "piece": "zoomline",
+       "at": "full",
+       "from": 12,
+       "step": 0.1
+      },
+      {
+       "op": "zoom",
+       "id": "z2",
+       "at": 12.6
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Round 12.65 to the nearest tenth."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "12.65 rounds to",
+      "right": 12.7,
+      "proof": "12.65 + 0.05 = 12.7",
+      "tiles": [
+       12.7,
+       12.6,
+       13
+      ],
+      "slip": 12.6,
+      "then": [
+       {
+        "op": "point",
+        "id": "z2",
+        "v": 12.65,
+        "label": "12.65"
+       }
+      ],
+      "hint": "It's exactly halfway. Halfway rounds up.",
+      "not_yet": "Not quite yet. 12.65 is exactly halfway between 12.6 and 12.7. Halfway rounds up, to 12.7.",
+      "after": "12.7!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the place you're rounding to. Name the two numbers it sits between at that place, then pick the closer one. Halfway rounds up!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "z2"
+      },
+      {
+       "op": "put",
+       "id": "z3",
+       "piece": "zoomline",
+       "at": "full",
+       "from": 3.4,
+       "step": 0.01
+      },
+      {
+       "op": "zoom",
+       "id": "z3",
+       "at": 3.47
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Round 3.478 to the nearest hundredth."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3.478 rounds to",
+      "right": 3.48,
+      "proof": "3.478 + 0.002 = 3.48",
+      "tiles": [
+       3.48,
+       3.47,
+       3.5
+      ],
+      "slip": 3.5,
+      "then": [
+       {
+        "op": "point",
+        "id": "z3",
+        "v": 3.478,
+        "label": "3.478"
+       }
+      ],
+      "hint": "Hundredths: 3.47 or 3.48?",
+      "not_yet": "Not quite yet. To the nearest hundredth, it's 3.47 or 3.48. 3.478 is past 3.475, so 3.48.",
+      "after": [
+       {
+        "t": "Two neighbors, pick the closer!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Two neighbors, pick the closer."
+    }
+   ]
+  }
+ ]
+}

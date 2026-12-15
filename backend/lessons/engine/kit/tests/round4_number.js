@@ -223,3 +223,20 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
 // solid: a small box gets bigger cubes (up to 64), a big one is unchanged
 { ok('solid unit cube draws big', P.solid.u(run('solid', { l: 1, w: 1, h: 1 }).s) === 64);
   ok('solid 5 by 4 by 6 still fits', P.solid.u(run('solid', { l: 5, w: 4, h: 6 }).s) < 40); }
+
+// twobox: an L of two boxes, lift, shade, counts and total
+{ const r = run('twobox', { a: [4, 3, 2], b: [2, 3, 2] }, [{ op: 'shade' }, { op: 'apart' }, { op: 'dims' }, { op: 'count' }]);
+  ok('twobox value is both boxes', P.twobox.value(r.s) === 36);
+  ok('twobox counts show 24 and 12', /24/.test(r.text) && /12/.test(r.text));
+  ok('twobox dims show each box', r.text.indexOf('4 × 3 × 2') >= 0 && r.text.indexOf('2 × 3 × 2') >= 0);
+  ok('twobox top box shaded lime', r.html.indexOf('#b7ce63') >= 0);
+  const t = run('twobox', { a: [5, 2, 2], b: [3, 2, 2] }, [{ op: 'total' }]);
+  ok('twobox total line', t.text.indexOf('20 + 12 = 32') >= 0);
+  let bad = false; try { run('twobox', { a: [2, 2, 2], b: [3, 2, 2] }, []); } catch (e) { bad = true; }
+  ok('twobox refuses a top box longer than the bottom', bad); }
+
+// pvshift writes its number with commas
+{ const r = run('pvshift', { n: '47' }, [{ op: 'times', by: 1000 }]);
+  ok('pvshift shows 47,000 with a comma', r.text.indexOf('47,000') >= 0);
+  const d = run('pvshift', { n: '45.6' }, [{ op: 'divide', by: 100 }]);
+  ok('pvshift shows 0.456', d.text.indexOf('0.456') >= 0); }

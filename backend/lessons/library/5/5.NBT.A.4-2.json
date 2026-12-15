@@ -1,0 +1,377 @@
+{
+ "id": "g5-nbta4-2",
+ "tag": "DECIMALS · ROUNDING ON A LINE",
+ "title": "Show it on the line",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.A.4-2",
+  "name": "Use a number line to justify",
+  "slip": "Places decimals incorrectly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "6.37 on a line",
+  "problem": "Show on a number line why 6.37 rounds to 6.4. Round 0.849 to the nearest tenth.",
+  "kid_answer": "",
+  "answer": "6.37 is past 6.35, so 6.4; 0.8",
+  "open": true
+ },
+ "facts": [
+  "6.3 + 0.05 = 6.35",
+  "6.35 < 6.37",
+  "0.849 < 0.85",
+  "0.8 + 0.05 = 0.85",
+  "0.849 - 0.049 = 0.8",
+  "6.37 + 0.03 = 6.4"
+ ],
+ "trick": "Zoom the line in to the two neighbors and mark the halfway point. Put the number on the line. The side it lands on is the answer.",
+ "end": "Mark halfway, then look!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a rounding question.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Why does 6.37",
+          "round to 6.4?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's prove it on a line together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where does 6.37 go: before or after halfway between 6.3 and 6.4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "6.37 is",
+      "options": [
+       {
+        "id": "after",
+        "t": "past halfway",
+        "hear": "past halfway"
+       },
+       {
+        "id": "before",
+        "t": "before halfway",
+        "hear": "before halfway"
+       }
+      ],
+      "right": "after",
+      "hint": "Halfway is 6.35.",
+      "reply": {
+       "before": [
+        "Lots of kids mix up where decimals go on a line.",
+        "Halfway is 6.35. 6.37 is 2 hundredths past it."
+       ],
+       "after": "Yes! Let's show it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Open up the step from 6.3 to 6.4.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "z",
+         "piece": "zoomline",
+         "at": "full",
+         "from": 6,
+         "step": 0.1
+        },
+        {
+         "op": "zoom",
+         "id": "z",
+         "at": 6.3,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Halfway is 6.35.",
+       "do": [
+        {
+         "op": "point",
+         "id": "z",
+         "v": 6.35,
+         "label": "6.35",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "6.37 lands past halfway, closer to 6.4.",
+       "do": [
+        {
+         "op": "point",
+         "id": "z",
+         "v": 6.37,
+         "label": "6.37",
+         "when": 0.4
+        }
+       ]
+      },
+      "That's the proof: 6.37 rounds to 6.4."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "z"
+      },
+      {
+       "op": "put",
+       "id": "z2",
+       "piece": "zoomline",
+       "at": "full",
+       "from": 0.8,
+       "step": 0.01
+      },
+      {
+       "op": "zoom",
+       "id": "z2",
+       "at": 0.84
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Round 0.849 to the nearest tenth."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "0.849 rounds to",
+      "right": 0.8,
+      "proof": "0.849 - 0.049 = 0.8",
+      "tiles": [
+       0.8,
+       0.9,
+       0.85
+      ],
+      "slip": 0.9,
+      "then": [
+       {
+        "op": "point",
+        "id": "z2",
+        "v": 0.849,
+        "label": "0.849"
+       }
+      ],
+      "hint": "Halfway between 0.8 and 0.9 is 0.85.",
+      "not_yet": "Not quite yet. 0.849 is just under 0.85, the halfway mark. So it rounds down to 0.8.",
+      "after": "0.8!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Zoom the line in to the two neighbors and mark the halfway point. Put the number on the line. The side it lands on is the answer!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "z2"
+      },
+      {
+       "op": "put",
+       "id": "z3",
+       "piece": "zoomline",
+       "at": "full",
+       "from": 6,
+       "step": 0.1
+      },
+      {
+       "op": "zoom",
+       "id": "z3",
+       "at": 6.3
+      },
+      {
+       "op": "point",
+       "id": "z3",
+       "v": 6.35,
+       "label": "6.35"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does 6.37 land, and what does it round to?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "6.37 rounds to",
+      "must": true,
+      "options": [
+       {
+        "id": "up",
+        "t": "6.4",
+        "hear": "6.4"
+       },
+       {
+        "id": "down",
+        "t": "6.3",
+        "hear": "6.3"
+       }
+      ],
+      "right": "up",
+      "hint": "Is 6.37 past 6.35?",
+      "not_yet": "Not quite yet. 6.37 is past halfway, 6.35, so it rounds to 6.4.",
+      "then": [
+       {
+        "op": "point",
+        "id": "z3",
+        "v": 6.37,
+        "label": "6.37"
+       }
+      ],
+      "after": [
+       {
+        "t": "Mark halfway, then look!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Mark halfway, then look."
+    }
+   ]
+  }
+ ]
+}

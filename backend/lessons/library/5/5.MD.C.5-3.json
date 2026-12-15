@@ -1,0 +1,398 @@
+{
+ "id": "g5-mdc5-3",
+ "tag": "VOLUME · TWO BOXES JOINED",
+ "title": "Split, find each, add",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.MD.C.5-3",
+  "name": "Find volume of figures made of two prisms",
+  "slip": "Double counts overlap"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "L-shaped solid",
+  "problem": "An L-shaped solid is made of a 4 x 3 x 2 box and a 2 x 3 x 2 box. Total volume? Two boxes, 5 x 2 x 2 and 3 x 2 x 2, are joined. Total volume?",
+  "kid_answer": "",
+  "answer": "36 cubic units; 32 cubic units",
+  "open": true
+ },
+ "facts": [
+  "4 × 3 × 2 = 24",
+  "2 × 3 × 2 = 12",
+  "24 + 12 = 36",
+  "5 × 2 × 2 = 20",
+  "3 × 2 × 2 = 12",
+  "20 + 12 = 32"
+ ],
+ "trick": "Split the shape into boxes that don't overlap. Find each box's volume, then add them.",
+ "end": "Each box, then add!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a shape made of two boxes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twobox",
+         "at": "full",
+         "a": [
+          4,
+          3,
+          2
+         ],
+         "b": [
+          2,
+          3,
+          2
+         ]
+        },
+        {
+         "op": "dims",
+         "id": "t"
+        }
+       ]
+      },
+      "What's the total volume? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you find each box's volume, then add them?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Each, then add?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Each cube belongs to just one box.",
+      "reply": {
+       "no": [
+        "Lots of kids try one big formula, or count some cubes twice.",
+        "Split it into two boxes that don't overlap. Find each volume, then add."
+       ],
+       "yes": "Yes! Let's find each one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Lift the top box off. Now there are two boxes.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "t",
+         "when": 0.3
+        },
+        {
+         "op": "apart",
+         "id": "t",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "The bottom box holds 24 cubes. The top box holds 12.",
+       "do": [
+        {
+         "op": "count",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Put it back and add: 24 plus 12 is 36 cubic units.",
+       "do": [
+        {
+         "op": "apart",
+         "id": "t",
+         "show": false,
+         "when": 0.3
+        },
+        {
+         "op": "total",
+         "id": "t",
+         "when": 0.6
+        }
+       ]
+      },
+      "Count every cube once, and only once."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "twobox",
+       "at": "full",
+       "a": [
+        5,
+        2,
+        2
+       ],
+       "b": [
+        3,
+        2,
+        2
+       ]
+      },
+      {
+       "op": "dims",
+       "id": "t2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the total volume?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Total volume",
+      "right": 32,
+      "proof": "20 + 12 = 32",
+      "tiles": [
+       32,
+       20,
+       12
+      ],
+      "slip": 20,
+      "then": [
+       {
+        "op": "shade",
+        "id": "t2"
+       },
+       {
+        "op": "apart",
+        "id": "t2"
+       },
+       {
+        "op": "count",
+        "id": "t2"
+       },
+       {
+        "op": "total",
+        "id": "t2"
+       }
+      ],
+      "hint": "Find each box, then add.",
+      "not_yet": "Not quite yet. 5 × 2 × 2 = 20 and 3 × 2 × 2 = 12. Add them: 20 + 12 = 32.",
+      "after": "32 cubic units!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Split the shape into boxes that don't overlap. Find each box's volume, then add them!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "twobox",
+       "at": "full",
+       "a": [
+        4,
+        3,
+        2
+       ],
+       "b": [
+        2,
+        3,
+        2
+       ]
+      },
+      {
+       "op": "dims",
+       "id": "t3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the total volume of the L-shape?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Total volume",
+      "right": 36,
+      "proof": "24 + 12 = 36",
+      "tiles": [
+       36,
+       24,
+       48
+      ],
+      "slip": 24,
+      "then": [
+       {
+        "op": "shade",
+        "id": "t3"
+       },
+       {
+        "op": "count",
+        "id": "t3"
+       },
+       {
+        "op": "total",
+        "id": "t3"
+       }
+      ],
+      "hint": "Find each box, then add.",
+      "not_yet": "Not quite yet. 24 is just the bottom box. Add the top box: 24 + 12 = 36.",
+      "after": [
+       {
+        "t": "Each box, then add!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Each box, then add."
+    }
+   ]
+  }
+ ]
+}

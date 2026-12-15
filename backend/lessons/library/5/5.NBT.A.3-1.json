@@ -1,0 +1,375 @@
+{
+ "id": "g5-nbta3-1",
+ "tag": "DECIMALS · THREE WAYS TO WRITE",
+ "title": "Read it, then name the last place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.A.3-1",
+  "name": "Read and write decimals in standard, word, and expanded form",
+  "slip": "Reads 0.305 as 'three hundred five'"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Writing 0.305",
+  "problem": "Write 0.305 in words. Write 4.062 in expanded form.",
+  "kid_answer": "",
+  "answer": "three hundred five thousandths; 4 + 0.06 + 0.002",
+  "open": true
+ },
+ "facts": [
+  "0.3 + 0.005 = 0.305",
+  "4 + 0.06 + 0.002 = 4.062"
+ ],
+ "trick": "Read the digits after the point like a whole number. Then say the place of the last digit: tenths, hundredths or thousandths.",
+ "end": "Name the last place!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a decimal.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "0.305"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do you say this number? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How do you read 0.305?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.305 is",
+      "options": [
+       {
+        "id": "th",
+        "t": "305 thousandths",
+        "hear": "305 thousandths"
+       },
+       {
+        "id": "plain",
+        "t": "three hundred five",
+        "hear": "three hundred five"
+       }
+      ],
+      "right": "th",
+      "hint": "Is it less than one?",
+      "reply": {
+       "plain": [
+        "Lots of kids leave off the place name.",
+        "Three hundred five is way more than 1. This number is less than 1, so it needs its place name."
+       ],
+       "th": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pull it apart: 3 tenths and 5 thousandths.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "expanded",
+         "at": "full",
+         "n": "0.305"
+        },
+        {
+         "op": "open",
+         "id": "e",
+         "when": 0.5
+        }
+       ]
+      },
+      "Read the digits like a whole number: three hundred five.",
+      {
+       "t": "The last digit, 5, is in the thousandths place.",
+       "do": [
+        {
+         "op": "color",
+         "id": "e",
+         "place": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So say: three hundred five thousandths.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "0.305",
+          "three hundred five",
+          "thousandths"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "expanded",
+       "at": "full",
+       "n": "4.062"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is 4.062 pulled apart?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4.062 =",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4 + 0.06 + 0.002",
+        "hear": "4 + 0.06 + 0.002"
+       },
+       {
+        "id": "no",
+        "t": "4 + 0.6 + 0.02",
+        "hear": "4 + 0.6 + 0.02"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which place is the 6 in?",
+      "not_yet": "Not quite yet. The 0 holds the tenths, so 6 is hundredths and 2 is thousandths: 4 + 0.06 + 0.002.",
+      "then": [
+       {
+        "op": "open",
+        "id": "e2"
+       }
+      ],
+      "after": "Yes! The zero holds the tenths place."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read the digits after the point like a whole number. Then say the place of the last digit: tenths, hundredths or thousandths!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "expanded",
+       "at": "full",
+       "n": "0.305",
+       "open": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you write 0.305 in words?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.305 in words",
+      "must": true,
+      "options": [
+       {
+        "id": "th",
+        "t": "305 thousandths",
+        "hear": "305 thousandths"
+       },
+       {
+        "id": "hu",
+        "t": "305 hundredths",
+        "hear": "305 hundredths"
+       }
+      ],
+      "right": "th",
+      "hint": "Count the places after the point.",
+      "not_yet": "Not quite yet. There are three digits after the point, so the last one is thousandths.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "e3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "0.305",
+         "three hundred five",
+         "thousandths"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Name the last place!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read it, then name the last place."
+    }
+   ]
+  }
+ ]
+}

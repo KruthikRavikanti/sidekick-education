@@ -346,3 +346,13 @@
 - Nine lessons: convert first, then solve; line plot in eighths; sharing liquid evenly (bars reshaded to 1/2 each); cubic units; layers of cubes; counting cubes; naming cubic units; V = l × w × h; V = B × h.
 - Kit: `solid` cube size cap raised from 40 to 64 px, so a unit cube or small box draws big enough to see. Only Grade 5 volume lessons use cube solids. Test added.
 - A spoken wrong amount ("not 30") needs its own fact (3 × 10 = 30) or the checker flags it.
+
+## Grade 5 math 3: two-box volume, place value, powers of ten, decimals (5.MD.C.5-3 to 5.NBT.A.4-2)
+
+- Eleven lessons: an L made of two boxes; a digit is 10 times / 1/10 of its neighbor; zeros when multiplying by 10, 100, 1,000; which way the digits slide; exponents; reading 0.305; comparing 0.45 and 0.405; rounding 3.478 and 12.65; proving 6.37 rounds to 6.4 on a line.
+- New piece `twobox`: two boxes of cubes joined into an L (the top box at the left end). Ops: apart (lift the top box off), shade (top box in lime), dims, count, total. The labels for both boxes sit in one column on the right so they never land on the yellow tops. Tests added.
+- `pvshift` now writes its number with commas (47,000). Test added. Lessons that use it were rechecked.
+- Number turns take `commas: true` to write tile numbers with commas (47,000, 600,100). It's opt-in because slips like 10012 and 61412 (writing what you hear, not regrouping) must stay as a kid writes them. The catalog lists the field, so the checker knows it.
+- `write` has no color action; add a line instead ("hundredths: 5 > 0").
+- `expanded` color places count digits from the left including the leading 0 (in 0.305 the 5 is place 3).
+- Rounding proofs must be plain arithmetic that ends in the answer: 3.478 + 0.002 = 3.48, 0.849 - 0.049 = 0.8.

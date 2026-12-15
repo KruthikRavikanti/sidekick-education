@@ -1,0 +1,351 @@
+{
+ "id": "g5-nbta1-2",
+ "tag": "PLACE VALUE · ONE TENTH",
+ "title": "One place right, a tenth as much",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.A.1-2",
+  "name": "Know a digit is 1/10 of the place to its left",
+  "slip": "Thinks tenths are 10 times bigger than ones"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The 3 in 0.3",
+  "problem": "The 3 in 0.3 is what fraction of the value of the 3 in 3? What is 1/10 of 0.6?",
+  "kid_answer": "",
+  "answer": "1/10; 0.06",
+  "open": true
+ },
+ "facts": [
+  "3 ÷ 10 = 0.3",
+  "0.6 ÷ 10 = 0.06",
+  "0.6 × 10 = 6"
+ ],
+ "trick": "Each place is 1/10 of the place to its left. Move one place right and the value shrinks to a tenth.",
+ "end": "One place right, a tenth!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two numbers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3",
+          "0.3"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do these two 3s compare? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 0.3 bigger or smaller than 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.3 is",
+      "options": [
+       {
+        "id": "small",
+        "t": "smaller",
+        "hear": "smaller"
+       },
+       {
+        "id": "big",
+        "t": "bigger",
+        "hear": "bigger"
+       }
+      ],
+      "right": "small",
+      "hint": "Is it more or less than one whole?",
+      "reply": {
+       "big": [
+        "Lots of kids think tenths are bigger than ones.",
+        "0.3 is just 3 tenths, less than one whole. It's smaller than 3."
+       ],
+       "small": "Yes! Let's see how much smaller."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's 3, in the ones place.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pvshift",
+         "at": "full",
+         "n": "3"
+        }
+       ]
+      },
+      {
+       "t": "Divide by 10: the 3 slides one place right, into the tenths.",
+       "do": [
+        {
+         "op": "divide",
+         "id": "p",
+         "by": 10,
+         "when": 0.4
+        }
+       ]
+      },
+      "One place right is 1/10 as much. The 3 in 0.3 is 1/10 of the 3 in 3.",
+      {
+       "t": "1/10 of 0.6: slide one more place right, to 0.06.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "n": "0.6",
+         "when": 0.2
+        },
+        {
+         "op": "divide",
+         "id": "p",
+         "by": 10,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pvshift",
+       "at": "full",
+       "n": "0.6"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 1/10 of 0.6?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "1/10 of 0.6",
+      "right": 0.06,
+      "proof": "0.6 ÷ 10 = 0.06",
+      "tiles": [
+       0.06,
+       6,
+       0.6
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "divide",
+        "id": "p2",
+        "by": 10
+       }
+      ],
+      "hint": "One place to the right.",
+      "not_yet": "Not quite yet. 1/10 is smaller, so slide right one place: 0.6 ÷ 10 = 0.06.",
+      "after": "0.06!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each place is 1/10 of the place to its left. Move one place right and the value shrinks to a tenth!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pvshift",
+       "at": "full",
+       "n": "3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The 3 in 0.3 compared with the 3 in 3?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The 3 in 0.3 is",
+      "must": true,
+      "options": [
+       {
+        "id": "tenth",
+        "t": "1/10 of it",
+        "hear": "1/10 of it"
+       },
+       {
+        "id": "ten",
+        "t": "10 times it",
+        "hear": "10 times it"
+       }
+      ],
+      "right": "tenth",
+      "hint": "Is it one place right, or left?",
+      "not_yet": "Not quite yet. The 3 moved one place right, so it's worth 1/10 as much.",
+      "then": [
+       {
+        "op": "divide",
+        "id": "p3",
+        "by": 10
+       }
+      ],
+      "after": [
+       {
+        "t": "One place right, a tenth!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One place right, a tenth as much."
+    }
+   ]
+  }
+ ]
+}

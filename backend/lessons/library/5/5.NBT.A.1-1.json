@@ -1,0 +1,377 @@
+{
+ "id": "g5-nbta1-1",
+ "tag": "PLACE VALUE · TEN TIMES",
+ "title": "One place left, ten times as much",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.A.1-1",
+  "name": "Know a digit is 10 times the place to its right",
+  "slip": "Thinks the relationship stops at the decimal point"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The 4 in 400",
+  "problem": "The 4 in 400 is how many times the value of the 4 in 40? In 5.5, the first 5 is how many times the second 5?",
+  "kid_answer": "",
+  "answer": "10 times; 10 times",
+  "open": true
+ },
+ "facts": [
+  "400 ÷ 40 = 10",
+  "40 × 10 = 400",
+  "5 ÷ 0.5 = 10"
+ ],
+ "trick": "Each place is worth 10 times the place to its right. That pattern keeps going right past the decimal point.",
+ "end": "Ten times, every place!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two numbers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "400",
+          "40"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do these two 4s compare? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The 4 in 400 is how many times the 4 in 40?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many times?",
+      "options": [
+       {
+        "id": "10",
+        "t": "10 times",
+        "hear": "10 times"
+       },
+       {
+        "id": "100",
+        "t": "100 times",
+        "hear": "100 times"
+       }
+      ],
+      "right": "10",
+      "hint": "How many places apart are they?",
+      "reply": {
+       "100": [
+        "Lots of kids count all the zeros instead of the places.",
+        "The 4 moved just one place to the left. One place left is 10 times as much."
+       ],
+       "10": "Yes! Let's watch it move."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's 40. The 4 is in the tens place.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pvshift",
+         "at": "full",
+         "n": "40"
+        }
+       ]
+      },
+      {
+       "t": "Times 10: the 4 slides one place left, into the hundreds.",
+       "do": [
+        {
+         "op": "times",
+         "id": "p",
+         "by": 10,
+         "when": 0.4
+        }
+       ]
+      },
+      "One place left means 10 times as much. So the 4 in 400 is 10 times the 4 in 40.",
+      {
+       "t": "It works with decimals too. In 5.5, the first 5 is 5 ones, the second is 5 tenths.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "expanded",
+         "at": "full",
+         "n": "5.5",
+         "open": true
+        }
+       ]
+      },
+      "5 ones is 10 times 5 tenths. The pattern keeps going past the decimal point."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "5.5"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In 5.5, the first 5 is how many times the second 5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First 5",
+      "must": true,
+      "options": [
+       {
+        "id": "10",
+        "t": "10 times",
+        "hear": "10 times"
+       },
+       {
+        "id": "same",
+        "t": "the same",
+        "hear": "the same"
+       }
+      ],
+      "right": "10",
+      "hint": "Which place is each 5 in?",
+      "not_yet": "Not quite yet. The first 5 is 5 ones and the second is 5 tenths. Ones are 10 times tenths.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "e2",
+        "piece": "expanded",
+        "at": "full",
+        "n": "5.5",
+        "open": true
+       }
+      ],
+      "after": "10 times! The pattern crosses the decimal point."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each place is worth 10 times the place to its right. That pattern keeps going right past the decimal point!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "400",
+        "40"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The 4 in 400 is how many times the 4 in 40?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many times?",
+      "right": 10,
+      "proof": "400 ÷ 40 = 10",
+      "tiles": [
+       10,
+       100,
+       4
+      ],
+      "slip": 100,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "p3",
+        "piece": "pvshift",
+        "at": "full",
+        "n": "40"
+       },
+       {
+        "op": "times",
+        "id": "p3",
+        "by": 10
+       }
+      ],
+      "hint": "One place to the left.",
+      "not_yet": "Not quite yet. The 4 moved one place left. That's 10 times: 400 ÷ 40 = 10.",
+      "after": [
+       {
+        "t": "Ten times, every place!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One place left, ten times as much."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,379 @@
+{
+ "id": "g5-nbta2-3",
+ "tag": "POWERS OF TEN · EXPONENTS",
+ "title": "The little number counts the tens",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.A.2-3",
+  "name": "Use whole-number exponents for powers of 10",
+  "slip": "Thinks 10^3 = 30"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "10 to the third",
+  "problem": "10³ = ? 6 x 10² = ?",
+  "kid_answer": "",
+  "answer": "1,000; 600",
+  "open": true
+ },
+ "facts": [
+  "10 × 10 × 10 = 1,000",
+  "10 × 10 = 100",
+  "6 × 100 = 600",
+  "10 × 3 = 30"
+ ],
+ "trick": "The exponent tells how many 10s to multiply. 10 to the third is 10 × 10 × 10, which is 1 with 3 zeros.",
+ "end": "Count the tens!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a power of ten.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "powers",
+         "at": "full",
+         "base": 10,
+         "exp": 3
+        }
+       ]
+      },
+      "What does the little 3 mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 10 to the third the same as 10 times 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "10³ = 10 × 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The little 3 counts something.",
+      "reply": {
+       "yes": [
+        "Lots of kids multiply by the little number.",
+        "10 times 3 is 30. The little 3 means multiply three 10s together."
+       ],
+       "no": "Right! Let's open it up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The little 3 says: multiply three 10s.",
+       "do": [
+        {
+         "op": "open",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "10 times 10 is 100. Times 10 again is 1,000.",
+       "do": [
+        {
+         "op": "value",
+         "id": "p",
+         "when": 0.6
+        }
+       ]
+      },
+      "1 with 3 zeros. The exponent counts the zeros.",
+      {
+       "t": "Now 6 times 10 squared. 10 squared is 100.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "base": 10,
+         "exp": 2,
+         "when": 0.3
+        },
+        {
+         "op": "open",
+         "id": "p",
+         "when": 0.6
+        },
+        {
+         "op": "value",
+         "id": "p",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "6 times 100 is 600.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "10² = 100",
+          "6 × 100 = 600"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "6 × 10² = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 6 times 10 squared?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "6 × 10²",
+      "right": 600,
+      "proof": "6 × 100 = 600",
+      "tiles": [
+       600,
+       60,
+       120
+      ],
+      "slip": 120,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "10² = 100",
+         "6 × 100 = 600"
+        ],
+        "size": "big"
+       }
+      ],
+      "hint": "10 squared is 10 × 10.",
+      "not_yet": "Not quite yet. 10 squared is 10 × 10 = 100. Then 6 × 100 = 600.",
+      "after": "600!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The exponent tells how many 10s to multiply. 10 to the third is 10 × 10 × 10, which is 1 with 3 zeros!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "powers",
+       "at": "full",
+       "base": 10,
+       "exp": 3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 10 to the third?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "10³",
+      "right": 1000,
+      "proof": "10 × 10 × 10 = 1,000",
+      "tiles": [
+       1000,
+       30,
+       100
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "open",
+        "id": "p3"
+       },
+       {
+        "op": "value",
+        "id": "p3"
+       }
+      ],
+      "hint": "Multiply three 10s.",
+      "not_yet": "Not quite yet. 10 × 3 = 30, but 10³ means 10 × 10 × 10 = 1,000.",
+      "commas": true,
+      "after": [
+       {
+        "t": "Count the tens!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count the tens."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,345 @@
+{
+ "id": "g5-nbta2-1",
+ "tag": "POWERS OF TEN · ZEROS",
+ "title": "Digits slide, zeros fill in",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.A.2-1",
+  "name": "Explain zeros in products when multiplying by powers of 10",
+  "slip": "\"Adds zeros\" to decimals (3.2 x 10 = 3.20)"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "47 × 1,000",
+  "problem": "47 x 1,000 = ? 600 x 100 = ?",
+  "kid_answer": "",
+  "answer": "47,000; 60,000",
+  "open": true
+ },
+ "facts": [
+  "47 × 1,000 = 47,000",
+  "600 × 100 = 60,000",
+  "3.2 × 10 = 32",
+  "600 × 10 = 6,000",
+  "3.20 = 3.2"
+ ],
+ "trick": "Multiplying by 10, 100 or 1,000 slides every digit 1, 2 or 3 places left. Zeros fill the empty places. It isn't really adding zeros.",
+ "end": "The digits slide!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a multiplication.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "47 × 1,000 = ?",
+          "3.2 × 10 = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What happens to these numbers? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does 3.2 times 10 equal 3.20?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3.2 × 10 = 3.20?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is 3.20 any bigger than 3.2?",
+      "reply": {
+       "yes": [
+        "Lots of kids just tack on a zero.",
+        "3.20 is the same as 3.2. Times 10 should make it 10 times bigger."
+       ],
+       "no": "Right! Let's see what really happens."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "47 times 1,000 slides each digit 3 places left.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pvshift",
+         "at": "full",
+         "n": "47"
+        },
+        {
+         "op": "times",
+         "id": "p",
+         "by": 1000,
+         "when": 0.5
+        }
+       ]
+      },
+      "The empty places fill with zeros: 47,000.",
+      {
+       "t": "Now 3.2 times 10. The digits slide 1 place left: 32.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "n": "3.2",
+         "when": 0.2
+        },
+        {
+         "op": "times",
+         "id": "p",
+         "by": 10,
+         "when": 0.6
+        }
+       ]
+      },
+      "Not 3.20. The digits moved; we didn't just add a zero."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pvshift",
+       "at": "full",
+       "n": "600"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 600 times 100 is what?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "600 × 100",
+      "right": 60000,
+      "proof": "600 × 100 = 60,000",
+      "tiles": [
+       60000,
+       6000,
+       600100
+      ],
+      "slip": 6000,
+      "then": [
+       {
+        "op": "times",
+        "id": "p2",
+        "by": 100
+       }
+      ],
+      "hint": "Times 100 slides the digits 2 places left.",
+      "not_yet": "Not quite yet. Times 100 slides 2 places left: 600 becomes 60,000.",
+      "after": "60,000!",
+      "commas": true
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Multiplying by 10, 100 or 1,000 slides every digit 1, 2 or 3 places left. Zeros fill the empty places. It isn't really adding zeros!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pvshift",
+       "at": "full",
+       "n": "47"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "47 × 1,000 = ?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "47 × 1,000",
+      "right": 47000,
+      "proof": "47 × 1,000 = 47,000",
+      "tiles": [
+       47000,
+       4700,
+       470000
+      ],
+      "slip": 4700,
+      "then": [
+       {
+        "op": "times",
+        "id": "p3",
+        "by": 1000
+       }
+      ],
+      "hint": "Times 1,000 slides 3 places left.",
+      "not_yet": "Not quite yet. Slide each digit 3 places left: 47,000.",
+      "commas": true,
+      "after": [
+       {
+        "t": "The digits slide!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The digits slide; zeros fill in."
+    }
+   ]
+  }
+ ]
+}

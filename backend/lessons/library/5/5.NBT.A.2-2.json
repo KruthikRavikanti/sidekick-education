@@ -1,0 +1,340 @@
+{
+ "id": "g5-nbta2-2",
+ "tag": "POWERS OF TEN · DECIMALS",
+ "title": "Times: bigger. Divide: smaller.",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.A.2-2",
+  "name": "Explain how the decimal point moves when multiplying or dividing by powers of 10",
+  "slip": "Moves the point the wrong way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3.2 × 10",
+  "problem": "3.2 x 10 = ? 45.6 ÷ 100 = ?",
+  "kid_answer": "",
+  "answer": "32; 0.456",
+  "open": true
+ },
+ "facts": [
+  "3.2 × 10 = 32",
+  "45.6 ÷ 100 = 0.456",
+  "45.6 × 100 = 4,560"
+ ],
+ "trick": "Times a power of ten makes the number bigger: digits slide left. Dividing makes it smaller: digits slide right. Count the zeros to know how many places.",
+ "end": "Times left, divide right!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two problems.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3.2 × 10 = ?",
+          "45.6 ÷ 100 = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which way do the digits go? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "45.6 divided by 100. Will the answer be bigger or smaller than 45.6?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The answer is",
+      "options": [
+       {
+        "id": "small",
+        "t": "smaller",
+        "hear": "smaller"
+       },
+       {
+        "id": "big",
+        "t": "bigger",
+        "hear": "bigger"
+       }
+      ],
+      "right": "small",
+      "hint": "Dividing shares it into 100 parts.",
+      "reply": {
+       "big": [
+        "Lots of kids slide the digits the other way.",
+        "Dividing by 100 makes it much smaller. The digits slide right."
+       ],
+       "small": "Yes! Let's watch it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "3.2 times 10: bigger, so the digits slide 1 place left. 32.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pvshift",
+         "at": "full",
+         "n": "3.2"
+        },
+        {
+         "op": "times",
+         "id": "p",
+         "by": 10,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "45.6 divided by 100: smaller, so the digits slide 2 places right. 0.456.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "n": "45.6",
+         "when": 0.2
+        },
+        {
+         "op": "divide",
+         "id": "p",
+         "by": 100,
+         "when": 0.6
+        }
+       ]
+      },
+      "Count the zeros in 10 or 100. That's how many places to slide."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pvshift",
+       "at": "full",
+       "n": "45.6"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 45.6 divided by 100 is what?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "45.6 ÷ 100",
+      "right": 0.456,
+      "proof": "45.6 ÷ 100 = 0.456",
+      "tiles": [
+       0.456,
+       4560,
+       4.56
+      ],
+      "slip": 4560,
+      "then": [
+       {
+        "op": "divide",
+        "id": "p2",
+        "by": 100
+       }
+      ],
+      "hint": "Dividing makes it smaller. Slide 2 places right.",
+      "not_yet": "Not quite yet. Dividing makes it smaller, not bigger. Slide right 2 places: 0.456.",
+      "after": "0.456!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Times a power of ten makes the number bigger: digits slide left. Dividing makes it smaller: digits slide right. Count the zeros to know how many places!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pvshift",
+       "at": "full",
+       "n": "3.2"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "3.2 × 10 = ?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3.2 × 10",
+      "right": 32,
+      "proof": "3.2 × 10 = 32",
+      "tiles": [
+       32,
+       0.32,
+       320
+      ],
+      "slip": 0.32,
+      "then": [
+       {
+        "op": "times",
+        "id": "p3",
+        "by": 10
+       }
+      ],
+      "hint": "Times 10 makes it bigger.",
+      "not_yet": "Not quite yet. Times 10 makes it bigger. Slide 1 place left: 32.",
+      "after": [
+       {
+        "t": "Times left, divide right!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Times left, divide right."
+    }
+   ]
+  }
+ ]
+}

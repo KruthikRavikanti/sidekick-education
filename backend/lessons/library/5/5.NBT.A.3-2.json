@@ -1,0 +1,381 @@
+{
+ "id": "g5-nbta3-2",
+ "tag": "DECIMALS · COMPARING",
+ "title": "Line up the places",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.A.3-2",
+  "name": "Compare decimals to thousandths",
+  "slip": "Thinks longer decimals are greater"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Comparing 0.45",
+  "problem": "Put <, >, or = : 0.45 __ 0.405. 2.7 __ 2.695",
+  "kid_answer": "",
+  "answer": ">; >",
+  "open": true
+ },
+ "facts": [
+  "0.450 > 0.405",
+  "2.700 > 2.695",
+  "0.45 = 0.450",
+  "2.7 = 2.700"
+ ],
+ "trick": "More digits doesn't mean bigger. Fill in zeros so both have the same places, then compare from the left.",
+ "end": "Same places, then compare!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two decimals.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "comparesign",
+         "at": "full",
+         "left": "0.45",
+         "right": "0.405",
+         "sign": "?"
+        }
+       ]
+      },
+      "Which is bigger? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 0.405 bigger because it has more digits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More digits, bigger?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Compare the tenths, then the hundredths.",
+      "reply": {
+       "yes": [
+        "Lots of kids think longer means bigger.",
+        "Length doesn't decide it. The places do."
+       ],
+       "no": "Right! Let's line them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Add a zero so both have three places: 0.450 and 0.405.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "0.450",
+          "0.405"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Tenths: 4 and 4, the same.",
+      {
+       "t": "Hundredths: 5 and 0. 5 is bigger.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "hundredths: 5 > 0",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So 0.45 is greater than 0.405.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "s1",
+         "piece": "comparesign",
+         "at": "full",
+         "left": "0.45",
+         "right": "0.405",
+         "sign": "?"
+        },
+        {
+         "op": "sign",
+         "id": "s1",
+         "to": ">",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s1"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "2.7",
+       "right": "2.695",
+       "sign": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sign goes between 2.7 and 2.695?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2.7 __ 2.695",
+      "must": true,
+      "options": [
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": ">"
+       },
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "<"
+       },
+       {
+        "id": "eq",
+        "t": "=",
+        "hear": "="
+       }
+      ],
+      "right": "gt",
+      "hint": "Write 2.7 as 2.700, then compare the tenths.",
+      "not_yet": "Not quite yet. 2.700 and 2.695: the tenths are 7 and 6, so 2.7 is greater.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s2",
+        "to": ">"
+       }
+      ],
+      "after": "Yes! 7 tenths beats 6 tenths."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "More digits doesn't mean bigger. Fill in zeros so both have the same places, then compare from the left!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "0.45",
+       "right": "0.405",
+       "sign": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sign goes between 0.45 and 0.405?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.45 __ 0.405",
+      "must": true,
+      "options": [
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": ">"
+       },
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "<"
+       },
+       {
+        "id": "eq",
+        "t": "=",
+        "hear": "="
+       }
+      ],
+      "right": "gt",
+      "hint": "Write 0.45 as 0.450.",
+      "not_yet": "Not quite yet. 0.450 and 0.405: the hundredths are 5 and 0, so 0.45 is greater.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s3",
+        "to": ">"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same places, then compare!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same places, then compare."
+    }
+   ]
+  }
+ ]
+}
