@@ -1,0 +1,360 @@
+{
+ "id": "rf-3-4-3",
+ "tag": "READING · DOES IT MAKE SENSE?",
+ "title": "Stop, reread, fix",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.3.4-3",
+  "name": "Self-correct using context and rereading",
+  "slip": "Does not notice errors that change meaning"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Desert or dessert",
+  "problem": "Someone read: \"The camel walked across the hot dessert.\" Does it fit? Fix it.",
+  "kid_answer": "",
+  "answer": "desert",
+  "open": true
+ },
+ "facts": [],
+ "trick": "If it doesn't make sense, stop. Look at the letters again, reread, and fix it.",
+ "end": "Desert! Now it makes sense.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what someone read.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "The camel walked across the hot dessert.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Someone read it like this. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does it make sense?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Make sense?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can a camel walk across a cake?",
+      "reply": {
+       "yes": [
+        "Lots of kids keep going without checking.",
+        "But dessert is a sweet treat. A camel can't walk across cake!"
+       ],
+       "no": "Yes! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Stop. Dessert is a sweet treat after dinner. That doesn't fit.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "dessert",
+         "style": "circle",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Look again. One s: desert. A desert is dry land with little rain.",
+       "do": [
+        {
+         "op": "replace",
+         "id": "t",
+         "match": "dessert",
+         "with": "desert.",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Reread it. The camel walked across the hot desert. Now it makes sense.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "desert",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "The bird flew back to its next.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Someone read this. Which word fixes it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fix it",
+      "must": true,
+      "options": [
+       {
+        "id": "next",
+        "t": "next",
+        "hear": "next"
+       },
+       {
+        "id": "nest",
+        "t": "nest",
+        "hear": "nest"
+       }
+      ],
+      "right": "nest",
+      "hint": "Where does a bird live?",
+      "not_yet": "Not quite yet. A bird flies back to its nest.",
+      "then": [
+       {
+        "op": "replace",
+        "id": "t2",
+        "match": "next",
+        "with": "nest."
+       },
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "nest",
+        "style": "hl"
+       }
+      ],
+      "after": "Nest! Now it makes sense."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "If it doesn't make sense, stop. Look at the letters again, reread, and fix it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "The camel walked across the hot dessert.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which word makes it make sense?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fix it",
+      "must": true,
+      "options": [
+       {
+        "id": "dessert",
+        "t": "dessert",
+        "hear": "dessert"
+       },
+       {
+        "id": "desert",
+        "t": "desert",
+        "hear": "desert"
+       }
+      ],
+      "right": "desert",
+      "hint": "Dry land with little rain.",
+      "not_yet": "Not quite yet. Dessert is a treat. The camel walked across a desert.",
+      "then": [
+       {
+        "op": "replace",
+        "id": "t3",
+        "match": "dessert",
+        "with": "desert."
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "desert",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Desert! Now it makes sense.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Stop, reread, and fix."
+    }
+   ]
+  }
+ ]
+}

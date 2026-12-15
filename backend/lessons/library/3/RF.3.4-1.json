@@ -1,0 +1,364 @@
+{
+ "id": "rf-3-4-1",
+ "tag": "READING · KNOW WHAT YOU READ",
+ "title": "Read, then retell",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.3.4-1",
+  "name": "Read grade-level text with purpose and understanding",
+  "slip": "Reads fast but cannot retell"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Busy builders",
+  "problem": "Read the passage and retell it.",
+  "kid_answer": "",
+  "answer": "chew trees, build a dam, make a lodge",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read to understand, not to race. After each part, stop and ask: what just happened?",
+ "end": "Trees, then a dam, then a lodge!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short passage.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Busy builders",
+         "paragraphs": [
+          "Beavers are busy builders. First, they chew through small trees with their strong teeth. Then they drag the logs into a stream.",
+          "They pile up sticks and mud to make a dam. The water behind the dam turns into a pond. In the middle, the beavers build a snug home called a lodge."
+         ]
+        }
+       ]
+      },
+      "Read about beavers. Then let's retell it together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is it mostly about?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About...",
+      "options": [
+       {
+        "id": "teeth",
+        "t": "strong teeth",
+        "hear": "strong teeth"
+       },
+       {
+        "id": "home",
+        "t": "building a home",
+        "hear": "building a home"
+       }
+      ],
+      "right": "home",
+      "hint": "What do the beavers do from start to end?",
+      "reply": {
+       "teeth": [
+        "Lots of kids remember one detail and miss the big idea.",
+        "Teeth are in it, but the passage tells how beavers build a home."
+       ],
+       "home": "Yes! Let's retell it step by step."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First, they chew through small trees.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "First, they chew",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Next, they pile up sticks and mud to make a dam.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "They pile up",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The water turns into a pond, and they build a lodge.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "In the middle",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Retell it in a few words: trees, dam, pond, lodge.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "pn",
+         "piece": "panels",
+         "at": "full",
+         "big": true,
+         "panels": [
+          {
+           "icons": [
+            "tree"
+           ],
+           "t": "chew down trees"
+          },
+          {
+           "icons": [
+            "drop"
+           ],
+           "t": "build a dam"
+          },
+          {
+           "icons": [
+            "house"
+           ],
+           "t": "lodge in the pond"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pn"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Sea turtles hatch on the beach at night. The tiny turtles crawl toward the bright water. Then they swim far out to sea.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Read it. Then put the steps in order."
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Retell it",
+      "items": [
+       "swim to sea",
+       "hatch on sand",
+       "crawl to water"
+      ],
+      "right": [
+       1,
+       2,
+       0
+      ],
+      "hint": "What happens first?",
+      "not_yet": "Not quite yet. First they hatch. Then they crawl. Last, they swim.",
+      "after": "Hatch, crawl, swim!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read to understand, not to race. After each part, stop and ask: what just happened!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "Busy builders",
+       "paragraphs": [
+        "Beavers are busy builders. First, they chew through small trees with their strong teeth. Then they drag the logs into a stream.",
+        "They pile up sticks and mud to make a dam. The water behind the dam turns into a pond. In the middle, the beavers build a snug home called a lodge."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Retell it. Put the steps in order."
+     ]
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Retell it",
+      "items": [
+       "build a dam",
+       "chew down trees",
+       "make a lodge"
+      ],
+      "right": [
+       1,
+       0,
+       2
+      ],
+      "hint": "What did the beavers do first?",
+      "not_yet": "Not quite yet. First they chew down trees. Then the dam. Last, the lodge.",
+      "after": [
+       {
+        "t": "Trees, then a dam, then a lodge!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read to understand, then retell."
+    }
+   ]
+  }
+ ]
+}

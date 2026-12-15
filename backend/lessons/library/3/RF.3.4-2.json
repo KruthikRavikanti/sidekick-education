@@ -1,0 +1,427 @@
+{
+ "id": "rf-3-4-2",
+ "tag": "READING · READ LIKE YOU TALK",
+ "title": "Pause and feel it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.3.4-2",
+  "name": "Read prose and poetry aloud with accuracy, rate, and expression",
+  "slip": "Reads in a monotone with no phrasing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The wind",
+  "problem": "Read this poem aloud with expression.",
+  "kid_answer": "",
+  "answer": "pause at commas and line ends, and say the last line with feeling",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read in scoops, like you talk. Pause at commas. Let the end marks tell your voice what to do.",
+ "end": "Strong and excited!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short poem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "pm",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "The wind went wild,",
+          "it shook the door.",
+          "Then all was still.",
+          "It roared no more!"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How should this sound? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where do you take a short pause?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Pause...",
+      "options": [
+       {
+        "id": "every",
+        "t": "after every word",
+        "hear": "after every word"
+       },
+       {
+        "id": "comma",
+        "t": "at commas and line ends",
+        "hear": "at commas and line ends"
+       }
+      ],
+      "right": "comma",
+      "hint": "Look at the marks.",
+      "reply": {
+       "every": [
+        "Lots of kids read one word at a time, in a flat voice.",
+        "Read in scoops, like you talk. Pause at commas and at the end of a line."
+       ],
+       "comma": "Yes! Let's listen."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pm"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "scoops",
+       "at": "full",
+       "text": "The wind went wild, it shook the door.",
+       "after": [
+        3,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Read in scoops, like you talk. The wind went wild, it shook the door.",
+       "do": [
+        {
+         "op": "scoop",
+         "id": "s",
+         "after": [
+          3,
+          7
+         ],
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "A comma means a short pause.",
+       "do": [
+        {
+         "op": "stress",
+         "id": "s",
+         "i": 3,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "In a poem, pause a little at the end of each line.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "pm2",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "The wind went wild,",
+          "it shook the door.",
+          "Then all was still.",
+          "It roared no more!"
+         ],
+         "size": "big"
+        },
+        {
+         "op": "highlight",
+         "id": "pm2",
+         "line": 0,
+         "style": "under",
+         "when": 0.4
+        },
+        {
+         "op": "highlight",
+         "id": "pm2",
+         "line": 1,
+         "style": "under",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Then all was still. Say it softly.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "pm2",
+         "when": 0.1
+        },
+        {
+         "op": "highlight",
+         "id": "pm2",
+         "line": 2,
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "It roared no more! The ! makes it strong.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "pm2",
+         "when": 0.1
+        },
+        {
+         "op": "highlight",
+         "id": "pm2",
+         "line": 3,
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pm2"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "scoops",
+       "at": "full",
+       "text": "After the game, we ran home to eat.",
+       "after": [
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the word where the first scoop ends."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Where does the first scoop end?",
+      "on": "s2",
+      "right": [
+       2
+      ],
+      "hint": "Look for the comma.",
+      "not_yet": "Not quite yet. The comma tells you to pause. After the game, then a pause.",
+      "then": [
+       {
+        "op": "scoop",
+        "id": "s2",
+        "after": [
+         2,
+         7
+        ]
+       }
+      ],
+      "after": "After the game, pause, we ran home to eat."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read in scoops, like you talk. Pause at commas. Let the end marks tell your voice what to do!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "pm3",
+       "piece": "poem",
+       "at": "full",
+       "lines": [
+        "The wind went wild,",
+        "it shook the door.",
+        "Then all was still.",
+        "It roared no more!"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How should the last line sound?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The last line",
+      "must": true,
+      "options": [
+       {
+        "id": "flat",
+        "t": "flat",
+        "hear": "flat"
+       },
+       {
+        "id": "strong",
+        "t": "strong, with feeling",
+        "hear": "strong, with feeling"
+       }
+      ],
+      "right": "strong",
+      "hint": "Look at the end mark.",
+      "not_yet": "Not quite yet. The ! at the end means strong feeling.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "pm3",
+        "line": 3,
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Strong and excited!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Scoop it, pause, and feel it."
+    }
+   ]
+  }
+ ]
+}

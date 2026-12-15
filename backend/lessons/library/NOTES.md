@@ -185,3 +185,10 @@
 - The finish board and the end line must name the same things (the helpful sort ends on "Helpful people do things for others!", not on people the board doesn't show).
 - A long time phrase filled into a one-line sentence runs off the board; give the blank its own line.
 - swapword needs at least two options; big print wraps a six-word sentence badly, so the Watch uses the normal size.
+
+## Grade 3 foundational reading (RF.3.3, RF.3.4)
+- A flashcard's back hides the front word, so the back names the word too ("enough: e nuff"), or the kid sees a sound with no word.
+- A scoops piece put with its scoops already drawn answers a "where does the scoop end?" turn. Put it with only the last scoop and draw the rest after.
+- `replace` swaps the whole token, punctuation included: replace "dessert" with "desert." to keep the period.
+- An order turn's card must fit its ask: three items of about 12 letters each is the limit at full width.
+- When a poem is highlighted line by line, `clear` before each new line so only the line being read is lit.

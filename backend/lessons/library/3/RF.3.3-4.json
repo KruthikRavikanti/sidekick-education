@@ -1,0 +1,384 @@
+{
+ "id": "rf-3-3-4",
+ "tag": "READING · HEART WORDS",
+ "title": "Know it by heart",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.3.3-4",
+  "name": "Read irregularly spelled grade-level words",
+  "slip": "Sounds out irregular words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Island",
+  "problem": "Read: though, through, enough, island, special.",
+  "kid_answer": "",
+  "answer": "though, through, enough, island, special",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Some words break the rules. Spot the tricky part, then learn the word by heart.",
+ "end": "Enough! Here gh says f.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "flashcard",
+         "at": "full",
+         "front": "island",
+         "back": "island: eye land"
+        }
+       ]
+      },
+      "Island. Can you sound it out? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How do you say this word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Say it",
+      "options": [
+       {
+        "id": "is",
+        "t": "is land",
+        "hear": "is land"
+       },
+       {
+        "id": "eye",
+        "t": "eye land",
+        "hear": "island"
+       }
+      ],
+      "right": "eye",
+      "hint": "The s is quiet.",
+      "reply": {
+       "is": [
+        "Lots of kids sound out every letter.",
+        "But island breaks the rules. The s is quiet. It sounds like eye land."
+       ],
+       "eye": "Yes! Let's look at more."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Island. The s is quiet.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "f",
+         "part": "card",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "It sounds like eye land.",
+       "do": [
+        {
+         "op": "flip",
+         "id": "f",
+         "side": "back",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Enough. Here gh says f. E, nuff.",
+       "do": [
+        {
+         "op": "set",
+         "id": "f",
+         "front": "enough",
+         "back": "enough: e nuff",
+         "when": 0.1
+        },
+        {
+         "op": "flip",
+         "id": "f",
+         "side": "back",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Though rhymes with go.",
+       "do": [
+        {
+         "op": "set",
+         "id": "f",
+         "front": "though",
+         "back": "though: rhymes with go",
+         "when": 0.1
+        },
+        {
+         "op": "flip",
+         "id": "f",
+         "side": "back",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Through sounds like threw.",
+       "do": [
+        {
+         "op": "set",
+         "id": "f",
+         "front": "through",
+         "back": "through: sounds like threw",
+         "when": 0.1
+        },
+        {
+         "op": "flip",
+         "id": "f",
+         "side": "back",
+         "when": 0.5
+        }
+       ]
+      },
+      "Spot the tricky part. Then say it, spell it, and say it again."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "flashcard",
+       "at": "full",
+       "front": "answer",
+       "back": "answer: an ser"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How do you say this word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Say it",
+      "must": true,
+      "options": [
+       {
+        "id": "w",
+        "t": "an swer",
+        "hear": "an swer"
+       },
+       {
+        "id": "ser",
+        "t": "an ser",
+        "hear": "answer"
+       }
+      ],
+      "right": "ser",
+      "hint": "One letter is quiet.",
+      "not_yet": "Not quite yet. The w is quiet. It sounds like an ser.",
+      "then": [
+       {
+        "op": "flip",
+        "id": "f2",
+        "side": "back"
+       }
+      ],
+      "after": "Answer! The w is quiet."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some words break the rules. Spot the tricky part, then learn the word by heart!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "flashcard",
+       "at": "full",
+       "front": "enough",
+       "back": "enough: e nuff"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Enough. How do you say it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Say it",
+      "must": true,
+      "options": [
+       {
+        "id": "gh",
+        "t": "e no gh",
+        "hear": "e no g h"
+       },
+       {
+        "id": "nuff",
+        "t": "e nuff",
+        "hear": "enough"
+       }
+      ],
+      "right": "nuff",
+      "hint": "Here gh says f.",
+      "not_yet": "Not quite yet. In enough, gh says f: e nuff.",
+      "then": [
+       {
+        "op": "flip",
+        "id": "f3",
+        "side": "back"
+       }
+      ],
+      "after": [
+       {
+        "t": "Enough! Here gh says f.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Heart words: spot the tricky part."
+    }
+   ]
+  }
+ ]
+}

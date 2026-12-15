@@ -1,0 +1,432 @@
+{
+ "id": "rf-3-3-1",
+ "tag": "READING · WORD PARTS",
+ "title": "Parts have meanings",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.3.3-1",
+  "name": "Know meanings of common prefixes and derivational suffixes",
+  "slip": "Reads affixes but ignores meaning"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Rewrite, careless",
+  "problem": "What does \"re\" mean in \"rewrite\"? What does \"less\" mean in \"careless\"?",
+  "kid_answer": "",
+  "answer": "again; without",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Each part has a job. re means again. less means without. er means a person who.",
+ "end": "Again, and without!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "rewrite",
+          "careless"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What do the parts mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does re mean in rewrite?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "re means...",
+      "options": [
+       {
+        "id": "again",
+        "t": "again",
+        "hear": "again"
+       },
+       {
+        "id": "not",
+        "t": "not",
+        "hear": "not"
+       }
+      ],
+      "right": "again",
+      "hint": "If you rewrite a story, what do you do?",
+      "reply": {
+       "not": [
+        "Lots of kids read the part but skip what it means.",
+        "When you rewrite a story, you write it again. re means again."
+       ],
+       "again": "Yes! Let's look at each part."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "re",
+         "kind": "prefix"
+        },
+        {
+         "t": "write",
+         "kind": "base"
+        }
+       ]
+      },
+      {
+       "op": "split",
+       "id": "p",
+       "when": 0.2
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "re means again. Rewrite means write again.",
+       "do": [
+        {
+         "op": "means",
+         "id": "p",
+         "i": 0,
+         "text": "again",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "less means without. Careless means without care.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "p1",
+         "piece": "wordparts",
+         "at": "full",
+         "parts": [
+          {
+           "t": "care",
+           "kind": "base"
+          },
+          {
+           "t": "less",
+           "kind": "suffix"
+          }
+         ]
+        },
+        {
+         "op": "split",
+         "id": "p1",
+         "when": 0.2
+        },
+        {
+         "op": "means",
+         "id": "p1",
+         "i": 1,
+         "text": "without",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "er can mean a person who. A teacher is a person who teaches.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p1"
+        },
+        {
+         "op": "put",
+         "id": "p2",
+         "piece": "wordparts",
+         "at": "full",
+         "parts": [
+          {
+           "t": "teach",
+           "kind": "base"
+          },
+          {
+           "t": "er",
+           "kind": "suffix"
+          }
+         ]
+        },
+        {
+         "op": "split",
+         "id": "p2",
+         "when": 0.2
+        },
+        {
+         "op": "means",
+         "id": "p2",
+         "i": 1,
+         "text": "a person who",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "paint",
+         "kind": "base"
+        },
+        {
+         "t": "er",
+         "kind": "suffix"
+        }
+       ]
+      },
+      {
+       "op": "split",
+       "id": "p3"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does er mean in painter?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "er means...",
+      "must": true,
+      "options": [
+       {
+        "id": "again",
+        "t": "again",
+        "hear": "again"
+       },
+       {
+        "id": "person",
+        "t": "a person who",
+        "hear": "a person who"
+       }
+      ],
+      "right": "person",
+      "hint": "Who paints?",
+      "not_yet": "Not quite yet. A painter is a person who paints.",
+      "then": [
+       {
+        "op": "means",
+        "id": "p3",
+        "i": 1,
+        "text": "a person who"
+       }
+      ],
+      "after": "A person who paints!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each part has a job. re means again. less means without. er means a person who!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p3"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "again",
+        "without",
+        "a person who"
+       ],
+       "cards": [
+        "re",
+        "less",
+        "er"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Match each part to its meaning."
+     ]
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Match each part",
+      "on": "b3",
+      "right": {
+       "re": 0,
+       "less": 1,
+       "er": 2
+      },
+      "hint": "Think of rewrite, careless and teacher.",
+      "not_yet": "Not quite yet. Rewrite: again. Careless: without. Teacher: a person who.",
+      "after": [
+       {
+        "t": "Again, and without!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Every part has a job."
+    }
+   ]
+  }
+ ]
+}

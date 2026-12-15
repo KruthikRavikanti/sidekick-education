@@ -1,0 +1,439 @@
+{
+ "id": "rf-3-3-3",
+ "tag": "READING · LONG WORDS",
+ "title": "Read every beat",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.3.3-3",
+  "name": "Decode multisyllable words",
+  "slip": "Skips middle syllables"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Remember",
+  "problem": "Read: fantastic, remember, important, September.",
+  "kid_answer": "",
+  "answer": "fantastic, remember, important, September",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Cut a long word into beats. Every beat has a vowel. Read each beat, then put them together.",
+ "end": "Remember!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a long word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "remember"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do you read this word? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How do you read this word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read it",
+      "options": [
+       {
+        "id": "skip",
+        "t": "re ber",
+        "hear": "reeber"
+       },
+       {
+        "id": "all",
+        "t": "re mem ber",
+        "hear": "remember"
+       }
+      ],
+      "right": "all",
+      "hint": "Is there a beat in the middle?",
+      "reply": {
+       "skip": [
+        "Lots of kids skip the beat in the middle.",
+        "Look for every vowel. There's an e in the middle: mem."
+       ],
+       "all": "Yes! Let's cut it into beats."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "syllables",
+       "at": "full",
+       "word": "fantastic",
+       "parts": [
+        "fan",
+        "tas",
+        "tic"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Cut a long word into beats.",
+       "do": [
+        {
+         "op": "split",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Every beat has a vowel.",
+       "do": [
+        {
+         "op": "vowels",
+         "id": "s",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Read each beat. Fan, tas, tic. Fantastic!",
+       "do": [
+        {
+         "op": "clap",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Important: im, por, tant. Don't skip the middle.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "s1",
+         "piece": "syllables",
+         "at": "full",
+         "word": "important",
+         "parts": [
+          "im",
+          "por",
+          "tant"
+         ]
+        },
+        {
+         "op": "split",
+         "id": "s1",
+         "when": 0.3
+        },
+        {
+         "op": "vowels",
+         "id": "s1",
+         "show": true,
+         "when": 0.5
+        },
+        {
+         "op": "clap",
+         "id": "s1",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "September"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How do you read this month?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read it",
+      "must": true,
+      "options": [
+       {
+        "id": "skip",
+        "t": "Sep ber",
+        "hear": "Sepber"
+       },
+       {
+        "id": "all",
+        "t": "Sep tem ber",
+        "hear": "September"
+       }
+      ],
+      "right": "all",
+      "hint": "Look for the vowel in the middle.",
+      "not_yet": "Not quite yet. There's a beat in the middle: tem.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "s2",
+        "piece": "syllables",
+        "at": "full",
+        "word": "September",
+        "parts": [
+         "Sep",
+         "tem",
+         "ber"
+        ]
+       },
+       {
+        "op": "split",
+        "id": "s2"
+       },
+       {
+        "op": "clap",
+        "id": "s2"
+       }
+      ],
+      "after": "Sep, tem, ber. September!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Cut a long word into beats. Every beat has a vowel. Read each beat, then put them together!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "remember"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you read it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read it",
+      "must": true,
+      "options": [
+       {
+        "id": "skip",
+        "t": "re ber",
+        "hear": "reeber"
+       },
+       {
+        "id": "all",
+        "t": "re mem ber",
+        "hear": "remember"
+       }
+      ],
+      "right": "all",
+      "hint": "Find every vowel.",
+      "not_yet": "Not quite yet. Don't skip the middle beat: mem.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "s3",
+        "piece": "syllables",
+        "at": "full",
+        "word": "remember",
+        "parts": [
+         "re",
+         "mem",
+         "ber"
+        ]
+       },
+       {
+        "op": "split",
+        "id": "s3"
+       },
+       {
+        "op": "clap",
+        "id": "s3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Remember!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Every beat has a vowel. Read them all."
+    }
+   ]
+  }
+ ]
+}

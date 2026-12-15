@@ -1,0 +1,448 @@
+{
+ "id": "rf-3-3-2",
+ "tag": "READING · LONG ENDINGS",
+ "title": "Read the ending too",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.3.3-2",
+  "name": "Decode words with common Latin suffixes (-able, -ment)",
+  "slip": "Drops the suffix"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Enjoyment",
+  "problem": "Read: comfortable, enjoyment, celebration, invisible.",
+  "kid_answer": "",
+  "answer": "comfortable, enjoyment, celebration, invisible",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find the main word first. Then read the ending: able, ible, ment, tion. tion sounds like shun.",
+ "end": "Comfortable!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a long word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "enjoyment"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do you read this word? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How do you read this word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read it",
+      "options": [
+       {
+        "id": "enjoy",
+        "t": "enjoy",
+        "hear": "enjoy"
+       },
+       {
+        "id": "ment",
+        "t": "enjoyment",
+        "hear": "enjoyment"
+       }
+      ],
+      "right": "ment",
+      "hint": "Look at the end.",
+      "reply": {
+       "enjoy": [
+        "Lots of kids read the main word and drop the ending.",
+        "There's more after enjoy: ment."
+       ],
+       "ment": "Yes! Let's see the parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "enjoy",
+         "kind": "base"
+        },
+        {
+         "t": "ment",
+         "kind": "suffix"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Find the main word: enjoy.",
+       "do": [
+        {
+         "op": "split",
+         "id": "p",
+         "when": 0.4
+        }
+       ]
+      },
+      "Then read the ending: ment. Enjoyment.",
+      {
+       "t": "Comfortable works the same way: comfort, then able.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "p1",
+         "piece": "wordparts",
+         "at": "full",
+         "parts": [
+          {
+           "t": "comfort",
+           "kind": "base"
+          },
+          {
+           "t": "able",
+           "kind": "suffix"
+          }
+         ]
+        },
+        {
+         "op": "split",
+         "id": "p1",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The ending tion sounds like shun. Cel, e, bra, tion. Celebration.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p1"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "syllables",
+         "at": "full",
+         "word": "celebration",
+         "parts": [
+          "cel",
+          "e",
+          "bra",
+          "tion"
+         ]
+        },
+        {
+         "op": "split",
+         "id": "s",
+         "when": 0.3
+        },
+        {
+         "op": "clap",
+         "id": "s",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "washable"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the main word and the ending. How do you read it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read it",
+      "must": true,
+      "options": [
+       {
+        "id": "wash",
+        "t": "wash",
+        "hear": "wash"
+       },
+       {
+        "id": "able",
+        "t": "washable",
+        "hear": "wash able"
+       }
+      ],
+      "right": "able",
+      "hint": "Look at the end.",
+      "not_yet": "Not quite yet. There's an ending too: able.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "p2",
+        "piece": "wordparts",
+        "at": "full",
+        "parts": [
+         {
+          "t": "wash",
+          "kind": "base"
+         },
+         {
+          "t": "able",
+          "kind": "suffix"
+         }
+        ]
+       },
+       {
+        "op": "split",
+        "id": "p2"
+       }
+      ],
+      "after": "Wash, able. Washable!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the main word first. Then read the ending: able, ible, ment, tion. tion sounds like shun!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "comfortable"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you read it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read it",
+      "must": true,
+      "options": [
+       {
+        "id": "comfort",
+        "t": "comfort",
+        "hear": "comfort"
+       },
+       {
+        "id": "able",
+        "t": "comfortable",
+        "hear": "comfort able"
+       }
+      ],
+      "right": "able",
+      "hint": "Look at the end.",
+      "not_yet": "Not quite yet. Read the ending too: able.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "p3",
+        "piece": "wordparts",
+        "at": "full",
+        "parts": [
+         {
+          "t": "comfort",
+          "kind": "base"
+         },
+         {
+          "t": "able",
+          "kind": "suffix"
+         }
+        ]
+       },
+       {
+        "op": "split",
+        "id": "p3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Comfortable!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read the main word, then the ending."
+    }
+   ]
+  }
+ ]
+}
