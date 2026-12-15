@@ -1,0 +1,390 @@
+{
+ "id": "g7-l3-1",
+ "tag": "WORD CHOICE · CONCISE",
+ "title": "Say it once, clearly",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.7.3-1",
+  "name": "Choose language that expresses ideas precisely and concisely, removing redundancy",
+  "slip": "Writes the same idea two or three times"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Too many words",
+  "problem": "Tighten: \"In my opinion, I think that the reason why he left is because he was tired.\" Cut the repeat: \"a free gift\"",
+  "kid_answer": "",
+  "answer": "He left because he was tired; a gift",
+  "open": true
+ },
+ "facts": [
+  "15 - 6 = 9"
+ ],
+ "trick": "Cut words that repeat an idea or add nothing, like in my opinion or free gift. Say it once, clearly.",
+ "end": "Say it once, clearly!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "text",
+         "at": "full",
+         "text": "In my opinion, I think that the reason why he left is because he was tired.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Here's a wordy sentence."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do \"in my opinion\" and \"I think\" say the same thing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same thing?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Read them both. Do they add anything new?",
+      "reply": {
+       "no": [
+        "Lots of kids keep both.",
+        "They say the same thing. One is enough, and often you need neither."
+       ],
+       "yes": "Right! Let's cut the repeats."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's another wordy sentence.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tighten",
+         "at": "full",
+         "text": "At this point in time, we are currently waiting for the bus that is late."
+        }
+       ]
+      },
+      {
+       "t": "At this point in time just means now. Cut it.",
+       "do": [
+        {
+         "op": "cut",
+         "id": "w",
+         "from": 0,
+         "to": 4,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Currently means now too. Cut it.",
+       "do": [
+        {
+         "op": "cut",
+         "id": "w",
+         "i": 7,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Same idea, 15 words down to 9.",
+       "do": [
+        {
+         "op": "clean",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "tighten",
+       "at": "full",
+       "text": "She gave me a free gift."
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Cut the repeat in \"a free gift.\""
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tighter",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a gift",
+        "hear": "a gift"
+       },
+       {
+        "id": "no",
+        "t": "a free present",
+        "hear": "a free present"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is a gift ever not free?",
+      "not_yet": "Not quite yet. Every gift is free, so free just repeats the idea.",
+      "then": [
+       {
+        "op": "cut",
+        "id": "y",
+        "i": 4
+       },
+       {
+        "op": "clean",
+        "id": "y"
+       }
+      ],
+      "after": "A gift!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Cut words that repeat an idea or add nothing, like in my opinion or free gift. Say it once, clearly!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "He left because he was tired."
+       },
+       "right": {
+        "title": "B",
+        "text": "I think he left because he was tired."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the tightest way to say it, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tightest",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does \"I think\" add anything?",
+      "not_yet": "Not quite yet. B still has \"I think,\" which adds nothing. A says it once: he left because he was tired.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "tighten",
+        "at": "full",
+        "text": "In my opinion, I think that the reason why he left is because he was tired."
+       },
+       {
+        "op": "cut",
+        "id": "f2",
+        "from": 0,
+        "to": 8
+       },
+       {
+        "op": "cut",
+        "id": "f2",
+        "i": 11
+       },
+       {
+        "op": "clean",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Say it once, clearly!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Say it once, clearly."
+    }
+   ]
+  }
+ ]
+}

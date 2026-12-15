@@ -1,0 +1,452 @@
+{
+ "id": "g7-l2-2",
+ "tag": "SPELLING · TRICKY WORDS",
+ "title": "Know the tricky spot",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.7.2-2",
+  "name": "Spell correctly",
+  "slip": "Trusts spell check to catch everything"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Tricky words",
+  "problem": "Spell: embarrass, occasion, recommend, rhythm. Is spell check enough?",
+  "kid_answer": "",
+  "answer": "All four correct; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find the tricky spot in a hard word, like the double letters, and remember it. Spell check misses real words that don't fit the sentence.",
+ "end": "Know the tricky spot!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are four words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "embarrass  occasion",
+          "recommend  rhythm"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Four tricky words."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Will spell check always catch your mistakes?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What if you type a real word that doesn't fit?",
+      "reply": {
+       "yes": [
+        "Lots of kids trust spell check completely.",
+        "Spell check misses real words that don't fit, like desert for dessert."
+       ],
+       "no": "Right! Let's learn the tricky spots."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Embarrass has two pairs: double r and double s.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tiles",
+         "at": "full",
+         "tiles": [
+          "em",
+          "ba",
+          "rr",
+          "a",
+          "ss"
+         ],
+         "kind": "word"
+        },
+        {
+         "op": "style",
+         "id": "w",
+         "tiles": [
+          2,
+          4
+         ],
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "Think: I turned really red, so shy.",
+      {
+       "t": "Rhythm has no a, e, i, o or u. The y does the vowel's job.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "tiles",
+         "at": "full",
+         "tiles": [
+          "rh",
+          "y",
+          "thm"
+         ],
+         "kind": "word"
+        },
+        {
+         "op": "style",
+         "id": "w2",
+         "tiles": [
+          1
+         ],
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Occasion has a double c, but just one s.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w2"
+        },
+        {
+         "op": "put",
+         "id": "w3",
+         "piece": "tiles",
+         "at": "full",
+         "tiles": [
+          "o",
+          "cc",
+          "a",
+          "s",
+          "ion"
+         ],
+         "kind": "word"
+        },
+        {
+         "op": "style",
+         "id": "w3",
+         "tiles": [
+          1
+         ],
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "style",
+         "id": "w3",
+         "tiles": [
+          3
+         ],
+         "style": "lime",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w3"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "proofread",
+       "at": "full",
+       "text": "We had cake for desert.",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Spell check finds nothing here. Is spell check enough?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is desert the right word for cake?",
+      "not_yet": "Not quite yet. Desert is a real word, so spell check misses it. It should be dessert.",
+      "then": [
+       {
+        "op": "fix",
+        "id": "y",
+        "i": 4,
+        "kind": "spell",
+        "with": "dessert."
+       },
+       {
+        "op": "clean",
+        "id": "y"
+       }
+      ],
+      "after": "Not enough!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the tricky spot in a hard word, like the double letters, and remember it. Spell check misses real words that don't fit the sentence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "re _ o _ _ end"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which spelling of recommend is right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Recommend",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "recommend",
+        "hear": "recommend"
+       },
+       {
+        "id": "a",
+        "t": "reccomend",
+        "hear": "reccomend"
+       }
+      ],
+      "right": "ok",
+      "hint": "One c, then two m's.",
+      "not_yet": "Not quite yet. Recommend has one c and a double m.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "tiles",
+        "at": "full",
+        "tiles": [
+         "re",
+         "c",
+         "o",
+         "mm",
+         "end"
+        ],
+        "kind": "word"
+       },
+       {
+        "op": "style",
+        "id": "f2",
+        "tiles": [
+         1
+        ],
+        "style": "lime"
+       },
+       {
+        "op": "style",
+        "id": "f2",
+        "tiles": [
+         3
+        ],
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Know the tricky spot!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Know the tricky spot."
+    }
+   ]
+  }
+ ]
+}

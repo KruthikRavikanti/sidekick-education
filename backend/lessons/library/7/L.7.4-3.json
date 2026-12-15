@@ -1,0 +1,370 @@
+{
+ "id": "g7-l4-3",
+ "tag": "WORDS · DICTIONARY",
+ "title": "Pick the meaning that fits",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.7.4-3",
+  "name": "Use references",
+  "slip": "Takes the first meaning listed"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Look it up",
+  "problem": "Look up \"conduct\" as a noun and as a verb. Which fits \"her conduct was excellent\"?",
+  "kid_answer": "",
+  "answer": "Behavior; to lead or carry out; the noun",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A dictionary gives many meanings. Check how the word works in your sentence, then pick the meaning that fits.",
+ "end": "Pick the meaning that fits!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "text",
+         "at": "full",
+         "text": "Her conduct was excellent.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Her conduct was excellent."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the first meaning in the dictionary always fit?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A word can have many meanings.",
+      "reply": {
+       "yes": [
+        "Lots of kids grab the first meaning.",
+        "Check how the word is used, then pick the meaning that fits."
+       ],
+       "no": "Right! Let's look one up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's bear in a dictionary. It has three meanings.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "dictionary",
+         "at": "full",
+         "word": "bear",
+         "say": "bair",
+         "kind": "noun, verb",
+         "meanings": [
+          "(noun) a large animal",
+          "(verb) to carry",
+          "(verb) to put up with"
+         ],
+         "guides": [
+          "beach",
+          "beast"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "In \"I can't bear the noise,\" bear is doing something, so it's a verb.",
+      {
+       "t": "Which verb meaning fits? To put up with.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "meaning": 3,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "conduct",
+       "say": "CON-duct / con-DUCT",
+       "kind": "noun, verb",
+       "meanings": [
+        "(noun) the way you behave",
+        "(verb) to lead or guide",
+        "(verb) to carry out"
+       ],
+       "guides": [
+        "condor",
+        "cone"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Here's conduct. Which meaning is the noun?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The noun",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the way you behave",
+        "hear": "the way you behave"
+       },
+       {
+        "id": "no",
+        "t": "to lead or guide",
+        "hear": "to lead or guide"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look for the word noun in the meanings.",
+      "not_yet": "Not quite yet. The noun meaning is the way you behave. To lead or guide is a verb.",
+      "then": [
+       {
+        "op": "color",
+        "id": "y",
+        "meaning": 1
+       }
+      ],
+      "after": "The way you behave!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A dictionary gives many meanings. Check how the word works in your sentence, then pick the meaning that fits!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "conduct",
+       "say": "CON-duct / con-DUCT",
+       "kind": "noun, verb",
+       "meanings": [
+        "(noun) the way you behave",
+        "(verb) to lead or guide",
+        "(verb) to carry out"
+       ],
+       "guides": [
+        "condor",
+        "cone"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which meaning fits \"her conduct was excellent\"?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the noun: behavior",
+        "hear": "the noun: behavior"
+       },
+       {
+        "id": "no",
+        "t": "the verb: to lead",
+        "hear": "the verb: to lead"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is conduct a thing she has, or something she does here?",
+      "not_yet": "Not quite yet. Her conduct is a thing, her behavior, so it's the noun.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "meaning": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Pick the meaning that fits!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pick the meaning that fits."
+    }
+   ]
+  }
+ ]
+}

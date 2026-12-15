@@ -1,0 +1,387 @@
+{
+ "id": "g7-l5-3",
+ "tag": "WORDS · SHADES OF MEANING",
+ "title": "Pick the exact shade",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.7.5-3",
+  "name": "Distinguish connotations (refined, respectful, polite, diplomatic)",
+  "slip": "Swaps words that are close but not the same"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Good manners",
+  "problem": "Order from least to most formal: polite, diplomatic, respectful, refined. Do \"polite\" and \"diplomatic\" mean exactly the same?",
+  "kid_answer": "",
+  "answer": "Polite, respectful, diplomatic, refined, with reasons; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Words with nearly the same meaning can feel different. Line them up and choose the one with the exact shade you mean.",
+ "end": "Pick the exact shade!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are four words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "polite  diplomatic",
+          "respectful  refined"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Four words about good manners."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do these four words mean exactly the same thing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exactly?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would you call a fancy dinner guest polite or refined?",
+      "reply": {
+       "yes": [
+        "Lots of kids swap them freely.",
+        "They're close, but each has its own shade."
+       ],
+       "no": "Right! Let's line them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here are words for smart, from a little to a lot.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "shades",
+         "at": "full",
+         "words": [
+          "smart",
+          "clever",
+          "brilliant"
+         ],
+         "ends": [
+          "a little",
+          "a lot"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Smart is plain. Clever adds quick thinking. Brilliant is the strongest.",
+      {
+       "t": "Now our four manners words, from plain to most formal.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "shades",
+         "at": "full",
+         "words": [
+          "polite",
+          "respectful",
+          "diplomatic",
+          "refined"
+         ],
+         "ends": [
+          "plain",
+          "most formal"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Polite is basic good manners. Respectful shows you value someone.",
+      "Diplomatic means careful with feelings in a tricky moment. Refined is elegant and formal."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "polite = diplomatic?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Do polite and diplomatic mean exactly the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Think of settling an argument without hurting anyone.",
+      "not_yet": "Not quite yet. Polite is good manners. Diplomatic is being careful with feelings when things are tricky.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "diplomatic: careful in a tricky moment"
+       }
+      ],
+      "after": "Not the same!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Words with nearly the same meaning can feel different. Line them up and choose the one with the exact shade you mean!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "shades",
+       "at": "full",
+       "words": [
+        "polite",
+        "respectful",
+        "diplomatic",
+        "refined"
+       ],
+       "ends": [
+        "plain",
+        "most formal"
+       ],
+       "big": true,
+       "open": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which of polite, diplomatic, respectful and refined is the most formal?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Most formal",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "refined",
+        "hear": "refined"
+       },
+       {
+        "id": "no",
+        "t": "polite",
+        "hear": "polite"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which word sounds like a fancy dinner?",
+      "not_yet": "Not quite yet. Polite is everyday manners. Refined is the most elegant and formal.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "tiles": [
+         "polite",
+         "respectful",
+         "diplomatic",
+         "refined"
+        ]
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "i": 3,
+        "on": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Pick the exact shade!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pick the exact shade."
+    }
+   ]
+  }
+ ]
+}

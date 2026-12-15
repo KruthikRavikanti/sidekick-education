@@ -1,0 +1,419 @@
+{
+ "id": "g7-l4-2",
+ "tag": "WORDS · ROOTS",
+ "title": "Find the root, find the meaning",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.7.4-2",
+  "name": "Use Greek or Latin affixes and roots (belligerent, bellicose)",
+  "slip": "Ignores the root inside a long word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Word roots",
+  "problem": "\"Bell\" means war. What might \"belligerent\" mean? \"Bene\" means good. What is a benefit?",
+  "kid_answer": "",
+  "answer": "Eager to fight; something good",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find a root you know inside a long word. Its meaning is a big clue to the whole word.",
+ "end": "Find the root, find the meaning!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a root.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "rootfamily",
+         "at": "full",
+         "root": "bell",
+         "means": "war",
+         "words": [
+          {
+           "w": "rebellion",
+           "means": "a fight against rulers"
+          },
+          {
+           "w": "belligerent",
+           "means": "eager to fight"
+          }
+         ]
+        }
+       ]
+      },
+      "Two words with the root bell."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does bell in belligerent mean a bell that rings?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A ringing bell?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The root comes from Latin.",
+      "reply": {
+       "yes": [
+        "Lots of kids think of a ringing bell.",
+        "Here bell comes from Latin and means war."
+       ],
+       "no": "Right! It means war."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The root port means carry.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "rootfamily",
+         "at": "full",
+         "root": "port",
+         "means": "carry",
+         "words": [
+          {
+           "w": "portable",
+           "means": "can be carried"
+          },
+          {
+           "w": "transport",
+           "means": "carry across"
+          },
+          {
+           "w": "export",
+           "means": "carry out of a country"
+          }
+         ]
+        },
+        {
+         "op": "root",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Portable: can be carried.",
+       "do": [
+        {
+         "op": "means",
+         "id": "w",
+         "i": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Transport: carry across. Export: carry out of a country.",
+       "do": [
+        {
+         "op": "means",
+         "id": "w",
+         "i": 1,
+         "when": 0.3
+        },
+        {
+         "op": "means",
+         "id": "w",
+         "i": 2,
+         "when": 0.7
+        }
+       ]
+      },
+      "Knowing one root unlocks a whole family of words."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "bene",
+       "means": "good",
+       "words": [
+        {
+         "w": "benefit",
+         "means": "something good"
+        },
+        {
+         "w": "benevolent",
+         "means": "wishing good"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Bene means good. What is a benefit?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Benefit",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "something good",
+        "hear": "something good"
+       },
+       {
+        "id": "a",
+        "t": "something broken",
+        "hear": "something broken"
+       },
+       {
+        "id": "b",
+        "t": "a kind of bench",
+        "hear": "a kind of bench"
+       }
+      ],
+      "right": "ok",
+      "hint": "Bene means good.",
+      "not_yet": "Not quite yet. Bene means good, so a benefit is something good.",
+      "then": [
+       {
+        "op": "root",
+        "id": "y"
+       },
+       {
+        "op": "means",
+        "id": "y",
+        "i": 0
+       }
+      ],
+      "after": "Something good!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find a root you know inside a long word. Its meaning is a big clue to the whole word!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "bell",
+       "means": "war",
+       "words": [
+        {
+         "w": "rebellion",
+         "means": "a fight against rulers"
+        },
+        {
+         "w": "belligerent",
+         "means": "eager to fight"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Bell means war. What might belligerent mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Belligerent",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "eager to fight",
+        "hear": "eager to fight"
+       },
+       {
+        "id": "a",
+        "t": "very loud",
+        "hear": "very loud"
+       },
+       {
+        "id": "b",
+        "t": "calm and quiet",
+        "hear": "calm and quiet"
+       }
+      ],
+      "right": "ok",
+      "hint": "Bell means war.",
+      "not_yet": "Not quite yet. Bell means war, so belligerent means eager to fight.",
+      "then": [
+       {
+        "op": "root",
+        "id": "f"
+       },
+       {
+        "op": "means",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Find the root, find the meaning!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the root, find the meaning."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,423 @@
+{
+ "id": "g7-l2-1",
+ "tag": "PUNCTUATION · DESCRIBING WORDS",
+ "title": "If and fits, add a comma",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.7.2-1",
+  "name": "Use a comma to separate coordinate adjectives (a fascinating, enjoyable movie)",
+  "slip": "Leaves the comma out, or adds it everywhere"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Comma or not?",
+  "problem": "Add a comma if needed: \"It was a fascinating enjoyable movie.\" \"He wore an old green shirt.\" Does \"and\" fit between \"old\" and \"green\"?",
+  "kid_answer": "",
+  "answer": "fascinating, enjoyable movie; no comma in old green shirt; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Try putting and between two describing words. If it sounds right, put a comma there. If it sounds odd, leave the comma out.",
+ "end": "If and fits, add a comma!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "commas",
+         "at": "full",
+         "job": "adjectives",
+         "before": "It was a",
+         "parts": [
+          "fascinating",
+          "enjoyable"
+         ],
+         "after": "movie",
+         "big": true
+        }
+       ]
+      },
+      "Two describing words in a row."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do two describing words in a row always need a comma?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Some pairs sound odd with and between them.",
+      "reply": {
+       "yes": [
+        "Lots of kids add a comma every time.",
+        "Only when and would fit between the two words."
+       ],
+       "no": "Right! Let's test them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's a cold rainy day.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "commas",
+         "at": "full",
+         "job": "adjectives",
+         "before": "It was a",
+         "parts": [
+          "cold",
+          "rainy"
+         ],
+         "after": "day",
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "Try and between them: cold and rainy day. That sounds right.",
+       "do": [
+        {
+         "op": "test",
+         "id": "w",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "So a comma goes between them.",
+       "do": [
+        {
+         "op": "place",
+         "id": "w",
+         "when": 0.3
+        },
+        {
+         "op": "rule",
+         "id": "w",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Now a big brown dog. Big and brown dog sounds odd.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "commas",
+         "at": "full",
+         "job": "adjectives",
+         "before": "We saw a",
+         "parts": [
+          "big",
+          "brown"
+         ],
+         "after": "dog",
+         "big": true,
+         "coordinate": false
+        },
+        {
+         "op": "test",
+         "id": "w2",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "So no comma there.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "w2",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "commas",
+       "at": "full",
+       "job": "adjectives",
+       "before": "He wore an",
+       "parts": [
+        "old",
+        "green"
+       ],
+       "after": "shirt",
+       "big": true,
+       "coordinate": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does and fit between old and green?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Does and fit?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Say old and green shirt out loud.",
+      "not_yet": "Not quite yet. Old and green shirt sounds odd, so and doesn't fit. No comma.",
+      "then": [
+       {
+        "op": "test",
+        "id": "y"
+       },
+       {
+        "op": "rule",
+        "id": "y"
+       }
+      ],
+      "after": "No comma!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Try putting and between two describing words. If it sounds right, put a comma there. If it sounds odd, leave the comma out!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "commas",
+       "at": "full",
+       "job": "adjectives",
+       "before": "It was a",
+       "parts": [
+        "fascinating",
+        "enjoyable"
+       ],
+       "after": "movie",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does \"a fascinating enjoyable movie\" need a comma?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Comma?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, a comma",
+        "hear": "yes, a comma"
+       },
+       {
+        "id": "no",
+        "t": "no comma",
+        "hear": "no comma"
+       }
+      ],
+      "right": "ok",
+      "hint": "Say fascinating and enjoyable movie.",
+      "not_yet": "Not quite yet. Fascinating and enjoyable movie sounds right, so a comma goes between them.",
+      "then": [
+       {
+        "op": "test",
+        "id": "f"
+       },
+       {
+        "op": "place",
+        "id": "f"
+       },
+       {
+        "op": "rule",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "If and fits, add a comma!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "If and fits, add a comma."
+    }
+   ]
+  }
+ ]
+}

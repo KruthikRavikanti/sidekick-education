@@ -1,0 +1,374 @@
+{
+ "id": "g7-l5-1",
+ "tag": "WORDS · ALLUSIONS",
+ "title": "Find the story behind it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.7.5-1",
+  "name": "Interpret figures of speech (literary, biblical, mythological allusions)",
+  "slip": "Misses the famous story a phrase borrows"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Famous stories",
+  "problem": "\"He met his Waterloo.\" What does this allusion mean? \"An Achilles' heel\" is?",
+  "kid_answer": "",
+  "answer": "A final defeat; a weak spot",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An allusion borrows a famous story. Ask who or what it comes from and what they are known for, and the meaning follows.",
+ "end": "Find the story behind it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a phrase.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "allusion",
+         "at": "full",
+         "big": true,
+         "word": "met his Waterloo",
+         "from": "?",
+         "known": "?",
+         "means": "?"
+        }
+       ]
+      },
+      "He met his Waterloo."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is Waterloo just a place name here?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just a place?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What famous thing happened at Waterloo?",
+      "reply": {
+       "yes": [
+        "Lots of kids miss the borrowed story.",
+        "Waterloo is where Napoleon lost his last battle. The phrase borrows that story."
+       ],
+       "no": "Right! It borrows a story."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's one: a Herculean task.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "allusion",
+         "at": "full",
+         "big": true,
+         "word": "a Herculean task",
+         "from": "?",
+         "known": "?",
+         "means": "?"
+        }
+       ]
+      },
+      {
+       "t": "It comes from Hercules, a hero in Greek myths.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "from",
+         "value": "Hercules, a Greek hero",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "He was known for doing jobs that seemed impossible.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "known",
+         "value": "jobs that seemed impossible",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So a Herculean task is a very hard job.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "means",
+         "value": "a very hard job",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "allusion",
+       "at": "full",
+       "big": true,
+       "word": "an Achilles' heel",
+       "from": "Achilles, a Greek hero",
+       "known": "his heel was his only weak spot",
+       "means": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is an Achilles' heel?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Achilles' heel",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a weak spot",
+        "hear": "a weak spot"
+       },
+       {
+        "id": "a",
+        "t": "a fast runner",
+        "hear": "a fast runner"
+       }
+      ],
+      "right": "ok",
+      "hint": "What was Achilles' heel known for?",
+      "not_yet": "Not quite yet. His heel was his only weak spot, so an Achilles' heel is a weak spot.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "means",
+        "value": "a weak spot"
+       }
+      ],
+      "after": "A weak spot!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An allusion borrows a famous story. Ask who or what it comes from and what they are known for, and the meaning follows!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "allusion",
+       "at": "full",
+       "big": true,
+       "word": "met his Waterloo",
+       "from": "Napoleon at Waterloo",
+       "known": "he lost his last battle there",
+       "means": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does \"He met his Waterloo\" mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Waterloo",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a final defeat",
+        "hear": "a final defeat"
+       },
+       {
+        "id": "b",
+        "t": "a big win",
+        "hear": "a big win"
+       }
+      ],
+      "right": "ok",
+      "hint": "What happened to Napoleon at Waterloo?",
+      "not_yet": "Not quite yet. Napoleon lost his last battle at Waterloo, so it means a final defeat.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "means",
+        "value": "a final defeat"
+       }
+      ],
+      "after": [
+       {
+        "t": "Find the story behind it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the story behind it."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,414 @@
+{
+ "id": "g7-l1-3",
+ "tag": "GRAMMAR · MODIFIERS",
+ "title": "Keep the describer next to its word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.7.1-3",
+  "name": "Place phrases and clauses to avoid misplaced and dangling modifiers",
+  "slip": "Writes describing phrases that point at the wrong word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Who was walking?",
+  "problem": "Fix: \"Walking to school, the rain soaked me.\" Fix: \"I saw a dog running down the street in my pajamas.\"",
+  "kid_answer": "",
+  "answer": "Walking to school, I got soaked by the rain; In my pajamas, I saw a dog running down the street",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A describing phrase points at the word right next to it. Put the person or thing it describes right beside it.",
+ "end": "Keep the describer next to its word!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "text",
+         "at": "full",
+         "text": "Walking to school, the rain soaked me.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Walking to school, the rain soaked me."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Was the rain walking to school?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The rain?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who was really walking?",
+      "reply": {
+       "yes": [
+        "Lots of kids read right past this.",
+        "The phrase sits next to the rain, so it sounds like the rain was walking. Silly!"
+       ],
+       "no": "Right! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Running for the bus, my backpack fell open.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "refers",
+         "at": "full",
+         "text": "Running for the bus, my backpack fell open.",
+         "from": [
+          0,
+          3
+         ],
+         "to": 5,
+         "kind": "describer"
+        }
+       ]
+      },
+      {
+       "t": "The phrase points at the word next to it: my backpack.",
+       "do": [
+        {
+         "op": "point",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "But a backpack can't run! The phrase dangles.",
+      {
+       "t": "Fix it by putting the runner next to the phrase.",
+       "do": [
+        {
+         "op": "rewrite",
+         "id": "w",
+         "text": "Running for the bus, I felt my backpack fall open.",
+         "to": 4,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "In my pajamas, I saw a dog running down the street."
+       },
+       "right": {
+        "title": "B",
+        "text": "I saw a dog in my pajamas running down the street."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Your turn! Here are two fixes for: I saw a dog running down the street in my pajamas.",
+      "Which one is clear, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Clear fix",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who was wearing the pajamas?",
+      "not_yet": "Not quite yet. In B, it sounds like the dog wore my pajamas. A puts the phrase right next to I.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "refers",
+        "at": "full",
+        "text": "I saw a dog running down the street in my pajamas.",
+        "from": [
+         8,
+         10
+        ],
+        "to": 7,
+        "kind": "describer"
+       },
+       {
+        "op": "point",
+        "id": "y2"
+       },
+       {
+        "op": "rewrite",
+        "id": "y2",
+        "text": "In my pajamas, I saw a dog running down the street.",
+        "to": 3
+       }
+      ],
+      "after": "Clear now!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A describing phrase points at the word right next to it. Put the person or thing it describes right beside it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Walking to school, I got soaked by the rain."
+       },
+       "right": {
+        "title": "B",
+        "text": "Walking to school, the rain soaked me."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which fix of \"Walking to school, the rain soaked me\" is clear, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Clear fix",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who was walking? Find the fix that puts them next to the phrase.",
+      "not_yet": "Not quite yet. In B, the rain is still walking. A puts I right after the phrase.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "refers",
+        "at": "full",
+        "text": "Walking to school, the rain soaked me.",
+        "from": [
+         0,
+         2
+        ],
+        "to": 4,
+        "kind": "describer"
+       },
+       {
+        "op": "point",
+        "id": "f2"
+       },
+       {
+        "op": "rewrite",
+        "id": "f2",
+        "text": "Walking to school, I got soaked by the rain.",
+        "to": 3
+       }
+      ],
+      "after": [
+       {
+        "t": "Keep the describer next to its word!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Keep the describer next to its word."
+    }
+   ]
+  }
+ ]
+}

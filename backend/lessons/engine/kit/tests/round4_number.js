@@ -486,3 +486,13 @@ ok('write: a long line is fine at small size', run('write', { lines: ['The exper
   ok('twodots: no overlap, ranges 2', n.text.includes('no overlap') && n.text.includes('range 2'), n.text);
   refuses('twodots: refuses data off the scale', () => run('twodots', { a: { data: [1, 2, 30] }, b: { data: [1, 2, 3] }, min: 0, max: 10, step: 1 }));
 }
+
+// commas: two describing words in a row
+{
+  const r = run('commas', { job: 'adjectives', before: 'It was a', parts: ['fascinating', 'enjoyable'], after: 'movie' }, [{ op: 'place' }, { op: 'test' }, { op: 'rule' }]);
+  ok('commas: a fascinating, enjoyable movie', r.text.includes('It was a fascinating , enjoyable movie.') || r.text.includes('It was a fascinating, enjoyable movie.'), r.text);
+  ok('commas: and sounds right', r.text.includes('fascinating and enjoyable movie, sounds right') && r.text.includes('a comma goes between them'), r.text);
+  const n = run('commas', { job: 'adjectives', before: 'He wore an', parts: ['old', 'green'], after: 'shirt', coordinate: false }, [{ op: 'place' }, { op: 'test' }, { op: 'rule' }]);
+  ok('commas: an old green shirt, no comma', n.text.includes('He wore an old green shirt.') && !n.html.includes('<i>,</i>') && n.text.includes('sounds odd') && n.text.includes('so no comma'), n.text);
+  refuses('commas: test only for adjectives', () => run('commas', { job: 'list', parts: ['a', 'b', 'c'] }, [{ op: 'test' }]));
+}

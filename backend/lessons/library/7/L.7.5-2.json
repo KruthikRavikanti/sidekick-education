@@ -1,0 +1,378 @@
+{
+ "id": "g7-l5-2",
+ "tag": "WORDS · ANALOGIES",
+ "title": "Same link, both pairs",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.7.5-2",
+  "name": "Use relationships between words (synonym/antonym, analogy)",
+  "slip": "Picks a word that only goes with the third word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Word pairs",
+  "problem": "Finish: hot is to cold as generous is to ___. Synonym analogy: happy is to joyful as sad is to ___.",
+  "kid_answer": "",
+  "answer": "stingy; sorrowful",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find how the first pair is linked, like same or opposite. Then use the same link for the second pair.",
+ "end": "Same link, both pairs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an analogy.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "analogy",
+         "at": "full",
+         "a": "hot",
+         "b": "cold",
+         "c": "generous",
+         "d": "?",
+         "link": "opposites"
+        }
+       ]
+      },
+      "Hot is to cold as generous is to what?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the answer kind, since generous people are kind?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Kind?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How are hot and cold linked?",
+      "reply": {
+       "yes": [
+        "Lots of kids pick a word that goes with generous.",
+        "Hot and cold are opposites, so we need the opposite of generous."
+       ],
+       "no": "Right! Let's find the link."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Big is to large as fast is to what?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "analogy",
+         "at": "full",
+         "a": "big",
+         "b": "large",
+         "c": "fast",
+         "d": "?",
+         "link": "mean the same"
+        }
+       ]
+      },
+      {
+       "t": "First find the link. Big and large mean the same.",
+       "do": [
+        {
+         "op": "link",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So fast needs a word that means the same: quick.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "d",
+         "value": "quick",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "analogy",
+       "at": "full",
+       "a": "happy",
+       "b": "joyful",
+       "c": "sad",
+       "d": "?",
+       "link": "mean the same"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Happy is to joyful as sad is to what?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sad is to",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "sorrowful",
+        "hear": "sorrowful"
+       },
+       {
+        "id": "a",
+        "t": "glad",
+        "hear": "glad"
+       },
+       {
+        "id": "b",
+        "t": "angry",
+        "hear": "angry"
+       }
+      ],
+      "right": "ok",
+      "hint": "Happy and joyful mean the same.",
+      "not_yet": "Not quite yet. Happy and joyful mean the same, so sad goes with sorrowful.",
+      "then": [
+       {
+        "op": "link",
+        "id": "y"
+       },
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "d",
+        "value": "sorrowful"
+       }
+      ],
+      "after": "Sorrowful!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find how the first pair is linked, like same or opposite. Then use the same link for the second pair!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "analogy",
+       "at": "full",
+       "a": "hot",
+       "b": "cold",
+       "c": "generous",
+       "d": "?",
+       "link": "opposites"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Hot is to cold as generous is to what?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Generous is to",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "stingy",
+        "hear": "stingy"
+       },
+       {
+        "id": "a",
+        "t": "kind",
+        "hear": "kind"
+       },
+       {
+        "id": "b",
+        "t": "warm",
+        "hear": "warm"
+       }
+      ],
+      "right": "ok",
+      "hint": "What's the opposite of generous?",
+      "not_yet": "Not quite yet. Hot and cold are opposites. The opposite of generous is stingy.",
+      "then": [
+       {
+        "op": "link",
+        "id": "f"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "d",
+        "value": "stingy"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same link, both pairs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same link, both pairs."
+    }
+   ]
+  }
+ ]
+}

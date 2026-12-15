@@ -1,0 +1,398 @@
+{
+ "id": "g7-l1-2",
+ "tag": "GRAMMAR · SENTENCE TYPES",
+ "title": "Pick the join that shows how ideas connect",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.7.1-2",
+  "name": "Choose simple, compound, complex, compound-complex sentences to show relationships",
+  "slip": "Writes every sentence the same way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Join them",
+  "problem": "Combine into a complex sentence: \"It rained. We stayed in.\" What type is \"I ran, and she walked\"?",
+  "kid_answer": "",
+  "answer": "Because it rained, we stayed in; compound",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A compound sentence joins two equal ideas with and, but or so. A complex sentence adds a part that can't stand alone, with a word like because or when.",
+ "end": "Pick the join that shows how ideas connect!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "It rained.",
+          "We stayed in."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two short sentences."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is \"It rained, and we stayed in\" a complex sentence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Complex?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can both parts stand alone?",
+      "reply": {
+       "yes": [
+        "Lots of kids call any joined sentence complex.",
+        "Both parts stand alone, joined by and. That's compound."
+       ],
+       "no": "Right! Let's see the difference."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Two sentences: The bus was late. We missed the start.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "combine",
+         "at": "full",
+         "a": "The bus was late.",
+         "b": "We missed the start.",
+         "joiners": [
+          "so",
+          "because"
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "Join them with so. Two equal ideas: a compound sentence.",
+       "do": [
+        {
+         "op": "join",
+         "id": "w",
+         "with": "so",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Or start with because. Now one part can't stand alone: a complex sentence.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "combine",
+         "at": "full",
+         "a": "We missed the start.",
+         "b": "The bus was late.",
+         "joiners": [
+          "because"
+         ],
+         "big": true
+        },
+        {
+         "op": "join",
+         "id": "w2",
+         "with": "because",
+         "front": true,
+         "when": 0.5
+        }
+       ]
+      },
+      "Because shows why. That's what complex sentences are good for."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "clauses",
+       "at": "full",
+       "parts": [
+        {
+         "t": "I ran,",
+         "kind": "main"
+        },
+        {
+         "t": "and",
+         "kind": "join"
+        },
+        {
+         "t": "she walked.",
+         "kind": "main"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What type is \"I ran, and she walked\"?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Type",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "compound",
+        "hear": "compound"
+       },
+       {
+        "id": "a",
+        "t": "complex",
+        "hear": "complex"
+       },
+       {
+        "id": "b",
+        "t": "simple",
+        "hear": "simple"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can both parts stand alone?",
+      "not_yet": "Not quite yet. \"I ran\" and \"she walked\" both stand alone, joined by and. That's compound.",
+      "then": [
+       {
+        "op": "label",
+        "id": "y"
+       },
+       {
+        "op": "name",
+        "id": "y"
+       }
+      ],
+      "after": "Compound!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A compound sentence joins two equal ideas with and, but or so. A complex sentence adds a part that can't stand alone, with a word like because or when!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "combine",
+       "at": "full",
+       "a": "We stayed in.",
+       "b": "It rained.",
+       "joiners": [
+        "because",
+        "and"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which joins \"It rained\" and \"We stayed in\" into a complex sentence?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Complex",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Because it rained, we stayed in.",
+        "hear": "Because it rained, we stayed in."
+       },
+       {
+        "id": "no",
+        "t": "It rained, and we stayed in.",
+        "hear": "It rained, and we stayed in."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one has a part that can't stand alone?",
+      "not_yet": "Not quite yet. \"Because it rained\" can't stand alone, so that sentence is complex.",
+      "then": [
+       {
+        "op": "join",
+        "id": "f",
+        "with": "because",
+        "front": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Pick the join that shows how ideas connect!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pick the join that shows how ideas connect."
+    }
+   ]
+  }
+ ]
+}

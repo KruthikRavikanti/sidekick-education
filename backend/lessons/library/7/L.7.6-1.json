@@ -1,0 +1,374 @@
+{
+ "id": "g7-l6-1",
+ "tag": "WORDS · SCHOOL WORDS",
+ "title": "Use the school word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.7.6-1",
+  "name": "Acquire and use grade-appropriate academic and domain-specific words",
+  "slip": "Avoids school words like infer and contrast"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "School words",
+  "problem": "Use \"infer\" and \"contrast\" correctly in sentences. Which is academic: \"figure out\" or \"determine\"?",
+  "kid_answer": "",
+  "answer": "Correct sentences; determine",
+  "open": true
+ },
+ "facts": [],
+ "trick": "School subjects use special words, like infer, contrast and determine. Use them in your writing to say exactly what you mean.",
+ "end": "Use the school word!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "infer",
+          "contrast"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two school words."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you use infer to mean put something away?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Put away?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Infer is about clues.",
+      "reply": {
+       "yes": [
+        "Lots of kids guess at school words.",
+        "Infer means to figure something out from clues."
+       ],
+       "no": "Right! Let's learn them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Infer means to figure something out from clues.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordcard",
+         "at": "full",
+         "word": "infer",
+         "beats": "in·fer",
+         "kind": "verb",
+         "meaning": "to figure out from clues",
+         "sentence": "The streets are wet, so I infer that it rained."
+        }
+       ]
+      },
+      "The streets are wet, so I infer that it rained.",
+      {
+       "t": "Contrast means to show how things are different.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "wordcard",
+         "at": "full",
+         "word": "contrast",
+         "beats": "con·trast",
+         "kind": "verb",
+         "meaning": "to show how things are different",
+         "sentence": "Let's contrast a frog with a toad."
+        }
+       ]
+      },
+      "Let's contrast a frog with a toad."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "register",
+       "at": "full",
+       "cards": [
+        "figure out",
+        "determine"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is the school word: figure out, or determine?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "School word",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "determine",
+        "hear": "determine"
+       },
+       {
+        "id": "no",
+        "t": "figure out",
+        "hear": "figure out"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which sounds like a science report?",
+      "not_yet": "Not quite yet. Figure out is everyday talk. Determine is the school word.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "determine",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "figure out",
+        "bin": 1
+       }
+      ],
+      "after": "Determine!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "School subjects use special words, like infer, contrast and determine. Use them in your writing to say exactly what you mean!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "infer:",
+        "figure out from clues"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence uses infer the right way?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Uses infer well",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "I infer that he is lost.",
+        "hear": "I infer that he is lost."
+       },
+       {
+        "id": "no",
+        "t": "I infer the dog outside.",
+        "hear": "I infer the dog outside."
+       }
+      ],
+      "right": "ok",
+      "hint": "Infer means figure out from clues.",
+      "not_yet": "Not quite yet. Infer means to figure out from clues. You can infer that someone is lost.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "wordcard",
+        "at": "full",
+        "word": "infer",
+        "beats": "in·fer",
+        "kind": "verb",
+        "meaning": "to figure out from clues",
+        "sentence": "I infer that he is lost."
+       }
+      ],
+      "after": [
+       {
+        "t": "Use the school word!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the school word."
+    }
+   ]
+  }
+ ]
+}

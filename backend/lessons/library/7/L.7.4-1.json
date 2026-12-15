@@ -1,0 +1,423 @@
+{
+ "id": "g7-l4-1",
+ "tag": "WORDS · CONTEXT CLUES",
+ "title": "Read around the word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.7.4-1",
+  "name": "Use context as a clue",
+  "slip": "Skips the words around a hard word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Clues nearby",
+  "problem": "\"Her benevolent smile put us at ease.\" What does benevolent mean? \"The verdict was unanimous; all twelve agreed.\" Unanimous means?",
+  "kid_answer": "",
+  "answer": "Kind; agreed by all",
+  "open": true
+ },
+ "facts": [
+  "6 + 6 = 12"
+ ],
+ "trick": "When a word is new, read the words around it. Look for a meaning, an example, or a hint about how it feels.",
+ "end": "Read around the word!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "Her benevolent smile put us at ease.",
+         "word": "benevolent",
+         "clues": [
+          [
+           3,
+           6
+          ]
+         ],
+         "kind": "hint",
+         "meaning": "?",
+         "big": true
+        }
+       ]
+      },
+      "Here's a sentence with a hard word."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you skip a hard word you don't know?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Skip it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could the other words help?",
+      "reply": {
+       "yes": [
+        "Lots of kids skip it.",
+        "The words around it often give the meaning away."
+       ],
+       "no": "Right! Let's look for clues."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The hikers were famished; they had not eaten all day.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "The hikers were famished; they had not eaten all day.",
+         "word": "famished",
+         "clues": [
+          [
+           4,
+           9
+          ]
+         ],
+         "kind": "same",
+         "meaning": "?",
+         "big": true
+        },
+        {
+         "op": "word",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Read around it: they had not eaten all day.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So famished must mean very hungry.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "w",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "value": "very hungry",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "The verdict was unanimous; all twelve agreed.",
+       "word": "unanimous",
+       "clues": [
+        [
+         4,
+         6
+        ]
+       ],
+       "kind": "same",
+       "meaning": "?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The verdict was unanimous; all twelve agreed. What does unanimous mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Unanimous",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "agreed by all",
+        "hear": "agreed by all"
+       },
+       {
+        "id": "a",
+        "t": "argued about",
+        "hear": "argued about"
+       },
+       {
+        "id": "b",
+        "t": "decided slowly",
+        "hear": "decided slowly"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read the words after it.",
+      "not_yet": "Not quite yet. All twelve agreed, so unanimous means everyone agreed.",
+      "then": [
+       {
+        "op": "word",
+        "id": "y"
+       },
+       {
+        "op": "clue",
+        "id": "y"
+       },
+       {
+        "op": "fill",
+        "id": "y",
+        "value": "agreed by all"
+       }
+      ],
+      "after": "Agreed by all!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a word is new, read the words around it. Look for a meaning, an example, or a hint about how it feels!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "Her benevolent smile put us at ease.",
+       "word": "benevolent",
+       "clues": [
+        [
+         3,
+         6
+        ]
+       ],
+       "kind": "hint",
+       "meaning": "?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does benevolent mean in \"Her benevolent smile put us at ease\"?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Benevolent",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "kind",
+        "hear": "kind"
+       },
+       {
+        "id": "a",
+        "t": "angry",
+        "hear": "angry"
+       },
+       {
+        "id": "b",
+        "t": "sleepy",
+        "hear": "sleepy"
+       }
+      ],
+      "right": "ok",
+      "hint": "How did her smile make us feel?",
+      "not_yet": "Not quite yet. Her smile put us at ease, so benevolent means kind.",
+      "then": [
+       {
+        "op": "word",
+        "id": "f"
+       },
+       {
+        "op": "clue",
+        "id": "f"
+       },
+       {
+        "op": "kind",
+        "id": "f"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "value": "kind"
+       }
+      ],
+      "after": [
+       {
+        "t": "Read around the word!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read around the word."
+    }
+   ]
+  }
+ ]
+}

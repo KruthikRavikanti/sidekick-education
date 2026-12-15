@@ -1,0 +1,423 @@
+{
+ "id": "g7-l1-1",
+ "tag": "GRAMMAR · PHRASES AND CLAUSES",
+ "title": "Subject plus verb makes a clause",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.7.1-1",
+  "name": "Explain the function of phrases and clauses",
+  "slip": "Cannot find the clause that can't stand alone"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find the clause",
+  "problem": "In \"When the bell rang, we left,\" which part is a dependent clause? Is \"in the morning\" a phrase or a clause?",
+  "kid_answer": "",
+  "answer": "When the bell rang; a phrase",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A clause has a subject and a verb. If it starts with a word like when or because, it can't stand alone. A phrase has no subject and verb at all.",
+ "end": "Subject plus verb makes a clause!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "clauses",
+         "at": "full",
+         "parts": [
+          {
+           "t": "When the bell rang,",
+           "kind": "addon"
+          },
+          {
+           "t": "we left.",
+           "kind": "main"
+          }
+         ]
+        }
+       ]
+      },
+      "When the bell rang, we left."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can \"When the bell rang\" stand alone as a sentence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stand alone?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Read it by itself. Does it feel finished?",
+      "reply": {
+       "yes": [
+        "Lots of kids see a subject and a verb and stop there.",
+        "It has both, but when leaves us waiting. It can't stand alone."
+       ],
+       "no": "Right! It leaves us waiting."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's a sentence. Let's find its clauses.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "clauses",
+         "at": "full",
+         "parts": [
+          {
+           "t": "After the game ended,",
+           "kind": "addon"
+          },
+          {
+           "t": "we ate pizza.",
+           "kind": "main"
+          }
+         ]
+        }
+       ]
+      },
+      "A clause has a subject and a verb. The game ended, and we ate. Both are clauses.",
+      {
+       "t": "But \"After the game ended\" leaves you waiting. It can't stand alone.",
+       "do": [
+        {
+         "op": "label",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So it's a dependent clause. \"We ate pizza\" stands alone, so it's the main clause.",
+       "do": [
+        {
+         "op": "name",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "\"After the game\" has no verb at all, so it's a phrase.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "phrases",
+         "at": "full",
+         "text": "We ate pizza after the game.",
+         "groups": [
+          {
+           "from": 3,
+           "to": 5,
+           "kind": "phrase",
+           "tells": "when"
+          }
+         ]
+        },
+        {
+         "op": "show",
+         "id": "w2",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "in the morning"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is \"in the morning\" a phrase or a clause?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "in the morning",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a phrase",
+        "hear": "a phrase"
+       },
+       {
+        "id": "no",
+        "t": "a clause",
+        "hear": "a clause"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is there a subject doing something?",
+      "not_yet": "Not quite yet. In the morning has no subject and no verb, so it's a phrase.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "phrases",
+        "at": "full",
+        "text": "We run in the morning.",
+        "groups": [
+         {
+          "from": 2,
+          "to": 4,
+          "kind": "phrase",
+          "tells": "when"
+         }
+        ]
+       },
+       {
+        "op": "show",
+        "id": "y2",
+        "i": 0
+       }
+      ],
+      "after": "A phrase!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A clause has a subject and a verb. If it starts with a word like when or because, it can't stand alone. A phrase has no subject and verb at all!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "clauses",
+       "at": "full",
+       "parts": [
+        {
+         "t": "When the bell rang,",
+         "kind": "addon"
+        },
+        {
+         "t": "we left.",
+         "kind": "main"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which part of \"When the bell rang, we left\" is the dependent clause?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Dependent clause",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "When the bell rang",
+        "hear": "When the bell rang"
+       },
+       {
+        "id": "no",
+        "t": "we left",
+        "hear": "we left"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which part can't stand alone?",
+      "not_yet": "Not quite yet. \"We left\" stands alone. \"When the bell rang\" leaves us waiting, so it's dependent.",
+      "then": [
+       {
+        "op": "label",
+        "id": "f"
+       },
+       {
+        "op": "name",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Subject plus verb makes a clause!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Subject plus verb makes a clause."
+    }
+   ]
+  }
+ ]
+}

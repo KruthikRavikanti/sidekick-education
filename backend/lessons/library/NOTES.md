@@ -580,3 +580,11 @@
 - The bag piece only has orange, yellow, green and cream marbles, so the marble problem uses orange and green instead of red and blue.
 - The trials piece holds up to 40 goes. Lists of results are written out by hand in the generator so the counts the voice says are exact; count them before writing the speech (one coin list had 11 heads where the voice said 12, now fixed).
 - A spoken percent that is not a whole number (2 out of 3) is said as "2 out of 3", since the checker can't back a rounded 67.
+
+## Grade 7 language (L.7.1-1 to L.7.6-1)
+
+- commas has a new job, adjectives, for two describing words in a row. It tries "and" between them (the test op) and puts a comma in only when "and" fits; coordinate: false means no comma (an old green shirt). Before the comma goes in, no blank is drawn, since whether a comma belongs there is the question. Four tests.
+- Long sentence choices overflow the turn card. When the choices are whole sentences, show them as A and B with twotexts and let the child pick A or B.
+- Letter tiles wrap after about seven letters; for a long word, use chunks as word tiles (em, ba, rr, a, ss) and light the tricky chunk.
+- "easy" is banned even in a definition (portable: can be carried).
+- A number spelled as a word (twelve) still counts as a spoken number and needs backing.
