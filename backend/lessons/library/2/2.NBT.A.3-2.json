@@ -1,0 +1,313 @@
+{
+ "id": "2-nbt-a-3-2",
+ "tag": "MATH · NUMBER WORDS",
+ "title": "Say the place words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.A.3-2",
+  "name": "Write numbers in word form",
+  "slip": "Leaves out the place words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "615",
+  "problem": "Write 615 in words.",
+  "kid_answer": "",
+  "answer": "six hundred fifteen",
+  "open": true
+ },
+ "facts": [
+  "600 + 15 = 615",
+  "200 + 40 = 240"
+ ],
+ "trick": "Say the hundreds with the word hundred, then the rest.",
+ "end": "Six hundred fifteen!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the number 615.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "numberwords",
+         "at": "full",
+         "n": 615,
+         "words": false
+        }
+       ]
+      },
+      "How do we write 615 in words? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How do you say 615?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "options": [
+       {
+        "id": "digits",
+        "t": "six one five",
+        "hear": "six one five"
+       },
+       {
+        "id": "words",
+        "t": "six hundred fifteen",
+        "hear": "six hundred fifteen"
+       }
+      ],
+      "right": "words",
+      "hint": "What is the 6 worth?",
+      "reply": {
+       "digits": [
+        "Lots of kids read each digit and leave out the place words.",
+        "The 6 is 6 hundreds. Say hundred!"
+       ],
+       "words": "Yes! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "615: six hundred, and then fifteen.",
+       "do": [
+        {
+         "op": "words",
+         "id": "w",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "The word hundred tells the place."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "numberwords",
+       "at": "full",
+       "n": 240,
+       "words": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is 240 in words?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "must": true,
+      "options": [
+       {
+        "id": "short",
+        "t": "two forty",
+        "hear": "two forty"
+       },
+       {
+        "id": "long",
+        "t": "two hundred forty",
+        "hear": "two hundred forty"
+       }
+      ],
+      "right": "long",
+      "hint": "Don't leave out hundred.",
+      "not_yet": "Not quite yet. The 2 is 2 hundreds. Say hundred.",
+      "then": [
+       {
+        "op": "words",
+        "id": "w2",
+        "show": true
+       }
+      ],
+      "after": "Two hundred forty!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say the hundreds with the word hundred, then the rest!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "wr",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "615 =",
+        "[a]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Write 615 in words."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "In words",
+      "tiles": [
+       "six one five",
+       "six hundred fifteen"
+      ],
+      "right": "six hundred fifteen",
+      "into": {
+       "id": "wr",
+       "slot": "a"
+      },
+      "hint": "Say the place word.",
+      "not_yet": "Not quite yet. The 6 is 6 hundreds.",
+      "after": [
+       {
+        "t": "Six hundred fifteen!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Say hundred for the hundreds place."
+    }
+   ]
+  }
+ ]
+}

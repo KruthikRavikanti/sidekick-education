@@ -1,0 +1,374 @@
+{
+ "id": "2-nbt-a-1-2",
+ "tag": "MATH · HUNDREDS",
+ "title": "Three hundred is 3 hundreds",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.A.1-2",
+  "name": "Know 100, 200, ..., 900 are hundreds with no tens or ones",
+  "slip": "Thinks 300 is just 3"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Three hundreds",
+  "problem": "How many hundreds are in 300? How many tens and ones are left over?",
+  "kid_answer": "",
+  "answer": "3 hundreds, 0 tens, 0 ones",
+  "open": true
+ },
+ "facts": [
+  "100 + 100 + 100 = 300",
+  "300 + 300 = 600",
+  "100 + 100 = 200"
+ ],
+ "trick": "The first digit counts hundreds. Zeros mean no tens and no ones.",
+ "end": "3 hundreds, 0 tens, 0 ones!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are 3 hundreds.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "blocks",
+         "at": "full",
+         "hundreds": 3
+        }
+       ]
+      },
+      "3 hundreds flats. What number is that? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What number is 3 hundreds?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What number?",
+      "options": [
+       {
+        "id": "3",
+        "t": "3",
+        "hear": "3"
+       },
+       {
+        "id": "300",
+        "t": "300",
+        "hear": "300"
+       }
+      ],
+      "right": "300",
+      "hint": "Each flat is 100.",
+      "reply": {
+       "3": [
+        "Lots of kids say 3, counting the flats.",
+        "But each flat is a hundred. 3 hundreds is 300."
+       ],
+       "300": "Yes! Let's write it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {
+        "hundreds": 3
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "3 hundreds: a 3 in the hundreds place.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "digit.hundreds",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "No tens: 0. No ones: 0.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "digit.tens",
+         "when": 0.2
+        },
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "digit.ones",
+         "when": 0.6
+        }
+       ]
+      },
+      "3, 0, 0. That's 300."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {
+        "hundreds": 6
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 6 hundreds is what number?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "6 hundreds",
+      "right": 600,
+      "proof": "300 + 300 = 600",
+      "tiles": [
+       6,
+       60,
+       600
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "mark",
+        "id": "p2",
+        "part": "digit.hundreds"
+       }
+      ],
+      "hint": "Each hundred is 100.",
+      "not_yet": "Not quite yet. 6 hundreds, no tens, no ones."
+     }
+    },
+    {
+     "say": "600!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The first digit counts hundreds. Zeros mean no tens and no ones!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {
+        "hundreds": 3
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "300 is 3 hundreds. How many tens and ones are left over?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tens and ones?",
+      "must": true,
+      "options": [
+       {
+        "id": "30",
+        "t": "3 tens, 0 ones",
+        "hear": "3 tens, 0 ones"
+       },
+       {
+        "id": "00",
+        "t": "0 tens, 0 ones",
+        "hear": "0 tens, 0 ones"
+       }
+      ],
+      "right": "00",
+      "then": [
+       {
+        "op": "mark",
+        "id": "p3",
+        "part": "digit.tens"
+       },
+       {
+        "op": "mark",
+        "id": "p3",
+        "part": "digit.ones"
+       }
+      ],
+      "hint": "Look at the tens and ones digits.",
+      "not_yet": "Not quite yet. The tens digit is 0, and the ones digit is 0.",
+      "after": [
+       {
+        "t": "3 hundreds, 0 tens, 0 ones!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Zeros mean none in that place."
+    }
+   ]
+  }
+ ]
+}

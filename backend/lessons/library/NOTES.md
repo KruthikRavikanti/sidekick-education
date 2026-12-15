@@ -100,3 +100,4 @@
 - benchmark cards have fixed pictures (an inch is the top part of a thumb). Say what the card shows. unitline has lay double (every unit twice as long).
 - Never write a.m. or p.m. in kid text: the sentence splitter breaks at the dot. Use AM and PM. Number line points need their own k names or the next point replaces the last.
 - dotplot and graph take big: true.
+- Number lines for count-on or skip-count questions: labels ends, plus a labeled start point, or the line shows the answer.

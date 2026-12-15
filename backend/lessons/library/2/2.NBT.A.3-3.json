@@ -1,0 +1,342 @@
+{
+ "id": "2-nbt-a-3-3",
+ "tag": "MATH · EXPANDED FORM",
+ "title": "Each digit's real value",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.A.3-3",
+  "name": "Write numbers in expanded form (352 = 300 + 50 + 2)",
+  "slip": "Writes 3 + 5 + 2"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "352 pulled apart",
+  "problem": "Write 352 in expanded form.",
+  "kid_answer": "",
+  "answer": "300 + 50 + 2",
+  "open": true
+ },
+ "facts": [
+  "300 + 50 + 2 = 352",
+  "3 + 5 + 2 = 10",
+  "700 + 8 = 708"
+ ],
+ "trick": "Write what each digit is worth, then add them.",
+ "end": "300 + 50 + 2!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the number 352.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "expanded",
+         "at": "full",
+         "n": 352
+        }
+       ]
+      },
+      "How do we pull 352 apart? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is 352 pulled apart?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "options": [
+       {
+        "id": "digits",
+        "t": "3 + 5 + 2",
+        "hear": "3 + 5 + 2"
+       },
+       {
+        "id": "values",
+        "t": "300 + 50 + 2",
+        "hear": "300 + 50 + 2"
+       }
+      ],
+      "right": "values",
+      "hint": "3 + 5 + 2 is only 10.",
+      "reply": {
+       "digits": [
+        "Lots of kids add just the digits.",
+        "But 3 + 5 + 2 is only 10! Each digit is worth more than that."
+       ],
+       "values": "Yes! Let's pull it apart."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pull it apart.",
+       "do": [
+        {
+         "op": "open",
+         "id": "e",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The 3 is worth 300.",
+       "do": [
+        {
+         "op": "color",
+         "id": "e",
+         "place": 0,
+         "style": "sun",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "The 5 is worth 50. The 2 is worth 2.",
+       "do": [
+        {
+         "op": "color",
+         "id": "e",
+         "place": 1,
+         "style": "sun",
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "e",
+         "place": 2,
+         "style": "sun",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "expanded",
+       "at": "full",
+       "n": 708
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is 708 pulled apart?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "must": true,
+      "options": [
+       {
+        "id": "digits",
+        "t": "7 + 0 + 8",
+        "hear": "7 + 0 + 8"
+       },
+       {
+        "id": "values",
+        "t": "700 + 8",
+        "hear": "700 + 8"
+       }
+      ],
+      "right": "values",
+      "hint": "What is the 7 worth?",
+      "not_yet": "Not quite yet. The 7 is worth 700.",
+      "then": [
+       {
+        "op": "open",
+        "id": "e2",
+        "show": true
+       }
+      ],
+      "after": "700 + 8! No tens."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Write what each digit is worth, then add them!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "352 =",
+        "[a]"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Write 352 in expanded form."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Pull it apart",
+      "tiles": [
+       "3 + 5 + 2",
+       "300 + 50 + 2"
+      ],
+      "right": "300 + 50 + 2",
+      "into": {
+       "id": "w",
+       "slot": "a"
+      },
+      "hint": "Use what each digit is worth.",
+      "not_yet": "Not quite yet. That adds to 10, not 352.",
+      "after": [
+       {
+        "t": "300 + 50 + 2!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Write each digit's value."
+    }
+   ]
+  }
+ ]
+}

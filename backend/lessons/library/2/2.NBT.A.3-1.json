@@ -1,0 +1,324 @@
+{
+ "id": "2-nbt-a-3-1",
+ "tag": "MATH · WRITE NUMBERS",
+ "title": "Three digits, three places",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.A.3-1",
+  "name": "Read and write numerals to 1000",
+  "slip": "Writes 30052 for three hundred fifty-two"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "352",
+  "problem": "Write the number three hundred fifty-two.",
+  "kid_answer": "",
+  "answer": "352",
+  "open": true
+ },
+ "facts": [
+  "300 + 50 + 2 = 352",
+  "700 + 9 = 709",
+  "300 + 52 = 352"
+ ],
+ "trick": "A number in the hundreds has 3 digits: hundreds, tens, ones.",
+ "end": "352!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's three hundred fifty two, pulled apart.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "expanded",
+         "at": "full",
+         "n": 352,
+         "open": true
+        }
+       ]
+      },
+      "Three hundred fifty two. How do we write it? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one is three hundred fifty two?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "options": [
+       {
+        "id": "long",
+        "t": "30052",
+        "hear": "30052"
+       },
+       {
+        "id": "352",
+        "t": "352",
+        "hear": "352"
+       }
+      ],
+      "right": "352",
+      "hint": "How many digits in a hundreds number?",
+      "reply": {
+       "long": [
+        "Lots of kids write each part they hear: 300, then 52.",
+        "But the parts squeeze into 3 places: 3, 5, 2."
+       ],
+       "352": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "300, 50, and 2.",
+      {
+       "t": "Push them together. They fit in 3 places: 352.",
+       "do": [
+        {
+         "op": "open",
+         "id": "e",
+         "show": false,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {}
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Write seven hundred nine."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Seven hundred nine",
+      "right": 709,
+      "proof": "700 + 9 = 709",
+      "tiles": [
+       79,
+       709,
+       7009
+      ],
+      "slip": 79,
+      "then": [
+       {
+        "op": "add",
+        "id": "p",
+        "place": "hundreds",
+        "n": 7
+       },
+       {
+        "op": "add",
+        "id": "p",
+        "place": "ones",
+        "n": 9
+       }
+      ],
+      "hint": "7 hundreds, 0 tens, 9 ones.",
+      "not_yet": "Not quite yet. 3 places: 7 hundreds, no tens, 9 ones."
+     }
+    },
+    {
+     "say": "709! The 0 holds the tens."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A number in the hundreds has 3 digits: hundreds, tens, ones!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "expanded",
+       "at": "full",
+       "n": 352,
+       "open": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Write three hundred fifty two."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Three hundred fifty two",
+      "right": 352,
+      "proof": "300 + 50 + 2 = 352",
+      "tiles": [
+       30052,
+       352,
+       3052
+      ],
+      "slip": 30052,
+      "then": [
+       {
+        "op": "open",
+        "id": "e2",
+        "show": false
+       }
+      ],
+      "hint": "3 hundreds, 5 tens, 2 ones.",
+      "not_yet": "Not quite yet. Squeeze it into 3 places.",
+      "after": [
+       {
+        "t": "352!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Hundreds numbers have 3 digits."
+    }
+   ]
+  }
+ ]
+}

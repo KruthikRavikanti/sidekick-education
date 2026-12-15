@@ -1,0 +1,413 @@
+{
+ "id": "2-nbt-a-2-1",
+ "tag": "MATH · COUNT ACROSS A HUNDRED",
+ "title": "After 199 comes 200",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.A.2-1",
+  "name": "Count by ones within 1000 across hundreds",
+  "slip": "Gets stuck when the hundreds change"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "198, 199...",
+  "problem": "Fill in: 198, 199, __, __",
+  "kid_answer": "",
+  "answer": "200 and 201",
+  "open": true
+ },
+ "facts": [
+  "199 + 1 = 200",
+  "200 + 1 = 201",
+  "198 + 1 = 199",
+  "399 + 1 = 400",
+  "398 + 1 = 399",
+  "1000 + 100 = 1100"
+ ],
+ "trick": "When the ones and tens are both 9, the next number starts a new hundred.",
+ "end": "200, 201!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line near 200.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 195,
+         "max": 205,
+         "step": 1,
+         "labels": "ends"
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": 199,
+         "label": "199",
+         "k": "a"
+        }
+       ]
+      },
+      "198, 199, then what? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What comes after 199?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "After 199?",
+      "options": [
+       {
+        "id": "1100",
+        "t": "1100",
+        "hear": "one thousand one hundred"
+       },
+       {
+        "id": "200",
+        "t": "200",
+        "hear": "200"
+       }
+      ],
+      "right": "200",
+      "hint": "199 plus 1.",
+      "reply": {
+       "1100": [
+        "Lots of kids get stuck when the hundreds change.",
+        "199 plus 1 is 200. A brand new hundred!"
+       ],
+       "200": "Yes! Let's count."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "198, 199.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": 199,
+         "label": "199",
+         "k": "a",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "One more: 200. A new hundred!",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 199,
+         "to": 200,
+         "label": "+1",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": 200,
+         "label": "200",
+         "k": "b",
+         "color": "lime"
+        }
+       ]
+      },
+      {
+       "t": "Then 201.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 200,
+         "to": 201,
+         "label": "+1",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": 201,
+         "label": "201",
+         "k": "c",
+         "color": "lime"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": 395,
+       "max": 405,
+       "step": 1,
+       "labels": "ends"
+      },
+      {
+       "op": "point",
+       "id": "n2",
+       "v": 399,
+       "label": "399",
+       "k": "a"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 398, 399, what comes next?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "After 399",
+      "right": 400,
+      "proof": "399 + 1 = 400",
+      "tiles": [
+       3910,
+       400,
+       310
+      ],
+      "slip": 3910,
+      "then": [
+       {
+        "op": "hop",
+        "id": "n2",
+        "from": 399,
+        "to": 400,
+        "label": "+1"
+       },
+       {
+        "op": "point",
+        "id": "n2",
+        "v": 400,
+        "label": "400",
+        "k": "b",
+        "color": "lime"
+       }
+      ],
+      "hint": "399 plus 1.",
+      "not_yet": "Not quite yet. 9 ones and 9 tens roll over. A new hundred starts."
+     }
+    },
+    {
+     "say": "400! A new hundred."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When the ones and tens are both 9, the next number starts a new hundred!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": 195,
+       "max": 205,
+       "step": 1,
+       "labels": "ends"
+      },
+      {
+       "op": "point",
+       "id": "n3",
+       "v": 200,
+       "label": "200",
+       "k": "a"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "198, 199, 200, and then?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "After 200",
+      "right": 201,
+      "proof": "200 + 1 = 201",
+      "tiles": [
+       201,
+       2001,
+       210
+      ],
+      "slip": 2001,
+      "then": [
+       {
+        "op": "hop",
+        "id": "n3",
+        "from": 199,
+        "to": 200,
+        "label": "+1"
+       },
+       {
+        "op": "hop",
+        "id": "n3",
+        "from": 200,
+        "to": 201,
+        "label": "+1"
+       },
+       {
+        "op": "point",
+        "id": "n3",
+        "v": 201,
+        "label": "201",
+        "k": "c",
+        "color": "lime"
+       }
+      ],
+      "hint": "200 plus 1.",
+      "not_yet": "Not quite yet. Just one more than 200.",
+      "after": [
+       {
+        "t": "200, 201!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count on across a new hundred."
+    }
+   ]
+  }
+ ]
+}

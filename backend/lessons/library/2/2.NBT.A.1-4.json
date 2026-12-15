@@ -1,0 +1,344 @@
+{
+ "id": "2-nbt-a-1-4",
+ "tag": "MATH · ZERO HOLDS A PLACE",
+ "title": "The zero in 406",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.A.1-4",
+  "name": "Understand zero as a placeholder (406)",
+  "slip": "Writes 46 for four hundred six"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Four hundred six",
+  "problem": "Write the number four hundred six.",
+  "kid_answer": "",
+  "answer": "406",
+  "open": true
+ },
+ "facts": [
+  "400 + 6 = 406",
+  "40 + 6 = 46",
+  "400 + 60 = 460"
+ ],
+ "trick": "No tens? Write a 0 to hold the tens place.",
+ "end": "406! The 0 holds the tens place.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's four hundred six in a chart.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pvchart",
+         "at": "full",
+         "places": [
+          "hundreds",
+          "tens",
+          "ones"
+         ],
+         "counts": {
+          "hundreds": 4,
+          "ones": 6
+         }
+        }
+       ]
+      },
+      "Four hundred six. How do we write it? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one is four hundred six?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "options": [
+       {
+        "id": "46",
+        "t": "46",
+        "hear": "46"
+       },
+       {
+        "id": "406",
+        "t": "406",
+        "hear": "406"
+       }
+      ],
+      "right": "406",
+      "hint": "Is there a hundreds place?",
+      "reply": {
+       "46": [
+        "Lots of kids write just the 4 and the 6.",
+        "But 46 is forty six. Four hundred six needs 3 places."
+       ],
+       "406": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "4 hundreds.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "col.hundreds",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "No tens. The tens place gets a 0.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "digit.tens",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "6 ones. 4, 0, 6: 406.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "digit.ones",
+         "when": 0.3
+        }
+       ]
+      },
+      "Without the 0, the 4 would slide into the tens place and make 46."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! What is the 0 doing in 406?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The 0...",
+      "must": true,
+      "options": [
+       {
+        "id": "nothing",
+        "t": "does nothing",
+        "hear": "does nothing"
+       },
+       {
+        "id": "holds",
+        "t": "holds the tens place",
+        "hear": "holds the tens place"
+       }
+      ],
+      "right": "holds",
+      "hint": "What happens if you take it away?",
+      "not_yet": "Not quite yet. Without it, 406 becomes 46.",
+      "then": [
+       {
+        "op": "mark",
+        "id": "p",
+        "part": "digit.tens"
+       }
+      ],
+      "after": "It holds the tens place: 0 tens!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "No tens? Write a 0 to hold the tens place!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {}
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Write four hundred six."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Four hundred six",
+      "right": 406,
+      "proof": "400 + 6 = 406",
+      "tiles": [
+       46,
+       406,
+       4006
+      ],
+      "slip": 46,
+      "then": [
+       {
+        "op": "add",
+        "id": "p2",
+        "place": "hundreds",
+        "n": 4
+       },
+       {
+        "op": "add",
+        "id": "p2",
+        "place": "ones",
+        "n": 6
+       }
+      ],
+      "hint": "4 hundreds, 0 tens, 6 ones.",
+      "not_yet": "Not quite yet. Four hundred needs a hundreds place. Hold the tens with 0.",
+      "after": [
+       {
+        "t": "406! The 0 holds the tens place.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use 0 to hold an empty place."
+    }
+   ]
+  }
+ ]
+}

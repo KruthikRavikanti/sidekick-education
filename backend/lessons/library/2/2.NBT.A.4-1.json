@@ -1,0 +1,347 @@
+{
+ "id": "2-nbt-a-4-1",
+ "tag": "MATH · COMPARE",
+ "title": "Hundreds first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.A.4-1",
+  "name": "Compare hundreds, then tens, then ones",
+  "slip": "Picks the number with bigger-looking digits"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "299 or 301",
+  "problem": "Which is greater: 299 or 301?",
+  "kid_answer": "",
+  "answer": "301",
+  "open": true
+ },
+ "facts": [
+  "300 + 1 = 301",
+  "299 + 2 = 301",
+  "200 + 99 = 299",
+  "465 - 456 = 9"
+ ],
+ "trick": "Compare the hundreds first. Only if they match, look at the tens.",
+ "end": "301! 3 hundreds beats 2 hundreds.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two numbers to compare.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "comparesign",
+         "at": "full",
+         "left": 299,
+         "right": 301
+        }
+       ]
+      },
+      "299 or 301. Which is greater? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is greater?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Greater?",
+      "options": [
+       {
+        "id": "299",
+        "t": "299",
+        "hear": "299"
+       },
+       {
+        "id": "301",
+        "t": "301",
+        "hear": "301"
+       }
+      ],
+      "right": "301",
+      "hint": "Look at the hundreds first.",
+      "reply": {
+       "299": [
+        "Those 9s look big, and lots of kids pick 299.",
+        "But compare the hundreds first: 2 hundreds or 3 hundreds?"
+       ],
+       "301": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Hundreds first. 299 has 2 hundreds.",
+       "do": [
+        {
+         "op": "color",
+         "id": "c",
+         "side": "left",
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "301 has 3 hundreds. 3 is more!",
+       "do": [
+        {
+         "op": "color",
+         "id": "c",
+         "side": "right",
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So 301 is greater. The 9s don't matter.",
+       "do": [
+        {
+         "op": "sign",
+         "id": "c",
+         "to": "<",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "comparesign",
+       "at": "full",
+       "left": 465,
+       "right": 456
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is greater, 465 or 456?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Greater?",
+      "must": true,
+      "options": [
+       {
+        "id": "465",
+        "t": "465",
+        "hear": "465"
+       },
+       {
+        "id": "456",
+        "t": "456",
+        "hear": "456"
+       }
+      ],
+      "right": "465",
+      "hint": "The hundreds match. Look at the tens.",
+      "not_yet": "Not quite yet. Both have 4 hundreds. Compare tens: 6 or 5?",
+      "then": [
+       {
+        "op": "sign",
+        "id": "c2",
+        "to": ">"
+       }
+      ],
+      "after": "465! 6 tens beats 5 tens."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Compare the hundreds first. Only if they match, look at the tens!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "n",
+       "piece": "numberline",
+       "at": "full",
+       "min": 295,
+       "max": 305,
+       "step": 1,
+       "labels": "all"
+      },
+      {
+       "op": "point",
+       "id": "n",
+       "v": 299,
+       "label": "299",
+       "k": "a"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "On the number line, tap the greater number: 299 or 301."
+     ]
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the greater one",
+      "on": "n",
+      "value": 301,
+      "hint": "Greater numbers are farther right.",
+      "not_yet": "Not quite yet. Farther right is greater.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n",
+        "v": 301,
+        "label": "301",
+        "k": "b",
+        "color": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "301! 3 hundreds beats 2 hundreds.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Compare hundreds first."
+    }
+   ]
+  }
+ ]
+}

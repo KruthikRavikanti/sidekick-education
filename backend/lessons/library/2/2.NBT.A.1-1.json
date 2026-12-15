@@ -1,0 +1,350 @@
+{
+ "id": "2-nbt-a-1-1",
+ "tag": "MATH · TRADE FOR A HUNDRED",
+ "title": "Ten tens make a hundred",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.A.1-1",
+  "name": "Think of 10 tens as one hundred",
+  "slip": "Keeps 10 tens as tens"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Fourteen tens",
+  "problem": "You have 14 tens. How many hundreds can you make, and how many tens are left?",
+  "kid_answer": "",
+  "answer": "1 hundred and 4 tens",
+  "open": true
+ },
+ "facts": [
+  "10 + 4 = 14",
+  "14 - 10 = 4",
+  "100 + 40 = 140",
+  "9 + 1 = 10",
+  "10 + 10 + 10 + 10 = 40",
+  "10 + 10 = 20"
+ ],
+ "trick": "Ten tens? Trade them for one hundred.",
+ "end": "1 hundred and 4 tens!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are 14 tens in a place value chart.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pvchart",
+         "at": "full",
+         "places": [
+          "hundreds",
+          "tens",
+          "ones"
+         ],
+         "counts": {
+          "tens": 14
+         }
+        }
+       ]
+      },
+      "14 tens. Can we make a hundred? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can 14 tens make a hundred?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Make a hundred?",
+      "options": [
+       {
+        "id": "no",
+        "t": "no, just tens",
+        "hear": "no, just tens"
+       },
+       {
+        "id": "yes",
+        "t": "yes, trade 10",
+        "hear": "yes, trade 10"
+       }
+      ],
+      "right": "yes",
+      "hint": "How many tens make 100?",
+      "reply": {
+       "no": [
+        "Lots of kids keep all the tens as tens.",
+        "But 10 tens are the same as 1 hundred. We can trade!"
+       ],
+       "yes": "Yes! Let's trade."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Take 10 tens. Trade them for 1 hundred.",
+       "do": [
+        {
+         "op": "regroup",
+         "id": "p",
+         "from": "tens",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now there's 1 hundred and 4 tens.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "col.hundreds",
+         "when": 0.2
+        },
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "col.tens",
+         "when": 0.6
+        }
+       ]
+      },
+      "That's 140."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "blocks",
+       "at": "full",
+       "tens": 9
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Here are 9 tens. How many tens make one hundred?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Tens in a hundred",
+      "right": 10,
+      "proof": "9 + 1 = 10",
+      "tiles": [
+       9,
+       10,
+       100
+      ],
+      "slip": 100,
+      "then": [
+       {
+        "op": "give",
+        "id": "b",
+        "what": "tens",
+        "n": 1
+       },
+       {
+        "op": "join",
+        "id": "b",
+        "to": "hundreds"
+       }
+      ],
+      "hint": "One more ten than 9.",
+      "not_yet": "Not quite yet. Count tens: 10, 20, up to 100. How many tens?"
+     }
+    },
+    {
+     "say": "10 tens make 1 hundred!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ten tens? Trade them for one hundred!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {
+        "tens": 14
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Make a hundred from 14 tens. How many tens are left?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Tens left",
+      "right": 4,
+      "proof": "14 - 10 = 4",
+      "tiles": [
+       14,
+       4,
+       1
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "regroup",
+        "id": "p2",
+        "from": "tens"
+       }
+      ],
+      "hint": "Trade 10 tens. How many are left?",
+      "not_yet": "Not quite yet. 10 of the 14 tens become a hundred. How many tens stay?",
+      "after": [
+       {
+        "t": "1 hundred and 4 tens!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Trade 10 tens for a hundred."
+    }
+   ]
+  }
+ ]
+}

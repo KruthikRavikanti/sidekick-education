@@ -1,0 +1,335 @@
+{
+ "id": "2-nbt-a-1-3",
+ "tag": "MATH · DIGIT VALUE",
+ "title": "What is each digit worth?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.A.1-3",
+  "name": "Name the value of each digit in a 3-digit number",
+  "slip": "Says the 4 in 482 is worth 4"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "482",
+  "problem": "In 482, what is the 4 worth?",
+  "kid_answer": "",
+  "answer": "400",
+  "open": true
+ },
+ "facts": [
+  "482 - 82 = 400",
+  "400 + 80 + 2 = 482",
+  "10 + 10 + 10 + 10 + 10 = 50",
+  "700 + 50 + 9 = 759"
+ ],
+ "trick": "Where a digit sits tells its worth: hundreds, tens, or ones.",
+ "end": "400! The 4 is in the hundreds place.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the number 482.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "expanded",
+         "at": "full",
+         "n": 482
+        }
+       ]
+      },
+      "What is the 4 worth? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In 482, what is the 4 worth?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Worth?",
+      "options": [
+       {
+        "id": "4",
+        "t": "4",
+        "hear": "4"
+       },
+       {
+        "id": "400",
+        "t": "400",
+        "hear": "400"
+       }
+      ],
+      "right": "400",
+      "hint": "Which place is the 4 in?",
+      "reply": {
+       "4": [
+        "Lots of kids say the digit by itself.",
+        "But the 4 sits in the hundreds place. It's worth 4 hundreds."
+       ],
+       "400": "Yes! Let's pull it apart."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pull 482 apart.",
+       "do": [
+        {
+         "op": "open",
+         "id": "e",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The 4 is in the hundreds place: 400.",
+       "do": [
+        {
+         "op": "color",
+         "id": "e",
+         "place": 0,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      "The 8 is worth 80. The 2 is worth 2."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "expanded",
+       "at": "full",
+       "n": 759
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In 759, what is the 5 worth?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "The 5 is worth",
+      "right": 50,
+      "proof": "10 + 10 + 10 + 10 + 10 = 50",
+      "tiles": [
+       5,
+       50,
+       500
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "open",
+        "id": "e2",
+        "show": true
+       },
+       {
+        "op": "color",
+        "id": "e2",
+        "place": 1,
+        "style": "sun"
+       }
+      ],
+      "hint": "The 5 is in the tens place.",
+      "not_yet": "Not quite yet. The 5 is in the tens place. 5 tens is..."
+     }
+    },
+    {
+     "say": "50! 5 tens."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Where a digit sits tells its worth: hundreds, tens, or ones!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "expanded",
+       "at": "full",
+       "n": 482
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "In 482, what is the 4 worth?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "The 4 is worth",
+      "right": 400,
+      "proof": "482 - 82 = 400",
+      "tiles": [
+       4,
+       40,
+       400
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "open",
+        "id": "e3",
+        "show": true
+       },
+       {
+        "op": "color",
+        "id": "e3",
+        "place": 0,
+        "style": "sun"
+       }
+      ],
+      "hint": "The 4 is in the hundreds place.",
+      "not_yet": "Not quite yet. 4 hundreds is...",
+      "after": [
+       {
+        "t": "400! The 4 is in the hundreds place.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A digit is worth its place."
+    }
+   ]
+  }
+ ]
+}

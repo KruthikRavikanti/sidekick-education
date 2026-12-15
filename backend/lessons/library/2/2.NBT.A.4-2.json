@@ -1,0 +1,311 @@
+{
+ "id": "2-nbt-a-4-2",
+ "tag": "MATH · SIGNS",
+ "title": "Which way does it open?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.A.4-2",
+  "name": "Use >, =, < correctly",
+  "slip": "Turns the sign the wrong way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "518 and 581",
+  "problem": "Put <, >, or = : 518 __ 581",
+  "kid_answer": "",
+  "answer": "<",
+  "open": true
+ },
+ "facts": [
+  "581 - 518 = 63",
+  "730 - 703 = 27"
+ ],
+ "trick": "The open side faces the greater number. The point faces the smaller one.",
+ "end": "518 < 581!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two numbers to compare.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "comparesign",
+         "at": "full",
+         "left": 518,
+         "right": 581
+        }
+       ]
+      },
+      "518 and 581. Which sign goes between? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which sign goes between 518 and 581?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which sign?",
+      "options": [
+       {
+        "id": "gt",
+        "t": ">",
+        "hear": "greater than"
+       },
+       {
+        "id": "lt",
+        "t": "<",
+        "hear": "less than"
+       }
+      ],
+      "right": "lt",
+      "hint": "Which number is greater?",
+      "reply": {
+       "gt": [
+        "Lots of kids turn the sign around.",
+        "581 is greater. The open side has to face 581."
+       ],
+       "lt": "Yes! Let's check it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Hundreds match: 5 and 5. Tens: 1 or 8? 581 is greater.",
+       "do": [
+        {
+         "op": "color",
+         "id": "c",
+         "side": "right",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The open side faces the greater number: 518 is less than 581.",
+       "do": [
+        {
+         "op": "sign",
+         "id": "c",
+         "to": "<",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "comparesign",
+       "at": "full",
+       "left": 730,
+       "right": 703
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Turn the sign: 730 and 703."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Turn the sign",
+      "on": "c2",
+      "right": ">",
+      "hint": "730 has 3 tens. 703 has 0 tens.",
+      "not_yet": "Not quite yet. 730 is greater. Open toward 730.",
+      "then": [
+       {
+        "op": "color",
+        "id": "c2",
+        "side": "left",
+        "style": "sun"
+       }
+      ],
+      "after": "730 > 703!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The open side faces the greater number. The point faces the smaller one!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "comparesign",
+       "at": "full",
+       "left": 518,
+       "right": 581
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "518 and 581. Turn the sign."
+     ]
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Turn the sign",
+      "on": "c3",
+      "right": "<",
+      "then": [
+       {
+        "op": "color",
+        "id": "c3",
+        "side": "right",
+        "style": "sun"
+       }
+      ],
+      "hint": "581 is greater.",
+      "not_yet": "Not quite yet. Open toward 581, the greater number.",
+      "after": [
+       {
+        "t": "518 < 581!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Open toward the greater number."
+    }
+   ]
+  }
+ ]
+}
