@@ -33,3 +33,5 @@
 - `pictures` groups can each be `big: true` (just that group). Good for "the big pictures aren't more".
 - `bins` cards can repeat ("icon:cat" three times) as long as all copies go to the same box in a sort turn.
 - Number turns take no `reply` or `must`. In You try, use a choose turn with number options when each answer needs its own reply. Order turns take no `must`.
+- K and grade 1 story problems: show pictures, not the `wordproblem` piece. Kids this age hear the story; the word problem text shrinks to unreadable on a phone.
+- The `pictures` op `group` (n, icon) adds a new group, good for "more came".

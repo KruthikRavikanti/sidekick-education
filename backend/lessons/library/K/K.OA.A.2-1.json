@@ -1,0 +1,360 @@
+{
+ "id": "k-oa-a-2-1",
+ "tag": "MATH · STORY PROBLEMS",
+ "title": "Does it add or take away?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "K.OA.A.2-1",
+  "name": "Solve 'add to' and 'take from' problems with objects or drawings",
+  "slip": "Adds whenever there are two numbers"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cherries",
+  "problem": "You have 8 cherries. You eat 3. How many are left?",
+  "kid_answer": "",
+  "answer": "5",
+  "open": true
+ },
+ "facts": [
+  "8 - 3 = 5",
+  "8 + 3 = 11",
+  "4 + 3 = 7"
+ ],
+ "trick": "Ask: do more come, or do some go away?",
+ "end": "Five! Eating takes them away.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "You have eight cherries. You eat three. How many are left?",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pictures",
+         "at": "full",
+         "groups": [
+          {
+           "n": 8,
+           "icon": "cherry"
+          }
+         ],
+         "per": 8,
+         "count": false
+        }
+       ]
+      },
+      "Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Before we find the answer, think. Does this story add, or take away?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add or take away?",
+      "options": [
+       {
+        "id": "add",
+        "t": "add",
+        "hear": "add"
+       },
+       {
+        "id": "away",
+        "t": "take away",
+        "hear": "take away"
+       }
+      ],
+      "right": "away",
+      "hint": "What happens to cherries when you eat them?",
+      "reply": {
+       "add": [
+        "There are two numbers, so lots of kids add them.",
+        "But listen to what happens in the story."
+       ],
+       "away": "Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The story says you eat three.",
+      "When you eat cherries, they're gone. That's take away.",
+      {
+       "t": "Eat three. Cross them out.",
+       "do": [
+        {
+         "op": "take",
+         "id": "p",
+         "group": 0,
+         "n": 3,
+         "when": 0.5
+        }
+       ]
+      },
+      "Count what's left. One, two, three, four, five.",
+      "If we added, we'd get more cherries. But eating leaves fewer."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 4,
+         "icon": "bird"
+        }
+       ],
+       "count": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! There are four birds. Three more birds come. Does this story add, or take away?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add or take away?",
+      "must": true,
+      "options": [
+       {
+        "id": "add",
+        "t": "add",
+        "hear": "add"
+       },
+       {
+        "id": "away",
+        "t": "take away",
+        "hear": "take away"
+       }
+      ],
+      "right": "add",
+      "hint": "When more birds come, are there more or fewer?",
+      "not_yet": "Not quite yet. More birds came, so there are more now.",
+      "then": [
+       {
+        "op": "group",
+        "id": "p2",
+        "n": 3,
+        "icon": "bird"
+       }
+      ],
+      "after": "Add! More birds came."
+     }
+    },
+    {
+     "say": "So how many birds are there now?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many birds now?",
+      "right": 7,
+      "proof": "4 + 3 = 7",
+      "tiles": [
+       1,
+       4,
+       7
+      ],
+      "slip": 1,
+      "hint": "Count all the birds, the first four and the three that came.",
+      "not_yet": "Not quite yet. More came, so there should be more than four.",
+      "after": "Seven birds!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask: do more come, or do some go away?"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 8,
+         "icon": "cherry"
+        }
+       ],
+       "per": 8,
+       "count": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "You have eight cherries. You eat three. How many are left?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many are left?",
+      "right": 5,
+      "proof": "8 - 3 = 5",
+      "tiles": [
+       5,
+       8,
+       11
+      ],
+      "slip": 11,
+      "hint": "Eating takes them away. Cross out three in your head.",
+      "not_yet": "Not quite yet. You ate some, so there are fewer than eight.",
+      "then": [
+       {
+        "op": "take",
+        "id": "p3",
+        "group": 0,
+        "n": 3
+       }
+      ],
+      "after": [
+       {
+        "t": "Five! Eating takes them away.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "First ask what happens. Then you know what to do."
+    }
+   ]
+  }
+ ]
+}

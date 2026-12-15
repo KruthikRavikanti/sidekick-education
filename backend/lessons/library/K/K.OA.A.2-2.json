@@ -1,0 +1,75 @@
+{
+  "id": "k-oa-a-2-2",
+  "tag": "MATH · STORY PROBLEMS",
+  "title": "In all means both groups",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.OA.A.2-2", "name": "Solve 'put together' problems (total unknown)", "slip": "Answers with one of the numbers in the story"},
+  "source": {"label": "A problem like yours", "title": "Dogs", "problem": "6 big dogs and 3 small dogs. How many dogs in all?", "kid_answer": "", "answer": "9", "open": true},
+  "facts": ["6 + 3 = 9", "2 + 5 = 7"],
+  "trick": "In all means put both groups together.",
+  "end": "Nine! Big and small dogs, all together.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Six big dogs and three small dogs.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "pictures", "at": "full", "groups": [{"n": 6, "icon": "dog", "label": "big dogs", "big": true}, {"n": 3, "icon": "dog", "label": "small dogs"}], "per": 3, "count": false}]},
+        "How many dogs in all? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "How many dogs do you think there are in all?"},
+      {"turn": {"type": "choose", "ask": "How many in all?",
+        "options": [{"id": "3", "t": "3", "hear": "three"}, {"id": "6", "t": "6", "hear": "six"}, {"id": "9", "t": "9", "hear": "nine"}],
+        "right": "9",
+        "hint": "In all means every dog, big and small.",
+        "reply": {
+          "6": ["Six is just the big dogs. Lots of kids pick a number from the story.", "But the question asks about all the dogs."],
+          "3": ["Three is just the small dogs.", "The question asks about all the dogs. Let's count them all."],
+          "9": "Let's count to check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "In all means both groups together.", "do": [{"op": "mark", "id": "p", "part": "g0", "style": "glow", "when": 0.4}, {"op": "mark", "id": "p", "part": "g1", "style": "glow", "when": 0.6}]},
+        {"t": "Start with the six big dogs.", "do": [{"op": "mark", "id": "p", "part": "g1", "style": "off", "when": 0.05}]},
+        {"t": "Then count on the small dogs. Seven, eight, nine.", "do": [{"op": "mark", "id": "p", "part": "g0", "style": "off", "when": 0.05}, {"op": "mark", "id": "p", "part": "g1", "style": "glow", "when": 0.3}]},
+        "Six and three make nine dogs in all."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "p", "part": "g1", "style": "off"}, {"op": "putaway", "id": "p"}, {"op": "put", "id": "p2", "piece": "pictures", "at": "full", "groups": [{"n": 2, "icon": "duck", "label": "ducks"}, {"n": 5, "icon": "frog", "label": "frogs"}], "count": false}]},
+      {"say": "Your turn! Two ducks and five frogs are at the pond. How many animals in all?"},
+      {"turn": {"type": "number", "ask": "How many animals in all?", "right": 7, "proof": "2 + 5 = 7", "tiles": [2, 5, 7], "slip": 5,
+        "hint": "Count the ducks and the frogs together.",
+        "not_yet": "Not quite yet. In all means ducks and frogs together.",
+        "after": "Seven animals in all!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "In all means put both groups together!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p2"}, {"op": "put", "id": "p3", "piece": "pictures", "at": "full", "groups": [{"n": 6, "icon": "dog", "label": "big dogs", "big": true}, {"n": 3, "icon": "dog", "label": "small dogs"}], "per": 3, "count": false}]},
+      {"say": ["Now back to the problem.", "Six big dogs and three small dogs. How many dogs in all?"]},
+      {"turn": {"type": "number", "ask": "How many dogs in all?", "right": 9, "proof": "6 + 3 = 9", "tiles": [3, 6, 9], "slip": 6,
+        "hint": "Start at six. Count on the three small dogs.",
+        "not_yet": "Not quite yet. Count the big dogs and the small dogs together.",
+        "after": [{"t": "Nine! Big and small dogs, all together.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "When a question says in all, count every group."}
+    ]}
+  ]
+}

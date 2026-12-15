@@ -1,0 +1,89 @@
+{
+  "id": "k-oa-a-1-1",
+  "tag": "MATH · ADD AND TAKE AWAY",
+  "title": "Fingers down don't count",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.OA.A.1-1", "name": "Act out putting together and taking apart with objects or fingers", "slip": "Counts the ones taken away too"},
+  "source": {"label": "A problem like yours", "title": "Fingers", "problem": "Show 6 fingers. Put 2 down. How many are up?", "kid_answer": "", "answer": "4", "open": true},
+  "facts": ["6 - 2 = 4", "7 - 3 = 4", "5 - 2 = 3"],
+  "trick": "Taken away means gone. Count only what's left.",
+  "end": "Four! Four fingers are still up.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Show six fingers.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "h", "piece": "hands", "at": "full", "up": 6}]},
+        {"t": "Now put two down.", "do": [{"op": "show", "id": "h", "n": 4, "when": 0.6}]},
+        "How many are up? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "How many fingers do you think are still up?"},
+      {"turn": {"type": "choose", "ask": "How many are up?",
+        "options": [{"id": "4", "t": "4", "hear": "four"}, {"id": "6", "t": "6", "hear": "six"}, {"id": "8", "t": "8", "hear": "eight"}],
+        "right": "4",
+        "hint": "Count only the fingers standing up.",
+        "reply": {
+          "6": ["Six is how many we started with. Lots of kids count the fingers that went down too.", "Let's look again."],
+          "8": ["Eight would mean two more went up. But two went down.", "Let's look again."],
+          "4": "Let's count to check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "We started with six.", "do": [{"op": "show", "id": "h", "n": 6, "when": 0.3}]},
+        {"t": "Two went down. Those are gone now.", "do": [{"op": "show", "id": "h", "n": 4, "when": 0.4}]},
+        {"t": "Count only the ones still up. One, two, three, four.", "do": [{"op": "numbers", "id": "h", "show": true, "when": 0.9}]},
+        "Six take away two leaves four."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "h"}, {"op": "put", "id": "h2", "piece": "hands", "at": "full", "up": 7}]},
+      {"say": "Your turn! Here are seven fingers. Put three down with the buttons."},
+      {"turn": {"type": "adjust", "ask": "Put 3 fingers down", "on": "h2", "right": 4,
+        "hint": "Press one less, three times.",
+        "not_yet": "Not quite yet. Start at seven and put down three. One, two, three.",
+        "then": [{"op": "numbers", "id": "h2", "show": true}],
+        "after": "Four fingers are still up. Seven take away three is four."}},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "h2"}, {"op": "put", "id": "p", "piece": "pictures", "at": "full", "groups": [{"n": 5, "icon": "cookie"}], "count": false}, {"op": "take", "id": "p", "group": 0, "n": 2}]},
+      {"say": "Five cookies. Two got eaten. How many are left?"},
+      {"turn": {"type": "number", "ask": "How many are left?", "right": 3, "proof": "5 - 2 = 3", "tiles": [2, 3, 5], "slip": 5,
+        "hint": "The crossed out cookies are gone. Count the rest.",
+        "not_yet": "Not quite yet. Skip the crossed out ones. Count only what's left.",
+        "after": "Three cookies left!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Taken away means gone. Count only what's left!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "h3", "piece": "hands", "at": "full", "up": 6}]},
+      {"say": [
+        "Now back to the problem.",
+        {"t": "Show six fingers. Put two down.", "do": [{"op": "show", "id": "h3", "n": 4, "when": 0.8}]},
+        "How many are up?"
+      ]},
+      {"turn": {"type": "number", "ask": "How many are up?", "right": 4, "proof": "6 - 2 = 4", "tiles": [2, 4, 6], "slip": 6,
+        "hint": "Count only the fingers standing up.",
+        "not_yet": "Not quite yet. The two that went down don't count.",
+        "then": [{"op": "numbers", "id": "h3", "show": true}],
+        "after": [{"t": "Four! Four fingers are still up.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Your fingers can show any take away story."}
+    ]}
+  ]
+}

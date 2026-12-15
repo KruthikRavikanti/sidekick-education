@@ -1,0 +1,86 @@
+{
+  "id": "k-oa-a-1-2",
+  "tag": "MATH · ADD AND TAKE AWAY",
+  "title": "Draw what happens",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.OA.A.1-2", "name": "Show addition and subtraction with drawings", "slip": "Draws the numbers but not the action"},
+  "source": {"label": "A problem like yours", "title": "Draw it", "problem": "Draw a picture for 4 take away 1. How many are left?", "kid_answer": "", "answer": "3", "open": true},
+  "facts": ["4 - 1 = 3", "5 - 2 = 3"],
+  "trick": "Draw what happens. Taking away? Cross them out.",
+  "end": "Three! Four, cross out one, three are left.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Draw a picture for four take away one.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "full", "lines": ["4 take away 1"]}]},
+        "How many are left? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "put", "id": "p", "piece": "pictures", "at": "full", "groups": [{"n": 4, "icon": "apple", "label": "four"}, {"n": 1, "icon": "apple", "label": "one"}], "count": false}]},
+      {"say": "Someone drew four apples and one apple. Does this picture show taking away?"},
+      {"turn": {"type": "choose", "ask": "Does it show taking away?",
+        "options": [{"id": "yes", "t": "yes", "hear": "yes"}, {"id": "no", "t": "not yet", "hear": "not yet"}],
+        "right": "no",
+        "hint": "Did anything get taken away in the picture?",
+        "reply": {
+          "yes": ["It has a four and a one, so lots of kids think it's done.", "But nothing got taken away. Let's draw what happens."],
+          "no": "Right. Let's draw what really happens."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "p2", "piece": "pictures", "at": "full", "groups": [{"n": 4, "icon": "apple"}], "count": false}]},
+      {"say": [
+        "First, draw the four apples you start with.",
+        {"t": "Then show the take away. Cross out one.", "do": [{"op": "take", "id": "p2", "group": 0, "n": 1, "when": 0.6}]},
+        "Now the picture tells the whole story.",
+        "Count the ones not crossed out. One, two, three. Three are left."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p2"}, {"op": "put", "id": "p3", "piece": "pictures", "at": "full", "groups": [{"n": 5, "icon": "star"}], "count": false}]},
+      {"say": "Your turn! Here are five stars. Show five take away two. Tap two stars to cross them out."},
+      {"turn": {"type": "tap", "ask": "Cross out 2 stars", "on": "p3", "count": 2,
+        "hint": "Tap one star, then tap another.",
+        "not_yet": "Not quite yet. Cross out just two stars.",
+        "after": "Two crossed out. Now the picture shows the take away."}},
+      {"say": "How many stars are left?"},
+      {"turn": {"type": "number", "ask": "How many are left?", "right": 3, "proof": "5 - 2 = 3", "tiles": [2, 3, 5], "slip": 5,
+        "hint": "Count the stars that aren't crossed out.",
+        "not_yet": "Not quite yet. Skip the crossed out stars.",
+        "after": "Three stars left!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Draw what happens. Taking away? Cross them out!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p3"}, {"op": "put", "id": "p4", "piece": "pictures", "at": "full", "groups": [{"n": 4, "icon": "apple"}], "count": false}]},
+      {"say": ["Now back to the problem.", "Four take away one. Cross out one apple."]},
+      {"turn": {"type": "tap", "ask": "Cross out 1 apple", "on": "p4", "count": 1,
+        "hint": "Tap any one apple.",
+        "not_yet": "Not quite yet. Cross out just one.",
+        "after": "One crossed out."}},
+      {"say": "How many are left?"},
+      {"turn": {"type": "number", "ask": "How many are left?", "right": 3, "proof": "4 - 1 = 3", "tiles": [3, 4, 5], "slip": 4,
+        "hint": "Count the apples that aren't crossed out.",
+        "not_yet": "Not quite yet. The crossed out apple is gone.",
+        "after": [{"t": "Three! Four, cross out one, three are left.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "For adding, draw the new ones joining in."}
+    ]}
+  ]
+}

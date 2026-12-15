@@ -1,0 +1,79 @@
+{
+  "id": "k-oa-a-1-3",
+  "tag": "MATH · PLUS AND MINUS",
+  "title": "Plus means put together",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.OA.A.1-3", "name": "Connect an action to a simple expression like 3 + 2", "slip": "Reads plus as and, without joining"},
+  "source": {"label": "A problem like yours", "title": "Add", "problem": "3 + 2 = ?", "kid_answer": "", "answer": "5", "open": true},
+  "facts": ["3 + 2 = 5", "5 - 1 = 4", "2 + 2 = 4"],
+  "trick": "Plus means put them together. Minus means take some away.",
+  "end": "Five! Three and two, put together.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Three plus two equals what?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "full", "lines": ["3 + 2 = [a]"]}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "w", "part": "l0.t1", "style": "glow"}]},
+      {"say": "Look at the plus sign. What do you think it tells you to do?"},
+      {"turn": {"type": "choose", "ask": "Plus means...",
+        "options": [{"id": "join", "t": "join them", "hear": "put them together"}, {"id": "away", "t": "take away", "hear": "take some away"}, {"id": "say", "t": "say and", "hear": "just say and"}],
+        "right": "join",
+        "hint": "Plus makes the group bigger.",
+        "reply": {
+          "say": ["Lots of kids read plus as and, then stop there.", "But plus is an action. Let's watch it happen."],
+          "away": ["Taking away is the minus sign.", "Let's watch what plus does."],
+          "join": "Let's watch it happen."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "mark", "id": "w", "part": "l0.t1", "style": "off"}, {"op": "putaway", "id": "w"}, {"op": "put", "id": "w2", "piece": "write", "at": "left", "lines": ["3 + 2"]}, {"op": "put", "id": "c", "piece": "counters", "at": "right", "groups": [{"n": 3, "color": "orange"}, {"n": 2, "color": "sun"}], "count": false}]},
+      {"say": [
+        "Here are three, and here are two.",
+        {"t": "Plus means push them together into one group.", "do": [{"op": "move", "id": "c", "from": 1, "to": 0, "n": 2, "when": 0.6}]},
+        "Now count them all. One, two, three, four, five.",
+        {"t": "Three plus two equals five.", "do": [{"op": "set", "id": "w2", "lines": ["3 + 2 = 5"], "when": 0.6}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "set", "id": "w2", "lines": ["5 - 1 = [b]"]}, {"op": "put", "id": "c2", "piece": "counters", "at": "right", "groups": [{"n": 5, "color": "orange"}]}]},
+      {"say": "Your turn! The minus sign means take some away. Five minus one. What's left?"},
+      {"turn": {"type": "number", "ask": "5 - 1 = ?", "right": 4, "proof": "5 - 1 = 4", "tiles": [4, 5, 6], "slip": 6, "into": {"id": "w2", "slot": "b"},
+        "hint": "Start with five. Take one away.",
+        "not_yet": "Not quite yet. Minus means take away, so you'll have fewer.",
+        "then": [{"op": "take", "id": "c2", "group": 0, "n": 1}],
+        "after": "Four! Five take away one is four."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Plus means put them together. Minus means take some away!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c2"}, {"op": "set", "id": "w2", "lines": ["3 + 2 = [a]"]}, {"op": "put", "id": "c3", "piece": "counters", "at": "right", "groups": [{"n": 3, "color": "orange"}, {"n": 2, "color": "sun"}], "count": false}]},
+      {"say": ["Now back to the problem.", "Three plus two. Put them together. How many?"]},
+      {"turn": {"type": "number", "ask": "3 + 2 = ?", "right": 5, "proof": "3 + 2 = 5", "tiles": [1, 5, 32], "slip": 32, "into": {"id": "w2", "slot": "a"},
+        "hint": "Push the two groups together and count them all.",
+        "not_yet": "Not quite yet. Plus means join the groups. Count all the dots.",
+        "then": [{"op": "move", "id": "c3", "from": 1, "to": 0, "n": 2}],
+        "after": [{"t": "Five! Three and two, put together.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Now every plus and minus tells you what to do."}
+    ]}
+  ]
+}
