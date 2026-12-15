@@ -1,0 +1,78 @@
+{
+  "id": "rf-k-1-1",
+  "tag": "READING · HOW WE READ",
+  "title": "Left to right, top to bottom",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RF.K.1-1", "name": "Follow print left to right, top to bottom, page by page", "slip": "Starts at the picture or reads right to left"},
+  "source": {"label": "A problem like yours", "title": "Where to start", "problem": "Where do you start reading on this page?", "kid_answer": "", "answer": "the first word, top left", "open": true},
+  "facts": [],
+  "trick": "Start at the top left. Go this way, then drop down to the next line.",
+  "end": "The! The first word, at the top left.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a page from a book.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pg", "piece": "storypage", "at": "full", "lines": ["The dog ran.", "It ran home."], "icon": "dog"}]},
+        "Where do you start reading? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Where do you think we start reading?"},
+      {"turn": {"type": "choose", "ask": "Where do we start?",
+        "options": [{"id": "pic", "t": "the picture", "hear": "the picture"}, {"id": "end", "t": "the last word", "hear": "the last word"}, {"id": "first", "t": "the first word", "hear": "the first word, top left"}],
+        "right": "first",
+        "hint": "We read the words, starting at the top.",
+        "reply": {
+          "pic": ["The picture is fun to look at first, so lots of kids start there.", "But reading starts with the words. Let's see where."],
+          "end": ["Starting at the end would make the story go backward.", "Let's see where it really starts."],
+          "first": "Yes. Let's follow the way."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Start at the top line, on the left side.", "do": [{"op": "point", "id": "pg", "i": 0, "when": 0.5}]},
+        {"t": "Read across this way. The, dog, ran.", "do": [{"op": "point", "id": "pg", "i": 1, "when": 0.55}, {"op": "point", "id": "pg", "i": 2, "when": 0.8}]},
+        {"t": "At the end of the line, drop down and go back to the left.", "do": [{"op": "point", "id": "pg", "i": 3, "when": 0.6}]},
+        {"t": "It, ran, home.", "do": [{"op": "point", "id": "pg", "i": 4, "when": 0.4}, {"op": "point", "id": "pg", "i": 5, "when": 0.8}]},
+        {"t": "Left to right, top to bottom.", "do": [{"op": "point", "id": "pg", "when": 0.05}, {"op": "path", "id": "pg", "show": true, "when": 0.2}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pg"}, {"op": "put", "id": "pg2", "piece": "storypage", "at": "full", "lines": ["I see a cat.", "The cat sees me."], "icon": "cat"}]},
+      {"say": "Your turn! Tap the word we read last on this page."},
+      {"turn": {"type": "tap", "ask": "Tap the last word", "on": "pg2", "right": [7],
+        "hint": "Go to the bottom line. Then go all the way to the right.",
+        "not_yet": "Not quite yet. The last word is at the bottom, on the right side.",
+        "then": [{"op": "clear", "id": "pg2"}, {"op": "path", "id": "pg2", "show": true}],
+        "after": "Me! Bottom line, far right. That's where the page ends."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Start at the top left. Go this way, then drop down to the next line!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pg2"}, {"op": "put", "id": "pg3", "piece": "storypage", "at": "full", "lines": ["The dog ran.", "It ran home."], "icon": "dog"}]},
+      {"say": ["Now back to the problem.", "Tap the word where we start reading."]},
+      {"turn": {"type": "tap", "ask": "Tap where we start", "on": "pg3", "right": [0],
+        "hint": "Top line, left side.",
+        "not_yet": "Not quite yet. Start at the top line, all the way on the left.",
+        "then": [{"op": "clear", "id": "pg3"}, {"op": "point", "id": "pg3", "i": 0}],
+        "after": [{"t": "The! The first word, at the top left.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Then turn the page and start again at the top."}
+    ]}
+  ]
+}

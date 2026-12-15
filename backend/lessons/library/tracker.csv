@@ -76,9 +76,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 75,L.K.5-1,K,Reading/ELA,Language,Word relationships,"Sort objects into categories (shapes, foods)",done,K/L.K.5-1.json,pass,pass,2026-12-14 23:02,what kind of thing; color trap; sort foods animals
 76,L.K.5-2,K,Reading/ELA,Language,Word relationships,Use opposites for common verbs and adjectives,done,K/L.K.5-2.json,pass,pass,2026-12-14 23:03,opposite is the other end; shades line; opposites fill
 77,L.K.5-3,K,Reading/ELA,Language,Word relationships,Connect words to real-life use (places at school that are colorful),done,K/L.K.5-3.json,pass,pass,2026-12-14 23:03,soft and loud things; picturerow and pick
-78,L.K.5-4,K,Reading/ELA,Language,Word relationships,"Act out shades of meaning among verbs (walk, march, strut)",todo,K/L.K.5-4.json,,,,
-79,L.K.6-1,K,Reading/ELA,Language,Use new words,"Use words and phrases learned through conversations, reading, and being read to",todo,K/L.K.6-1.json,,,,
-80,RF.K.1-1,K,Reading/ELA,Reading: Foundational Skills,Print concepts,"Follow print left to right, top to bottom, page by page",todo,K/RF.K.1-1.json,,,,
+78,L.K.5-4,K,Reading/ELA,Language,Word relationships,"Act out shades of meaning among verbs (walk, march, strut)",done,K/L.K.5-4.json,pass,pass,2026-12-14 23:06,walk jog run sprint shades; quiet to loud order
+79,L.K.6-1,K,Reading/ELA,Language,Use new words,"Use words and phrases learned through conversations, reading, and being read to",done,K/L.K.6-1.json,pass,pass,2026-12-14 23:05,enormous wordcard; use it in a sentence
+80,RF.K.1-1,K,Reading/ELA,Reading: Foundational Skills,Print concepts,"Follow print left to right, top to bottom, page by page",done,K/RF.K.1-1.json,pass,pass,2026-12-14 23:05,new piece storypage; finger reading path; tap first and last word
 81,RF.K.1-2,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Know spoken words match written words,todo,K/RF.K.1-2.json,,,,
 82,RF.K.1-3,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Know words are separated by spaces,todo,K/RF.K.1-3.json,,,,
 83,RF.K.1-4,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Name all upper- and lowercase letters,todo,K/RF.K.1-4.json,,,,

@@ -94,3 +94,8 @@ r = run('weekdays', { today: 1 }, [{ op: 'tags', show: true }]); ok('weekdays ta
 r = run('weekdays', { today: 0, tags: true }); ok('weekdays Sunday has no yesterday in the row', !/yesterday/.test(r.html) && /tomorrow/.test(r.html));
 r = run('weekdays', { today: 4 }, [{ op: 'today', d: 5 }]); ok('weekdays move today', r.s.today === 5);
 refuses('weekdays today 7', () => run('weekdays', { today: 7 }));
+// storypage
+r = run('storypage', { lines: ['The dog ran.', 'It ran home.'], icon: 'dog' }); has('storypage words', r, 'ran'); ok('storypage counts words', P.storypage.count(r.s) === 6);
+r = run('storypage', { lines: ['We can go home.'] }, [{ op: 'point', i: 2 }, { op: 'spaces', show: true }, { op: 'numbers', show: true }, { op: 'path', show: true }]); ok('storypage finger on word 2', r.s.point === 2 && /fing/.test(r.html)); ok('storypage spaces lit', /gap on/.test(r.html)); ok('storypage numbers', /<b>4<\/b>/.test(r.html));
+refuses('storypage 3 lines with a picture', () => run('storypage', { lines: ['a', 'b', 'c'], icon: 'dog' }));
+refuses('storypage point past the end', () => run('storypage', { lines: ['We go.'] }, [{ op: 'point', i: 5 }]));

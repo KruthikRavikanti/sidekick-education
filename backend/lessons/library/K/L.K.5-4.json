@@ -1,0 +1,81 @@
+{
+  "id": "l-k-5-4",
+  "tag": "READING · WORD SHADES",
+  "title": "Jog or sprint?",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.5-4", "name": "Act out shades of meaning among verbs (walk, march, strut)", "slip": "Treats close words as exactly the same"},
+  "source": {"label": "A problem like yours", "title": "Faster", "problem": "Which is faster: jog or sprint?", "kid_answer": "", "answer": "sprint", "open": true},
+  "facts": [],
+  "trick": "Close words are like steps on a ladder. Each one is a little more.",
+  "end": "Sprint! As fast as you can go.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Jog and sprint. Both are ways to run.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "left", "lines": ["jog"]}, {"op": "put", "id": "w2", "piece": "write", "at": "right", "lines": ["sprint"]}]},
+        "Which is faster? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which do you think is faster, jog or sprint?"},
+      {"turn": {"type": "choose", "ask": "Which is faster?",
+        "options": [{"id": "jog", "t": "jog", "hear": "jog"}, {"id": "same", "t": "the same", "hear": "they're the same"}, {"id": "sprint", "t": "sprint", "hear": "sprint"}],
+        "right": "sprint",
+        "hint": "Picture racing to the finish line.",
+        "reply": {
+          "same": ["They're both running, so lots of kids think they're the same.", "But one is much faster. Let's line them up."],
+          "jog": ["A jog is a slow, gentle run.", "Let's line the words up and see."],
+          "sprint": "Let's line them up and see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "putaway", "id": "w2"}, {"op": "put", "id": "sh", "piece": "shades", "at": "full", "words": ["walk", "jog", "run", "sprint"], "ends": ["slow", "fast"]}]},
+      {"say": [
+        "Here are ways to move, from slow to fast.",
+        {"t": "Walk is slow. Jog is a gentle run.", "do": [{"op": "color", "id": "sh", "i": 1, "on": true, "when": 0.5}]},
+        "Run is faster.",
+        {"t": "Sprint is as fast as you can go!", "do": [{"op": "color", "id": "sh", "i": 1, "on": false, "when": 0.05}, {"op": "color", "id": "sh", "i": 3, "on": true, "when": 0.4}]},
+        "The words are close, but each one is a little more."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sh"}, {"op": "put", "id": "t", "piece": "shades", "at": "full", "words": ["whisper", "talk", "shout"], "open": [], "ends": ["quiet", "loud"]}]},
+      {"say": "Your turn! Whisper, talk, shout. Tap them from quietest to loudest."},
+      {"turn": {"type": "order", "ask": "Quietest to loudest", "items": ["shout", "whisper", "talk"], "right": [1, 2, 0],
+        "then": [{"op": "set", "id": "t", "tiles": ["whisper", "talk", "shout"]}],
+        "hint": "Which one is so quiet only a friend next to you can hear?",
+        "not_yet": "Not quite yet. Whisper is quietest. Shout is loudest.",
+        "after": "Whisper, talk, shout. Quiet to loud!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Close words are like steps on a ladder. Each one is a little more!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "t"}, {"op": "put", "id": "sh2", "piece": "shades", "at": "full", "words": ["walk", "jog", "run", "sprint"], "ends": ["slow", "fast"]}]},
+      {"say": ["Now back to the problem.", "Which is faster, jog or sprint?"]},
+      {"turn": {"type": "choose", "ask": "Which is faster?", "must": true,
+        "options": [{"id": "jog", "t": "jog", "hear": "jog"}, {"id": "sprint", "t": "sprint", "hear": "sprint"}],
+        "right": "sprint",
+        "hint": "Which one is at the fast end?",
+        "not_yet": "Not quite yet. Jog is a gentle run. Which is the fastest?",
+        "then": [{"op": "color", "id": "sh2", "i": 3, "on": true}],
+        "after": [{"t": "Sprint! As fast as you can go.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Pick the word that fits just right."}
+    ]}
+  ]
+}
