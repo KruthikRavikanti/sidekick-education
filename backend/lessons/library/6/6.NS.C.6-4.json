@@ -1,0 +1,475 @@
+{
+ "id": "g6-nsc6-4",
+ "tag": "COORDINATES · ALL FOUR QUADRANTS",
+ "title": "Across, then up or down",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.C.6-4",
+  "name": "Plot rational-number pairs on the coordinate plane",
+  "slip": "Swaps x and y"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "(−3, 2) and (2, −3)",
+  "problem": "Plot (−3, 2) and (2, −3). What are the coordinates of the point 4 left and 1 down from the origin?",
+  "kid_answer": "",
+  "answer": "(−3, 2) is left 3, up 2; (2, −3) is right 2, down 3. (−4, −1).",
+  "open": true
+ },
+ "facts": [
+  "0 - 3 = -3",
+  "0 - 4 = -4",
+  "0 - 1 = -1"
+ ],
+ "trick": "Start at 0, 0. The first number moves you across: right if positive, left if negative. The second moves you up if positive, down if negative.",
+ "end": "Across first, then up or down!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two points.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Plot (−3, 2) and (2, −3)."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Are these the same point? Let's plot them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are negative 3, 2 and 2, negative 3 the same point?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same point?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which number tells you across?",
+      "reply": {
+       "yes": [
+        "Lots of kids think order doesn't matter.",
+        "The first number is always across. Swapping them lands somewhere else."
+       ],
+       "no": "Right! Let's plot both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Negative 3, 2: from 0, go left 3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": -5,
+         "xmax": 5,
+         "ymin": -5,
+         "ymax": 5,
+         "big": true
+        },
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          -3,
+          0
+         ],
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then up 2. Plot it.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          -3,
+          0
+         ],
+         "to": [
+          -3,
+          2
+         ],
+         "color": "sun",
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": -3,
+         "y": 2,
+         "name": "a",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "2, negative 3: go right 2, then down 3.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          2,
+          0
+         ],
+         "color": "lime",
+         "when": 0.3
+        },
+        {
+         "op": "vector",
+         "id": "g",
+         "from": [
+          2,
+          0
+         ],
+         "to": [
+          2,
+          -3
+         ],
+         "color": "lime",
+         "when": 0.6
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 2,
+         "y": -3,
+         "name": "b",
+         "when": 0.9
+        }
+       ]
+      },
+      "Two different points, in two different quadrants."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": -5,
+       "xmax": 5,
+       "ymin": -5,
+       "ymax": 5,
+       "big": true
+      },
+      {
+       "op": "vector",
+       "id": "g2",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        -4,
+        0
+       ],
+       "color": "sun"
+      },
+      {
+       "op": "vector",
+       "id": "g2",
+       "from": [
+        -4,
+        0
+       ],
+       "to": [
+        -4,
+        -1
+       ],
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "g2",
+       "x": -4,
+       "y": -1
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This point is 4 left and 1 down from the origin. What are its coordinates?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Coordinates",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(−4, −1)",
+        "hear": "negative 4, negative 1"
+       },
+       {
+        "id": "no",
+        "t": "(−1, −4)",
+        "hear": "negative 1, negative 4"
+       }
+      ],
+      "right": "ok",
+      "hint": "Across comes first.",
+      "not_yet": "Not quite yet. Across comes first: 4 left is negative 4. Then 1 down is negative 1.",
+      "then": [],
+      "after": "Negative 4, negative 1!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start at 0, 0. The first number moves you across: right if positive, left if negative. The second moves you up if positive, down if negative!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": -5,
+       "xmax": 5,
+       "ymin": -5,
+       "ymax": 5,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you get to (−3, 2)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(−3, 2) is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "left 3, up 2",
+        "hear": "left 3, up 2"
+       },
+       {
+        "id": "no",
+        "t": "up 3, left 2",
+        "hear": "up 3, left 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "The first number is across.",
+      "not_yet": "Not quite yet. The first number, negative 3, moves across: left 3. Then 2 moves up.",
+      "then": [
+       {
+        "op": "vector",
+        "id": "g3",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         -3,
+         0
+        ],
+        "color": "sun"
+       },
+       {
+        "op": "vector",
+        "id": "g3",
+        "from": [
+         -3,
+         0
+        ],
+        "to": [
+         -3,
+         2
+        ],
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "g3",
+        "x": -3,
+        "y": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Across first, then up or down!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Across first, then up or down."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,426 @@
+{
+ "id": "g6-nsb4-3",
+ "tag": "FACTORS · PULL OUT THE GCF",
+ "title": "Spread it backward",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.B.4-3",
+  "name": "Use the distributive property to factor out a GCF (36 + 8 = 4(9 + 2))",
+  "slip": "Pulls out a smaller factor"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "36 + 8",
+  "problem": "Use the GCF to rewrite 36 + 8 as a product. Rewrite 30 + 45 using the GCF.",
+  "kid_answer": "",
+  "answer": "4(9 + 2); 15(2 + 3)",
+  "open": true
+ },
+ "facts": [
+  "4 × 9 = 36",
+  "4 × 2 = 8",
+  "36 + 8 = 44",
+  "4 × 11 = 44",
+  "2 × 18 = 36",
+  "2 × 4 = 8",
+  "15 × 2 = 30",
+  "15 × 3 = 45",
+  "5 × 6 = 30",
+  "5 × 9 = 45"
+ ],
+ "trick": "Find the greatest common factor. Write each number as the GCF times something. Then pull the GCF out front: 36 + 8 = 4(9 + 2).",
+ "end": "GCF out front!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sum.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "36 + 8"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Can we write this as a product? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 2 times the sum of 18 and 4 as far as it goes?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "As far as it goes?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is 2 the greatest common factor of 36 and 8?",
+      "reply": {
+       "yes": [
+        "Lots of kids pull out a smaller common factor.",
+        "2 is common, but a bigger factor goes into both 36 and 8."
+       ],
+       "no": "Right! Use the greatest one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The greatest common factor of 36 and 8 is 4.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "commonfactors",
+         "at": "full",
+         "numbers": [
+          36,
+          8
+         ],
+         "kind": "factors",
+         "hide": true
+        },
+        {
+         "op": "list",
+         "id": "c",
+         "when": 0.5
+        },
+        {
+         "op": "shared",
+         "id": "c",
+         "when": 0.5
+        },
+        {
+         "op": "best",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "36 is 4 × 9, and 8 is 4 × 2.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "36 + 8",
+          "= 4 × 9 + 4 × 2"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Pull the 4 out front: 4 times the sum of 9 and 2.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "= 4(9 + 2)",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Check by spreading it back: 4 × 9 + 4 × 2 is 36 + 8.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w1"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "distribute",
+         "at": "full",
+         "out": "4",
+         "terms": [
+          "9",
+          "2"
+         ]
+        },
+        {
+         "op": "arrow",
+         "id": "d",
+         "when": 0.5
+        },
+        {
+         "op": "multiply",
+         "id": "d",
+         "when": 0.5
+        },
+        {
+         "op": "result",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "30 + 45"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Rewrite 30 + 45 using the GCF."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rewritten",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "15(2 + 3)",
+        "hear": "15 times the sum of 2 and 3"
+       },
+       {
+        "id": "no",
+        "t": "5(6 + 9)",
+        "hear": "5 times the sum of 6 and 9"
+       }
+      ],
+      "right": "ok",
+      "hint": "What is the greatest number that goes into 30 and 45?",
+      "not_yet": "Not quite yet. 5 is common, but 15 goes into both. 30 is 15 × 2, and 45 is 15 × 3.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "= 15(2 + 3)"
+       }
+      ],
+      "after": "15(2 + 3)! 15 is the GCF."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the greatest common factor. Write each number as the GCF times something. Then pull the GCF out front: 36 + 8 = 4(9 + 2)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "36 + 8"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which rewrites 36 + 8 with the GCF?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "36 + 8",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4(9 + 2)",
+        "hear": "4 times the sum of 9 and 2"
+       },
+       {
+        "id": "no",
+        "t": "2(18 + 4)",
+        "hear": "2 times the sum of 18 and 4"
+       }
+      ],
+      "right": "ok",
+      "hint": "Use the greatest common factor of 36 and 8.",
+      "not_yet": "Not quite yet. 2 is common, but 4 is the greatest. 36 is 4 × 9, and 8 is 4 × 2.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "= 4(9 + 2)"
+       }
+      ],
+      "after": [
+       {
+        "t": "GCF out front!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "GCF out front."
+    }
+   ]
+  }
+ ]
+}

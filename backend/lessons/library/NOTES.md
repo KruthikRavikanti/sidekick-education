@@ -475,3 +475,8 @@
 - The fact checker read "3/4 ÷ 1/4 = 3" as 3 / 4 / 1 / 4 and called it false. A fraction written tight (no spaces round the slash) is now one number, so fraction division facts check correctly. All 2,593 facts and proofs already in the library still hold, and test_lessons has a new line for it.
 - fracdivide handles answers below 1 (2/3 ÷ 3/4 shows 8/9 of a piece fitting) and mixed answers (5/6 ÷ 1/3 is 2 1/2).
 - longdiv puts a 0 in the quotient with `digit`; show it right after saying the divisor doesn't fit.
+
+## Grade 6 math 7: GCF, LCM, negative numbers, quadrants (6.NS.B.4-1 to 6.NS.C.6-4)
+
+- The board fits a piece to its height as well as its width. A tall piece, like a thermometer or a square plane, ends up only about as tall as the board, so making the drawing bigger doesn't help. Bigger text inside the drawing does. thermometer now uses 28px scale numbers and 40px for the reading; quadrants uses bigger numerals, signs and point text.
+- commonfactors with hide: true starts with only the numbers, and `list` with a row fills one row at a time.

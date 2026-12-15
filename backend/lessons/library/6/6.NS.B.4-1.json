@@ -1,0 +1,373 @@
+{
+ "id": "g6-nsb4-1",
+ "tag": "FACTORS · GREATEST COMMON FACTOR",
+ "title": "The biggest one they share",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.B.4-1",
+  "name": "Find the greatest common factor of two numbers up to 100",
+  "slip": "Stops at a smaller common factor"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "36 and 48",
+  "problem": "What is the greatest common factor of 36 and 48? GCF of 18 and 30?",
+  "kid_answer": "",
+  "answer": "12; 6",
+  "open": true
+ },
+ "facts": [
+  "3 × 12 = 36",
+  "2 × 18 = 36",
+  "4 × 12 = 48",
+  "3 × 16 = 48",
+  "2 × 24 = 48",
+  "48 ÷ 4 = 12",
+  "18 ÷ 3 = 6",
+  "30 ÷ 5 = 6",
+  "18 ÷ 6 = 3",
+  "30 ÷ 6 = 5"
+ ],
+ "trick": "List the factors of each number. Circle the ones both lists share. The greatest common factor is the biggest number on both lists.",
+ "end": "The biggest shared one!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two numbers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "commonfactors",
+         "at": "full",
+         "numbers": [
+          36,
+          48
+         ],
+         "kind": "factors",
+         "hide": true
+        }
+       ]
+      },
+      "What's the biggest number that goes into both? Let's find it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 6 the greatest common factor of 36 and 48?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is it 6?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does a bigger number go into both?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at the first common factor they find.",
+        "6 goes into both, but a bigger one does too. Check the whole list."
+       ],
+       "no": "Right! There's a bigger one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36.",
+       "do": [
+        {
+         "op": "list",
+         "id": "c",
+         "row": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48.",
+       "do": [
+        {
+         "op": "list",
+         "id": "c",
+         "row": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Both lists share 1, 2, 3, 4, 6 and 12.",
+       "do": [
+        {
+         "op": "shared",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The greatest one they share is 12.",
+       "do": [
+        {
+         "op": "best",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "commonfactors",
+       "at": "full",
+       "numbers": [
+        18,
+        30
+       ],
+       "kind": "factors",
+       "hide": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the greatest common factor of 18 and 30?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "GCF",
+      "right": 6,
+      "proof": "18 ÷ 3 = 6",
+      "tiles": [
+       6,
+       3,
+       2
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "list",
+        "id": "c2"
+       },
+       {
+        "op": "shared",
+        "id": "c2"
+       },
+       {
+        "op": "best",
+        "id": "c2"
+       }
+      ],
+      "hint": "List the factors of each. Which is the biggest on both?",
+      "not_yet": "Not quite yet. 3 goes into both, but so does 6. The greatest shared factor is 6."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "List the factors of each number. Circle the ones both lists share. The greatest common factor is the biggest number on both lists!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "commonfactors",
+       "at": "full",
+       "numbers": [
+        36,
+        48
+       ],
+       "kind": "factors",
+       "hide": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the GCF of 36 and 48?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "GCF",
+      "right": 12,
+      "proof": "48 ÷ 4 = 12",
+      "tiles": [
+       12,
+       6,
+       4
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "list",
+        "id": "c3"
+       },
+       {
+        "op": "shared",
+        "id": "c3"
+       },
+       {
+        "op": "best",
+        "id": "c3"
+       }
+      ],
+      "hint": "Find the biggest number on both lists.",
+      "not_yet": "Not quite yet. 6 is shared, but 12 goes into both too. The greatest is 12.",
+      "after": [
+       {
+        "t": "The biggest shared one!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The biggest shared one."
+    }
+   ]
+  }
+ ]
+}

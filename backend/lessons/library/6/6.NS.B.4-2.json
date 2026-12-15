@@ -1,0 +1,374 @@
+{
+ "id": "g6-nsb4-2",
+ "tag": "MULTIPLES · LEAST COMMON MULTIPLE",
+ "title": "The first one they share",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.B.4-2",
+  "name": "Find the least common multiple of two numbers up to 12",
+  "slip": "Just multiplies the numbers"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "8 and 12",
+  "problem": "What is the least common multiple of 8 and 12? LCM of 6 and 9?",
+  "kid_answer": "",
+  "answer": "24; 18",
+  "open": true
+ },
+ "facts": [
+  "8 × 2 = 16",
+  "8 × 3 = 24",
+  "8 × 4 = 32",
+  "8 × 6 = 48",
+  "12 × 2 = 24",
+  "12 × 3 = 36",
+  "12 × 4 = 48",
+  "8 × 12 = 96",
+  "6 × 3 = 18",
+  "9 × 2 = 18",
+  "6 × 9 = 54"
+ ],
+ "trick": "Count by each number. The least common multiple is the first number both lists reach. Multiplying the two gives a common multiple, but not always the least.",
+ "end": "The first one both reach!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two numbers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "commonfactors",
+         "at": "full",
+         "numbers": [
+          8,
+          12
+         ],
+         "kind": "multiples",
+         "hide": true
+        }
+       ]
+      },
+      "Which number do both reach first? Let's count."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the least common multiple of 8 and 12 just 8 × 12, which is 96?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "96?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Do both lists meet before 96?",
+      "reply": {
+       "yes": [
+        "Lots of kids just multiply the two numbers.",
+        "96 is a common multiple, but both lists meet sooner."
+       ],
+       "no": "Right! Let's find the first one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Count by 8: 8, 16, 24, 32, and on.",
+       "do": [
+        {
+         "op": "list",
+         "id": "c",
+         "row": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Count by 12: 12, 24, 36, and on.",
+       "do": [
+        {
+         "op": "list",
+         "id": "c",
+         "row": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Both reach 24 and 48.",
+       "do": [
+        {
+         "op": "shared",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The first one they share is 24.",
+       "do": [
+        {
+         "op": "best",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "commonfactors",
+       "at": "full",
+       "numbers": [
+        6,
+        9
+       ],
+       "kind": "multiples",
+       "hide": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the least common multiple of 6 and 9?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "LCM",
+      "right": 18,
+      "proof": "6 × 3 = 18",
+      "tiles": [
+       18,
+       54,
+       3
+      ],
+      "slip": 54,
+      "then": [
+       {
+        "op": "list",
+        "id": "c2"
+       },
+       {
+        "op": "shared",
+        "id": "c2"
+       },
+       {
+        "op": "best",
+        "id": "c2"
+       }
+      ],
+      "hint": "Count by 6 and by 9. Where do they first meet?",
+      "not_yet": "Not quite yet. 54 is 6 × 9, a common multiple. But both reach 18 first."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Count by each number. The least common multiple is the first number both lists reach. Multiplying the two gives a common multiple, but not always the least!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "commonfactors",
+       "at": "full",
+       "numbers": [
+        8,
+        12
+       ],
+       "kind": "multiples",
+       "hide": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the LCM of 8 and 12?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "LCM",
+      "right": 24,
+      "proof": "8 × 3 = 24",
+      "tiles": [
+       24,
+       96,
+       4
+      ],
+      "slip": 96,
+      "then": [
+       {
+        "op": "list",
+        "id": "c3"
+       },
+       {
+        "op": "shared",
+        "id": "c3"
+       },
+       {
+        "op": "best",
+        "id": "c3"
+       }
+      ],
+      "hint": "Count by 8 and by 12.",
+      "not_yet": "Not quite yet. 96 works, but both lists reach 24 first.",
+      "after": [
+       {
+        "t": "The first one both reach!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The first one both reach."
+    }
+   ]
+  }
+ ]
+}

@@ -834,15 +834,15 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 833,6.NS.B.3-1,6,Math,The Number System,Decimal operations with the standard algorithm,Add and subtract multi-digit decimals,done,6/6.NS.B.3-1.json,pass,pass,2026-12-15 12:41,partials with zeros filled so points line up
 834,6.NS.B.3-2,6,Math,The Number System,Decimal operations with the standard algorithm,Multiply decimals with the standard algorithm,done,6/6.NS.B.3-2.json,pass,pass,2026-12-15 12:41,"multiply as whole numbers, count places"
 835,6.NS.B.3-3,6,Math,The Number System,Decimal operations with the standard algorithm,"Divide decimals, including by a decimal divisor",done,6/6.NS.B.3-3.json,pass,pass,2026-12-15 12:42,"times 100 on both, then longdiv 720 ÷ 6"
-836,6.NS.B.4-1,6,Math,The Number System,GCF and LCM,Find the greatest common factor of two numbers up to 100,todo,6/6.NS.B.4-1.json,,,,
-837,6.NS.B.4-2,6,Math,The Number System,GCF and LCM,Find the least common multiple of two numbers up to 12,todo,6/6.NS.B.4-2.json,,,,
-838,6.NS.B.4-3,6,Math,The Number System,GCF and LCM,Use the distributive property to factor out a GCF (36 + 8 = 4(9 + 2)),todo,6/6.NS.B.4-3.json,,,,
-839,6.NS.C.5-1,6,Math,The Number System,Positive and negative numbers in context,"Use signed numbers for real situations (temperature, elevation, money)",todo,6/6.NS.C.5-1.json,,,,
-840,6.NS.C.5-2,6,Math,The Number System,Positive and negative numbers in context,Explain what 0 means in each situation,todo,6/6.NS.C.5-2.json,,,,
-841,6.NS.C.6-1,6,Math,The Number System,Rational numbers on the number line and coordinate plane,Know opposite numbers are on opposite sides of 0; -(-3) = 3,todo,6/6.NS.C.6-1.json,,,,
-842,6.NS.C.6-2,6,Math,The Number System,Rational numbers on the number line and coordinate plane,Use signs of coordinates to name quadrants,todo,6/6.NS.C.6-2.json,,,,
-843,6.NS.C.6-3,6,Math,The Number System,Rational numbers on the number line and coordinate plane,Place integers and rational numbers on horizontal and vertical number lines,todo,6/6.NS.C.6-3.json,,,,
-844,6.NS.C.6-4,6,Math,The Number System,Rational numbers on the number line and coordinate plane,Plot rational-number pairs on the coordinate plane,todo,6/6.NS.C.6-4.json,,,,
+836,6.NS.B.4-1,6,Math,The Number System,GCF and LCM,Find the greatest common factor of two numbers up to 100,done,6/6.NS.B.4-1.json,pass,pass,2026-12-15 12:47,"commonfactors lists 36 and 48, greatest shared 12"
+837,6.NS.B.4-2,6,Math,The Number System,GCF and LCM,Find the least common multiple of two numbers up to 12,done,6/6.NS.B.4-2.json,pass,pass,2026-12-15 12:47,"commonfactors multiples, first shared 24 not 96"
+838,6.NS.B.4-3,6,Math,The Number System,GCF and LCM,Use the distributive property to factor out a GCF (36 + 8 = 4(9 + 2)),done,6/6.NS.B.4-3.json,pass,pass,2026-12-15 12:48,"GCF 4, write as 4 × 9 + 4 × 2, pull out, check by spreading"
+839,6.NS.C.5-1,6,Math,The Number System,Positive and negative numbers in context,"Use signed numbers for real situations (temperature, elevation, money)",done,6/6.NS.C.5-1.json,pass,pass,2026-12-15 12:51,"thermometer sea level, below is negative; owing on a line"
+840,6.NS.C.5-2,6,Math,The Number System,Positive and negative numbers in context,Explain what 0 means in each situation,done,6/6.NS.C.5-2.json,pass,pass,2026-12-15 12:51,0 °C is where water freezes; balance 0 is even
+841,6.NS.C.6-1,6,Math,The Number System,Rational numbers on the number line and coordinate plane,Know opposite numbers are on opposite sides of 0; -(-3) = 3,done,6/6.NS.C.6-1.json,pass,pass,2026-12-15 12:48,"absvalue opposite, −(−3) as the opposite of −3"
+842,6.NS.C.6-2,6,Math,The Number System,Rational numbers on the number line and coordinate plane,Use signs of coordinates to name quadrants,done,6/6.NS.C.6-2.json,pass,pass,2026-12-15 12:52,"quadrants signs, then point (−2, 5)"
+843,6.NS.C.6-3,6,Math,The Number System,Rational numbers on the number line and coordinate plane,Place integers and rational numbers on horizontal and vertical number lines,done,6/6.NS.C.6-3.json,pass,pass,2026-12-15 12:46,−3.5 past −3 toward −4; −1/2 left of 0
+844,6.NS.C.6-4,6,Math,The Number System,Rational numbers on the number line and coordinate plane,Plot rational-number pairs on the coordinate plane,done,6/6.NS.C.6-4.json,pass,pass,2026-12-15 12:47,vectors across then up or down in all four quadrants
 845,6.NS.C.7-1,6,Math,The Number System,Order and absolute value,Read inequalities as positions on a number line,todo,6/6.NS.C.7-1.json,,,,
 846,6.NS.C.7-2,6,Math,The Number System,Order and absolute value,Write and explain order statements in context,todo,6/6.NS.C.7-2.json,,,,
 847,6.NS.C.7-3,6,Math,The Number System,Order and absolute value,Know absolute value is distance from 0,todo,6/6.NS.C.7-3.json,,,,

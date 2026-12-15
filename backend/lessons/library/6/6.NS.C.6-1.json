@@ -1,0 +1,357 @@
+{
+ "id": "g6-nsc6-1",
+ "tag": "NEGATIVE NUMBERS · OPPOSITES",
+ "title": "Same distance, other side",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.C.6-1",
+  "name": "Know opposite numbers are on opposite sides of 0; -(-3) = 3",
+  "slip": "Thinks −(−3) is −3"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The opposite of −3",
+  "problem": "What is the opposite of −3? What is −(−3)? What is the opposite of 7?",
+  "kid_answer": "",
+  "answer": "3; 3; −7",
+  "open": true
+ },
+ "facts": [
+  "0 - 3 = -3",
+  "0 - 7 = -7"
+ ],
+ "trick": "Opposites are the same distance from 0, on opposite sides. A minus sign in front means the opposite of. So −(−3) is 3.",
+ "end": "Flip to the other side!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "absvalue",
+         "at": "full",
+         "a": -3
+        }
+       ]
+      },
+      "What's the opposite of negative 3? Let's look."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the opposite of negative 3 also negative 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Also −3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which side of 0 is the opposite on?",
+      "reply": {
+       "yes": [
+        "Lots of kids keep the same sign.",
+        "The opposite is on the other side of 0, the same distance away."
+       ],
+       "no": "Right! The other side."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Negative 3 is 3 steps left of 0.",
+       "do": [
+        {
+         "op": "distance",
+         "id": "a",
+         "of": "a",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Its opposite is 3 steps right: 3.",
+       "do": [
+        {
+         "op": "opposite",
+         "id": "a",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A minus sign in front means the opposite of. So the opposite of negative 3 is 3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "−(−3)",
+          "= the opposite of −3",
+          "= 3"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "absvalue",
+       "at": "full",
+       "a": 7
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the opposite of 7?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Opposite of 7",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "−7",
+        "hear": "negative 7"
+       },
+       {
+        "id": "no",
+        "t": "1/7",
+        "hear": "one seventh"
+       }
+      ],
+      "right": "ok",
+      "hint": "Same distance from 0, other side.",
+      "not_yet": "Not quite yet. 1/7 is a different idea. The opposite is 7 steps on the other side: negative 7.",
+      "then": [
+       {
+        "op": "distance",
+        "id": "a2",
+        "of": "a"
+       },
+       {
+        "op": "opposite",
+        "id": "a2"
+       }
+      ],
+      "after": "Negative 7! Same distance, other side."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Opposites are the same distance from 0, on opposite sides. A minus sign in front means the opposite of. So −(−3) is 3!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "absvalue",
+       "at": "full",
+       "a": -3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is −(−3)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "−(−3) is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3",
+        "hear": "positive 3"
+       },
+       {
+        "id": "no",
+        "t": "−3",
+        "hear": "negative 3"
+       }
+      ],
+      "right": "ok",
+      "hint": "What is the opposite of negative 3?",
+      "not_yet": "Not quite yet. The outside minus means the opposite of. The opposite of negative 3 is 3.",
+      "then": [
+       {
+        "op": "distance",
+        "id": "a3",
+        "of": "a"
+       },
+       {
+        "op": "opposite",
+        "id": "a3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Flip to the other side!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Flip to the other side."
+    }
+   ]
+  }
+ ]
+}

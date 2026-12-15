@@ -1,0 +1,375 @@
+{
+ "id": "g6-nsc5-1",
+ "tag": "NEGATIVE NUMBERS · REAL LIFE",
+ "title": "Below zero is negative",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.C.5-1",
+  "name": "Use signed numbers for real situations (temperature, elevation, money)",
+  "slip": "Leaves off the negative sign"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Below sea level",
+  "problem": "Write a number for 20 feet below sea level. Write a number for owing 15 dollars.",
+  "kid_answer": "",
+  "answer": "−20; −15",
+  "open": true
+ },
+ "facts": [
+  "0 - 20 = -20",
+  "0 - 15 = -15"
+ ],
+ "trick": "Pick the zero point, like sea level or having no money. Above it, or having money, is positive. Below it, or owing money, is negative.",
+ "end": "Below zero? Negative!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a place.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "20 feet below sea level"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do we write a spot below sea level? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 20 feet below sea level written as 20?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just 20?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is it above or below the zero?",
+      "reply": {
+       "yes": [
+        "Lots of kids leave off the sign.",
+        "20 would be 20 feet above. Below sea level is less than 0: negative 20."
+       ],
+       "no": "Right! It needs a sign."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sea level is the zero.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "thermometer",
+         "at": "full",
+         "min": -30,
+         "max": 20,
+         "step": 10,
+         "value": 0,
+         "unit": " ft"
+        },
+        {
+         "op": "show",
+         "id": "t",
+         "v": 0,
+         "label": "sea level",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Above sea level is positive.",
+       "do": [
+        {
+         "op": "set",
+         "id": "t",
+         "v": 10,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Go down 20 feet below sea level: negative 20.",
+       "do": [
+        {
+         "op": "set",
+         "id": "t",
+         "v": -20,
+         "when": 0.5
+        }
+       ]
+      },
+      "So 20 feet below sea level is written −20."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "n",
+       "piece": "numberline",
+       "at": "full",
+       "min": -20,
+       "max": 20,
+       "step": 5
+      }
+     ]
+    },
+    {
+     "say": "Your turn! You owe 15 dollars. What number shows that?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Owing 15",
+      "must": true,
+      "options": [
+       {
+        "id": "neg",
+        "t": "−15",
+        "hear": "negative 15"
+       },
+       {
+        "id": "pos",
+        "t": "15",
+        "hear": "positive 15"
+       }
+      ],
+      "right": "neg",
+      "hint": "Do you have money, or owe it?",
+      "not_yet": "Not quite yet. 15 would mean you have 15 dollars. Owing is less than 0: negative 15.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n",
+        "v": -15,
+        "k": "o",
+        "color": "orange",
+        "label": "owe 15"
+       }
+      ],
+      "after": "Negative 15! Owing is below zero."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Pick the zero point, like sea level or having no money. Above it, or having money, is positive. Below it, or owing money, is negative!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "thermometer",
+       "at": "full",
+       "min": -30,
+       "max": 20,
+       "step": 10,
+       "value": 0,
+       "unit": " ft"
+      },
+      {
+       "op": "show",
+       "id": "t3",
+       "v": 0,
+       "label": "sea level"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What number is 20 feet below sea level?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "20 feet below",
+      "must": true,
+      "options": [
+       {
+        "id": "neg",
+        "t": "−20",
+        "hear": "negative 20"
+       },
+       {
+        "id": "pos",
+        "t": "20",
+        "hear": "positive 20"
+       }
+      ],
+      "right": "neg",
+      "hint": "Is it above or below sea level?",
+      "not_yet": "Not quite yet. Below sea level is below 0, so it's negative 20.",
+      "then": [
+       {
+        "op": "set",
+        "id": "t3",
+        "v": -20
+       }
+      ],
+      "after": [
+       {
+        "t": "Below zero? Negative!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Below zero? Negative."
+    }
+   ]
+  }
+ ]
+}

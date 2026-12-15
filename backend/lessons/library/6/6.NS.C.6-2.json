@@ -1,0 +1,356 @@
+{
+ "id": "g6-nsc6-2",
+ "tag": "COORDINATES · QUADRANTS",
+ "title": "The signs tell you where",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.C.6-2",
+  "name": "Use signs of coordinates to name quadrants",
+  "slip": "Mixes up the quadrant numbers"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "(−2, 5)",
+  "problem": "In which quadrant is (−2, 5)? In which quadrant is (3, −4)?",
+  "kid_answer": "",
+  "answer": "Quadrant II; Quadrant IV",
+  "open": true
+ },
+ "facts": [
+  "0 - 2 = -2",
+  "0 - 4 = -4"
+ ],
+ "trick": "The quadrants are numbered I to IV, counterclockwise from the top right. I is (+, +), II is (−, +), III is (−, −), IV is (+, −).",
+ "end": "Read the signs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a point.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "(−2, 5)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which part of the plane is this in? Let's find out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the point negative 2, 5 in quadrant one?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Quadrant I?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is the x number positive?",
+      "reply": {
+       "yes": [
+        "Lots of kids guess quadrant one.",
+        "Quadrant one has both numbers positive. Here x is negative."
+       ],
+       "no": "Right! Let's read the signs."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The plane has four quadrants, numbered counterclockwise from the top right.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "q",
+         "piece": "quadrants",
+         "at": "full"
+        }
+       ]
+      },
+      {
+       "t": "Each has its own signs. One is plus plus, and two is minus plus.",
+       "do": [
+        {
+         "op": "signs",
+         "id": "q",
+         "when": 0.5
+        }
+       ]
+      },
+      "Three is minus minus, and four is plus minus.",
+      {
+       "t": "Negative 2, 5: x is negative and y is positive. That's quadrant two.",
+       "do": [
+        {
+         "op": "point",
+         "id": "q",
+         "x": -2,
+         "y": 5,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q"
+      },
+      {
+       "op": "put",
+       "id": "q2",
+       "piece": "quadrants",
+       "at": "full"
+      },
+      {
+       "op": "signs",
+       "id": "q2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In which quadrant is 3, negative 4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Quadrant",
+      "must": true,
+      "options": [
+       {
+        "id": "iv",
+        "t": "IV",
+        "hear": "quadrant four"
+       },
+       {
+        "id": "ii",
+        "t": "II",
+        "hear": "quadrant two"
+       }
+      ],
+      "right": "iv",
+      "hint": "x is positive, y is negative.",
+      "not_yet": "Not quite yet. Quadrant two is minus plus. 3, negative 4 is plus minus: quadrant four.",
+      "then": [
+       {
+        "op": "point",
+        "id": "q2",
+        "x": 3,
+        "y": -4
+       }
+      ],
+      "after": "Quadrant four! Plus, minus."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The quadrants are numbered I to IV, counterclockwise from the top right. I is (+, +), II is (−, +), III is (−, −), IV is (+, −)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q2"
+      },
+      {
+       "op": "put",
+       "id": "q3",
+       "piece": "quadrants",
+       "at": "full"
+      },
+      {
+       "op": "signs",
+       "id": "q3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which quadrant is (−2, 5) in?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Quadrant",
+      "must": true,
+      "options": [
+       {
+        "id": "ii",
+        "t": "II",
+        "hear": "quadrant two"
+       },
+       {
+        "id": "iv",
+        "t": "IV",
+        "hear": "quadrant four"
+       }
+      ],
+      "right": "ii",
+      "hint": "x is negative, y is positive.",
+      "not_yet": "Not quite yet. Negative 2, 5 is minus plus, top left: quadrant two.",
+      "then": [
+       {
+        "op": "point",
+        "id": "q3",
+        "x": -2,
+        "y": 5
+       }
+      ],
+      "after": [
+       {
+        "t": "Read the signs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read the signs."
+    }
+   ]
+  }
+ ]
+}

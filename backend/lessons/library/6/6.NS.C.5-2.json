@@ -1,0 +1,372 @@
+{
+ "id": "g6-nsc5-2",
+ "tag": "NEGATIVE NUMBERS · WHAT ZERO MEANS",
+ "title": "Zero is a starting point",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.C.5-2",
+  "name": "Explain what 0 means in each situation",
+  "slip": "Thinks 0 means nothing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "0 degrees",
+  "problem": "On a thermometer, what does 0 degrees Celsius mean? Is it \"no temperature\"? What does 0 mean for a bank balance?",
+  "kid_answer": "",
+  "answer": "No, 0 °C is where water freezes. 0 means no money and no debt.",
+  "open": true
+ },
+ "facts": [
+  "20 + 5 = 25",
+  "0 - 5 = -5"
+ ],
+ "trick": "Zero is the point we count from, and it means something different in each setting. 0 °C is where water freezes. A balance of 0 means even: nothing saved and nothing owed.",
+ "end": "What does zero stand for?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a thermometer.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "thermometer",
+         "at": "full",
+         "min": -10,
+         "max": 30,
+         "step": 10,
+         "value": 0,
+         "unit": "°C"
+        }
+       ]
+      },
+      "The thermometer says 0. What does that mean? Let's think."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does 0 degrees mean there's no temperature?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "No temperature?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can it get colder than 0 degrees?",
+      "reply": {
+       "yes": [
+        "Lots of kids think zero always means nothing.",
+        "It can get colder than 0 degrees, so 0 isn't nothing. It's a point on the scale."
+       ],
+       "no": "Right! Let's see what it is."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "0 °C is where water freezes.",
+       "do": [
+        {
+         "op": "show",
+         "id": "t",
+         "v": 0,
+         "label": "water freezes",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Colder than that is negative: negative 5 degrees.",
+       "do": [
+        {
+         "op": "set",
+         "id": "t",
+         "v": -5,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A warm day is 25 degrees.",
+       "do": [
+        {
+         "op": "set",
+         "id": "t",
+         "v": 25,
+         "when": 0.5
+        }
+       ]
+      },
+      "Zero is just the point we count from."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "n",
+       "piece": "numberline",
+       "at": "full",
+       "min": -20,
+       "max": 20,
+       "step": 5
+      },
+      {
+       "op": "point",
+       "id": "n",
+       "v": 10,
+       "k": "h",
+       "color": "lime",
+       "label": "have 10"
+      },
+      {
+       "op": "point",
+       "id": "n",
+       "v": -10,
+       "k": "o",
+       "color": "orange",
+       "label": "owe 10"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does a bank balance of 0 mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0 dollars",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no money, no debt",
+        "hear": "no money, no debt"
+       },
+       {
+        "id": "no",
+        "t": "you owe money",
+        "hear": "you owe money"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 0 on the having side or the owing side?",
+      "not_yet": "Not quite yet. Owing is below 0. A balance of 0 means even: nothing saved and nothing owed.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n",
+        "v": 0,
+        "k": "z",
+        "color": "sun",
+        "label": "even"
+       }
+      ],
+      "after": "Right! Even: nothing saved, nothing owed."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Zero is the point we count from, and it means something different in each setting. 0 °C is where water freezes. A balance of 0 means even: nothing saved and nothing owed!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "thermometer",
+       "at": "full",
+       "min": -10,
+       "max": 30,
+       "step": 10,
+       "value": 0,
+       "unit": "°C"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does 0 degrees Celsius mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0 °C means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "water freezes",
+        "hear": "water freezes"
+       },
+       {
+        "id": "no",
+        "t": "no temperature",
+        "hear": "no temperature"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can it get colder than 0 degrees?",
+      "not_yet": "Not quite yet. It can be colder than 0 degrees, so 0 isn't no temperature. It's where water freezes.",
+      "then": [
+       {
+        "op": "show",
+        "id": "t3",
+        "v": 0,
+        "label": "water freezes"
+       }
+      ],
+      "after": [
+       {
+        "t": "What does zero stand for?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "What does zero stand for?"
+    }
+   ]
+  }
+ ]
+}

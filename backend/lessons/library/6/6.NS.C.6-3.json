@@ -1,0 +1,362 @@
+{
+ "id": "g6-nsc6-3",
+ "tag": "NEGATIVE NUMBERS · ON THE LINE",
+ "title": "Past −3, toward −4",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.NS.C.6-3",
+  "name": "Place integers and rational numbers on horizontal and vertical number lines",
+  "slip": "Places −3.5 between −3 and −2"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "−3.5",
+  "problem": "Place −3.5 on a number line. Place −1/2 on a number line.",
+  "kid_answer": "",
+  "answer": "Halfway between −4 and −3; halfway between −1 and 0",
+  "open": true
+ },
+ "facts": [
+  "0 - 3.5 = -3.5",
+  "0 - 4 = -4"
+ ],
+ "trick": "Negative numbers grow more negative going left. −3.5 is past −3, halfway to −4. Find the two whole numbers it sits between, then go halfway.",
+ "end": "Between which two?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": -5,
+         "max": 1,
+         "step": 1
+        }
+       ]
+      },
+      "Where does negative 3.5 go? Let's find it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is negative 3.5 between negative 3 and negative 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Between −3 and −2?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is negative 3.5 more or less than negative 3?",
+      "reply": {
+       "yes": [
+        "Lots of kids go toward zero.",
+        "Negative 3.5 is less than negative 3, so it's farther left, toward negative 4."
+       ],
+       "no": "Right! Let's place it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Find negative 3 and negative 4.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": -3,
+         "k": "a",
+         "color": "lime",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": -4,
+         "k": "b",
+         "color": "lime",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Negative 3.5 is past negative 3, halfway to negative 4.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "n",
+         "what": "points",
+         "when": 0.2
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": -3.5,
+         "k": "c",
+         "color": "orange",
+         "label": "−3.5",
+         "when": 0.6
+        }
+       ]
+      },
+      "On a standing line, like a thermometer, it's the same: halfway below negative 3."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": -2,
+       "max": 1,
+       "step": "1/2",
+       "den": 2
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Where does negative one half go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "−1/2 goes",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "between −1 and 0",
+        "hear": "between negative 1 and 0"
+       },
+       {
+        "id": "no",
+        "t": "between 0 and 1",
+        "hear": "between 0 and 1"
+       }
+      ],
+      "right": "ok",
+      "hint": "Negative means left of 0.",
+      "not_yet": "Not quite yet. Negative one half is left of 0, halfway to negative 1.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n2",
+        "v": -0.5,
+        "k": "h",
+        "color": "orange",
+        "label": "−1/2"
+       }
+      ],
+      "after": "Right! Halfway between negative 1 and 0."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Negative numbers grow more negative going left. −3.5 is past −3, halfway to −4. Find the two whole numbers it sits between, then go halfway!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": -5,
+       "max": 1,
+       "step": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does −3.5 go?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "−3.5 goes",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "between −4 and −3",
+        "hear": "between negative 4 and negative 3"
+       },
+       {
+        "id": "no",
+        "t": "between −3 and −2",
+        "hear": "between negative 3 and negative 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it more or less than negative 3?",
+      "not_yet": "Not quite yet. Negative 3.5 is less than negative 3, so it's farther left, halfway to negative 4.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n3",
+        "v": -3.5,
+        "k": "c",
+        "color": "orange",
+        "label": "−3.5"
+       }
+      ],
+      "after": [
+       {
+        "t": "Between which two?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Between which two?"
+    }
+   ]
+  }
+ ]
+}
