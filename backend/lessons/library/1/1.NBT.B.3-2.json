@@ -1,0 +1,75 @@
+{
+  "id": "1-nbt-b-3-2",
+  "tag": "MATH · GREATER AND LESS SIGNS",
+  "title": "The open side faces the bigger number",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.NBT.B.3-2", "name": "Use the symbols >, =, < correctly", "slip": "Flips the greater and less signs"},
+  "source": {"label": "A problem like yours", "title": "Pick the sign", "problem": "Put <, >, or = in the blank: 47 __ 74", "kid_answer": "", "answer": "<", "open": true},
+  "facts": ["40 + 7 = 47", "70 + 4 = 74", "80 + 5 = 85", "50 + 8 = 58"],
+  "trick": "The wide open side faces the bigger number. The point faces the smaller one.",
+  "end": "47 < 74. 47 is less than 74.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's 47 and 74 with a blank between them.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "comparesign", "at": "full", "left": 47, "right": 74}]},
+        "Which sign goes in the blank? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which sign do you think goes in the blank?"},
+      {"turn": {"type": "choose", "ask": "Which sign?",
+        "options": [{"id": "gt", "t": ">", "hear": "greater than"}, {"id": "lt", "t": "<", "hear": "less than"}],
+        "right": "lt",
+        "hint": "Which number is bigger? The open side faces it.",
+        "reply": {
+          "gt": ["Lots of kids flip the sign around.", "Here's the secret: the wide open side always faces the bigger number."],
+          "lt": "Yes! Let's see how to know."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "First, which is bigger? 47 has 4 tens. 74 has 7 tens.",
+        {"t": "74 is bigger.", "do": [{"op": "color", "id": "c", "side": "right", "style": "sun", "when": 0.2}]},
+        {"t": "The wide open side faces 74. The point faces 47.", "do": [{"op": "sign", "id": "c", "to": "<", "when": 0.4}]},
+        "Read it left to right: 47 is less than 74."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "set", "id": "c", "left": 85, "right": 58}, {"op": "color", "id": "c", "side": "right", "style": "none"}]},
+      {"say": "Your turn! 85 and 58. Turn the sign so it's right."},
+      {"turn": {"type": "adjust", "ask": "Turn the sign", "on": "c", "right": ">",
+        "hint": "85 is bigger. Open side toward 85.",
+        "not_yet": "Not quite yet. Which number is bigger? Point the open side at it.",
+        "then": [{"op": "color", "id": "c", "side": "left", "style": "sun"}],
+        "after": "85 > 58. 85 is greater than 58!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "The wide open side faces the bigger number. The point faces the smaller one!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "put", "id": "c2", "piece": "comparesign", "at": "full", "left": 47, "right": 74}]},
+      {"say": ["Now back to the problem.", "Put the right sign in the blank: 47, 74."]},
+      {"turn": {"type": "word", "ask": "47 __ 74", "tiles": [">", "<", "="], "right": "<", "into": {"id": "c2", "slot": "sign"},
+        "hint": "74 is bigger. The open side faces 74.",
+        "not_yet": "Not quite yet. The open side should face the bigger number.",
+        "after": [{"t": "47 < 74. 47 is less than 74.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Find the bigger number first, then open the sign toward it."}
+    ]}
+  ]
+}

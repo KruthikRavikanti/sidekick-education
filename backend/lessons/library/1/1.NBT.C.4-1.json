@@ -1,0 +1,76 @@
+{
+  "id": "1-nbt-c-4-1",
+  "tag": "MATH · ADD ONES",
+  "title": "Ones go with ones",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.NBT.C.4-1", "name": "Add a two-digit and a one-digit number", "slip": "Adds the ones digit to the tens digit"},
+  "source": {"label": "A problem like yours", "title": "Add", "problem": "34 + 5 = ?", "kid_answer": "", "answer": "39", "open": true},
+  "facts": ["34 + 5 = 39", "4 + 5 = 9", "62 + 7 = 69", "2 + 7 = 9", "80 + 4 = 84"],
+  "trick": "Line up the ones. Ones add to ones, tens stay tens.",
+  "end": "39! 3 tens and 9 ones.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's 34 plus 5.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "b", "piece": "blocks", "at": "full", "tens": 3, "ones": 4}]},
+        "What's the answer? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think 34 plus 5 is?"},
+      {"turn": {"type": "choose", "ask": "34 + 5 = ?",
+        "options": [{"id": "wrong", "t": "84", "hear": "84"}, {"id": "right", "t": "39", "hear": "39"}],
+        "right": "right",
+        "hint": "Is the 5 tens or ones?",
+        "reply": {
+          "wrong": ["Lots of kids add the 5 to the 3.", "But the 3 means 3 tens. The 5 is just 5 ones. Ones go with ones."],
+          "right": "Yes! Let's see it with blocks."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "34 is 3 tens and 4 ones.",
+        {"t": "Add 5 more ones. They go with the other ones.", "do": [{"op": "give", "id": "b", "what": "ones", "n": 5, "when": 0.4}]},
+        {"t": "4 ones and 5 ones make 9 ones.", "do": [{"op": "mark", "id": "b", "part": "count.ones", "style": "glow", "when": 0.4}]},
+        {"t": "The tens didn't change: still 3 tens. So it's 39.", "do": [{"op": "mark", "id": "b", "part": "count.ones", "style": "off", "when": 0.05}, {"op": "mark", "id": "b", "part": "count.tens", "style": "glow", "when": 0.3}, {"op": "mark", "id": "b", "part": "count.tens", "style": "off", "when": 0.95}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "c", "piece": "column", "at": "full", "top": 62, "bottom": 7, "sign": "+"}, {"op": "focus", "id": "c", "place": "ones"}]},
+      {"say": "Your turn! 62 plus 7. The 7 lines up under the ones."},
+      {"turn": {"type": "number", "ask": "62 + 7 = ?", "right": 69, "proof": "62 + 7 = 69", "tiles": [69, 132, 99], "slip": 132,
+        "hint": "2 ones and 7 ones. The tens stay 6.",
+        "not_yet": "Not quite yet. Add the 7 to the ones only.",
+        "then": [{"op": "answer", "id": "c", "value": 69}],
+        "after": "69! 2 ones plus 7 ones is 9 ones, and 6 tens stay 6 tens."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Line up the ones. Ones add to ones, tens stay tens!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "put", "id": "c2", "piece": "column", "at": "full", "top": 34, "bottom": 5, "sign": "+"}, {"op": "focus", "id": "c2", "place": "ones"}]},
+      {"say": ["Now back to the problem.", "34 plus 5. What's the answer?"]},
+      {"turn": {"type": "number", "ask": "34 + 5 = ?", "right": 39, "proof": "34 + 5 = 39", "tiles": [84, 39, 89], "slip": 84,
+        "hint": "4 ones and 5 ones. The 3 tens stay.",
+        "not_yet": "Not quite yet. The 5 goes with the ones, not the tens.",
+        "then": [{"op": "answer", "id": "c2", "value": 39}],
+        "after": [{"t": "39! 3 tens and 9 ones.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "When you add ones, only the ones digit changes."}
+    ]}
+  ]
+}

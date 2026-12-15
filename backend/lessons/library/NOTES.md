@@ -74,3 +74,4 @@
 - clock hands are markable parts: hour, minute. Clock numbers spoken above ten (12) need a fact like 6 + 6 = 12 unless the problem says it.
 - hundredchart takes big: true (54px cells) for charts of 40 numbers or fewer. Spoken counting runs need n + 1 facts for each number above ten; the chart doesn't back them. 'one hundred, one ten' joins to 101: say 'a hundred, a ten'.
 - A number turn's proof must END in the right answer: for 'how many ones in 15' write 15 - 10 = 5, for 'tens in 50' write 50 ÷ 10 = 5. blocks chips: false hides the counts when they'd give the answer away.
+- New piece blockspair: two numbers as rods and cubes on one floor with a sign between. Use it instead of two blocks pieces at left and right (those sit at different sizes).

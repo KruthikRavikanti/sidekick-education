@@ -96,3 +96,7 @@ r = run('pictures', { groups: [{ n: 4, icon: 'apple', label: 'apples' }, { n: 2,
 r = run('write', { lines: ['Where is my hat [a]'], empty: true }); ok('write empty blank has no ?', !/data-slot="a">\?</.test(r.html));
 r = run('write', { lines: ['3 + [a] = 5'] }); ok('write blank shows ? by default', /data-slot="a">\?</.test(r.html));
 r = run('hundredchart', { from: 91, to: 120, big: true }); ok('hundredchart big', /class="hc big"/.test(r.html) && P.hundredchart.width(r.s) === 580);
+// blockspair
+r = run('blockspair', { left: 39, right: 51 }); ok('blockspair rods', (r.html.match(/height="13.5"/g) || []).length === 80); ok('blockspair ones', (r.html.match(/height="17"/g) || []).length === 10); has('blockspair numbers', r, '39');
+r = run('blockspair', { left: 47, right: 74 }, [{ op: 'sign', to: '<' }]); ok('blockspair sign', /data-part="sign"/.test(r.html));
+refuses('blockspair range', () => run('blockspair', { left: 120, right: 4 }));

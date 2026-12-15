@@ -150,9 +150,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 149,1.NBT.B.2-2,1,Math,Number & Operations in Base Ten,Tens and ones in two-digit numbers,Know 11 to 19 are a ten and some ones,done,1/1.NBT.B.2-2.json,pass,pass,2026-12-15 00:26,teen 1 is a ten; expanded and blocks
 150,1.NBT.B.2-3,1,Math,Number & Operations in Base Ten,Tens and ones in two-digit numbers,"Know 10, 20, ..., 90 are groups of tens with 0 ones",done,1/1.NBT.B.2-3.json,pass,pass,2026-12-15 00:25,50 is 5 tens; count rods
 151,1.NBT.B.2-4,1,Math,Number & Operations in Base Ten,Tens and ones in two-digit numbers,Name the value of each digit in a two-digit number,done,1/1.NBT.B.2-4.json,pass,pass,2026-12-15 00:25,3 in 37 worth 30
-152,1.NBT.B.3-1,1,Math,Number & Operations in Base Ten,Compare two-digit numbers,"Compare tens first, then ones",todo,1/1.NBT.B.3-1.json,,,,
-153,1.NBT.B.3-2,1,Math,Number & Operations in Base Ten,Compare two-digit numbers,"Use the symbols >, =, < correctly",todo,1/1.NBT.B.3-2.json,,,,
-154,1.NBT.C.4-1,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Add a two-digit and a one-digit number,todo,1/1.NBT.C.4-1.json,,,,
+152,1.NBT.B.3-1,1,Math,Number & Operations in Base Ten,Compare two-digit numbers,"Compare tens first, then ones",done,1/1.NBT.B.3-1.json,pass,pass,2026-12-15 00:29,new blockspair piece; tens first
+153,1.NBT.B.3-2,1,Math,Number & Operations in Base Ten,Compare two-digit numbers,"Use the symbols >, =, < correctly",done,1/1.NBT.B.3-2.json,pass,pass,2026-12-15 00:27,open side faces bigger; adjust and word turns
+154,1.NBT.C.4-1,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Add a two-digit and a one-digit number,done,1/1.NBT.C.4-1.json,pass,pass,2026-12-15 00:28,"ones with ones; blocks give, column"
 155,1.NBT.C.4-2,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Add a two-digit number and a multiple of 10,todo,1/1.NBT.C.4-2.json,,,,
 156,1.NBT.C.4-3,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Compose a new ten when ones add to 10 or more,todo,1/1.NBT.C.4-3.json,,,,
 157,1.NBT.C.4-4,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Explain the strategy with models or drawings,todo,1/1.NBT.C.4-4.json,,,,

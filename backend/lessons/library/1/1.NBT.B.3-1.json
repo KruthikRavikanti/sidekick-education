@@ -1,0 +1,80 @@
+{
+  "id": "1-nbt-b-3-1",
+  "tag": "MATH · COMPARE NUMBERS",
+  "title": "Compare the tens first",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.NBT.B.3-1", "name": "Compare tens first, then ones", "slip": "Compares the ones digits first"},
+  "source": {"label": "A problem like yours", "title": "Which is greater?", "problem": "Which is greater: 39 or 51?", "kid_answer": "", "answer": "51", "open": true},
+  "facts": ["30 + 9 = 39", "50 + 1 = 51", "60 + 2 = 62", "60 + 8 = 68"],
+  "trick": "Tens first. Only look at the ones if the tens are the same.",
+  "end": "51! 5 tens beats 3 tens.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's 39 and 51 in blocks.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "bp", "piece": "blockspair", "at": "full", "left": 39, "right": 51}]},
+        "Which is greater? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which number do you think is greater?"},
+      {"turn": {"type": "choose", "ask": "Which is greater?",
+        "options": [{"id": "a", "t": "39", "hear": "39"}, {"id": "b", "t": "51", "hear": "51"}],
+        "right": "b",
+        "hint": "Which one has more tens?",
+        "reply": {
+          "a": ["9 is bigger than 1, so lots of kids pick 39.", "But tens are worth much more than ones. Compare the tens first."],
+          "b": "Yes! Let's see how to be sure."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "39 has 3 tens.", "do": [{"op": "mark", "id": "bp", "part": "tens0", "style": "glow", "when": 0.3}]},
+        {"t": "51 has 5 tens.", "do": [{"op": "mark", "id": "bp", "part": "tens1", "style": "glow", "when": 0.3}]},
+        "5 tens is more than 3 tens. So 51 is greater.",
+        {"t": "We don't even need the ones. Nine little ones can't make up for two whole tens.", "do": [{"op": "mark", "id": "bp", "part": "tens0", "style": "off", "when": 0.9}, {"op": "mark", "id": "bp", "part": "tens1", "style": "off", "when": 0.9}, {"op": "sign", "id": "bp", "to": "<", "when": 0.95}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "bp"}, {"op": "put", "id": "bp2", "piece": "blockspair", "at": "full", "left": 62, "right": 68}]},
+      {"say": "Your turn! Which is greater: 62 or 68?"},
+      {"turn": {"type": "choose", "ask": "Which is greater?", "must": true,
+        "options": [{"id": "c", "t": "62", "hear": "62"}, {"id": "d", "t": "68", "hear": "68"}],
+        "right": "d",
+        "hint": "The tens are the same. Now compare the ones.",
+        "not_yet": "Not quite yet. Both have 6 tens. Which has more ones?",
+        "then": [{"op": "mark", "id": "bp2", "part": "ones1", "style": "glow"}, {"op": "sign", "id": "bp2", "to": "<"}],
+        "after": "68! Same tens, and 8 ones is more than 2."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Tens first. Only look at the ones if the tens are the same!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "bp2"}, {"op": "put", "id": "bp3", "piece": "blockspair", "at": "full", "left": 39, "right": 51}]},
+      {"say": ["Now back to the problem.", "Which is greater: 39 or 51?"]},
+      {"turn": {"type": "choose", "ask": "Which is greater?", "must": true,
+        "options": [{"id": "e", "t": "39", "hear": "39"}, {"id": "f", "t": "51", "hear": "51"}],
+        "right": "f",
+        "hint": "Look at the tens: 3 tens or 5 tens?",
+        "not_yet": "Not quite yet. Compare the tens first.",
+        "then": [{"op": "mark", "id": "bp3", "part": "tens1", "style": "glow"}, {"op": "sign", "id": "bp3", "to": "<"}],
+        "after": [{"t": "51! 5 tens beats 3 tens.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "The tens place decides first. The ones only break a tie."}
+    ]}
+  ]
+}
