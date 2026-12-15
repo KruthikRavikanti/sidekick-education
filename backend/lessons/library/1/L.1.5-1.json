@@ -1,0 +1,362 @@
+{
+ "id": "l-1-5-1",
+ "tag": "READING · WORD GROUPS",
+ "title": "Group by meaning",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.5-1",
+  "name": "Sort words into categories and define them by category",
+  "slip": "Groups words by their first letter"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Colors and clothes",
+  "problem": "Sort into colors and clothes: red, shirt, blue, hat.",
+  "kid_answer": "",
+  "answer": "Colors: red, blue. Clothes: shirt, hat",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Ask: what kind of thing is it? Put it with the same kind.",
+ "end": "Red and blue are colors. Shirt and hat are clothes.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are four words and two boxes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "Colors",
+          "Clothes"
+         ],
+         "cards": [
+          "red",
+          "shirt",
+          "blue",
+          "hat"
+         ]
+        }
+       ]
+      },
+      "Sort these into colors and clothes. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where does blue go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Blue goes with...",
+      "options": [
+       {
+        "id": "letter",
+        "t": "b words",
+        "hear": "other b words"
+       },
+       {
+        "id": "colors",
+        "t": "Colors",
+        "hear": "Colors"
+       }
+      ],
+      "right": "colors",
+      "hint": "What kind of word is blue?",
+      "reply": {
+       "letter": [
+        "Lots of kids group words by their first letter.",
+        "But a group is about meaning. Blue is a color."
+       ],
+       "colors": "Yes! Let's sort them all."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Ask: what kind of thing is it?",
+      {
+       "t": "Red is a color.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "red",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A shirt is something you wear: clothes.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "shirt",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Blue is a color. A hat is clothes.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "blue",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "hat",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 1,
+         "icon": "apple",
+         "label": "apple"
+        },
+        {
+         "n": 1,
+         "icon": "pear",
+         "label": "pear"
+        },
+        {
+         "n": 1,
+         "icon": "banana",
+         "label": "banana"
+        }
+       ],
+       "count": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Apple, pear, banana. What group do they belong to?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which group?",
+      "must": true,
+      "options": [
+       {
+        "id": "fruit",
+        "t": "fruits",
+        "hear": "fruits"
+       },
+       {
+        "id": "animals",
+        "t": "animals",
+        "hear": "animals"
+       }
+      ],
+      "right": "fruit",
+      "hint": "What kind of food are they?",
+      "not_yet": "Not quite yet. You can eat all of them. They grow on plants.",
+      "after": "Fruits! Apples, pears, and bananas are all fruits."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask: what kind of thing is it? Put it with the same kind!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "Colors",
+        "Clothes"
+       ],
+       "cards": [
+        "red",
+        "shirt",
+        "blue",
+        "hat"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Sort red, shirt, blue, and hat into colors and clothes."
+     ]
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Color or clothes?",
+      "on": "b2",
+      "right": {
+       "red": 0,
+       "shirt": 1,
+       "blue": 0,
+       "hat": 1
+      },
+      "hint": "Can you wear it? Then it's clothes.",
+      "not_yet": "Not quite yet. Check each word: a color, or something to wear?",
+      "after": [
+       {
+        "t": "Red and blue are colors. Shirt and hat are clothes.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Words that mean the same kind of thing go in one group."
+    }
+   ]
+  }
+ ]
+}

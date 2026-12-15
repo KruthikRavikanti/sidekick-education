@@ -1,0 +1,347 @@
+{
+ "id": "l-1-5-2",
+ "tag": "READING · WHAT IS IT",
+ "title": "Name the group, then what's special",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.5-2",
+  "name": "Define words by category and key attributes (a duck is a bird that swims)",
+  "slip": "Gives one detail only"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A duck is...",
+  "problem": "A duck is a ___ that ___.",
+  "kid_answer": "",
+  "answer": "bird that swims",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Say the group first. Then say what makes it special.",
+ "end": "A duck is a bird that swims!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a duck.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pictures",
+         "at": "full",
+         "groups": [
+          {
+           "n": 1,
+           "icon": "duck",
+           "label": "duck"
+          }
+         ],
+         "count": false,
+         "big": true
+        }
+       ]
+      },
+      "A duck is a blank that blank. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which tells what a duck is?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A duck is...",
+      "options": [
+       {
+        "id": "yellow",
+        "t": "It is yellow.",
+        "hear": "It is yellow."
+       },
+       {
+        "id": "right",
+        "t": "a bird that swims",
+        "hear": "a bird that swims"
+       }
+      ],
+      "right": "right",
+      "hint": "What group is a duck in?",
+      "reply": {
+       "yellow": [
+        "Yellow is true, and lots of kids give one detail.",
+        "But lots of things are yellow! Say the group first: a duck is a bird."
+       ],
+       "right": "Yes! Let's build it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First, the group. A duck is a bird.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A duck is a [a] that [b]"
+         ],
+         "size": "small",
+         "when": 0.1
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "a",
+         "value": "bird",
+         "when": 0.6
+        }
+       ]
+      },
+      "But lots of birds can't swim.",
+      {
+       "t": "Then, what makes it special: it swims.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "b",
+         "value": "swims",
+         "when": 0.6
+        }
+       ]
+      },
+      "Group first, then what's special. Now anyone knows what a duck is."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 1,
+         "icon": "owl",
+         "label": "owl"
+        }
+       ],
+       "count": false,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which tells what an owl is?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An owl is...",
+      "must": true,
+      "options": [
+       {
+        "id": "eyes",
+        "t": "It has big eyes.",
+        "hear": "It has big eyes."
+       },
+       {
+        "id": "right",
+        "t": "a bird that hunts at night",
+        "hear": "a bird that hunts at night"
+       }
+      ],
+      "right": "right",
+      "hint": "Say the group first.",
+      "not_yet": "Not quite yet. That's one detail. Which one names the group?",
+      "after": "An owl is a bird that hunts at night!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say the group first. Then say what makes it special!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A duck is a [a] that swims."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A duck is a blank that swims. What group?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "A duck is a ___",
+      "tiles": [
+       "bird",
+       "fish",
+       "dog"
+      ],
+      "right": "bird",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "It has wings and feathers.",
+      "not_yet": "Not quite yet. What group has wings and feathers?",
+      "after": [
+       {
+        "t": "A duck is a bird that swims!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Group first, then what makes it special."
+    }
+   ]
+  }
+ ]
+}

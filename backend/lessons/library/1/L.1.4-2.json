@@ -1,0 +1,387 @@
+{
+ "id": "l-1-4-2",
+ "tag": "READING · WORD BEGINNINGS",
+ "title": "Un means undo, re means again",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.4-2",
+  "name": "Use affixes as clues",
+  "slip": "Ignores the beginning of the word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Untie",
+  "problem": "\"Tie\" means to fasten. What does \"untie\" mean?",
+  "kid_answer": "",
+  "answer": "to undo the tie",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look at the start of the word. Un means undo or not. Re means again.",
+ "end": "Untie means undo the tie!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the word untie.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordparts",
+         "at": "full",
+         "parts": [
+          {
+           "t": "un",
+           "kind": "prefix",
+           "means": ""
+          },
+          {
+           "t": "tie",
+           "kind": "base",
+           "means": "fasten"
+          }
+         ]
+        }
+       ]
+      },
+      "Tie means to fasten. What does untie mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think untie means?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Untie means...",
+      "options": [
+       {
+        "id": "again",
+        "t": "tie it again",
+        "hear": "tie it again"
+       },
+       {
+        "id": "undo",
+        "t": "undo the tie",
+        "hear": "undo the tie"
+       }
+      ],
+      "right": "undo",
+      "hint": "What does un do to a word?",
+      "reply": {
+       "again": [
+        "Lots of kids skip the beginning of the word.",
+        "But un at the start changes the meaning. It means undo."
+       ],
+       "undo": "Yes! Let's see the parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pull the word apart: un and tie.",
+       "do": [
+        {
+         "op": "split",
+         "id": "w",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "Tie means fasten.",
+      {
+       "t": "Un means undo, or not.",
+       "do": [
+        {
+         "op": "means",
+         "id": "w",
+         "i": 0,
+         "text": "undo, not",
+         "when": 0.4
+        }
+       ]
+      },
+      "So untie means undo the tie. Unlock means undo the lock.",
+      {
+       "t": "Re means again. Retie means tie again.",
+       "do": [
+        {
+         "op": "swap",
+         "id": "w",
+         "i": 0,
+         "t": "re",
+         "means": "again",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "re",
+         "kind": "prefix",
+         "means": ""
+        },
+        {
+         "t": "play",
+         "kind": "base",
+         "means": "have fun"
+        }
+       ]
+      },
+      {
+       "op": "split",
+       "id": "w2",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Play and replay. What does re add?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Re adds...",
+      "must": true,
+      "options": [
+       {
+        "id": "not",
+        "t": "not",
+        "hear": "not"
+       },
+       {
+        "id": "again",
+        "t": "again",
+        "hear": "again"
+       }
+      ],
+      "right": "again",
+      "hint": "Replay a game: you play it one more time.",
+      "not_yet": "Not quite yet. Un means not. Re means something else.",
+      "then": [
+       {
+        "op": "means",
+        "id": "w2",
+        "i": 0,
+        "text": "again"
+       }
+      ],
+      "after": "Again! Replay means play again."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look at the start of the word. Un means undo or not. Re means again!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "un",
+         "kind": "prefix",
+         "means": ""
+        },
+        {
+         "t": "tie",
+         "kind": "base",
+         "means": "fasten"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Tie means to fasten. What does untie mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Untie means...",
+      "must": true,
+      "options": [
+       {
+        "id": "undo",
+        "t": "undo the tie",
+        "hear": "undo the tie"
+       },
+       {
+        "id": "again",
+        "t": "tie it again",
+        "hear": "tie it again"
+       }
+      ],
+      "right": "undo",
+      "then": [
+       {
+        "op": "split",
+        "id": "w3",
+        "show": true
+       },
+       {
+        "op": "means",
+        "id": "w3",
+        "i": 0,
+        "text": "undo, not"
+       }
+      ],
+      "hint": "Un means undo.",
+      "not_yet": "Not quite yet. Re means again. Un means undo.",
+      "after": [
+       {
+        "t": "Untie means undo the tie!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The start of a word can change its meaning."
+    }
+   ]
+  }
+ ]
+}

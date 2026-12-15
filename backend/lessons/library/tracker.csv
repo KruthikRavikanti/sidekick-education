@@ -203,10 +203,10 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 202,L.1.2-4,1,Reading/ELA,Language,"Capitals, punctuation, spelling",Spell common spelling patterns and irregular high-frequency words,done,1/L.1.2-4.json,pass,pass,2026-12-15 01:06,tricky words said and they
 203,L.1.2-5,1,Reading/ELA,Language,"Capitals, punctuation, spelling",Spell untaught words phonetically,done,1/L.1.2-5.json,pass,pass,2026-12-15 01:06,every sound gets letters; vowel
 204,L.1.4-1,1,Reading/ELA,Language,Figure out word meanings,Use sentence context as a clue,done,1/L.1.4-1.json,pass,pass,2026-12-15 01:06,context clue tiny and famished
-205,L.1.4-2,1,Reading/ELA,Language,Figure out word meanings,Use affixes as clues,todo,1/L.1.4-2.json,,,,
-206,L.1.4-3,1,Reading/ELA,Language,Figure out word meanings,"Find root words and their inflected forms (look, looks, looked)",todo,1/L.1.4-3.json,,,,
-207,L.1.5-1,1,Reading/ELA,Language,Word relationships,Sort words into categories and define them by category,todo,1/L.1.5-1.json,,,,
-208,L.1.5-2,1,Reading/ELA,Language,Word relationships,Define words by category and key attributes (a duck is a bird that swims),todo,1/L.1.5-2.json,,,,
+205,L.1.4-2,1,Reading/ELA,Language,Figure out word meanings,Use affixes as clues,done,1/L.1.4-2.json,pass,pass,2026-12-15 01:08,prefixes un and re
+206,L.1.4-3,1,Reading/ELA,Language,Figure out word meanings,"Find root words and their inflected forms (look, looks, looked)",done,1/L.1.4-3.json,pass,pass,2026-12-15 01:08,root word family
+207,L.1.5-1,1,Reading/ELA,Language,Word relationships,Sort words into categories and define them by category,done,1/L.1.5-1.json,pass,pass,2026-12-15 01:08,group by meaning not letter
+208,L.1.5-2,1,Reading/ELA,Language,Word relationships,Define words by category and key attributes (a duck is a bird that swims),done,1/L.1.5-2.json,pass,pass,2026-12-15 01:09,group then what's special
 209,L.1.5-3,1,Reading/ELA,Language,Word relationships,Connect words to real-life use,todo,1/L.1.5-3.json,,,,
 210,L.1.5-4,1,Reading/ELA,Language,Word relationships,"Tell shades of meaning (look, peek, glance, stare)",todo,1/L.1.5-4.json,,,,
 211,L.1.6-1,1,Reading/ELA,Language,Use new words and conjunctions,"Use words learned from reading and conversation, including conjunctions like because",todo,1/L.1.6-1.json,,,,

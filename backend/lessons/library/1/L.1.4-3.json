@@ -1,0 +1,365 @@
+{
+ "id": "l-1-4-3",
+ "tag": "READING · ROOT WORDS",
+ "title": "Look, looks, looked, looking",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.4-3",
+  "name": "Find root words and their inflected forms (look, looks, looked)",
+  "slip": "Thinks each form is a new word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Root word",
+  "problem": "What is the root word in \"looked\"? In \"looking\"?",
+  "kid_answer": "",
+  "answer": "look",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Cover the ending. The word left over is the root.",
+ "end": "Look! Looked and looking both grow from look.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word family.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "rootfamily",
+         "at": "full",
+         "root": "look",
+         "means": "see with your eyes",
+         "words": [
+          "looks",
+          "looked",
+          "looking"
+         ]
+        }
+       ]
+      },
+      "What is the root word in looked and looking? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think the root word in looked is?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Root of looked?",
+      "options": [
+       {
+        "id": "new",
+        "t": "a new word",
+        "hear": "it's a new word"
+       },
+       {
+        "id": "look",
+        "t": "look",
+        "hear": "look"
+       }
+      ],
+      "right": "look",
+      "hint": "Cover the ed at the end.",
+      "reply": {
+       "new": [
+        "Lots of kids think each one is a brand-new word.",
+        "But cover the ending, and look is still there. They're one family."
+       ],
+       "look": "Yes! Let's see the family."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Every word in this family has look inside it.",
+       "do": [
+        {
+         "op": "color",
+         "id": "r",
+         "i": 0,
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "r",
+         "i": 1,
+         "style": "sun",
+         "when": 0.5
+        },
+        {
+         "op": "color",
+         "id": "r",
+         "i": 2,
+         "style": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      "Looks adds s. Looked adds ed: it already happened. Looking adds ing: it's happening now.",
+      {
+       "t": "The root, look, keeps its meaning: see with your eyes.",
+       "do": [
+        {
+         "op": "root",
+         "id": "r",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "r2",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "jump",
+       "means": "push off the ground",
+       "words": [
+        "jumps",
+        "jumped",
+        "jumping"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Jumps, jumped, jumping. What is the root word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The root word?",
+      "must": true,
+      "options": [
+       {
+        "id": "ping",
+        "t": "ping",
+        "hear": "ping"
+       },
+       {
+        "id": "jump",
+        "t": "jump",
+        "hear": "jump"
+       }
+      ],
+      "right": "jump",
+      "hint": "Cover the endings. What stays the same?",
+      "not_yet": "Not quite yet. Cover s, ed, and ing. What's left?",
+      "then": [
+       {
+        "op": "root",
+        "id": "r2",
+        "show": true
+       }
+      ],
+      "after": "Jump! They all grow from jump."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Cover the ending. The word left over is the root!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r2"
+      },
+      {
+       "op": "put",
+       "id": "r3",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "look",
+       "means": "see with your eyes",
+       "words": [
+        "looks",
+        "looked",
+        "looking"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the root word in looking?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Root of looking?",
+      "must": true,
+      "options": [
+       {
+        "id": "look",
+        "t": "look",
+        "hear": "look"
+       },
+       {
+        "id": "ing",
+        "t": "ing",
+        "hear": "ing"
+       },
+       {
+        "id": "loo",
+        "t": "loo",
+        "hear": "loo"
+       }
+      ],
+      "right": "look",
+      "then": [
+       {
+        "op": "root",
+        "id": "r3",
+        "show": true
+       }
+      ],
+      "hint": "Cover the ing.",
+      "not_yet": "Not quite yet. Ing is the ending. What's the word before it?",
+      "after": [
+       {
+        "t": "Look! Looked and looking both grow from look.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Endings change a word a little. The root keeps the meaning."
+    }
+   ]
+  }
+ ]
+}
