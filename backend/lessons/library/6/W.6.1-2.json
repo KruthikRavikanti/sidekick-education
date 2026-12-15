@@ -1,0 +1,374 @@
+{
+ "id": "w-6-1-2",
+ "tag": "WRITING · RELEVANT EVIDENCE",
+ "title": "Evidence must prove the reason",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.1-2",
+  "name": "Support claims with clear reasons and relevant evidence",
+  "slip": "Uses evidence that doesn't support the claim"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Start school later",
+  "problem": "Support the claim with reasons and relevant evidence. Does \"The gym has a new floor\" support the claim that school should start later?",
+  "kid_answer": "",
+  "answer": "A reason like \"teens need more sleep\" with evidence like \"teens need 8 to 10 hours of sleep\"; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Every piece of evidence must prove the reason it sits under. A true fact that has nothing to do with your reason doesn't help, so leave it out.",
+ "end": "Does it prove the reason?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a claim.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Our school should start later in the morning.",
+         "reasons": [
+          {
+           "t": "Teens need more sleep",
+           "ev": [
+            "?"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Here's a claim and a reason. It needs evidence."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does every true fact about school support this claim?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every fact?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it prove that teens need more sleep?",
+      "reply": {
+       "yes": [
+        "Lots of kids add any fact they can find.",
+        "Evidence has to prove the reason. Other facts just get in the way."
+       ],
+       "no": "Right! Let's sort some facts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sort each fact: does it prove teens need more sleep?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "supports it",
+          "doesn't"
+         ],
+         "cards": [
+          "Teens need 8 to 10 hours of sleep.",
+          "The gym has a new floor.",
+          "Tired students remember less."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Teens need 8 to 10 hours, and tired students remember less. Both support it.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "Teens need 8 to 10 hours of sleep.",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "Tired students remember less.",
+         "bin": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "The gym's new floor is true, but it proves nothing about sleep.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "The gym has a new floor.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The cafeteria serves",
+        "pizza on Fridays."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does this support the claim that school should start later?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Supports it?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it prove anything about sleep?",
+      "not_yet": "Not quite yet. Pizza is true, but it says nothing about sleep or start times.",
+      "then": [],
+      "after": "No! It has nothing to do with sleep."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every piece of evidence must prove the reason it sits under. A true fact that has nothing to do with your reason doesn't help, so leave it out!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "argument",
+       "at": "full",
+       "claim": "Our school should start later in the morning.",
+       "reasons": [
+        {
+         "t": "Teens need more sleep",
+         "ev": [
+          "?"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which evidence is relevant?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Relevant evidence",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "teens need 8 to 10 hours",
+        "hear": "teens need 8 to 10 hours"
+       },
+       {
+        "id": "no",
+        "t": "the gym has a new floor",
+        "hear": "the gym has a new floor"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one proves teens need more sleep?",
+      "not_yet": "Not quite yet. The gym floor is about the gym. The hours of sleep prove the reason.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "a3",
+        "slot": "e0_0",
+        "value": "Teens need 8 to 10 hours of sleep"
+       }
+      ],
+      "after": [
+       {
+        "t": "Does it prove the reason?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Does it prove the reason?"
+    }
+   ]
+  }
+ ]
+}

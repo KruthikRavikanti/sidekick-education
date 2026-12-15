@@ -1,0 +1,376 @@
+{
+ "id": "w-6-1-1",
+ "tag": "WRITING · STATE A CLAIM",
+ "title": "Take a side someone could argue",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.1-1",
+  "name": "Introduce claims and organize reasons and evidence clearly",
+  "slip": "Gives an opinion with no clear claim"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Phones in school",
+  "problem": "Write an argument introduction with a clear claim about phones in school and organized reasons. Is \"phones are a topic people discuss\" a claim?",
+  "kid_answer": "",
+  "answer": "Such as: Phones should stay in lockers during class; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A claim takes a side that someone could argue with. Put it in your introduction, then line up your reasons in a clear order.",
+ "end": "Take a side!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a start.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Phones are a topic",
+          "people discuss."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's how one student started an argument."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is phones are a topic people discuss a claim?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A claim?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it take a side?",
+      "reply": {
+       "yes": [
+        "Lots of kids name the topic and stop.",
+        "A claim takes a side that someone could argue with."
+       ],
+       "no": "Right! Let's write a real claim."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "That names the topic, but it takes no side.",
+       "do": []
+      },
+      {
+       "t": "A claim takes a side: phones should stay in lockers during class.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Phones should stay in lockers during class.",
+         "reasons": [
+          {
+           "t": "?",
+           "ev": []
+          },
+          {
+           "t": "?",
+           "ev": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Then line up the reasons: they pull attention from lessons, and they make cheating tempting.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "r0",
+         "value": "They pull attention from lessons",
+         "when": 0.4
+        },
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "r1",
+         "value": "They make cheating tempting",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Many kids have phones.",
+        "B: Schools should ban phones",
+        "in class."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is a clear claim?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A claim",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one takes a side?",
+      "not_yet": "Not quite yet. A is a fact; nobody would argue with it. B takes a side.",
+      "then": [],
+      "after": "B! It takes a side."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A claim takes a side that someone could argue with. Put it in your introduction, then line up your reasons in a clear order!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Phones are a topic",
+        "people discuss."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What must a claim do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A claim must",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "take a side",
+        "hear": "take a side"
+       },
+       {
+        "id": "no",
+        "t": "name a topic",
+        "hear": "name a topic"
+       }
+      ],
+      "right": "ok",
+      "hint": "Could someone argue with it?",
+      "not_yet": "Not quite yet. Naming a topic isn't enough. A claim takes a side someone could argue with.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "a3",
+        "piece": "argument",
+        "at": "full",
+        "claim": "Phones should stay in lockers during class.",
+        "reasons": [
+         {
+          "t": "They pull attention from lessons",
+          "ev": []
+         },
+         {
+          "t": "They make cheating tempting",
+          "ev": []
+         }
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Take a side!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Take a side."
+    }
+   ]
+  }
+ ]
+}

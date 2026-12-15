@@ -1,0 +1,383 @@
+{
+ "id": "w-6-2-3",
+ "tag": "WRITING · PRECISE WORDS",
+ "title": "Use the science word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.2-3",
+  "name": "Use precise language and domain vocabulary",
+  "slip": "Uses vague words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Hot liquid rock",
+  "problem": "Replace the vague phrase with a precise term: \"the hot liquid rock.\" Which is more precise: \"stuff\" or \"sediment\"?",
+  "kid_answer": "",
+  "answer": "magma; sediment",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Vague words make a reader guess. Swap them for the exact term the subject uses, like magma or sediment.",
+ "end": "Name it exactly!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The hot liquid rock rose",
+          "inside the volcano."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a sentence from a report."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the hot liquid rock as exact as a science word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "As exact?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Scientists have one word for it.",
+      "reply": {
+       "yes": [
+        "Lots of kids describe instead of naming.",
+        "Scientists have one exact word for it: magma."
+       ],
+       "no": "Right! Let's name it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Melted rock under the ground has a name: magma.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "k",
+         "piece": "wordcard",
+         "at": "full",
+         "word": "magma",
+         "beats": "mag·ma",
+         "kind": "noun",
+         "meaning": "melted rock under the ground",
+         "sentence": "Magma rose inside the volcano."
+        }
+       ]
+      },
+      {
+       "t": "Swap the vague phrase for the exact word.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "k"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "revise",
+         "at": "full",
+         "before": "The hot liquid rock rose inside the volcano.",
+         "after": "Magma rose inside the volcano."
+        },
+        {
+         "op": "show",
+         "id": "r",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      },
+      "Shorter, and exact. That's precise language."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "swapword",
+       "at": "full",
+       "text": "The river dropped stuff at its mouth.",
+       "spot": 3,
+       "options": [
+        "sediment",
+        "things"
+       ],
+       "big": true,
+       "notes": [
+        "vague",
+        "sand, mud and bits of rock",
+        "still vague"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is more precise: stuff, or sediment?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Precise",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "sediment",
+        "hear": "sediment"
+       },
+       {
+        "id": "no",
+        "t": "stuff",
+        "hear": "stuff"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which word tells exactly what it is?",
+      "not_yet": "Not quite yet. Stuff could be anything. Sediment means sand, mud and bits of rock.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "s",
+        "i": 1
+       },
+       {
+        "op": "note",
+        "id": "s"
+       }
+      ],
+      "after": "Sediment! It says exactly what it is."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Vague words make a reader guess. Swap them for the exact term the subject uses, like magma or sediment!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The hot liquid rock rose",
+        "inside the volcano."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the precise term?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exact term",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "magma",
+        "hear": "magma"
+       },
+       {
+        "id": "no",
+        "t": "hot goo",
+        "hear": "hot goo"
+       }
+      ],
+      "right": "ok",
+      "hint": "What do scientists call melted rock under the ground?",
+      "not_yet": "Not quite yet. Hot goo is still vague. The exact term is magma.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "r3",
+        "piece": "revise",
+        "at": "full",
+        "before": "The hot liquid rock rose inside the volcano.",
+        "after": "Magma rose inside the volcano."
+       },
+       {
+        "op": "show",
+        "id": "r3",
+        "what": "marks"
+       }
+      ],
+      "after": [
+       {
+        "t": "Name it exactly!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Name it exactly."
+    }
+   ]
+  }
+ ]
+}

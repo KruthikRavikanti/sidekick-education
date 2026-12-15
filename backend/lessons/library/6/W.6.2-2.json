@@ -1,0 +1,388 @@
+{
+ "id": "w-6-2-2",
+ "tag": "WRITING · DEVELOP THE TOPIC",
+ "title": "Facts, definitions, quotations",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.2-2",
+  "name": "Develop with facts, definitions, details, quotations",
+  "slip": "Writes too little support"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "More about volcanoes",
+  "problem": "Develop the topic with a fact, a definition and a quotation. Is the quotation cited?",
+  "kid_answer": "",
+  "answer": "All three kinds of support; cite it by saying who said it",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Build up a topic with different kinds of support: facts, definitions that explain new words, and quotations. When you quote, say who said it.",
+ "end": "Mix your support!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a paragraph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Volcanoes are cool."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's one student's whole paragraph."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is one short line enough to develop a topic?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What would a reader still want to know?",
+      "reply": {
+       "yes": [
+        "Lots of kids write one thin line.",
+        "Develop it with several kinds of support."
+       ],
+       "no": "Right! Let's add support."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sort three kinds of support.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "definition",
+          "fact",
+          "quotation"
+         ],
+         "cards": [
+          "Magma is melted rock.",
+          "A volcano in Washington erupted in 1980.",
+          "A ranger said, \"Each eruption is different.\""
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Magma is melted rock: a definition. The 1980 eruption: a fact.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "Magma is melted rock.",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "A volcano in Washington erupted in 1980.",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "The ranger's words: a quotation, cited with who said it.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "A ranger said, \"Each eruption is different.\"",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"Each eruption is different.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is this quotation cited?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cited?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, add who said it",
+        "hear": "no, add who said it"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it say who said it?",
+      "not_yet": "Not quite yet. It never says who said it. Add the speaker to cite it.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "A ranger said, \"Each eruption is different.\""
+       }
+      ],
+      "after": "No! Add who said it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Build up a topic with different kinds of support: facts, definitions that explain new words, and quotations. When you quote, say who said it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "definition",
+        "fact",
+        "quotation"
+       ],
+       "cards": [
+        "Magma is melted rock.",
+        "A volcano in Washington erupted in 1980.",
+        "A ranger said, \"Each eruption is different.\""
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is a definition?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A definition",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Magma is melted rock.",
+        "hear": "Magma is melted rock."
+       },
+       {
+        "id": "no",
+        "t": "It erupted in 1980.",
+        "hear": "It erupted in 1980."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one explains what a word means?",
+      "not_yet": "Not quite yet. 1980 is a fact. Magma is melted rock explains a word: a definition.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "b3",
+        "card": "Magma is melted rock.",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "b3",
+        "card": "A volcano in Washington erupted in 1980.",
+        "bin": 1
+       },
+       {
+        "op": "drop",
+        "id": "b3",
+        "card": "A ranger said, \"Each eruption is different.\"",
+        "bin": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Mix your support!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Mix your support."
+    }
+   ]
+  }
+ ]
+}

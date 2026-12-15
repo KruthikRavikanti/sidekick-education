@@ -914,14 +914,14 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 913,RL.6.6-1,6,Reading/ELA,Reading: Literature,How the author develops point of view,Explain how an author develops the narrator's or speaker's point of view,done,6/RL.6.6-1.json,pass,pass,2026-12-15 13:57,"literature lesson, checked frame by frame"
 914,RL.6.7-1,6,Reading/ELA,Reading: Literature,Reading vs listening or watching,"Compare reading a text to listening to or viewing an audio, video, or live version",done,6/RL.6.7-1.json,pass,pass,2026-12-15 13:58,"literature lesson, checked frame by frame"
 915,RL.6.9-1,6,Reading/ELA,Reading: Literature,Compare genres on the same theme,Compare texts in different forms or genres on similar themes and topics,done,6/RL.6.9-1.json,pass,pass,2026-12-15 13:58,"literature lesson, checked frame by frame"
-916,W.6.1-1,6,Reading/ELA,Writing,Arguments with claims and evidence,Introduce claims and organize reasons and evidence clearly,todo,6/W.6.1-1.json,,,,
-917,W.6.1-2,6,Reading/ELA,Writing,Arguments with claims and evidence,Support claims with clear reasons and relevant evidence,todo,6/W.6.1-2.json,,,,
-918,W.6.1-3,6,Reading/ELA,Writing,Arguments with claims and evidence,Use transitions to show relationships among claims and reasons,todo,6/W.6.1-3.json,,,,
-919,W.6.1-4,6,Reading/ELA,Writing,Arguments with claims and evidence,Provide a concluding statement,todo,6/W.6.1-4.json,,,,
-920,W.6.2-1,6,Reading/ELA,Writing,Informative and explanatory texts,"Introduce a topic and organize ideas (definition, comparison, cause/effect)",todo,6/W.6.2-1.json,,,,
-921,W.6.2-2,6,Reading/ELA,Writing,Informative and explanatory texts,"Develop with facts, definitions, details, quotations",todo,6/W.6.2-2.json,,,,
-922,W.6.2-3,6,Reading/ELA,Writing,Informative and explanatory texts,Use precise language and domain vocabulary,todo,6/W.6.2-3.json,,,,
-923,W.6.2-4,6,Reading/ELA,Writing,Informative and explanatory texts,Provide a conclusion,todo,6/W.6.2-4.json,,,,
+916,W.6.1-1,6,Reading/ELA,Writing,Arguments with claims and evidence,Introduce claims and organize reasons and evidence clearly,done,6/W.6.1-1.json,pass,pass,2026-12-15 14:05,"writing lesson, checked frame by frame"
+917,W.6.1-2,6,Reading/ELA,Writing,Arguments with claims and evidence,Support claims with clear reasons and relevant evidence,done,6/W.6.1-2.json,pass,pass,2026-12-15 14:02,"writing lesson, checked frame by frame"
+918,W.6.1-3,6,Reading/ELA,Writing,Arguments with claims and evidence,Use transitions to show relationships among claims and reasons,done,6/W.6.1-3.json,pass,pass,2026-12-15 14:05,"writing lesson, checked frame by frame"
+919,W.6.1-4,6,Reading/ELA,Writing,Arguments with claims and evidence,Provide a concluding statement,done,6/W.6.1-4.json,pass,pass,2026-12-15 14:03,"writing lesson, checked frame by frame"
+920,W.6.2-1,6,Reading/ELA,Writing,Informative and explanatory texts,"Introduce a topic and organize ideas (definition, comparison, cause/effect)",done,6/W.6.2-1.json,pass,pass,2026-12-15 14:03,"writing lesson, checked frame by frame"
+921,W.6.2-2,6,Reading/ELA,Writing,Informative and explanatory texts,"Develop with facts, definitions, details, quotations",done,6/W.6.2-2.json,pass,pass,2026-12-15 14:06,"writing lesson, checked frame by frame"
+922,W.6.2-3,6,Reading/ELA,Writing,Informative and explanatory texts,Use precise language and domain vocabulary,done,6/W.6.2-3.json,pass,pass,2026-12-15 14:05,"writing lesson, checked frame by frame"
+923,W.6.2-4,6,Reading/ELA,Writing,Informative and explanatory texts,Provide a conclusion,done,6/W.6.2-4.json,pass,pass,2026-12-15 14:04,"writing lesson, checked frame by frame"
 924,W.6.3-1,6,Reading/ELA,Writing,Narratives,Engage the reader with context and point of view,todo,6/W.6.3-1.json,,,,
 925,W.6.3-2,6,Reading/ELA,Writing,Narratives,"Use dialogue, pacing, description",todo,6/W.6.3-2.json,,,,
 926,W.6.3-3,6,Reading/ELA,Writing,Narratives,Use precise words and sensory language,todo,6/W.6.3-3.json,,,,

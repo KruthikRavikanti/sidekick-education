@@ -1,0 +1,385 @@
+{
+ "id": "w-6-2-1",
+ "tag": "WRITING · ORGANIZE IT",
+ "title": "Pick a structure that fits",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.2-1",
+  "name": "Introduce a topic and organize ideas (definition, comparison, cause/effect)",
+  "slip": "Writes facts in no order"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Volcanoes",
+  "problem": "Introduce a topic and organize ideas using comparison or cause and effect. Which structure fits \"why volcanoes erupt\"?",
+  "kid_answer": "",
+  "answer": "A clear introduction with a structure; cause and effect",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Pick a structure that matches your topic. Why something happens fits cause and effect. How two things are alike and different fits compare.",
+ "end": "Match the structure to the topic!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a topic.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Why volcanoes erupt"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a topic to explain."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does every topic fit the same structure?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same one?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Why questions and alike questions are different.",
+      "reply": {
+       "yes": [
+        "Lots of kids just list facts.",
+        "Pick a structure that fits the topic."
+       ],
+       "no": "Right! Let's match one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Why volcanoes erupt asks why something happens.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "structures",
+         "at": "full"
+        },
+        {
+         "op": "point",
+         "id": "s",
+         "kind": "cause",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Cause and effect fits. Clue words: because, so, as a result.",
+       "do": [
+        {
+         "op": "signals",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Introduce it: Deep underground, heat melts rock, and the pressure builds.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Deep underground, heat melts",
+          "rock, and the pressure builds."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "How frogs and toads are",
+        "alike and different"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which structure fits this topic?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Structure",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "compare",
+        "hear": "compare"
+       },
+       {
+        "id": "no",
+        "t": "cause and effect",
+        "hear": "cause and effect"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it asking why, or alike and different?",
+      "not_yet": "Not quite yet. Alike and different means compare.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "s2",
+        "piece": "structures",
+        "at": "full"
+       },
+       {
+        "op": "point",
+        "id": "s2",
+        "kind": "compare"
+       }
+      ],
+      "after": "Compare! Alike and different."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Pick a structure that matches your topic. Why something happens fits cause and effect. How two things are alike and different fits compare!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Why volcanoes erupt"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which structure fits?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "For volcanoes",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "cause and effect",
+        "hear": "cause and effect"
+       },
+       {
+        "id": "no",
+        "t": "compare",
+        "hear": "compare"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it asking why something happens?",
+      "not_yet": "Not quite yet. Why volcanoes erupt asks why, so cause and effect fits.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "s3",
+        "piece": "structures",
+        "at": "full"
+       },
+       {
+        "op": "point",
+        "id": "s3",
+        "kind": "cause"
+       }
+      ],
+      "after": [
+       {
+        "t": "Match the structure to the topic!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Match the structure to the topic."
+    }
+   ]
+  }
+ ]
+}

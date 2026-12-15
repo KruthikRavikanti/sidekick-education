@@ -1,0 +1,351 @@
+{
+ "id": "w-6-2-4",
+ "tag": "WRITING · CONCLUDE AN EXPLANATION",
+ "title": "Pull it together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.2-4",
+  "name": "Provide a conclusion",
+  "slip": "Stops after the last fact"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Volcano ending",
+  "problem": "Write a conclusion for an explanation of why volcanoes erupt. Does it follow from the explanation?",
+  "kid_answer": "",
+  "answer": "Such as \"Heat and pressure deep underground send magma bursting up.\"; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A conclusion pulls the explanation together. Sum up the main idea in a new way, and leave the reader with a final thought. Stay on the topic.",
+ "end": "Sum it up, stay on topic!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an explanation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "...and the pressure pushes",
+          "magma up through cracks."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's the last line of an explanation."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can an explanation just stop after the last fact?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just stop?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does the reader need at the end?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at the last fact.",
+        "A conclusion pulls it all together for the reader."
+       ],
+       "no": "Right! Let's write one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First, sum up the main idea in a new way.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "endings",
+         "at": "full",
+         "kinds": [
+          "restate",
+          "final thought"
+         ],
+         "cards": [
+          "Heat and pressure send magma up.",
+          "Remember what lies under a mountain."
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "Heat and pressure send magma up.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then leave a final thought.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "Remember what lies under a mountain.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Both stay on the topic of volcanoes.",
+       "do": []
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "My cousin went to",
+        "Hawaii last year."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does this ending follow from the explanation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Follows?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it about why volcanoes erupt?",
+      "not_yet": "Not quite yet. A trip to Hawaii isn't about why volcanoes erupt. It wanders off topic.",
+      "then": [],
+      "after": "No! It wanders off topic."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A conclusion pulls the explanation together. Sum up the main idea in a new way, and leave the reader with a final thought. Stay on the topic!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Heat and pressure send",
+        "magma bursting up.",
+        "B: Volcanoes are in movies."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the best conclusion?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best ending",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one sums up why volcanoes erupt?",
+      "not_yet": "Not quite yet. B is off topic. A sums up the explanation.",
+      "then": [],
+      "after": [
+       {
+        "t": "Sum it up, stay on topic!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Sum it up, stay on topic."
+    }
+   ]
+  }
+ ]
+}

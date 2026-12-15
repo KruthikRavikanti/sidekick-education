@@ -1,0 +1,402 @@
+{
+ "id": "w-6-1-3",
+ "tag": "WRITING · TRANSITIONS",
+ "title": "Show how ideas connect",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.1-3",
+  "name": "Use transitions to show relationships among claims and reasons",
+  "slip": "Leaves out transitions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Phones and grades",
+  "problem": "Add a transition: \"Phones distract students. ___, grades can drop.\" Use two transitions in your writing.",
+  "kid_answer": "",
+  "answer": "As a result; two fitting transitions, such as however and for example",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Transitions show how one idea connects to the next. Use as a result for a cause and however for a contrast. Put for example before an example.",
+ "end": "Pick the link that fits!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two ideas.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Phones distract students.",
+          "Grades can drop."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two ideas, with nothing joining them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do these two sentences show how the ideas connect?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Connected?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Why can grades drop?",
+      "reply": {
+       "yes": [
+        "Lots of kids leave out transitions.",
+        "The reader can't tell that the first idea causes the second."
+       ],
+       "no": "Right! Let's add a link."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Transitions do different jobs. Let's sort some.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "transitions",
+         "at": "full",
+         "kinds": [
+          "add",
+          "contrast",
+          "cause",
+          "example"
+         ],
+         "cards": [
+          "As a result",
+          "However",
+          "For example",
+          "Also"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "Also",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "However",
+         "bin": 1,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "As a result",
+         "bin": 2,
+         "when": 0.7
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "For example",
+         "bin": 3,
+         "when": 0.9
+        }
+       ]
+      },
+      {
+       "t": "Distraction causes the drop in grades, so use a cause word.",
+       "do": [
+        {
+         "op": "color",
+         "id": "t",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Phones distract students. As a result, grades can drop.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Phones distract students.",
+          "As a result, grades can drop."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Phones help in emergencies.",
+        "___, most calls can wait."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which transition fits the blank?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Transition",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "However",
+        "hear": "However"
+       },
+       {
+        "id": "no",
+        "t": "For example",
+        "hear": "For example"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the second idea agree, or push back?",
+      "not_yet": "Not quite yet. The second idea pushes back on the first, so it needs a contrast word: however.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "However, most calls can wait."
+       }
+      ],
+      "after": "However! It pushes back."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Transitions show how one idea connects to the next. Use as a result for a cause and however for a contrast. Put for example before an example!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Phones distract students.",
+        "___, grades can drop."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which transition fits?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The blank",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "As a result",
+        "hear": "As a result"
+       },
+       {
+        "id": "no",
+        "t": "For example",
+        "hear": "For example"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does distraction cause the drop?",
+      "not_yet": "Not quite yet. Grades dropping isn't an example. It's caused by distraction: as a result.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "As a result, grades can drop."
+       }
+      ],
+      "after": [
+       {
+        "t": "Pick the link that fits!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pick the link that fits."
+    }
+   ]
+  }
+ ]
+}

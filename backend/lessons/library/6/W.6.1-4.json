@@ -1,0 +1,354 @@
+{
+ "id": "w-6-1-4",
+ "tag": "WRITING · CONCLUDE AN ARGUMENT",
+ "title": "Wrap up what you argued",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.1-4",
+  "name": "Provide a concluding statement",
+  "slip": "Adds a new idea at the end"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Phones in lockers",
+  "problem": "Write a concluding statement for the argument that phones should stay in lockers. Does it follow from the argument?",
+  "kid_answer": "",
+  "answer": "Such as \"Keeping phones in lockers helps everyone focus, so let's make it the rule.\"; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A concluding statement wraps up the argument. Restate the claim in new words, then end with a final thought or a call to action. Don't bring in a brand new reason.",
+ "end": "Wrap it, don't add!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an argument.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Phones should stay in lockers during class.",
+         "reasons": [
+          {
+           "t": "They pull attention from lessons",
+           "ev": []
+          },
+          {
+           "t": "They make cheating tempting",
+           "ev": []
+          }
+         ]
+        }
+       ]
+      },
+      "Here's the argument. It needs an ending."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a conclusion bring in a brand new reason?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New reason?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A conclusion wraps up.",
+      "reply": {
+       "yes": [
+        "Lots of kids add something new at the end.",
+        "A conclusion wraps up what you already argued."
+       ],
+       "no": "Right! Let's wrap it up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First, restate the claim in new words.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "endings",
+         "at": "full",
+         "cards": [
+          "Phones in lockers mean better focus.",
+          "Let's make lockers the rule this fall."
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "Phones in lockers mean better focus.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then end with a call to action.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "Let's make lockers the rule this fall.",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Phones in lockers mean better focus, so let's make it the rule this fall.",
+       "do": []
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "So phones should stay",
+        "in lockers during class."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does this ending follow from the argument?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Follows?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it match the claim?",
+      "not_yet": "Not quite yet. It restates the claim, so it follows from the argument.",
+      "then": [],
+      "after": "Yes! It restates the claim."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A concluding statement wraps up the argument. Restate the claim in new words, then end with a final thought or a call to action. Don't bring in a brand new reason!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: So let's keep phones",
+        "in lockers and focus.",
+        "B: Also, recess should",
+        "be longer."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the best conclusion?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best ending",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one wraps up the phone argument?",
+      "not_yet": "Not quite yet. B brings in a new topic. A wraps up the phone argument with a call to action.",
+      "then": [],
+      "after": [
+       {
+        "t": "Wrap it, don't add!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Wrap it, don't add."
+    }
+   ]
+  }
+ ]
+}
