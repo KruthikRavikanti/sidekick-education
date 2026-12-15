@@ -1,0 +1,361 @@
+{
+ "id": "l-1-1-4",
+ "tag": "WRITING · I OR ME",
+ "title": "I do it, it happens to me",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.1-4",
+  "name": "Use personal, possessive, and indefinite pronouns",
+  "slip": "Uses me as the one doing the action"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "I or me",
+  "problem": "___ went to the store. (Me or I)",
+  "kid_answer": "",
+  "answer": "I",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Doing the action? Use I. Something happening to you? Use me.",
+ "end": "I! I went to the store.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a blank.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "[a] went to the store."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Blank went to the store. Me or I? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word fits? Blank went to the store."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "___ went to the store.",
+      "options": [
+       {
+        "id": "me",
+        "t": "Me",
+        "hear": "Me"
+       },
+       {
+        "id": "i",
+        "t": "I",
+        "hear": "I"
+       }
+      ],
+      "right": "i",
+      "hint": "Who is doing the going?",
+      "reply": {
+       "me": [
+        "Lots of kids say me went.",
+        "But when you're the one doing the action, use I. I went."
+       ],
+       "i": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "I is for the one doing the action. I went. I ran.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "pr",
+         "piece": "pronouns",
+         "at": "full",
+         "rows": [
+          "I",
+          "he",
+          "she",
+          "we"
+         ],
+         "cols": [
+          "does",
+          "gets",
+          "owns",
+          "alone"
+         ],
+         "when": 0.1
+        },
+        {
+         "op": "light",
+         "id": "pr",
+         "row": "I",
+         "col": "does",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Me is for when something happens to you. Mom called me.",
+       "do": [
+        {
+         "op": "light",
+         "id": "pr",
+         "row": "I",
+         "col": "gets",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "My goes before a thing: my toy.",
+       "do": [
+        {
+         "op": "light",
+         "id": "pr",
+         "row": "I",
+         "col": "owns",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Mine stands all alone: the toy is mine.",
+       "do": [
+        {
+         "op": "light",
+         "id": "pr",
+         "row": "I",
+         "col": "alone",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pr"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "That toy is [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! That toy is blank. My or mine?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "That toy is ___.",
+      "tiles": [
+       "my",
+       "mine"
+      ],
+      "right": "mine",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "No thing comes after it. It stands alone.",
+      "not_yet": "Not quite yet. My needs a thing after it. Which one stands alone?",
+      "after": "That toy is mine!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Doing the action? Use I. Something happening to you? Use me!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "[a] went to the store."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Blank went to the store. Me or I?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "___ went to the store.",
+      "tiles": [
+       "Me",
+       "I"
+      ],
+      "right": "I",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "Who is doing the action?",
+      "not_yet": "Not quite yet. The one doing the action is I.",
+      "after": [
+       {
+        "t": "I! I went to the store.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "I does the action. Me gets the action."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,311 @@
+{
+ "id": "l-1-1-7",
+ "tag": "WRITING · JOINING WORDS",
+ "title": "Pick the joining word that fits",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.1-7",
+  "name": "Use conjunctions (and, but, or, so, because)",
+  "slip": "Uses only and"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Tired",
+  "problem": "Join with a good word: I was tired ___ I went to bed.",
+  "kid_answer": "",
+  "answer": "so",
+  "open": true
+ },
+ "facts": [],
+ "trick": "And adds. But changes. So tells what happened next. Because tells why.",
+ "end": "So! I was tired, so I went to bed.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "combine",
+         "at": "full",
+         "a": "I was tired.",
+         "b": "I went to bed.",
+         "joiners": [
+          "and",
+          "but",
+          "so"
+         ]
+        }
+       ]
+      },
+      "I was tired. I went to bed. Let's join them with a good word. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which joining word fits best?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which fits best?",
+      "options": [
+       {
+        "id": "but",
+        "t": "but",
+        "hear": "but"
+       },
+       {
+        "id": "so",
+        "t": "so",
+        "hear": "so"
+       }
+      ],
+      "right": "so",
+      "hint": "Did being tired make you go to bed?",
+      "reply": {
+       "but": [
+        "But is for a surprise or a change.",
+        "Being tired made me go to bed. When one thing leads to the next, use so."
+       ],
+       "so": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Each joining word has its own job.",
+      "And adds more. I ran and I jumped.",
+      "But shows a change. I was tired, but I played.",
+      {
+       "t": "So tells what happened next. I was tired, so I went to bed.",
+       "do": [
+        {
+         "op": "join",
+         "id": "c",
+         "with": "so",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I like apples [a] not pears."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! I like apples blank not pears. Pick the joining word."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "apples ___ not pears",
+      "tiles": [
+       "so",
+       "but",
+       "because"
+      ],
+      "right": "but",
+      "into": {
+       "id": "w",
+       "slot": "a"
+      },
+      "hint": "Liking apples, not liking pears: that's a change.",
+      "not_yet": "Not quite yet. Which word shows a change?",
+      "after": "But! I like apples but not pears."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "And adds. But changes. So tells what happened next. Because tells why!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "combine",
+       "at": "full",
+       "a": "I was tired.",
+       "b": "I went to bed.",
+       "joiners": [
+        "but",
+        "so",
+        "because"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "I was tired blank I went to bed. Pick the joining word."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "tired ___ went to bed",
+      "tiles": [
+       "but",
+       "so",
+       "because"
+      ],
+      "right": "so",
+      "into": {
+       "id": "c2",
+       "slot": "joiner"
+      },
+      "hint": "Being tired made it happen.",
+      "not_yet": "Not quite yet. Which word says one thing led to the next?",
+      "after": [
+       {
+        "t": "So! I was tired, so I went to bed.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the joining word that matches what you mean."
+    }
+   ]
+  }
+ ]
+}

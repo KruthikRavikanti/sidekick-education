@@ -191,10 +191,10 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 190,L.1.1-10,1,Reading/ELA,Language,Grammar and usage,"Write simple and compound sentences, statements, questions, commands, exclamations",done,1/L.1.1-10.json,pass,pass,2026-12-15 00:57,question by moving is; join with and
 191,L.1.1-2,1,Reading/ELA,Language,Grammar and usage,"Use common, proper, and possessive nouns",done,1/L.1.1-2.json,pass,pass,2026-12-15 00:57,possessive 's; proper nouns sort
 192,L.1.1-3,1,Reading/ELA,Language,Grammar and usage,"Match singular and plural nouns with verbs (he hops, we hop)",done,1/L.1.1-3.json,pass,pass,2026-12-15 00:57,"he runs, they run; agreement piece"
-193,L.1.1-4,1,Reading/ELA,Language,Grammar and usage,"Use personal, possessive, and indefinite pronouns",todo,1/L.1.1-4.json,,,,
-194,L.1.1-5,1,Reading/ELA,Language,Grammar and usage,"Use verbs for past, present, and future",todo,1/L.1.1-5.json,,,,
-195,L.1.1-6,1,Reading/ELA,Language,Grammar and usage,Use frequently occurring adjectives,todo,1/L.1.1-6.json,,,,
-196,L.1.1-7,1,Reading/ELA,Language,Grammar and usage,"Use conjunctions (and, but, or, so, because)",todo,1/L.1.1-7.json,,,,
+193,L.1.1-4,1,Reading/ELA,Language,Grammar and usage,"Use personal, possessive, and indefinite pronouns",done,1/L.1.1-4.json,pass,pass,2026-12-15 01:00,"I does, me gets; my vs mine"
+194,L.1.1-5,1,Reading/ELA,Language,Grammar and usage,"Use verbs for past, present, and future",done,1/L.1.1-5.json,pass,pass,2026-12-15 01:01,time word decides the verb form
+195,L.1.1-6,1,Reading/ELA,Language,Grammar and usage,Use frequently occurring adjectives,done,1/L.1.1-6.json,pass,pass,2026-12-15 01:00,describing words tell what kind
+196,L.1.1-7,1,Reading/ELA,Language,Grammar and usage,"Use conjunctions (and, but, or, so, because)",done,1/L.1.1-7.json,pass,pass,2026-12-15 01:00,joining words by job
 197,L.1.1-8,1,Reading/ELA,Language,Grammar and usage,"Use determiners (a, an, this, that)",todo,1/L.1.1-8.json,,,,
 198,L.1.1-9,1,Reading/ELA,Language,Grammar and usage,"Use common prepositions (during, beyond, toward)",todo,1/L.1.1-9.json,,,,
 199,L.1.2-1,1,Reading/ELA,Language,"Capitals, punctuation, spelling",Capitalize dates and names of people,todo,1/L.1.2-1.json,,,,

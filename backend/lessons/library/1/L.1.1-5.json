@@ -1,0 +1,351 @@
+{
+ "id": "l-1-1-5",
+ "tag": "WRITING · WHEN DID IT HAPPEN",
+ "title": "Yesterday walked, tomorrow will walk",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.1-5",
+  "name": "Use verbs for past, present, and future",
+  "slip": "Mixes times in one sentence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Walk",
+  "problem": "Yesterday I ___ (walk). Tomorrow I ___ (walk).",
+  "kid_answer": "",
+  "answer": "walked; will walk",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Listen for the time word. Yesterday: add ed. Tomorrow: add will.",
+ "end": "Walked! Yesterday I walked.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a blank.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Yesterday I [a] home."
+         ]
+        }
+       ]
+      },
+      "Yesterday I blank home. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word fits? Yesterday I blank home."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Yesterday I ___.",
+      "options": [
+       {
+        "id": "walk",
+        "t": "walk",
+        "hear": "walk"
+       },
+       {
+        "id": "walked",
+        "t": "walked",
+        "hear": "walked"
+       }
+      ],
+      "right": "walked",
+      "hint": "Is yesterday before now, or now?",
+      "reply": {
+       "walk": [
+        "Lots of kids keep walk.",
+        "But yesterday is before now. The action word changes to show it already happened: walked."
+       ],
+       "walked": "Yes! Let's see the times."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Before now, the past: walked.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tenses",
+         "at": "full",
+         "past": "walked",
+         "present": "walk",
+         "future": "will walk",
+         "sentence": "Yesterday I ? to school.",
+         "on": "past",
+         "when": 0.1
+        }
+       ]
+      },
+      {
+       "t": "Now: walk.",
+       "do": [
+        {
+         "op": "point",
+         "id": "t",
+         "time": "present",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Later, the future: will walk.",
+       "do": [
+        {
+         "op": "point",
+         "id": "t",
+         "time": "future",
+         "when": 0.3
+        }
+       ]
+      },
+      "Yesterday is a past word, so we use walked. Tomorrow is a future word: will walk."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tenses",
+       "at": "full",
+       "past": "?",
+       "present": "jump",
+       "future": "will jump",
+       "sentence": "Last night I ? high."
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which word shows the past: jump or jumped?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is past?",
+      "must": true,
+      "options": [
+       {
+        "id": "jump",
+        "t": "jump",
+        "hear": "jump"
+       },
+       {
+        "id": "jumped",
+        "t": "jumped",
+        "hear": "jumped"
+       }
+      ],
+      "right": "jumped",
+      "hint": "The past often ends in ed.",
+      "not_yet": "Not quite yet. Jump is now. Which one already happened?",
+      "then": [
+       {
+        "op": "fill",
+        "id": "t2",
+        "slot": "past",
+        "value": "jumped"
+       },
+       {
+        "op": "point",
+        "id": "t2",
+        "time": "past"
+       }
+      ],
+      "after": "Jumped! Last night I jumped high."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Listen for the time word. Yesterday: add ed. Tomorrow: add will!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Yesterday I [a] home."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Yesterday I blank home."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Yesterday I ___.",
+      "tiles": [
+       "walk",
+       "walked",
+       "will walk"
+      ],
+      "right": "walked",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Yesterday is before now.",
+      "not_yet": "Not quite yet. Listen for the time word: yesterday.",
+      "after": [
+       {
+        "t": "Walked! Yesterday I walked.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The time word tells you how to change the action word."
+    }
+   ]
+  }
+ ]
+}

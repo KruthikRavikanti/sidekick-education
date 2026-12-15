@@ -1,0 +1,344 @@
+{
+ "id": "l-1-1-6",
+ "tag": "WRITING · DESCRIBING WORDS",
+ "title": "Tell what kind",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.1-6",
+  "name": "Use frequently occurring adjectives",
+  "slip": "Uses no describing words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Describe the dog",
+  "problem": "Add a describing word: The ___ dog barked.",
+  "kid_answer": "",
+  "answer": "big (any describing word)",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Ask: what kind? A describing word answers it: big, brown, happy.",
+ "end": "The big dog barked!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence about a dog.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "storypage",
+         "at": "full",
+         "lines": [
+          "The dog barked."
+         ],
+         "icon": "dog",
+         "bigpic": true
+        }
+       ]
+      },
+      "The dog barked. Let's add a describing word. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word could tell what kind of dog?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What kind of dog?",
+      "options": [
+       {
+        "id": "ran",
+        "t": "ran",
+        "hear": "ran"
+       },
+       {
+        "id": "big",
+        "t": "big",
+        "hear": "big"
+       }
+      ],
+      "right": "big",
+      "hint": "Which word could you say about a dog: a blank dog?",
+      "reply": {
+       "ran": [
+        "Ran is something the dog does. Lots of kids mix up action words and describing words.",
+        "A describing word tells what kind: a big dog."
+       ],
+       "big": "Yes! Big tells what kind."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here are two describing words: big and brown.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "wj",
+         "piece": "wordjobs",
+         "at": "full",
+         "text": "The big brown dog barked",
+         "jobs": [
+          "article",
+          "adjective",
+          "adjective",
+          "noun",
+          "verb"
+         ],
+         "when": 0.1
+        },
+        {
+         "op": "show",
+         "id": "wj",
+         "job": "adjective",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "They tell what kind of dog.",
+       "do": [
+        {
+         "op": "tip",
+         "id": "wj",
+         "job": "adjective",
+         "when": 0.4
+        }
+       ]
+      },
+      "The dog barked is fine. The big brown dog barked paints a picture!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "wj"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "fast     run     car"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which word describes: fast, run, or car?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which describes?",
+      "must": true,
+      "options": [
+       {
+        "id": "fast",
+        "t": "fast",
+        "hear": "fast"
+       },
+       {
+        "id": "run",
+        "t": "run",
+        "hear": "run"
+       },
+       {
+        "id": "car",
+        "t": "car",
+        "hear": "car"
+       }
+      ],
+      "right": "fast",
+      "hint": "Which word could go before car: a blank car?",
+      "not_yet": "Not quite yet. Run is an action and car is a thing. Which tells what kind?",
+      "after": "Fast! A fast car."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask: what kind? A describing word answers it: big, brown, happy!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The [a] dog barked."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Add a describing word: The blank dog barked."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "The ___ dog barked.",
+      "tiles": [
+       "big",
+       "ran",
+       "the"
+      ],
+      "right": "big",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "What kind of dog?",
+      "not_yet": "Not quite yet. Pick a word that tells what kind of dog.",
+      "after": [
+       {
+        "t": "The big dog barked!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Describing words help your reader see it."
+    }
+   ]
+  }
+ ]
+}
