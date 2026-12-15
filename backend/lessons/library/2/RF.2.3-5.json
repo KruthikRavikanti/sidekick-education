@@ -1,0 +1,370 @@
+{
+ "id": "rf-2-3-5",
+ "tag": "READING · TRY THE OTHER SOUND",
+ "title": "ea has two sounds",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.2.3-5",
+  "name": "Read words with inconsistent spelling-sound patterns",
+  "slip": "Uses one sound for a spelling every time"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bread",
+  "problem": "Read: bread, break, great, head.",
+  "kid_answer": "",
+  "answer": "bread, break, great, head",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Some spellings have two sounds. Try one. Not a real word? Try the other.",
+ "end": "Bread!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I ate some bread."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do you read the last word? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How do you read the last word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read it",
+      "options": [
+       {
+        "id": "breed",
+        "t": "breed",
+        "hear": "breed"
+       },
+       {
+        "id": "bread",
+        "t": "bread",
+        "hear": "bred"
+       }
+      ],
+      "right": "bread",
+      "hint": "Which one is food?",
+      "reply": {
+       "breed": [
+        "Lots of kids use one sound for ea every time.",
+        "But ea has two sounds, like in team and like in bread. Breed doesn't fit. Bread does!"
+       ],
+       "bread": "Yes! Let's see the two sounds."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "ea like team",
+        "ea like bread"
+       ],
+       "cards": [
+        "team",
+        "bread",
+        "eat",
+        "head"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Often ea sounds like it does in team and eat.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "team",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "eat",
+         "bin": 0,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "But sometimes ea makes a short sound, like in bread and head.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "bread",
+         "bin": 1,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "head",
+         "bin": 1,
+         "when": 0.6
+        }
+       ]
+      },
+      "Try one sound. If it's not a real word, try the other."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "ow like cow",
+        "ow like snow"
+       ],
+       "cards": [
+        "now",
+        "grow",
+        "how",
+        "slow"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! ow has two sounds too. Sort the words."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Cow or snow?",
+      "on": "b2",
+      "right": {
+       "now": 0,
+       "grow": 1,
+       "how": 0,
+       "slow": 1
+      },
+      "hint": "Say each word both ways.",
+      "not_yet": "Not quite yet. Try both sounds. Which one makes a real word?",
+      "after": "Now and how, like cow. Grow and slow, like snow!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some spellings have two sounds. Try one. Not a real word? Try the other!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I ate some bread."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "I ate some bread. How do you read the last word?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read it",
+      "must": true,
+      "options": [
+       {
+        "id": "breed",
+        "t": "breed",
+        "hear": "breed"
+       },
+       {
+        "id": "bread",
+        "t": "bread",
+        "hear": "bred"
+       }
+      ],
+      "right": "bread",
+      "hint": "Which one is food?",
+      "not_yet": "Not quite yet. Try the other ea sound, like in head.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "ea like head"
+       }
+      ],
+      "after": [
+       {
+        "t": "Bread!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Try the other sound."
+    }
+   ]
+  }
+ ]
+}

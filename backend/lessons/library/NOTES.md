@@ -128,3 +128,9 @@
 - HTML pieces don't grow to fill the board the way drawn (SVG) pieces do, so their font size is what the kid sees. New big options: shades, swapword.
 - contextclue clues: a phrase is a [from, to] pair inside the list, like [[6, 10]]. A bare [5, 10] is read as two words named "5" and "10" and the piece refuses it.
 - The end line must match what the kid actually picked in Finish it (not a word from the Watch part).
+
+## Grade 2 phonics and fluency (RF.2)
+- Spoken letter names can't tell long from short: "ea says E" and "ea says e" both come out as "ee". Name a sound by a key word instead ("ea like team", "ea like bread") on the board and in what's said.
+- In write lines a bare ? is a blank. "? makes it go up" turns the ? into an answer box. Say "a question goes up".
+- proofread labels a fix as "spelling". For a reading slip (house for horse), use the text piece's replace op instead.
+- "pot" isn't an icon. The icon list is in player/pieces.js (const ICONS).

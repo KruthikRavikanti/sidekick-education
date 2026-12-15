@@ -1,0 +1,432 @@
+{
+ "id": "rf-2-3-4",
+ "tag": "READING · WORD PARTS",
+ "title": "Read the whole word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.2.3-4",
+  "name": "Decode words with common prefixes and suffixes",
+  "slip": "Reads only the main word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Unhappy",
+  "problem": "Read: unhappy, replay, careful, slowly.",
+  "kid_answer": "",
+  "answer": "unhappy, replay, careful, slowly",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find the main word. Then read the part at the start and the part at the end.",
+ "end": "Unhappy!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a long word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "unhappy"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do you read this word? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How do you read this word?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read it",
+      "options": [
+       {
+        "id": "happy",
+        "t": "happy",
+        "hear": "happy"
+       },
+       {
+        "id": "unhappy",
+        "t": "unhappy",
+        "hear": "unhappy"
+       }
+      ],
+      "right": "unhappy",
+      "hint": "Look at the start.",
+      "reply": {
+       "happy": [
+        "Lots of kids read only the main word.",
+        "But there's a part at the start: un."
+       ],
+       "unhappy": "Yes! Let's see the parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "un",
+         "kind": "prefix"
+        },
+        {
+         "t": "happy",
+         "kind": "base"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Find the main word: happy.",
+       "do": [
+        {
+         "op": "split",
+         "id": "p",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now add the start: un. Unhappy.",
+       "do": [
+        {
+         "op": "split",
+         "id": "p",
+         "show": false,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Endings work the same way. Care, ful. Careful.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "p2",
+         "piece": "wordparts",
+         "at": "full",
+         "parts": [
+          {
+           "t": "care",
+           "kind": "base"
+          },
+          {
+           "t": "ful",
+           "kind": "suffix"
+          }
+         ]
+        },
+        {
+         "op": "split",
+         "id": "p2",
+         "when": 0.3
+        },
+        {
+         "op": "split",
+         "id": "p2",
+         "show": false,
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "slowly"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the main word and the ending. How do you read it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read it",
+      "must": true,
+      "options": [
+       {
+        "id": "slow",
+        "t": "slow",
+        "hear": "slow"
+       },
+       {
+        "id": "slowly",
+        "t": "slowly",
+        "hear": "slowly"
+       }
+      ],
+      "right": "slowly",
+      "hint": "Look at the end.",
+      "not_yet": "Not quite yet. There's an ending too: ly.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "p3",
+        "piece": "wordparts",
+        "at": "full",
+        "parts": [
+         {
+          "t": "slow",
+          "kind": "base"
+         },
+         {
+          "t": "ly",
+          "kind": "suffix"
+         }
+        ]
+       },
+       {
+        "op": "split",
+        "id": "p3"
+       }
+      ],
+      "after": "Slow, ly. Slowly!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the main word. Then read the part at the start and the part at the end!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p3"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "unhappy"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you read it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read it",
+      "must": true,
+      "options": [
+       {
+        "id": "happy",
+        "t": "happy",
+        "hear": "happy"
+       },
+       {
+        "id": "unhappy",
+        "t": "unhappy",
+        "hear": "unhappy"
+       }
+      ],
+      "right": "unhappy",
+      "hint": "Look at the start.",
+      "not_yet": "Not quite yet. Read the start too: un.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "p4",
+        "piece": "wordparts",
+        "at": "full",
+        "parts": [
+         {
+          "t": "un",
+          "kind": "prefix"
+         },
+         {
+          "t": "happy",
+          "kind": "base"
+         }
+        ]
+       },
+       {
+        "op": "split",
+        "id": "p4"
+       }
+      ],
+      "after": [
+       {
+        "t": "Unhappy!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read every part of the word."
+    }
+   ]
+  }
+ ]
+}

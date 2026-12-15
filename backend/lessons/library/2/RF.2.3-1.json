@@ -1,0 +1,381 @@
+{
+ "id": "rf-2-3-1",
+ "tag": "READING · LONG OR SHORT",
+ "title": "Does it say its name?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.2.3-1",
+  "name": "Tell long and short vowels in regularly spelled one-syllable words",
+  "slip": "Reads every vowel short"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pin or pine",
+  "problem": "Which has a long vowel: pin or pine? Ran or rain?",
+  "kid_answer": "",
+  "answer": "pine; rain",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A quiet e at the end makes a vowel say its name. So do two vowels side by side.",
+ "end": "Rain! The a says its name.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "pin",
+          "pine"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Pin and pine. Which has a long vowel? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word has a long vowel?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is long?",
+      "options": [
+       {
+        "id": "pin",
+        "t": "pin",
+        "hear": "pin"
+       },
+       {
+        "id": "pine",
+        "t": "pine",
+        "hear": "pine"
+       }
+      ],
+      "right": "pine",
+      "hint": "Which i says its name, like the letter I?",
+      "reply": {
+       "pin": [
+        "Lots of kids read every vowel short.",
+        "Pin has a quick i. In pine, the i says its name."
+       ],
+       "pine": "Yes! Let's see what makes it long."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "v",
+       "piece": "vowelsound",
+       "at": "full",
+       "word": "pin",
+       "spot": 1,
+       "sound": "short",
+       "big": true,
+       "quiet": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Pin. The i is short and quick.",
+       "do": [
+        {
+         "op": "sign",
+         "id": "v",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Pine. The quiet e at the end makes the i say its name.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "v"
+        },
+        {
+         "op": "put",
+         "id": "v2",
+         "piece": "vowelsound",
+         "at": "full",
+         "word": "pine",
+         "spot": 1,
+         "sound": "long",
+         "big": true,
+         "quiet": true
+        },
+        {
+         "op": "sign",
+         "id": "v2",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Rain. Two vowels side by side, a and i. The a says its name.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "v2"
+        },
+        {
+         "op": "put",
+         "id": "v3",
+         "piece": "vowelsound",
+         "at": "full",
+         "word": "rain",
+         "spot": 1,
+         "sound": "long",
+         "big": true,
+         "quiet": true
+        },
+        {
+         "op": "sign",
+         "id": "v3",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "v3"
+      },
+      {
+       "op": "put",
+       "id": "v4",
+       "piece": "vowelsound",
+       "at": "full",
+       "word": "cube",
+       "spot": 1,
+       "sound": "short",
+       "big": true,
+       "quiet": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Cube. Is the u short or long? Switch it to match the word."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Short or long?",
+      "on": "v4",
+      "right": "long",
+      "hint": "Look for a quiet e.",
+      "not_yet": "Not quite yet. Cube ends with a quiet e, so the u says its name.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "v4"
+       }
+      ],
+      "after": "Long! The u says its name. Cub has a short u."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A quiet e at the end makes a vowel say its name. So do two vowels side by side!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "v4"
+      },
+      {
+       "op": "put",
+       "id": "v5",
+       "piece": "vowelsound",
+       "at": "full",
+       "word": "rain",
+       "spot": 1,
+       "sound": "long",
+       "big": true,
+       "quiet": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which has a long vowel: ran or rain?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is long?",
+      "must": true,
+      "options": [
+       {
+        "id": "ran",
+        "t": "ran",
+        "hear": "ran"
+       },
+       {
+        "id": "rain",
+        "t": "rain",
+        "hear": "rain"
+       }
+      ],
+      "right": "rain",
+      "hint": "Two vowels side by side.",
+      "not_yet": "Not quite yet. Look for two vowels side by side.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "v5"
+       }
+      ],
+      "after": [
+       {
+        "t": "Rain! The a says its name.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Quiet e and vowel teams make long vowels."
+    }
+   ]
+  }
+ ]
+}

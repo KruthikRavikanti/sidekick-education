@@ -1,0 +1,386 @@
+{
+ "id": "rf-2-4-1",
+ "tag": "READING · KNOW WHAT YOU READ",
+ "title": "What was it about?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.2.4-1",
+  "name": "Read grade-level text with purpose and understanding",
+  "slip": "Reads fast but can't say what it was about"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ben's seed",
+  "problem": "Read the passage. What was it about?",
+  "kid_answer": "",
+  "answer": "growing a sunflower",
+  "open": true
+ },
+ "facts": [],
+ "trick": "After each sentence, stop and ask: what just happened?",
+ "end": "Ben grew a sunflower!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Ben planted a seed in a pot. He gave it water every day. Soon a tall sunflower grew!",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "Ben planted a seed in a pot. He gave it water every day. Soon a tall sunflower grew!",
+      "What was it about? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What was the story about?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About...",
+      "options": [
+       {
+        "id": "pot",
+        "t": "a pot",
+        "hear": "a pot"
+       },
+       {
+        "id": "grow",
+        "t": "growing a flower",
+        "hear": "growing a flower"
+       }
+      ],
+      "right": "grow",
+      "hint": "What happened from start to end?",
+      "reply": {
+       "pot": [
+        "Lots of kids remember one word and miss the big idea.",
+        "The pot is in it, but the story is about growing a flower."
+       ],
+       "grow": "Yes! Let's check each part."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First, Ben planted a seed.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Ben planted a seed",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Next, he watered it every day.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "gave it water every day",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "At the end, a tall sunflower grew.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "a tall sunflower grew",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "So it's about Ben growing a sunflower.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "pn",
+         "piece": "panels",
+         "at": "full",
+         "big": true,
+         "panels": [
+          {
+           "icons": [
+            "person",
+            "leaf"
+           ],
+           "t": "planted a seed"
+          },
+          {
+           "icons": [
+            "drop"
+           ],
+           "t": "watered it"
+          },
+          {
+           "icons": [
+            "flower"
+           ],
+           "t": "it grew!"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pn"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Mia lost her red kite. She looked in the park. At last she found it up in a tree!",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Read it. What happened at the end?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At the end",
+      "must": true,
+      "options": [
+       {
+        "id": "park",
+        "t": "she went home",
+        "hear": "she went home"
+       },
+       {
+        "id": "tree",
+        "t": "found it in a tree",
+        "hear": "found it in a tree"
+       }
+      ],
+      "right": "tree",
+      "hint": "Read the last sentence.",
+      "not_yet": "Not quite yet. Look at the last sentence. Where was the kite?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "found it up in a tree",
+        "style": "hl"
+       }
+      ],
+      "after": "She found it in a tree!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "After each sentence, stop and ask: what just happened!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Ben planted a seed in a pot. He gave it water every day. Soon a tall sunflower grew!",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What was it about?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About...",
+      "must": true,
+      "options": [
+       {
+        "id": "pot",
+        "t": "a pot",
+        "hear": "a pot"
+       },
+       {
+        "id": "grow",
+        "t": "growing a flower",
+        "hear": "growing a flower"
+       }
+      ],
+      "right": "grow",
+      "hint": "Think start to end.",
+      "not_yet": "Not quite yet. What happened from start to end?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "a tall sunflower grew",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Ben grew a sunflower!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Stop and ask what happened."
+    }
+   ]
+  }
+ ]
+}

@@ -344,15 +344,15 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 343,L.2.5-1,2,Reading/ELA,Language,Word relationships,Connect words to real-life use (foods that are spicy),done,2/L.2.5-1.json,pass,pass,2026-12-15 03:30,"checked: checker, robot 7, contact sheet with Watch frames"
 344,L.2.5-2,2,Reading/ELA,Language,Word relationships,"Tell shades of meaning (toss, throw, hurl; thin, slender, skinny)",done,2/L.2.5-2.json,pass,pass,2026-12-15 03:29,"checked: checker, robot 7, contact sheet with Watch frames"
 345,L.2.6-1,2,Reading/ELA,Language,Use new words and adjectives/adverbs,"Use words learned from reading, including adjectives and adverbs to describe",done,2/L.2.6-1.json,pass,pass,2026-12-15 03:30,"checked: checker, robot 7, contact sheet with Watch frames"
-346,RF.2.3-1,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Tell long and short vowels in regularly spelled one-syllable words,todo,2/RF.2.3-1.json,,,,
-347,RF.2.3-2,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Know spelling-sound patterns for common vowel teams,todo,2/RF.2.3-2.json,,,,
-348,RF.2.3-3,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Decode regularly spelled two-syllable words with long vowels,todo,2/RF.2.3-3.json,,,,
-349,RF.2.3-4,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Decode words with common prefixes and suffixes,todo,2/RF.2.3-4.json,,,,
-350,RF.2.3-5,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Read words with inconsistent spelling-sound patterns,todo,2/RF.2.3-5.json,,,,
-351,RF.2.3-6,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Read irregular grade-level words,todo,2/RF.2.3-6.json,,,,
-352,RF.2.4-1,2,Reading/ELA,Reading: Foundational Skills,Fluency,Read grade-level text with purpose and understanding,todo,2/RF.2.4-1.json,,,,
-353,RF.2.4-2,2,Reading/ELA,Reading: Foundational Skills,Fluency,"Read aloud with accuracy, rate, and expression",todo,2/RF.2.4-2.json,,,,
-354,RF.2.4-3,2,Reading/ELA,Reading: Foundational Skills,Fluency,Self-correct using context and rereading,todo,2/RF.2.4-3.json,,,,
+346,RF.2.3-1,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Tell long and short vowels in regularly spelled one-syllable words,done,2/RF.2.3-1.json,pass,pass,2026-12-15 03:36,"checked: checker, robot 7, contact sheet with Watch frames"
+347,RF.2.3-2,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Know spelling-sound patterns for common vowel teams,done,2/RF.2.3-2.json,pass,pass,2026-12-15 03:33,"checked: checker, robot 7, contact sheet with Watch frames"
+348,RF.2.3-3,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Decode regularly spelled two-syllable words with long vowels,done,2/RF.2.3-3.json,pass,pass,2026-12-15 03:33,"checked: checker, robot 7, contact sheet with Watch frames"
+349,RF.2.3-4,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Decode words with common prefixes and suffixes,done,2/RF.2.3-4.json,pass,pass,2026-12-15 03:34,"checked: checker, robot 7, contact sheet with Watch frames"
+350,RF.2.3-5,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Read words with inconsistent spelling-sound patterns,done,2/RF.2.3-5.json,pass,pass,2026-12-15 03:37,"checked: checker, robot 7, contact sheet with Watch frames"
+351,RF.2.3-6,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Read irregular grade-level words,done,2/RF.2.3-6.json,pass,pass,2026-12-15 03:37,"checked: checker, robot 7, contact sheet with Watch frames"
+352,RF.2.4-1,2,Reading/ELA,Reading: Foundational Skills,Fluency,Read grade-level text with purpose and understanding,done,2/RF.2.4-1.json,pass,pass,2026-12-15 03:37,"checked: checker, robot 7, contact sheet with Watch frames"
+353,RF.2.4-2,2,Reading/ELA,Reading: Foundational Skills,Fluency,"Read aloud with accuracy, rate, and expression",done,2/RF.2.4-2.json,pass,pass,2026-12-15 03:38,"checked: checker, robot 7, contact sheet with Watch frames"
+354,RF.2.4-3,2,Reading/ELA,Reading: Foundational Skills,Fluency,Self-correct using context and rereading,done,2/RF.2.4-3.json,pass,pass,2026-12-15 03:38,"checked: checker, robot 7, contact sheet with Watch frames"
 355,RI.2.1-1,2,Reading/ELA,Reading: Informational Text,"Who, what, where, when, why, how in nonfiction",Answer questions about key details in a text,todo,2/RI.2.1-1.json,,,,
 356,RI.2.10-1,2,Reading/ELA,Reading: Informational Text,Read grade 2-3 informational texts,Read informational texts in the grades 2-3 band with support,todo,2/RI.2.10-1.json,,,,
 357,RI.2.2-1,2,Reading/ELA,Reading: Informational Text,Main topic of paragraphs,Identify the main topic of a multi-paragraph text,todo,2/RI.2.2-1.json,,,,

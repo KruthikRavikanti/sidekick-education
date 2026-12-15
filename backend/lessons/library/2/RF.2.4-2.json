@@ -1,0 +1,378 @@
+{
+ "id": "rf-2-4-2",
+ "tag": "READING · READ LIKE YOU TALK",
+ "title": "Smooth, with feeling",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.2.4-2",
+  "name": "Read aloud with accuracy, rate, and expression",
+  "slip": "Reads one word at a time in a flat voice"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Where did it go?",
+  "problem": "Read this question with the right voice: \"Where did it go?\"",
+  "kid_answer": "",
+  "answer": "voice goes up at the end",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read in little groups of words, like you talk. A question mark makes your voice go up.",
+ "end": "Your voice goes up!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a question.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Where did it go?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How should this sound? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How should your voice sound at the end?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At the end",
+      "options": [
+       {
+        "id": "flat",
+        "t": "flat",
+        "hear": "flat"
+       },
+       {
+        "id": "up",
+        "t": "going up",
+        "hear": "going up"
+       }
+      ],
+      "right": "up",
+      "hint": "Look at the end mark.",
+      "reply": {
+       "flat": [
+        "Lots of kids read every line in the same flat voice.",
+        "A question mark makes your voice go up at the end."
+       ],
+       "up": "Yes! Let's listen."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "scoops",
+       "at": "full",
+       "text": "The little dog ran to the park. Where did it go?",
+       "after": [
+        2,
+        6,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Read in scoops, like you talk. The little dog, ran to the park.",
+       "do": [
+        {
+         "op": "scoop",
+         "id": "s",
+         "after": [
+          2,
+          6
+         ],
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Not one word, then the next word, then the next.",
+       "do": [
+        {
+         "op": "stress",
+         "id": "s",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Where did it go? The question mark makes your voice go up.",
+       "do": [
+        {
+         "op": "scoop",
+         "id": "s",
+         "after": [
+          2,
+          6,
+          10
+         ],
+         "when": 0.2
+        },
+        {
+         "op": "stress",
+         "id": "s",
+         "i": 10,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I found it!"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Look at the mark at the end. How should it sound?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sound...",
+      "must": true,
+      "options": [
+       {
+        "id": "sleepy",
+        "t": "sleepy",
+        "hear": "sleepy"
+       },
+       {
+        "id": "excited",
+        "t": "excited",
+        "hear": "excited"
+       }
+      ],
+      "right": "excited",
+      "hint": "Look at the end mark.",
+      "not_yet": "Not quite yet. An exclamation mark means strong feeling.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "! means excited"
+       }
+      ],
+      "after": "Excited! I found it!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read in little groups of words, like you talk. A question mark makes your voice go up!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Where did it go?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where did it go? How should your voice sound?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At the end",
+      "must": true,
+      "options": [
+       {
+        "id": "flat",
+        "t": "flat",
+        "hear": "flat"
+       },
+       {
+        "id": "up",
+        "t": "going up",
+        "hear": "going up"
+       }
+      ],
+      "right": "up",
+      "hint": "It's a question.",
+      "not_yet": "Not quite yet. A question mark makes your voice go up.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "a question goes up"
+       }
+      ],
+      "after": [
+       {
+        "t": "Your voice goes up!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "End marks tell your voice what to do."
+    }
+   ]
+  }
+ ]
+}
