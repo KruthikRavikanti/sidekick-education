@@ -79,9 +79,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 78,L.K.5-4,K,Reading/ELA,Language,Word relationships,"Act out shades of meaning among verbs (walk, march, strut)",done,K/L.K.5-4.json,pass,pass,2026-12-14 23:06,walk jog run sprint shades; quiet to loud order
 79,L.K.6-1,K,Reading/ELA,Language,Use new words,"Use words and phrases learned through conversations, reading, and being read to",done,K/L.K.6-1.json,pass,pass,2026-12-14 23:05,enormous wordcard; use it in a sentence
 80,RF.K.1-1,K,Reading/ELA,Reading: Foundational Skills,Print concepts,"Follow print left to right, top to bottom, page by page",done,K/RF.K.1-1.json,pass,pass,2026-12-14 23:05,new piece storypage; finger reading path; tap first and last word
-81,RF.K.1-2,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Know spoken words match written words,todo,K/RF.K.1-2.json,,,,
-82,RF.K.1-3,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Know words are separated by spaces,todo,K/RF.K.1-3.json,,,,
-83,RF.K.1-4,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Name all upper- and lowercase letters,todo,K/RF.K.1-4.json,,,,
+81,RF.K.1-2,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Know spoken words match written words,done,K/RF.K.1-2.json,pass,pass,2026-12-14 23:07,"one tap per word; kitten one word, two beats"
+82,RF.K.1-3,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Know words are separated by spaces,done,K/RF.K.1-3.json,pass,pass,2026-12-14 23:08,spaces split words; count words
+83,RF.K.1-4,K,Reading/ELA,Reading: Foundational Skills,Print concepts,Name all upper- and lowercase letters,done,K/RF.K.1-4.json,pass,pass,2026-12-14 23:08,"b bat then ball, d doughnut then stick; letterform strokes"
 84,RF.K.2-1,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Recognize and produce rhyming words,todo,K/RF.K.2-1.json,,,,
 85,RF.K.2-2,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,"Count, say, blend, and segment syllables",todo,K/RF.K.2-2.json,,,,
 86,RF.K.2-3,K,Reading/ELA,Reading: Foundational Skills,Phonological awareness,Blend and segment onsets and rimes (c-at),todo,K/RF.K.2-3.json,,,,

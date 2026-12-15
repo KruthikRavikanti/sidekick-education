@@ -1,0 +1,88 @@
+{
+  "id": "rf-k-1-4",
+  "tag": "READING · LETTERS",
+  "title": "b or d?",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RF.K.1-4", "name": "Name all upper- and lowercase letters", "slip": "Mixes up b and d"},
+  "source": {"label": "A problem like yours", "title": "Name it", "problem": "Which letter is this: b or d?", "kid_answer": "", "answer": "d", "open": true},
+  "facts": [],
+  "trick": "b: bat first, then the ball. d: doughnut first, then the stick.",
+  "end": "d! Doughnut first, then the stick.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a letter.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "lf", "piece": "letterform", "at": "full", "ch": "d", "shown": 2}]},
+        "Is it b, or d? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which letter do you think it is?"},
+      {"turn": {"type": "choose", "ask": "b or d?",
+        "options": [{"id": "b", "t": "b", "hear": "b"}, {"id": "d", "t": "d", "hear": "d"}],
+        "right": "d",
+        "hint": "Which comes first when you write it, the circle or the stick?",
+        "reply": {
+          "b": ["b and d look like mirror twins, so lots of kids mix them up.", "Here's how to tell them apart."],
+          "d": "Yes. Here's how to be sure every time."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "lf"}, {"op": "put", "id": "lb", "piece": "letterform", "at": "left", "ch": "b"}, {"op": "put", "id": "ld", "piece": "letterform", "at": "right", "ch": "d"}]},
+      {"say": [
+        "Watch how each one is made.",
+        {"t": "b starts with a tall bat.", "do": [{"op": "stroke", "id": "lb", "n": 1, "when": 0.3}]},
+        {"t": "Then the ball. Bat, then ball. b.", "do": [{"op": "stroke", "id": "lb", "n": 1, "when": 0.3}]},
+        {"t": "d starts with a round doughnut.", "do": [{"op": "stroke", "id": "ld", "n": 1, "when": 0.3}]},
+        {"t": "Then the tall stick. Doughnut, then stick. d.", "do": [{"op": "stroke", "id": "ld", "n": 1, "when": 0.3}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "lb"}, {"op": "putaway", "id": "ld"}, {"op": "put", "id": "lf2", "piece": "letterform", "at": "full", "ch": "b"}]},
+      {"say": "Your turn! Watch this letter being made."},
+      {"do": [{"op": "stroke", "id": "lf2", "n": 1}]},
+      {"wait": 700},
+      {"do": [{"op": "stroke", "id": "lf2", "n": 1}]},
+      {"wait": 500},
+      {"say": "Bat first, then ball. Which letter is it?"},
+      {"turn": {"type": "choose", "ask": "b or d?", "must": true,
+        "options": [{"id": "b", "t": "b", "hear": "b"}, {"id": "d", "t": "d", "hear": "d"}],
+        "right": "b",
+        "hint": "The tall line came first. That's the bat.",
+        "not_yet": "Not quite yet. Bat first, then ball, makes b.",
+        "after": "b! Bat, then ball."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "b: bat first, then the ball. d: doughnut first, then the stick!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "lf2"}, {"op": "put", "id": "lf3", "piece": "letterform", "at": "full", "ch": "d"}]},
+      {"do": [{"op": "stroke", "id": "lf3", "n": 1}]},
+      {"wait": 700},
+      {"do": [{"op": "stroke", "id": "lf3", "n": 1}]},
+      {"say": ["Now back to the problem.", "Doughnut, then stick. Is it b or d?"]},
+      {"turn": {"type": "choose", "ask": "b or d?", "must": true,
+        "options": [{"id": "b", "t": "b", "hear": "b"}, {"id": "d", "t": "d", "hear": "d"}],
+        "right": "d",
+        "hint": "The round part came first.",
+        "not_yet": "Not quite yet. Doughnut first, then stick, makes d.",
+        "after": [{"t": "d! Doughnut first, then the stick.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Bat and ball for b. Doughnut and stick for d."}
+    ]}
+  ]
+}
