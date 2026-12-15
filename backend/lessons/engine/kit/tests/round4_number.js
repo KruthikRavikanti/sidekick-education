@@ -327,3 +327,17 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   ok('cubenet fold n names only that many', (run('cubenet', { squares: cross }, [{ op: 'fold', n: 2 }]).html.match(/class="kt s dk"/g) || []).length === 2);
   refuses('cubenet refuses squares that do not touch', () => run('cubenet', { squares: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 2]] }, []));
   refuses('cubenet refuses five squares', () => run('cubenet', { squares: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]] }, [])); }
+
+// doubleline: uneven numbers sit at their true places
+{
+  const r = run('doubleline', { top: { label: 'percent', values: ['0%', '10%', '30%', '100%'] }, bottom: { label: 'amount', values: [0, '?', 15, '?'] } }, []);
+  const xs = [...r.html.matchAll(/data-part="tick\d+"><line x1="([\d.]+)"/g)].map((m) => +m[1]);
+  ok('doubleline: 30% sits 30% of the way along', xs.length === 4 && Math.abs(xs[2] - (120 + 0.3 * 450)) < 0.5 && Math.abs(xs[1] - 165) < 0.5);
+  const e = run('doubleline', { top: { label: 'a', values: [0, 1, 2, 3] }, bottom: { label: 'b', values: [0, 4, 8, 12] } }, []);
+  const ex = [...e.html.matchAll(/data-part="tick\d+"><line x1="([\d.]+)"/g)].map((m) => +m[1]);
+  ok('doubleline: even values stay evenly spaced', Math.abs(ex[1] - 270) < 0.5);
+  const q = run('doubleline', { top: { label: 'a', values: ['?', 1, '?'] }, bottom: { label: 'b', values: [0, '?', 9] } }, []);
+  ok('doubleline: blanks on both lines keep even spacing', q.html.includes('data-part="tick1"'));
+  refuses('doubleline: refuses values that go down', () => run('doubleline', { top: { label: 'a', values: [0, 5, 3] }, bottom: { label: 'b', values: [0, 1, 2] } }, []));
+  refuses('doubleline: refuses marks too close to read', () => run('doubleline', { top: { label: 'a', values: [0, 1, 2, 100] }, bottom: { label: 'b', values: [0, '?', '?', '?'] } }, []));
+}

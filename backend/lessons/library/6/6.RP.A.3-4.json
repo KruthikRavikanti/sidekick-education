@@ -1,0 +1,337 @@
+{
+ "id": "g6-rpa3-4",
+ "tag": "PERCENT · PART OF A NUMBER",
+ "title": "Percent means out of 100",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.RP.A.3-4",
+  "name": "Find a percent of a quantity as a rate per 100",
+  "slip": "Keeps the percent as the answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Thirty percent",
+  "problem": "What is 30% of 50? What is 25% of 80?",
+  "kid_answer": "",
+  "answer": "15; 20",
+  "open": true
+ },
+ "facts": [
+  "50 ÷ 10 = 5",
+  "3 × 5 = 15",
+  "80 ÷ 4 = 20",
+  "100 ÷ 4 = 25",
+  "30 ÷ 2 = 15",
+  "80 - 25 = 55"
+ ],
+ "trick": "Percent means out of 100. 100% is the whole amount. Find 10% first, then count up the tens you need.",
+ "end": "Find 10% first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a percent bar.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "pb",
+         "piece": "percentbar",
+         "at": "full",
+         "whole": 50,
+         "pct": 30,
+         "marks": 10
+        }
+       ]
+      },
+      "What is 30% of 50? Let's look at the bar."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 30% of 50 just 30?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is it 30?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "30 would be 30% of 100.",
+      "reply": {
+       "yes": [
+        "Lots of kids keep the 30.",
+        "30 would be 30% of 100. 50 is only half of 100, so 30% of 50 is less."
+       ],
+       "no": "Right! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The whole bar, 100%, is all 50.",
+       "do": []
+      },
+      {
+       "t": "10% is 50 ÷ 10 = 5.",
+       "do": []
+      },
+      {
+       "t": "30% is 3 tens: 3 × 5 = 15.",
+       "do": [
+        {
+         "op": "label",
+         "id": "pb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pb"
+      },
+      {
+       "op": "put",
+       "id": "pb2",
+       "piece": "percentbar",
+       "at": "full",
+       "whole": 80,
+       "pct": 25,
+       "marks": 25
+      },
+      {
+       "op": "ask",
+       "id": "pb2",
+       "what": "amount"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 25% of 80?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "25% of 80",
+      "right": 20,
+      "proof": "80 ÷ 4 = 20",
+      "tiles": [
+       20,
+       25,
+       55
+      ],
+      "slip": 25,
+      "then": [
+       {
+        "op": "ask",
+        "id": "pb2"
+       },
+       {
+        "op": "label",
+        "id": "pb2"
+       }
+      ],
+      "hint": "25% is a quarter of the whole.",
+      "not_yet": "Not quite yet. 25 is the percent, not the amount. 25% is a quarter: 80 ÷ 4 = 20."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Percent means out of 100. 100% is the whole amount. Find 10% first, then count up the tens you need!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pb2"
+      },
+      {
+       "op": "put",
+       "id": "pb3",
+       "piece": "percentbar",
+       "at": "full",
+       "whole": 50,
+       "pct": 30,
+       "marks": 10
+      },
+      {
+       "op": "ask",
+       "id": "pb3",
+       "what": "amount"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 30% of 50?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "30% of 50",
+      "right": 15,
+      "proof": "3 × 5 = 15",
+      "tiles": [
+       15,
+       30,
+       20
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "ask",
+        "id": "pb3"
+       },
+       {
+        "op": "label",
+        "id": "pb3"
+       }
+      ],
+      "hint": "Find 10% of 50 first.",
+      "not_yet": "Not quite yet. 30 is the percent. 10% of 50 is 5, so 30% is 3 × 5 = 15.",
+      "after": [
+       {
+        "t": "Find 10% first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find 10% first."
+    }
+   ]
+  }
+ ]
+}

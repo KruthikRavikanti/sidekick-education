@@ -1,0 +1,387 @@
+{
+ "id": "g6-rpa3-1",
+ "tag": "RATIOS · TABLES",
+ "title": "Multiply, don't add",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.RP.A.3-1",
+  "name": "Make tables of equivalent ratios and find missing values",
+  "slip": "Adds the same amount to both"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Rice and water",
+  "problem": "Finish the table. Cups of rice: 2, 4, 6. Cups of water: 3, __, __. 5 pencils cost 2 dollars. How much do 20 pencils cost?",
+  "kid_answer": "",
+  "answer": "6 and 9; 8 dollars",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 = 4",
+  "2 × 3 = 6",
+  "3 × 2 = 6",
+  "3 × 3 = 9",
+  "3 + 2 = 5",
+  "5 + 2 = 7",
+  "20 ÷ 5 = 4",
+  "4 × 2 = 8",
+  "2 + 15 = 17"
+ ],
+ "trick": "Equivalent ratios grow by multiplying, not adding. Find what the first row was multiplied by, and multiply the other number by the same.",
+ "end": "Times both the same!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a table.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "rice",
+          "water"
+         ],
+         "rows": [
+          [
+           2,
+           3
+          ],
+          [
+           4,
+           "[a]"
+          ],
+          [
+           6,
+           "[b]"
+          ]
+         ]
+        }
+       ]
+      },
+      "How much water goes with more rice? Let's work it out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Rice goes up by 2 each time. Does water go up by 2 too?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Up by 2?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "4 cups of rice is double 2 cups.",
+      "reply": {
+       "yes": [
+        "Lots of kids add the same amount to both.",
+        "4 cups of rice is 2 times as much, so water must be 2 times as much too."
+       ],
+       "no": "Right! Let's multiply."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "4 cups of rice is 2 × 2. So water is 2 × 3 = 6.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "a",
+         "value": 6,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "6 cups of rice is 3 × 2. So water is 3 × 3 = 9.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "b",
+         "value": 9,
+         "when": 0.5
+        }
+       ]
+      },
+      "Every row is the first row times the same number."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "pencils",
+        "dollars"
+       ],
+       "rows": [
+        [
+         5,
+         2
+        ],
+        [
+         20,
+         "[c]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 5 pencils cost 2 dollars. How much do 20 pencils cost?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Dollars",
+      "right": 8,
+      "proof": "4 × 2 = 8",
+      "tiles": [
+       8,
+       17,
+       5
+      ],
+      "slip": 17,
+      "then": [
+       {
+        "op": "fill",
+        "id": "t2",
+        "slot": "c",
+        "value": 8
+       }
+      ],
+      "hint": "20 is 5 times what?",
+      "not_yet": "Not quite yet. Don't add 15. 20 pencils is 4 times 5, so the cost is 4 times 2: 8."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Equivalent ratios grow by multiplying, not adding. Find what the first row was multiplied by, and multiply the other number by the same!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "rice",
+        "water"
+       ],
+       "rows": [
+        [
+         2,
+         3
+        ],
+        [
+         4,
+         "[a]"
+        ],
+        [
+         6,
+         "[b]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What goes in the water column?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Water column",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "6 and 9",
+        "hear": "6 and 9"
+       },
+       {
+        "id": "no",
+        "t": "5 and 7",
+        "hear": "5 and 7"
+       }
+      ],
+      "right": "ok",
+      "hint": "4 cups of rice is double 2. Double the water too.",
+      "not_yet": "Not quite yet. 5 and 7 add 2 each time. Multiply instead: 2 × 3 = 6 and 3 × 3 = 9.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "t3",
+        "slot": "a",
+        "value": 6
+       },
+       {
+        "op": "fill",
+        "id": "t3",
+        "slot": "b",
+        "value": 9
+       }
+      ],
+      "after": [
+       {
+        "t": "Times both the same!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Times both the same."
+    }
+   ]
+  }
+ ]
+}

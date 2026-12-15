@@ -1,0 +1,437 @@
+{
+ "id": "g6-rpa3-6",
+ "tag": "RATES · CHANGE UNITS",
+ "title": "Big unit, fewer of them",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.RP.A.3-6",
+  "name": "Convert measurement units with ratios",
+  "slip": "Multiplies when it should divide"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Feet into yards",
+  "problem": "3 feet = 1 yard. How many yards are 15 feet? 1 inch is about 2.5 cm. About how many cm are 6 inches?",
+  "kid_answer": "",
+  "answer": "5; about 15",
+  "open": true
+ },
+ "facts": [
+  "15 ÷ 3 = 5",
+  "3 × 5 = 15",
+  "15 × 3 = 45",
+  "6 × 2.5 = 15",
+  "6 ÷ 2.5 = 2.4",
+  "6 + 2.5 = 8.5"
+ ],
+ "trick": "A yard is bigger than a foot. So the same length takes fewer yards than feet: divide. Going to a smaller unit takes more of them: multiply.",
+ "end": "Big unit, fewer of them!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a measuring line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "doubleline",
+         "at": "full",
+         "top": {
+          "label": "yards",
+          "values": [
+           0,
+           1,
+           "?",
+           "?",
+           "?",
+           "?"
+          ]
+         },
+         "bottom": {
+          "label": "feet",
+          "values": [
+           0,
+           3,
+           6,
+           9,
+           12,
+           15
+          ]
+         }
+        }
+       ]
+      },
+      "How many yards long is 15 feet?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should there be more yards than feet?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More yards?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A yard is 3 feet long.",
+      "reply": {
+       "yes": [
+        "Lots of kids multiply by 3.",
+        "But a yard is bigger than a foot. It takes fewer yards to cover the same length."
+       ],
+       "no": "Right! Let's count them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Every yard is 3 feet.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Count the yards up to 15 feet: 2, 3, 4, 5.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 1,
+         "style": "none",
+         "when": 0.1
+        },
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "t2",
+         "value": 2,
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "t3",
+         "value": 3,
+         "when": 0.45
+        },
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "t4",
+         "value": 4,
+         "when": 0.6
+        },
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "t5",
+         "value": 5,
+         "when": 0.75
+        }
+       ]
+      },
+      {
+       "t": "15 ÷ 3 = 5 yards. A big unit, so fewer of them.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 5,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "inches",
+        "values": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "bottom": {
+        "label": "cm",
+        "values": [
+         0,
+         2.5,
+         5,
+         7.5,
+         10,
+         12.5,
+         "?"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 1 inch is about 2.5 cm. About how many cm are 6 inches?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Centimeters",
+      "right": 15,
+      "proof": "6 × 2.5 = 15",
+      "tiles": [
+       15,
+       2.4,
+       8.5
+      ],
+      "slip": 2.4,
+      "then": [
+       {
+        "op": "fill",
+        "id": "d2",
+        "slot": "b6",
+        "value": 15
+       },
+       {
+        "op": "color",
+        "id": "d2",
+        "i": 6
+       }
+      ],
+      "hint": "A centimeter is smaller, so it takes more of them.",
+      "not_yet": "Not quite yet. Centimeters are smaller than inches, so you need more of them. Multiply: 6 × 2.5 = 15."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A yard is bigger than a foot. So the same length takes fewer yards than feet: divide. Going to a smaller unit takes more of them: multiply!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "yards",
+        "values": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         "?"
+        ]
+       },
+       "bottom": {
+        "label": "feet",
+        "values": [
+         0,
+         3,
+         6,
+         9,
+         12,
+         15
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many yards are 15 feet?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Yards",
+      "right": 5,
+      "proof": "15 ÷ 3 = 5",
+      "tiles": [
+       5,
+       45,
+       18
+      ],
+      "slip": 45,
+      "then": [
+       {
+        "op": "fill",
+        "id": "d3",
+        "slot": "t5",
+        "value": 5
+       },
+       {
+        "op": "color",
+        "id": "d3",
+        "i": 5
+       }
+      ],
+      "hint": "Each yard is 3 feet. Divide.",
+      "not_yet": "Not quite yet. Multiplying makes more, but yards are bigger. Divide: 15 ÷ 3 = 5.",
+      "after": [
+       {
+        "t": "Big unit, fewer of them!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Big unit, fewer of them."
+    }
+   ]
+  }
+ ]
+}

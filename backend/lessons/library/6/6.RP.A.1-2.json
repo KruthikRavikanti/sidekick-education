@@ -1,0 +1,369 @@
+{
+ "id": "g6-rpa1-2",
+ "tag": "RATIOS · PART OR WHOLE",
+ "title": "To all of them means the total",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.RP.A.1-2",
+  "name": "Tell part-to-part from part-to-whole ratios",
+  "slip": "Gives part to part"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bananas and apples",
+  "problem": "A basket has 3 bananas and 2 apples. What is the ratio of bananas to all the fruit? 4 dogs, 7 cats: ratio of dogs to all pets?",
+  "kid_answer": "",
+  "answer": "3 to 5; 4 to 11",
+  "open": true
+ },
+ "facts": [
+  "3 + 2 = 5",
+  "4 + 7 = 11"
+ ],
+ "trick": "Part to part compares one group to another. Part to whole compares one group to everything. For the whole, add all the groups first.",
+ "end": "Whole? Add them all!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a basket.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pictures",
+         "at": "full",
+         "groups": [
+          {
+           "n": 3,
+           "icon": "banana",
+           "label": "bananas"
+          },
+          {
+           "n": 2,
+           "icon": "apple",
+           "label": "apples"
+          }
+         ]
+        }
+       ]
+      },
+      "How do bananas compare to all the fruit? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the ratio of bananas to all the fruit 3 to 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 to 2?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many pieces of fruit are there in all?",
+      "reply": {
+       "yes": [
+        "Lots of kids give part to part.",
+        "3 to 2 is bananas to apples. All the fruit is 3 + 2 = 5."
+       ],
+       "no": "Right! Let's find the whole."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Part to part: bananas to apples is 3 to 2.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Bananas to apples: 3 to 2"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "All the fruit is 3 + 2 = 5.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "All the fruit: 3 + 2 = 5",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Part to whole: bananas to all the fruit is 3 to 5.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "Bananas to all: 3 to 5",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 4,
+         "icon": "dog",
+         "label": "dogs"
+        },
+        {
+         "n": 7,
+         "icon": "cat",
+         "label": "cats"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the ratio of dogs to all the pets?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Dogs to all",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4 to 11",
+        "hear": "4 to 11"
+       },
+       {
+        "id": "no",
+        "t": "4 to 7",
+        "hear": "4 to 7"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many pets in all?",
+      "not_yet": "Not quite yet. 4 to 7 is dogs to cats. All the pets is 4 + 7 = 11: 4 to 11.",
+      "then": [],
+      "after": "4 to 11! Dogs to all the pets."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Part to part compares one group to another. Part to whole compares one group to everything. For the whole, add all the groups first!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 3,
+         "icon": "banana",
+         "label": "bananas"
+        },
+        {
+         "n": 2,
+         "icon": "apple",
+         "label": "apples"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the ratio of bananas to all the fruit?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bananas to all",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3 to 5",
+        "hear": "3 to 5"
+       },
+       {
+        "id": "no",
+        "t": "3 to 2",
+        "hear": "3 to 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Add up all the fruit first.",
+      "not_yet": "Not quite yet. 3 to 2 is bananas to apples. All the fruit is 5: 3 to 5.",
+      "then": [],
+      "after": [
+       {
+        "t": "Whole? Add them all!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Whole? Add them all."
+    }
+   ]
+  }
+ ]
+}

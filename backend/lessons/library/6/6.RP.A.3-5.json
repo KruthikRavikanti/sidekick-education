@@ -1,0 +1,413 @@
+{
+ "id": "g6-rpa3-5",
+ "tag": "PERCENT · FIND THE WHOLE",
+ "title": "The part is smaller than the whole",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.RP.A.3-5",
+  "name": "Find the whole given a part and the percent",
+  "slip": "Takes the percent of the part"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Part of a number",
+  "problem": "15 is 30% of what number? 12 is 25% of what number?",
+  "kid_answer": "",
+  "answer": "50; 48",
+  "open": true
+ },
+ "facts": [
+  "15 ÷ 3 = 5",
+  "10 × 5 = 50",
+  "3 × 5 = 15",
+  "4 × 12 = 48",
+  "12 ÷ 4 = 3",
+  "3 × 15 = 45"
+ ],
+ "trick": "When you know a part and its percent, the whole is bigger than the part. Find 10% (or one quarter), then build up to 100%.",
+ "end": "Build up to 100%!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a double number line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "doubleline",
+         "at": "full",
+         "top": {
+          "label": "percent",
+          "values": [
+           "0%",
+           "10%",
+           "30%",
+           "100%"
+          ]
+         },
+         "bottom": {
+          "label": "amount",
+          "values": [
+           0,
+           "?",
+           15,
+           "?"
+          ]
+         }
+        }
+       ]
+      },
+      "15 is 30% of some number. What's the whole?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should the whole be bigger than 15?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bigger than 15?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "15 is only 30% of it.",
+      "reply": {
+       "no": [
+        "Lots of kids take 30% of 15 and get something smaller.",
+        "But 15 is just the part. The whole, 100%, must be bigger."
+       ],
+       "yes": "Yes! Let's build up to 100%."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "30% goes with 15.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "30% is 3 tens. 15 ÷ 3 = 5, so 10% is 5.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "b1",
+         "value": 5,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "100% is 10 tens: 10 × 5 = 50.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "b3",
+         "value": 50,
+         "when": 0.4
+        },
+        {
+         "op": "color",
+         "id": "d",
+         "i": 2,
+         "style": "none",
+         "when": 0.6
+        },
+        {
+         "op": "color",
+         "id": "d",
+         "i": 3,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "percent",
+        "values": [
+         "0%",
+         "25%",
+         "100%"
+        ]
+       },
+       "bottom": {
+        "label": "amount",
+        "values": [
+         0,
+         12,
+         "?"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 12 is 25% of what number?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "The whole",
+      "right": 48,
+      "proof": "4 × 12 = 48",
+      "tiles": [
+       48,
+       3,
+       16
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "fill",
+        "id": "d2",
+        "slot": "b2",
+        "value": 48
+       },
+       {
+        "op": "color",
+        "id": "d2",
+        "i": 2
+       }
+      ],
+      "hint": "25% is a quarter. 4 quarters make 100%.",
+      "not_yet": "Not quite yet. 3 is 25% of 12, but 12 is the part. 4 quarters make the whole: 4 × 12 = 48."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When you know a part and its percent, the whole is bigger than the part. Find 10% (or one quarter), then build up to 100%!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "percent",
+        "values": [
+         "0%",
+         "10%",
+         "30%",
+         "100%"
+        ]
+       },
+       "bottom": {
+        "label": "amount",
+        "values": [
+         0,
+         "?",
+         15,
+         "?"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the whole?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "The whole",
+      "right": 50,
+      "proof": "10 × 5 = 50",
+      "tiles": [
+       50,
+       4.5,
+       45
+      ],
+      "slip": 4.5,
+      "then": [
+       {
+        "op": "fill",
+        "id": "d3",
+        "slot": "b1",
+        "value": 5
+       },
+       {
+        "op": "fill",
+        "id": "d3",
+        "slot": "b3",
+        "value": 50
+       },
+       {
+        "op": "color",
+        "id": "d3",
+        "i": 3
+       }
+      ],
+      "hint": "Find 10% first: 15 ÷ 3.",
+      "not_yet": "Not quite yet. 15 is the part, so the whole is bigger. 10% is 15 ÷ 3 = 5. 100% is 10 × 5 = 50.",
+      "after": [
+       {
+        "t": "Build up to 100%!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Build up to 100%."
+    }
+   ]
+  }
+ ]
+}

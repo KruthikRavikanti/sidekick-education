@@ -1,0 +1,560 @@
+{
+ "id": "g6-rpa1-3",
+ "tag": "RATIOS · DRAW IT",
+ "title": "Equal boxes for each part",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.RP.A.1-3",
+  "name": "Represent ratios with tape diagrams and double number lines",
+  "slip": "Draws boxes of different sizes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Juice and water",
+  "problem": "Draw a tape diagram for a ratio of 2 cups juice to 3 cups water. If each box is 4 cups, how much water?",
+  "kid_answer": "",
+  "answer": "2 equal boxes for juice and 3 same-size boxes for water. 12 cups.",
+  "open": true
+ },
+ "facts": [
+  "3 × 4 = 12",
+  "2 × 4 = 8",
+  "3 + 4 = 7",
+  "10 ÷ 2 = 5",
+  "3 × 5 = 15",
+  "10 + 3 = 13"
+ ],
+ "trick": "In a tape diagram, every box is the same size. Draw a box for each part of the ratio. Once you know one box, you know them all.",
+ "end": "Every box the same!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a ratio.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "juice",
+           "segs": [
+            {
+             "w": 1,
+             "t": ""
+            },
+            {
+             "w": 1,
+             "t": ""
+            }
+           ],
+           "total": ""
+          },
+          {
+           "label": "water",
+           "segs": [
+            {
+             "w": 1,
+             "t": ""
+            },
+            {
+             "w": 1,
+             "t": ""
+            },
+            {
+             "w": 1,
+             "t": ""
+            }
+           ],
+           "total": ""
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Here's juice to water, 2 to 3. Let's read the drawing."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should the juice boxes and the water boxes be the same size?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same size?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Each box is one equal share.",
+      "reply": {
+       "no": [
+        "Lots of kids draw boxes of any size.",
+        "Each box is one equal share, so every box must match."
+       ],
+       "yes": "Yes! Let's fill them in."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Juice gets 2 boxes. Water gets 3 boxes, all the same size.",
+       "do": []
+      },
+      {
+       "t": "Each box is 4 cups.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 0,
+         "t": "4",
+         "when": 0.2
+        },
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 1,
+         "t": "4",
+         "when": 0.3
+        },
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 1,
+         "i": 0,
+         "t": "4",
+         "when": 0.5
+        },
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 1,
+         "i": 1,
+         "t": "4",
+         "when": 0.6
+        },
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 1,
+         "i": 2,
+         "t": "4",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Water: 3 boxes of 4 is 12 cups.",
+       "do": [
+        {
+         "op": "total",
+         "id": "t",
+         "bar": 1,
+         "text": "12 cups",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A double number line shows it too: 2 goes with 3, 4 with 6, 8 with 12.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "doubleline",
+         "at": "full",
+         "top": {
+          "label": "juice",
+          "values": [
+           0,
+           2,
+           4,
+           6,
+           8
+          ]
+         },
+         "bottom": {
+          "label": "water",
+          "values": [
+           0,
+           3,
+           6,
+           9,
+           12
+          ]
+         }
+        },
+        {
+         "op": "color",
+         "id": "d",
+         "i": 4,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "juice",
+         "segs": [
+          {
+           "w": 1,
+           "t": ""
+          },
+          {
+           "w": 1,
+           "t": ""
+          }
+         ],
+         "total": "10 cups"
+        },
+        {
+         "label": "water",
+         "segs": [
+          {
+           "w": 1,
+           "t": ""
+          },
+          {
+           "w": 1,
+           "t": ""
+          },
+          {
+           "w": 1,
+           "t": ""
+          }
+         ],
+         "total": ""
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! There are 10 cups of juice. How much water?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Water",
+      "right": 15,
+      "proof": "3 × 5 = 15",
+      "tiles": [
+       15,
+       13,
+       10
+      ],
+      "slip": 13,
+      "then": [
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 0,
+        "t": "5"
+       },
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 1,
+        "t": "5"
+       },
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 1,
+        "i": 0,
+        "t": "5"
+       },
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 1,
+        "i": 1,
+        "t": "5"
+       },
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 1,
+        "i": 2,
+        "t": "5"
+       },
+       {
+        "op": "total",
+        "id": "t2",
+        "bar": 1,
+        "text": "15 cups"
+       }
+      ],
+      "hint": "2 boxes make 10, so each box is 5.",
+      "not_yet": "Not quite yet. Don't add 3. 2 boxes make 10, so each box is 5. Water is 3 boxes: 15."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In a tape diagram, every box is the same size. Draw a box for each part of the ratio. Once you know one box, you know them all!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "juice",
+         "segs": [
+          {
+           "w": 1,
+           "t": ""
+          },
+          {
+           "w": 1,
+           "t": ""
+          }
+         ],
+         "total": ""
+        },
+        {
+         "label": "water",
+         "segs": [
+          {
+           "w": 1,
+           "t": ""
+          },
+          {
+           "w": 1,
+           "t": ""
+          },
+          {
+           "w": 1,
+           "t": ""
+          }
+         ],
+         "total": ""
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "If each box is 4 cups, how much water?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Water",
+      "right": 12,
+      "proof": "3 × 4 = 12",
+      "tiles": [
+       12,
+       7,
+       8
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 1,
+        "i": 0,
+        "t": "4"
+       },
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 1,
+        "i": 1,
+        "t": "4"
+       },
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 1,
+        "i": 2,
+        "t": "4"
+       },
+       {
+        "op": "total",
+        "id": "t3",
+        "bar": 1,
+        "text": "12 cups"
+       }
+      ],
+      "hint": "Water has 3 boxes of 4.",
+      "not_yet": "Not quite yet. Don't add. Water has 3 boxes, each 4 cups: 3 × 4 = 12.",
+      "after": [
+       {
+        "t": "Every box the same!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Every box the same."
+    }
+   ]
+  }
+ ]
+}

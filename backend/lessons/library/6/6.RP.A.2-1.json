@@ -1,0 +1,428 @@
+{
+ "id": "g6-rpa2-1",
+ "tag": "RATES · THE AMOUNT FOR ONE",
+ "title": "Find the rate for one",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.RP.A.2-1",
+  "name": "Find the unit rate a/b for a ratio a:b",
+  "slip": "Divides the wrong way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Apples by the pound",
+  "problem": "12 dollars buys 4 pounds of apples. What is the cost per pound? A car goes 150 miles in 3 hours. Miles per hour?",
+  "kid_answer": "",
+  "answer": "3 dollars; 50",
+  "open": true
+ },
+ "facts": [
+  "12 ÷ 4 = 3",
+  "4 × 3 = 12",
+  "3 × 3 = 9",
+  "2 × 3 = 6",
+  "12 × 4 = 48",
+  "150 ÷ 3 = 50",
+  "2 × 50 = 100",
+  "150 × 3 = 450"
+ ],
+ "trick": "A unit rate is the amount for one. Per pound means for 1 pound, so share the dollars over the pounds: dollars ÷ pounds.",
+ "end": "For one: divide!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a price.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "doubleline",
+         "at": "full",
+         "top": {
+          "label": "dollars",
+          "values": [
+           0,
+           "?",
+           "?",
+           "?",
+           12
+          ]
+         },
+         "bottom": {
+          "label": "pounds",
+          "values": [
+           0,
+           1,
+           2,
+           3,
+           4
+          ]
+         }
+        }
+       ]
+      },
+      "What does 1 pound cost? Let's find out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the cost per pound 4 ÷ 12?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4 ÷ 12?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Per pound means dollars for one pound.",
+      "reply": {
+       "yes": [
+        "Lots of kids flip the division around.",
+        "Per pound means dollars for 1 pound. Share the 12 dollars over 4 pounds: 12 ÷ 4."
+       ],
+       "no": "Right! Let's share it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "4 pounds cost 12 dollars.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 4,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Split it into 4 equal jumps: 12 ÷ 4 is 3 dollars each.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "t1",
+         "value": 3,
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "t2",
+         "value": 6,
+         "when": 0.5
+        },
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "t3",
+         "value": 9,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "So 1 pound costs 3 dollars: 3 dollars per pound.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 4,
+         "style": "none",
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "d",
+         "i": 1,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "miles",
+        "values": [
+         0,
+         "?",
+         "?",
+         150
+        ]
+       },
+       "bottom": {
+        "label": "hours",
+        "values": [
+         0,
+         1,
+         2,
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A car goes 150 miles in 3 hours. How many miles per hour?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Miles per hour",
+      "right": 50,
+      "proof": "150 ÷ 3 = 50",
+      "tiles": [
+       50,
+       450,
+       147
+      ],
+      "slip": 450,
+      "then": [
+       {
+        "op": "fill",
+        "id": "d2",
+        "slot": "t1",
+        "value": 50
+       },
+       {
+        "op": "fill",
+        "id": "d2",
+        "slot": "t2",
+        "value": 100
+       },
+       {
+        "op": "color",
+        "id": "d2",
+        "i": 1
+       }
+      ],
+      "hint": "Share 150 miles over 3 hours.",
+      "not_yet": "Not quite yet. Don't multiply. Per hour means for 1 hour: 150 ÷ 3 = 50."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A unit rate is the amount for one. Per pound means for 1 pound, so share the dollars over the pounds: dollars ÷ pounds!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "dollars",
+        "values": [
+         0,
+         "?",
+         "?",
+         "?",
+         12
+        ]
+       },
+       "bottom": {
+        "label": "pounds",
+        "values": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the cost per pound?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Per pound",
+      "right": 3,
+      "proof": "12 ÷ 4 = 3",
+      "tiles": [
+       3,
+       48,
+       16
+      ],
+      "slip": 48,
+      "then": [
+       {
+        "op": "fill",
+        "id": "d3",
+        "slot": "t1",
+        "value": 3
+       },
+       {
+        "op": "color",
+        "id": "d3",
+        "i": 1
+       }
+      ],
+      "hint": "Share 12 dollars over 4 pounds.",
+      "not_yet": "Not quite yet. Per pound means for 1 pound: 12 ÷ 4 = 3 dollars.",
+      "after": [
+       {
+        "t": "For one: divide!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "For one: divide."
+    }
+   ]
+  }
+ ]
+}

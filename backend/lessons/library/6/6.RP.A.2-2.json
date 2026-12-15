@@ -1,0 +1,437 @@
+{
+ "id": "g6-rpa2-2",
+ "tag": "RATES · PER AND FOR EACH",
+ "title": "Per means for each one",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.RP.A.2-2",
+  "name": "Use rate language ('per', 'for each')",
+  "slip": "Subtracts instead of sharing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Flour per batch",
+  "problem": "6 cups of flour make 2 batches. Finish: ___ cups per batch. 40 pages in 5 days is how many pages per day?",
+  "kid_answer": "",
+  "answer": "3; 8",
+  "open": true
+ },
+ "facts": [
+  "6 ÷ 2 = 3",
+  "2 × 3 = 6",
+  "6 - 2 = 4",
+  "40 ÷ 5 = 8",
+  "5 × 8 = 40",
+  "40 - 5 = 35"
+ ],
+ "trick": "Per and for each mean for 1. Cups per batch is the cups for 1 batch. Share the total over the number of batches.",
+ "end": "Per means for 1!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a recipe.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "6 cups of flour make",
+          "2 batches."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How much flour goes in one batch? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does cups per batch mean the cups for one batch?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "For one batch?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Per means for each.",
+      "reply": {
+       "no": [
+        "Lots of kids aren't sure what per means.",
+        "Per means for each one. Cups per batch is the cups in one batch."
+       ],
+       "yes": "Yes! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Share the 6 cups into 2 equal batches.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "flour",
+           "segs": [
+            {
+             "w": 1,
+             "t": "batch 1"
+            },
+            {
+             "w": 1,
+             "t": "batch 2"
+            }
+           ],
+           "total": "6 cups"
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "6 ÷ 2 = 3, so each batch gets 3 cups.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "g",
+         "bar": 0,
+         "i": 0,
+         "t": "3",
+         "when": 0.4
+        },
+        {
+         "op": "seg",
+         "id": "g",
+         "bar": 0,
+         "i": 1,
+         "t": "3",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "So it's 3 cups per batch.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "g"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "6 ÷ 2 = 3",
+          "3 cups per batch"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "pages",
+         "segs": [
+          {
+           "w": 1,
+           "t": "Mon"
+          },
+          {
+           "w": 1,
+           "t": "Tue"
+          },
+          {
+           "w": 1,
+           "t": "Wed"
+          },
+          {
+           "w": 1,
+           "t": "Thu"
+          },
+          {
+           "w": 1,
+           "t": "Fri"
+          }
+         ],
+         "total": "40 pages"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 40 pages in 5 days. How many pages per day?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Pages per day",
+      "right": 8,
+      "proof": "40 ÷ 5 = 8",
+      "tiles": [
+       8,
+       35,
+       200
+      ],
+      "slip": 35,
+      "then": [
+       {
+        "op": "seg",
+        "id": "g2",
+        "bar": 0,
+        "i": 0,
+        "t": "8"
+       },
+       {
+        "op": "seg",
+        "id": "g2",
+        "bar": 0,
+        "i": 1,
+        "t": "8"
+       },
+       {
+        "op": "seg",
+        "id": "g2",
+        "bar": 0,
+        "i": 2,
+        "t": "8"
+       },
+       {
+        "op": "seg",
+        "id": "g2",
+        "bar": 0,
+        "i": 3,
+        "t": "8"
+       },
+       {
+        "op": "seg",
+        "id": "g2",
+        "bar": 0,
+        "i": 4,
+        "t": "8"
+       }
+      ],
+      "hint": "Share 40 pages over 5 days.",
+      "not_yet": "Not quite yet. Don't take 5 away. Share 40 pages into 5 equal days: 40 ÷ 5 = 8."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Per and for each mean for 1. Cups per batch is the cups for 1 batch. Share the total over the number of batches!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "6 cups of flour make",
+        "2 batches."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many cups per batch?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Cups per batch",
+      "right": 3,
+      "proof": "6 ÷ 2 = 3",
+      "tiles": [
+       3,
+       4,
+       12
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "6 ÷ 2 = 3 cups per batch"
+       }
+      ],
+      "hint": "Share 6 cups into 2 batches.",
+      "not_yet": "Not quite yet. Don't subtract. Share 6 cups into 2 batches: 3 each.",
+      "after": [
+       {
+        "t": "Per means for 1!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Per means for 1."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,400 @@
+{
+ "id": "g6-rpa3-3",
+ "tag": "RATES · BETTER BUY",
+ "title": "Compare the price of one",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.RP.A.3-3",
+  "name": "Solve unit price and constant speed problems",
+  "slip": "Compares the totals"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cans on sale",
+  "problem": "Which is the better buy: 6 cans for $4.20 or 8 cans for $5.20? 5 pounds cost $8. How much do 8 pounds cost?",
+  "kid_answer": "",
+  "answer": "8 cans (65 cents each, not 70); $12.80",
+  "open": true
+ },
+ "facts": [
+  "420 ÷ 6 = 70",
+  "520 ÷ 8 = 65",
+  "70 - 65 = 5",
+  "8 ÷ 5 = 1.60",
+  "1.60 × 8 = 12.80",
+  "8 + 3 = 11",
+  "5 + 3 = 8"
+ ],
+ "trick": "Packs come in different sizes, so the totals can fool you. Find the price of one in each pack. The lower price for one is the better buy.",
+ "end": "Price for one!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sale.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "cans",
+          "cost",
+          "for 1 can"
+         ],
+         "rows": [
+          [
+           6,
+           "$4.20",
+           "[a]"
+          ],
+          [
+           8,
+           "$5.20",
+           "[b]"
+          ]
+         ]
+        }
+       ]
+      },
+      "Two packs of cans. Which is the better deal?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 6 cans the better buy, because $4.20 is less?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "6 cans?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The 8 pack has more cans in it.",
+      "reply": {
+       "yes": [
+        "Lots of kids compare the totals.",
+        "But the 8 pack gives you 2 more cans. Compare the price of one can."
+       ],
+       "no": "Right! Let's find the price of one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "In the 6 pack: 420 cents ÷ 6 = 70 cents a can.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "a",
+         "value": "70¢",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "In the 8 pack: 520 cents ÷ 8 = 65 cents a can.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "b",
+         "value": "65¢",
+         "when": 0.6
+        }
+       ]
+      },
+      "65 cents is less, so 8 cans is the better buy."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "pounds",
+        "dollars"
+       ],
+       "rows": [
+        [
+         5,
+         8
+        ],
+        [
+         1,
+         "[a]"
+        ],
+        [
+         8,
+         "[b]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 5 pounds cost $8. How much do 8 pounds cost?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "8 pounds",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "$12.80",
+        "hear": "$12.80"
+       },
+       {
+        "id": "no",
+        "t": "$11",
+        "hear": "$11"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find the price of 1 pound first: 8 ÷ 5.",
+      "not_yet": "Not quite yet. Adding 3 to both doesn't keep the rate. 1 pound costs 8 ÷ 5 = $1.60. 8 pounds cost 1.6 × 8 = $12.80.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "d",
+        "slot": "a",
+        "value": "$1.60"
+       },
+       {
+        "op": "fill",
+        "id": "d",
+        "slot": "b",
+        "value": "$12.80"
+       }
+      ],
+      "after": "$12.80! That's $1.60 a pound."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Packs come in different sizes, so the totals can fool you. Find the price of one in each pack. The lower price for one is the better buy!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "cans",
+        "cost",
+        "for 1 can"
+       ],
+       "rows": [
+        [
+         6,
+         "$4.20",
+         "[a]"
+        ],
+        [
+         8,
+         "$5.20",
+         "[b]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the better buy?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better buy",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "8 cans",
+        "hear": "8 cans"
+       },
+       {
+        "id": "no",
+        "t": "6 cans",
+        "hear": "6 cans"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find the price of 1 can in each pack.",
+      "not_yet": "Not quite yet. One can in the 6 pack is 70 cents. One can in the 8 pack is 65 cents. 8 cans is the better buy.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "t2",
+        "slot": "a",
+        "value": "70¢"
+       },
+       {
+        "op": "fill",
+        "id": "t2",
+        "slot": "b",
+        "value": "65¢"
+       }
+      ],
+      "after": [
+       {
+        "t": "Price for one!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Price for one."
+    }
+   ]
+  }
+ ]
+}

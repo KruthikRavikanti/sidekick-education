@@ -1,0 +1,478 @@
+{
+ "id": "g6-rpa3-2",
+ "tag": "RATIOS · ON A GRAPH",
+ "title": "Equal ratios make a line",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.RP.A.3-2",
+  "name": "Plot ratio pairs on the coordinate plane and compare ratios",
+  "slip": "Picks the mix with more juice in it"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Juice mixes",
+  "problem": "Plot (2, 3), (4, 6), (6, 9). What do you notice? Mix A is 2 juice to 3 water. Mix B is 3 juice to 5 water. Which tastes juicier?",
+  "kid_answer": "",
+  "answer": "They make a straight line through (0, 0); Mix A",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 = 4",
+  "3 × 2 = 6",
+  "2 × 3 = 6",
+  "3 × 3 = 9",
+  "2 × 4 = 8",
+  "3 × 4 = 12",
+  "2 × 5 = 10",
+  "3 × 5 = 15",
+  "5 × 3 = 15",
+  "5 × 2 = 10"
+ ],
+ "trick": "Equal ratios land on one straight line through (0, 0). To compare two mixes, give them the same water. Then the one with more juice is juicier.",
+ "end": "Same water, then compare!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 10,
+         "ymin": 0,
+         "ymax": 15,
+         "big": true,
+         "ystep": 3,
+         "xlabel": "juice",
+         "ylabel": "water"
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 2,
+         "y": 3,
+         "label": "(2, 3)",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 4,
+         "y": 6,
+         "label": "(4, 6)",
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "x": 6,
+         "y": 9,
+         "label": "(6, 9)",
+         "when": 0.7
+        }
+       ]
+      },
+      "Here's Mix A: 2 cups of juice for every 3 cups of water."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do these dots make a straight line through 0?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Straight line?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Each dot is 2 over and 3 up from the last one.",
+      "reply": {
+       "no": [
+        "Lots of kids just see dots.",
+        "Each dot is 2 over and 3 up from the last, every time. So they line up, right back to 0."
+       ],
+       "yes": "Yes! Let's draw it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Join the dots. They make a straight line.",
+       "do": [
+        {
+         "op": "line",
+         "id": "g",
+         "through": [
+          [
+           0,
+           0
+          ],
+          [
+           10,
+           15
+          ]
+         ],
+         "name": "a"
+        }
+       ]
+      },
+      {
+       "t": "The line starts at (0, 0): no juice, no water.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "x": 0,
+         "y": 0,
+         "label": "(0, 0)",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Every pair equal to 2 to 3, like 8 to 12, sits on this same line.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "x": 8,
+         "y": 12,
+         "label": "(8, 12)",
+         "color": "sun",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "line",
+       "id": "g",
+       "through": [
+        [
+         0,
+         0
+        ],
+        [
+         9,
+         15
+        ]
+       ],
+       "name": "b",
+       "dashed": true,
+       "color": "lime"
+      },
+      {
+       "op": "point",
+       "id": "g",
+       "x": 3,
+       "y": 5,
+       "label": "B",
+       "color": "lime"
+      },
+      {
+       "op": "point",
+       "id": "g",
+       "x": 6,
+       "y": 10,
+       "color": "lime"
+      }
+     ],
+     "say": "Here's Mix B, the dashed line: 3 juice to 5 water."
+    },
+    {
+     "say": "Your turn! Which mix tastes juicier?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Juicier",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Mix A",
+        "hear": "Mix A"
+       },
+       {
+        "id": "no",
+        "t": "Mix B",
+        "hear": "Mix B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Make the water 15 cups for both. Then compare the juice.",
+      "not_yet": "Not quite yet. Mix B has more juice, but more water too. With 15 cups of water, A has 10 cups of juice and B has 9. A is juicier.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "g"
+       },
+       {
+        "op": "put",
+        "id": "t",
+        "piece": "table",
+        "at": "full",
+        "head": [
+         "mix",
+         "water",
+         "juice"
+        ],
+        "rows": [
+         [
+          "A",
+          15,
+          10
+         ],
+         [
+          "B",
+          15,
+          9
+         ]
+        ]
+       }
+      ],
+      "after": "Mix A! With the same water, it has more juice."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Equal ratios land on one straight line through (0, 0). To compare two mixes, give them the same water. Then the one with more juice is juicier!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 10,
+       "ymin": 0,
+       "ymax": 15,
+       "big": true,
+       "ystep": 3,
+       "xlabel": "juice",
+       "ylabel": "water"
+      },
+      {
+       "op": "point",
+       "id": "g2",
+       "x": 2,
+       "y": 3,
+       "label": "(2, 3)",
+       "when": 0.3
+      },
+      {
+       "op": "point",
+       "id": "g2",
+       "x": 4,
+       "y": 6,
+       "label": "(4, 6)",
+       "when": 0.5
+      },
+      {
+       "op": "point",
+       "id": "g2",
+       "x": 6,
+       "y": 9,
+       "label": "(6, 9)",
+       "when": 0.7
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What do the dots make?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What do you see?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a straight line",
+        "hear": "a straight line"
+       },
+       {
+        "id": "no",
+        "t": "no pattern",
+        "hear": "no pattern"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at how each dot moves from the last one.",
+      "not_yet": "Not quite yet. Each dot is 2 over and 3 up from the last. They make a straight line through 0.",
+      "then": [
+       {
+        "op": "line",
+        "id": "g2",
+        "through": [
+         [
+          0,
+          0
+         ],
+         [
+          10,
+          15
+         ]
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Same water, then compare!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same water, then compare."
+    }
+   ]
+  }
+ ]
+}

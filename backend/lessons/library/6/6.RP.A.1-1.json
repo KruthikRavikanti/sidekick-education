@@ -1,0 +1,368 @@
+{
+ "id": "g6-rpa1-1",
+ "tag": "RATIOS · SAY IT IN ORDER",
+ "title": "First named, first written",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.RP.A.1-1",
+  "name": "Describe a ratio relationship in words (3 to 2, 3 for every 2)",
+  "slip": "Writes the numbers in the wrong order"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Apples and pears",
+  "problem": "A bowl has 3 apples and 2 pears. Write the ratio of apples to pears. 4 dogs and 7 cats: ratio of cats to dogs?",
+  "kid_answer": "",
+  "answer": "3 to 2 (or 3:2); 7 to 4",
+  "open": true
+ },
+ "facts": [
+  "3 + 2 = 5",
+  "4 + 7 = 11"
+ ],
+ "trick": "A ratio compares two amounts in a set order. The thing named first goes first. 3 to 2, 3:2 and 3 for every 2 all say the same thing.",
+ "end": "Named first, written first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a bowl of fruit.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pictures",
+         "at": "full",
+         "groups": [
+          {
+           "n": 3,
+           "icon": "apple",
+           "label": "apples"
+          },
+          {
+           "n": 2,
+           "icon": "pear",
+           "label": "pears"
+          }
+         ]
+        }
+       ]
+      },
+      "How do apples compare to pears? Let's write it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "For apples to pears, does the number of apples come first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Apples first?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Which is named first?",
+      "reply": {
+       "no": [
+        "Lots of kids write the numbers in any order.",
+        "The order of the words sets the order of the numbers. Apples first."
+       ],
+       "yes": "Yes! Let's write it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "For every 3 apples, there are 2 pears.",
+       "do": []
+      },
+      {
+       "t": "Apples to pears: 3 to 2.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3 to 2"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "You can also write 3:2, or say 3 for every 2.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "3:2",
+         "when": 0.3
+        },
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "3 for every 2",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 4,
+         "icon": "dog",
+         "label": "dogs"
+        },
+        {
+         "n": 7,
+         "icon": "cat",
+         "label": "cats"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the ratio of cats to dogs?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cats to dogs",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "7 to 4",
+        "hear": "7 to 4"
+       },
+       {
+        "id": "no",
+        "t": "4 to 7",
+        "hear": "4 to 7"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which is named first: cats or dogs?",
+      "not_yet": "Not quite yet. 4 to 7 is dogs to cats. Cats come first: 7 to 4.",
+      "then": [],
+      "after": "7 to 4! Cats first."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A ratio compares two amounts in a set order. The thing named first goes first. 3 to 2, 3:2 and 3 for every 2 all say the same thing!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 3,
+         "icon": "apple",
+         "label": "apples"
+        },
+        {
+         "n": 2,
+         "icon": "pear",
+         "label": "pears"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the ratio of apples to pears?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Apples to pears",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3 to 2",
+        "hear": "3 to 2"
+       },
+       {
+        "id": "no",
+        "t": "2 to 3",
+        "hear": "2 to 3"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which is named first?",
+      "not_yet": "Not quite yet. 2 to 3 is pears to apples. Apples come first: 3 to 2.",
+      "then": [],
+      "after": [
+       {
+        "t": "Named first, written first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Named first, written first."
+    }
+   ]
+  }
+ ]
+}

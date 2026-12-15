@@ -480,3 +480,12 @@
 
 - The board fits a piece to its height as well as its width. A tall piece, like a thermometer or a square plane, ends up only about as tall as the board, so making the drawing bigger doesn't help. Bigger text inside the drawing does. thermometer now uses 28px scale numbers and 40px for the reading; quadrants uses bigger numerals, signs and point text.
 - commonfactors with hide: true starts with only the numbers, and `list` with a row fills one row at a time.
+
+## Grade 6 math 9: ratios, rates and percents (6.RP.A.1-1 to 6.RP.A.3-6)
+
+- doubleline used to space its marks evenly whatever the numbers were, so 0%, 10%, 30% and 100% sat at equal steps and the picture lied about the sizes. When one line is all numbers or percents and they are not evenly spaced, the marks now sit at their true places. The piece refuses values that go down, and marks closer than about 40px that would print on top of each other. Even lines, and lines with blanks on both rows, look the same as before. Five tests cover it.
+- For 5 pounds and 8 pounds the double line would still crowd 1 and 5, so that turn uses a small table instead (5 → 8, 1 → ?, 8 → ?).
+- ratioplot draws its grid small next to the table. For plotting ratio pairs, a big coordgrid (juice 0 to 10, water 0 to 15 counting by 3) reads much better, and every point of 2 to 3 lands on a grid corner.
+- A ratioplot starts with one row already, so three `row` ops give four pairs.
+- The fact checker reads "$1.60" as 1 and 60. Back it with a fact written the same way ("8 ÷ 5 = 1.60").
+- The groups piece draws cups and books too small to count past a few. A tape bar split into labelled batches or days carries "per" better.
