@@ -2,7 +2,7 @@
 from fastapi import APIRouter, BackgroundTasks, Request
 from fastapi.responses import JSONResponse, Response
 
-from backend.accounts.security import AccountError, get_security, require_session
+from backend.accounts.security import AccountError, get_security, require_parent, require_session
 from backend.processing import processing_mode
 from . import jobs, service
 from .models import FinishRequest, UploadRef
@@ -56,3 +56,19 @@ def lesson_frame(lesson_id: str, request: Request):
 def finish(lesson_id: str, body: FinishRequest, request: Request):
     security, kid_id, active = kid_context(request)
     return service.finish(security, kid_id, lesson_id, body, active)
+
+
+@router.get('/parent/{kid_id}/history')
+def history(kid_id: str, request: Request):
+    return service.history(get_security(request), kid_id, require_parent(request))
+
+
+@router.get('/parent/{kid_id}/{lesson_id}')
+def parent_lesson(kid_id: str, lesson_id: str, request: Request):
+    return service.parent_lesson(get_security(request), kid_id, lesson_id, require_parent(request))
+
+
+@router.get('/parent/{kid_id}/{lesson_id}/frame')
+def parent_frame(kid_id: str, lesson_id: str, request: Request):
+    html, headers = service.parent_frame(get_security(request), kid_id, lesson_id, require_parent(request))
+    return Response(content=html, headers=headers)

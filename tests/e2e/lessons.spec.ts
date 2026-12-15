@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import path from "node:path";
 import { promisify } from "node:util";
 import { test, expect, type Frame, type Page } from "@playwright/test";
-import { createFamily } from "./helpers";
+import { createFamily, mutate, PIN } from "./helpers";
 
 const execute = promisify(execFile);
 
@@ -215,4 +215,58 @@ test("a lesson cannot be opened by another child or without a child session", as
   } finally {
     await signedOut.close();
   }
+});
+
+
+test("a parent sees each lesson made for their child, how it was watched, and can watch it too", async ({ page, context }) => {
+  test.setTimeout(150_000);
+  const family = await createFamily(context);
+  const uploadId = await uploadWork(page, "game-math-work.png");
+  const stored = await readAndStoreLesson(family.kid.id, uploadId);
+  // The child watches it to the end: the lesson page sends this when they finish.
+  const view = await (await context.request.get(`/api/lessons/kid/${stored.id}`)).json();
+  const finished = await mutate(context.request, `/api/lessons/kid/${stored.id}/finish`, {
+    token: view.messageToken,
+    key: "e2e-watch-0001",
+    result: { turns: [{ type: "number", tries: 0 }], ms: 70_000, whole: true },
+  });
+  expect(finished.ok(), await finished.text()).toBeTruthy();
+
+  await mutate(context.request, "/api/session/picker");
+  await page.goto("/profiles");
+  await page.getByRole("button", { name: /Parent.*PIN protected/ }).click();
+  await page.getByLabel("Parent PIN", { exact: true }).fill(PIN);
+  await page.getByRole("button", { name: "Enter parent mode", exact: true }).click();
+  await expect(page).toHaveURL(/\/parent\/dashboard$/);
+  await page.getByRole("button", { name: "Lessons", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Alex’s lessons.", level: 1 })).toBeVisible();
+  await expect(page.getByLabel("Lessons so far").locator("dd")).toHaveText(["1", "1"]);
+  const list = page.locator(".lesson-history-list");
+  await expect(list.getByText(stored.title, { exact: true })).toBeVisible();
+  await expect(list.getByText("Watched to the end · every turn on the first try · about 1 min", { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-parent-lessons.png", fullPage: true });
+
+  // Watching it as a parent plays the same lesson, and is not kept as the child's watch.
+  await list.getByRole("link", { name: `Watch ${stored.title}`, exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`/parent/lessons/${family.kid.id}/${stored.id}$`));
+  await expect(page.getByRole("heading", { name: stored.title, level: 1 })).toBeVisible();
+  let frame: Frame | undefined;
+  await expect
+    .poll(() => {
+      frame = page.frames().find((item) => item.url().includes(`/api/lessons/parent/${family.kid.id}/${stored.id}/frame`));
+      return Boolean(frame);
+    })
+    .toBe(true);
+  await expect(frame!.locator("#ptitle")).toHaveText(stored.title);
+  await frame!.locator("#go").click();
+  await expect(frame!.locator("#cap")).not.toBeEmpty({ timeout: 20_000 });
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-parent-watch.png", fullPage: true });
+
+  // Back lands on the same child's lessons, and the count is unchanged.
+  await page.getByRole("link", { name: "Back", exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`/parent/dashboard\\?view=lessons&child=${family.kid.id}$`));
+  await expect(page.getByRole("heading", { name: "Alex’s lessons.", level: 1 })).toBeVisible();
+  await expect(page.getByLabel("Lessons so far").locator("dd")).toHaveText(["1", "1"]);
+  await expect(list.getByText("Watched to the end · every turn on the first try · about 1 min", { exact: true })).toBeVisible();
 });

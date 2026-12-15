@@ -1,0 +1,145 @@
+"use client";
+
+import Link from "next/link";
+import { Play } from "lucide-react";
+import { useEffect, useState } from "react";
+import { api } from "@/lib/account-api";
+import type { KidProfile } from "@/lib/account-types";
+import type { LessonHistoryItem } from "@/lib/lesson-types";
+import { parentLesson } from "@/lib/parent-links";
+
+function day(value: number) {
+  const date = new Date(value * 1000);
+  return Number.isNaN(date.getTime())
+    ? ""
+    : date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+}
+
+/** How the child watched a lesson, in a line for the parent. A watch is kept only when the child reaches the end. */
+export function watchedLine(item: LessonHistoryItem) {
+  if (!item.watched) return "Not watched to the end yet";
+  const parts = [item.watched === 1 ? "Watched to the end" : `Watched to the end ${item.watched} times`];
+  if (item.turns)
+    parts.push(
+      item.firstTry === item.turns
+        ? `every turn on the first try`
+        : `${item.firstTry} of ${item.turns} ${item.turns === 1 ? "turn" : "turns"} on the first try`,
+    );
+  if (item.minutesWatched) parts.push(`about ${item.minutesWatched} min`);
+  return parts.join(" · ");
+}
+
+export function ParentLessonHistory({
+  kidId,
+  profile,
+}: {
+  kidId: string;
+  // With the child's profile, the page opens with a banner for that child, like the other portal pages.
+  profile?: KidProfile;
+}) {
+  const [lessons, setLessons] = useState<LessonHistoryItem[] | null>(null);
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    const request = new AbortController();
+    void api<{ enabled: boolean; lessons: LessonHistoryItem[] }>(
+      `/api/lessons/parent/${encodeURIComponent(kidId)}/history`,
+      { signal: request.signal },
+    )
+      .then((result) => {
+        if (request.signal.aborted) return;
+        setLessons(result.lessons);
+        setEnabled(result.enabled);
+      })
+      .catch(() => {
+        if (!request.signal.aborted) setLessons([]);
+      });
+    return () => request.abort();
+  }, [kidId]);
+
+  if (!lessons) return null;
+  // Lessons can be switched off for a whole Sidekick. Say so plainly instead of leaving the tab empty.
+  if (!enabled && lessons.length === 0)
+    return (
+      <section className="dashboard-section game-history lesson-history">
+        <div className="section-heading">
+          <div>
+            <h2>Lessons.</h2>
+            <p>Lessons are switched off on this Sidekick right now.</p>
+          </div>
+        </div>
+      </section>
+    );
+  const watched = lessons.filter((item) => item.watched > 0).length;
+  const name = profile?.firstName;
+  const about =
+    "Each lesson is made from a question on your child’s own page. Watching one is practice: it never changes a skill by itself.";
+  return (
+    <>
+      {profile && (
+        <section className="portal-hero portal-hero-forest">
+          <div>
+            <p className="portal-eyebrow">
+              {profile.firstName} · {profile.grade === "K" ? "Kindergarten" : `Grade ${profile.grade}`}
+            </p>
+            <h1>{name}’s lessons.</h1>
+            <p>{about}</p>
+          </div>
+          <dl className="portal-stats" aria-label="Lessons so far">
+            <div className="portal-stat">
+              <dt>{lessons.length === 1 ? "lesson made" : "lessons made"}</dt>
+              <dd>{lessons.length}</dd>
+            </div>
+            <div className="portal-stat portal-stat-track">
+              <dt>watched to the end</dt>
+              <dd>{watched}</dd>
+            </div>
+          </dl>
+        </section>
+      )}
+      <section className="dashboard-section game-history lesson-history">
+        <div className="section-heading">
+          <div>
+            <h2>Lessons made.</h2>
+            {!profile && <p>{about}</p>}
+          </div>
+        </div>
+        {lessons.length === 0 ? (
+          <p className="game-history-note">
+            No lessons yet. A lesson is made after a page of work is uploaded.
+          </p>
+        ) : (
+          <ul className="game-history-list lesson-history-list">
+            {lessons.map((item) => (
+              <li key={item.id}>
+                <span className="lesson-history-mark" aria-hidden="true">
+                  <Play size={18} fill="currentColor" />
+                </span>
+                <div>
+                  <strong>{item.title}</strong>
+                  <span>
+                    {[item.problem, item.skill].filter(Boolean).join(" · ")}
+                  </span>
+                  {item.fromRightAnswer ? (
+                    <span>Built on a question {name ?? "they"} got right, taken one step further</span>
+                  ) : null}
+                  <span>{watchedLine(item)}</span>
+                </div>
+                <div className="lesson-history-side">
+                  <time>{day(item.createdAt)}</time>
+                  <Link
+                    className="button secondary"
+                    href={parentLesson(kidId, item.id)}
+                    prefetch={false}
+                    aria-label={`Watch ${item.title}`}
+                  >
+                    Watch
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </>
+  );
+}
