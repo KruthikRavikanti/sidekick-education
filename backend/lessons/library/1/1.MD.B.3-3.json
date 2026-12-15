@@ -1,0 +1,80 @@
+{
+  "id": "1-md-b-3-3",
+  "tag": "MATH · CLOCKS AND DIGITS",
+  "title": "Match the clock to the digits",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.MD.B.3-3", "name": "Match analog and digital times", "slip": "Reads the 6 on the clock face as 6 minutes"},
+  "source": {"label": "A problem like yours", "title": "Half past 3", "problem": "Which digital time matches half past 3: 3:30, 3:06, or 6:15?", "kid_answer": "", "answer": "3:30", "open": true},
+  "facts": ["30 + 30 = 60", "6 + 6 = 12"],
+  "trick": "Before the dots, the hour. After the dots, the minutes.",
+  "end": "3:30! Half past 3.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's half past 3 on a clock.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "clock", "at": "full", "h": 3, "m": 30}]},
+        "Which digital time matches: 3:30, 3:06, or 6:15? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "The long hand points to 6. Which digital time do you think matches?"},
+      {"turn": {"type": "choose", "ask": "Which matches?",
+        "options": [{"id": "six", "t": "3:06", "hear": "three oh six"}, {"id": "thirty", "t": "3:30", "hear": "three thirty"}],
+        "right": "thirty",
+        "hint": "How far around has the long hand gone?",
+        "reply": {
+          "six": ["The long hand points to 6, so lots of kids write 6 minutes.", "But the numbers on a clock aren't the minutes. Let's count them."],
+          "thirty": "Yes! Let's see why it's 30."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "A whole trip around the clock is 60 minutes.",
+        {"t": "From 12 down to 6 is halfway around. Half of 60 is 30.", "do": [{"op": "sweep", "id": "c", "from": 0, "to": 30, "when": 0.3}]},
+        "So when the long hand points to 6, it's 30 minutes.",
+        {"t": "The hour is 3. Hour, then dots, then minutes: 3:30.", "do": [{"op": "digital", "id": "c", "show": true, "when": 0.5}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "sweep", "id": "c", "show": false}, {"op": "digital", "id": "c", "show": false}, {"op": "set", "id": "c", "h": 10, "m": 0}]},
+      {"say": "Your turn! The clock shows 10 o'clock. Which digital time matches?"},
+      {"turn": {"type": "choose", "ask": "Which matches?", "must": true,
+        "options": [{"id": "twelve", "t": "12:10", "hear": "twelve ten"}, {"id": "ten", "t": "10:00", "hear": "ten o'clock"}],
+        "right": "ten",
+        "hint": "The hour goes first, before the dots.",
+        "not_yet": "Not quite yet. The short hand is on 10, so the hour is 10. Which one starts with 10?",
+        "then": [{"op": "digital", "id": "c", "show": true}],
+        "after": "10:00! Hour 10, zero minutes."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Before the dots, the hour. After the dots, the minutes!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "put", "id": "c2", "piece": "clock", "at": "full", "h": 3, "m": 30}]},
+      {"say": ["Now back to the problem.", "Which digital time matches half past 3?"]},
+      {"turn": {"type": "choose", "ask": "Which matches?", "must": true,
+        "options": [{"id": "six", "t": "3:06", "hear": "three oh six"}, {"id": "thirty", "t": "3:30", "hear": "three thirty"}, {"id": "fifteen", "t": "6:15", "hear": "six fifteen"}],
+        "right": "thirty",
+        "hint": "Half past means halfway around: 30 minutes.",
+        "not_yet": "Not quite yet. Half past is 30 minutes, and the hour is 3.",
+        "then": [{"op": "digital", "id": "c2", "show": true}],
+        "after": [{"t": "3:30! Half past 3.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "The 6 on a clock means 30 minutes, halfway around."}
+    ]}
+  ]
+}

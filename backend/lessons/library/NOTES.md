@@ -71,3 +71,4 @@
 - New piece solidstack: a tower of cubes, boxes, cylinders, cones and spheres. apart, names, outline (cubes only).
 - pie circles take sizes: [3, 1] for a circle cut into pieces that aren't equal. Better than a pie chart for "is it halves?".
 - New piece unitline: a thing with paper clips or cubes under it, laid even, with spaces, overlapping, mixed sizes, or short. ticks show unit edges; adjust adds units.
+- clock hands are markable parts: hour, minute. Clock numbers spoken above ten (12) need a fact like 6 + 6 = 12 unless the problem says it.

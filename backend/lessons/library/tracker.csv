@@ -137,9 +137,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 136,1.MD.A.2-1,1,Math,Measurement & Data,Measure with same-size units,Lay units end to end with no gaps or overlaps,done,1/1.MD.A.2-1.json,pass,pass,2026-12-15 00:14,new unitline piece: spaces and overlap
 137,1.MD.A.2-2,1,Math,Measurement & Data,Measure with same-size units,Count the units to give a length,done,1/1.MD.A.2-2.json,pass,pass,2026-12-15 00:14,count clips not lines; adjust cubes to end
 138,1.MD.A.2-3,1,Math,Measurement & Data,Measure with same-size units,Use same-size units only,done,1/1.MD.A.2-3.json,pass,pass,2026-12-15 00:14,mixed big and small clips
-139,1.MD.B.3-1,1,Math,Measurement & Data,Tell time to the hour and half hour,Read the hour on an analog clock,todo,1/1.MD.B.3-1.json,,,,
-140,1.MD.B.3-2,1,Math,Measurement & Data,Tell time to the hour and half hour,Read half past the hour,todo,1/1.MD.B.3-2.json,,,,
-141,1.MD.B.3-3,1,Math,Measurement & Data,Tell time to the hour and half hour,Match analog and digital times,todo,1/1.MD.B.3-3.json,,,,
+139,1.MD.B.3-1,1,Math,Measurement & Data,Tell time to the hour and half hour,Read the hour on an analog clock,done,1/1.MD.B.3-1.json,pass,pass,2026-12-15 00:16,short hand hour; clock hands markable
+140,1.MD.B.3-2,1,Math,Measurement & Data,Tell time to the hour and half hour,Read half past the hour,done,1/1.MD.B.3-2.json,pass,pass,2026-12-15 00:16,half past: hour it passed; sweep
+141,1.MD.B.3-3,1,Math,Measurement & Data,Tell time to the hour and half hour,Match analog and digital times,done,1/1.MD.B.3-3.json,pass,pass,2026-12-15 00:17,6 means 30 minutes; digital match
 142,1.MD.C.4-1,1,Math,Measurement & Data,Organize and read data with 3 categories,Sort data into up to 3 categories,todo,1/1.MD.C.4-1.json,,,,
 143,1.MD.C.4-2,1,Math,Measurement & Data,Organize and read data with 3 categories,Answer how many in each and in all,todo,1/1.MD.C.4-2.json,,,,
 144,1.MD.C.4-3,1,Math,Measurement & Data,Organize and read data with 3 categories,Compare categories (how many more or less),todo,1/1.MD.C.4-3.json,,,,

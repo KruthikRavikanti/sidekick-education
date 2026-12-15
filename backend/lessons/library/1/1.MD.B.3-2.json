@@ -1,0 +1,81 @@
+{
+  "id": "1-md-b-3-2",
+  "tag": "MATH · HALF PAST",
+  "title": "Half past: the hour hand is between",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.MD.B.3-2", "name": "Read half past the hour", "slip": "Picks the number the short hand is heading toward"},
+  "source": {"label": "A problem like yours", "title": "Half past", "problem": "The long hand points to 6 and the short hand is halfway between 7 and 8. What time is it?", "kid_answer": "", "answer": "7:30", "open": true},
+  "facts": ["6 + 6 = 12"],
+  "trick": "Between two numbers? The hour is the one it just passed.",
+  "end": "7:30! Half past 7.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "The long hand points to 6. The short hand is halfway between 7 and 8.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "clock", "at": "full", "h": 7, "m": 30}]},
+        "What time is it? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What time do you think it is?"},
+      {"turn": {"type": "choose", "ask": "What time is it?",
+        "options": [{"id": "eight", "t": "8:30", "hear": "eight thirty"}, {"id": "seven", "t": "7:30", "hear": "seven thirty"}],
+        "right": "seven",
+        "hint": "Which number has the short hand already passed?",
+        "reply": {
+          "eight": ["The short hand is close to 8, so lots of kids say 8.", "But it hasn't reached 8 yet. Let's watch it move."],
+          "seven": "Yes! Let's see how to tell."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Start at 7 o'clock. Short hand on 7, long hand on 12.", "do": [{"op": "set", "id": "c", "h": 7, "m": 0, "when": 0.3}]},
+        {"t": "As the long hand goes around, the short hand slowly moves toward 8.", "do": [{"op": "set", "id": "c", "h": 7, "m": 30, "when": 0.4}, {"op": "sweep", "id": "c", "from": 0, "to": 30, "when": 0.5}]},
+        "The long hand went halfway around, to 6. That's 30 minutes.",
+        {"t": "The short hand passed 7, but hasn't reached 8. So it's still the 7 hour.", "do": [{"op": "mark", "id": "c", "part": "hour", "style": "glow", "when": 0.4}]},
+        {"t": "7:30. We also say half past 7.", "do": [{"op": "mark", "id": "c", "part": "hour", "style": "off", "when": 0.05}, {"op": "digital", "id": "c", "show": true, "when": 0.3}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "sweep", "id": "c", "show": false}, {"op": "digital", "id": "c", "show": false}, {"op": "set", "id": "c", "h": 2, "m": 30}]},
+      {"say": "Your turn! Long hand on 6, short hand halfway between 2 and 3. What time is it?"},
+      {"turn": {"type": "choose", "ask": "What time is it?", "must": true,
+        "options": [{"id": "two", "t": "2:30", "hear": "two thirty"}, {"id": "three", "t": "3:30", "hear": "three thirty"}],
+        "right": "two",
+        "hint": "Which number did the short hand just pass?",
+        "not_yet": "Not quite yet. The short hand hasn't reached 3 yet. Which number did it pass?",
+        "then": [{"op": "digital", "id": "c", "show": true}],
+        "after": "2:30! Half past 2."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Between two numbers? The hour is the one it just passed!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "put", "id": "c2", "piece": "clock", "at": "full", "h": 7, "m": 30}]},
+      {"say": ["Now back to the problem.", "Long hand on 6, short hand between 7 and 8. What time is it?"]},
+      {"turn": {"type": "choose", "ask": "What time is it?", "must": true,
+        "options": [{"id": "eight", "t": "8:30", "hear": "eight thirty"}, {"id": "seven", "t": "7:30", "hear": "seven thirty"}],
+        "right": "seven",
+        "hint": "The short hand has passed 7, but not 8.",
+        "not_yet": "Not quite yet. The short hand hasn't reached 8. Which number did it pass?",
+        "then": [{"op": "digital", "id": "c2", "show": true}],
+        "after": [{"t": "7:30! Half past 7.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "At half past, the short hand sits between two numbers. Pick the one it passed."}
+    ]}
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "1-md-b-3-1",
+  "tag": "MATH · TIME TO THE HOUR",
+  "title": "The short hand tells the hour",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.MD.B.3-1", "name": "Read the hour on an analog clock", "slip": "Reads the long hand as the hour"},
+  "source": {"label": "A problem like yours", "title": "What time is it?", "problem": "The short hand points to 4 and the long hand points to 12. What time is it?", "kid_answer": "", "answer": "4:00", "open": true},
+  "facts": [],
+  "trick": "Short hand, hour. Long hand on 12 means o'clock.",
+  "end": "4 o'clock! 4:00.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a clock. The short hand points to 4. The long hand points to 12.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "clock", "at": "full", "h": 4, "m": 0}]},
+        "What time is it? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What time do you think it is?"},
+      {"turn": {"type": "choose", "ask": "What time is it?",
+        "options": [{"id": "twelve", "t": "12:00", "hear": "twelve o'clock"}, {"id": "four", "t": "4:00", "hear": "four o'clock"}],
+        "right": "four",
+        "hint": "Which hand tells the hour?",
+        "reply": {
+          "twelve": ["The long hand points to 12, so lots of kids say 12.", "But the long hand counts minutes. The short hand tells the hour."],
+          "four": "Yes! Let's see how the hands work."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "The short hand is the hour hand. It points to 4.", "do": [{"op": "mark", "id": "c", "part": "hour", "style": "glow", "when": 0.3}]},
+        {"t": "The long hand is the minute hand. When it points straight up to 12, we say o'clock.", "do": [{"op": "mark", "id": "c", "part": "hour", "style": "off", "when": 0.05}, {"op": "mark", "id": "c", "part": "minute", "style": "glow", "when": 0.3}]},
+        {"t": "So it's 4 o'clock. We write 4:00.", "do": [{"op": "mark", "id": "c", "part": "minute", "style": "off", "when": 0.05}, {"op": "digital", "id": "c", "show": true, "when": 0.5}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "digital", "id": "c", "show": false}]},
+      {"say": "Your turn! Change the clock to 9 o'clock."},
+      {"turn": {"type": "adjust", "ask": "Make it 9:00", "on": "c", "right": "9:00",
+        "hint": "Move the short hand to 9. The long hand stays on 12.",
+        "not_yet": "Not quite yet. The short hand should point right at 9.",
+        "then": [{"op": "digital", "id": "c", "show": true}],
+        "after": "9 o'clock! Short hand on 9, long hand on 12."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Short hand, hour. Long hand on 12 means o'clock!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "put", "id": "c2", "piece": "clock", "at": "full", "h": 4, "m": 0}]},
+      {"say": ["Now back to the problem.", "Short hand on 4, long hand on 12. What time is it?"]},
+      {"turn": {"type": "choose", "ask": "What time is it?", "must": true,
+        "options": [{"id": "four", "t": "4:00", "hear": "four o'clock"}, {"id": "twelve", "t": "12:04", "hear": "twelve oh four"}],
+        "right": "four",
+        "hint": "Find the short hand first.",
+        "not_yet": "Not quite yet. The short hand tells the hour. Where does it point?",
+        "then": [{"op": "digital", "id": "c2", "show": true}],
+        "after": [{"t": "4 o'clock! 4:00.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Look for the short hand first. It tells you the hour."}
+    ]}
+  ]
+}
