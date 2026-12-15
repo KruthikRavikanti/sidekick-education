@@ -531,3 +531,9 @@ refuses('pythproof lopsided', () => run('pythproof', { a: 1, b: 12 }));
 r = run('boxdiagonal', { l: 4, w: 3, h: 12, unit: 'in' }, [{ op: 'floor' }, { op: 'work', what: 'space' }, { op: 'space' }]); ok('boxdiagonal 3 4 12', r.text.includes('4² + 3² = 25') && r.text.includes('floor diagonal = √25 = 5') && r.text.includes('5² + 12² = 169') && r.text.includes('long diagonal = √169 = 13 in'));
 r = run('boxdiagonal', { l: 2, w: 2, h: 1 }, [{ op: 'work', what: 'space' }]); ok('boxdiagonal not whole', r.text.includes('√8 ≈ 2.83') && r.text.includes('(√8)² + 1² = 9') && r.text.includes('√9 = 3'));
 refuses('boxdiagonal size', () => run('boxdiagonal', { l: 0, w: 3, h: 4 }));
+// repeatfrac: repeating decimal to fraction
+r = run('repeatfrac', { block: '27' }, [{ op: 'simplify' }]); ok('repeatfrac 27', r.text.includes('100x =') && r.text.includes('99x =') && r.text.includes('27/99') && r.text.includes('= 3/11') && r.text.includes('the tails cancel'));
+r = run('repeatfrac', { block: '3' }, [{ op: 'times' }]); ok('repeatfrac 3', r.text.includes('× 10') && r.text.includes('10x =') && !r.text.includes('9x'));
+r = run('repeatfrac', { block: '05' }, [{ op: 'solve' }, { op: 'simplify' }]); ok('repeatfrac 05', r.text.includes('5/99') && !r.text.includes('= 5/99 ='));
+refuses('repeatfrac all nines', () => run('repeatfrac', { block: '9' }));
+refuses('repeatfrac too long', () => run('repeatfrac', { block: '12345' }));

@@ -1,0 +1,374 @@
+{
+ "id": "g8-ns2-2",
+ "tag": "SQUARE ROOTS · NUMBER LINE",
+ "title": "Put roots in their place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.NS.A.2-2",
+  "name": "Place irrational numbers on a number line",
+  "slip": "Puts √5 at 5, or puts √10 first"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "On the line",
+  "problem": "Order from least to greatest: √10, 3, π. Place √5 on a number line.",
+  "kid_answer": "",
+  "answer": "3, π, √10; between 2 and 3, a little past 2.2",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "3.15 − 3.14 = 0.01",
+  "3.15 × 3.15 = 9.9225",
+  "2 × 2 = 4",
+  "2.2 × 2.2 = 4.84",
+  "2.3 × 2.3 = 5.29"
+ ],
+ "trick": "Square your guess and compare. If the square is too small, the root is bigger. A root of 10 is just past 3, because 3 × 3 = 9.",
+ "end": "Square and compare!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "numberline",
+         "at": "full",
+         "min": 3,
+         "max": 3.2,
+         "step": 0.05
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "k": "a",
+         "v": 3,
+         "label": "3"
+        }
+       ]
+      },
+      "A number line from 3 to 3.2."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the square root of 10 less than 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "√10 < 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What is 3 × 3?",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "3 times 3 is only 9. The root of 10 has to be a bit more than 3."
+       ],
+       "no": "Right! It's more than 3."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pi is about 3.14.",
+       "do": [
+        {
+         "op": "point",
+         "id": "t",
+         "k": "p",
+         "v": 3.14159,
+         "label": "π"
+        }
+       ]
+      },
+      "3 times 3 is 9, so the root of 10 is a bit more than 3.",
+      {
+       "t": "3.15 times 3.15 is just under 10, so the root of 10 is past 3.15.",
+       "do": [
+        {
+         "op": "point",
+         "id": "t",
+         "k": "r",
+         "v": 3.1623,
+         "label": "√10",
+         "when": 0.5
+        }
+       ]
+      },
+      "So the order is 3, then pi, then the root of 10."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 5,
+       "step": 0.5
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Where does the square root of 5 go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "√5 is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a bit past 2",
+        "hear": "a bit past 2"
+       },
+       {
+        "id": "no",
+        "t": "at 5",
+        "hear": "at 5"
+       },
+       {
+        "id": "no2",
+        "t": "at 2.5",
+        "hear": "at 2.5"
+       }
+      ],
+      "right": "ok",
+      "hint": "2 × 2 = 4 and 3 × 3 = 9.",
+      "not_yet": "Not quite yet. 2 × 2 = 4, so √5 is just past 2. In fact 2.2 × 2.2 = 4.84, a little under 5.",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "k": "r",
+        "v": 2.236,
+        "label": "√5"
+       }
+      ],
+      "after": "Just past 2! About 2.2."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Square your guess and compare. If the square is too small, the root is bigger. A root of 10 is just past 3, because 3 × 3 = 9!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "numberline",
+       "at": "full",
+       "min": 3,
+       "max": 3.2,
+       "step": 0.05
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "k": "a",
+       "v": 3,
+       "label": "3"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Put them in order, least to greatest."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Least to greatest",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3, π, √10",
+        "hear": "3, π, √10"
+       },
+       {
+        "id": "no",
+        "t": "√10, 3, π",
+        "hear": "√10, 3, π"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which is just past 3.15?",
+      "not_yet": "Not quite yet. 3 × 3 = 9, so √10 is more than 3. It's even past 3.15, so it comes after pi.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "k": "p",
+        "v": 3.14159,
+        "label": "π"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "k": "r",
+        "v": 3.1623,
+        "label": "√10"
+       }
+      ],
+      "after": [
+       {
+        "t": "Square and compare!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "3, then pi, then root 10."
+    }
+   ]
+  }
+ ]
+}

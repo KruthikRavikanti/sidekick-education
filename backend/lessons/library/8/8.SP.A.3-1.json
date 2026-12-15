@@ -1,0 +1,394 @@
+{
+ "id": "g8-sp3-1",
+ "tag": "LINEAR MODELS · PREDICT",
+ "title": "Put the x in",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.SP.A.3-1",
+  "name": "Predict with the equation of a linear model",
+  "slip": "Plugs the number in for the wrong letter"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Use the model",
+  "problem": "A model is score = 8(hours) + 55. Predict the score for 3 hours. Model: height = 2.5(weeks) + 4. Predict height at 6 weeks.",
+  "kid_answer": "",
+  "answer": "79; 19",
+  "open": true
+ },
+ "facts": [
+  "8 × 3 = 24",
+  "24 + 55 = 79",
+  "2.5 × 6 = 15",
+  "15 + 4 = 19",
+  "6 + 4 = 10"
+ ],
+ "trick": "Put the number you know in for its letter, then work it out. The model gives the other value.",
+ "end": "Put it in!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the model.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "formula",
+         "at": "full",
+         "formula": "s = 8 × h + 55",
+         "values": {
+          "h": 3
+         }
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 5,
+         "ymin": 50,
+         "ymax": 100,
+         "ystep": 10,
+         "xlabel": "hours studied",
+         "ylabel": "test score",
+         "big": true
+        },
+        {
+         "op": "line",
+         "id": "g",
+         "m": 8,
+         "b": 55,
+         "color": "sun"
+        }
+       ]
+      },
+      "The model: s is the score, and h is the hours."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To predict for 3 hours, does the 3 go in for h?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 in for h?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "h stands for hours.",
+      "reply": {
+       "no": [
+        "Not quite.",
+        "3 is the hours, so it goes in for h. Then the model gives s, the score."
+       ],
+       "yes": "Right! 3 hours goes in for h."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Put 3 in for h.",
+       "do": [
+        {
+         "op": "sub",
+         "id": "w"
+        }
+       ]
+      },
+      {
+       "t": "8 times 3 is 24.",
+       "do": [
+        {
+         "op": "work",
+         "id": "w",
+         "text": "s = 24 + 55",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "24 plus 55 is 79.",
+       "do": [
+        {
+         "op": "work",
+         "id": "w",
+         "text": "s = 79",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "On the line: over 3, up to 79. The model predicts 79.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "x": 3,
+         "y": 79,
+         "label": "79"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "formula",
+       "at": "full",
+       "formula": "H = 2.5 × w + 4",
+       "values": {
+        "w": 6
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Height is 2.5 times the weeks, plus 4. Predict the height at 6 weeks."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Height",
+      "right": 19,
+      "proof": "2.5 × 6 + 4 = 19",
+      "tiles": [
+       19,
+       15,
+       10
+      ],
+      "slip": 15,
+      "then": [
+       {
+        "op": "sub",
+        "id": "y"
+       },
+       {
+        "op": "work",
+        "id": "y",
+        "text": "H = 15 + 4"
+       },
+       {
+        "op": "work",
+        "id": "y",
+        "text": "H = 19"
+       }
+      ],
+      "hint": "2.5 × 6 first, then add 4.",
+      "not_yet": "Not quite yet. 2.5 × 6 = 15, then add the 4: 15 + 4 = 19.",
+      "after": "19!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Put the number you know in for its letter, then work it out. The model gives the other value!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "formula",
+       "at": "full",
+       "formula": "s = 8 × h + 55",
+       "values": {
+        "h": 3
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What score does the model predict for 3 hours?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Score at 3 hours",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "79",
+        "hear": "79"
+       },
+       {
+        "id": "no",
+        "t": "24",
+        "hear": "24"
+       }
+      ],
+      "right": "ok",
+      "hint": "Don't forget the 55.",
+      "not_yet": "Not quite yet. 24 is 8 × 3. Add the 55 too: 24 + 55 = 79.",
+      "then": [
+       {
+        "op": "sub",
+        "id": "f"
+       },
+       {
+        "op": "work",
+        "id": "f",
+        "text": "s = 79"
+       }
+      ],
+      "after": [
+       {
+        "t": "Put it in!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "79."
+    }
+   ]
+  }
+ ]
+}

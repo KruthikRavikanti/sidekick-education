@@ -1,0 +1,381 @@
+{
+ "id": "g8-ns1-2",
+ "tag": "NUMBERS · REPEATING DECIMALS",
+ "title": "Line up the tails",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.NS.A.1-2",
+  "name": "Convert repeating decimals to fractions",
+  "slip": "Says repeating decimals are irrational"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Repeating decimals",
+  "problem": "Write 0.333… as a fraction. Write 0.272727… as a fraction.",
+  "kid_answer": "",
+  "answer": "1/3; 27/99 = 3/11",
+  "open": true
+ },
+ "facts": [
+  "3 ÷ 10 = 0.3",
+  "10 − 1 = 9",
+  "100 − 1 = 99",
+  "27 ÷ 100 = 0.27",
+  "27 ÷ 9 = 3",
+  "99 ÷ 9 = 11"
+ ],
+ "trick": "Multiply to slide one block past the point, then subtract so the tails cancel. One repeating digit goes over 9. Two go over 99.",
+ "end": "Tails cancel!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a repeating decimal.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "repeatfrac",
+         "at": "full",
+         "block": "3"
+        }
+       ]
+      },
+      "Call this number x: 0.3 repeating."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "0.3 repeating never stops. Does that make it irrational?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Irrational?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Its digits repeat.",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "A decimal that repeats is always a fraction, so it's rational. Let's find the fraction."
+       ],
+       "no": "Right! Repeating decimals are fractions."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Times 10 slides the point over one place.",
+       "do": [
+        {
+         "op": "times",
+         "id": "t"
+        }
+       ]
+      },
+      {
+       "t": "Look: the tails match exactly.",
+       "do": [
+        {
+         "op": "tails",
+         "id": "t",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Subtract, and the tails cancel. 10x minus x is 9x, and that equals 3.",
+       "do": [
+        {
+         "op": "subtract",
+         "id": "t",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So x is 3 ninths, which is 1 third.",
+       "do": [
+        {
+         "op": "solve",
+         "id": "t",
+         "when": 0.2
+        },
+        {
+         "op": "simplify",
+         "id": "t",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "repeatfrac",
+       "at": "full",
+       "block": "27"
+      },
+      {
+       "op": "times",
+       "id": "y"
+      },
+      {
+       "op": "tails",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 0.27 repeating. Two digits repeat, so times 100 lines up the tails. Which fraction is it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.2727… =",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "27/99",
+        "hear": "27/99"
+       },
+       {
+        "id": "no",
+        "t": "27/100",
+        "hear": "27/100"
+       }
+      ],
+      "right": "ok",
+      "hint": "Subtract: 100x minus x.",
+      "not_yet": "Not quite yet. 27/100 is 0.27, which stops. Subtracting leaves 99x = 27, so x = 27/99.",
+      "then": [
+       {
+        "op": "subtract",
+        "id": "y"
+       },
+       {
+        "op": "solve",
+        "id": "y"
+       },
+       {
+        "op": "simplify",
+        "id": "y"
+       }
+      ],
+      "after": "27/99, which is 3/11!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Multiply to slide one block past the point, then subtract so the tails cancel. One repeating digit goes over 9. Two go over 99!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "repeatfrac",
+       "at": "full",
+       "block": "3"
+      },
+      {
+       "op": "times",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What fraction is 0.3 repeating?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.333… =",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1/3",
+        "hear": "1/3"
+       },
+       {
+        "id": "no",
+        "t": "3/10",
+        "hear": "3/10"
+       }
+      ],
+      "right": "ok",
+      "hint": "Times 10, then subtract.",
+      "not_yet": "Not quite yet. 3/10 is 0.3, which stops. 10x minus x is 9x = 3, so x = 3/9 = 1/3.",
+      "then": [
+       {
+        "op": "subtract",
+        "id": "f"
+       },
+       {
+        "op": "solve",
+        "id": "f"
+       },
+       {
+        "op": "simplify",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Tails cancel!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "1 third. The tails cancel."
+    }
+   ]
+  }
+ ]
+}

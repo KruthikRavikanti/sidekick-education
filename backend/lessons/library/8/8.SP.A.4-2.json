@@ -1,0 +1,410 @@
+{
+ "id": "g8-sp4-2",
+ "tag": "TWO-WAY TABLES · PERCENTS",
+ "title": "Compare percents, not counts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.SP.A.4-2",
+  "name": "Use relative frequencies to find associations",
+  "slip": "Compares the counts 12 and 4"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Is it linked?",
+  "problem": "Of 20 students in sports, 12 have a job (60%). Of 10 not in sports, 4 have a job (40%). Is having a job associated with sports? Should you compare 12 with 4, or 60% with 40%?",
+  "kid_answer": "",
+  "answer": "Yes, 60% vs 40%; compare 60% with 40%",
+  "open": true
+ },
+ "facts": [
+  "12 ÷ 20 = 0.6",
+  "4 ÷ 10 = 0.4",
+  "0.6 × 100 = 60",
+  "0.4 × 100 = 40",
+  "15 ÷ 20 = 0.75",
+  "30 ÷ 40 = 0.75",
+  "0.75 × 100 = 75",
+  "15 + 5 = 20",
+  "30 + 10 = 40"
+ ],
+ "trick": "When the groups are different sizes, turn each count into a percent of its own row. Different percents mean the two things are linked.",
+ "end": "Use percents!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the table.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twoway",
+         "at": "full",
+         "rows": [
+          "Sports",
+          "No sports"
+         ],
+         "cols": [
+          "Job",
+          "No job"
+         ],
+         "counts": [
+          [
+           12,
+           8
+          ],
+          [
+           4,
+           6
+          ]
+         ]
+        },
+        {
+         "op": "totals",
+         "id": "t"
+        }
+       ]
+      },
+      "20 students play sports, and 10 don't."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "There are 20 in sports but only 10 not. Is it fair to compare 12 with 4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fair?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Are the groups the same size?",
+      "reply": {
+       "yes": [
+        "Lots of kids compare the counts.",
+        "The groups are different sizes. Compare percents instead."
+       ],
+       "no": "Right! Use percents."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Turn each row into percents of its own total.",
+       "do": [
+        {
+         "op": "share",
+         "id": "t",
+         "of": "row"
+        }
+       ]
+      },
+      {
+       "t": "In sports, 12 out of 20 have a job. That's 60 percent.",
+       "do": [
+        {
+         "op": "color",
+         "id": "t",
+         "r": 0,
+         "c": 0
+        }
+       ]
+      },
+      {
+       "t": "Not in sports, 4 out of 10. That's 40 percent.",
+       "do": [
+        {
+         "op": "color",
+         "id": "t",
+         "r": 1,
+         "c": 0
+        }
+       ]
+      },
+      "60 percent is more than 40 percent, so jobs and sports are linked."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "Pet",
+        "No pet"
+       ],
+       "cols": [
+        "Chores",
+        "No chores"
+       ],
+       "counts": [
+        [
+         15,
+         5
+        ],
+        [
+         30,
+         10
+        ]
+       ]
+      },
+      {
+       "op": "totals",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 15 of 20 pet owners do chores. 30 of 40 others do. Are pets and chores linked?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Linked?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, both 75%",
+        "hear": "no, both 75%"
+       },
+       {
+        "id": "no",
+        "t": "yes, 30 is more",
+        "hear": "yes, 30 is more"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find each percent.",
+      "not_yet": "Not quite yet. 30 is more, but that group is bigger. 15 ÷ 20 and 30 ÷ 40 are both 75 percent, so they're not linked.",
+      "then": [
+       {
+        "op": "share",
+        "id": "y",
+        "of": "row"
+       }
+      ],
+      "after": "Not linked! Both are 75 percent."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When the groups are different sizes, turn each count into a percent of its own row. Different percents mean the two things are linked!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "Sports",
+        "No sports"
+       ],
+       "cols": [
+        "Job",
+        "No job"
+       ],
+       "counts": [
+        [
+         12,
+         8
+        ],
+        [
+         4,
+         6
+        ]
+       ]
+      },
+      {
+       "op": "totals",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which should you compare?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Compare",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "60% with 40%",
+        "hear": "60% with 40%"
+       },
+       {
+        "id": "no",
+        "t": "12 with 4",
+        "hear": "12 with 4"
+       }
+      ],
+      "right": "ok",
+      "hint": "Are the groups the same size?",
+      "not_yet": "Not quite yet. The groups are different sizes, 20 and 10. Compare the percents: 60% with 40%.",
+      "then": [
+       {
+        "op": "share",
+        "id": "f",
+        "of": "row"
+       }
+      ],
+      "after": [
+       {
+        "t": "Use percents!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The percents: 60 with 40."
+    }
+   ]
+  }
+ ]
+}

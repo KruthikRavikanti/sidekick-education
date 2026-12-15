@@ -1,0 +1,403 @@
+{
+ "id": "g8-sp4-1",
+ "tag": "TWO-WAY TABLES · TOTALS",
+ "title": "Add across, add down",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.SP.A.4-1",
+  "name": "Make two-way frequency tables",
+  "slip": "Adds the wrong row, or puts totals inside"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sports and jobs",
+  "problem": "30 students: 12 play sports and have a job, 8 play sports with no job, 4 have a job with no sports, 6 neither. How many play sports in all? How many have a job in all?",
+  "kid_answer": "",
+  "answer": "20; 16",
+  "open": true
+ },
+ "facts": [
+  "12 + 8 = 20",
+  "12 + 4 = 16",
+  "4 + 6 = 10",
+  "8 + 6 = 14",
+  "20 + 10 = 30"
+ ],
+ "trick": "Each inside box counts one kind of person. Add across a row or down a column for its total, and write totals on the edges.",
+ "end": "Add across, add down!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the table.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twoway",
+         "at": "full",
+         "rows": [
+          "Sports",
+          "No sports"
+         ],
+         "cols": [
+          "Job",
+          "No job"
+         ],
+         "counts": [
+          [
+           12,
+           8
+          ],
+          [
+           4,
+           6
+          ]
+         ]
+        }
+       ]
+      },
+      "30 students, sorted two ways: sports, and a job."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the number who play sports just 12?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just 12?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at the whole Sports row.",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at 12.",
+        "12 play sports and have a job. 8 more play sports with no job."
+       ],
+       "no": "Right! There are more."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each inside box counts one kind of student. 12 play sports and have a job.",
+       "do": [
+        {
+         "op": "color",
+         "id": "t",
+         "r": 0,
+         "c": 0
+        }
+       ]
+      },
+      {
+       "t": "Add across the Sports row: 12 plus 8 is 20.",
+       "do": [
+        {
+         "op": "color",
+         "id": "t",
+         "r": 0,
+         "c": 0,
+         "style": "none"
+        },
+        {
+         "op": "color",
+         "id": "t",
+         "r": 0,
+         "when": 0.2
+        },
+        {
+         "op": "totals",
+         "id": "t",
+         "when": 0.6
+        }
+       ]
+      },
+      "So 20 play sports in all. Totals go on the edges, not inside."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "Sports",
+        "No sports"
+       ],
+       "cols": [
+        "Job",
+        "No job"
+       ],
+       "counts": [
+        [
+         12,
+         8
+        ],
+        [
+         4,
+         6
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many have a job in all?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Job total",
+      "right": 16,
+      "proof": "12 + 4 = 16",
+      "tiles": [
+       16,
+       20,
+       12
+      ],
+      "slip": 20,
+      "then": [
+       {
+        "op": "color",
+        "id": "y",
+        "c": 0
+       },
+       {
+        "op": "totals",
+        "id": "y"
+       }
+      ],
+      "hint": "Add down the Job column.",
+      "not_yet": "Not quite yet. 20 is the Sports row. For a job, add down the Job column: 12 + 4 = 16.",
+      "after": "16!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each inside box counts one kind of person. Add across a row or down a column for its total, and write totals on the edges!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "Sports",
+        "No sports"
+       ],
+       "cols": [
+        "Job",
+        "No job"
+       ],
+       "counts": [
+        [
+         12,
+         8
+        ],
+        [
+         4,
+         6
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many play sports in all?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Play sports",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "20",
+        "hear": "20"
+       },
+       {
+        "id": "no",
+        "t": "12",
+        "hear": "12"
+       },
+       {
+        "id": "no2",
+        "t": "16",
+        "hear": "16"
+       }
+      ],
+      "right": "ok",
+      "hint": "Add across the Sports row.",
+      "not_yet": "Not quite yet. Add across the Sports row: 12 with a job and 8 without. 12 + 8 = 20.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "r": 0
+       },
+       {
+        "op": "totals",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Add across, add down!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "20. Add across the row."
+    }
+   ]
+  }
+ ]
+}

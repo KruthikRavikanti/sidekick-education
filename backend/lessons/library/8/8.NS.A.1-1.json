@@ -1,0 +1,421 @@
+{
+ "id": "g8-ns1-1",
+ "tag": "NUMBERS · RATIONAL OR IRRATIONAL",
+ "title": "Close is not equal",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.NS.A.1-1",
+  "name": "Know irrational numbers have non-repeating decimals",
+  "slip": "Says π is rational because it equals 3.14"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Rational or not",
+  "problem": "Rational or irrational: √2? 0.75? π? Is 3.14 equal to π?",
+  "kid_answer": "",
+  "answer": "Irrational, rational, irrational; no, 3.14 is only close to π",
+  "open": true
+ },
+ "facts": [
+  "3 ÷ 4 = 0.75",
+  "3 × 3 = 9"
+ ],
+ "trick": "A decimal that stops or repeats is a fraction, so it's rational. One that never stops and never repeats, like π, is irrational.",
+ "end": "Close is not equal!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the number families.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "numbersets",
+         "at": "full",
+         "numbers": []
+        }
+       ]
+      },
+      "The number families, from counting numbers out to the real numbers."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is pi equal to 3.14?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "π = 3.14?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Do pi's digits stop?",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "3.14 is only close. Pi's digits go on forever and never repeat."
+       ],
+       "no": "Right! 3.14 is only close."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "0.75 stops. It's 3 divided by 4, a fraction, so it's rational.",
+       "do": [
+        {
+         "op": "place",
+         "id": "t",
+         "n": "0.75",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Pi never stops and never repeats. Zoom in near 3.14.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "z",
+         "piece": "zoomline",
+         "at": "full",
+         "from": 3,
+         "step": 0.1
+        },
+        {
+         "op": "zoom",
+         "id": "z",
+         "at": 3.1
+        },
+        {
+         "op": "zoom",
+         "id": "z",
+         "at": 3.14
+        }
+       ]
+      },
+      {
+       "t": "3.14 sits here. Pi is a little past it, so they're not equal.",
+       "do": [
+        {
+         "op": "point",
+         "id": "z",
+         "v": 3.14,
+         "label": "3.14",
+         "when": 0.2
+        },
+        {
+         "op": "point",
+         "id": "z",
+         "v": 3.14159,
+         "label": "π",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Pi and the square root of 2 never stop or repeat. They're irrational.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "z"
+        },
+        {
+         "op": "put",
+         "id": "t2",
+         "piece": "numbersets",
+         "at": "full",
+         "numbers": [
+          "0.75"
+         ]
+        },
+        {
+         "op": "place",
+         "id": "t2",
+         "n": "π",
+         "when": 0.3
+        },
+        {
+         "op": "place",
+         "id": "t2",
+         "n": "√2",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "numbersets",
+       "at": "full",
+       "numbers": [
+        "0.75",
+        "π",
+        "√2"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is the square root of 9 rational or irrational?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "√9 is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "rational",
+        "hear": "rational"
+       },
+       {
+        "id": "no",
+        "t": "irrational",
+        "hear": "irrational"
+       }
+      ],
+      "right": "ok",
+      "hint": "What times itself is 9?",
+      "not_yet": "Not quite yet. 3 × 3 = 9, so √9 is just 3. That's a whole number, so it's rational.",
+      "then": [
+       {
+        "op": "place",
+        "id": "y",
+        "n": "√9"
+       },
+       {
+        "op": "say",
+        "id": "y",
+        "n": "√9"
+       }
+      ],
+      "after": "Rational! √9 is 3."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A decimal that stops or repeats is a fraction, so it's rational. One that never stops and never repeats, like π, is irrational!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "zoomline",
+       "at": "full",
+       "from": 3,
+       "step": 0.1
+      },
+      {
+       "op": "zoom",
+       "id": "f",
+       "at": 3.1
+      },
+      {
+       "op": "zoom",
+       "id": "f",
+       "at": 3.14
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "v": 3.14,
+       "label": "3.14"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 3.14 equal to pi?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3.14 and π",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "close, not equal",
+        "hear": "close, not equal"
+       },
+       {
+        "id": "no",
+        "t": "equal",
+        "hear": "equal"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do pi's digits stop at 3.14?",
+      "not_yet": "Not quite yet. 3.14 is a rounded value. Pi's digits keep going, so pi is a little more.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "v": 3.14159,
+        "label": "π"
+       }
+      ],
+      "after": [
+       {
+        "t": "Close is not equal!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Close, not equal."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,538 @@
+{
+ "id": "g8-sp2-2",
+ "tag": "LINES OF FIT · JUDGE IT",
+ "title": "Is it a good fit?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.SP.A.2-2",
+  "name": "Judge how well the line fits",
+  "slip": "Forces the line through the origin"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Judge the fit",
+  "problem": "A line of fit has most points far above it. Is it a good fit? Should a line of fit always go through (0, 0)?",
+  "kid_answer": "",
+  "answer": "No; no",
+  "open": true
+ },
+ "facts": [
+  "5 + 5 = 10"
+ ],
+ "trick": "A good line of fit runs through the middle of the dots. It starts wherever the data starts, not always at (0, 0).",
+ "end": "Through the middle!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line on the dots.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 11,
+         "ymin": 0,
+         "ymax": 11,
+         "big": true
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 1,
+         "y": 5
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 2,
+         "y": 6
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 3,
+         "y": 5.5
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 4,
+         "y": 7
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 5,
+         "y": 7
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 6,
+         "y": 8
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 7,
+         "y": 7.5
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 8,
+         "y": 9
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 9,
+         "y": 9
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 10,
+         "y": 10
+        },
+        {
+         "op": "line",
+         "id": "t",
+         "m": 0.8,
+         "b": 0,
+         "name": "bad",
+         "color": "orange"
+        }
+       ]
+      },
+      "Dots, and a line forced through (0, 0)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Most of the dots sit above this line. Is it a good fit?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Good fit?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it run through the middle?",
+      "reply": {
+       "yes": [
+        "Lots of kids think any line on the dots will do.",
+        "A good line runs through the middle, with dots on both sides."
+       ],
+       "no": "Right! It's too low."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Every dot sits above this line. That's a poor fit.",
+      "It was forced through (0, 0). But these dots don't start near 0.",
+      {
+       "t": "Let the line start where the data starts. Now 5 dots are above and 5 below.",
+       "do": [
+        {
+         "op": "remove",
+         "id": "t",
+         "name": "bad",
+         "when": 0.2
+        },
+        {
+         "op": "line",
+         "id": "t",
+         "m": 0.5,
+         "b": 4.6,
+         "name": "good",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 11,
+       "ymin": 0,
+       "ymax": 11,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 1,
+       "y": 5
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 2,
+       "y": 6
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 3,
+       "y": 5.5
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 4,
+       "y": 7
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 5,
+       "y": 7
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 6,
+       "y": 8
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 7,
+       "y": 7.5
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 8,
+       "y": 9
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 9,
+       "y": 9
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 10,
+       "y": 10
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "m": 0.5,
+       "b": 4.6,
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This good line crosses the y-axis near 4.6. Should every line of fit go through (0, 0)?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Through (0, 0)?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes, always",
+        "hear": "yes, always"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where do these dots start?",
+      "not_yet": "Not quite yet. A line of fit goes through the middle of the dots. It only passes (0, 0) if the data starts there.",
+      "then": [],
+      "after": "No! It goes where the dots are."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A good line of fit runs through the middle of the dots. It starts wherever the data starts, not always at (0, 0)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 11,
+       "ymin": 0,
+       "ymax": 11,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 1,
+       "y": 5
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 2,
+       "y": 6
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 3,
+       "y": 5.5
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 4,
+       "y": 7
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 5,
+       "y": 7
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 6,
+       "y": 8
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 7,
+       "y": 7.5
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 8,
+       "y": 9
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 9,
+       "y": 9
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 10,
+       "y": 10
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 0.8,
+       "b": 0,
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the line through (0, 0) a good fit?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Good fit?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Are there dots on both sides?",
+      "not_yet": "Not quite yet. Every dot is above the line. A good fit runs through the middle of the dots.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "m": 0.5,
+        "b": 4.6,
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Through the middle!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Most dots sit above it."
+    }
+   ]
+  }
+ ]
+}

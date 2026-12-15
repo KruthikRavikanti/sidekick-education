@@ -1,0 +1,374 @@
+{
+ "id": "g8-sp3-2",
+ "tag": "LINEAR MODELS · MEANING",
+ "title": "Per hour, and at the start",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.SP.A.3-2",
+  "name": "Interpret slope and intercept in context",
+  "slip": "Gives the slope the wrong units"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What the numbers mean",
+  "problem": "In score = 8(hours) + 55, what do 8 and 55 mean? In height = 2.5(weeks) + 4, what does 2.5 mean?",
+  "kid_answer": "",
+  "answer": "Each extra hour adds about 8 points, and 55 is the predicted score with no studying; about 2.5 cm of growth per week",
+  "open": true
+ },
+ "facts": [
+  "63 − 55 = 8",
+  "71 − 63 = 8",
+  "8 × 0 = 0",
+  "0 + 55 = 55"
+ ],
+ "trick": "The slope is the change for each 1 step across: points per hour. The starting number is the value at 0.",
+ "end": "Per step, and at the start!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 5,
+         "ymin": 50,
+         "ymax": 100,
+         "ystep": 10,
+         "xlabel": "hours studied",
+         "ylabel": "test score",
+         "big": true
+        },
+        {
+         "op": "line",
+         "id": "t",
+         "m": 8,
+         "b": 55,
+         "color": "sun"
+        }
+       ]
+      },
+      "The model's line: score against hours."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In score = 8 times hours plus 55, does the 8 mean 8 hours?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "8 hours?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The 8 is multiplied by the hours.",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "The 8 gets multiplied by the hours. It's 8 points for each hour."
+       ],
+       "no": "Right! It's points per hour."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Go 1 hour to the right, and the line climbs 8 points.",
+       "do": [
+        {
+         "op": "rise",
+         "id": "t",
+         "from": [
+          1,
+          63
+         ],
+         "to": [
+          2,
+          71
+         ]
+        }
+       ]
+      },
+      "So 8 means about 8 more points for each extra hour.",
+      {
+       "t": "At 0 hours, the line starts at 55.",
+       "do": [
+        {
+         "op": "point",
+         "id": "t",
+         "x": 0,
+         "y": 55,
+         "label": "55"
+        }
+       ]
+      },
+      "So 55 is the predicted score with no studying."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "H = 2.5 × w + 4",
+        "H in cm, w in weeks"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Height is 2.5 times the weeks, plus 4, in centimeters. What does 2.5 mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2.5 means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2.5 cm per week",
+        "hear": "2.5 cm per week"
+       },
+       {
+        "id": "no",
+        "t": "2.5 weeks",
+        "hear": "2.5 weeks"
+       }
+      ],
+      "right": "ok",
+      "hint": "What is the 2.5 multiplied by?",
+      "not_yet": "Not quite yet. The 2.5 gets multiplied by the weeks. It means about 2.5 cm of growth each week.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "+2.5 cm each week"
+       }
+      ],
+      "after": "2.5 cm per week!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The slope is the change for each 1 step across: points per hour. The starting number is the value at 0!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 5,
+       "ymin": 50,
+       "ymax": 100,
+       "ystep": 10,
+       "xlabel": "hours studied",
+       "ylabel": "test score",
+       "big": true
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 8,
+       "b": 55,
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the 55 mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "55 means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "score at 0 hours",
+        "hear": "score at 0 hours"
+       },
+       {
+        "id": "no",
+        "t": "points per hour",
+        "hear": "points per hour"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where does the line start?",
+      "not_yet": "Not quite yet. The 8 is points per hour. The 55 is where the line starts: the score at 0 hours.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 0,
+        "y": 55,
+        "label": "55"
+       }
+      ],
+      "after": [
+       {
+        "t": "Per step, and at the start!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The predicted score with no studying."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "id": "g8-ns2-1",
+ "tag": "SQUARE ROOTS · ESTIMATE",
+ "title": "Between two squares",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.NS.A.2-1",
+  "name": "Estimate square roots between whole numbers",
+  "slip": "Halves the number instead of taking the root"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Square roots",
+  "problem": "√50 is between which two whole numbers? √20 is between which two whole numbers?",
+  "kid_answer": "",
+  "answer": "7 and 8; 4 and 5",
+  "open": true
+ },
+ "facts": [
+  "7 × 7 = 49",
+  "8 × 8 = 64",
+  "4 × 4 = 16",
+  "5 × 5 = 25",
+  "50 ÷ 2 = 25",
+  "25 × 25 = 625",
+  "20 ÷ 2 = 10",
+  "10 + 1 = 11",
+  "25 + 1 = 26"
+ ],
+ "trick": "Find the perfect squares on each side. √50 sits between √49 and √64, so it's between 7 and 8.",
+ "end": "Find the squares!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the square.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "radical",
+         "at": "full",
+         "n": 50
+        }
+       ]
+      },
+      "A square with area 50. Its side is the square root of 50."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the square root of 50 equal to 25?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "√50 = 25?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What is 25 × 25?",
+      "reply": {
+       "yes": [
+        "Lots of kids halve it.",
+        "25 times 25 is 625, way more than 50. The root is much smaller."
+       ],
+       "no": "Right! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Find the perfect square just below 50: 7 times 7 is 49.",
+       "do": [
+        {
+         "op": "lower",
+         "id": "t"
+        }
+       ]
+      },
+      {
+       "t": "Just above: 8 times 8 is 64.",
+       "do": [
+        {
+         "op": "upper",
+         "id": "t"
+        }
+       ]
+      },
+      "50 is between 49 and 64, so its root is between 7 and 8.",
+      {
+       "t": "It's just past 7, because 50 is so close to 49.",
+       "do": [
+        {
+         "op": "estimate",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "radical",
+       "at": "full",
+       "n": 20
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The square root of 20 is between which two whole numbers?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "√20 is between",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4 and 5",
+        "hear": "4 and 5"
+       },
+       {
+        "id": "no",
+        "t": "10 and 11",
+        "hear": "10 and 11"
+       },
+       {
+        "id": "no2",
+        "t": "2 and 3",
+        "hear": "2 and 3"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which perfect squares are near 20?",
+      "not_yet": "Not quite yet. 4 × 4 = 16 and 5 × 5 = 25. 20 is between them, so its root is between 4 and 5.",
+      "then": [
+       {
+        "op": "lower",
+        "id": "y"
+       },
+       {
+        "op": "upper",
+        "id": "y"
+       }
+      ],
+      "after": "4 and 5!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the perfect squares on each side. √50 sits between √49 and √64, so it's between 7 and 8!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "radical",
+       "at": "full",
+       "n": 50
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The square root of 50 is between which two whole numbers?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "√50 is between",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "7 and 8",
+        "hear": "7 and 8"
+       },
+       {
+        "id": "no",
+        "t": "25 and 26",
+        "hear": "25 and 26"
+       }
+      ],
+      "right": "ok",
+      "hint": "7 × 7 = 49 and 8 × 8 = 64.",
+      "not_yet": "Not quite yet. 25 is half of 50, not the root. 7 × 7 = 49 and 8 × 8 = 64, so √50 is between 7 and 8.",
+      "then": [
+       {
+        "op": "lower",
+        "id": "f"
+       },
+       {
+        "op": "upper",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Find the squares!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "7 and 8."
+    }
+   ]
+  }
+ ]
+}

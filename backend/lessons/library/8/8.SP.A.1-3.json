@@ -1,0 +1,397 @@
+{
+ "id": "g8-sp1-3",
+ "tag": "SCATTER PLOTS · OUTLIERS",
+ "title": "The dot that doesn't fit",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.SP.A.1-3",
+  "name": "Identify clusters and outliers",
+  "slip": "Doesn't notice the outlier"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Odd one out",
+  "problem": "Data: (1, 60), (2, 70), (3, 75), (4, 85), (5, 20). Which point is an outlier? Points bunch in two separate groups. What is that called?",
+  "kid_answer": "",
+  "answer": "(5, 20); clusters",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An outlier is one dot far from the pattern. Clusters are groups of dots bunched together.",
+ "end": "Spot the odd dot!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the dots.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "scatter",
+         "at": "full",
+         "points": [
+          [
+           1,
+           60
+          ],
+          [
+           2,
+           70
+          ],
+          [
+           3,
+           75
+          ],
+          [
+           4,
+           85
+          ],
+          [
+           5,
+           20
+          ]
+         ],
+         "xlabel": "hours",
+         "ylabel": "score"
+        }
+       ]
+      },
+      "Five dots: hours studied and test scores."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do all five dots follow the same pattern?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same pattern?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look for a dot far from the others.",
+      "reply": {
+       "yes": [
+        "Look again.",
+        "Four dots climb together. One dot sits far below them."
+       ],
+       "no": "Right! One doesn't fit."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Four dots climb together: more hours, higher scores.",
+      {
+       "t": "But 5 hours and a score of 20 sits far below the rest.",
+       "do": [
+        {
+         "op": "ring",
+         "id": "t",
+         "i": 4
+        }
+       ]
+      },
+      "A dot far from the pattern is called an outlier."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "scatter",
+       "at": "full",
+       "points": [
+        [
+         1,
+         2
+        ],
+        [
+         1.5,
+         3
+        ],
+        [
+         2,
+         2.5
+        ],
+        [
+         2.5,
+         1.5
+        ],
+        [
+         1.5,
+         1.5
+        ],
+        [
+         6,
+         7
+        ],
+        [
+         6.5,
+         8
+        ],
+        [
+         7,
+         7.5
+        ],
+        [
+         7.5,
+         6.5
+        ],
+        [
+         6.5,
+         6.5
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! These dots bunch into two groups. What are the groups called?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Two groups",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "clusters",
+        "hear": "clusters"
+       },
+       {
+        "id": "no",
+        "t": "outliers",
+        "hear": "outliers"
+       }
+      ],
+      "right": "ok",
+      "hint": "An outlier is one dot alone.",
+      "not_yet": "Not quite yet. An outlier is one dot far from the rest. Groups of dots bunched together are clusters.",
+      "then": [],
+      "after": "Clusters!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An outlier is one dot far from the pattern. Clusters are groups of dots bunched together!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "scatter",
+       "at": "full",
+       "points": [
+        [
+         1,
+         60
+        ],
+        [
+         2,
+         70
+        ],
+        [
+         3,
+         75
+        ],
+        [
+         4,
+         85
+        ],
+        [
+         5,
+         20
+        ]
+       ],
+       "xlabel": "hours",
+       "ylabel": "score"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which point is the outlier?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The outlier",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(5, 20)",
+        "hear": "(5, 20)"
+       },
+       {
+        "id": "no",
+        "t": "(4, 85)",
+        "hear": "(4, 85)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which dot is far from the others?",
+      "not_yet": "Not quite yet. (4, 85) follows the climb. (5, 20) sits far below the pattern.",
+      "then": [
+       {
+        "op": "ring",
+        "id": "f",
+        "i": 4
+       }
+      ],
+      "after": [
+       {
+        "t": "Spot the odd dot!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "(5, 20). It sits far from the rest."
+    }
+   ]
+  }
+ ]
+}

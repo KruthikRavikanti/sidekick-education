@@ -656,3 +656,13 @@
 - `righttriangle` with `squares` writes the area on the hypotenuse square too, so don't turn squares on before a question about that area.
 - For a missing leg, say "subtract" plainly, and keep the not_yet under 19 words by splitting "so subtract." from the working.
 - roundsolid with no unit writes "units³"; that's fine for "in terms of π" problems.
+
+## Grade 8 math 7: number system and statistics (8.NS.A.1-1 to 8.SP.A.4-2)
+
+- New piece `repeatfrac`: a repeating decimal as x, then x times 10, 100 or 1000 lined up under it so the tails match, then the subtraction where the tails cancel, then the fraction (and lowest terms). The block is 1 to 4 digits after the point (pure repeating decimals only).
+- numberline points need their own `k` names, or each new point replaces the last one.
+- The zoomline from 3 with step 0.1, zoomed at 3.1 and then 3.14, shows π a little past 3.14: a clear picture for "close is not equal".
+- The checker reads "3.14." at the end of a sentence as 3 and 14; give it a fact with 3.14 in it (like 3.15 − 3.14 = 0.01).
+- A dot exactly on the top or right edge of a coordgrid is clipped. Give the grid one more unit (with `big`, a grid over 10 across labels every other line).
+- For lines of fit, count the dots above and below in a script before writing the numbers into speech.
+- A two-way table "your turn" with equal percents but different counts (15 of 20 and 30 of 40) shows why counts mislead.

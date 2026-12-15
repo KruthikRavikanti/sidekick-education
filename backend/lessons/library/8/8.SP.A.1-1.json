@@ -1,0 +1,408 @@
+{
+ "id": "g8-sp1-1",
+ "tag": "SCATTER PLOTS · MAKE ONE",
+ "title": "Dots, not a line",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.SP.A.1-1",
+  "name": "Make scatter plots for two variables",
+  "slip": "Connects the dots like a line graph"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Hours and scores",
+  "problem": "Plot hours studied vs test score: (1, 60), (2, 70), (3, 75), (4, 85). Should the points be connected with lines?",
+  "kid_answer": "",
+  "answer": "Four separate points rising to the right; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A scatter plot is one dot for each pair. Don't join the dots: each dot stands on its own.",
+ "end": "Just dots!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an empty grid.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 5,
+         "ymin": 50,
+         "ymax": 100,
+         "ystep": 10,
+         "xlabel": "hours studied",
+         "ylabel": "test score",
+         "big": true
+        }
+       ]
+      },
+      "Hours studied go across. Test scores go up."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "After you plot the dots, should you join them with lines?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Join them?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Each dot is one student.",
+      "reply": {
+       "yes": [
+        "Lots of kids join them, like a line graph.",
+        "Each dot is one student. A line between two students doesn't mean anything."
+       ],
+       "no": "Right! Just dots."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each pair is one dot. 1 hour and a score of 60: over 1, up to 60.",
+       "do": [
+        {
+         "op": "point",
+         "id": "t",
+         "x": 1,
+         "y": 60
+        }
+       ]
+      },
+      {
+       "t": "Then 2 and 70, 3 and 75, and 4 and 85.",
+       "do": [
+        {
+         "op": "point",
+         "id": "t",
+         "x": 2,
+         "y": 70,
+         "when": 0.2
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 3,
+         "y": 75,
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 4,
+         "y": 85,
+         "when": 0.8
+        }
+       ]
+      },
+      "The dots rise to the right: more hours, higher scores.",
+      "Leave them as dots. That's a scatter plot."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 50,
+       "ymax": 100,
+       "ystep": 10,
+       "xlabel": "hours studied",
+       "ylabel": "test score",
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 1,
+       "y": 60
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 2,
+       "y": 70
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 3,
+       "y": 75
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 4,
+       "y": 85
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A new student studied 5 hours and scored 90. Where does the dot go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New dot",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(5, 90)",
+        "hear": "(5, 90)"
+       },
+       {
+        "id": "no",
+        "t": "(90, 5)",
+        "hear": "(90, 5)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Hours go across, and the score goes up.",
+      "not_yet": "Not quite yet. Hours go across and the score goes up, so it's over 5 and up to 90.",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "x": 5,
+        "y": 90,
+        "color": "sun"
+       }
+      ],
+      "after": "Over 5, up to 90!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A scatter plot is one dot for each pair. Don't join the dots: each dot stands on its own!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 5,
+       "ymin": 50,
+       "ymax": 100,
+       "ystep": 10,
+       "xlabel": "hours studied",
+       "ylabel": "test score",
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 1,
+       "y": 60
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 2,
+       "y": 70
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 3,
+       "y": 75
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 4,
+       "y": 85
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Should the points be joined with lines?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Join the dots?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, just dots",
+        "hear": "no, just dots"
+       },
+       {
+        "id": "no",
+        "t": "yes, with lines",
+        "hear": "yes, with lines"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is each dot its own student?",
+      "not_yet": "Not quite yet. Each dot is one student. A scatter plot leaves them as separate dots.",
+      "then": [],
+      "after": [
+       {
+        "t": "Just dots!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Just dots."
+    }
+   ]
+  }
+ ]
+}

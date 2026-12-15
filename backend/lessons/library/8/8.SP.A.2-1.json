@@ -1,0 +1,570 @@
+{
+ "id": "g8-sp2-1",
+ "tag": "LINES OF FIT · DRAW ONE",
+ "title": "Split the dots",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.SP.A.2-1",
+  "name": "Draw a line that fits the data informally",
+  "slip": "Picks the first and last points"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Line of fit",
+  "problem": "A good line of fit should: pass through the first and last points, or have about as many points above as below? Must a line of fit touch every point?",
+  "kid_answer": "",
+  "answer": "About as many above as below; no",
+  "open": true
+ },
+ "facts": [
+  "6 + 1 + 3 = 10",
+  "5 + 4 + 1 = 10",
+  "8 + 2 = 10",
+  "4 + 5 + 1 = 10"
+ ],
+ "trick": "A line of fit follows the trend of all the dots. Aim for about as many dots above it as below it.",
+ "end": "Split the dots!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the dots.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 10,
+         "ymin": 0,
+         "ymax": 10,
+         "big": true
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 1,
+         "y": 3
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 2,
+         "y": 2
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 3,
+         "y": 5
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 4,
+         "y": 4
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 5,
+         "y": 7
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 6,
+         "y": 5
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 7,
+         "y": 8
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 8,
+         "y": 7
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 9,
+         "y": 9
+        },
+        {
+         "op": "point",
+         "id": "t",
+         "x": 10,
+         "y": 6
+        }
+       ]
+      },
+      "Ten dots on a grid."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a line of fit go through the first dot and the last dot?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First and last?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Should the line follow just two dots?",
+      "reply": {
+       "yes": [
+        "Lots of kids pick those two.",
+        "The first and last dots can be unusual. The line should follow all the dots."
+       ],
+       "no": "Right! It follows all of them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's a line through the first and last dots.",
+       "do": [
+        {
+         "op": "line",
+         "id": "t",
+         "through": [
+          [
+           1,
+           3
+          ],
+          [
+           10,
+           6
+          ]
+         ],
+         "name": "bad",
+         "color": "orange"
+        }
+       ]
+      },
+      "6 dots sit above it and only 1 below. That's lopsided.",
+      {
+       "t": "This line splits them: 5 above and 4 below.",
+       "do": [
+        {
+         "op": "remove",
+         "id": "t",
+         "name": "bad",
+         "when": 0.2
+        },
+        {
+         "op": "line",
+         "id": "t",
+         "m": 0.5,
+         "b": 2.5,
+         "name": "good",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "It doesn't touch every dot. It follows the trend."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 10,
+       "ymin": 0,
+       "ymax": 10,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 2,
+       "y": 4
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 3,
+       "y": 3
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 4,
+       "y": 5
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 5,
+       "y": 5
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 6,
+       "y": 6
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 7,
+       "y": 6
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 8,
+       "y": 8
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 9,
+       "y": 7
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 10,
+       "y": 6
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "through": [
+        [
+         1,
+         1
+        ],
+        [
+         10,
+         6
+        ]
+       ],
+       "name": "o",
+       "color": "orange"
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "m": 0.6,
+       "b": 2,
+       "name": "s",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which line fits these dots better?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better fit",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yellow line",
+        "hear": "yellow line"
+       },
+       {
+        "id": "no",
+        "t": "orange line",
+        "hear": "orange line"
+       }
+      ],
+      "right": "ok",
+      "hint": "Count the dots above and below each line.",
+      "not_yet": "Not quite yet. The orange line has 8 dots above it and none below. The yellow line splits them: 4 above, 5 below.",
+      "then": [
+       {
+        "op": "remove",
+        "id": "y",
+        "name": "o"
+       }
+      ],
+      "after": "Yellow! It splits the dots."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A line of fit follows the trend of all the dots. Aim for about as many dots above it as below it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 10,
+       "ymin": 0,
+       "ymax": 10,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 1,
+       "y": 3
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 2,
+       "y": 2
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 3,
+       "y": 5
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 4,
+       "y": 4
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 5,
+       "y": 7
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 6,
+       "y": 5
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 7,
+       "y": 8
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 8,
+       "y": 7
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 9,
+       "y": 9
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 10,
+       "y": 6
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What makes a good line of fit?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A good line has",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "dots on both sides",
+        "hear": "dots on both sides"
+       },
+       {
+        "id": "no",
+        "t": "first and last dots",
+        "hear": "first and last dots"
+       }
+      ],
+      "right": "ok",
+      "hint": "Should it follow all the dots?",
+      "not_yet": "Not quite yet. The first and last dots can be unusual. A good line has about as many dots above as below.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "m": 0.5,
+        "b": 2.5,
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Split the dots!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "About as many dots above as below."
+    }
+   ]
+  }
+ ]
+}
