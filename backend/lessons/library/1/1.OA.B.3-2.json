@@ -1,0 +1,388 @@
+{
+ "id": "1-oa-b-3-2",
+ "tag": "MATH · GROUP TO MAKE TEN",
+ "title": "You can add in any order",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.B.3-2",
+  "name": "Group addends to make tens (2 + 6 + 4 = 2 + 10)",
+  "slip": "Thinks numbers must be added in the written order"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find a ten",
+  "problem": "2 + 6 + 4 = ? (Hint: find a ten.)",
+  "kid_answer": "",
+  "answer": "12",
+  "open": true
+ },
+ "facts": [
+  "6 + 4 = 10",
+  "2 + 10 = 12",
+  "2 + 6 + 4 = 12",
+  "5 + 5 = 10",
+  "10 + 7 = 17",
+  "5 + 7 + 5 = 17",
+  "2 + 6 = 8",
+  "5 + 7 = 12"
+ ],
+ "trick": "Any order works for adding. Grab the pair that makes 10.",
+ "end": "12! 6 and 4 make 10, plus 2.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are towers of 2, 6, and 4.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "towers",
+         "at": "full",
+         "towers": [
+          {
+           "n": 2,
+           "color": "orange",
+           "label": "2"
+          },
+          {
+           "n": 6,
+           "color": "sun",
+           "label": "6"
+          },
+          {
+           "n": 4,
+           "color": "lime",
+           "label": "4"
+          }
+         ]
+        }
+       ]
+      },
+      "2 plus 6 plus 4. Find a ten! Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do we have to add 2 and 6 first, because they come first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add 2 + 6 first?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "Yes, in order",
+        "hear": "Yes, in order"
+       },
+       {
+        "id": "no",
+        "t": "No, any order",
+        "hear": "No, any order"
+       }
+      ],
+      "right": "no",
+      "hint": "Does the order change a sum?",
+      "reply": {
+       "yes": [
+        "Lots of kids add in the order it's written.",
+        "But adding works in any order. So we can pick the easiest pair first."
+       ],
+       "no": "Right! Let's pick the pair that makes 10."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Which two make 10? 6 and 4!",
+      {
+       "t": "Put the 4 with the 6. That's 10.",
+       "do": [
+        {
+         "op": "move",
+         "id": "t",
+         "from": 2,
+         "to": 1,
+         "n": 4,
+         "when": 0.5
+        },
+        {
+         "op": "label",
+         "id": "t",
+         "tower": 1,
+         "text": "10",
+         "when": 0.8
+        }
+       ]
+      },
+      "Now 2 and 10 is 12.",
+      "Same numbers. We just grouped them a smarter way."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "towers",
+       "at": "full",
+       "towers": [
+        {
+         "n": 5,
+         "color": "orange",
+         "label": "5"
+        },
+        {
+         "n": 7,
+         "color": "sun",
+         "label": "7"
+        },
+        {
+         "n": 5,
+         "color": "lime",
+         "label": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 5 plus 7 plus 5. Group to make a ten."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "5 + 7 + 5 = ?",
+      "right": 17,
+      "proof": "5 + 5 + 7 = 17",
+      "tiles": [
+       12,
+       17,
+       15
+      ],
+      "slip": 12,
+      "hint": "5 and 5 make 10. Then add 7.",
+      "not_yet": "Not quite yet. Group the two 5s first.",
+      "then": [
+       {
+        "op": "move",
+        "id": "t2",
+        "from": 2,
+        "to": 0,
+        "n": 5
+       },
+       {
+        "op": "label",
+        "id": "t2",
+        "tower": 0,
+        "text": "10"
+       }
+      ],
+      "after": "17! 5 and 5 make 10, and 10 and 7 is 17."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Any order works for adding. Grab the pair that makes 10!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "towers",
+       "at": "full",
+       "towers": [
+        {
+         "n": 2,
+         "color": "orange",
+         "label": "2"
+        },
+        {
+         "n": 6,
+         "color": "sun",
+         "label": "6"
+        },
+        {
+         "n": 4,
+         "color": "lime",
+         "label": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "2 plus 6 plus 4. What is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "2 + 6 + 4 = ?",
+      "right": 12,
+      "proof": "2 + 6 + 4 = 12",
+      "tiles": [
+       8,
+       12,
+       10
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "move",
+        "id": "t3",
+        "from": 2,
+        "to": 1,
+        "n": 4
+       },
+       {
+        "op": "label",
+        "id": "t3",
+        "tower": 1,
+        "text": "10"
+       }
+      ],
+      "hint": "6 and 4 make 10. Then add 2.",
+      "not_yet": "Not quite yet. Group 6 and 4 to make 10, then add the 2.",
+      "after": [
+       {
+        "t": "12! 6 and 4 make 10, plus 2.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Group numbers that make 10, in any order."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "id": "1-oa-a-2-1",
+ "tag": "MATH · ADD THREE NUMBERS",
+ "title": "Count every group",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.A.2-1",
+  "name": "Add three numbers with a sum up to 20",
+  "slip": "Adds only two of the three numbers"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pets",
+  "problem": "4 cats, 6 dogs, and 3 fish. How many pets?",
+  "kid_answer": "",
+  "answer": "13",
+  "open": true
+ },
+ "facts": [
+  "4 + 6 = 10",
+  "10 + 3 = 13",
+  "4 + 6 + 3 = 13",
+  "5 + 2 + 8 = 15",
+  "5 + 2 = 7",
+  "7 + 8 = 15",
+  "5 + 8 = 13"
+ ],
+ "trick": "Three groups? Add two, then add the third. Touch each group once.",
+ "end": "13 pets!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are 4 cats, 6 dogs, and 3 fish.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pictures",
+         "at": "full",
+         "groups": [
+          {
+           "n": 4,
+           "icon": "cat",
+           "label": "cats"
+          },
+          {
+           "n": 6,
+           "icon": "dog",
+           "label": "dogs"
+          },
+          {
+           "n": 3,
+           "icon": "fish",
+           "label": "fish"
+          }
+         ]
+        }
+       ]
+      },
+      "How many pets in all? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many pets do you think there are?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many pets?",
+      "options": [
+       {
+        "id": "ten",
+        "t": "10",
+        "hear": "10"
+       },
+       {
+        "id": "right",
+        "t": "13",
+        "hear": "13"
+       }
+      ],
+      "right": "right",
+      "hint": "Did you count the fish too?",
+      "reply": {
+       "ten": [
+        "4 and 6 make 10, and lots of kids stop there.",
+        "But there are three groups! The fish count too."
+       ],
+       "right": "Yes! Let's add every group."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "4 cats.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "g0",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Add 6 dogs. 4 and 6 make 10.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "g1",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Don't stop! Add 3 fish. 10 and 3 make 13.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "g2",
+         "style": "glow",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Every group touched once. 13 pets.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "g0",
+         "style": "off",
+         "when": 0.9
+        },
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "g1",
+         "style": "off",
+         "when": 0.9
+        },
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "g2",
+         "style": "off",
+         "when": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 5,
+         "icon": "apple",
+         "label": "apples"
+        },
+        {
+         "n": 2,
+         "icon": "pear",
+         "label": "pears"
+        },
+        {
+         "n": 8,
+         "icon": "banana",
+         "label": "bananas"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 5 apples, 2 pears, and 8 bananas. How many pieces of fruit?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How much fruit?",
+      "right": 15,
+      "proof": "5 + 2 + 8 = 15",
+      "tiles": [
+       7,
+       15,
+       13
+      ],
+      "slip": 7,
+      "hint": "5 and 2 make 7. Then add 8.",
+      "not_yet": "Not quite yet. Add all three groups.",
+      "then": [
+       {
+        "op": "mark",
+        "id": "p2",
+        "part": "g0",
+        "style": "glow"
+       },
+       {
+        "op": "mark",
+        "id": "p2",
+        "part": "g1",
+        "style": "glow"
+       },
+       {
+        "op": "mark",
+        "id": "p2",
+        "part": "g2",
+        "style": "glow"
+       }
+      ],
+      "after": "15! All three groups."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Three groups? Add two, then add the third. Touch each group once!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 4,
+         "icon": "cat",
+         "label": "cats"
+        },
+        {
+         "n": 6,
+         "icon": "dog",
+         "label": "dogs"
+        },
+        {
+         "n": 3,
+         "icon": "fish",
+         "label": "fish"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "4 cats, 6 dogs, and 3 fish. How many pets?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many pets?",
+      "right": 13,
+      "proof": "4 + 6 + 3 = 13",
+      "tiles": [
+       10,
+       13,
+       7
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "mark",
+        "id": "p3",
+        "part": "g0",
+        "style": "glow"
+       },
+       {
+        "op": "mark",
+        "id": "p3",
+        "part": "g1",
+        "style": "glow"
+       },
+       {
+        "op": "mark",
+        "id": "p3",
+        "part": "g2",
+        "style": "glow"
+       }
+      ],
+      "hint": "4 and 6 make 10. Then add the fish.",
+      "not_yet": "Not quite yet. Count every group, fish too.",
+      "after": [
+       {
+        "t": "13 pets!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Add all the groups, not just two."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,414 @@
+{
+ "id": "1-oa-b-3-1",
+ "tag": "MATH · SWITCH THE ORDER",
+ "title": "Same numbers, same total",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.B.3-1",
+  "name": "Switch the order of addends (3 + 8 = 8 + 3)",
+  "slip": "Thinks changing the order changes the sum"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Switch it",
+  "problem": "8 + 3 = 11. So what is 3 + 8?",
+  "kid_answer": "",
+  "answer": "11",
+  "open": true
+ },
+ "facts": [
+  "8 + 3 = 11",
+  "3 + 8 = 11",
+  "6 + 9 = 15",
+  "9 + 6 = 15",
+  "8 - 3 = 5"
+ ],
+ "trick": "Switch the order, keep the total. Same pieces, same amount.",
+ "end": "11! Same as 8 + 3.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 8 plus 3 as a bar: 11.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "8 + 3",
+           "segs": [
+            {
+             "w": 8,
+             "t": "8"
+            },
+            {
+             "w": 3,
+             "t": "3"
+            }
+           ],
+           "total": "11"
+          }
+         ]
+        }
+       ]
+      },
+      "8 plus 3 is 11. So what is 3 plus 8? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 3 plus 8 the same as 8 plus 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same total?",
+      "options": [
+       {
+        "id": "no",
+        "t": "No, it changes",
+        "hear": "No, it changes"
+       },
+       {
+        "id": "yes",
+        "t": "Yes, 11",
+        "hear": "Yes, it's 11"
+       }
+      ],
+      "right": "yes",
+      "hint": "Are the pieces the same?",
+      "reply": {
+       "no": [
+        "Lots of kids think the order changes the answer.",
+        "But it's the same 8 and the same 3, just switched around. Let's look."
+       ],
+       "yes": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's 3 plus 8 under it.",
+       "do": [
+        {
+         "op": "add",
+         "id": "t",
+         "label": "3 + 8",
+         "segs": [
+          {
+           "w": 3,
+           "t": "3"
+          },
+          {
+           "w": 8,
+           "t": "8"
+          }
+         ],
+         "total": "?",
+         "when": 0.3
+        }
+       ]
+      },
+      "Same two pieces, just in a different order.",
+      {
+       "t": "The bars are the same length. So the total is the same: 11.",
+       "do": [
+        {
+         "op": "total",
+         "id": "t",
+         "bar": 1,
+         "text": "11",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "6 + 9",
+         "segs": [
+          {
+           "w": 6,
+           "t": "6"
+          },
+          {
+           "w": 9,
+           "t": "9"
+          }
+         ],
+         "total": "15"
+        },
+        {
+         "label": "9 + 6",
+         "segs": [
+          {
+           "w": 9,
+           "t": "9"
+          },
+          {
+           "w": 6,
+           "t": "6"
+          }
+         ],
+         "total": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! True or false: 6 plus 9 gives the same total as 9 plus 6."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "True or false?",
+      "must": true,
+      "options": [
+       {
+        "id": "t",
+        "t": "true",
+        "hear": "true"
+       },
+       {
+        "id": "f",
+        "t": "false",
+        "hear": "false"
+       }
+      ],
+      "right": "t",
+      "hint": "Look at the two bars.",
+      "not_yet": "Not quite yet. Same pieces, just switched. Are the bars the same length?",
+      "then": [
+       {
+        "op": "total",
+        "id": "t2",
+        "bar": 1,
+        "text": "15"
+       }
+      ],
+      "after": "True! Both make 15."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Switch the order, keep the total. Same pieces, same amount!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "8 + 3",
+         "segs": [
+          {
+           "w": 8,
+           "t": "8"
+          },
+          {
+           "w": 3,
+           "t": "3"
+          }
+         ],
+         "total": "11"
+        },
+        {
+         "label": "3 + 8",
+         "segs": [
+          {
+           "w": 3,
+           "t": "3"
+          },
+          {
+           "w": 8,
+           "t": "8"
+          }
+         ],
+         "total": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "8 plus 3 is 11. So what is 3 plus 8?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3 + 8 = ?",
+      "right": 11,
+      "proof": "3 + 8 = 11",
+      "tiles": [
+       5,
+       11,
+       12
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "total",
+        "id": "t3",
+        "bar": 1,
+        "text": "11"
+       }
+      ],
+      "hint": "It's the same as 8 + 3.",
+      "not_yet": "Not quite yet. Switching the order keeps the total. What's 8 + 3?",
+      "after": [
+       {
+        "t": "11! Same as 8 + 3.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "When you add, you can switch the order. The total stays the same."
+    }
+   ]
+  }
+ ]
+}

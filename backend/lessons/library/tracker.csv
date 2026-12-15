@@ -164,11 +164,11 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 163,1.OA.A.1-2,1,Math,Operations & Algebraic Thinking,Word problems within 20,Solve problems with the change or start unknown (5 + ? = 12),done,1/1.OA.A.1-2.json,pass,pass,2026-12-15 00:38,missing part; count up on path
 164,1.OA.A.1-3,1,Math,Operations & Algebraic Thinking,Word problems within 20,"Solve compare problems (how many more, how many fewer)",done,1/1.OA.A.1-3.json,pass,pass,2026-12-15 00:38,"compare: matchrows extras, tape"
 165,1.OA.A.1-4,1,Math,Operations & Algebraic Thinking,Word problems within 20,Write an equation with a symbol for the unknown,done,1/1.OA.A.1-4.json,pass,pass,2026-12-15 00:38,box where story is missing
-166,1.OA.A.2-1,1,Math,Operations & Algebraic Thinking,Add three numbers in word problems,Add three numbers with a sum up to 20,todo,1/1.OA.A.2-1.json,,,,
-167,1.OA.A.2-2,1,Math,Operations & Algebraic Thinking,Add three numbers in word problems,Look for a pair that makes 10 first,todo,1/1.OA.A.2-2.json,,,,
-168,1.OA.B.3-1,1,Math,Operations & Algebraic Thinking,Use properties to add and subtract,Switch the order of addends (3 + 8 = 8 + 3),todo,1/1.OA.B.3-1.json,,,,
-169,1.OA.B.3-2,1,Math,Operations & Algebraic Thinking,Use properties to add and subtract,Group addends to make tens (2 + 6 + 4 = 2 + 10),todo,1/1.OA.B.3-2.json,,,,
-170,1.OA.B.3-3,1,Math,Operations & Algebraic Thinking,Use properties to add and subtract,Know subtraction is not commutative,todo,1/1.OA.B.3-3.json,,,,
+166,1.OA.A.2-1,1,Math,Operations & Algebraic Thinking,Add three numbers in word problems,Add three numbers with a sum up to 20,done,1/1.OA.A.2-1.json,pass,pass,2026-12-15 00:40,three groups: count every group
+167,1.OA.A.2-2,1,Math,Operations & Algebraic Thinking,Add three numbers in word problems,Look for a pair that makes 10 first,done,1/1.OA.A.2-2.json,pass,pass,2026-12-15 00:41,make ten first with towers move
+168,1.OA.B.3-1,1,Math,Operations & Algebraic Thinking,Use properties to add and subtract,Switch the order of addends (3 + 8 = 8 + 3),done,1/1.OA.B.3-1.json,pass,pass,2026-12-15 00:41,switch order: tape bars same length
+169,1.OA.B.3-2,1,Math,Operations & Algebraic Thinking,Use properties to add and subtract,Group addends to make tens (2 + 6 + 4 = 2 + 10),done,1/1.OA.B.3-2.json,pass,pass,2026-12-15 00:41,group to make ten in any order
+170,1.OA.B.3-3,1,Math,Operations & Algebraic Thinking,Use properties to add and subtract,Know subtraction is not commutative,done,1/1.OA.B.3-3.json,pass,pass,2026-12-15 00:41,subtraction order matters; cookies
 171,1.OA.B.4-1,1,Math,Operations & Algebraic Thinking,Subtraction as finding a missing addend,Solve 10 - 8 by thinking 8 + ? = 10,todo,1/1.OA.B.4-1.json,,,,
 172,1.OA.B.4-2,1,Math,Operations & Algebraic Thinking,Subtraction as finding a missing addend,Use fact families to check answers,todo,1/1.OA.B.4-2.json,,,,
 173,1.OA.C.5-1,1,Math,Operations & Algebraic Thinking,Count on and count back,Count on from the larger addend,todo,1/1.OA.C.5-1.json,,,,

@@ -1,0 +1,391 @@
+{
+ "id": "1-oa-a-2-2",
+ "tag": "MATH · MAKE TEN FIRST",
+ "title": "Find the pair that makes 10",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.A.2-2",
+  "name": "Look for a pair that makes 10 first",
+  "slip": "Always adds left to right, even when another order is easier"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Three numbers",
+  "problem": "7 + 5 + 3 = ? Which two numbers make 10 first?",
+  "kid_answer": "",
+  "answer": "7 and 3 make 10; 15",
+  "open": true
+ },
+ "facts": [
+  "7 + 3 = 10",
+  "10 + 5 = 15",
+  "7 + 5 + 3 = 15",
+  "2 + 8 = 10",
+  "10 + 9 = 19",
+  "2 + 9 + 8 = 19",
+  "7 + 5 = 12",
+  "2 + 9 = 11"
+ ],
+ "trick": "Look for two numbers that make 10. Add those first.",
+ "end": "15! 7 and 3 make 10, then 5 more.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are towers of 7, 5, and 3.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "towers",
+         "at": "full",
+         "towers": [
+          {
+           "n": 7,
+           "color": "orange",
+           "label": "7"
+          },
+          {
+           "n": 5,
+           "color": "sun",
+           "label": "5"
+          },
+          {
+           "n": 3,
+           "color": "lime",
+           "label": "3"
+          }
+         ]
+        }
+       ]
+      },
+      "7 plus 5 plus 3. Which two make 10 first? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which two numbers make 10?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which two make 10?",
+      "options": [
+       {
+        "id": "a",
+        "t": "7 and 5",
+        "hear": "7 and 5"
+       },
+       {
+        "id": "b",
+        "t": "7 and 3",
+        "hear": "7 and 3"
+       }
+      ],
+      "right": "b",
+      "hint": "7 needs how many more to make 10?",
+      "reply": {
+       "a": [
+        "7 and 5 come first, so lots of kids add those.",
+        "But 7 and 5 make 12, not 10. Look for a pair that makes exactly 10."
+       ],
+       "b": "Yes! Let's put them together."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "We can add in any order. So look for a 10.",
+      {
+       "t": "7 and 3 make 10. Move the 3 onto the 7.",
+       "do": [
+        {
+         "op": "move",
+         "id": "t",
+         "from": 2,
+         "to": 0,
+         "n": 3,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now it's 10 and 5. 10 and 5 is 15.",
+       "do": [
+        {
+         "op": "label",
+         "id": "t",
+         "tower": 0,
+         "text": "10",
+         "when": 0.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "towers",
+       "at": "full",
+       "towers": [
+        {
+         "n": 2,
+         "color": "orange",
+         "label": "2"
+        },
+        {
+         "n": 9,
+         "color": "sun",
+         "label": "9"
+        },
+        {
+         "n": 8,
+         "color": "lime",
+         "label": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 2 plus 9 plus 8. Find the 10 first."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "2 + 9 + 8 = ?",
+      "right": 19,
+      "proof": "2 + 8 + 9 = 19",
+      "tiles": [
+       19,
+       11,
+       17
+      ],
+      "slip": 17,
+      "hint": "2 and 8 make 10. Then add 9.",
+      "not_yet": "Not quite yet. Make 10 with 2 and 8, then add the 9.",
+      "then": [
+       {
+        "op": "move",
+        "id": "t2",
+        "from": 0,
+        "to": 2,
+        "n": 2
+       },
+       {
+        "op": "label",
+        "id": "t2",
+        "tower": 2,
+        "text": "10"
+       }
+      ],
+      "after": "19! 2 and 8 make 10, and 10 and 9 is 19."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look for two numbers that make 10. Add those first!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "towers",
+       "at": "full",
+       "towers": [
+        {
+         "n": 7,
+         "color": "orange",
+         "label": "7"
+        },
+        {
+         "n": 5,
+         "color": "sun",
+         "label": "5"
+        },
+        {
+         "n": 3,
+         "color": "lime",
+         "label": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "7 plus 5 plus 3. What is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "7 + 5 + 3 = ?",
+      "right": 15,
+      "proof": "7 + 3 + 5 = 15",
+      "tiles": [
+       12,
+       15,
+       10
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "move",
+        "id": "t3",
+        "from": 2,
+        "to": 0,
+        "n": 3
+       },
+       {
+        "op": "label",
+        "id": "t3",
+        "tower": 0,
+        "text": "10"
+       }
+      ],
+      "hint": "7 and 3 make 10. Then add 5.",
+      "not_yet": "Not quite yet. Make 10 first, then add the last number.",
+      "after": [
+       {
+        "t": "15! 7 and 3 make 10, then 5 more.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Finding a 10 first makes adding three numbers easier."
+    }
+   ]
+  }
+ ]
+}

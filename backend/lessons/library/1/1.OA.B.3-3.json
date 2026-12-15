@@ -1,0 +1,348 @@
+{
+ "id": "1-oa-b-3-3",
+ "tag": "MATH · ORDER MATTERS",
+ "title": "Subtraction can't switch",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.B.3-3",
+  "name": "Know subtraction is not commutative",
+  "slip": "Thinks 3 - 8 is the same as 8 - 3"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Switch it?",
+  "problem": "Is 8 - 3 the same as 3 - 8?",
+  "kid_answer": "",
+  "answer": "No",
+  "open": true
+ },
+ "facts": [
+  "8 - 3 = 5",
+  "9 - 4 = 5",
+  "3 + 8 = 11"
+ ],
+ "trick": "Adding can switch. Taking away can't. Start with what you have.",
+ "end": "No! They're not the same.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are 8 cookies.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "countboard",
+         "at": "full",
+         "n": 8,
+         "icon": "cookie",
+         "layout": "line"
+        }
+       ]
+      },
+      "Is 8 minus 3 the same as 3 minus 8? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think? Are they the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "Yes",
+        "hear": "Yes"
+       },
+       {
+        "id": "no",
+        "t": "No",
+        "hear": "No"
+       }
+      ],
+      "right": "no",
+      "hint": "Try it with cookies.",
+      "reply": {
+       "yes": [
+        "Adding lets you switch the order, so lots of kids think taking away does too.",
+        "But taking away is different. Let's try it."
+       ],
+       "no": "Right! Let's try both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "8 minus 3. Start with 8 cookies.",
+      {
+       "t": "Take away 3. 5 are left.",
+       "do": [
+        {
+         "op": "take",
+         "id": "c",
+         "n": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now 3 minus 8. Start with 3 cookies.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "c2",
+         "piece": "countboard",
+         "at": "full",
+         "n": 3,
+         "icon": "cookie",
+         "layout": "line",
+         "when": 0.1
+        }
+       ]
+      },
+      "Take away 8? We only have 3! We can't take away 8.",
+      "So 8 minus 3 and 3 minus 8 are not the same. With taking away, order matters."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "countboard",
+       "at": "full",
+       "n": 9,
+       "icon": "cookie",
+       "layout": "line"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! True or false: 9 minus 4 equals 4 minus 9."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "True or false?",
+      "must": true,
+      "options": [
+       {
+        "id": "t",
+        "t": "true",
+        "hear": "true"
+       },
+       {
+        "id": "f",
+        "t": "false",
+        "hear": "false"
+       }
+      ],
+      "right": "f",
+      "hint": "Start with 4 cookies. Can you take away 9?",
+      "not_yet": "Not quite yet. With 4 cookies, you can't take away 9.",
+      "then": [
+       {
+        "op": "take",
+        "id": "c3",
+        "n": 4
+       }
+      ],
+      "after": "False! 9 minus 4 is 5. But you can't take 9 from 4."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Adding can switch. Taking away can't. Start with what you have!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c3"
+      },
+      {
+       "op": "put",
+       "id": "c4",
+       "piece": "countboard",
+       "at": "full",
+       "n": 8,
+       "icon": "cookie",
+       "layout": "line"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 8 minus 3 the same as 3 minus 8?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "Yes, same",
+        "hear": "Yes, they're the same"
+       },
+       {
+        "id": "no",
+        "t": "No, different",
+        "hear": "No, they're different"
+       }
+      ],
+      "right": "no",
+      "then": [
+       {
+        "op": "take",
+        "id": "c4",
+        "n": 3
+       }
+      ],
+      "hint": "Start with 3 cookies. Can you take away 8?",
+      "not_yet": "Not quite yet. Try 3 minus 8 with cookies.",
+      "after": [
+       {
+        "t": "No! They're not the same.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "For taking away, start with what you have. Order matters."
+    }
+   ]
+  }
+ ]
+}

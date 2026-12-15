@@ -76,3 +76,4 @@
 - A number turn's proof must END in the right answer: for 'how many ones in 15' write 15 - 10 = 5, for 'tens in 50' write 50 ÷ 10 = 5. blocks chips: false hides the counts when they'd give the answer away.
 - New piece blockspair: two numbers as rods and cubes on one floor with a sign between. Use it instead of two blocks pieces at left and right (those sit at different sizes).
 - Every Finish turn should change the board in then (take, hop, answer, join) so the last frame shows the answer, not the starting picture.
+- Kindergarten recheck after all kit changes (Dec 15): 126 of 126 passed the checker and robot.
