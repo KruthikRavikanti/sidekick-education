@@ -270,3 +270,8 @@
 - wordproblem needs big: true, or the story prints tiny on a phone. Its plan op takes the full list of steps each time; call it with one more step per line to build the plan.
 - A spoken line must read well aloud: "Is means equals", never "Is: =".
 - "Left behind" is a banned use of behind. Say "What about the other 2?"
+
+## Grade 4 factors and patterns (4.OA.B, 4.OA.C). Grade 4 math complete.
+- factorpairs lists the factors, which gives away "list the factors" and "prime or composite" questions. On those turns show just the number in big print, and put factorpairs up after the answer.
+- factorpairs with every: true lists 1 to n in one row; at 24 the numbers are too small on a phone.
+- hundredchart hop can't start at 0; light the multiples with color n: [6, 12, ...].

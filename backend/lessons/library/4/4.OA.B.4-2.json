@@ -1,0 +1,373 @@
+{
+ "id": "4-oa-b-4-2",
+ "tag": "MATH · FACTORS AND MULTIPLES",
+ "title": "Make it or count to it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.OA.B.4-2",
+  "name": "Know a number is a multiple of each of its factors",
+  "slip": "Mixes up factor and multiple"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "6 and 42",
+  "problem": "Is 6 a factor of 42 or a multiple of 42?",
+  "kid_answer": "",
+  "answer": "A factor",
+  "open": true
+ },
+ "facts": [
+  "6 × 7 = 42",
+  "6 + 6 = 12",
+  "12 + 6 = 18",
+  "18 + 6 = 24",
+  "24 + 6 = 30",
+  "30 + 6 = 36",
+  "36 + 6 = 42",
+  "7 × 4 = 28",
+  "7 + 7 = 14",
+  "14 + 7 = 21",
+  "21 + 7 = 28",
+  "42 × 2 = 84"
+ ],
+ "trick": "Factors multiply to make the number. Multiples are what you land on when you skip count by it. 6 × 7 = 42: 6 is a factor of 42, and 42 is a multiple of 6.",
+ "end": "A factor!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two numbers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "6 and 42"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Factor or multiple? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a factor of 42 bigger than 42, or not?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A factor of 42 is",
+      "options": [
+       {
+        "id": "small",
+        "t": "42 or smaller",
+        "hear": "42 or smaller"
+       },
+       {
+        "id": "big",
+        "t": "bigger than 42",
+        "hear": "bigger than 42"
+       }
+      ],
+      "right": "small",
+      "hint": "Factors multiply to make 42.",
+      "reply": {
+       "big": [
+        "Lots of kids mix up factors and multiples.",
+        "Factors multiply to make 42, so they can't be bigger. Multiples are the big ones: 42, 84, and on."
+       ],
+       "small": "Yes! 42 or smaller."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "h",
+       "piece": "hundredchart",
+       "at": "full",
+       "from": 1,
+       "to": 50
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Skip count by 6: 6, 12, 18, 24, 30, 36, 42.",
+       "do": [
+        {
+         "op": "color",
+         "id": "h",
+         "n": [
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      "42 is on the list. So 42 is a multiple of 6.",
+      "And 6 × 7 = 42, so 6 is a factor of 42.",
+      "6 makes 42. 42 is where 6 lands."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "h2",
+       "piece": "hundredchart",
+       "at": "full",
+       "from": 1,
+       "to": 30
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What are the first four multiples of 7?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Multiples of 7",
+      "must": true,
+      "options": [
+       {
+        "id": "m",
+        "t": "7, 14, 21, 28",
+        "hear": "7, 14, 21, 28"
+       },
+       {
+        "id": "f",
+        "t": "1 and 7",
+        "hear": "1 and 7"
+       }
+      ],
+      "right": "m",
+      "hint": "Skip count by 7.",
+      "not_yet": "Not quite yet. 1 and 7 are factors of 7. Multiples come from skip counting: 7, 14, 21, 28.",
+      "then": [
+       {
+        "op": "color",
+        "id": "h2",
+        "n": [
+         7,
+         14,
+         21,
+         28
+        ]
+       }
+      ],
+      "after": "7, 14, 21, 28!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Factors multiply to make the number. Multiples are what you land on when you skip count by it. 6 × 7 = 42: 6 is a factor of 42, and 42 is a multiple of 6!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h2"
+      },
+      {
+       "op": "put",
+       "id": "h3",
+       "piece": "hundredchart",
+       "at": "full",
+       "from": 1,
+       "to": 50
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 6 a factor or a multiple of 42?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "6 is a",
+      "must": true,
+      "options": [
+       {
+        "id": "f",
+        "t": "factor of 42",
+        "hear": "factor of 42"
+       },
+       {
+        "id": "m",
+        "t": "multiple of 42",
+        "hear": "multiple of 42"
+       }
+      ],
+      "right": "f",
+      "hint": "Does 6 make 42, or does 42 make 6?",
+      "not_yet": "Not quite yet. 6 × 7 makes 42, so 6 is a factor. Multiples of 42 are 42, 84, and bigger.",
+      "then": [
+       {
+        "op": "color",
+        "id": "h3",
+        "n": [
+         6,
+         12,
+         18,
+         24,
+         30,
+         36,
+         42
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "A factor!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Factors make it. Multiples count to it."
+    }
+   ]
+  }
+ ]
+}

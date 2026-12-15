@@ -1,0 +1,393 @@
+{
+ "id": "4-oa-c-5-1",
+ "tag": "MATH · PATTERNS",
+ "title": "Same rule every time",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.OA.C.5-1",
+  "name": "Generate a number or shape pattern from a rule",
+  "slip": "Uses the rule once, then counts by ones"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Start at 3, add 4",
+  "problem": "Rule: start at 3, add 4. Write the next four numbers.",
+  "kid_answer": "",
+  "answer": "7, 11, 15, 19",
+  "open": true
+ },
+ "facts": [
+  "3 + 4 = 7",
+  "7 + 4 = 11",
+  "11 + 4 = 15",
+  "15 + 4 = 19",
+  "2 × 3 = 6",
+  "6 × 3 = 18",
+  "18 × 3 = 54",
+  "6 + 3 = 9",
+  "9 + 3 = 12"
+ ],
+ "trick": "A rule works on every number, not just the first. Use the newest number each time.",
+ "end": "7, 11, 15, 19!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a rule.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Start at 3.",
+          "Add 4 each time."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's follow the rule together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "After 7, what do we add?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "After 7, add",
+      "options": [
+       {
+        "id": "4",
+        "t": "4 again",
+        "hear": "4 again"
+       },
+       {
+        "id": "1",
+        "t": "just 1",
+        "hear": "just 1"
+       }
+      ],
+      "right": "4",
+      "hint": "The rule says the same thing every time.",
+      "reply": {
+       "1": [
+        "Lots of kids use the rule once, then count by ones.",
+        "The rule works every time: add 4 again."
+       ],
+       "4": "Yes! 4 every time."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "n",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 20,
+       "step": 1,
+       "labels": "all"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Start at 3. Add 4: 7.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 3,
+         "to": 7,
+         "label": "+4"
+        }
+       ]
+      },
+      {
+       "t": "Add 4 again: 11.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 7,
+         "to": 11,
+         "label": "+4"
+        }
+       ]
+      },
+      {
+       "t": "Again: 15.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 11,
+         "to": 15,
+         "label": "+4"
+        }
+       ]
+      },
+      {
+       "t": "Again: 19.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 15,
+         "to": 19,
+         "label": "+4"
+        }
+       ]
+      },
+      "The rule works on the newest number each time."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Start at 2.",
+        "Times 3 each time."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Start at 2 and multiply by 3. What are the next three numbers?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Next three",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "6, 18, 54",
+        "hear": "6, 18, 54"
+       },
+       {
+        "id": "x",
+        "t": "6, 9, 12",
+        "hear": "6, 9, 12"
+       }
+      ],
+      "right": "r",
+      "hint": "Multiply the newest number by 3 each time.",
+      "not_yet": "Not quite yet. 6, 9, 12 adds 3. The rule says times 3: 6 × 3 = 18, and 18 × 3 = 54.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "2, 6, 18, 54"
+       }
+      ],
+      "after": "6, 18, 54!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A rule works on every number, not just the first. Use the newest number each time!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Start at 3.",
+        "Add 4 each time."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the next four numbers?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Next four",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "7, 11, 15, 19",
+        "hear": "7, 11, 15, 19"
+       },
+       {
+        "id": "x",
+        "t": "7, 8, 9, 10",
+        "hear": "7, 8, 9, 10"
+       }
+      ],
+      "right": "r",
+      "hint": "Add 4 every time.",
+      "not_yet": "Not quite yet. 7, 8, 9, 10 adds 4 once, then 1. Add 4 each time.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "3, 7, 11, 15, 19"
+       }
+      ],
+      "after": [
+       {
+        "t": "7, 11, 15, 19!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same rule every time."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,408 @@
+{
+ "id": "4-oa-b-4-1",
+ "tag": "MATH · FACTOR PAIRS",
+ "title": "Hunt in order",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.OA.B.4-1",
+  "name": "Find all factor pairs of a number 1 to 100",
+  "slip": "Misses factor pairs"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Factor pairs of 24",
+  "problem": "List all the factor pairs of 24.",
+  "kid_answer": "",
+  "answer": "1 and 24, 2 and 12, 3 and 8, 4 and 6",
+  "open": true
+ },
+ "facts": [
+  "1 × 24 = 24",
+  "2 × 12 = 24",
+  "3 × 8 = 24",
+  "4 × 6 = 24",
+  "24 ÷ 5 = 4.8",
+  "1 × 36 = 36",
+  "2 × 18 = 36",
+  "3 × 12 = 36",
+  "4 × 9 = 36",
+  "4 × 8 = 32",
+  "36 ÷ 4 = 9",
+  "32 + 4 = 36",
+  "4 × 32 = 128"
+ ],
+ "trick": "Start at 1 and try every number in order. When the pairs start to repeat, you have found them all.",
+ "end": "1 & 24, 2 & 12, 3 & 8, 4 & 6!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the factors of 24.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w0",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Factor pairs of 24"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's find every pair."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 1 and 24 a factor pair of 24?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1 and 24",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes, 1 × 24 = 24",
+        "hear": "yes, 1 × 24 = 24"
+       },
+       {
+        "id": "no",
+        "t": "no, 1 doesn't count",
+        "hear": "no, 1 doesn't count"
+       }
+      ],
+      "right": "yes",
+      "hint": "Does 1 times 24 make 24?",
+      "reply": {
+       "no": [
+        "Lots of kids forget about 1.",
+        "1 × 24 is 24, so 1 and 24 is a pair. Always start with 1."
+       ],
+       "yes": "Yes! Start with 1."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w0"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "factorpairs",
+       "at": "full",
+       "n": 24
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Start with 1: 1 × 24.",
+       "do": [
+        {
+         "op": "pair",
+         "id": "f",
+         "a": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Try 2: 2 × 12.",
+       "do": [
+        {
+         "op": "pair",
+         "id": "f",
+         "a": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Try 3: 3 × 8.",
+       "do": [
+        {
+         "op": "pair",
+         "id": "f",
+         "a": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Try 4: 4 × 6.",
+       "do": [
+        {
+         "op": "pair",
+         "id": "f",
+         "a": 4,
+         "when": 0.4
+        }
+       ]
+      },
+      "5 doesn't go into 24. Next is 6, and 6 is already paired. So we found them all."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "factorpairs",
+       "at": "full",
+       "n": 36
+      },
+      {
+       "op": "pair",
+       "id": "f2",
+       "a": 1
+      },
+      {
+       "op": "pair",
+       "id": "f2",
+       "a": 2
+      },
+      {
+       "op": "pair",
+       "id": "f2",
+       "a": 3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! These are factor pairs of 36. What number pairs with 4?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "4 × ? = 36",
+      "right": 9,
+      "proof": "36 ÷ 4 = 9",
+      "tiles": [
+       9,
+       8,
+       32
+      ],
+      "slip": 32,
+      "then": [
+       {
+        "op": "pair",
+        "id": "f2",
+        "a": 4
+       },
+       {
+        "op": "pair",
+        "id": "f2",
+        "a": 6
+       }
+      ],
+      "hint": "Count by 4s up to 36.",
+      "not_yet": "Not quite yet. 4 × 32 is much more than 36. 36 divided by 4 is 9.",
+      "after": "9! 4 × 9 = 36."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start at 1 and try every number in order. When the pairs start to repeat, you have found them all!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Factor pairs of 24"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are all the factor pairs of 24?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Factor pairs of 24",
+      "must": true,
+      "options": [
+       {
+        "id": "all",
+        "t": "1&24, 2&12, 3&8, 4&6",
+        "hear": "1&24, 2&12, 3&8, 4&6"
+       },
+       {
+        "id": "some",
+        "t": "2&12, 4&6",
+        "hear": "2&12, 4&6"
+       }
+      ],
+      "right": "all",
+      "hint": "Start at 1 and go in order.",
+      "not_yet": "Not quite yet. That list misses 1 & 24 and 3 & 8. Try every number from 1.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "f3",
+        "piece": "factorpairs",
+        "at": "full",
+        "n": 24
+       },
+       {
+        "op": "all",
+        "id": "f3"
+       }
+      ],
+      "after": [
+       {
+        "t": "1 & 24, 2 & 12, 3 & 8, 4 & 6!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Start at 1. Stop when pairs repeat."
+    }
+   ]
+  }
+ ]
+}

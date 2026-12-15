@@ -1,0 +1,375 @@
+{
+ "id": "4-oa-c-5-2",
+ "tag": "MATH · PATTERNS",
+ "title": "Look closer",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.OA.C.5-2",
+  "name": "Find features not stated in the rule (odd/even)",
+  "slip": "Notices nothing beyond the rule"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Odd or even?",
+  "problem": "In the pattern 3, 7, 11, 15, 19 are the numbers odd, even, or both?",
+  "kid_answer": "",
+  "answer": "All odd",
+  "open": true
+ },
+ "facts": [
+  "3 + 4 = 7",
+  "7 + 4 = 11",
+  "11 + 4 = 15",
+  "15 + 4 = 19",
+  "1 + 3 = 4",
+  "4 + 3 = 7",
+  "7 + 3 = 10",
+  "10 + 3 = 13"
+ ],
+ "trick": "A pattern can show more than its rule. Adding an even number keeps odd numbers odd. Adding an odd number flips odd and even.",
+ "end": "All odd!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a pattern.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "sequence",
+         "at": "full",
+         "terms": [
+          3,
+          7,
+          11,
+          15,
+          19
+         ]
+        }
+       ]
+      },
+      "Let's look closer."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The rule is add 4. Can a pattern show something the rule doesn't say?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Hidden patterns",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look at the last digits.",
+      "reply": {
+       "no": [
+        "Lots of kids stop at the rule.",
+        "Patterns often hide more. Let's check odd and even."
+       ],
+       "yes": "Yes! Let's look."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "h",
+       "piece": "hundredchart",
+       "at": "full",
+       "from": 1,
+       "to": 20,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Light up 3, 7, 11, 15 and 19.",
+       "do": [
+        {
+         "op": "color",
+         "id": "h",
+         "n": [
+          3,
+          7,
+          11,
+          15,
+          19
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      "They're all odd.",
+      "Odd plus 4 stays odd, because 4 is even.",
+      "So every number in this pattern is odd."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "sequence",
+       "at": "full",
+       "terms": [
+        1,
+        4,
+        7,
+        10,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Start at 1, add 3: 1, 4, 7, 10, 13. What about odd and even?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The numbers go",
+      "must": true,
+      "options": [
+       {
+        "id": "alt",
+        "t": "odd, even, odd, even",
+        "hear": "odd, even, odd, even"
+       },
+       {
+        "id": "odd",
+        "t": "all odd",
+        "hear": "all odd"
+       }
+      ],
+      "right": "alt",
+      "hint": "Is 4 odd or even?",
+      "not_yet": "Not quite yet. 4 and 10 are even. Adding 3, an odd number, flips odd and even each time.",
+      "then": [
+       {
+        "op": "gaps",
+        "id": "s2",
+        "show": true
+       }
+      ],
+      "after": "Odd, even, odd, even!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A pattern can show more than its rule. Adding an even number keeps odd numbers odd. Adding an odd number flips odd and even!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "h3",
+       "piece": "hundredchart",
+       "at": "full",
+       "from": 1,
+       "to": 20,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Are the numbers odd, even, or both?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3, 7, 11, 15, 19 are",
+      "must": true,
+      "options": [
+       {
+        "id": "odd",
+        "t": "all odd",
+        "hear": "all odd"
+       },
+       {
+        "id": "even",
+        "t": "all even",
+        "hear": "all even"
+       },
+       {
+        "id": "both",
+        "t": "both",
+        "hear": "both"
+       }
+      ],
+      "right": "odd",
+      "hint": "Check each one.",
+      "not_yet": "Not quite yet. 3, 7, 11, 15 and 19 all end in an odd digit. They're all odd.",
+      "then": [
+       {
+        "op": "color",
+        "id": "h3",
+        "n": [
+         3,
+         7,
+         11,
+         15,
+         19
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "All odd!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look past the rule."
+    }
+   ]
+  }
+ ]
+}
