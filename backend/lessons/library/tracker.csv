@@ -922,17 +922,17 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 921,W.6.2-2,6,Reading/ELA,Writing,Informative and explanatory texts,"Develop with facts, definitions, details, quotations",done,6/W.6.2-2.json,pass,pass,2026-12-15 14:06,"writing lesson, checked frame by frame"
 922,W.6.2-3,6,Reading/ELA,Writing,Informative and explanatory texts,Use precise language and domain vocabulary,done,6/W.6.2-3.json,pass,pass,2026-12-15 14:05,"writing lesson, checked frame by frame"
 923,W.6.2-4,6,Reading/ELA,Writing,Informative and explanatory texts,Provide a conclusion,done,6/W.6.2-4.json,pass,pass,2026-12-15 14:04,"writing lesson, checked frame by frame"
-924,W.6.3-1,6,Reading/ELA,Writing,Narratives,Engage the reader with context and point of view,todo,6/W.6.3-1.json,,,,
-925,W.6.3-2,6,Reading/ELA,Writing,Narratives,"Use dialogue, pacing, description",todo,6/W.6.3-2.json,,,,
-926,W.6.3-3,6,Reading/ELA,Writing,Narratives,Use precise words and sensory language,todo,6/W.6.3-3.json,,,,
-927,W.6.3-4,6,Reading/ELA,Writing,Narratives,Provide a conclusion that follows from events,todo,6/W.6.3-4.json,,,,
-928,W.6.4-1,6,Reading/ELA,Writing,Clear and coherent writing,"Produce writing with development, organization, and style suited to task, purpose, audience",todo,6/W.6.4-1.json,,,,
-929,W.6.5-1,6,Reading/ELA,Writing,"Plan, revise, edit, rewrite","Strengthen writing by planning, revising, editing, rewriting",todo,6/W.6.5-1.json,,,,
-930,W.6.6-1,6,Reading/ELA,Writing,Technology and keyboarding,"Use technology to produce, publish, and collaborate; type three pages in one sitting",todo,6/W.6.6-1.json,,,,
-931,W.6.7-1,6,Reading/ELA,Writing,Short research projects,"Conduct short research to answer a question, drawing on several sources and refocusing as needed",todo,6/W.6.7-1.json,,,,
-932,W.6.8-1,6,Reading/ELA,Writing,Gather and credit sources,Gather relevant information from multiple sources and assess credibility,todo,6/W.6.8-1.json,,,,
-933,W.6.8-2,6,Reading/ELA,Writing,Gather and credit sources,Quote or paraphrase and give basic bibliographic information,todo,6/W.6.8-2.json,,,,
-934,W.6.9-1,6,Reading/ELA,Writing,Use evidence from texts,Draw evidence from literary or informational texts to support analysis,todo,6/W.6.9-1.json,,,,
+924,W.6.3-1,6,Reading/ELA,Writing,Narratives,Engage the reader with context and point of view,done,6/W.6.3-1.json,pass,pass,2026-12-15 14:08,"writing lesson, checked frame by frame"
+925,W.6.3-2,6,Reading/ELA,Writing,Narratives,"Use dialogue, pacing, description",done,6/W.6.3-2.json,pass,pass,2026-12-15 14:12,"writing lesson, checked frame by frame"
+926,W.6.3-3,6,Reading/ELA,Writing,Narratives,Use precise words and sensory language,done,6/W.6.3-3.json,pass,pass,2026-12-15 14:09,"writing lesson, checked frame by frame"
+927,W.6.3-4,6,Reading/ELA,Writing,Narratives,Provide a conclusion that follows from events,done,6/W.6.3-4.json,pass,pass,2026-12-15 14:09,"writing lesson, checked frame by frame"
+928,W.6.4-1,6,Reading/ELA,Writing,Clear and coherent writing,"Produce writing with development, organization, and style suited to task, purpose, audience",done,6/W.6.4-1.json,pass,pass,2026-12-15 14:10,"writing lesson, checked frame by frame"
+929,W.6.5-1,6,Reading/ELA,Writing,"Plan, revise, edit, rewrite","Strengthen writing by planning, revising, editing, rewriting",done,6/W.6.5-1.json,pass,pass,2026-12-15 14:10,"writing lesson, checked frame by frame"
+930,W.6.6-1,6,Reading/ELA,Writing,Technology and keyboarding,"Use technology to produce, publish, and collaborate; type three pages in one sitting",done,6/W.6.6-1.json,pass,pass,2026-12-15 14:12,"writing lesson, checked frame by frame"
+931,W.6.7-1,6,Reading/ELA,Writing,Short research projects,"Conduct short research to answer a question, drawing on several sources and refocusing as needed",done,6/W.6.7-1.json,pass,pass,2026-12-15 14:10,"writing lesson, checked frame by frame"
+932,W.6.8-1,6,Reading/ELA,Writing,Gather and credit sources,Gather relevant information from multiple sources and assess credibility,done,6/W.6.8-1.json,pass,pass,2026-12-15 14:11,"writing lesson, checked frame by frame"
+933,W.6.8-2,6,Reading/ELA,Writing,Gather and credit sources,Quote or paraphrase and give basic bibliographic information,done,6/W.6.8-2.json,pass,pass,2026-12-15 14:13,"writing lesson, checked frame by frame"
+934,W.6.9-1,6,Reading/ELA,Writing,Use evidence from texts,Draw evidence from literary or informational texts to support analysis,done,6/W.6.9-1.json,pass,pass,2026-12-15 14:11,"writing lesson, checked frame by frame"
 935,7.EE.A.1-1,7,Math,Expressions & Equations,"Expand, factor, and combine linear expressions",Combine like terms with rational coefficients,todo,7/7.EE.A.1-1.json,,,,
 936,7.EE.A.1-2,7,Math,Expressions & Equations,"Expand, factor, and combine linear expressions",Expand expressions with negative coefficients,todo,7/7.EE.A.1-2.json,,,,
 937,7.EE.A.1-3,7,Math,Expressions & Equations,"Expand, factor, and combine linear expressions",Factor linear expressions (6x + 9 = 3(2x + 3)),todo,7/7.EE.A.1-3.json,,,,

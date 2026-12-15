@@ -1,0 +1,360 @@
+{
+ "id": "w-6-3-1",
+ "tag": "WRITING · OPEN THE STORY",
+ "title": "Set the scene, show the narrator",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.3-1",
+  "name": "Engage the reader with context and point of view",
+  "slip": "Starts flat"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "First day",
+  "problem": "Open a story with context and a narrator's point of view. Does the opening make you want to read on?",
+  "kid_answer": "",
+  "answer": "Such as: \"The new school smelled like floor wax, and I was the only one who didn't know where to go.\"; check it yourself",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A strong opening drops the reader into a place and a moment, and shows how the narrator feels. Skip lines like \"this is a story about\".",
+ "end": "Drop them in!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an opening.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "This is a story about my",
+          "first day at a new school."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's how one story begins."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this opening make you want to read on?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read on?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Do you know where you are, or how the narrator feels?",
+      "reply": {
+       "yes": [
+        "Lots of stories start this way.",
+        "But it tells what the story is about without pulling you in."
+       ],
+       "no": "Right! Let's pull the reader in."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Rewrite it to put the reader right there.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "revise",
+         "at": "full",
+         "before": "This is a story about my first day at a new school.",
+         "after": "The new school smelled like floor wax, and I was the only one who didn't know where to go."
+        },
+        {
+         "op": "show",
+         "id": "r",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Context: a new school that smells like floor wax.",
+       "do": []
+      },
+      {
+       "t": "Point of view: I am the only one who doesn't know where to go. The narrator feels lost.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r"
+        },
+        {
+         "op": "put",
+         "id": "v",
+         "piece": "pointofview",
+         "at": "full",
+         "text": "The new school smelled like floor wax, and I was the only one who didn't know where to go.",
+         "big": true
+        },
+        {
+         "op": "scan",
+         "id": "v",
+         "when": 0.4
+        },
+        {
+         "op": "verdict",
+         "id": "v",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "v"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Once there was a dog.",
+        "B: Biscuit had chewed through",
+        "his leash again."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which opening makes you want to read on?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read on",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one drops you into a moment?",
+      "not_yet": "Not quite yet. A tells you almost nothing. B drops you into a moment with a problem.",
+      "then": [],
+      "after": "B! It starts in the middle of trouble."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A strong opening drops the reader into a place and a moment, and shows how the narrator feels. Skip lines like \"this is a story about\"!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The new school smelled like",
+        "floor wax, and I was the only",
+        "one who didn't know where to go."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does a strong opening give?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A strong opening",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "context and feelings",
+        "hear": "context and feelings"
+       },
+       {
+        "id": "no",
+        "t": "the title again",
+        "hear": "the title again"
+       }
+      ],
+      "right": "ok",
+      "hint": "What did the better opening give the reader?",
+      "not_yet": "Not quite yet. Repeating the title is flat. A strong opening gives context and shows how the narrator feels.",
+      "then": [],
+      "after": [
+       {
+        "t": "Drop them in!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Drop them in."
+    }
+   ]
+  }
+ ]
+}

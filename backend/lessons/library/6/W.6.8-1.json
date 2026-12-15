@@ -1,0 +1,352 @@
+{
+ "id": "w-6-8-1",
+ "tag": "WRITING · CREDIBLE SOURCES",
+ "title": "Check who wrote it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.8-1",
+  "name": "Gather relevant information from multiple sources and assess credibility",
+  "slip": "Uses any website"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Choosing sources",
+  "problem": "Which is more credible for a science report: a university site or an anonymous blog? Give one reason a source is credible.",
+  "kid_answer": "",
+  "answer": "The university site; experts wrote it, it is dated and it matches other sources",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Before you use a source, check it: who wrote it, when, why, and whether other sources agree. Experts with their names on it beat anonymous posts.",
+ "end": "Who wrote it?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two sources.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A: a university science site",
+          "B: an anonymous blog"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two sources for a science report."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is every website equally trustworthy?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "All equal?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Do you know who wrote the blog?",
+      "reply": {
+       "yes": [
+        "Lots of kids use the first site they find.",
+        "Some sources are written by experts, and some by no one you can name."
+       ],
+       "no": "Right! Let's check one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Who wrote it? A university science team.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "sourcecheck",
+         "at": "full",
+         "big": true,
+         "who": "?",
+         "date": "?",
+         "why": "?",
+         "check": "?"
+        },
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "who",
+         "value": "a university science team",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "When, and why? Last year, to teach.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "date",
+         "value": "last year",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "why",
+         "value": "to teach",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Does it check out? Its facts match a science museum's site.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "check",
+         "value": "matches a museum site",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which is a good reason a source is credible?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A reason",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "experts wrote it",
+        "hear": "experts wrote it"
+       },
+       {
+        "id": "no",
+        "t": "it has lots of pictures",
+        "hear": "it has lots of pictures"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does a picture tell you who wrote it?",
+      "not_yet": "Not quite yet. Pictures don't make it true. Being written by experts does.",
+      "then": [
+       {
+        "op": "color",
+        "id": "s",
+        "slot": "who"
+       }
+      ],
+      "after": "Experts wrote it!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Before you use a source, check it: who wrote it, when, why, and whether other sources agree. Experts with their names on it beat anonymous posts!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: a university science site",
+        "B: an anonymous blog"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which source is more credible?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More credible",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one names who wrote it?",
+      "not_yet": "Not quite yet. An anonymous blog names no writer. The university site is written by experts.",
+      "then": [],
+      "after": [
+       {
+        "t": "Who wrote it?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Who wrote it?"
+    }
+   ]
+  }
+ ]
+}

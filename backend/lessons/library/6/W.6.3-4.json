@@ -1,0 +1,351 @@
+{
+ "id": "w-6-3-4",
+ "tag": "WRITING · END THE STORY",
+ "title": "The ending grows from the events",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.3-4",
+  "name": "Provide a conclusion that follows from events",
+  "slip": "Ends too suddenly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Biscuit gets loose",
+  "problem": "Write a conclusion that follows from the events. Does it follow from what happened?",
+  "kid_answer": "",
+  "answer": "Such as \"I clipped on a new leash, and Biscuit licked my face all the way home.\"; check it yourself",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A story ending should grow out of what happened. Show how the problem is settled, then end with a feeling or a lesson. Don't just stop.",
+ "end": "End it, don't just stop!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story ending.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Biscuit ran off. I searched",
+          "everywhere. I found him",
+          "at the park. The end."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's how one story ends."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is The end a conclusion that grows from the events?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A real ending?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How did it feel to find Biscuit?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop with the end.",
+        "A real ending shows how things settled and how the narrator feels."
+       ],
+       "no": "Right! Let's write a real ending."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "End with a feeling: Biscuit licked my face all the way home.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "endings",
+         "at": "full",
+         "kinds": [
+          "feeling",
+          "lesson"
+         ],
+         "cards": [
+          "Biscuit licked my face all the way home.",
+          "I learned to check his leash every day."
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "Biscuit licked my face all the way home.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Or end with a lesson: I learned to check his leash every day.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "I learned to check his leash every day.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Both grow out of what happened in the story.",
+       "do": []
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Then I flew to the moon."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does this ending follow from what happened?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Follows?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Was the story about the moon?",
+      "not_yet": "Not quite yet. Nothing in the story leads to the moon. The ending should grow from finding Biscuit.",
+      "then": [],
+      "after": "No! It doesn't grow from the story."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A story ending should grow out of what happened. Show how the problem is settled, then end with a feeling or a lesson. Don't just stop!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: I clipped on a new leash,",
+        "and Biscuit licked my face.",
+        "B: The end."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which ending follows from the events?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best ending",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one grows out of finding Biscuit?",
+      "not_yet": "Not quite yet. B is just a stop. A settles the problem with a feeling.",
+      "then": [],
+      "after": [
+       {
+        "t": "End it, don't just stop!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "End it, don't just stop."
+    }
+   ]
+  }
+ ]
+}

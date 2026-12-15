@@ -1,0 +1,391 @@
+{
+ "id": "w-6-3-3",
+ "tag": "WRITING · PRECISE AND SENSORY",
+ "title": "Help the reader see and hear it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.3-3",
+  "name": "Use precise words and sensory language",
+  "slip": "Uses general words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The storm",
+  "problem": "Add precise words and sensory language to \"It was a bad storm.\" Which is more precise: \"loud\" or \"thundering\"?",
+  "kid_answer": "",
+  "answer": "Specific details, like \"Thunder shook the windows\"; thundering",
+  "open": true
+ },
+ "facts": [],
+ "trick": "General words like bad and loud make the reader guess. Precise words and details for the senses let the reader see, hear and feel it.",
+ "end": "Show it with the senses!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "It was a bad storm."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a sentence from a story."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a reader picture it was a bad storm?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Picture it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does bad look or sound like?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at bad.",
+        "Bad doesn't show anything. The reader can't see or hear the storm."
+       ],
+       "no": "Right! Let's add the senses."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "What could you see, hear and smell in the storm?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "senses",
+         "at": "full",
+         "senses": [
+          "see",
+          "hear",
+          "smell"
+         ],
+         "cards": [
+          "thunder shook the windows",
+          "lightning split the sky",
+          "wet dirt"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Lightning split the sky. Thunder shook the windows. The air smelled like wet dirt.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "s",
+         "card": "lightning split the sky",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "s",
+         "card": "thunder shook the windows",
+         "bin": 1,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "s",
+         "card": "wet dirt",
+         "bin": 2,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Now the reader is in the storm.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Thunder shook the windows,",
+          "and lightning split the sky."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "swapword",
+       "at": "full",
+       "text": "The loud waves hit the rocks.",
+       "spot": 1,
+       "options": [
+        "thundering",
+        "big"
+       ],
+       "big": true,
+       "notes": [
+        "general",
+        "deep and booming",
+        "only size"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is more precise: loud, or thundering?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Precise",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "thundering",
+        "hear": "thundering"
+       },
+       {
+        "id": "no",
+        "t": "loud",
+        "hear": "loud"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one tells what kind of loud?",
+      "not_yet": "Not quite yet. Loud is general. Thundering tells you the sound is deep and booming.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "s2",
+        "i": 1
+       },
+       {
+        "op": "note",
+        "id": "s2"
+       }
+      ],
+      "after": "Thundering! You can hear it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "General words like bad and loud make the reader guess. Precise words and details for the senses let the reader see, hear and feel it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: It was a bad storm.",
+        "B: Thunder shook the windows."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence is more vivid?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better sentence",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one can you see and hear?",
+      "not_yet": "Not quite yet. A just says bad. B lets you hear the thunder and feel the windows shake.",
+      "then": [],
+      "after": [
+       {
+        "t": "Show it with the senses!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Show it with the senses."
+    }
+   ]
+  }
+ ]
+}

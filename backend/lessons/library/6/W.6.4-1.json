@@ -1,0 +1,381 @@
+{
+ "id": "w-6-4-1",
+ "tag": "WRITING · FIT THE AUDIENCE",
+ "title": "Who is reading changes how you write",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.4-1",
+  "name": "Produce writing with development, organization, and style suited to task, purpose, audience",
+  "slip": "Writes the same way for everyone"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Teacher or friend",
+  "problem": "An email to a teacher and a text to a friend: same style? Write the same request both ways.",
+  "kid_answer": "",
+  "answer": "No; a polite, complete email and a short, friendly text",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Before you write, ask: what is the task, why am I writing, and who will read it? A teacher gets complete, polite sentences. A friend can get a quick, casual text.",
+ "end": "Who's reading?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a writing task.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "taskcard",
+         "at": "full",
+         "big": true,
+         "task": "email",
+         "purpose": "ask for help",
+         "audience": "my teacher",
+         "tone": "?"
+        }
+       ]
+      },
+      "You need help with an essay."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should an email to a teacher sound like a text to a friend?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who will read it?",
+      "reply": {
+       "yes": [
+        "Lots of kids write the same way everywhere.",
+        "A teacher expects complete, polite sentences."
+       ],
+       "no": "Right! Let's fit it to the reader."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Task: an email. Purpose: ask for help. Audience: my teacher. So the tone is polite.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "tone",
+         "value": "polite",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Sort two versions of the same request.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "register",
+         "at": "full",
+         "cards": [
+          "Dear Ms. Lee, may I get help with my essay?",
+          "hey can u help w my essay"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "g",
+         "card": "Dear Ms. Lee, may I get help with my essay?",
+         "bin": 0,
+         "when": 0.4
+        },
+        {
+         "op": "drop",
+         "id": "g",
+         "card": "hey can u help w my essay",
+         "bin": 1,
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Same request, two styles. Pick the one that fits the reader.",
+       "do": []
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: hey, want to study later?",
+        "B: Dear Sam, I am writing",
+        "to ask if you would study."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one fits a text to a friend?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "For a friend",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Would a friend expect Dear Sam?",
+      "not_yet": "Not quite yet. B is too formal for a friend. A is short and friendly.",
+      "then": [],
+      "after": "A! Short and friendly."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Before you write, ask: what is the task, why am I writing, and who will read it? A teacher gets complete, polite sentences. A friend can get a quick, casual text!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "An email to a teacher,",
+        "a text to a friend."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Should the email and the text match?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same style?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who reads each one?",
+      "not_yet": "Not quite yet. A teacher gets a polite email. A friend can get a casual text.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "g3",
+        "piece": "register",
+        "at": "full",
+        "cards": [
+         "Dear Ms. Lee, may I get help with my essay?",
+         "hey can u help w my essay"
+        ]
+       },
+       {
+        "op": "drop",
+        "id": "g3",
+        "card": "Dear Ms. Lee, may I get help with my essay?",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "g3",
+        "card": "hey can u help w my essay",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Who's reading?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Who's reading?"
+    }
+   ]
+  }
+ ]
+}

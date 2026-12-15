@@ -524,3 +524,10 @@
 
 - Two pieces at "full" stand side by side on the board. That is on purpose in a few lessons (a table beside its graph), but in RL.6.5-1 the page's poem was never put away, so the finish showed two copies. A scan of the whole library for two full pieces up at once found 10 lessons, all on purpose; RL.6.5-1 was the only slip and is fixed.
 - RL.6.7-1 asks the child to picture a film of the lighthouse scene; no real film is named.
+
+## Grade 6 writing 2 (W.6.3-1 to W.6.9-1). Grade 6 is complete.
+
+- dialogue needs 2 to 14 spoken words, and the "last" arrangement writes the tag the other way round ("Take the shot!" yelled Coach), so speech matches the board.
+- swapword needs 2 to 5 options.
+- The shared document in W.6.6-1 uses a real date (79 AD, the year Vesuvius erupted) and no name for the volcano.
+- The citation in W.6.8-2 (Lee, Ana. Ocean Tricks. Blue Wave Press, 2021) is a made-up sample for practice; the book does not exist.

@@ -1,0 +1,384 @@
+{
+ "id": "w-6-5-1",
+ "tag": "WRITING · REVISE AND EDIT",
+ "title": "Fix the ideas, then the commas",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.5-1",
+  "name": "Strengthen writing by planning, revising, editing, rewriting",
+  "slip": "Only fixes commas and spelling"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Dogs are good",
+  "problem": "Revise a paragraph for a clearer main point, then edit. Is revision more than fixing commas?",
+  "kid_answer": "",
+  "answer": "A clearer point with better details, then edits; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Revising changes the ideas: a clearer point, stronger details, a better order. Editing fixes commas, spelling and capitals. Do both, revising first.",
+ "end": "Revise ideas, then edit!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a draft.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Dogs are good. They are",
+          "good pets. My dog is good."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a first draft."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is revising just fixing commas and spelling?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just commas?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Fixing commas has its own name.",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at commas.",
+        "That's editing. Revising changes the ideas themselves."
+       ],
+       "no": "Right! Let's sort the two."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sort: which jobs change the ideas, and which fix the mistakes?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "revising",
+          "editing"
+         ],
+         "cards": [
+          "make the point clearer",
+          "add a detail",
+          "fix a comma",
+          "fix spelling"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "make the point clearer",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "add a detail",
+         "bin": 0,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "fix a comma",
+         "bin": 1,
+         "when": 0.7
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "fix spelling",
+         "bin": 1,
+         "when": 0.9
+        }
+       ]
+      },
+      {
+       "t": "Revise first: make the point clearer and the details stronger.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "revise",
+         "at": "full",
+         "before": "Dogs are good. They are good pets.",
+         "after": "Dogs make loyal pets that cheer you up."
+        },
+        {
+         "op": "show",
+         "id": "r",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      },
+      "Then edit the commas and spelling."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is revising?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Revising",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "add a stronger detail",
+        "hear": "add a stronger detail"
+       },
+       {
+        "id": "no",
+        "t": "fix a spelling",
+        "hear": "fix a spelling"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one changes the ideas?",
+      "not_yet": "Not quite yet. Fixing spelling is editing. Adding a stronger detail changes the ideas, so it's revising.",
+      "then": [],
+      "after": "Yes! It changes the ideas."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Revising changes the ideas: a clearer point, stronger details, a better order. Editing fixes commas, spelling and capitals. Do both, revising first!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Dogs are good. They are",
+        "good pets. My dog is good."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is revising more than fixing commas?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Revising is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "more than commas",
+        "hear": "more than commas"
+       },
+       {
+        "id": "no",
+        "t": "just commas",
+        "hear": "just commas"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does revising change the ideas?",
+      "not_yet": "Not quite yet. Commas are editing. Revising changes the ideas, like a clearer point.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "r3",
+        "piece": "revise",
+        "at": "full",
+        "before": "Dogs are good. They are good pets.",
+        "after": "Dogs make loyal pets that cheer you up."
+       },
+       {
+        "op": "show",
+        "id": "r3",
+        "what": "marks"
+       }
+      ],
+      "after": [
+       {
+        "t": "Revise ideas, then edit!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Revise ideas, then edit."
+    }
+   ]
+  }
+ ]
+}

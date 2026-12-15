@@ -1,0 +1,363 @@
+{
+ "id": "w-6-8-2",
+ "tag": "WRITING · PARAPHRASE AND CITE",
+ "title": "Your words, their credit",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.8-2",
+  "name": "Quote or paraphrase and give basic bibliographic information",
+  "slip": "Copies without giving credit"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ocean Tricks",
+  "problem": "Paraphrase a passage and list its author and title. Is copying without credit okay?",
+  "kid_answer": "",
+  "answer": "A paraphrase in your own words with the author and title; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A paraphrase puts the idea in your own words and sentence. Even then, give credit: the author, the title, the publisher and the year.",
+ "end": "Your words, their credit!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a source.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "paraphrase",
+         "at": "full",
+         "source": "Octopuses can change color in less than a second to blend into their surroundings.",
+         "mine": "An octopus can shift its color almost instantly to match what is around it."
+        }
+       ]
+      },
+      "Here's a sentence from a book, and a student's paraphrase."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is copying a writer's words without credit okay?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Okay?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Whose idea is it?",
+      "reply": {
+       "yes": [
+        "Lots of kids copy and move on.",
+        "That's using someone's work as your own. Always give credit."
+       ],
+       "no": "Right! Let's give credit."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The paraphrase keeps the idea but uses new words.",
+       "do": [
+        {
+         "op": "compare",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Only one key word is shared, so it's a real paraphrase.",
+       "do": [
+        {
+         "op": "count",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then give credit: author, title, publisher, year.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "citation",
+         "at": "full",
+         "author": "Lee, Ana",
+         "title": "Ocean Tricks",
+         "from": "Blue Wave Press",
+         "year": "2021"
+        },
+        {
+         "op": "all",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: An octopus can match",
+        "its background fast.",
+        "B: Octopuses can change color",
+        "in less than a second."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is a paraphrase?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Paraphrase",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one uses new words?",
+      "not_yet": "Not quite yet. B copies the book's words. A says the idea in new words.",
+      "then": [],
+      "after": "A! New words, same idea."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A paraphrase puts the idea in your own words and sentence. Even then, give credit: the author, the title, the publisher and the year!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "paraphrase",
+       "at": "full",
+       "source": "Octopuses can change color in less than a second to blend into their surroundings.",
+       "mine": "An octopus can shift its color almost instantly to match what is around it."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does a paraphrase need?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A paraphrase needs",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "new words and credit",
+        "hear": "new words and credit"
+       },
+       {
+        "id": "no",
+        "t": "just new words",
+        "hear": "just new words"
+       }
+      ],
+      "right": "ok",
+      "hint": "Whose idea is it still?",
+      "not_yet": "Not quite yet. Even in your own words, the idea is the author's. Give credit too.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "p3"
+       },
+       {
+        "op": "put",
+        "id": "c3",
+        "piece": "citation",
+        "at": "full",
+        "author": "Lee, Ana",
+        "title": "Ocean Tricks",
+        "from": "Blue Wave Press",
+        "year": "2021"
+       },
+       {
+        "op": "all",
+        "id": "c3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Your words, their credit!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Your words, their credit."
+    }
+   ]
+  }
+ ]
+}

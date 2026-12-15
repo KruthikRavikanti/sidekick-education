@@ -1,0 +1,347 @@
+{
+ "id": "w-6-6-1",
+ "tag": "WRITING · TYPE AND SHARE",
+ "title": "Home row, then work together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.6-1",
+  "name": "Use technology to produce, publish, and collaborate; type three pages in one sitting",
+  "slip": "Hunts for keys one at a time"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Our volcano report",
+  "problem": "Type three pages in one sitting. Collaborate on a shared document.",
+  "kid_answer": "",
+  "answer": "Three typed pages; comments read and answered in a shared doc",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Rest your fingers on the home row so every key is a short reach. Type a little every day to build speed. In a shared document, read comments, make changes and reply.",
+ "end": "Home row, then share!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a keyboard.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "k",
+         "piece": "keyboard",
+         "at": "full"
+        }
+       ]
+      },
+      "Writing pages takes typing. Let's look at the keys."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you hunt for each key with one finger?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One finger?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Where should your fingers rest?",
+      "reply": {
+       "yes": [
+        "Lots of kids hunt and peck.",
+        "Fingers resting on the home row reach every key faster."
+       ],
+       "no": "Right! Let's find home."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Rest your fingers on the home row: A S D F and J K L.",
+       "do": [
+        {
+         "op": "home",
+         "id": "k",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Each hand covers its own side, so every key is a short reach.",
+       "do": [
+        {
+         "op": "hands",
+         "id": "k",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "In a shared document, classmates leave comments. Read them, change the draft and reply.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "k"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "sharedoc",
+         "at": "full",
+         "title": "Our Volcano Report",
+         "lines": [
+          "Volcanoes form where magma reaches the surface.",
+          "One famous volcano erupted long ago.",
+          "Its ash covered the town nearby."
+         ],
+         "big": true,
+         "comment": {
+          "who": "Ana",
+          "t": "Can we say when it erupted?",
+          "line": 1
+         }
+        },
+        {
+         "op": "edit",
+         "id": "d",
+         "i": 1,
+         "text": "One famous volcano erupted in 79 AD.",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! A classmate leaves a comment. What should you do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A comment",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "read it and reply",
+        "hear": "read it and reply"
+       },
+       {
+        "id": "no",
+        "t": "delete it",
+        "hear": "delete it"
+       }
+      ],
+      "right": "ok",
+      "hint": "How do you work together?",
+      "not_yet": "Not quite yet. Deleting it ignores your partner. Read it, make the change and reply.",
+      "then": [
+       {
+        "op": "reply",
+        "id": "d",
+        "text": "Added the date. Thanks!"
+       },
+       {
+        "op": "resolve",
+        "id": "d"
+       }
+      ],
+      "after": "Yes! Read it, change it, reply."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Rest your fingers on the home row so every key is a short reach. Type a little every day to build speed. In a shared document, read comments, make changes and reply!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "k3",
+       "piece": "keyboard",
+       "at": "full"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What helps you type faster?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Faster typing",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "home row fingers",
+        "hear": "home row fingers"
+       },
+       {
+        "id": "no",
+        "t": "one finger hunting",
+        "hear": "one finger hunting"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where do your fingers rest?",
+      "not_yet": "Not quite yet. Hunting is slow. Fingers on the home row reach every key fast.",
+      "then": [
+       {
+        "op": "home",
+        "id": "k3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Home row, then share!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Home row, then share."
+    }
+   ]
+  }
+ ]
+}

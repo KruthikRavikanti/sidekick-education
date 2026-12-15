@@ -1,0 +1,361 @@
+{
+ "id": "w-6-3-2",
+ "tag": "WRITING · DEVELOP THE SCENE",
+ "title": "Talk, slow down, describe",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.3-2",
+  "name": "Use dialogue, pacing, description",
+  "slip": "Summarizes instead of telling the scene"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The big shot",
+  "problem": "Develop events with dialogue, pacing and description. Slow down one moment in three sentences.",
+  "kid_answer": "",
+  "answer": "A developed scene; three detailed sentences",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't just sum up the big moment. Let people talk, slow the moment down, and describe what you see and hear.",
+ "end": "Slow the big moment!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a big moment.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "We won the game."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's how one writer told the big moment."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is we won the game a developed scene?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Developed?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can you see or hear anything?",
+      "reply": {
+       "yes": [
+        "Lots of kids sum up the big moment.",
+        "A scene lets the reader see, hear and feel it happen."
+       ],
+       "no": "Right! Let's build the scene."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Add dialogue: Take the shot! yelled Coach.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "dialogue",
+         "at": "full",
+         "big": true,
+         "speaker": "Coach",
+         "said": "yelled",
+         "words": "Take the shot!"
+        },
+        {
+         "op": "arrange",
+         "id": "d",
+         "tag": "last",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Slow it down: the ball wobbled on the rim for one long second.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "d"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "\"Take the shot!\" Coach yelled.",
+          "The ball wobbled on the rim."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Describe it: then it dropped, and the gym exploded.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "Then it dropped. The gym exploded.",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: I caught it and scored.",
+        "B: The ball smacked my palms.",
+        "I spun. The net swished."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one slows the moment down?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Slower",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one takes you through it step by step?",
+      "not_yet": "Not quite yet. A rushes past it. B takes the moment one beat at a time.",
+      "then": [],
+      "after": "B! One beat at a time."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't just sum up the big moment. Let people talk, slow the moment down, and describe what you see and hear!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"Take the shot!\" Coach yelled.",
+        "The ball wobbled on the rim.",
+        "Then it dropped. The gym exploded."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does a developed scene use?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A scene uses",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "dialogue and detail",
+        "hear": "dialogue and detail"
+       },
+       {
+        "id": "no",
+        "t": "one quick summary",
+        "hear": "one quick summary"
+       }
+      ],
+      "right": "ok",
+      "hint": "What did we add to we won the game?",
+      "not_yet": "Not quite yet. A summary rushes past. A scene uses dialogue, slow pacing and detail.",
+      "then": [],
+      "after": [
+       {
+        "t": "Slow the big moment!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Slow the big moment."
+    }
+   ]
+  }
+ ]
+}

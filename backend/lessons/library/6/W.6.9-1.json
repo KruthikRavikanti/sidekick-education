@@ -1,0 +1,361 @@
+{
+ "id": "w-6-9-1",
+ "tag": "WRITING · ANALYZE WITH EVIDENCE",
+ "title": "Every point gets proof",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.6.9-1",
+  "name": "Draw evidence from literary or informational texts to support analysis",
+  "slip": "Writes without evidence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Maya at lunch",
+  "problem": "Write a paragraph analyzing Maya using two pieces of text evidence. Does each point have evidence?",
+  "kid_answer": "",
+  "answer": "Maya is kind: she scoots over to make room, and she pushes her cookie toward him; check each point",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An analysis paragraph makes a claim, backs it with evidence from the text, and explains it. Check that every point you make has proof.",
+ "end": "Every point, some proof!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "What kind of person is Maya?",
+         "sentences": [
+          "Maya saw the new boy standing alone with his lunch tray.",
+          "She slid her backpack off the bench and scooted over.",
+          "\"There's room here,\" she said, and pushed her cookie toward him."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Let's write about Maya, with proof."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you analyze a character without any evidence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Without it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How would a reader know you're right?",
+      "reply": {
+       "yes": [
+        "Lots of kids write their opinion and stop.",
+        "Each point needs proof from the text."
+       ],
+       "no": "Right! Let's find proof."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Claim: Maya is kind.",
+       "do": []
+      },
+      {
+       "t": "Evidence one: she scoots over to make room. Evidence two: she pushes her cookie toward him.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 1,
+         "when": 0.3
+        },
+        {
+         "op": "light",
+         "id": "e",
+         "i": 2,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Explain: she notices someone left out and acts to help.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Maya is kind. She scoots over",
+          "and shares her cookie. She",
+          "helps someone left out."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Maya is kind: she makes room.",
+        "She is also brave."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does each point have evidence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Each point?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "brave needs proof",
+        "hear": "brave needs proof"
+       },
+       {
+        "id": "no",
+        "t": "all have proof",
+        "hear": "all have proof"
+       }
+      ],
+      "right": "ok",
+      "hint": "What proves she is brave?",
+      "not_yet": "Not quite yet. Kind has proof: she makes room. Brave has nothing behind it yet.",
+      "then": [],
+      "after": "Right! Brave needs proof too."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An analysis paragraph makes a claim, backs it with evidence from the text, and explains it. Check that every point you make has proof!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What kind of person is Maya?",
+       "sentences": [
+        "Maya saw the new boy standing alone with his lunch tray.",
+        "She slid her backpack off the bench and scooted over.",
+        "\"There's room here,\" she said, and pushed her cookie toward him."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which evidence shows Maya is kind?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Two pieces",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "scoots over, shares",
+        "hear": "scoots over, shares"
+       },
+       {
+        "id": "no",
+        "t": "has a backpack, eats",
+        "hear": "has a backpack, eats"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which actions show kindness?",
+      "not_yet": "Not quite yet. Having a backpack doesn't show kindness. Scooting over and sharing her cookie do.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 1
+       },
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Every point, some proof!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Every point, some proof."
+    }
+   ]
+  }
+ ]
+}
