@@ -283,10 +283,10 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 282,2.MD.C.8-1,2,Math,Measurement & Data,Money problems,"Know the value of pennies, nickels, dimes, quarters, and dollar bills",done,2/2.MD.C.8-1.json,pass,pass,2026-12-15 02:23,coin value not size
 283,2.MD.C.8-2,2,Math,Measurement & Data,Money problems,Count a mix of coins,done,2/2.MD.C.8-2.json,pass,pass,2026-12-15 02:21,count on by value
 284,2.MD.C.8-3,2,Math,Measurement & Data,Money problems,Solve money word problems with $ and cents,done,2/2.MD.C.8-3.json,pass,pass,2026-12-15 02:20,dollars dot cents
-285,2.MD.D.10-1,2,Math,Measurement & Data,Picture graphs and bar graphs,Draw a picture graph and a bar graph with up to 4 categories,todo,2/2.MD.D.10-1.json,,,,
-286,2.MD.D.10-2,2,Math,Measurement & Data,Picture graphs and bar graphs,"Solve put-together, take-apart, and compare problems from a graph",todo,2/2.MD.D.10-2.json,,,,
-287,2.MD.D.9-1,2,Math,Measurement & Data,Line plots of measurements,Measure several objects to the nearest unit,todo,2/2.MD.D.9-1.json,,,,
-288,2.MD.D.9-2,2,Math,Measurement & Data,Line plots of measurements,Show the data on a line plot,todo,2/2.MD.D.9-2.json,,,,
+285,2.MD.D.10-1,2,Math,Measurement & Data,Picture graphs and bar graphs,Draw a picture graph and a bar graph with up to 4 categories,done,2/2.MD.D.10-1.json,pass,pass,2026-12-15 02:27,equal steps; build bars; big graph
+286,2.MD.D.10-2,2,Math,Measurement & Data,Picture graphs and bar graphs,"Solve put-together, take-apart, and compare problems from a graph",done,2/2.MD.D.10-2.json,pass,pass,2026-12-15 02:27,how many more from a graph
+287,2.MD.D.9-1,2,Math,Measurement & Data,Line plots of measurements,Measure several objects to the nearest unit,done,2/2.MD.D.9-1.json,pass,pass,2026-12-15 02:24,"line up ends, measure each the same"
+288,2.MD.D.9-2,2,Math,Measurement & Data,Line plots of measurements,Show the data on a line plot,done,2/2.MD.D.9-2.json,pass,pass,2026-12-15 02:26,dots above lengths; big dotplot
 289,2.NBT.A.1-1,2,Math,Number & Operations in Base Ten,"Hundreds, tens, and ones",Think of 10 tens as one hundred,todo,2/2.NBT.A.1-1.json,,,,
 290,2.NBT.A.1-2,2,Math,Number & Operations in Base Ten,"Hundreds, tens, and ones","Know 100, 200, ..., 900 are hundreds with no tens or ones",todo,2/2.NBT.A.1-2.json,,,,
 291,2.NBT.A.1-3,2,Math,Number & Operations in Base Ten,"Hundreds, tens, and ones",Name the value of each digit in a 3-digit number,todo,2/2.NBT.A.1-3.json,,,,

@@ -1,0 +1,384 @@
+{
+ "id": "2-md-d-10-2",
+ "tag": "MATH · READ A GRAPH",
+ "title": "How many more?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.D.10-2",
+  "name": "Solve put-together, take-apart, and compare problems from a graph",
+  "slip": "Reads the bars wrong"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cats and birds",
+  "problem": "A graph shows 4 dogs, 6 cats, 2 birds, 5 fish. How many more cats than birds?",
+  "kid_answer": "",
+  "answer": "4",
+  "open": true
+ },
+ "facts": [
+  "6 - 2 = 4",
+  "2 + 4 = 6",
+  "4 + 5 = 9"
+ ],
+ "trick": "Read where each bar stops. How many more? Subtract.",
+ "end": "4 more cats than birds!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a bar graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "graph",
+         "at": "full",
+         "big": true,
+         "title": "Pets in our class",
+         "bars": [
+          {
+           "label": "Dogs",
+           "v": 4
+          },
+          {
+           "label": "Cats",
+           "v": 6
+          },
+          {
+           "label": "Birds",
+           "v": 2
+          },
+          {
+           "label": "Fish",
+           "v": 5
+          }
+         ],
+         "max": 6,
+         "step": 1
+        }
+       ]
+      },
+      "How many more cats than birds? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many more cats than birds?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many more?",
+      "options": [
+       {
+        "id": "6",
+        "t": "6",
+        "hear": "6"
+       },
+       {
+        "id": "4",
+        "t": "4",
+        "hear": "4"
+       }
+      ],
+      "right": "4",
+      "hint": "Compare the cats bar to the birds bar.",
+      "reply": {
+       "6": [
+        "6 is how many cats, and lots of kids stop there.",
+        "How many more means compare: cats minus birds."
+       ],
+       "4": "Yes! Let's check it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The cats bar stops at 6.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "label": "Cats",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The birds bar stops at 2.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "label": "Birds",
+         "when": 0.3
+        }
+       ]
+      },
+      "6 minus 2 is 4. There are 4 more cats."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "graph",
+       "at": "full",
+       "big": true,
+       "title": "Pets in our class",
+       "bars": [
+        {
+         "label": "Dogs",
+         "v": 4
+        },
+        {
+         "label": "Cats",
+         "v": 6
+        },
+        {
+         "label": "Birds",
+         "v": 2
+        },
+        {
+         "label": "Fish",
+         "v": 5
+        }
+       ],
+       "max": 6,
+       "step": 1
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many dogs and fish altogether?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Dogs and fish",
+      "right": 9,
+      "proof": "4 + 5 = 9",
+      "tiles": [
+       9,
+       1,
+       5
+      ],
+      "slip": 1,
+      "then": [
+       {
+        "op": "point",
+        "id": "g2",
+        "label": "Fish"
+       }
+      ],
+      "hint": "Altogether means add.",
+      "not_yet": "Not quite yet. Altogether means put them together: add."
+     }
+    },
+    {
+     "say": "9 dogs and fish!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read where each bar stops. How many more? Subtract!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "graph",
+       "at": "full",
+       "big": true,
+       "title": "Pets in our class",
+       "bars": [
+        {
+         "label": "Dogs",
+         "v": 4
+        },
+        {
+         "label": "Cats",
+         "v": 6
+        },
+        {
+         "label": "Birds",
+         "v": 2
+        },
+        {
+         "label": "Fish",
+         "v": 5
+        }
+       ],
+       "max": 6,
+       "step": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many more cats than birds?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many more?",
+      "right": 4,
+      "proof": "6 - 2 = 4",
+      "tiles": [
+       6,
+       4,
+       8
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "point",
+        "id": "g3",
+        "label": "Birds"
+       }
+      ],
+      "hint": "Cats minus birds.",
+      "not_yet": "Not quite yet. Compare the bars: 6 minus 2.",
+      "after": [
+       {
+        "t": "4 more cats than birds!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "How many more means subtract."
+    }
+   ]
+  }
+ ]
+}

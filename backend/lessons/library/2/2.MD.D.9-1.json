@@ -1,0 +1,424 @@
+{
+ "id": "2-md-d-9-1",
+ "tag": "MATH · MEASURE A GROUP",
+ "title": "Measure every one the same way",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.D.9-1",
+  "name": "Measure several objects to the nearest unit",
+  "slip": "Measures each thing a different way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Four crayons",
+  "problem": "Crayons measure 3, 4, 3, and 5 inches. How many crayons are 3 inches?",
+  "kid_answer": "",
+  "answer": "2",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 = 2",
+  "1 + 1 + 1 = 3"
+ ],
+ "trick": "Line up every end the same way, then measure. Then count the matches.",
+ "end": "2 crayons are 3 inches!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are four crayons.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "l",
+         "piece": "lengths",
+         "at": "full",
+         "items": [
+          {
+           "name": "crayon A",
+           "len": 3,
+           "color": "orange",
+           "start": 2
+          },
+          {
+           "name": "crayon B",
+           "len": 4,
+           "color": "sun",
+           "start": 0
+          },
+          {
+           "name": "crayon C",
+           "len": 3,
+           "color": "lime",
+           "start": 4
+          },
+          {
+           "name": "crayon D",
+           "len": 5,
+           "color": "cream",
+           "start": 1
+          }
+         ],
+         "aligned": false
+        }
+       ]
+      },
+      "Four crayons, not lined up. How many are 3 inches? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which way should we measure them?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How?",
+      "options": [
+       {
+        "id": "as",
+        "t": "just as they are",
+        "hear": "just as they are"
+       },
+       {
+        "id": "line",
+        "t": "line up the ends",
+        "hear": "line up the ends"
+       }
+      ],
+      "right": "line",
+      "hint": "Is it fair if they start in different spots?",
+      "reply": {
+       "as": [
+        "Lots of kids measure each one a different way.",
+        "To be fair, start every crayon at the same spot."
+       ],
+       "line": "Yes! Let's line them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Line up the ends.",
+       "do": [
+        {
+         "op": "align",
+         "id": "l",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Measure each one the same way.",
+       "do": [
+        {
+         "op": "measure",
+         "id": "l",
+         "when": 0.2
+        },
+        {
+         "op": "label",
+         "id": "l",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "3, 4, 3, 5. Two of them are 3 inches.",
+       "do": [
+        {
+         "op": "color",
+         "id": "l",
+         "name": "crayon A",
+         "style": "sun",
+         "when": 0.5
+        },
+        {
+         "op": "color",
+         "id": "l",
+         "name": "crayon C",
+         "style": "sun",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "l"
+      },
+      {
+       "op": "put",
+       "id": "l2",
+       "piece": "lengths",
+       "at": "full",
+       "items": [
+        {
+         "name": "pencil A",
+         "len": 6,
+         "color": "orange"
+        },
+        {
+         "name": "pencil B",
+         "len": 7,
+         "color": "sun"
+        },
+        {
+         "name": "pencil C",
+         "len": 6,
+         "color": "lime"
+        },
+        {
+         "name": "pencil D",
+         "len": 6,
+         "color": "cream"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many pencils are 6 inches?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "6 inches",
+      "right": 3,
+      "proof": "1 + 1 + 1 = 3",
+      "tiles": [
+       1,
+       3,
+       4
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "measure",
+        "id": "l2"
+       },
+       {
+        "op": "label",
+        "id": "l2"
+       }
+      ],
+      "hint": "Measure each one, then count the 6s.",
+      "not_yet": "Not quite yet. Count only the pencils that are 6 inches."
+     }
+    },
+    {
+     "say": "3 pencils are 6 inches!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Line up every end the same way, then measure. Then count the matches!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "l2"
+      },
+      {
+       "op": "put",
+       "id": "l3",
+       "piece": "lengths",
+       "at": "full",
+       "items": [
+        {
+         "name": "crayon A",
+         "len": 3,
+         "color": "orange",
+         "start": 2
+        },
+        {
+         "name": "crayon B",
+         "len": 4,
+         "color": "sun",
+         "start": 0
+        },
+        {
+         "name": "crayon C",
+         "len": 3,
+         "color": "lime",
+         "start": 4
+        },
+        {
+         "name": "crayon D",
+         "len": 5,
+         "color": "cream",
+         "start": 1
+        }
+       ],
+       "aligned": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many crayons are 3 inches?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3 inches",
+      "right": 2,
+      "proof": "1 + 1 = 2",
+      "tiles": [
+       1,
+       2,
+       4
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "align",
+        "id": "l3"
+       },
+       {
+        "op": "measure",
+        "id": "l3"
+       },
+       {
+        "op": "label",
+        "id": "l3"
+       }
+      ],
+      "hint": "Line them up and measure each.",
+      "not_yet": "Not quite yet. Count only the crayons that are 3 inches.",
+      "after": [
+       {
+        "t": "2 crayons are 3 inches!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Measure each one the same way."
+    }
+   ]
+  }
+ ]
+}

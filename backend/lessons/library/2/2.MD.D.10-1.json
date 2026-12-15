@@ -1,0 +1,414 @@
+{
+ "id": "2-md-d-10-1",
+ "tag": "MATH · BAR GRAPHS",
+ "title": "Make a fair bar graph",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.D.10-1",
+  "name": "Draw a picture graph and a bar graph with up to 4 categories",
+  "slip": "Spaces the scale unevenly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pets graph",
+  "problem": "Draw a bar graph: 4 dogs, 6 cats, 2 birds, 5 fish. Which bar is tallest?",
+  "kid_answer": "",
+  "answer": "Cats",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 = 2",
+  "4 + 2 = 6"
+ ],
+ "trick": "Every step on the scale is the same size. Then each bar stops at its number.",
+ "end": "Cats! The tallest bar.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an empty bar graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "graph",
+         "at": "full",
+         "big": true,
+         "title": "Pets in our class",
+         "bars": [
+          {
+           "label": "Dogs",
+           "v": 0
+          },
+          {
+           "label": "Cats",
+           "v": 0
+          },
+          {
+           "label": "Birds",
+           "v": 0
+          },
+          {
+           "label": "Fish",
+           "v": 0
+          }
+         ],
+         "max": 6,
+         "step": 1
+        }
+       ]
+      },
+      "Let's make a bar graph of pets. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "On a fair scale, the spaces between the numbers are..."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The spaces are...",
+      "options": [
+       {
+        "id": "any",
+        "t": "any size",
+        "hear": "any size"
+       },
+       {
+        "id": "same",
+        "t": "all the same",
+        "hear": "all the same"
+       }
+      ],
+      "right": "same",
+      "hint": "Would a ruler have big and small inches?",
+      "reply": {
+       "any": [
+        "Lots of kids space the numbers however they fit.",
+        "But then the bars won't be fair. Every step must be the same size, like a ruler."
+       ],
+       "same": "Yes! Let's build the bars."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Dogs: 4. The bar stops at 4.",
+       "do": [
+        {
+         "op": "set",
+         "id": "g",
+         "label": "Dogs",
+         "v": 4,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Cats: 6.",
+       "do": [
+        {
+         "op": "set",
+         "id": "g",
+         "label": "Cats",
+         "v": 6,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Birds: 2. Fish: 5.",
+       "do": [
+        {
+         "op": "set",
+         "id": "g",
+         "label": "Birds",
+         "v": 2,
+         "when": 0.2
+        },
+        {
+         "op": "set",
+         "id": "g",
+         "label": "Fish",
+         "v": 5,
+         "when": 0.6
+        }
+       ]
+      },
+      "Every step is the same size, so the bars are fair."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "graph",
+       "at": "full",
+       "big": true,
+       "title": "Pets in our class",
+       "bars": [
+        {
+         "label": "Dogs",
+         "v": 4
+        },
+        {
+         "label": "Cats",
+         "v": 6
+        },
+        {
+         "label": "Birds",
+         "v": 2
+        },
+        {
+         "label": "Fish",
+         "v": 5
+        }
+       ],
+       "max": 6,
+       "step": 1
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which bar is tallest?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tallest?",
+      "must": true,
+      "options": [
+       {
+        "id": "dogs",
+        "t": "Dogs",
+        "hear": "Dogs"
+       },
+       {
+        "id": "cats",
+        "t": "Cats",
+        "hear": "Cats"
+       },
+       {
+        "id": "fish",
+        "t": "Fish",
+        "hear": "Fish"
+       }
+      ],
+      "right": "cats",
+      "hint": "Find the bar that goes up highest.",
+      "not_yet": "Not quite yet. Look for the bar that reaches the top.",
+      "then": [
+       {
+        "op": "point",
+        "id": "g2",
+        "label": "Cats"
+       }
+      ],
+      "after": "Cats! 6 is the most."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every step on the scale is the same size. Then each bar stops at its number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "graph",
+       "at": "full",
+       "big": true,
+       "title": "Pets in our class",
+       "bars": [
+        {
+         "label": "Dogs",
+         "v": 4
+        },
+        {
+         "label": "Cats",
+         "v": 6
+        },
+        {
+         "label": "Birds",
+         "v": 0
+        },
+        {
+         "label": "Fish",
+         "v": 5
+        }
+       ],
+       "max": 6,
+       "step": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How tall should the birds bar be?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Birds bar",
+      "right": 2,
+      "proof": "1 + 1 = 2",
+      "tiles": [
+       2,
+       6,
+       4
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "set",
+        "id": "g3",
+        "label": "Birds",
+        "v": 2
+       }
+      ],
+      "hint": "There are 2 birds.",
+      "not_yet": "Not quite yet. The birds bar stops at the number of birds.",
+      "after": [
+       {
+        "t": "Cats! The tallest bar.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use equal steps on the scale."
+    }
+   ]
+  }
+ ]
+}

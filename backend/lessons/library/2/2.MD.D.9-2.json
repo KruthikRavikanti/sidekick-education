@@ -1,0 +1,388 @@
+{
+ "id": "2-md-d-9-2",
+ "tag": "MATH · LINE PLOTS",
+ "title": "A dot for each length",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.MD.D.9-2",
+  "name": "Show the data on a line plot",
+  "slip": "Plots the order of the objects, not their lengths"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Crayon plot",
+  "problem": "Make a line plot for crayon lengths 3, 4, 3, 5, 3 inches. Which length has the most dots?",
+  "kid_answer": "",
+  "answer": "3 inches (3 dots)",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 + 1 = 3",
+  "1 + 1 = 2"
+ ],
+ "trick": "Each dot goes above its length, not its place in line.",
+ "end": "3 inches has the most dots!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an empty line plot.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "dotplot",
+         "at": "full",
+         "big": true,
+         "min": 1,
+         "max": 5,
+         "step": 1,
+         "counts": {},
+         "title": "Crayon lengths (inches)"
+        }
+       ]
+      },
+      "Crayon lengths: 3, 4, 3, 5, 3 inches. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The first crayon is 3 inches. Where does its dot go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Where?",
+      "options": [
+       {
+        "id": "one",
+        "t": "above 1",
+        "hear": "above 1"
+       },
+       {
+        "id": "three",
+        "t": "above 3",
+        "hear": "above 3"
+       }
+      ],
+      "right": "three",
+      "hint": "The numbers on the line are lengths.",
+      "reply": {
+       "one": [
+        "Lots of kids put the first crayon above 1.",
+        "But the line shows lengths. A 3-inch crayon goes above 3."
+       ],
+       "three": "Yes! Let's plot them all."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "3 inches: a dot above 3.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": 3,
+         "n": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "4 inches: a dot above 4.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": 4,
+         "n": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Another 3: stack it above 3.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": 3,
+         "n": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "5 inches, then one more 3.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": 5,
+         "n": 1,
+         "when": 0.2
+        },
+        {
+         "op": "add",
+         "id": "d",
+         "v": 3,
+         "n": 1,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "dotplot",
+       "at": "full",
+       "big": true,
+       "min": 4,
+       "max": 8,
+       "step": 1,
+       "counts": {
+        "5": 1,
+        "6": 2,
+        "7": 1
+       },
+       "title": "Pencil lengths (inches)"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many pencils are 6 inches?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "6 inches",
+      "right": 2,
+      "proof": "1 + 1 = 2",
+      "tiles": [
+       1,
+       2,
+       6
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "color",
+        "id": "d2",
+        "v": 6,
+        "style": "sun"
+       }
+      ],
+      "hint": "Count the dots above 6.",
+      "not_yet": "Not quite yet. Count the dots stacked above 6."
+     }
+    },
+    {
+     "say": "2 pencils are 6 inches!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each dot goes above its length, not its place in line!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "dotplot",
+       "at": "full",
+       "big": true,
+       "min": 1,
+       "max": 5,
+       "step": 1,
+       "counts": {
+        "3": 3,
+        "4": 1,
+        "5": 1
+       },
+       "title": "Crayon lengths (inches)"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which length has the most dots?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Most dots?",
+      "must": true,
+      "options": [
+       {
+        "id": "3",
+        "t": "3 inches",
+        "hear": "3 inches"
+       },
+       {
+        "id": "4",
+        "t": "4 inches",
+        "hear": "4 inches"
+       },
+       {
+        "id": "5",
+        "t": "5 inches",
+        "hear": "5 inches"
+       }
+      ],
+      "right": "3",
+      "then": [
+       {
+        "op": "color",
+        "id": "d3",
+        "v": 3,
+        "style": "sun"
+       }
+      ],
+      "hint": "Which stack is tallest?",
+      "not_yet": "Not quite yet. Find the tallest stack of dots.",
+      "after": [
+       {
+        "t": "3 inches has the most dots!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Put each dot above its length."
+    }
+   ]
+  }
+ ]
+}
