@@ -1,0 +1,351 @@
+{
+ "id": "w-4-2-5",
+ "tag": "WRITING · REPORT ENDING",
+ "title": "End on your topic",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.2-5",
+  "name": "Provide a conclusion",
+  "slip": "No conclusion"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How sharks hunt",
+  "problem": "Write a concluding statement for a report on how sharks hunt. Does your conclusion match your topic?",
+  "kid_answer": "",
+  "answer": "With sharp senses and sharp teeth, sharks are skilled hunters.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A report needs an ending. Say the big idea again, or leave a final thought. Make sure it matches the topic.",
+ "end": "Back to the big idea!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the report topic.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Report: How sharks hunt"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Every report needs an ending. Let's write one together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this ending match the topic: and that's why I love pizza?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Matches?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is the report about pizza?",
+      "reply": {
+       "yes": [
+        "Lots of kids end on something random.",
+        "The report is about how sharks hunt. Pizza doesn't match."
+       ],
+       "no": "Right! Let's write one that matches."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "e",
+       "piece": "endings",
+       "at": "full",
+       "kinds": [
+        "restate",
+        "final thought"
+       ],
+       "cards": [
+        "Sharks are skilled hunters.",
+        "Think of the hunters below the waves."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Say the big idea again: sharks are skilled hunters.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "Sharks are skilled hunters.",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Or leave a final thought for the reader.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "Think of the hunters below the waves.",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      "Both endings match the topic: how sharks hunt."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: So sharks use sharp senses",
+        "and teeth to hunt.",
+        "B: My favorite animal is a cat."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which ending matches the report?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Matches",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one is about how sharks hunt?",
+      "not_yet": "Not quite yet. B is about cats. A goes back to how sharks hunt.",
+      "then": [],
+      "after": "A! It matches the topic."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A report needs an ending. Say the big idea again, or leave a final thought. Make sure it matches the topic!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "With sharp senses and sharp teeth,",
+        "sharks are skilled hunters."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does this ending match the topic?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Matches?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Is it about how sharks hunt?",
+      "not_yet": "Not quite yet. It talks about senses, teeth and hunting. That matches the topic.",
+      "then": [],
+      "after": [
+       {
+        "t": "Back to the big idea!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "End on your topic."
+    }
+   ]
+  }
+ ]
+}

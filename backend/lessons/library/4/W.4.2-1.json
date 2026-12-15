@@ -1,0 +1,412 @@
+{
+ "id": "w-4-2-1",
+ "tag": "WRITING · GROUP YOUR FACTS",
+ "title": "Same facts, same paragraph",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.2-1",
+  "name": "Introduce a topic and group information in paragraphs and sections",
+  "slip": "One long paragraph"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Honeybees",
+  "problem": "Write an introduction and group your information into two paragraphs with headings. Sort these six facts under two headings.",
+  "kid_answer": "",
+  "answer": "Food: nectar, pollen, honey. Jobs: building comb, laying eggs, guarding the hive.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't pour every fact into one long paragraph. Sort facts that go together under a heading, one heading per paragraph.",
+ "end": "Sort, then write!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are six facts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Bees drink nectar. Worker bees build the comb. Bees eat pollen. The queen lays the eggs. Bees store honey for winter. Guard bees protect the hive.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Six bee facts, all mixed up. Let's sort them together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should all six facts go in one long paragraph?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One paragraph?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Are they all about the same thing?",
+      "reply": {
+       "yes": [
+        "Lots of kids write one long paragraph.",
+        "Some facts are about food and some are about jobs. Group them."
+       ],
+       "no": "Right! Let's group them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Some facts are about food: nectar, pollen, honey.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "drink nectar",
+         "style": "hl",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "eat pollen",
+         "style": "hl",
+         "when": 0.5
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "store honey",
+         "style": "hl",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Some are about jobs: building, laying eggs, guarding.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "build the comb",
+         "style": "under",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "lays the eggs",
+         "style": "under",
+         "when": 0.5
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "protect the hive",
+         "style": "under",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Give each group a heading.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "Food",
+          "Jobs"
+         ],
+         "cards": [
+          "drink nectar",
+          "build comb",
+          "eat pollen",
+          "queen lays eggs"
+         ],
+         "big": true
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "drink nectar",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "build comb",
+         "bin": 1,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "eat pollen",
+         "bin": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Each heading becomes its own paragraph.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "queen lays eggs",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "Food",
+        "Jobs"
+       ],
+       "cards": [
+        "store honey",
+        "guard the hive"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort the last two facts under a heading."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b2",
+      "right": {
+       "store honey": 0,
+       "guard the hive": 1
+      },
+      "hint": "Is it about eating, or about work?",
+      "not_yet": "Not quite yet. Honey is food. Guarding the hive is a job.",
+      "after": "Honey goes with food. Guarding is a job!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't pour every fact into one long paragraph. Sort facts that go together under a heading, one heading per paragraph!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Bees drink nectar. Worker bees build the comb. Bees eat pollen. The queen lays the eggs. Bees store honey for winter. Guard bees protect the hive.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The queen lays the eggs. Which heading?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Heading",
+      "must": true,
+      "options": [
+       {
+        "id": "jobs",
+        "t": "Jobs",
+        "hear": "Jobs"
+       },
+       {
+        "id": "food",
+        "t": "Food",
+        "hear": "Food"
+       }
+      ],
+      "right": "jobs",
+      "hint": "Is laying eggs about eating or about work?",
+      "not_yet": "Not quite yet. Laying eggs isn't food. It's the queen's job.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "lays the eggs",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Sort, then write!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Sort facts under headings."
+    }
+   ]
+  }
+ ]
+}

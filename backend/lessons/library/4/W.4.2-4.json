@@ -1,0 +1,383 @@
+{
+ "id": "w-4-2-4",
+ "tag": "WRITING · EXACT WORDS",
+ "title": "Say exactly what you mean",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.2-4",
+  "name": "Use precise language and domain-specific vocabulary",
+  "slip": "Vague words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sharks eat stuff",
+  "problem": "Replace the vague word: \"Sharks eat stuff.\" Which is more precise: \"thing\" or \"fin\"?",
+  "kid_answer": "",
+  "answer": "Sharks eat fish and seals (or prey). Fin is more precise.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Swap vague words like stuff and thing for exact ones. Use the real science word when there is one, like prey or dorsal fin.",
+ "end": "Exact words!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a vague sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "swapword",
+         "at": "full",
+         "text": "Sharks eat stuff.",
+         "spot": 2,
+         "options": [
+          "prey",
+          "fish and seals"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Stuff is vague. Let's make it exact together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is more precise: thing, or fin?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More precise",
+      "options": [
+       {
+        "id": "fin",
+        "t": "fin",
+        "hear": "fin"
+       },
+       {
+        "id": "thing",
+        "t": "thing",
+        "hear": "thing"
+       }
+      ],
+      "right": "fin",
+      "hint": "Which one could you point to?",
+      "reply": {
+       "thing": [
+        "Lots of kids use vague words like thing.",
+        "Thing could be anything. Fin names the exact part."
+       ],
+       "fin": "Yes! Exact words. Let's fix more."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Stuff could mean anything.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Prey is the science word for animals that are hunted.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Or name them: fish and seals.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A thing on its back? Name it: a dorsal fin.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "s2",
+         "piece": "swapword",
+         "at": "full",
+         "text": "A shark has a thing on its back.",
+         "spot": 4,
+         "options": [
+          "fin",
+          "dorsal fin"
+         ],
+         "big": true
+        },
+        {
+         "op": "pick",
+         "id": "s2",
+         "i": 2,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "swapword",
+       "at": "full",
+       "text": "Sharks breathe through their parts.",
+       "spot": 4,
+       "options": [
+        "gills",
+        "gill slits"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which word is more exact?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More exact",
+      "must": true,
+      "options": [
+       {
+        "id": "g",
+        "t": "gills",
+        "hear": "gills"
+       },
+       {
+        "id": "p",
+        "t": "parts",
+        "hear": "parts"
+       }
+      ],
+      "right": "g",
+      "hint": "Which names exactly what they breathe through?",
+      "not_yet": "Not quite yet. Parts could be anything. Sharks breathe through gills.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "s3",
+        "i": 1
+       }
+      ],
+      "after": "Gills! That's the exact science word."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Swap vague words like stuff and thing for exact ones. Use the real science word when there is one, like prey or dorsal fin!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s3"
+      },
+      {
+       "op": "put",
+       "id": "s4",
+       "piece": "swapword",
+       "at": "full",
+       "text": "Sharks eat stuff.",
+       "spot": 2,
+       "options": [
+        "prey",
+        "fish and seals"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence is more exact?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More exact",
+      "must": true,
+      "options": [
+       {
+        "id": "prey",
+        "t": "Sharks eat prey.",
+        "hear": "Sharks eat prey."
+       },
+       {
+        "id": "stuff",
+        "t": "Sharks eat stuff.",
+        "hear": "Sharks eat stuff."
+       }
+      ],
+      "right": "prey",
+      "hint": "Which word tells exactly what they eat?",
+      "not_yet": "Not quite yet. Stuff is vague. Prey is the exact science word.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "s4",
+        "i": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Exact words!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Swap vague words for exact ones."
+    }
+   ]
+  }
+ ]
+}

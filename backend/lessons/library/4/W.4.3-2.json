@@ -1,0 +1,388 @@
+{
+ "id": "w-4-3-2",
+ "tag": "WRITING · SHOW IT",
+ "title": "Don't just tell it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.3-2",
+  "name": "Use dialogue and description to develop events",
+  "slip": "Summarizes instead of showing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "She was scared",
+  "problem": "Show the event with dialogue and description instead of telling. Change \"She was scared\" into showing.",
+  "kid_answer": "",
+  "answer": "Her hands shook as she reached for the door. \"Is someone there?\" she whispered.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Telling names the feeling. Showing lets the reader see it. Show what the character does and says, and what they hear or feel.",
+ "end": "Show what they do and say!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a telling sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "She was scared."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's show it instead of telling it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does she was scared show it, or tell it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Show or tell?",
+      "options": [
+       {
+        "id": "tell",
+        "t": "tell",
+        "hear": "tell"
+       },
+       {
+        "id": "show",
+        "t": "show",
+        "hear": "show"
+       }
+      ],
+      "right": "tell",
+      "hint": "Can you picture what she's doing?",
+      "reply": {
+       "show": [
+        "Lots of kids name the feeling and stop.",
+        "Scared is just a label. We can't see her do anything."
+       ],
+       "tell": "Right! Let's show it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "st",
+       "piece": "showtell",
+       "at": "full",
+       "big": true,
+       "telling": "She was scared.",
+       "does": "?",
+       "says": "?",
+       "senses": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "What does she do? Her hands shake as she reaches for the door.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "st",
+         "slot": "does",
+         "value": "hands shook at the door",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What does she say? Is someone there? she whispers.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "st",
+         "slot": "says",
+         "value": "\"Is someone there?\"",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What does she hear? The floor creaks.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "st",
+         "slot": "senses",
+         "value": "the floor creaked",
+         "when": 0.4
+        }
+       ]
+      },
+      "Now the reader feels scared too, and we never said scared."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "st"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "He was excited."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one shows he was excited?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows it",
+      "must": true,
+      "options": [
+       {
+        "id": "show",
+        "t": "He bounced on his toes.",
+        "hear": "He bounced on his toes."
+       },
+       {
+        "id": "tell",
+        "t": "He was very excited.",
+        "hear": "He was very excited."
+       }
+      ],
+      "right": "show",
+      "hint": "Which one can you picture?",
+      "not_yet": "Not quite yet. Very excited still tells. Bouncing on his toes shows it.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "He bounced on his toes."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "Bouncing on his toes! We can see it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Telling names the feeling. Showing lets the reader see it. Show what the character does and says, and what they hear or feel!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "She was scared."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one shows she was scared?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows it",
+      "must": true,
+      "options": [
+       {
+        "id": "show",
+        "t": "Her hands shook.",
+        "hear": "Her hands shook."
+       },
+       {
+        "id": "tell",
+        "t": "She was very scared.",
+        "hear": "She was very scared."
+       }
+      ],
+      "right": "show",
+      "hint": "Which one can you picture?",
+      "not_yet": "Not quite yet. Very scared still just tells. Shaking hands show it.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Her hands shook as she",
+         "reached for the door."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Show what they do and say!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Show what they do and say."
+    }
+   ]
+  }
+ ]
+}

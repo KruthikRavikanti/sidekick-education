@@ -1,0 +1,420 @@
+{
+ "id": "w-4-2-3",
+ "tag": "WRITING · LINK YOUR FACTS",
+ "title": "Words that connect",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.2-3",
+  "name": "Link ideas with words (another, for example, because)",
+  "slip": "No linking"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Shark teeth",
+  "problem": "Link the ideas: \"Sharks have sharp teeth. ___, a great white has about 300.\" Use \"another\" to add a fact.",
+  "kid_answer": "",
+  "answer": "For example",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Linking words show how facts connect. For example brings an example. Another adds a new fact. Because gives a reason.",
+ "end": "For example!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two facts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Sharks have sharp teeth.",
+          "___, a great white has about 300."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which words connect these? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The second sentence is an example of the first. Which words fit?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "options": [
+       {
+        "id": "fe",
+        "t": "For example",
+        "hear": "For example"
+       },
+       {
+        "id": "how",
+        "t": "However",
+        "hear": "However"
+       }
+      ],
+      "right": "fe",
+      "hint": "Does it show an example, or the other side?",
+      "reply": {
+       "how": [
+        "Lots of kids grab any linking word.",
+        "However shows the other side. This sentence gives an example, so: for example."
+       ],
+       "fe": "Yes! Let's see more linking words."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "tr",
+       "piece": "transitions",
+       "at": "full",
+       "kinds": [
+        "add",
+        "example",
+        "cause"
+       ],
+       "cards": [
+        "another",
+        "for example",
+        "because"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Another adds a new fact.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "tr",
+         "card": "another",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "For example brings an example.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "tr",
+         "card": "for example",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Because gives a reason.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "tr",
+         "card": "because",
+         "bin": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So: for example, a great white has about 300 teeth.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "tr"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Sharks have sharp teeth.",
+          "For example, a great white",
+          "has about 300."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Sharks have sharp teeth.",
+        "___ fact: they grow new",
+        "teeth all their lives."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This adds a new fact. Which word fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "an",
+        "t": "Another",
+        "hear": "Another"
+       },
+       {
+        "id": "bec",
+        "t": "Because",
+        "hear": "Because"
+       }
+      ],
+      "right": "an",
+      "hint": "Is it a reason, or one more fact?",
+      "not_yet": "Not quite yet. Because gives a reason. This adds one more fact, so: another.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Sharks have sharp teeth.",
+         "Another fact: they grow new",
+         "teeth all their lives."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "Another! It adds a new fact."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Linking words show how facts connect. For example brings an example. Another adds a new fact. Because gives a reason!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Sharks have sharp teeth.",
+        "___, a great white has about 300."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which words link these two sentences?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "fe",
+        "t": "For example",
+        "hear": "For example"
+       },
+       {
+        "id": "bec",
+        "t": "Because",
+        "hear": "Because"
+       }
+      ],
+      "right": "fe",
+      "hint": "Is it a reason, or an example?",
+      "not_yet": "Not quite yet. Because gives a reason. A great white's teeth are an example.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Sharks have sharp teeth.",
+         "For example, a great white",
+         "has about 300."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "For example!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Link facts with the right words."
+    }
+   ]
+  }
+ ]
+}

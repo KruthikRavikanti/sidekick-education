@@ -4,7 +4,7 @@ KIT.piece('write', {
   init(p) { return { lines: (p.lines || []).map((t, i) => ({ k: i, t: String(t) })), fills: {}, nk: 100, size: p.size || 'big', empty: !!p.empty }; },
   /* how many letters a line takes up once its blanks are filled (an empty blank is about two letters wide) */
   chars(s, l, li) { return TOK(l.t).reduce((n, t, i) => { const g = this.glued(t), k = g ? g[1] : slotOf(t, i, li); if (!k) return n + t.length + 1; const v = s.fills[k] !== undefined ? String(s.fills[k]).length + 1 : 2; return n + (g ? g[0].length + g[2].length : 0) + v + 1; }, 0); },
-  width(s) { return Math.max(300, Math.min(960, s.lines.reduce((m, l, li) => Math.max(m, this.chars(s, l, li) * (s.size === 'small' ? 22 : 30) + 60), 0))); },
+  width(s) { return Math.max(300, Math.min(1500, s.lines.reduce((m, l, li) => Math.max(m, this.chars(s, l, li) * (s.size === 'small' ? 22 : 30) + 60), 0))); },
   /* what sits in a filled blank: a mixed number such as "2 17/20" is drawn as a whole number and a stacked fraction, like the rest of the line */
   show(v) { const p = String(v).trim().split(/\s+/); return p.length === 2 && /^\d+$/.test(p[0]) && /^\d+\/\d+$/.test(p[1]) ? '<span>' + esc(p[0]) + ' ' + frac(p[1]) + '</span>' : frac(v); },
   /* a named blank glued to letters or a mark, like b[a]l or [a]. : [before, name, after] */

@@ -261,7 +261,8 @@
         "at": "full",
         "lines": [
          "Uniforms are simple.",
-         "For instance, every shirt is plain blue."
+         "For instance, every shirt",
+         "is plain blue."
         ],
         "size": "big"
        }

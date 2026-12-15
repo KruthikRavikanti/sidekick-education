@@ -203,3 +203,8 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   ok('argument lit evidence box overrides the evidence background', src.includes('.argb.arge.argo'));
   const r = run('argument', { claim: 'Recycling helps', reasons: [{ t: 'less trash', ev: ['trash cut in half'] }] }, [{ op: 'color', slot: 'e0_0' }]);
   ok('argument color lights the evidence box', /arge[^"]*argo|argo[^"]*arge/.test(r.html)); }
+
+// write: a long line widens the board (the player scales it to fit) instead of spilling past a 960 px cap
+{ const r = run('write', { lines: ['Sharks have skeletons'] }, [{ op: 'line', text: 'Cartilage is the bendy stuff in your ears.' }]);
+  ok('write grows past 960 for a long line', P.write.width(r.s) > 960);
+  ok('write stays within 1500', P.write.width(run('write', { lines: ['x'.repeat(80)] }).s) === 1500); }

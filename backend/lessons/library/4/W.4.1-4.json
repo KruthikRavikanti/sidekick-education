@@ -1,0 +1,371 @@
+{
+ "id": "w-4-1-4",
+ "tag": "WRITING · OPINION ENDING",
+ "title": "Close the loop",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.1-4",
+  "name": "Provide a related conclusion",
+  "slip": "Introduces new ideas at the end"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Longer recess",
+  "problem": "Write a conclusion related to your opinion. Should a conclusion add a new argument?",
+  "kid_answer": "",
+  "answer": "That is why recess should be longer: kids need to move and focus. No new argument.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A strong ending says your opinion again in new words, or leaves a final thought. Don't start a brand new argument at the end.",
+ "end": "Say it again, no new ideas!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an opinion plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Opinion: recess should be longer.",
+          "Reasons: kids move more,",
+          "and they focus better."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's write the ending together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a conclusion add a brand new argument?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New argument?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is the ending a time to start something new?",
+      "reply": {
+       "yes": [
+        "Lots of kids add one more idea at the end.",
+        "A new argument at the end leaves the reader hanging. The ending wraps up what you already said."
+       ],
+       "no": "Right! Let's wrap it up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "e",
+       "piece": "endings",
+       "at": "full",
+       "kinds": [
+        "restate",
+        "call to action"
+       ],
+       "cards": [
+        "That's why recess should be longer.",
+        "Ask the principal for more recess!"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Say your opinion again, in new words.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "That's why recess should be longer.",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Or ask the reader to act.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "Ask the principal for more recess!",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "But a new idea, like lunch is too short, doesn't fit here.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Also, lunch is too short."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Save new ideas for another piece. The ending ties up this one."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: So recess should be longer,",
+        "for our bodies and our brains.",
+        "B: Also, we need more art class."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which ending fits the opinion?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one ties back to recess?",
+      "not_yet": "Not quite yet. Art class is a new idea. A ties back to recess and its reasons.",
+      "then": [],
+      "after": "A! It wraps up the opinion."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A strong ending says your opinion again in new words, or leaves a final thought. Don't start a brand new argument at the end!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w3"
+      },
+      {
+       "op": "put",
+       "id": "w4",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Opinion: recess should be longer."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which ending fits the opinion?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Says it again",
+      "must": true,
+      "options": [
+       {
+        "id": "rest",
+        "t": "So recess should be longer!",
+        "hear": "So recess should be longer!"
+       },
+       {
+        "id": "new",
+        "t": "Lunch is too short.",
+        "hear": "Lunch is too short."
+       }
+      ],
+      "right": "rest",
+      "hint": "Which one ties back to the opinion?",
+      "not_yet": "Not quite yet. Lunch is a new idea. The ending should say the opinion about recess again.",
+      "then": [],
+      "after": [
+       {
+        "t": "Say it again, no new ideas!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Say it again. No new ideas."
+    }
+   ]
+  }
+ ]
+}

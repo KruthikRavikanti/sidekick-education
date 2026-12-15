@@ -1,0 +1,359 @@
+{
+ "id": "w-4-2-2",
+ "tag": "WRITING · BUILD IT UP",
+ "title": "Fact, definition, example",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.2-2",
+  "name": "Develop with facts, definitions, details, quotations, examples",
+  "slip": "Thin development"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Shark skeletons",
+  "problem": "Develop one paragraph with a fact, a definition, and an example. Is \"Sharks are scary\" a fact?",
+  "kid_answer": "",
+  "answer": "Sharks have skeletons made of cartilage. Cartilage is the bendy stuff in your ears. For example, a shark can twist and turn quickly. No, it is an opinion.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Make a paragraph strong with a fact, a definition of the hard word, and an example. Facts can be checked. Feelings are opinions.",
+ "end": "Fact, definition, example!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a thin paragraph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Sharks are scary.",
+          "They live in the ocean."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "This paragraph is thin. Let's build it up together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is sharks are scary a fact?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A fact?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can you check it, or is it a feeling?",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up facts and feelings.",
+        "Scary is a feeling, so it's an opinion. A fact can be checked."
+       ],
+       "no": "Right! It's an opinion. Let's add real facts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Start with a fact: sharks have skeletons made of cartilage.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Fact: sharks have skeletons",
+          "made of cartilage."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Cartilage is a hard word, so define it: the bendy stuff in your ears.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "Definition: it's the bendy",
+         "when": 0.4
+        },
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "stuff in your ears.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then an example: a shark can twist and turn quickly.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w1"
+        },
+        {
+         "op": "put",
+         "id": "w1b",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Example: a shark can",
+          "twist and turn fast."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Fact, definition, example. Now the paragraph has something to say."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1b"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "fact",
+        "definition",
+        "example"
+       ],
+       "cards": [
+        "Cartilage is bendy stuff.",
+        "For example, it can twist.",
+        "Sharks are fish."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort each sentence: fact, definition, or example?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b",
+      "right": {
+       "Sharks are fish.": 0,
+       "Cartilage is bendy stuff.": 1,
+       "For example, it can twist.": 2
+      },
+      "hint": "Look for is and for example.",
+      "not_yet": "Not quite yet. Sharks are fish is a fact. Cartilage is bendy stuff tells what a word means. For example brings an example.",
+      "after": "Fact, definition, example!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Make a paragraph strong with a fact, a definition of the hard word, and an example. Facts can be checked. Feelings are opinions!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Build it up with a fact,",
+        "a definition, and an example."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence is a definition?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A definition",
+      "must": true,
+      "options": [
+       {
+        "id": "def",
+        "t": "Cartilage is bendy stuff.",
+        "hear": "Cartilage is bendy stuff."
+       },
+       {
+        "id": "fast",
+        "t": "Sharks swim fast.",
+        "hear": "Sharks swim fast."
+       }
+      ],
+      "right": "def",
+      "hint": "Which one tells what a word means?",
+      "not_yet": "Not quite yet. Swimming fast is a fact. Cartilage is bendy stuff tells what the word means.",
+      "then": [],
+      "after": [
+       {
+        "t": "Fact, definition, example!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Fact, definition, example."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,388 @@
+{
+ "id": "w-4-3-1",
+ "tag": "WRITING · STORY OPENING",
+ "title": "Who, where, what's happening",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.3-1",
+  "name": "Orient the reader with a situation, narrator, and characters",
+  "slip": "Starts without setup"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The kite",
+  "problem": "Write an opening that introduces the narrator, the characters, and the situation. Does the reader know who and where?",
+  "kid_answer": "",
+  "answer": "My little brother Leo and I were flying our new kite at the park, until a gust carried it into a tall oak.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Before the action, set it up. Tell who is telling the story, who else is there, where they are, and what is going on.",
+ "end": "Who, where, what!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's how a story starts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Then it got stuck."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "This story starts too fast. Let's set it up together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the reader know who and where?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who and where?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who is it? What got stuck?",
+      "reply": {
+       "yes": [
+        "Lots of kids jump right into the action.",
+        "We don't know who is there, where they are, or what got stuck."
+       ],
+       "no": "Right! Let's set it up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "o",
+       "piece": "outline",
+       "at": "full",
+       "layers": [
+        {
+         "label": "Narrator",
+         "t": "?"
+        },
+        {
+         "label": "Characters",
+         "t": "?"
+        },
+        {
+         "label": "Situation",
+         "t": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Who tells it? I do: the narrator.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l0",
+         "value": "I tell the story.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Who else is there? My little brother Leo.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l1",
+         "value": "me and my brother Leo",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What's happening? Our new kite is stuck in a tall oak at the park.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l2",
+         "value": "our kite is stuck in an oak",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Put it together.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "o"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Leo and I flew our new kite",
+          "at the park, until a gust",
+          "carried it into a tall oak."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "My sister Ana and I raced",
+        "to the bus stop in the rain."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Who is telling this story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The narrator",
+      "must": true,
+      "options": [
+       {
+        "id": "i",
+        "t": "I, Ana's sister or brother",
+        "hear": "I, Ana's sister or brother"
+       },
+       {
+        "id": "ana",
+        "t": "Ana",
+        "hear": "Ana"
+       }
+      ],
+      "right": "i",
+      "hint": "Who says I?",
+      "not_yet": "Not quite yet. Ana is a character. The narrator is the one who says I: Ana's sister or brother.",
+      "then": [],
+      "after": "The I! Ana is another character."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Before the action, set it up. Tell who is telling the story, who else is there, where they are, and what is going on!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Mia and her dad hiked up",
+        "the foggy mountain trail."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does the reader know who and where?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who and where?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Can you tell who is there and where?",
+      "not_yet": "Not quite yet. It tells who (Mia and her dad) and where (a foggy mountain trail).",
+      "then": [],
+      "after": [
+       {
+        "t": "Who, where, what!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Set it up: who, where, what."
+    }
+   ]
+  }
+ ]
+}

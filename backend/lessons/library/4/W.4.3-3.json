@@ -1,0 +1,388 @@
+{
+ "id": "w-4-3-3",
+ "tag": "WRITING · TIME WORDS",
+ "title": "Move the story along",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.3-3",
+  "name": "Use transitional words to manage sequence",
+  "slip": "Choppy order"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The bus",
+  "problem": "Add a transition: \"We waited. ___ the bus came.\" Use three different transition words.",
+  "kid_answer": "",
+  "answer": "Finally, the bus came.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Time words move a story along and show order: first, next, after that, later, finally. Mix them up so it doesn't sound choppy.",
+ "end": "Finally!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "We waited and waited.",
+          "___, the bus came."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which word fits? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word fits: finally, or however?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "options": [
+       {
+        "id": "fin",
+        "t": "Finally",
+        "hear": "Finally"
+       },
+       {
+        "id": "how",
+        "t": "However",
+        "hear": "However"
+       }
+      ],
+      "right": "fin",
+      "hint": "Did the bus come after a long wait?",
+      "reply": {
+       "how": [
+        "Lots of kids grab any linking word.",
+        "However shows a contrast. After a long wait, the bus came at last: finally."
+       ],
+       "fin": "Yes! Finally shows it came at last."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Time words show order.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "First, we packed the car."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Next, we drove to the lake.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "Next, we drove to the lake.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "After that, we hiked the trail.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "After that, we hiked the trail.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Finally, we ate by the water. Four different time words, no choppy order.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "Finally, we ate by the water.",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We hiked for hours.",
+        "___, we reached the top."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which time words fit?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "al",
+        "t": "At last",
+        "hear": "At last"
+       },
+       {
+        "id": "bec",
+        "t": "Because",
+        "hear": "Because"
+       }
+      ],
+      "right": "al",
+      "hint": "Did they reach the top after a long hike?",
+      "not_yet": "Not quite yet. Because gives a reason. After hours of hiking, they reached the top at last.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "We hiked for hours.",
+         "At last, we reached the top."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "At last! It shows the long wait is over."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Time words move a story along and show order: first, next, after that, later, finally. Mix them up so it doesn't sound choppy!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We waited and waited.",
+        "___, the bus came."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "We waited and waited. Which word comes next?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "fin",
+        "t": "Finally",
+        "hear": "Finally"
+       },
+       {
+        "id": "how",
+        "t": "However",
+        "hear": "However"
+       }
+      ],
+      "right": "fin",
+      "hint": "Did it come after a long wait?",
+      "not_yet": "Not quite yet. However shows a contrast. After waiting, the bus came: finally.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "We waited and waited.",
+         "Finally, the bus came."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Finally!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Time words move the story."
+    }
+   ]
+  }
+ ]
+}

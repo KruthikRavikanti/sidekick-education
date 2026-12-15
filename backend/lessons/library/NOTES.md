@@ -315,3 +315,11 @@
 - `poem` line numbers skip the blank lines between stanzas.
 - `twotexts` with big print wants short sentences; at three longer sentences a side, the columns wrap narrow.
 - A write board's `line` op adds a line under the others. To show a fixed sentence, put away the board and put a new one; otherwise the blank and the fixed version show together.
+
+## Grade 4 writing 2 (W.4.1-4 to W.4.3-4)
+
+- Ten lessons: opinion ending (no new ideas), grouping facts under headings, fact + definition + example, linking words (another, for example), exact words (prey, dorsal fin, gills), report ending, story opening (narrator, characters, situation), show don't tell, time words, sensory details.
+- Kit fix: `write` capped its width at 960 px, about 30 letters at the big 60 px size. A longer line spilled past the board, and past its edges on a narrow board (seen as "artilage is the bendy stuff in your ear"). The robot doesn't catch it. The cap is now 1500, so the player scales a long board down to fit. Rechecked all 23 lessons with a big write line over 30 letters: all pass and look right.
+- Even so, keep big write lines to about 30 letters. Break longer sentences across lines. `scan_write_lines.py [limit]` lists lessons with longer lines.
+- `swapword` spot counts words from 0. Check it lands on the word being swapped (A0 shark1 has2 a3 thing4).
+- To show a showing sentence replacing a telling one, put a fresh board; a `line` op keeps the telling line above it.

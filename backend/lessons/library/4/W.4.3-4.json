@@ -1,0 +1,393 @@
+{
+ "id": "w-4-3-4",
+ "tag": "WRITING · SENSORY DETAILS",
+ "title": "Help the reader be there",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.3-4",
+  "name": "Use concrete words and sensory details",
+  "slip": "Generic description"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The kitchen",
+  "problem": "Add sensory details: \"The kitchen smelled ___ and sounded ___.\" Which is more concrete: \"nice food\" or \"warm cinnamon rolls\"?",
+  "kid_answer": "",
+  "answer": "The kitchen smelled like warm cinnamon rolls and sounded like sizzling bacon.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Swap general words like nice for exact details the reader can see, hear, smell, touch or taste.",
+ "end": "Warm cinnamon rolls!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence to fill in.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The kitchen smelled ___",
+          "and sounded ___."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's fill it with details together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is more concrete: nice food, or warm cinnamon rolls?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More concrete",
+      "options": [
+       {
+        "id": "cin",
+        "t": "warm cinnamon rolls",
+        "hear": "warm cinnamon rolls"
+       },
+       {
+        "id": "nice",
+        "t": "nice food",
+        "hear": "nice food"
+       }
+      ],
+      "right": "cin",
+      "hint": "Which one can you almost smell?",
+      "reply": {
+       "nice": [
+        "Lots of kids use general words like nice.",
+        "Nice food could be anything. Warm cinnamon rolls you can almost smell."
+       ],
+       "cin": "Yes! Let's add more details."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "sn",
+       "piece": "senses",
+       "at": "full",
+       "senses": [
+        "see",
+        "hear",
+        "smell"
+       ],
+       "cards": [
+        "warm cinnamon rolls",
+        "sizzling bacon",
+        "flour on the counter"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Warm cinnamon rolls: something we smell.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "sn",
+         "card": "warm cinnamon rolls",
+         "bin": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Sizzling bacon: something we hear.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "sn",
+         "card": "sizzling bacon",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Flour on the counter: something we see.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "sn",
+         "card": "flour on the counter",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now fill in the sentence.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "sn"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The kitchen smelled like warm",
+          "cinnamon rolls and sounded",
+          "like sizzling bacon."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "sn2",
+       "piece": "senses",
+       "at": "full",
+       "senses": [
+        "hear",
+        "touch"
+       ],
+       "cards": [
+        "a dog barking",
+        "a soft blanket"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them by sense."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "sn2",
+      "right": {
+       "a dog barking": 0,
+       "a soft blanket": 1
+      },
+      "hint": "Do you hear it, or feel it?",
+      "not_yet": "Not quite yet. You hear a dog barking. You feel a soft blanket.",
+      "after": "Hear the dog, feel the blanket!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Swap general words like nice for exact details the reader can see, hear, smell, touch or taste!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sn2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The kitchen smelled ___"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The kitchen smelled like what?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Smelled like",
+      "must": true,
+      "options": [
+       {
+        "id": "cin",
+        "t": "warm cinnamon rolls",
+        "hear": "warm cinnamon rolls"
+       },
+       {
+        "id": "good",
+        "t": "good stuff",
+        "hear": "good stuff"
+       }
+      ],
+      "right": "cin",
+      "hint": "Which one can you almost smell?",
+      "not_yet": "Not quite yet. Good stuff could be anything. Warm cinnamon rolls is a detail you can smell.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "The kitchen smelled like",
+         "warm cinnamon rolls."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Warm cinnamon rolls!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Exact details the reader can sense."
+    }
+   ]
+  }
+ ]
+}
