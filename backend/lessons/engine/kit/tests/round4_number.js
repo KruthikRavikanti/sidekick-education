@@ -267,3 +267,17 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   ok('coordgrid ystep labels 18', /18/.test(r.text));
   const t = run('coordgrid', { xmax: 4, ymax: 4 }, []);
   ok('coordgrid without ystep is unchanged', P.coordgrid.geo(t.s).ny === 4); }
+
+// sharedoc: a shared page with a comment, edits, a reply and resolve
+{ const base = { title: 'My Beach Day', lines: ['We got to the beach early.', 'The sand was hot.'], comment: { who: 'Sam', t: 'What did it smell like?', line: 0 } };
+  const r = run('sharedoc', base, []);
+  ok('sharedoc shows the comment and who wrote it', r.text.indexOf('What did it smell like?') >= 0 && r.text.indexOf('Sam') >= 0);
+  ok('sharedoc tints the commented line', /shsdl shcm" data-part="l0"/.test(r.html));
+  const e = run('sharedoc', base, [{ op: 'edit', i: 0, text: 'We got there early, and the air smelled salty.' }, { op: 'reply', text: 'Thanks! I added the salty air.' }, { op: 'resolve' }]);
+  ok('sharedoc edit marks the changed line', /shsdl shch" data-part="l0"/.test(e.html) && e.text.indexOf('smelled salty') >= 0);
+  ok('sharedoc reply and resolve show', e.text.indexOf('I added the salty air') >= 0 && e.text.indexOf('Resolved') >= 0 && /shdone/.test(e.html));
+  const a = run('sharedoc', Object.assign({}, base, { comment: { who: 'Sam', t: 'Add more?', line: 1 } }), [{ op: 'add', text: 'A gull swooped low.', i: 0 }]);
+  ok('sharedoc add keeps the comment on its line', a.s.cm.line === 2 && a.s.L[0].ch === true);
+  refuses('sharedoc refuses a reply with no comment', () => run('sharedoc', { lines: ['One.', 'Two.'] }, [{ op: 'reply', text: 'Hi' }]));
+  refuses('sharedoc refuses a comment on a missing line', () => run('sharedoc', { lines: ['One.', 'Two.'], comment: { t: 'Hm', line: 4 } }, []));
+  refuses('sharedoc refuses one line', () => run('sharedoc', { lines: ['One.'] }, [])); }

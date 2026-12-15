@@ -1,0 +1,392 @@
+{
+ "id": "w-5-9-1",
+ "tag": "WRITING · PROVE EACH CLAIM",
+ "title": "A detail under every claim",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.9-1",
+  "name": "Draw evidence from texts to support analysis, reflection, research",
+  "slip": "Claims with no evidence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Priya and Jon",
+  "problem": "Write a paragraph comparing two characters using evidence from the story. Does each claim have evidence?",
+  "kid_answer": "",
+  "answer": "Priya is careful: she checked the map twice. Jon is bold: he ran ahead, shouting. Yes, each claim has a detail.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Every claim about a character needs a detail from the story. I can just tell is not evidence. Point to what they did or said.",
+ "end": "Claim, then proof!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Priya checked the trail map twice before the hike. Her friend Jon ran ahead, shouting, \"We'll figure it out!\" When the path split, Priya pointed left. Jon shrugged and followed.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "How are Priya and Jon different? Let's prove it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is I can just tell evidence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Evidence?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can a reader find I can just tell in the story?",
+      "reply": {
+       "yes": [
+        "Lots of kids give a claim and stop.",
+        "A reader can't check a feeling. Point to a detail in the story."
+       ],
+       "no": "Right! Let's find details."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Priya checked the map twice.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "checked the trail map twice",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Jon ran ahead, shouting.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "ran ahead",
+         "style": "under",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now each claim gets a detail.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Priya and Jon hike differently",
+         "reasons": [
+          {
+           "t": "Priya is careful",
+           "ev": [
+            "?"
+           ]
+          },
+          {
+           "t": "Jon is bold",
+           "ev": [
+            "?"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Careful: she checked the map twice.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "e0_0",
+         "value": "she checked the map twice",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Bold: he ran ahead, shouting.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "e1_0",
+         "value": "he ran ahead, shouting",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Claim: Jon trusts Priya."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is evidence from the story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Evidence",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "He followed when she pointed.",
+        "hear": "He followed when she pointed."
+       },
+       {
+        "id": "no",
+        "t": "I think he trusts her.",
+        "hear": "I think he trusts her."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one is in the story?",
+      "not_yet": "Not quite yet. I think is a feeling. The story says he followed when she pointed.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "He followed when she pointed."
+       }
+      ],
+      "after": "Yes! That's in the story."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every claim about a character needs a detail from the story. I can just tell is not evidence. Point to what they did or said!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Priya is careful: she checked",
+        "the map twice.",
+        "Jon is bold."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does each claim have evidence?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Each has evidence?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at Jon's claim.",
+      "not_yet": "Not quite yet. Jon is bold has no detail. Add one from the story.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "Add: he ran ahead, shouting."
+       }
+      ],
+      "after": [
+       {
+        "t": "Claim, then proof!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Claim, then proof."
+    }
+   ]
+  }
+ ]
+}

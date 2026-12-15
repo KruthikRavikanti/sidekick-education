@@ -1,0 +1,401 @@
+{
+ "id": "w-5-3-1",
+ "tag": "WRITING · STORY OPENING",
+ "title": "Set the scene first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.3-1",
+  "name": "Orient the reader and organize events naturally",
+  "slip": "Confusing start"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The talent show",
+  "problem": "Write an opening that sets up the situation and characters. Would a new reader understand what is going on?",
+  "kid_answer": "",
+  "answer": "On Friday night, I waited backstage with my violin at the school talent show. Yes, a new reader knows who, where, and what is happening.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Your reader wasn't there. In the first lines, tell who, where, and what is going on. Then start the action.",
+ "end": "Set the scene first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's how a story starts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "It was finally my turn.",
+          "Everyone was staring."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Would a new reader know what's happening? Let's check."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Would a new reader know whose turn, or where they are?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Clear?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Turn for what? Where?",
+      "reply": {
+       "yes": [
+        "Lots of kids start in the middle, as if the reader was there.",
+        "A new reader can't tell who, where, or what the turn is for."
+       ],
+       "no": "Right! Let's set the scene."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "stretch",
+       "at": "full",
+       "big": true,
+       "who": "?",
+       "did": "?",
+       "where": "?",
+       "time": "?",
+       "why": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Who? I am telling it.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "who",
+         "value": "I",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Doing what? Waiting backstage with my violin.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "did",
+         "value": "waited backstage with my violin",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Where? At the school talent show.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "where",
+         "value": "at the school talent show",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "When? On Friday night. Why? I was up next.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "time",
+         "value": "on Friday night",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "why",
+         "value": "because I was up next",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Put it together. Now the action can start.",
+       "do": [
+        {
+         "op": "join",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. It was gone. I couldn't",
+        "believe it.",
+        "B. On the first day of camp, I",
+        "opened my bag. My map was gone."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which opening sets the scene?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sets the scene",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one tells where, and what is gone?",
+      "not_yet": "Not quite yet. In A, we don't know what is gone or where. B tells where and what.",
+      "then": [],
+      "after": "B! Now the reader is with you."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Your reader wasn't there. In the first lines, tell who, where, and what is going on. Then start the action!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Then he grabbed it and ran."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Would a new reader understand this opening?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New reader gets it?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who is he? What did he grab?",
+      "not_yet": "Not quite yet. We don't know who he is, what he grabbed, or where.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "Try: At the beach, my dog Rex"
+       },
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "grabbed my sandal and ran."
+       }
+      ],
+      "after": [
+       {
+        "t": "Set the scene first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Set the scene first."
+    }
+   ]
+  }
+ ]
+}

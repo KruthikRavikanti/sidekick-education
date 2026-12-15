@@ -437,3 +437,11 @@
 - Writing lessons use new topics from Grade 4 (later school start, class pet, volcanoes, sea otters, frogs and toads, photosynthesis) so a kid who saw both grades doesn't repeat.
 - essay piece: fill the hook too, or it sits as a blank through the whole Watch.
 - Every quote in a writing lesson is credited to "our science book" and is a true fact, never a made-up person.
+
+## Grade 5 writing 2 (W.5.3 to W.5.9), Grade 5 complete
+
+- New kit piece `sharedoc`: a shared page with a title and lines, a classmate's comment pinned to a line, and ops edit, add, reply, resolve, color, marks. Its style names start with `sh` because short names (`cm`, `sdc`, `sdr`) clashed with charactermap and shades. The player's colors are `--tint` and `--forest2`, not orange-tint or forest-soft.
+- bins with full sentences wrap into tall, thin cards. Two kinds of sentences sort better in `tchart` with big on.
+- `web` without big prints the spokes too small; use big with spokes of about 15 letters.
+- The paraphrase piece writes its own count (6 of the 6 key words), so the speech says the same number.
+- leads and the other kinds pieces print small; after sorting, put the chosen line on a big write board.

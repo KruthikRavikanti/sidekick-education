@@ -1,0 +1,385 @@
+{
+ "id": "w-5-6-1",
+ "tag": "WRITING · SHARE AND TYPE",
+ "title": "Answer the comment",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.6-1",
+  "name": "Use technology to produce, publish, and collaborate; type two pages in one sitting",
+  "slip": "Ignores comments"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A shared story",
+  "problem": "Type two pages in one sitting. Share a document and respond to a comment.",
+  "kid_answer": "",
+  "answer": "Keep your fingers on the home row. For a comment: read it, make the change, reply, then resolve it.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When a classmate comments, read it and make the change. Reply to say what you did. Then mark it resolved.",
+ "end": "Read, change, reply!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a shared story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "sharedoc",
+         "at": "full",
+         "title": "My Beach Day",
+         "lines": [
+          "We got to the beach early.",
+          "The sand was hot on our feet.",
+          "We built a huge sandcastle."
+         ],
+         "big": true,
+         "comment": {
+          "who": "Sam",
+          "t": "What did the beach smell like?",
+          "line": 0
+         }
+        }
+       ]
+      },
+      "Sam left a comment on your story. What do you do?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you just delete Sam's comment and move on?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Delete it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could Sam's question make the story better?",
+      "reply": {
+       "yes": [
+        "Lots of kids skip comments.",
+        "Sam's question points to a missing detail. Use it."
+       ],
+       "no": "Right! Let's answer it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Read the comment: what did the beach smell like?",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Make the change: add the salty air.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 0,
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "edit",
+         "id": "d",
+         "i": 0,
+         "text": "We got there early, and the air smelled salty.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Reply to say what you did.",
+       "do": [
+        {
+         "op": "reply",
+         "id": "d",
+         "text": "Thanks! I added the salty air.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then mark it resolved.",
+       "do": [
+        {
+         "op": "resolve",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "sharedoc",
+       "at": "full",
+       "title": "My Beach Day",
+       "lines": [
+        "We got to the beach early.",
+        "The sand was hot on our feet.",
+        "We built a huge sandcastle."
+       ],
+       "big": true,
+       "comment": {
+        "who": "Ava",
+        "t": "How big was the sandcastle?",
+        "line": 2
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which reply helps most?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best reply",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Added it: knee high!",
+        "hear": "Added it: knee high!"
+       },
+       {
+        "id": "no",
+        "t": "ok",
+        "hear": "ok"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says what you changed?",
+      "not_yet": "Not quite yet. Ok doesn't fix anything. Add the size and say so.",
+      "then": [
+       {
+        "op": "edit",
+        "id": "d2",
+        "i": 2,
+        "text": "We built a sandcastle as tall as my knees."
+       },
+       {
+        "op": "reply",
+        "id": "d2",
+        "text": "Added it: knee high!"
+       }
+      ],
+      "after": "Yes! You fixed it and said so."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a classmate comments, read it and make the change. Reply to say what you did. Then mark it resolved!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "kb",
+       "piece": "keyboard",
+       "at": "full"
+      },
+      {
+       "op": "home",
+       "id": "kb"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "To type two pages in one sitting, what helps?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Helps you type fast",
+      "must": true,
+      "options": [
+       {
+        "id": "home",
+        "t": "home row, both hands",
+        "hear": "home row, both hands"
+       },
+       {
+        "id": "one",
+        "t": "one finger, eyes down",
+        "hear": "one finger, eyes down"
+       }
+      ],
+      "right": "home",
+      "hint": "Which way uses all your fingers?",
+      "not_yet": "Not quite yet. One finger is slow. Fingers on the home row, both hands, gets two pages done.",
+      "then": [
+       {
+        "op": "hands",
+        "id": "kb"
+       }
+      ],
+      "after": [
+       {
+        "t": "Read, change, reply!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read, change, reply."
+    }
+   ]
+  }
+ ]
+}

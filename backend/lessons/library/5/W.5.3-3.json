@@ -1,0 +1,420 @@
+{
+ "id": "w-5-3-3",
+ "tag": "WRITING · TIME PHRASES",
+ "title": "Show time passing",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.3-3",
+  "name": "Use transitions to manage sequence",
+  "slip": "Then, then, then"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Camping",
+  "problem": "Add a transition phrase to show time passing. Use three varied transitions.",
+  "kid_answer": "",
+  "answer": "Two hours later, it got dark. Meanwhile, Dad lit the fire. By bedtime, the stars were out.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Swap then, then, then for phrases that show time. Two hours later moves time ahead. Meanwhile shows two things at once.",
+ "end": "Two hours later!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Then we set up the tent.",
+          "Then it got dark.",
+          "Then Dad lit the fire."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Read it out loud. How does it sound?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does then, then, then sound smooth?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Smooth?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Read the first word of each line.",
+      "reply": {
+       "yes": [
+        "Lots of kids start every sentence with then.",
+        "Then, then, then sounds choppy. Time phrases can do better."
+       ],
+       "no": "Right! Let's vary it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "time moves ahead",
+        "at the same time",
+        "near the end"
+       ],
+       "cards": [
+        "two hours later",
+        "meanwhile",
+        "by bedtime"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Two hours later moves time ahead.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "two hours later",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Meanwhile shows two things at once.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "meanwhile",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "By bedtime moves us near the end.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "by bedtime",
+         "bin": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now the story flows.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "First, we set up the tent.",
+          "Two hours later, it got dark.",
+          "Meanwhile, Dad lit the fire."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We hiked all morning.",
+        "___, we stopped for lunch."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Lunch came after the hike. Which phrase fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "noon",
+        "t": "At noon",
+        "hear": "At noon"
+       },
+       {
+        "id": "mean",
+        "t": "Meanwhile",
+        "hear": "Meanwhile"
+       }
+      ],
+      "right": "noon",
+      "hint": "Did lunch happen during the hike, or after?",
+      "not_yet": "Not quite yet. Meanwhile means at the same time. Lunch came after, so: at noon.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "We hiked all morning.",
+         "At noon, we stopped for lunch."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "At noon! Time moves ahead."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Swap then, then, then for phrases that show time. Two hours later moves time ahead. Meanwhile shows two things at once!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. Then we ate. Then we slept.",
+        "B. After dinner, we ate s'mores.",
+        "By bedtime, we were asleep."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one uses varied time phrases?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Varied",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one doesn't repeat then?",
+      "not_yet": "Not quite yet. A repeats then. B uses after dinner and by bedtime.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "After dinner, we ate s'mores.",
+         "By bedtime, we were asleep."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Two hours later!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Show time passing."
+    }
+   ]
+  }
+ ]
+}

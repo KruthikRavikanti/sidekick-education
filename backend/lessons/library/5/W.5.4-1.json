@@ -1,0 +1,379 @@
+{
+ "id": "w-5-4-1",
+ "tag": "WRITING · MATCH THE JOB",
+ "title": "Who is it for?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.4-1",
+  "name": "Produce clear writing suited to task, purpose, and audience",
+  "slip": "One style for everything"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two kinds of rain",
+  "problem": "A lab report and a birthday card: should they sound the same? Write two sentences about rain: one for a science report, one for a poem.",
+  "kid_answer": "",
+  "answer": "No. Report: Rain forms when water droplets in clouds join and fall. Poem: Soft rain sings on the roof.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Before you write, ask: what am I writing, why, and who will read it? A report uses plain, exact facts. A poem paints a feeling.",
+ "end": "Match the job!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two writing jobs.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A lab report",
+          "A birthday card"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two jobs. Should they sound alike? Let's see."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a lab report and a birthday card sound the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who reads each one, and why?",
+      "reply": {
+       "yes": [
+        "Lots of kids write everything the same way.",
+        "A report informs. A card shows you care. They need different words."
+       ],
+       "no": "Right! Let's try it with rain."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "science report",
+        "poem"
+       ],
+       "cards": [
+        "Rain forms when droplets join.",
+        "Soft rain sings on the roof.",
+        "Rain falls from clouds.",
+        "Silver drops dance down."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "A report gives exact facts: rain forms when droplets join.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "Rain forms when droplets join.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A poem paints a feeling: soft rain sings on the roof.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "Soft rain sings on the roof.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Rain falls from clouds is a plain fact.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "Rain falls from clouds.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Silver drops dance down is a picture.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "Silver drops dance down.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "For a science report on snow:",
+        "A. Snow forms from ice crystals.",
+        "B. Snow is a soft white blanket."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence fits a science report on snow?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits a report",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one is an exact fact?",
+      "not_yet": "Not quite yet. A soft white blanket is a picture for a poem. Ice crystals is the fact.",
+      "then": [],
+      "after": "A! A report gives the facts."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Before you write, ask: what am I writing, why, and who will read it? A report uses plain, exact facts. A poem paints a feeling!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "For a poem about rain:",
+        "A. Silver drops dance on the roof.",
+        "B. Rain is water from clouds."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence fits a poem about rain?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits a poem",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one paints a picture?",
+      "not_yet": "Not quite yet. Water from clouds is a plain fact. Dancing silver drops paint a picture.",
+      "then": [],
+      "after": [
+       {
+        "t": "Match the job!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Match the job."
+    }
+   ]
+  }
+ ]
+}

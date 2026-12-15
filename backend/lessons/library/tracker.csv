@@ -783,17 +783,17 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 782,W.5.2-3,5,Reading/ELA,Writing,Informative writing,"Link ideas within and across categories (in contrast, especially)",done,5/W.5.2-3.json,pass,pass,2026-12-15 11:49,"in contrast vs especially, frogs and toads"
 783,W.5.2-4,5,Reading/ELA,Writing,Informative writing,Use precise language and domain vocabulary,done,5/W.5.2-4.json,pass,pass,2026-12-15 11:51,"swapword stuff to carbon dioxide, photosynthesis, chlorophyll"
 784,W.5.2-5,5,Reading/ELA,Writing,Informative writing,Provide a conclusion,done,5/W.5.2-5.json,pass,pass,2026-12-15 11:51,outline: ending pulls three points together
-785,W.5.3-1,5,Reading/ELA,Writing,Narratives,Orient the reader and organize events naturally,todo,5/W.5.3-1.json,,,,
-786,W.5.3-2,5,Reading/ELA,Writing,Narratives,"Use dialogue, description, and pacing",todo,5/W.5.3-2.json,,,,
-787,W.5.3-3,5,Reading/ELA,Writing,Narratives,Use transitions to manage sequence,todo,5/W.5.3-3.json,,,,
-788,W.5.3-4,5,Reading/ELA,Writing,Narratives,Use concrete words and sensory details,todo,5/W.5.3-4.json,,,,
-789,W.5.3-5,5,Reading/ELA,Writing,Narratives,Provide a conclusion,todo,5/W.5.3-5.json,,,,
-790,W.5.4-1,5,Reading/ELA,Writing,"Clear, coherent writing","Produce clear writing suited to task, purpose, and audience",todo,5/W.5.4-1.json,,,,
-791,W.5.5-1,5,Reading/ELA,Writing,"Plan, revise, edit, rewrite","Strengthen writing by planning, revising, editing, rewriting, or trying a new approach",todo,5/W.5.5-1.json,,,,
-792,W.5.6-1,5,Reading/ELA,Writing,Technology and keyboarding,"Use technology to produce, publish, and collaborate; type two pages in one sitting",todo,5/W.5.6-1.json,,,,
-793,W.5.7-1,5,Reading/ELA,Writing,Short research using several sources,Conduct short research projects using several sources,todo,5/W.5.7-1.json,,,,
-794,W.5.8-1,5,Reading/ELA,Writing,"Summarize, paraphrase, list sources",Summarize or paraphrase information in notes and finished work; list sources,todo,5/W.5.8-1.json,,,,
-795,W.5.9-1,5,Reading/ELA,Writing,Use evidence from texts,"Draw evidence from texts to support analysis, reflection, research",todo,5/W.5.9-1.json,,,,
+785,W.5.3-1,5,Reading/ELA,Writing,Narratives,Orient the reader and organize events naturally,done,5/W.5.3-1.json,pass,pass,2026-12-15 11:56,"stretch: who, did, where, when, why builds a scene-setting opener"
+786,W.5.3-2,5,Reading/ELA,Writing,Narratives,"Use dialogue, description, and pacing",done,5/W.5.3-2.json,pass,pass,2026-12-15 12:00,"showtell: one second, three sentences"
+787,W.5.3-3,5,Reading/ELA,Writing,Narratives,Use transitions to manage sequence,done,5/W.5.3-3.json,pass,pass,2026-12-15 12:00,"bins: two hours later, meanwhile, by bedtime"
+788,W.5.3-4,5,Reading/ELA,Writing,Narratives,Use concrete words and sensory details,done,5/W.5.3-4.json,pass,pass,2026-12-15 11:57,"senses chart for an old attic, icy wind vs bad weather"
+789,W.5.3-5,5,Reading/ELA,Writing,Narratives,Provide a conclusion,done,5/W.5.3-5.json,pass,pass,2026-12-15 11:58,"storymap: earlier, problem, earned ending"
+790,W.5.4-1,5,Reading/ELA,Writing,"Clear, coherent writing","Produce clear writing suited to task, purpose, and audience",done,5/W.5.4-1.json,pass,pass,2026-12-15 12:03,tchart: science report vs poem sentences about rain
+791,W.5.5-1,5,Reading/ELA,Writing,"Plan, revise, edit, rewrite","Strengthen writing by planning, revising, editing, rewriting, or trying a new approach",done,5/W.5.5-1.json,pass,pass,2026-12-15 12:02,"leads: three new starts, choose the best"
+792,W.5.6-1,5,Reading/ELA,Writing,Technology and keyboarding,"Use technology to produce, publish, and collaborate; type two pages in one sitting",done,5/W.5.6-1.json,pass,pass,2026-12-15 12:01,"new sharedoc piece: read, change, reply, resolve; home row"
+793,W.5.7-1,5,Reading/ELA,Writing,Short research using several sources,Conduct short research projects using several sources,done,5/W.5.7-1.json,pass,pass,2026-12-15 12:03,"web of three sources that agree, then name them"
+794,W.5.8-1,5,Reading/ELA,Writing,"Summarize, paraphrase, list sources",Summarize or paraphrase information in notes and finished work; list sources,done,5/W.5.8-1.json,pass,pass,2026-12-15 12:03,paraphrase piece counts shared key words
+795,W.5.9-1,5,Reading/ELA,Writing,Use evidence from texts,"Draw evidence from texts to support analysis, reflection, research",done,5/W.5.9-1.json,pass,pass,2026-12-15 12:00,argument boxes: a story detail under each claim
 796,6.EE.A.1-1,6,Math,Expressions & Equations,Exponents,Write repeated multiplication with exponents,todo,6/6.EE.A.1-1.json,,,,
 797,6.EE.A.1-2,6,Math,Expressions & Equations,Exponents,Evaluate expressions with whole-number exponents,todo,6/6.EE.A.1-2.json,,,,
 798,6.EE.A.2-1,6,Math,Expressions & Equations,"Write, read, evaluate expressions with variables",Write expressions from words ('5 less than y' = y - 5),todo,6/6.EE.A.2-1.json,,,,

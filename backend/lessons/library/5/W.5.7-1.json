@@ -1,0 +1,382 @@
+{
+ "id": "w-5-7-1",
+ "tag": "WRITING · RESEARCH",
+ "title": "Three sources agree",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.7-1",
+  "name": "Conduct short research projects using several sources",
+  "slip": "Uses one source"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How bats hunt",
+  "problem": "Research a question using three sources and write a paragraph. Name your sources.",
+  "kid_answer": "",
+  "answer": "Many bats find insects by echolocation: they click and listen for echoes. Sources: a library book, a zoo website, a museum video.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "One source can be off. Check a few, see if they agree, and name each one so readers can check too.",
+ "end": "Check more than one!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a research question.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Question: How do bats",
+          "find food in the dark?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a research question. Where should we look?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is one website enough to answer it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What if that one site got it mixed up?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at the first source.",
+        "One source can be off. Check a few and see if they agree."
+       ],
+       "no": "Right! Let's check three."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "wb",
+       "piece": "web",
+       "at": "full",
+       "center": "How do bats hunt?",
+       "spokes": [
+        "?",
+        "?",
+        "?"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "A library book: many bats use echolocation.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "wb",
+         "slot": "s0",
+         "value": "Book: echolocation",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A zoo website: bats click, then listen for echoes.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "wb",
+         "slot": "s1",
+         "value": "Zoo site: clicks",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A museum video: the echoes bounce back off insects.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "wb",
+         "slot": "s2",
+         "value": "Video: echoes",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "All three agree, so we can trust it. Name them.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "wb"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Many bats find insects by",
+          "clicking and listening for echoes.",
+          "Sources: library book, zoo",
+          "website, museum video."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Why check three sources?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Why check three sources?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Because",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "to see if facts agree",
+        "hear": "to see if facts agree"
+       },
+       {
+        "id": "no",
+        "t": "to make it look long",
+        "hear": "to make it look long"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does checking do?",
+      "not_yet": "Not quite yet. Length isn't the point. Three sources let you see if the facts agree.",
+      "then": [],
+      "after": "Yes! Facts that agree are facts you can trust."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "One source can be off. Check a few, see if they agree, and name each one so readers can check too!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Name a source for",
+        "your bat paragraph."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is a source?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A source",
+      "must": true,
+      "options": [
+       {
+        "id": "zoo",
+        "t": "a zoo website",
+        "hear": "a zoo website"
+       },
+       {
+        "id": "guess",
+        "t": "my best guess",
+        "hear": "my best guess"
+       }
+      ],
+      "right": "zoo",
+      "hint": "Which one is a place the fact came from?",
+      "not_yet": "Not quite yet. A guess isn't a source. A zoo website is.",
+      "then": [],
+      "after": [
+       {
+        "t": "Check more than one!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check more than one."
+    }
+   ]
+  }
+ ]
+}

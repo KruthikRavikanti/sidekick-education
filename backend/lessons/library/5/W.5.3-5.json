@@ -1,0 +1,384 @@
+{
+ "id": "w-5-3-5",
+ "tag": "WRITING · STORY ENDING",
+ "title": "An ending you earn",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.3-5",
+  "name": "Provide a conclusion",
+  "slip": "Unearned ending"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Stage fright",
+  "problem": "Write a conclusion that follows from the story. Does the ending feel earned?",
+  "kid_answer": "",
+  "answer": "Maya found Grandma's face in the crowd, took a breath, and played. Yes, it grows from what came before.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An earned ending grows out of the story. Use something the character did or learned earlier, not a surprise rescue or it was all a dream.",
+ "end": "Grow it from the story!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the story's problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Problem: Maya froze on stage",
+          "at the talent show."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How should this end? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does then I woke up, it was all a dream feel earned?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Earned?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Did anything in the story set that up?",
+      "reply": {
+       "yes": [
+        "Lots of kids end with a quick escape.",
+        "A dream ending skips the problem. Nothing in the story led to it."
+       ],
+       "no": "Right! Let's earn the ending."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "sm",
+       "piece": "storymap",
+       "at": "full",
+       "boxes": [
+        "Earlier",
+        "Problem",
+        "Ending"
+       ],
+       "cards": []
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Earlier, Maya practiced each night with Grandma.",
+       "do": [
+        {
+         "op": "write",
+         "id": "sm",
+         "bin": 0,
+         "text": "practiced each night with Grandma",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Then the problem: she froze on stage.",
+       "do": [
+        {
+         "op": "write",
+         "id": "sm",
+         "bin": 1,
+         "text": "froze on stage",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The ending uses what came earlier: she finds Grandma's face and plays.",
+       "do": [
+        {
+         "op": "write",
+         "id": "sm",
+         "bin": 2,
+         "text": "finds Grandma in the crowd and plays",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "It's earned, because the story set it up.",
+       "do": [
+        {
+         "op": "color",
+         "id": "sm",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "sm",
+         "bin": 2,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sm"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Earlier: Leo learned wax",
+        "keeps paper dry.",
+        "Problem: his paper boat sinks."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which ending is earned?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Earned",
+      "must": true,
+      "options": [
+       {
+        "id": "wax",
+        "t": "he waxes the boat",
+        "hear": "he waxes the boat"
+       },
+       {
+        "id": "wiz",
+        "t": "a wizard fixes it",
+        "hear": "a wizard fixes it"
+       }
+      ],
+      "right": "wax",
+      "hint": "What did Leo learn earlier?",
+      "not_yet": "Not quite yet. Nothing set up a wizard. Leo learned about wax, so he waxes the boat.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "Ending: he waxes the boat."
+       }
+      ],
+      "after": "Yes! It grows from the story."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An earned ending grows out of the story. Use something the character did or learned earlier, not a surprise rescue or it was all a dream!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Ending: Suddenly, a famous",
+        "singer saved the show."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does this ending feel earned?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Earned?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Did anything earlier set up a famous singer?",
+      "not_yet": "Not quite yet. A surprise rescue skips the problem. Maya should solve it herself.",
+      "then": [],
+      "after": [
+       {
+        "t": "Grow it from the story!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Grow it from the story."
+    }
+   ]
+  }
+ ]
+}

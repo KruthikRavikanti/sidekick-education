@@ -1,0 +1,395 @@
+{
+ "id": "w-5-5-1",
+ "tag": "WRITING · TRY IT ANOTHER WAY",
+ "title": "Sometimes, start over",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.5-1",
+  "name": "Strengthen writing by planning, revising, editing, rewriting, or trying a new approach",
+  "slip": "Only fixes small words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Lost at the fair",
+  "problem": "Rewrite your opening a completely different way and choose the better one. Is starting over sometimes a good revision?",
+  "kid_answer": "",
+  "answer": "\"I spun around. Mom was gone.\" is a stronger opening than \"This is a story about the day I got lost.\" Yes, starting over can be the best revision.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Revising isn't just fixing words. Try the opening a few new ways: an action, a voice, a sound. Then pick the one that pulls readers in.",
+ "end": "Try, then choose!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an opening.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "This is a story about the day",
+          "I got lost at the fair."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "This opening works, but it's flat. Let's revise it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is starting over sometimes a good revision?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Start over?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Can a whole new start beat small fixes?",
+      "reply": {
+       "no": [
+        "Lots of kids only fix a word or two.",
+        "Sometimes the best fix is a whole new start. Try a few, then choose."
+       ],
+       "yes": "Yes! Let's try new starts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "ld",
+       "piece": "leads",
+       "at": "full",
+       "kinds": [
+        "action",
+        "dialogue",
+        "sound"
+       ],
+       "cards": []
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Start with action: I spun around. Mom was gone.",
+       "do": [
+        {
+         "op": "write",
+         "id": "ld",
+         "bin": 0,
+         "text": "I spun around. Mom was gone.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Start with a voice: Mom, I called. No answer.",
+       "do": [
+        {
+         "op": "write",
+         "id": "ld",
+         "bin": 1,
+         "text": "\"Mom?\" I called. No answer.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Start with a sound: Clang! The ride bell rang.",
+       "do": [
+        {
+         "op": "write",
+         "id": "ld",
+         "bin": 2,
+         "text": "Clang! The ride bell rang.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now choose. The action start pulls us in fastest.",
+       "do": [
+        {
+         "op": "color",
+         "id": "ld",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "That's revising: try a few, then choose.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "ld"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I spun around.",
+          "Mom was gone."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. This story is about",
+        "my lost tooth.",
+        "B. Crunch! Half my apple",
+        "came out with my tooth."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which opening pulls you in?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Pulls you in",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one makes you want to read on?",
+      "not_yet": "Not quite yet. A just announces the topic. B starts with a sound and a surprise.",
+      "then": [],
+      "after": "B! A fresh start."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Revising isn't just fixing words. Try the opening a few new ways: an action, a voice, a sound. Then pick the one that pulls readers in!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. This is about my first",
+        "camping trip.",
+        "B. Rain drummed on our tent",
+        "all night long."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which opening pulls you in?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Pulls you in",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one drops you into the moment?",
+      "not_yet": "Not quite yet. A announces the topic. B puts you in the tent with the rain.",
+      "then": [],
+      "after": [
+       {
+        "t": "Try, then choose!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Try, then choose."
+    }
+   ]
+  }
+ ]
+}

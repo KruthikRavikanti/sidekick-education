@@ -1,0 +1,386 @@
+{
+ "id": "w-5-8-1",
+ "tag": "WRITING · YOUR OWN WORDS",
+ "title": "Not just two new words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.8-1",
+  "name": "Summarize or paraphrase information in notes and finished work; list sources",
+  "slip": "Swaps a few words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Monarchs",
+  "problem": "Paraphrase this paragraph in your own words and list the source. Is changing two words paraphrasing?",
+  "kid_answer": "",
+  "answer": "Each autumn, monarchs make a very long trip to Mexico. Source: our science book. No, changing two words is still copying.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "To paraphrase, read it, look away, and say it your own way. Keep the meaning, change the words. Then write the source.",
+ "end": "Look away, then say it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fact and a try.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "pp",
+         "piece": "paraphrase",
+         "at": "full",
+         "source": "Monarch butterflies fly thousands of miles south to Mexico each fall.",
+         "mine": "Monarch butterflies fly many miles south to Mexico each fall."
+        }
+       ]
+      },
+      "Is the second one in the writer's own words? Let's check."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is changing a word or two paraphrasing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Paraphrasing?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many words are the same?",
+      "reply": {
+       "yes": [
+        "Lots of kids swap a word or two and call it theirs.",
+        "Almost every word is the same. That's still copying."
+       ],
+       "no": "Right! Let's see how close it is."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Light up the words that match.",
+       "do": [
+        {
+         "op": "compare",
+         "id": "pp",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "All six key words match. That's copying.",
+       "do": [
+        {
+         "op": "count",
+         "id": "pp",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Look away, and say it your own way.",
+       "do": [
+        {
+         "op": "compare",
+         "id": "pp",
+         "show": false,
+         "when": 0.2
+        },
+        {
+         "op": "count",
+         "id": "pp",
+         "show": false,
+         "when": 0.2
+        },
+        {
+         "op": "set",
+         "id": "pp",
+         "mine": "Each autumn, monarchs make a very long trip to Mexico.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now only two match: the names monarchs and Mexico. Same meaning, new words.",
+       "do": [
+        {
+         "op": "compare",
+         "id": "pp",
+         "when": 0.4
+        },
+        {
+         "op": "count",
+         "id": "pp",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "And list the source.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "pp"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Each autumn, monarchs make",
+          "a very long trip to Mexico.",
+          "Source: our science book"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Text: Bats sleep upside down",
+        "during the day.",
+        "A. By day, bats rest hanging",
+        "by their feet.",
+        "B. Bats sleep upside down",
+        "in the day."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is a real paraphrase?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Paraphrase",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Which one uses new words?",
+      "not_yet": "Not quite yet. B copies almost every word. A says it a new way: hanging by their feet.",
+      "then": [],
+      "after": "A! Same meaning, new words."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To paraphrase, read it, look away, and say it your own way. Keep the meaning, change the words. Then write the source!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Text: Sea turtles return to",
+        "the beach where they hatched.",
+        "Mine: Sea turtles go back to",
+        "the beach where they hatched."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is this a paraphrase?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Paraphrase?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Compare the two lines.",
+      "not_yet": "Not quite yet. Only one word changed. Say it your own way.",
+      "then": [],
+      "after": [
+       {
+        "t": "Look away, then say it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look away, then say it."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,392 @@
+{
+ "id": "w-5-3-2",
+ "tag": "WRITING · SLOW IT DOWN",
+ "title": "The big moment gets more",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.3-2",
+  "name": "Use dialogue, description, and pacing",
+  "slip": "Rushed big moment"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The race",
+  "problem": "Slow down the most important moment with dialogue and description. Stretch \"He won the race\" into three sentences.",
+  "kid_answer": "",
+  "answer": "Marcus leaned forward as his chest hit the tape. The crowd roared in his ears. \"I did it!\" he gasped.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Speed through the small stuff. Slow down the big moment. Show what the character does, says, sees, hears and feels.",
+ "end": "Slow down the big moment!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the big moment.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "He won the race."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "This is the biggest moment of the story. Let's slow it down."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should the biggest moment get one quick sentence, or a few slow ones?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The big moment gets",
+      "options": [
+       {
+        "id": "slow",
+        "t": "a few slow ones",
+        "hear": "a few slow ones"
+       },
+       {
+        "id": "quick",
+        "t": "one quick one",
+        "hear": "one quick one"
+       }
+      ],
+      "right": "slow",
+      "hint": "Is this the part the reader cares about most?",
+      "reply": {
+       "quick": [
+        "Lots of kids rush the big moment.",
+        "The big moment is what the reader came for. Give it more sentences."
+       ],
+       "slow": "Yes! Let's stretch it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "st",
+       "piece": "showtell",
+       "at": "full",
+       "big": true,
+       "telling": "He won the race.",
+       "does": "?",
+       "says": "?",
+       "senses": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "What does he do? He leans forward as his chest hits the tape.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "st",
+         "slot": "does",
+         "value": "leaned into the tape",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What does he hear? The crowd roars.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "st",
+         "slot": "senses",
+         "value": "the crowd roared",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What does he say? I did it, he gasps.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "st",
+         "slot": "says",
+         "value": "\"I did it!\" he gasped.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "One second of the story, three sentences.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "st"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Marcus leaned forward as his",
+          "chest hit the tape. The crowd",
+          "roared. \"I did it!\" he gasped."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A. She opened the gift.",
+        "It was nice.",
+        "B. She tugged the ribbon. Paper",
+        "crinkled. \"A puppy?\" she gasped."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one slows down the moment?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Slows it down",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one lets you see and hear it?",
+      "not_yet": "Not quite yet. A rushes past it. B shows what she does, hears, and says.",
+      "then": [],
+      "after": "B! The moment takes its time."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Speed through the small stuff. Slow down the big moment. Show what the character does, says, sees, hears and feels!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "He won the race.",
+        "Then we went home."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the big moment slowed down?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Slowed down?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many sentences does the big moment get?",
+      "not_yet": "Not quite yet. The win gets four words, then it's over. Slow it down.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "Try: His chest hit the tape."
+       },
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "\"I did it!\" he gasped."
+       }
+      ],
+      "after": [
+       {
+        "t": "Slow down the big moment!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Slow down the big moment."
+    }
+   ]
+  }
+ ]
+}

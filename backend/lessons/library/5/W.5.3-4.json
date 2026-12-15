@@ -1,0 +1,353 @@
+{
+ "id": "w-5-3-4",
+ "tag": "WRITING · MAKE IT REAL",
+ "title": "Details you can sense",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.5.3-4",
+  "name": "Use concrete words and sensory details",
+  "slip": "Vague description"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The old attic",
+  "problem": "Add sensory details to \"The room was old.\" Which is concrete: \"bad weather\" or \"icy wind\"?",
+  "kid_answer": "",
+  "answer": "Dust drifted in the sunlight, the floorboards creaked, and the air smelled musty. Icy wind is concrete.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Old, nice and bad are vague. Show the reader what they would see, hear, smell and feel in that place.",
+ "end": "What would you sense?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a vague sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The room was old."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Can you picture this room? Let's make it real."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you see, hear, or smell the room was old?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can you sense it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Old how?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at a vague word like old.",
+        "Old doesn't tell what you'd see, hear, or smell. Details do."
+       ],
+       "no": "Right! Let's add details."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "sn",
+       "piece": "senses",
+       "at": "full",
+       "senses": [
+        "see",
+        "hear",
+        "smell",
+        "touch"
+       ],
+       "cards": [
+        "dust in the sunlight",
+        "creaky floorboards",
+        "musty old books",
+        "a cobweb on my arm"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "See: dust drifting in the sunlight.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "sn",
+         "card": "dust in the sunlight",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Hear: the floorboards creak.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "sn",
+         "card": "creaky floorboards",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Smell: musty old books.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "sn",
+         "card": "musty old books",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      "Now the reader can stand in that room."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which sense is a cobweb on my arm?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort it",
+      "on": "sn",
+      "right": {
+       "a cobweb on my arm": 3
+      },
+      "hint": "Do you see it, hear it, or feel it on your skin?",
+      "not_yet": "Not quite yet. You feel a cobweb on your skin. That's touch.",
+      "after": "Touch! You can feel it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Old, nice and bad are vague. Show the reader what they would see, hear, smell and feel in that place!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sn"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "It was ___ outside."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is concrete: bad weather or icy wind?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More concrete",
+      "must": true,
+      "options": [
+       {
+        "id": "icy",
+        "t": "icy wind",
+        "hear": "icy wind"
+       },
+       {
+        "id": "bad",
+        "t": "bad weather",
+        "hear": "bad weather"
+       }
+      ],
+      "right": "icy",
+      "hint": "Which one can you feel?",
+      "not_yet": "Not quite yet. Bad weather is vague. Icy wind you can almost feel.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "An icy wind stung my cheeks."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "What would you sense?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "What would you sense?"
+    }
+   ]
+  }
+ ]
+}
