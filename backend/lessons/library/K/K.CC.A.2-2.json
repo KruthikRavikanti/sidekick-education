@@ -1,0 +1,76 @@
+{
+  "id": "k-cc-a-2-2",
+  "tag": "MATH · COUNTING ON",
+  "title": "Counting on into a new ten",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.A.2-2", "name": "Count forward across a decade from a given start (e.g. from 37 to 43)", "slip": "Says 30 or thirty-ten after 39"},
+  "source": {"label": "A problem like yours", "title": "Counting on", "problem": "37, 38, 39, ?", "kid_answer": "", "answer": "40", "open": true},
+  "facts": ["37 + 1 = 38", "38 + 1 = 39", "39 + 1 = 40", "40 + 1 = 41", "41 + 1 = 42", "42 + 1 = 43", "40 > 39"],
+  "trick": "After 39 comes 40. A 9 means a new ten is next.",
+  "end": "40! You crossed into the forties.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Thirty-seven, thirty-eight, thirty-nine, and then what?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "hundredchart", "at": "right", "from": 30, "to": 49}, {"op": "color", "id": "c", "n": [37, 38, 39], "style": "sun", "when": 0.6}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Thirty-nine is the last one in the thirties. What comes after it?"},
+      {"turn": {"type": "choose", "ask": "What comes after 39?",
+        "options": [{"id": "30", "t": "30", "hear": "thirty"}, {"id": "40", "t": "40", "hear": "forty"}],
+        "right": "40",
+        "hint": "The number after thirty-nine must be bigger than thirty-nine.",
+        "reply": {
+          "30": ["Thirty starts the thirties, so it sounds right. But it comes before thirty-nine.", "Let's look at the chart."],
+          "40": "Let's look at the chart and see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Thirty-nine is the last one in the thirties row.", "do": [{"op": "color", "id": "c", "n": [37, 38], "style": "none", "when": 0.2}, {"op": "mark", "id": "c", "part": "n39", "style": "ring", "when": 0.4}]},
+        {"t": "Next comes forty. It starts a brand new row.", "do": [{"op": "color", "id": "c", "n": 40, "style": "lime", "when": 0.4}]},
+        {"t": "Then the forties keep going. Forty-one, forty-two, forty-three.", "do": [{"op": "color", "id": "c", "n": 41, "style": "sun", "when": 0.45}, {"op": "color", "id": "c", "n": 42, "style": "sun", "when": 0.65}, {"op": "color", "id": "c", "n": 43, "style": "sun", "when": 0.85}]},
+        {"t": "Thirty is way back at the start of the thirties row.", "do": [{"op": "mark", "id": "c", "part": "n30", "style": "ring", "when": 0.3}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "c", "part": "n39", "style": "off"}, {"op": "mark", "id": "c", "part": "n30", "style": "off"}, {"op": "clear", "id": "c"}]},
+      {"say": "Your turn! Count from thirty-eight to forty-two. Tap each number as you say it."},
+      {"turn": {"type": "tap", "ask": "Tap 38 to 42 as you count.", "on": "c", "value": [38, 39, 40, 41, 42],
+        "hint": "Thirty-eight, thirty-nine, then the new ten, then keep going.",
+        "not_yet": "Not quite yet. Tap every number from thirty-eight to forty-two.",
+        "then": [{"op": "color", "id": "c", "n": [38, 39, 40, 41, 42], "style": "sun"}],
+        "after": "Thirty-eight, thirty-nine, forty, forty-one, forty-two. Right across the new ten."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "When the ones say nine, a new ten comes next!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "c"}, {"op": "color", "id": "c", "n": [37, 38, 39], "style": "sun"}]},
+      {"say": ["Now back to the problem.", "Thirty-seven, thirty-eight, thirty-nine. What comes next?"]},
+      {"turn": {"type": "number", "ask": "37, 38, 39, ?", "right": 40, "proof": "39 + 1 = 40", "tiles": [30, 40, 41], "slip": 30,
+        "hint": "After a nine comes a new ten.",
+        "not_yet": "Not quite yet. The number after thirty-nine is one more, so it's bigger.",
+        "then": [{"op": "color", "id": "c", "n": 40, "style": "lime"}],
+        "after": [{"t": "Forty! You crossed into the forties.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Thirty-nine, forty. That new ten won't trick you now."}
+    ]}
+  ]
+}

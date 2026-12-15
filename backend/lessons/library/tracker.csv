@@ -1,9 +1,9 @@
 n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checked_at,note
 1,K.CC.A.1-1,K,Math,Counting & Cardinality,Count to 100 by ones and tens,Say the counting sequence 1 to 20 without skipping,done,K/K.CC.A.1-1.json,pass,pass,2026-12-14 21:34,numberpath hop counting; slip 16 offered in try and finish
-2,K.CC.A.1-2,K,Math,Counting & Cardinality,Count to 100 by ones and tens,"Count by ones from 20 to 100, crossing each decade",todo,K/K.CC.A.1-2.json,,,,
-3,K.CC.A.1-3,K,Math,Counting & Cardinality,Count to 100 by ones and tens,Count by tens to 100,todo,K/K.CC.A.1-3.json,,,,
-4,K.CC.A.2-1,K,Math,Counting & Cardinality,Count forward from any number,Start counting forward from a given number instead of 1,todo,K/K.CC.A.2-1.json,,,,
-5,K.CC.A.2-2,K,Math,Counting & Cardinality,Count forward from any number,Count forward across a decade from a given start (e.g. from 37 to 43),todo,K/K.CC.A.2-2.json,,,,
+2,K.CC.A.1-2,K,Math,Counting & Cardinality,Count to 100 by ones and tens,"Count by ones from 20 to 100, crossing each decade",done,K/K.CC.A.1-2.json,pass,pass,2026-12-14 21:39,"blocks join shows 29+1 becomes a new ten; chart taps 40, 50"
+3,K.CC.A.1-3,K,Math,Counting & Cardinality,Count to 100 by ones and tens,Count by tens to 100,done,K/K.CC.A.1-3.json,pass,pass,2026-12-14 21:38,blocks add a ten per count; chart column; slip 21
+4,K.CC.A.2-1,K,Math,Counting & Cardinality,Count forward from any number,Start counting forward from a given number instead of 1,done,K/K.CC.A.2-1.json,pass,pass,2026-12-14 21:40,count on from 14; dimmed 1-13 shows already counted
+5,K.CC.A.2-2,K,Math,Counting & Cardinality,Count forward from any number,Count forward across a decade from a given start (e.g. from 37 to 43),done,K/K.CC.A.2-2.json,pass,pass,2026-12-14 21:40,chart rows by tens 30-49; slip 30
 6,K.CC.A.3-1,K,Math,Counting & Cardinality,Read and write numerals 0 to 20,Recognize numerals 0 to 20,todo,K/K.CC.A.3-1.json,,,,
 7,K.CC.A.3-2,K,Math,Counting & Cardinality,Read and write numerals 0 to 20,Write numerals 0 to 20,todo,K/K.CC.A.3-2.json,,,,
 8,K.CC.A.3-3,K,Math,Counting & Cardinality,Read and write numerals 0 to 20,"Match a numeral to a set of objects, including 0 for an empty set",todo,K/K.CC.A.3-3.json,,,,

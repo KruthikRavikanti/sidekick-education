@@ -1,0 +1,83 @@
+{
+  "id": "k-cc-a-1-3",
+  "tag": "MATH · COUNTING BY TENS",
+  "title": "Counting by tens to 100",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.A.1-3", "name": "Count by tens to 100", "slip": "Mixes in a one, like 10, 20, 21"},
+  "source": {"label": "A problem like yours", "title": "Counting by tens", "problem": "10, 20, ?, 40", "kid_answer": "", "answer": "30", "open": true},
+  "facts": ["10 + 10 = 20", "20 + 10 = 30", "30 + 10 = 40", "40 + 10 = 50", "50 + 10 = 60", "60 + 10 = 70", "70 + 10 = 80", "80 + 10 = 90", "90 + 10 = 100", "20 + 1 = 21"],
+  "trick": "Counting by tens? Every number ends in 0.",
+  "end": "30! Ten, twenty, thirty, forty.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Ten, twenty, something, forty.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "hundredchart", "at": "right"}]},
+        "We are counting by tens. Let's find the missing one together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Ten, twenty. What comes next when we count by tens?"},
+      {"turn": {"type": "choose", "ask": "10, 20, then what?",
+        "options": [{"id": "21", "t": "21", "hear": "twenty-one"}, {"id": "30", "t": "30", "hear": "thirty"}],
+        "right": "30",
+        "hint": "Counting by tens means jumping a whole ten each time.",
+        "reply": {
+          "21": ["Twenty-one does come after twenty when we count by ones.", "Counting by tens is a bigger jump. Let's watch."],
+          "30": "Let's watch the tens grow and check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "put", "id": "b", "piece": "blocks", "at": "left", "tens": 1, "ones": 0}]},
+      {"wait": 300},
+      {"say": [
+        {"t": "Here is one ten. Ten.", "do": [{"op": "color", "id": "c", "n": 10, "style": "sun", "when": 0.6}]},
+        {"t": "Add a whole ten. Twenty.", "do": [{"op": "give", "id": "b", "what": "tens", "n": 1, "when": 0.3}, {"op": "color", "id": "c", "n": 20, "style": "sun", "when": 0.7}]},
+        {"t": "Add another ten. Thirty.", "do": [{"op": "give", "id": "b", "what": "tens", "n": 1, "when": 0.3}, {"op": "color", "id": "c", "n": 30, "style": "lime", "when": 0.7}]},
+        {"t": "Each jump goes straight down one row on the chart.", "do": [{"op": "mark", "id": "b", "part": "count.tens", "style": "glow", "when": 0.4}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "color", "id": "c", "n": 30, "style": "sun"}]},
+      {"say": "Your turn! Keep counting by tens. Tap the next three numbers after thirty."},
+      {"turn": {"type": "tap", "ask": "Tap the next 3 tens after 30.", "on": "c", "value": [40, 50, 60],
+        "hint": "Go straight down from thirty, a row at a time.",
+        "not_yet": "Not quite yet. Each one ends in zero, one row down.",
+        "then": [{"op": "color", "id": "c", "n": [40, 50, 60], "style": "sun"}],
+        "after": "Forty, fifty, sixty. You jumped a whole ten each time."}},
+      {"wait": 300},
+      {"say": [
+        {"t": "Then seventy, eighty and ninety.", "do": [{"op": "hop", "id": "c", "from": 70, "by": 10, "times": 3, "when": 0.1}]},
+        "Last comes one hundred, all the way at the end."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "When you count by tens, every number ends in zero!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "c"}, {"op": "color", "id": "c", "n": [10, 20, 40], "style": "sun"}]},
+      {"say": ["Now back to the problem.", "Ten, twenty, something, forty. Which number is missing?"]},
+      {"turn": {"type": "number", "ask": "10, 20, ?, 40", "right": 30, "proof": "20 + 10 = 30", "tiles": [21, 30, 50], "slip": 21,
+        "hint": "Counting by tens, the number ends in zero.",
+        "not_yet": "Not quite yet. Jump a whole ten from twenty.",
+        "then": [{"op": "color", "id": "c", "n": 30, "style": "lime"}],
+        "after": [{"t": "Thirty! Ten, twenty, thirty, forty.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "You counted by tens all the way to one hundred."}
+    ]}
+  ]
+}

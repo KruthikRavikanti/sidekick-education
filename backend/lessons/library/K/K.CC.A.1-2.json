@@ -1,0 +1,87 @@
+{
+  "id": "k-cc-a-1-2",
+  "tag": "MATH · COUNTING TO 100",
+  "title": "When a new ten starts",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.A.1-2", "name": "Count by ones from 20 to 100, crossing each decade", "slip": "Says twenty-ten after 29"},
+  "source": {"label": "A problem like yours", "title": "Counting", "problem": "What comes after 29?", "kid_answer": "", "answer": "30", "open": true},
+  "facts": ["29 + 1 = 30", "20 + 9 = 29", "9 + 1 = 10", "10 + 10 + 10 = 30", "39 + 1 = 40", "49 + 1 = 50", "28 + 1 = 29"],
+  "trick": "After a 9, a new ten starts.",
+  "end": "30! A brand new ten.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "What number comes after twenty-nine?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "hundredchart", "at": "right", "from": 21, "to": 50}, {"op": "mark", "id": "c", "part": "n29", "style": "sun", "when": 0.6}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": ["Twenty-eight, twenty-nine.", "What do you say next?"]},
+      {"turn": {"type": "choose", "ask": "What comes after 29?",
+        "options": [{"id": "tt", "t": "twenty-ten", "hear": "twenty-ten"}, {"id": "30", "t": "30", "hear": "thirty"}],
+        "right": "30",
+        "hint": "Think about what happens after you count nine ones.",
+        "reply": {
+          "tt": ["Lots of kids say that one. It sounds like it fits.", "Let's build it and see what really comes next."],
+          "30": "Let's build it and see why it's thirty."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "mark", "id": "c", "part": "n29", "style": "off"}, {"op": "put", "id": "b", "piece": "blocks", "at": "left", "tens": 2, "ones": 9}]},
+      {"wait": 300},
+      {"say": [
+        {"t": "Here is twenty-nine. Two tens and nine ones.", "do": [{"op": "mark", "id": "b", "part": "count.tens", "style": "glow", "when": 0.4}, {"op": "mark", "id": "b", "part": "count.ones", "style": "glow", "when": 0.75}]},
+        {"t": "Add one more one. Now there are ten ones.", "do": [{"op": "give", "id": "b", "what": "ones", "n": 1, "when": 0.3}]},
+        {"t": "Ten ones snap together into a new ten.", "do": [{"op": "join", "id": "b", "to": "tens", "when": 0.4}]},
+        {"t": "Three tens. That's thirty!", "do": [{"op": "mark", "id": "b", "part": "count.ones", "style": "off", "when": 0.1}, {"op": "color", "id": "c", "n": 30, "style": "lime", "when": 0.5}]}
+      ]},
+      {"wait": 300},
+      {"say": "On the chart, thirty ends the row. Then a new row starts."},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "color", "id": "c", "n": 39, "style": "sun"}]},
+      {"say": "Your turn! Here is thirty-nine. Tap the number that comes right after it."},
+      {"turn": {"type": "tap", "ask": "Tap the number after 39.", "on": "c", "value": [40],
+        "hint": "Thirty-nine has nine ones. One more starts a new ten.",
+        "not_yet": "Not quite yet. After thirty-nine, a new ten starts. Look at the end of the row.",
+        "then": [{"op": "color", "id": "c", "n": 40, "style": "lime"}],
+        "after": "Forty! Thirty-nine, then a brand new ten."}},
+      {"wait": 300},
+      {"say": "One more. Tap the number that comes after forty-nine."},
+      {"turn": {"type": "tap", "ask": "Tap the number after 49.", "on": "c", "value": [50],
+        "hint": "Look for the number at the end of that row.",
+        "not_yet": "Not quite yet. After forty-nine comes a new ten.",
+        "then": [{"op": "color", "id": "c", "n": 50, "style": "lime"}],
+        "after": "Fifty! You crossed into a new ten again."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "After a nine, a new ten starts!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "c"}, {"op": "color", "id": "c", "n": 29, "style": "sun"}]},
+      {"say": ["Now back to the problem.", "What number comes after twenty-nine?"]},
+      {"turn": {"type": "number", "ask": "What comes after 29?", "right": 30, "proof": "29 + 1 = 30", "tiles": [20, 30, 40],
+        "hint": "Twenty-nine has nine ones. One more makes a new ten.",
+        "not_yet": "Not quite yet. Two tens and nine ones, plus one more. How many tens now?",
+        "then": [{"op": "color", "id": "c", "n": 30, "style": "lime"}],
+        "after": [{"t": "Thirty! A brand new ten.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Twenty-nine, thirty. You crossed into a new ten."}
+    ]}
+  ]
+}

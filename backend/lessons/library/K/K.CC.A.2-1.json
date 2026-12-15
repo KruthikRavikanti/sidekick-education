@@ -1,0 +1,77 @@
+{
+  "id": "k-cc-a-2-1",
+  "tag": "MATH · COUNTING ON",
+  "title": "Start counting from any number",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.A.2-1", "name": "Start counting forward from a given number instead of 1", "slip": "Starts again at 1 every time"},
+  "source": {"label": "A problem like yours", "title": "Counting on", "problem": "Count on: 14, 15, ?", "kid_answer": "", "answer": "16", "open": true},
+  "facts": ["14 + 1 = 15", "15 + 1 = 16", "16 + 1 = 17", "9 + 1 = 10", "10 + 1 = 11", "11 + 1 = 12", "12 + 1 = 13"],
+  "trick": "Start right on the number. No need to begin at 1.",
+  "end": "16! You started right on 14.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Fourteen, fifteen, and what comes next?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "numberpath", "at": "full", "to": 20, "on": 14}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": ["The counter is on fourteen.", "Where should you start counting?"]},
+      {"turn": {"type": "choose", "ask": "Where do you start counting?",
+        "options": [{"id": "one", "t": "Back at 1", "hear": "Back at one"}, {"id": "here", "t": "Right on 14", "hear": "Right on fourteen"}],
+        "right": "here",
+        "hint": "The counter already shows fourteen. Do you need to count up to it again?",
+        "reply": {
+          "one": ["Lots of kids start at one every time. That works, but it takes a long time.", "Watch a faster way."],
+          "here": "Yes. Fourteen is already counted. Watch how fast that is."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "The counter is already on fourteen.", "do": [{"op": "color", "id": "p", "n": 14, "style": "sun", "when": 0.5}]},
+        {"t": "All the numbers before it are already counted.", "do": [{"op": "mark", "id": "p", "part": "n1", "style": "dim", "when": 0.3}, {"op": "mark", "id": "p", "part": "n2", "style": "dim", "when": 0.3}, {"op": "mark", "id": "p", "part": "n3", "style": "dim", "when": 0.3}, {"op": "mark", "id": "p", "part": "n4", "style": "dim", "when": 0.3}, {"op": "mark", "id": "p", "part": "n5", "style": "dim", "when": 0.3}, {"op": "mark", "id": "p", "part": "n6", "style": "dim", "when": 0.3}, {"op": "mark", "id": "p", "part": "n7", "style": "dim", "when": 0.3}, {"op": "mark", "id": "p", "part": "n8", "style": "dim", "when": 0.3}, {"op": "mark", "id": "p", "part": "n9", "style": "dim", "when": 0.3}, {"op": "mark", "id": "p", "part": "n10", "style": "dim", "when": 0.3}, {"op": "mark", "id": "p", "part": "n11", "style": "dim", "when": 0.3}, {"op": "mark", "id": "p", "part": "n12", "style": "dim", "when": 0.3}, {"op": "mark", "id": "p", "part": "n13", "style": "dim", "when": 0.3}]},
+        {"t": "So we keep going from fourteen. Hop. Fifteen.", "do": [{"op": "hop", "id": "p", "n": 1, "when": 0.2}]},
+        {"t": "Hop. Sixteen.", "do": [{"op": "hop", "id": "p", "n": 1, "when": 0.2}, {"op": "color", "id": "p", "n": 16, "style": "lime", "when": 0.4}]},
+        "No need to say one, two, three all over again."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "p", "part": "n1", "style": "off"}, {"op": "mark", "id": "p", "part": "n2", "style": "off"}, {"op": "mark", "id": "p", "part": "n3", "style": "off"}, {"op": "mark", "id": "p", "part": "n4", "style": "off"}, {"op": "mark", "id": "p", "part": "n5", "style": "off"}, {"op": "mark", "id": "p", "part": "n6", "style": "off"}, {"op": "mark", "id": "p", "part": "n7", "style": "off"}, {"op": "mark", "id": "p", "part": "n8", "style": "off"}, {"op": "mark", "id": "p", "part": "n9", "style": "off"}, {"op": "mark", "id": "p", "part": "n10", "style": "off"}, {"op": "mark", "id": "p", "part": "n11", "style": "off"}, {"op": "mark", "id": "p", "part": "n12", "style": "off"}, {"op": "mark", "id": "p", "part": "n13", "style": "off"}, {"op": "color", "id": "p", "n": [14, 16], "style": "none"}, {"op": "go", "id": "p", "to": 9}]},
+      {"say": "Your turn! The counter starts on nine. Start right there and hop to thirteen."},
+      {"turn": {"type": "adjust", "ask": "Start on 9. Hop to 13.", "on": "p", "right": 13,
+        "hint": "Say nine, then hop and say ten, eleven, twelve, thirteen.",
+        "not_yet": "Not quite yet. Hop one square at a time until the counter is on thirteen.",
+        "then": [{"op": "color", "id": "p", "n": [10, 11, 12, 13], "style": "sun"}],
+        "after": "Ten, eleven, twelve, thirteen. You started right on nine."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Start right on the number. You don't have to begin at one!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "color", "id": "p", "n": [10, 11, 12, 13], "style": "none"}, {"op": "go", "id": "p", "to": 15}, {"op": "color", "id": "p", "n": [14, 15], "style": "sun"}]},
+      {"say": ["Now back to the problem.", "Fourteen, fifteen. Start right there. What comes next?"]},
+      {"turn": {"type": "number", "ask": "14, 15, ?", "right": 16, "proof": "15 + 1 = 16", "tiles": [13, 16, 17],
+        "hint": "Hop one square from fifteen.",
+        "not_yet": "Not quite yet. Start on fifteen and say the very next number.",
+        "then": [{"op": "hop", "id": "p", "n": 1}, {"op": "color", "id": "p", "n": 16, "style": "lime"}],
+        "after": [{"t": "Sixteen! You started right on fourteen.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Starting in the middle is quick. Nice counting."}
+    ]}
+  ]
+}
