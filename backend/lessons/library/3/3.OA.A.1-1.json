@@ -1,0 +1,365 @@
+{
+ "id": "3-oa-a-1-1",
+ "tag": "MATH · MULTIPLY",
+ "title": "Times means groups of",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.A.1-1",
+  "name": "Read 5 x 7 as 5 groups of 7",
+  "slip": "Thinks 5 x 7 means 5 + 7"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "5 × 7",
+  "problem": "What does 5 × 7 mean: 5 groups of 7, or 5 and 7 more?",
+  "kid_answer": "",
+  "answer": "5 groups of 7",
+  "open": true
+ },
+ "facts": [
+  "7 + 7 + 7 + 7 + 7 = 35",
+  "5 × 7 = 35",
+  "4 × 6 = 24",
+  "6 + 6 + 6 + 6 = 24",
+  "4 + 6 = 10"
+ ],
+ "trick": "Read × as \"groups of\". 5 × 7 is 5 groups of 7.",
+ "end": "5 groups of 7!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "5 × 7"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What does 5 × 7 mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does 5 × 7 mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5 × 7 is",
+      "options": [
+       {
+        "id": "g",
+        "t": "5 groups of 7",
+        "hear": "5 groups of 7"
+       },
+       {
+        "id": "p",
+        "t": "5 and 7 more",
+        "hear": "5 and 7 more"
+       }
+      ],
+      "right": "g",
+      "hint": "Read × as groups of.",
+      "reply": {
+       "p": [
+        "Lots of kids think times means add the two numbers.",
+        "But × means groups of. 5 × 7 is 5 groups, with 7 in each."
+       ],
+       "g": "Yes! Let's see the groups."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "groups",
+       "at": "full",
+       "groups": 5,
+       "each": 7,
+       "icon": "dot",
+       "sentence": "none"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Read × as groups of. Here are 5 groups.",
+      {
+       "t": "Each group has 7.",
+       "do": [
+        {
+         "op": "sentence",
+         "id": "g",
+         "form": "words",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "7 + 7 + 7 + 7 + 7 = 35.",
+       "do": [
+        {
+         "op": "sentence",
+         "id": "g",
+         "form": "add",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So 5 × 7 = 35.",
+       "do": [
+        {
+         "op": "sentence",
+         "id": "g",
+         "form": "times",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "groups",
+       "at": "full",
+       "groups": 4,
+       "each": 6,
+       "icon": "apple",
+       "sentence": "none"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 4 bags hold 6 apples each. How many apples?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many apples?",
+      "right": 24,
+      "proof": "4 × 6 = 24",
+      "tiles": [
+       10,
+       24,
+       46
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "sentence",
+        "id": "g2",
+        "form": "all"
+       }
+      ],
+      "hint": "4 groups of 6.",
+      "not_yet": "Not quite yet. It's 4 groups of 6, not 4 and 6.",
+      "after": "24 apples! 4 groups of 6."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read × as \"groups of\". 5 × 7 is 5 groups of 7!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "5 × 7"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does 5 × 7 mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5 × 7 is",
+      "must": true,
+      "options": [
+       {
+        "id": "g",
+        "t": "5 groups of 7",
+        "hear": "5 groups of 7"
+       },
+       {
+        "id": "p",
+        "t": "5 and 7 more",
+        "hear": "5 and 7 more"
+       }
+      ],
+      "right": "g",
+      "hint": "Read × as groups of.",
+      "not_yet": "Not quite yet. × means groups of: 5 groups of 7.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "5 groups of 7 = 35"
+       }
+      ],
+      "after": [
+       {
+        "t": "5 groups of 7!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "× means groups of."
+    }
+   ]
+  }
+ ]
+}

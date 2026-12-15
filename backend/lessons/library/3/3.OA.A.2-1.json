@@ -1,0 +1,348 @@
+{
+ "id": "3-oa-a-2-1",
+ "tag": "MATH · DIVIDE",
+ "title": "Share it out fairly",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.A.2-1",
+  "name": "Read 56 / 8 as sharing 56 into 8 equal groups",
+  "slip": "Thinks division is just taking away"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sharing cookies",
+  "problem": "24 cookies are shared equally among 6 kids. How many does each kid get?",
+  "kid_answer": "",
+  "answer": "4",
+  "open": true
+ },
+ "facts": [
+  "24 ÷ 6 = 4",
+  "6 × 4 = 24",
+  "24 - 6 = 18",
+  "35 ÷ 5 = 7",
+  "5 × 7 = 35",
+  "35 - 5 = 30"
+ ],
+ "trick": "Sharing means dealing out one at a time, until all the groups are equal.",
+ "end": "4 each!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are 24 cookies and 6 kids.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "share",
+         "at": "full",
+         "total": 24,
+         "plates": 6,
+         "icon": "cookie",
+         "holder": "for each friend"
+        }
+       ]
+      },
+      "How many cookies does each kid get? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "24 cookies, 6 kids. How many each?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Each kid gets",
+      "options": [
+       {
+        "id": "18",
+        "t": "18",
+        "hear": "18"
+       },
+       {
+        "id": "4",
+        "t": "4",
+        "hear": "4"
+       }
+      ],
+      "right": "4",
+      "hint": "Deal them out one at a time.",
+      "reply": {
+       "18": [
+        "Lots of kids take 6 away from 24.",
+        "But sharing means every kid gets the same. Let's deal them out."
+       ],
+       "4": "Yes! Let's deal them out."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Give each kid one cookie, one round at a time.",
+       "do": [
+        {
+         "op": "deal",
+         "id": "s",
+         "rounds": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Keep dealing until the cookies are gone.",
+       "do": [
+        {
+         "op": "all",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Each kid gets 4. 24 ÷ 6 = 4.",
+       "do": [
+        {
+         "op": "write",
+         "id": "s",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "share",
+       "at": "full",
+       "total": 35,
+       "plates": 5,
+       "icon": "star",
+       "holder": "for each friend"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 35 stickers shared by 5 kids. How many each?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Each kid gets",
+      "right": 7,
+      "proof": "35 ÷ 5 = 7",
+      "tiles": [
+       30,
+       7,
+       40
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "all",
+        "id": "s2"
+       },
+       {
+        "op": "write",
+        "id": "s2",
+        "show": true
+       }
+      ],
+      "hint": "5 × what = 35?",
+      "not_yet": "Not quite yet. Share them out: 5 × 7 = 35.",
+      "after": "7 each! 35 ÷ 5 = 7."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Sharing means dealing out one at a time, until all the groups are equal!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "share",
+       "at": "full",
+       "total": 24,
+       "plates": 6,
+       "icon": "cookie",
+       "holder": "for each friend"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "24 cookies, 6 kids. How many each?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Each kid gets",
+      "right": 4,
+      "proof": "24 ÷ 6 = 4",
+      "tiles": [
+       18,
+       4,
+       30
+      ],
+      "slip": 18,
+      "then": [
+       {
+        "op": "all",
+        "id": "s3"
+       },
+       {
+        "op": "write",
+        "id": "s3",
+        "show": true
+       }
+      ],
+      "hint": "Deal them out fairly.",
+      "not_yet": "Not quite yet. Share all 24 into 6 equal groups.",
+      "after": [
+       {
+        "t": "4 each!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Deal them out until it's fair."
+    }
+   ]
+  }
+ ]
+}

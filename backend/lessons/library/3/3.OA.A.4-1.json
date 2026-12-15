@@ -1,0 +1,369 @@
+{
+ "id": "3-oa-a-4-1",
+ "tag": "MATH · MISSING FACTOR",
+ "title": "How many 8s make 48?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.A.4-1",
+  "name": "Find the unknown factor in 8 x ? = 48",
+  "slip": "Multiplies 8 by 48 or subtracts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "8 × ? = 48",
+  "problem": "8 × ? = 48",
+  "kid_answer": "",
+  "answer": "6",
+  "open": true
+ },
+ "facts": [
+  "8 × 6 = 48",
+  "48 ÷ 8 = 6",
+  "48 - 8 = 40",
+  "8 + 8 = 16",
+  "16 + 8 = 24",
+  "24 + 8 = 32",
+  "32 + 8 = 40",
+  "40 + 8 = 48",
+  "63 ÷ 7 = 9",
+  "9 × 7 = 63",
+  "63 - 7 = 56"
+ ],
+ "trick": "Count by the number you know until you reach the total. Or divide.",
+ "end": "6!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fact with a number missing.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "factfamily",
+         "at": "full",
+         "nums": [
+          8,
+          6,
+          48
+         ],
+         "sign": "×"
+        },
+        {
+         "op": "hide",
+         "id": "f",
+         "corner": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      "8 times what is 48? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "8 times what is 48?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The missing number",
+      "options": [
+       {
+        "id": "40",
+        "t": "40",
+        "hear": "40"
+       },
+       {
+        "id": "6",
+        "t": "6",
+        "hear": "6"
+       }
+      ],
+      "right": "6",
+      "hint": "How many 8s make 48?",
+      "reply": {
+       "40": [
+        "Lots of kids take 8 away from 48.",
+        "But it's times. How many 8s make 48?"
+       ],
+       "6": "Yes! Let's count 8s."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Count by 8s to 48.",
+      "8, 16, 24, 32, 40, 48.",
+      {
+       "t": "That's 6 eights. So 8 × 6 = 48.",
+       "do": [
+        {
+         "op": "hide",
+         "id": "f",
+         "corner": -1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Division says it too: 48 ÷ 8 = 6.",
+       "do": [
+        {
+         "op": "show",
+         "id": "f",
+         "n": 4,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "factfamily",
+       "at": "full",
+       "nums": [
+        9,
+        7,
+        63
+       ],
+       "sign": "×"
+      },
+      {
+       "op": "hide",
+       "id": "f2",
+       "corner": 0
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What times 7 is 63?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "The missing number",
+      "right": 9,
+      "proof": "63 ÷ 7 = 9",
+      "tiles": [
+       56,
+       9,
+       70
+      ],
+      "slip": 56,
+      "then": [
+       {
+        "op": "hide",
+        "id": "f2",
+        "corner": -1
+       },
+       {
+        "op": "show",
+        "id": "f2",
+        "n": 4
+       }
+      ],
+      "hint": "How many 7s make 63?",
+      "not_yet": "Not quite yet. Count by 7s to 63, or think 63 ÷ 7.",
+      "after": "9! 9 × 7 = 63."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Count by the number you know until you reach the total. Or divide!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "factfamily",
+       "at": "full",
+       "nums": [
+        8,
+        6,
+        48
+       ],
+       "sign": "×"
+      },
+      {
+       "op": "hide",
+       "id": "f3",
+       "corner": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "8 times what is 48?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "The missing number",
+      "right": 6,
+      "proof": "48 ÷ 8 = 6",
+      "tiles": [
+       40,
+       6,
+       384
+      ],
+      "slip": 40,
+      "then": [
+       {
+        "op": "hide",
+        "id": "f3",
+        "corner": -1
+       },
+       {
+        "op": "show",
+        "id": "f3",
+        "n": 4
+       }
+      ],
+      "hint": "How many 8s make 48?",
+      "not_yet": "Not quite yet. Count by 8s to 48.",
+      "after": [
+       {
+        "t": "6!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count by the factor, or divide."
+    }
+   ]
+  }
+ ]
+}

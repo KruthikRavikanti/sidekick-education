@@ -1,0 +1,363 @@
+{
+ "id": "3-oa-a-2-2",
+ "tag": "MATH · DIVIDE",
+ "title": "How many groups fit?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.A.2-2",
+  "name": "Read 56 / 8 as how many groups of 8 are in 56",
+  "slip": "Only knows the sharing meaning"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Apple bags",
+  "problem": "You have 20 apples and put 5 in each bag. How many bags?",
+  "kid_answer": "",
+  "answer": "4",
+  "open": true
+ },
+ "facts": [
+  "20 ÷ 5 = 4",
+  "4 × 5 = 20",
+  "5 + 5 + 5 + 5 = 20",
+  "20 - 5 = 15",
+  "18 ÷ 3 = 6",
+  "6 × 3 = 18",
+  "5 + 5 = 10",
+  "10 + 5 = 15",
+  "15 + 5 = 20"
+ ],
+ "trick": "Division can mean: how many groups of 5 fit in 20? Keep making groups.",
+ "end": "4 bags!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are 20 apples.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pictures",
+         "at": "full",
+         "groups": [
+          {
+           "n": 20,
+           "icon": "apple",
+           "label": "20 apples"
+          }
+         ]
+        }
+       ]
+      },
+      "How many bags of 5? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "20 apples, 5 in each bag. How many bags?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bags",
+      "options": [
+       {
+        "id": "15",
+        "t": "15",
+        "hear": "15"
+       },
+       {
+        "id": "4",
+        "t": "4",
+        "hear": "4"
+       }
+      ],
+      "right": "4",
+      "hint": "How many 5s fit in 20?",
+      "reply": {
+       "15": [
+        "Lots of kids take 5 away once.",
+        "But we keep filling bags of 5 until the apples are used up."
+       ],
+       "4": "Yes! Let's fill the bags."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "groups",
+       "at": "full",
+       "groups": 1,
+       "each": 5,
+       "icon": "apple",
+       "sentence": "none"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Fill one bag with 5 apples.",
+      {
+       "t": "Another bag: 10 apples.",
+       "do": [
+        {
+         "op": "group",
+         "id": "g",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Another: 15. Another: 20!",
+       "do": [
+        {
+         "op": "group",
+         "id": "g",
+         "when": 0.2
+        },
+        {
+         "op": "group",
+         "id": "g",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "4 bags. 20 ÷ 5 = 4: four 5s fit in 20.",
+       "do": [
+        {
+         "op": "sentence",
+         "id": "g",
+         "form": "times",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "groups",
+       "at": "full",
+       "groups": 1,
+       "each": 3,
+       "icon": "flower",
+       "sentence": "none"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 18 flowers, 3 in each vase. Add vases until you have 18 flowers."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Make 18 flowers",
+      "on": "g2",
+      "right": "18",
+      "hint": "Count by 3s: 3, 6, 9...",
+      "not_yet": "Not quite yet. Keep adding vases of 3 until there are 18 flowers.",
+      "then": [
+       {
+        "op": "sentence",
+        "id": "g2",
+        "form": "times"
+       }
+      ],
+      "after": "6 vases! 18 ÷ 3 = 6."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Division can mean: how many groups of 5 fit in 20? Keep making groups!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "groups",
+       "at": "full",
+       "groups": 4,
+       "each": 5,
+       "icon": "apple",
+       "sentence": "none"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "20 apples, 5 in each bag. How many bags?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Bags",
+      "right": 4,
+      "proof": "20 ÷ 5 = 4",
+      "tiles": [
+       15,
+       4,
+       25
+      ],
+      "slip": 15,
+      "then": [
+       {
+        "op": "sentence",
+        "id": "g3",
+        "form": "times"
+       }
+      ],
+      "hint": "How many 5s make 20?",
+      "not_yet": "Not quite yet. Count by 5s to 20: 5, 10, 15, 20. That's four 5s.",
+      "after": [
+       {
+        "t": "4 bags!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count how many groups fit."
+    }
+   ]
+  }
+ ]
+}

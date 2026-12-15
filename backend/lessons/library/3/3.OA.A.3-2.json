@@ -1,0 +1,331 @@
+{
+ "id": "3-oa-a-3-2",
+ "tag": "MATH · STORY PROBLEMS",
+ "title": "Rows fill the inside",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.A.3-2",
+  "name": "Solve array and area problems",
+  "slip": "Adds around the edge instead of the inside"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The garden rows",
+  "problem": "A garden has 7 rows with 8 plants in each row. How many plants?",
+  "kid_answer": "",
+  "answer": "56",
+  "open": true
+ },
+ "facts": [
+  "7 × 8 = 56",
+  "7 + 8 + 7 + 8 = 30",
+  "5 × 9 = 45",
+  "5 + 9 + 5 + 9 = 28"
+ ],
+ "trick": "Rows of the same number make an array. Rows × in each row.",
+ "end": "56 plants!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the garden.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "grid",
+         "at": "full",
+         "rows": 7,
+         "cols": 8,
+         "rows_label": "7 rows",
+         "cols_label": "8 in each"
+        }
+       ]
+      },
+      "How many plants? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many plants are in the garden?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Plants",
+      "options": [
+       {
+        "id": "30",
+        "t": "30",
+        "hear": "30"
+       },
+       {
+        "id": "56",
+        "t": "56",
+        "hear": "56"
+       }
+      ],
+      "right": "56",
+      "hint": "Count every plant, not just the edge.",
+      "reply": {
+       "30": [
+        "Lots of kids add around the edge.",
+        "But plants fill the inside too. 7 rows with 8 in each."
+       ],
+       "56": "Yes! Let's fill it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "One row has 8 plants.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "rows": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "7 rows of 8 fill the whole garden.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "all": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "7 × 8 = 56 plants.",
+      "30 would only be around the edge."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "shape",
+       "at": "full",
+       "kind": "rect",
+       "w": 9,
+       "h": 5,
+       "w_label": "9 ft",
+       "h_label": "5 ft"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A rug is 5 feet by 9 feet. How many square feet?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Square feet",
+      "right": 45,
+      "proof": "5 × 9 = 45",
+      "tiles": [
+       28,
+       45,
+       14
+      ],
+      "slip": 28,
+      "then": [
+       {
+        "op": "count",
+        "id": "s",
+        "n": 45
+       }
+      ],
+      "hint": "5 rows of 9.",
+      "not_yet": "Not quite yet. Count the inside: 5 rows of 9 squares.",
+      "after": "45 square feet!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Rows of the same number make an array. Rows × in each row!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "grid",
+       "at": "full",
+       "rows": 7,
+       "cols": 8,
+       "rows_label": "7 rows",
+       "cols_label": "8 in each"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many plants are in the garden?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Plants",
+      "right": 56,
+      "proof": "7 × 8 = 56",
+      "tiles": [
+       30,
+       56,
+       15
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "shade",
+        "id": "g3",
+        "all": true
+       }
+      ],
+      "hint": "7 rows of 8.",
+      "not_yet": "Not quite yet. Fill the inside: 7 rows of 8.",
+      "after": [
+       {
+        "t": "56 plants!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Rows × in each row."
+    }
+   ]
+  }
+ ]
+}

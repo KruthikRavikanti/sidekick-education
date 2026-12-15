@@ -1,0 +1,451 @@
+{
+ "id": "3-oa-a-3-3",
+ "tag": "MATH · STORY PROBLEMS",
+ "title": "Picture it first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.A.3-3",
+  "name": "Solve measurement-quantity problems",
+  "slip": "Picks the operation from one key word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ribbons",
+  "problem": "Each ribbon is 6 inches long. How long are 9 ribbons end to end?",
+  "kid_answer": "",
+  "answer": "54 inches",
+  "open": true
+ },
+ "facts": [
+  "9 × 6 = 54",
+  "6 + 9 = 15",
+  "40 ÷ 8 = 5",
+  "5 × 8 = 40",
+  "40 + 8 = 48",
+  "8 + 8 = 16",
+  "16 + 8 = 24",
+  "24 + 8 = 32",
+  "32 + 8 = 40"
+ ],
+ "trick": "Draw the story before you pick plus, minus, times or divide.",
+ "end": "54 inches!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the ribbons.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "",
+           "segs": [
+            {
+             "w": 6,
+             "t": "6"
+            },
+            {
+             "w": 6,
+             "t": "6"
+            },
+            {
+             "w": 6,
+             "t": "6"
+            },
+            {
+             "w": 6,
+             "t": "6"
+            },
+            {
+             "w": 6,
+             "t": "6"
+            },
+            {
+             "w": 6,
+             "t": "6"
+            },
+            {
+             "w": 6,
+             "t": "6"
+            },
+            {
+             "w": 6,
+             "t": "6"
+            },
+            {
+             "w": 6,
+             "t": "6"
+            }
+           ],
+           "total": "? inches"
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "How long are 9 ribbons? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How long are 9 ribbons end to end?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How long?",
+      "options": [
+       {
+        "id": "15",
+        "t": "15 inches",
+        "hear": "15 inches"
+       },
+       {
+        "id": "54",
+        "t": "54 inches",
+        "hear": "54 inches"
+       }
+      ],
+      "right": "54",
+      "hint": "9 pieces, each 6 inches.",
+      "reply": {
+       "15": [
+        "Lots of kids add the two numbers they see.",
+        "But it's 9 ribbons, each 6 inches. Look at the picture."
+       ],
+       "54": "Yes! Let's check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Each piece is one ribbon, 6 inches long.",
+      "There are 9 of them, end to end.",
+      {
+       "t": "9 groups of 6: 9 × 6 = 54 inches.",
+       "do": [
+        {
+         "op": "total",
+         "id": "t",
+         "bar": 0,
+         "text": "54 inches",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 8,
+           "t": "8 L"
+          },
+          {
+           "w": 32,
+           "t": "?"
+          }
+         ],
+         "total": "40 L"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A 40 liter tank is filled with 8 liter buckets. How many buckets?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Buckets",
+      "right": 5,
+      "proof": "40 ÷ 8 = 5",
+      "tiles": [
+       48,
+       5,
+       32
+      ],
+      "slip": 48,
+      "then": [
+       {
+        "op": "split",
+        "id": "t2",
+        "bar": 0,
+        "i": 1,
+        "n": 4
+       },
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 1,
+        "t": "8 L"
+       },
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 2,
+        "t": "8 L"
+       },
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 3,
+        "t": "8 L"
+       },
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 4,
+        "t": "8 L"
+       }
+      ],
+      "hint": "How many 8s fit in 40?",
+      "not_yet": "Not quite yet. Count by 8s to 40: 8, 16, 24, 32, 40.",
+      "after": "5 buckets! 5 × 8 = 40."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Draw the story before you pick plus, minus, times or divide!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 6,
+           "t": "6"
+          },
+          {
+           "w": 6,
+           "t": "6"
+          },
+          {
+           "w": 6,
+           "t": "6"
+          },
+          {
+           "w": 6,
+           "t": "6"
+          },
+          {
+           "w": 6,
+           "t": "6"
+          },
+          {
+           "w": 6,
+           "t": "6"
+          },
+          {
+           "w": 6,
+           "t": "6"
+          },
+          {
+           "w": 6,
+           "t": "6"
+          },
+          {
+           "w": 6,
+           "t": "6"
+          }
+         ],
+         "total": "? inches"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How long are 9 ribbons end to end?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How long?",
+      "right": 54,
+      "proof": "9 × 6 = 54",
+      "tiles": [
+       15,
+       54,
+       45
+      ],
+      "slip": 15,
+      "then": [
+       {
+        "op": "total",
+        "id": "t3",
+        "bar": 0,
+        "text": "54 inches"
+       }
+      ],
+      "hint": "9 ribbons of 6.",
+      "not_yet": "Not quite yet. 9 ribbons, each 6 inches: 9 × 6.",
+      "after": [
+       {
+        "t": "54 inches!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Draw it, then pick the operation."
+    }
+   ]
+  }
+ ]
+}

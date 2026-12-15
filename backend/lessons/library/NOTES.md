@@ -167,3 +167,4 @@
 - The checker can't see whether a picture's numbers match the words. 376 + 458 first had 13 tens on the chart (it's 12). Recount every board state by hand against the speech.
 - Number line labels collide when points sit one tick apart; mark neighbors with an empty-label lime point instead.
 - numberline labels 'wholes' labels only whole numbers (for fractions past 1).
+- hundredchart hop colors times + 1 cells (the start plus each jump). 4, 8, 12, 16, 20 is from 4 by 4 times 4. Fixed a K lesson that colored 100 too early.

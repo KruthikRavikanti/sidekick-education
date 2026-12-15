@@ -1,0 +1,381 @@
+{
+ "id": "3-oa-b-6-1",
+ "tag": "MATH · DIVIDE",
+ "title": "Divide by thinking times",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.B.6-1",
+  "name": "Solve 32 / 8 by finding 8 x ? = 32",
+  "slip": "Doesn't see division and multiplication as related"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "32 ÷ 8",
+  "problem": "Use 8 × ? = 32 to find 32 ÷ 8.",
+  "kid_answer": "",
+  "answer": "4",
+  "open": true
+ },
+ "facts": [
+  "8 × 4 = 32",
+  "32 ÷ 8 = 4",
+  "6 × 9 = 54",
+  "54 ÷ 6 = 9",
+  "8 × 3 = 24",
+  "6 × 8 = 48"
+ ],
+ "trick": "Every division is a times fact in disguise. 32 ÷ 8 asks: 8 times what is 32?",
+ "end": "4!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "32 ÷ 8 = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "32 divided by 8. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a times fact help with 32 ÷ 8?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Times fact?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no, draw 32 dots",
+        "hear": "no, draw 32 dots"
+       }
+      ],
+      "right": "yes",
+      "hint": "8 times what is 32?",
+      "reply": {
+       "no": [
+        "Lots of kids think they have to draw every dot.",
+        "But division and times are partners. 32 ÷ 8 asks: 8 times what is 32?"
+       ],
+       "yes": "Yes! Let's use one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "factfamily",
+       "at": "full",
+       "nums": [
+        8,
+        4,
+        32
+       ],
+       "sign": "×"
+      },
+      {
+       "op": "hide",
+       "id": "f",
+       "corner": 1,
+       "when": 0.2
+      }
+     ]
+    },
+    {
+     "say": [
+      "32 ÷ 8 asks: 8 times what is 32?",
+      {
+       "t": "You know 8 × 4 = 32.",
+       "do": [
+        {
+         "op": "hide",
+         "id": "f",
+         "corner": -1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So 32 ÷ 8 = 4. They're partners!",
+       "do": [
+        {
+         "op": "show",
+         "id": "f",
+         "n": 4,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "factfamily",
+       "at": "full",
+       "nums": [
+        6,
+        9,
+        54
+       ],
+       "sign": "×"
+      },
+      {
+       "op": "hide",
+       "id": "f2",
+       "corner": 1
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 6 times what is 54? Use it to find 54 ÷ 6."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "54 ÷ 6",
+      "right": 9,
+      "proof": "54 ÷ 6 = 9",
+      "tiles": [
+       8,
+       9,
+       48
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "hide",
+        "id": "f2",
+        "corner": -1
+       },
+       {
+        "op": "show",
+        "id": "f2",
+        "n": 4
+       }
+      ],
+      "hint": "6 × 9 = ?",
+      "not_yet": "Not quite yet. 6 × 8 = 48. Try one more 6.",
+      "after": "9! 6 × 9 = 54."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every division is a times fact in disguise. 32 ÷ 8 asks: 8 times what is 32!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "factfamily",
+       "at": "full",
+       "nums": [
+        8,
+        4,
+        32
+       ],
+       "sign": "×"
+      },
+      {
+       "op": "hide",
+       "id": "f3",
+       "corner": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 32 ÷ 8?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "32 ÷ 8",
+      "right": 4,
+      "proof": "32 ÷ 8 = 4",
+      "tiles": [
+       24,
+       4,
+       40
+      ],
+      "slip": 24,
+      "then": [
+       {
+        "op": "hide",
+        "id": "f3",
+        "corner": -1
+       },
+       {
+        "op": "show",
+        "id": "f3",
+        "n": 4
+       }
+      ],
+      "hint": "8 times what is 32?",
+      "not_yet": "Not quite yet. 8 × 3 = 24. One more 8 makes 32.",
+      "after": [
+       {
+        "t": "4!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Think: 8 times what?"
+    }
+   ]
+  }
+ ]
+}

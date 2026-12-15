@@ -1,0 +1,348 @@
+{
+ "id": "3-oa-a-2-3",
+ "tag": "MATH · DIVIDE",
+ "title": "The total goes first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.A.2-3",
+  "name": "Write a division equation for a picture",
+  "slip": "Puts the smaller number first"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pencil boxes",
+  "problem": "30 pencils go into 5 equal boxes. Write a division sentence.",
+  "kid_answer": "",
+  "answer": "30 ÷ 5 = 6",
+  "open": true
+ },
+ "facts": [
+  "30 ÷ 5 = 6",
+  "5 × 6 = 30",
+  "12 ÷ 4 = 3",
+  "4 × 3 = 12"
+ ],
+ "trick": "Start a division with the total, the number you split up.",
+ "end": "30 ÷ 5 = 6!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are 30 pencils and 5 boxes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "share",
+         "at": "full",
+         "total": 30,
+         "plates": 5,
+         "icon": "pencil",
+         "holder": "in each box"
+        }
+       ]
+      },
+      "Which division fits? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which division sentence fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's",
+      "options": [
+       {
+        "id": "r",
+        "t": "30 ÷ 5 = 6",
+        "hear": "30 ÷ 5 = 6"
+       },
+       {
+        "id": "w",
+        "t": "5 ÷ 30 = 6",
+        "hear": "5 ÷ 30 = 6"
+       }
+      ],
+      "right": "r",
+      "hint": "What are we splitting up?",
+      "reply": {
+       "w": [
+        "Lots of kids put the smaller number first.",
+        "But we split up the 30 pencils. The total goes first."
+       ],
+       "r": "Yes! Let's check it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "We start with 30 pencils. The total goes first.",
+      {
+       "t": "Split them into 5 boxes.",
+       "do": [
+        {
+         "op": "all",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "6 in each box. 30 ÷ 5 = 6.",
+       "do": [
+        {
+         "op": "write",
+         "id": "s",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "share",
+       "at": "full",
+       "total": 12,
+       "plates": 4,
+       "icon": "fish",
+       "holder": "in each bowl"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 12 fish in 4 equal bowls. Which sentence fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "12 ÷ 4 = 3",
+        "hear": "12 ÷ 4 = 3"
+       },
+       {
+        "id": "w",
+        "t": "4 ÷ 12 = 3",
+        "hear": "4 ÷ 12 = 3"
+       }
+      ],
+      "right": "r",
+      "hint": "Start with the total.",
+      "not_yet": "Not quite yet. We split up 12 fish, so 12 goes first.",
+      "then": [
+       {
+        "op": "all",
+        "id": "s2"
+       },
+       {
+        "op": "write",
+        "id": "s2",
+        "show": true
+       }
+      ],
+      "after": "12 ÷ 4 = 3!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start a division with the total, the number you split up!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "share",
+       "at": "full",
+       "total": 30,
+       "plates": 5,
+       "icon": "pencil",
+       "holder": "in each box"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which division sentence fits?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "30 ÷ 5 = 6",
+        "hear": "30 ÷ 5 = 6"
+       },
+       {
+        "id": "w",
+        "t": "5 ÷ 30 = 6",
+        "hear": "5 ÷ 30 = 6"
+       }
+      ],
+      "right": "r",
+      "hint": "The total goes first.",
+      "not_yet": "Not quite yet. We split up 30, so 30 goes first.",
+      "then": [
+       {
+        "op": "all",
+        "id": "s3"
+       },
+       {
+        "op": "write",
+        "id": "s3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "30 ÷ 5 = 6!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Start with the total."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,364 @@
+{
+ "id": "3-oa-b-5-2",
+ "tag": "MATH · GROUP IT",
+ "title": "Pick the friendly pair",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.B.5-2",
+  "name": "Use the associative property (3 x 5 x 2 = 3 x 10)",
+  "slip": "Thinks you must multiply left to right"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3 × 5 × 2",
+  "problem": "3 × 5 × 2 = ?",
+  "kid_answer": "",
+  "answer": "30",
+  "open": true
+ },
+ "facts": [
+  "5 × 2 = 10",
+  "3 × 10 = 30",
+  "3 × 5 = 15",
+  "15 × 2 = 30",
+  "2 × 4 × 5 = 40",
+  "2 × 5 = 10",
+  "4 × 10 = 40",
+  "2 + 4 + 5 = 11"
+ ],
+ "trick": "When you multiply three numbers, you can pick any pair first. Look for a 10!",
+ "end": "30!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3 × 5 × 2"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "3 times 5 times 2. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can we do 5 × 2 first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5 × 2 first?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no, go in order",
+        "hear": "no, go in order"
+       }
+      ],
+      "right": "yes",
+      "hint": "Does the answer change?",
+      "reply": {
+       "no": [
+        "Lots of kids think you must go left to right.",
+        "With only times, you can pick any pair first. The answer stays the same."
+       ],
+       "yes": "Yes! Let's try it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "5 × 2 = 10. That's a friendly number.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "3 × 10",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "3 × 10 = 30.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= 30",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Check it the other way: 3 × 5 = 15, and 15 × 2 = 30. Same!",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "properties",
+         "at": "full",
+         "kind": "group",
+         "sign": "×",
+         "a": 3,
+         "b": 5,
+         "c": 2
+        },
+        {
+         "op": "other",
+         "id": "p",
+         "show": true,
+         "when": 0.3
+        },
+        {
+         "op": "work",
+         "id": "p",
+         "show": true,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "2 × 4 × 5"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 2 × 4 × 5? Find the friendly pair."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "2 × 4 × 5",
+      "right": 40,
+      "proof": "4 × 10 = 40",
+      "tiles": [
+       40,
+       11,
+       20
+      ],
+      "slip": 11,
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "4 × (2 × 5) = 4 × 10 = 40"
+       }
+      ],
+      "hint": "2 × 5 = 10.",
+      "not_yet": "Not quite yet. Multiply, don't add. 2 × 5 = 10, then 4 × 10.",
+      "after": "40! 2 × 5 made a 10."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When you multiply three numbers, you can pick any pair first. Look for a 10!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "3 × 5 × 2"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 3 × 5 × 2?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3 × 5 × 2",
+      "right": 30,
+      "proof": "3 × 10 = 30",
+      "tiles": [
+       30,
+       10,
+       25
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "3 × 10 = 30"
+       }
+      ],
+      "hint": "5 × 2 = 10. Then times 3.",
+      "not_yet": "Not quite yet. 5 × 2 is 10. Then don't forget the 3: 3 × 10.",
+      "after": [
+       {
+        "t": "30!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pick the friendly pair first."
+    }
+   ]
+  }
+ ]
+}

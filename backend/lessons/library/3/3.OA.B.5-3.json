@@ -1,0 +1,367 @@
+{
+ "id": "3-oa-b-5-3",
+ "tag": "MATH · BREAK IT APART",
+ "title": "Split a fact you don't know",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.B.5-3",
+  "name": "Use the distributive property (8 x 7 = 8 x 5 + 8 x 2)",
+  "slip": "Multiplies only one of the parts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "8 × 7",
+  "problem": "8 × 7 = (8 × 5) + (8 × ?)",
+  "kid_answer": "",
+  "answer": "2",
+  "open": true
+ },
+ "facts": [
+  "7 - 5 = 2",
+  "8 × 5 = 40",
+  "8 × 2 = 16",
+  "40 + 16 = 56",
+  "8 × 7 = 56",
+  "6 × 5 = 30",
+  "6 × 3 = 18",
+  "30 + 18 = 48",
+  "6 × 8 = 48"
+ ],
+ "trick": "Split one number into friendly parts. Multiply each part, then add.",
+ "end": "2!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "8 × 7 = 8 × 5 + 8 × [a]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What goes in the box? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "7 splits into 5 and what?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The box",
+      "options": [
+       {
+        "id": "2",
+        "t": "2",
+        "hear": "2"
+       },
+       {
+        "id": "7",
+        "t": "7",
+        "hear": "7"
+       }
+      ],
+      "right": "2",
+      "hint": "5 and what make 7?",
+      "reply": {
+       "7": [
+        "Lots of kids aren't sure what the parts are.",
+        "We split the 7 into two parts. 5 is one part. What's the other?"
+       ],
+       "2": "Yes! Let's see the parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "grid",
+       "at": "full",
+       "rows": 8,
+       "cols": 7,
+       "rows_label": "8",
+       "cols_label": "7"
+      },
+      {
+       "op": "split",
+       "id": "g",
+       "col": 5,
+       "when": 0.3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Split the 7 into 5 and 2.",
+      {
+       "t": "The big part: 8 × 5 = 40.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "cols": 5,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Don't stop! The small part: 8 × 2 = 16.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "all": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "40 + 16 = 56. That's 8 × 7."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "6 × 8 = 6 × 5 + 6 × 3",
+        "= 30 + [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Use 6 × 5 and 6 × 3. What is 6 × 8?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "6 × 8",
+      "right": 48,
+      "proof": "30 + 18 = 48",
+      "tiles": [
+       30,
+       48,
+       18
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w2",
+        "slot": "a",
+        "value": "18"
+       },
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "= 48"
+       }
+      ],
+      "hint": "6 × 3 = 18. Add it to 30.",
+      "not_yet": "Not quite yet. Multiply both parts: 30 and 18. Then add.",
+      "after": "48! 30 + 18."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Split one number into friendly parts. Multiply each part, then add!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "8 × 7 = 8 × 5 + 8 × [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "8 × 7 = 8 × 5 + 8 × what?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "The box",
+      "right": 2,
+      "proof": "7 - 5 = 2",
+      "tiles": [
+       2,
+       7,
+       40
+      ],
+      "slip": 40,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "2"
+       }
+      ],
+      "hint": "5 and what make 7?",
+      "not_yet": "Not quite yet. The 7 splits into 5 and 2.",
+      "after": [
+       {
+        "t": "2!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Split, multiply both parts, add."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "id": "3-oa-b-6-2",
+ "tag": "MATH · FACT FAMILIES",
+ "title": "The big number leads",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.B.6-2",
+  "name": "Write related multiplication and division facts",
+  "slip": "Puts the product in the wrong spot"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "6, 7, 42",
+  "problem": "Is 42 ÷ 6 = 7 or 6 ÷ 42 = 7 in the fact family for 6, 7, 42?",
+  "kid_answer": "",
+  "answer": "42 ÷ 6 = 7",
+  "open": true
+ },
+ "facts": [
+  "6 × 7 = 42",
+  "7 × 6 = 42",
+  "42 ÷ 6 = 7",
+  "42 ÷ 7 = 6",
+  "5 × 9 = 45",
+  "9 × 5 = 45",
+  "45 ÷ 9 = 5",
+  "45 ÷ 5 = 9"
+ ],
+ "trick": "In times facts the big number comes last. In division facts it comes first.",
+ "end": "42 ÷ 6 = 7!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fact family triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "factfamily",
+         "at": "full",
+         "nums": [
+          6,
+          7,
+          42
+         ],
+         "sign": "×"
+        }
+       ]
+      },
+      "Which facts are in this family? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which fact belongs in the family?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In the family",
+      "options": [
+       {
+        "id": "r",
+        "t": "42 ÷ 6 = 7",
+        "hear": "42 ÷ 6 = 7"
+       },
+       {
+        "id": "w",
+        "t": "6 ÷ 42 = 7",
+        "hear": "6 ÷ 42 = 7"
+       }
+      ],
+      "right": "r",
+      "hint": "Division starts with the big number.",
+      "reply": {
+       "w": [
+        "Lots of kids mix up where the big number goes.",
+        "In division, the big number, 42, goes first."
+       ],
+       "r": "Yes! Let's see the whole family."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Times facts: 6 × 7 = 42 and 7 × 6 = 42. The big number comes last.",
+       "do": [
+        {
+         "op": "show",
+         "id": "f",
+         "n": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Division facts: 42 ÷ 6 = 7 and 42 ÷ 7 = 6. The big number comes first.",
+       "do": [
+        {
+         "op": "show",
+         "id": "f",
+         "n": 4,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "factfamily",
+       "at": "full",
+       "nums": [
+        5,
+        9,
+        45
+       ],
+       "sign": "×"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which fact is in the family of 5, 9 and 45?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In the family",
+      "must": true,
+      "options": [
+       {
+        "id": "w",
+        "t": "9 ÷ 45 = 5",
+        "hear": "9 ÷ 45 = 5"
+       },
+       {
+        "id": "r",
+        "t": "45 ÷ 9 = 5",
+        "hear": "45 ÷ 9 = 5"
+       }
+      ],
+      "right": "r",
+      "hint": "Division starts with the big number.",
+      "not_yet": "Not quite yet. 45 is the big number. It goes first in division.",
+      "then": [
+       {
+        "op": "show",
+        "id": "f2",
+        "n": 4
+       }
+      ],
+      "after": "45 ÷ 9 = 5!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In times facts the big number comes last. In division facts it comes first!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "factfamily",
+       "at": "full",
+       "nums": [
+        6,
+        7,
+        42
+       ],
+       "sign": "×"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which fact belongs in the family?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In the family",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "42 ÷ 6 = 7",
+        "hear": "42 ÷ 6 = 7"
+       },
+       {
+        "id": "w",
+        "t": "6 ÷ 42 = 7",
+        "hear": "6 ÷ 42 = 7"
+       },
+       {
+        "id": "x",
+        "t": "42 × 6 = 7",
+        "hear": "42 × 6 = 7"
+       }
+      ],
+      "right": "r",
+      "hint": "The big number leads in division.",
+      "not_yet": "Not quite yet. In division, 42 goes first: 42 ÷ 6 = 7.",
+      "then": [
+       {
+        "op": "show",
+        "id": "f3",
+        "n": 4
+       }
+      ],
+      "after": [
+       {
+        "t": "42 ÷ 6 = 7!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Big number last in times, first in division."
+    }
+   ]
+  }
+ ]
+}

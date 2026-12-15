@@ -1,0 +1,362 @@
+{
+ "id": "3-oa-c-7-1",
+ "tag": "MATH · TIMES ZERO",
+ "title": "Groups of nothing",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.C.7-1",
+  "name": "Know multiplication facts for 0, 1, 2, 5, 10",
+  "slip": "Thinks n x 0 = n"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "7 × 0",
+  "problem": "7 × 0 = ?",
+  "kid_answer": "",
+  "answer": "0",
+  "open": true
+ },
+ "facts": [
+  "7 × 0 = 0",
+  "0 + 0 + 0 + 0 + 0 + 0 + 0 = 0",
+  "9 × 5 = 45",
+  "9 + 5 = 14",
+  "5 + 5 = 10",
+  "10 + 5 = 15",
+  "15 + 5 = 20",
+  "20 + 5 = 25",
+  "25 + 5 = 30",
+  "30 + 5 = 35",
+  "35 + 5 = 40",
+  "40 + 5 = 45"
+ ],
+ "trick": "Anything times 0 is 0: groups with nothing in them.",
+ "end": "0!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "7 × 0 = [a]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "7 times 0. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is 7 × 0?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "7 × 0",
+      "options": [
+       {
+        "id": "7",
+        "t": "7",
+        "hear": "7"
+       },
+       {
+        "id": "0",
+        "t": "0",
+        "hear": "0"
+       }
+      ],
+      "right": "0",
+      "hint": "7 groups of 0.",
+      "reply": {
+       "7": [
+        "Lots of kids think times 0 leaves the number the same.",
+        "That's plus 0. Times 0 means groups of 0."
+       ],
+       "0": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "e",
+       "piece": "counters",
+       "at": "full",
+       "groups": [
+        {
+         "n": 0,
+         "label": ""
+        },
+        {
+         "n": 0,
+         "label": ""
+        },
+        {
+         "n": 0,
+         "label": ""
+        },
+        {
+         "n": 0,
+         "label": ""
+        },
+        {
+         "n": 0,
+         "label": ""
+        },
+        {
+         "n": 0,
+         "label": ""
+        },
+        {
+         "n": 0,
+         "label": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "7 × 0 means 7 groups of 0.",
+      "Every group is empty.",
+      "0 + 0 + 0 + 0 + 0 + 0 + 0 = 0. So 7 × 0 = 0."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "h",
+       "piece": "hundredchart",
+       "at": "full",
+       "from": 1,
+       "to": 50
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Count by 5s, 9 times. What is 9 × 5?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "9 × 5",
+      "right": 45,
+      "proof": "9 × 5 = 45",
+      "tiles": [
+       45,
+       14,
+       40
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "hop",
+        "id": "h",
+        "from": 5,
+        "by": 5,
+        "times": 8
+       }
+      ],
+      "hint": "5, 10, 15... nine times.",
+      "not_yet": "Not quite yet. Times means groups: 9 groups of 5. Count by 5s.",
+      "after": "45! Fives always end in 5 or 0."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Anything times 0 is 0: groups with nothing in them!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "7 × 0 = [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 7 × 0?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "7 × 0",
+      "right": 0,
+      "proof": "7 × 0 = 0",
+      "tiles": [
+       7,
+       0,
+       70
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "0"
+       }
+      ],
+      "hint": "7 empty groups.",
+      "not_yet": "Not quite yet. 7 groups with nothing in them is 0.",
+      "after": [
+       {
+        "t": "0!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Times 0 is always 0."
+    }
+   ]
+  }
+ ]
+}

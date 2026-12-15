@@ -1,0 +1,361 @@
+{
+ "id": "3-oa-c-7-3",
+ "tag": "MATH · TRICKY FACTS",
+ "title": "Break the hard ones",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.C.7-3",
+  "name": "Know facts for 7, 8, 9",
+  "slip": "Guesses a nearby fact"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "7 × 8",
+  "problem": "7 × 8 = ?",
+  "kid_answer": "",
+  "answer": "56",
+  "open": true
+ },
+ "facts": [
+  "7 × 5 = 35",
+  "7 × 3 = 21",
+  "35 + 21 = 56",
+  "7 × 8 = 56",
+  "10 × 6 = 60",
+  "60 - 6 = 54",
+  "9 × 6 = 54",
+  "6 × 8 = 48"
+ ],
+ "trick": "Remember 5, 6, 7, 8: 56 = 7 × 8. Or break it into 7 × 5 and 7 × 3.",
+ "end": "56!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "7 × 8 = [a]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "7 times 8. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is 7 × 8?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "7 × 8",
+      "options": [
+       {
+        "id": "54",
+        "t": "54",
+        "hear": "54"
+       },
+       {
+        "id": "56",
+        "t": "56",
+        "hear": "56"
+       }
+      ],
+      "right": "56",
+      "hint": "Break the 8 into 5 and 3.",
+      "reply": {
+       "54": [
+        "Lots of kids guess a nearby fact.",
+        "54 is 9 × 6. Let's build 7 × 8 so we know for sure."
+       ],
+       "56": "Yes! Let's check it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "grid",
+       "at": "full",
+       "rows": 7,
+       "cols": 8,
+       "rows_label": "7",
+       "cols_label": "8"
+      },
+      {
+       "op": "split",
+       "id": "g",
+       "col": 5,
+       "when": 0.3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Break the 8 into 5 and 3.",
+      {
+       "t": "7 × 5 = 35.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "cols": 5,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "7 × 3 = 21.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "all": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "35 + 21 = 56. So 7 × 8 = 56."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "9 × 6 = 10 × 6 - 6",
+        "= [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 9 × 6 is 10 × 6, take away one 6. What is it?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "9 × 6",
+      "right": 54,
+      "proof": "60 - 6 = 54",
+      "tiles": [
+       56,
+       54,
+       48
+      ],
+      "slip": 56,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w2",
+        "slot": "a",
+        "value": "54"
+       }
+      ],
+      "hint": "10 × 6 = 60. Take away 6.",
+      "not_yet": "Not quite yet. 10 sixes is 60. 9 sixes is one 6 less.",
+      "after": "54!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Remember 5, 6, 7, 8: 56 = 7 × 8. Or break it into 7 × 5 and 7 × 3!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "7 × 8 = [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 7 × 8?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "7 × 8",
+      "right": 56,
+      "proof": "35 + 21 = 56",
+      "tiles": [
+       54,
+       56,
+       48
+      ],
+      "slip": 54,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "56"
+       }
+      ],
+      "hint": "7 × 5 = 35 and 7 × 3 = 21.",
+      "not_yet": "Not quite yet. Break it: 35 + 21.",
+      "after": [
+       {
+        "t": "56!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "5, 6, 7, 8: 56 = 7 × 8."
+    }
+   ]
+  }
+ ]
+}

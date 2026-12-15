@@ -1,0 +1,370 @@
+{
+ "id": "3-oa-c-7-4",
+ "tag": "MATH · DIVISION FACTS",
+ "title": "Ask the times fact",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.C.7-4",
+  "name": "Know division facts by thinking multiplication",
+  "slip": "Counts up from 0 and loses track"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "42 ÷ 7",
+  "problem": "42 ÷ 7 = ?",
+  "kid_answer": "",
+  "answer": "6",
+  "open": true
+ },
+ "facts": [
+  "7 × 6 = 42",
+  "42 ÷ 7 = 6",
+  "9 × 8 = 72",
+  "72 ÷ 9 = 8",
+  "7 × 5 = 35",
+  "9 × 7 = 63"
+ ],
+ "trick": "Turn it around: 42 ÷ 7 asks 7 times what is 42. Use the times fact you know.",
+ "end": "6!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "42 ÷ 7 = [a]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "42 divided by 7. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is 42 ÷ 7?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "42 ÷ 7",
+      "options": [
+       {
+        "id": "5",
+        "t": "5",
+        "hear": "5"
+       },
+       {
+        "id": "6",
+        "t": "6",
+        "hear": "6"
+       }
+      ],
+      "right": "6",
+      "hint": "7 times what is 42?",
+      "reply": {
+       "5": [
+        "Lots of kids count up by 7s and lose their place.",
+        "7 × 5 is only 35. Ask: 7 times what is 42?"
+       ],
+       "6": "Yes! Let's check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "factfamily",
+       "at": "full",
+       "nums": [
+        7,
+        6,
+        42
+       ],
+       "sign": "×"
+      },
+      {
+       "op": "hide",
+       "id": "f",
+       "corner": 1,
+       "when": 0.2
+      }
+     ]
+    },
+    {
+     "say": [
+      "Don't count from 0. Ask: 7 times what is 42?",
+      {
+       "t": "You know 7 × 6 = 42.",
+       "do": [
+        {
+         "op": "hide",
+         "id": "f",
+         "corner": -1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So 42 ÷ 7 = 6.",
+       "do": [
+        {
+         "op": "show",
+         "id": "f",
+         "n": 4,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "factfamily",
+       "at": "full",
+       "nums": [
+        9,
+        8,
+        72
+       ],
+       "sign": "×"
+      },
+      {
+       "op": "hide",
+       "id": "f2",
+       "corner": 1
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 72 ÷ 9?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "72 ÷ 9",
+      "right": 8,
+      "proof": "72 ÷ 9 = 8",
+      "tiles": [
+       7,
+       8,
+       9
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "hide",
+        "id": "f2",
+        "corner": -1
+       },
+       {
+        "op": "show",
+        "id": "f2",
+        "n": 4
+       }
+      ],
+      "hint": "9 times what is 72?",
+      "not_yet": "Not quite yet. 9 × 7 = 63. One more 9 makes 72.",
+      "after": "8! 9 × 8 = 72."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Turn it around: 42 ÷ 7 asks 7 times what is 42. Use the times fact you know!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "42 ÷ 7 = [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 42 ÷ 7?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "42 ÷ 7",
+      "right": 6,
+      "proof": "42 ÷ 7 = 6",
+      "tiles": [
+       5,
+       6,
+       7
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "6"
+       }
+      ],
+      "hint": "7 times what is 42?",
+      "not_yet": "Not quite yet. 7 × 5 = 35. One more 7 makes 42.",
+      "after": [
+       {
+        "t": "6!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask the times fact."
+    }
+   ]
+  }
+ ]
+}

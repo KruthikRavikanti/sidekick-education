@@ -1,0 +1,419 @@
+{
+ "id": "3-oa-a-1-2",
+ "tag": "MATH · MULTIPLY",
+ "title": "Every group the same",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.A.1-2",
+  "name": "Show products with equal groups, arrays, and skip counting",
+  "slip": "Draws groups of different sizes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3 × 4",
+  "problem": "Draw equal groups to show 3 × 4 and find the total.",
+  "kid_answer": "",
+  "answer": "3 groups of 4: 12",
+  "open": true
+ },
+ "facts": [
+  "3 × 4 = 12",
+  "4 + 4 + 4 = 12",
+  "6 × 5 = 30",
+  "5 + 5 = 10",
+  "10 + 5 = 15",
+  "15 + 5 = 20",
+  "20 + 5 = 25",
+  "25 + 5 = 30",
+  "4 + 4 = 8",
+  "8 + 4 = 12",
+  "6 + 5 = 11"
+ ],
+ "trick": "Every group must have the same number. Then skip count by that number.",
+ "end": "Not equal groups!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a drawing.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "u",
+         "piece": "counters",
+         "at": "full",
+         "groups": [
+          {
+           "n": 3,
+           "label": ""
+          },
+          {
+           "n": 5,
+           "label": ""
+          },
+          {
+           "n": 4,
+           "label": ""
+          }
+         ]
+        }
+       ]
+      },
+      "Someone drew this for 3 × 4. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do these groups show 3 × 4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 × 4?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is every group the same size?",
+      "reply": {
+       "yes": [
+        "Lots of kids draw groups of different sizes.",
+        "For 3 × 4, every group needs exactly 4."
+       ],
+       "no": "Yes! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "u"
+      },
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "groups",
+       "at": "full",
+       "groups": 3,
+       "each": 4,
+       "icon": "dot",
+       "sentence": "none"
+      }
+     ]
+    },
+    {
+     "say": [
+      "3 × 4 means 3 groups, each with 4.",
+      {
+       "t": "Skip count by 4: 4, 8, 12.",
+       "do": [
+        {
+         "op": "sentence",
+         "id": "g",
+         "form": "times",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "An array shows it too: 3 rows of 4.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "g"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "grid",
+         "at": "full",
+         "rows": 3,
+         "cols": 4,
+         "rows_label": "3",
+         "cols_label": "4"
+        },
+        {
+         "op": "shade",
+         "id": "a",
+         "all": true,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "n",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 30,
+       "step": 5,
+       "labels": "all"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Skip count by 5, six times. What is 6 × 5?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "6 × 5",
+      "right": 30,
+      "proof": "6 × 5 = 30",
+      "tiles": [
+       11,
+       30,
+       25
+      ],
+      "slip": 11,
+      "then": [
+       {
+        "op": "hop",
+        "id": "n",
+        "from": 0,
+        "to": 5
+       },
+       {
+        "op": "hop",
+        "id": "n",
+        "from": 5,
+        "to": 10
+       },
+       {
+        "op": "hop",
+        "id": "n",
+        "from": 10,
+        "to": 15
+       },
+       {
+        "op": "hop",
+        "id": "n",
+        "from": 15,
+        "to": 20
+       },
+       {
+        "op": "hop",
+        "id": "n",
+        "from": 20,
+        "to": 25
+       },
+       {
+        "op": "hop",
+        "id": "n",
+        "from": 25,
+        "to": 30
+       }
+      ],
+      "hint": "5, 10, 15... six hops.",
+      "not_yet": "Not quite yet. Count six jumps of 5: 5, 10, 15, 20, 25, 30.",
+      "after": "30! Six jumps of 5."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every group must have the same number. Then skip count by that number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "u3",
+       "piece": "counters",
+       "at": "full",
+       "groups": [
+        {
+         "n": 3,
+         "label": ""
+        },
+        {
+         "n": 5,
+         "label": ""
+        },
+        {
+         "n": 4,
+         "label": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Do these groups show 3 × 4?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 × 4?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Every group needs 4.",
+      "not_yet": "Not quite yet. The groups have 3, 5 and 4. They must all have 4.",
+      "then": [],
+      "after": [
+       {
+        "t": "Not equal groups!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Equal groups, then skip count."
+    }
+   ]
+  }
+ ]
+}

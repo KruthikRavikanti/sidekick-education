@@ -1,0 +1,361 @@
+{
+ "id": "3-oa-d-8-2",
+ "tag": "MATH · ONE EQUATION",
+ "title": "A letter for the answer",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.D.8-2",
+  "name": "Write an equation with a letter for the unknown",
+  "slip": "Writes only the first step"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pencils",
+  "problem": "Write one equation with a letter: 4 packs of 6 pencils, give away 5.",
+  "kid_answer": "",
+  "answer": "4 × 6 - 5 = p",
+  "open": true
+ },
+ "facts": [
+  "4 × 6 - 5 = 19",
+  "4 × 6 = 24",
+  "24 - 5 = 19",
+  "50 - 3 × 9 = 23",
+  "3 × 9 = 27"
+ ],
+ "trick": "Put both steps in one equation. Use a letter for what you don't know yet.",
+ "end": "4 × 6 - 5 = p!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordproblem",
+         "at": "full",
+         "text": "Mia buys 4 packs of 6 pencils. She gives away 5 pencils. How many does she have now?",
+         "big": true
+        }
+       ]
+      },
+      "Which equation tells the whole story? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which equation tells the whole story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "options": [
+       {
+        "id": "one",
+        "t": "4 × 6 = 24",
+        "hear": "4 × 6 = 24"
+       },
+       {
+        "id": "both",
+        "t": "4 × 6 - 5 = p",
+        "hear": "4 × 6 - 5 = p"
+       }
+      ],
+      "right": "both",
+      "hint": "Does it show the 5 she gives away?",
+      "reply": {
+       "one": [
+        "Lots of kids write just the first step.",
+        "That leaves out the 5 she gives away. One equation can hold both steps."
+       ],
+       "both": "Yes! Let's read it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "e",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "4 × 6 - 5 = p"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "4 × 6 is the packs. Minus 5 is the gift.",
+      "p stands for the pencils left. We don't know it yet.",
+      {
+       "t": "Times first: 24 - 5 = p.",
+       "do": [
+        {
+         "op": "line",
+         "id": "e",
+         "text": "24 - 5 = p",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So p = 19.",
+       "do": [
+        {
+         "op": "line",
+         "id": "e",
+         "text": "p = 19",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "wordproblem",
+       "at": "full",
+       "text": "Sam has 50 dollars. He buys 3 books that cost 9 dollars each. How much money is left?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which equation tells Sam's whole story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "both",
+        "t": "50 - 3 × 9 = m",
+        "hear": "50 - 3 × 9 = m"
+       },
+       {
+        "id": "one",
+        "t": "3 × 9 = 27",
+        "hear": "3 × 9 = 27"
+       }
+      ],
+      "right": "both",
+      "hint": "Does it show the 50 dollars?",
+      "not_yet": "Not quite yet. 3 × 9 is only the books. Take that from 50.",
+      "then": [
+       {
+        "op": "plan",
+        "id": "w2",
+        "steps": [
+         "50 - 3 × 9 = m",
+         "m = 23"
+        ]
+       }
+      ],
+      "after": "50 - 3 × 9 = m! And m is 23."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Put both steps in one equation. Use a letter for what you don't know yet!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "wordproblem",
+       "at": "full",
+       "text": "Mia buys 4 packs of 6 pencils. She gives away 5 pencils. How many does she have now?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which equation tells the whole story?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "one",
+        "t": "4 × 6 = 24",
+        "hear": "4 × 6 = 24"
+       },
+       {
+        "id": "both",
+        "t": "4 × 6 - 5 = p",
+        "hear": "4 × 6 - 5 = p"
+       }
+      ],
+      "right": "both",
+      "hint": "Put both steps in.",
+      "not_yet": "Not quite yet. Show the packs and the 5 she gives away.",
+      "then": [
+       {
+        "op": "plan",
+        "id": "w3",
+        "steps": [
+         "4 × 6 - 5 = p",
+         "p = 19"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "4 × 6 - 5 = p!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Both steps, one equation, a letter."
+    }
+   ]
+  }
+ ]
+}

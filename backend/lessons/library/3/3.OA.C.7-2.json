@@ -1,0 +1,358 @@
+{
+ "id": "3-oa-c-7-2",
+ "tag": "MATH · USE A FACT YOU KNOW",
+ "title": "One more group",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.C.7-2",
+  "name": "Know facts for 3, 4, 6 using known facts (6 x 7 = 5 x 7 + 7)",
+  "slip": "Skip counts from zero every time"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "6 × 4",
+  "problem": "6 × 4 = ?",
+  "kid_answer": "",
+  "answer": "24",
+  "open": true
+ },
+ "facts": [
+  "5 × 4 = 20",
+  "20 + 4 = 24",
+  "6 × 4 = 24",
+  "2 × 6 = 12",
+  "12 + 6 = 18",
+  "3 × 6 = 18",
+  "24 + 4 = 28",
+  "10 + 6 = 16"
+ ],
+ "trick": "Start from a fact you know, like 5 ×, then add one more group.",
+ "end": "24!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "6 × 4 = [a]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "6 times 4. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "You know 5 × 4 = 20. What is 6 × 4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "6 × 4",
+      "options": [
+       {
+        "id": "20",
+        "t": "20",
+        "hear": "20"
+       },
+       {
+        "id": "24",
+        "t": "24",
+        "hear": "24"
+       }
+      ],
+      "right": "24",
+      "hint": "One more group of 4.",
+      "reply": {
+       "20": [
+        "Lots of kids start counting from 0 again.",
+        "You already know 5 × 4 = 20. 6 × 4 is one more 4."
+       ],
+       "24": "Yes! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "grid",
+       "at": "full",
+       "rows": 6,
+       "cols": 4,
+       "rows_label": "6",
+       "cols_label": "4"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "5 rows of 4: you know that's 20.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "rows": 5,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "One more row of 4: 20 + 4 = 24.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "all": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "No counting from 0. Just add one more group."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "grid",
+       "at": "full",
+       "rows": 3,
+       "cols": 6,
+       "rows_label": "3",
+       "cols_label": "6"
+      },
+      {
+       "op": "shade",
+       "id": "g2",
+       "rows": 2,
+       "when": 0.3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 2 × 6 = 12. What is 3 × 6?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3 × 6",
+      "right": 18,
+      "proof": "12 + 6 = 18",
+      "tiles": [
+       18,
+       12,
+       16
+      ],
+      "slip": 16,
+      "then": [
+       {
+        "op": "shade",
+        "id": "g2",
+        "all": true
+       }
+      ],
+      "hint": "12 and one more 6.",
+      "not_yet": "Not quite yet. Start at 12 and add one more 6.",
+      "after": "18! 12 + 6."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start from a fact you know, like 5 ×, then add one more group!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "6 × 4 = [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 6 × 4?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "6 × 4",
+      "right": 24,
+      "proof": "20 + 4 = 24",
+      "tiles": [
+       20,
+       24,
+       28
+      ],
+      "slip": 28,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "24"
+       }
+      ],
+      "hint": "5 × 4 = 20, then one more 4.",
+      "not_yet": "Not quite yet. 5 × 4 = 20. Add just one more 4.",
+      "after": [
+       {
+        "t": "24!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Start from a fact you know."
+    }
+   ]
+  }
+ ]
+}

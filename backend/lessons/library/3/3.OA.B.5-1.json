@@ -1,0 +1,366 @@
+{
+ "id": "3-oa-b-5-1",
+ "tag": "MATH · TURN IT AROUND",
+ "title": "Swap the order, same answer",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.B.5-1",
+  "name": "Use the commutative property (6 x 4 = 4 x 6)",
+  "slip": "Works out the turned fact again from scratch"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "4 × 6",
+  "problem": "6 × 4 = 24. So what is 4 × 6?",
+  "kid_answer": "",
+  "answer": "24",
+  "open": true
+ },
+ "facts": [
+  "6 × 4 = 24",
+  "4 × 6 = 24",
+  "3 × 9 = 27",
+  "9 × 3 = 27"
+ ],
+ "trick": "Turning a fact around keeps the answer. Know one, know both!",
+ "end": "24!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fact you know.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "6 × 4 = 24",
+          "4 × 6 = [a]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What is 4 × 6? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "6 × 4 = 24. What is 4 × 6?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4 × 6",
+      "options": [
+       {
+        "id": "24",
+        "t": "24",
+        "hear": "24"
+       },
+       {
+        "id": "new",
+        "t": "a new number",
+        "hear": "a new number"
+       }
+      ],
+      "right": "24",
+      "hint": "Turn the array.",
+      "reply": {
+       "new": [
+        "Lots of kids work it out again and get mixed up.",
+        "Turning it around keeps the same answer. Let's turn an array."
+       ],
+       "24": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "grid",
+       "at": "full",
+       "rows": 6,
+       "cols": 4,
+       "rows_label": "6",
+       "cols_label": "4"
+      },
+      {
+       "op": "shade",
+       "id": "g",
+       "all": true,
+       "when": 0.3
+      }
+     ]
+    },
+    {
+     "say": [
+      "6 rows of 4: 24 squares.",
+      {
+       "t": "Turn it on its side: 4 rows of 6.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "g"
+        },
+        {
+         "op": "put",
+         "id": "g2",
+         "piece": "grid",
+         "at": "full",
+         "rows": 4,
+         "cols": 6,
+         "rows_label": "4",
+         "cols_label": "6"
+        },
+        {
+         "op": "shade",
+         "id": "g2",
+         "all": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "Same squares, just turned. Still 24."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "3 × 9 = 9 × 3"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! True or false: 3 × 9 = 9 × 3."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 × 9 = 9 × 3",
+      "must": true,
+      "options": [
+       {
+        "id": "t",
+        "t": "true",
+        "hear": "true"
+       },
+       {
+        "id": "f",
+        "t": "false",
+        "hear": "false"
+       }
+      ],
+      "right": "t",
+      "hint": "Turn it around.",
+      "not_yet": "Not quite yet. Turning a fact around keeps the answer.",
+      "then": [
+       {
+        "op": "line",
+        "id": "p",
+        "text": "27 = 27"
+       }
+      ],
+      "after": "True! Both are 27."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Turning a fact around keeps the answer. Know one, know both!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "6 × 4 = 24",
+        "4 × 6 = [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 4 × 6?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "4 × 6",
+      "right": 24,
+      "proof": "4 × 6 = 24",
+      "tiles": [
+       26,
+       24,
+       10
+      ],
+      "slip": 26,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "24"
+       }
+      ],
+      "hint": "It's 6 × 4 turned around.",
+      "not_yet": "Not quite yet. 4 × 6 is 6 × 4 turned around: same answer.",
+      "after": [
+       {
+        "t": "24!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Turn it around, same answer."
+    }
+   ]
+  }
+ ]
+}

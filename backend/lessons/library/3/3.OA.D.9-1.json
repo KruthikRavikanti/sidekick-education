@@ -1,0 +1,355 @@
+{
+ "id": "3-oa-d-9-1",
+ "tag": "MATH · NUMBER PATTERNS",
+ "title": "What do you notice?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.D.9-1",
+  "name": "Find patterns in the addition and multiplication tables",
+  "slip": "Reads the numbers back without noticing a pattern"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "4, 8, 12, 16, 20",
+  "problem": "Look at 4, 8, 12, 16, 20. What do you notice?",
+  "kid_answer": "",
+  "answer": "All even; they go up by 4",
+  "open": true
+ },
+ "facts": [
+  "4 + 4 = 8",
+  "8 + 4 = 12",
+  "12 + 4 = 16",
+  "16 + 4 = 20",
+  "5 + 5 = 10",
+  "10 + 5 = 15",
+  "15 + 5 = 20",
+  "20 + 5 = 25"
+ ],
+ "trick": "Look for what stays the same: how much it grows, even or odd, the ones digits.",
+ "end": "All even!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some numbers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "4, 8, 12, 16, 20"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What do you notice? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you notice about all of them?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "I notice",
+      "options": [
+       {
+        "id": "even",
+        "t": "they're all even",
+        "hear": "they're all even"
+       },
+       {
+        "id": "odd",
+        "t": "they're all odd",
+        "hear": "they're all odd"
+       }
+      ],
+      "right": "even",
+      "hint": "Look at the ones digits.",
+      "reply": {
+       "odd": [
+        "Lots of kids just read the numbers back.",
+        "Look at the ones digits: 4, 8, 2, 6, 0. Those are even."
+       ],
+       "even": "Yes! Let's look closer."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "h",
+       "piece": "hundredchart",
+       "at": "full",
+       "from": 1,
+       "to": 40,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Color them on the chart.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "h",
+         "from": 4,
+         "by": 4,
+         "times": 4,
+         "when": 0.3
+        }
+       ]
+      },
+      "Each one is 4 more than the last.",
+      "They all end in 0, 2, 4, 6 or 8. They're all even."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "5, 10, 15, 20, 25"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What pattern do the ones digits make?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ones digits",
+      "must": true,
+      "options": [
+       {
+        "id": "50",
+        "t": "5, 0, 5, 0",
+        "hear": "5, 0, 5, 0"
+       },
+       {
+        "id": "up",
+        "t": "5, 10, 15",
+        "hear": "5, 10, 15"
+       }
+      ],
+      "right": "50",
+      "hint": "Look at just the last digit.",
+      "not_yet": "Not quite yet. Look at the ones digit only: 5, then 0, then 5.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "5, 0, 5, 0, 5"
+       }
+      ],
+      "after": "5, 0, 5, 0! It repeats."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look for what stays the same: how much it grows, even or odd, the ones digits!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "h3",
+       "piece": "hundredchart",
+       "at": "full",
+       "from": 1,
+       "to": 40,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What do you notice about 4, 8, 12, 16, 20?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "I notice",
+      "must": true,
+      "options": [
+       {
+        "id": "even",
+        "t": "they're all even",
+        "hear": "they're all even"
+       },
+       {
+        "id": "odd",
+        "t": "they're all odd",
+        "hear": "they're all odd"
+       }
+      ],
+      "right": "even",
+      "hint": "Check the ones digits.",
+      "not_yet": "Not quite yet. They end in 4, 8, 2, 6, 0: all even.",
+      "then": [
+       {
+        "op": "hop",
+        "id": "h3",
+        "from": 4,
+        "by": 4,
+        "times": 4
+       }
+      ],
+      "after": [
+       {
+        "t": "All even!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look for what stays the same."
+    }
+   ]
+  }
+ ]
+}

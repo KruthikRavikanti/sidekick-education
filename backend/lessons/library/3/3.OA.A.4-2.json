@@ -1,0 +1,354 @@
+{
+ "id": "3-oa-a-4-2",
+ "tag": "MATH · MISSING NUMBER",
+ "title": "What got shared?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.A.4-2",
+  "name": "Find the unknown in ? / 3 = 5 and 18 / ? = 3",
+  "slip": "Divides the two numbers shown"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "? ÷ 3 = 5",
+  "problem": "? ÷ 3 = 5",
+  "kid_answer": "",
+  "answer": "15",
+  "open": true
+ },
+ "facts": [
+  "3 × 5 = 15",
+  "15 ÷ 3 = 5",
+  "5 ÷ 3 ≈ 2",
+  "18 ÷ 6 = 3",
+  "18 ÷ 3 = 6",
+  "18 × 3 = 54",
+  "5 + 5 + 5 = 15"
+ ],
+ "trick": "Think in groups: ? split into 3 groups gives 5 in each. 3 groups of 5 is the total.",
+ "end": "15!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "[a] ÷ 3 = 5"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What number goes in the box? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What number divided by 3 is 5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The missing number",
+      "options": [
+       {
+        "id": "2",
+        "t": "2",
+        "hear": "2"
+       },
+       {
+        "id": "15",
+        "t": "15",
+        "hear": "15"
+       }
+      ],
+      "right": "15",
+      "hint": "The box is the total.",
+      "reply": {
+       "2": [
+        "Lots of kids just divide the numbers they see.",
+        "But the box is what got shared. 3 groups with 5 in each."
+       ],
+       "15": "Yes! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "groups",
+       "at": "full",
+       "groups": 3,
+       "each": 5,
+       "icon": "dot",
+       "sentence": "none"
+      }
+     ]
+    },
+    {
+     "say": [
+      "The box got split into 3 groups.",
+      "Each group has 5.",
+      {
+       "t": "3 groups of 5: 5 + 5 + 5 = 15.",
+       "do": [
+        {
+         "op": "sentence",
+         "id": "g",
+         "form": "times",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So 15 ÷ 3 = 5.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "a",
+         "value": "15",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "18 ÷ [a] = 3"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 18 divided by what is 3?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "The missing number",
+      "right": 6,
+      "proof": "18 ÷ 3 = 6",
+      "tiles": [
+       54,
+       6,
+       15
+      ],
+      "slip": 54,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w2",
+        "slot": "a",
+        "value": "6"
+       }
+      ],
+      "hint": "What times 3 is 18?",
+      "not_yet": "Not quite yet. Think: what times 3 makes 18?",
+      "after": "6! 18 ÷ 6 = 3."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Think in groups: ? split into 3 groups gives 5 in each. 3 groups of 5 is the total!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "[a] ÷ 3 = 5"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What number divided by 3 is 5?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "The missing number",
+      "right": 15,
+      "proof": "3 × 5 = 15",
+      "tiles": [
+       2,
+       15,
+       8
+      ],
+      "slip": 2,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "15"
+       }
+      ],
+      "hint": "3 groups of 5.",
+      "not_yet": "Not quite yet. The box is the total: 3 groups of 5.",
+      "after": [
+       {
+        "t": "15!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The box is the total: multiply."
+    }
+   ]
+  }
+ ]
+}

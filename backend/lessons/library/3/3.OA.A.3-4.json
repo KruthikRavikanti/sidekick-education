@@ -1,0 +1,484 @@
+{
+ "id": "3-oa-a-3-4",
+ "tag": "MATH · WRITE THE EQUATION",
+ "title": "Use ? for the unknown",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.A.3-4",
+  "name": "Draw a diagram and write an equation with a symbol for the unknown",
+  "slip": "Draws the picture but writes no equation"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Dealing cards",
+  "problem": "42 cards are dealt equally to 6 players. Write an equation with ?.",
+  "kid_answer": "",
+  "answer": "42 ÷ 6 = ?; 7",
+  "open": true
+ },
+ "facts": [
+  "42 ÷ 6 = 7",
+  "6 × 7 = 42",
+  "8 × 5 = 40",
+  "42 - 6 = 36"
+ ],
+ "trick": "Draw it, then write it. Put ? where the unknown goes.",
+ "end": "42 ÷ 6 = ?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the story as a picture.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "",
+           "segs": [
+            {
+             "w": 7,
+             "t": "?"
+            },
+            {
+             "w": 7,
+             "t": "?"
+            },
+            {
+             "w": 7,
+             "t": "?"
+            },
+            {
+             "w": 7,
+             "t": "?"
+            },
+            {
+             "w": 7,
+             "t": "?"
+            },
+            {
+             "w": 7,
+             "t": "?"
+            }
+           ],
+           "total": "42 cards"
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Which equation fits? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which equation fits the story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "options": [
+       {
+        "id": "d",
+        "t": "42 ÷ 6 = ?",
+        "hear": "42 ÷ 6 = ?"
+       },
+       {
+        "id": "s",
+        "t": "42 - 6 = ?",
+        "hear": "42 - 6 = ?"
+       }
+      ],
+      "right": "d",
+      "hint": "Dealt equally means share.",
+      "reply": {
+       "s": [
+        "Lots of kids take 6 away.",
+        "But dealt equally means 42 is split into 6 equal parts."
+       ],
+       "d": "Yes! Let's solve it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "42 cards split into 6 equal parts. Each part is unknown.",
+      {
+       "t": "So the equation is 42 ÷ 6 = ?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "42 ÷ 6 = [a]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Think: 6 × 7 = 42.",
+      {
+       "t": "So the unknown is 7. Each player gets 7 cards.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "a",
+         "value": "7",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 5,
+           "t": "5"
+          },
+          {
+           "w": 5,
+           "t": "5"
+          },
+          {
+           "w": 5,
+           "t": "5"
+          },
+          {
+           "w": 5,
+           "t": "5"
+          },
+          {
+           "w": 5,
+           "t": "5"
+          },
+          {
+           "w": 5,
+           "t": "5"
+          },
+          {
+           "w": 5,
+           "t": "5"
+          },
+          {
+           "w": 5,
+           "t": "5"
+          }
+         ],
+         "total": "?"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 8 boxes of 5 crayons. Which equation fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "m",
+        "t": "8 × 5 = ?",
+        "hear": "8 × 5 = ?"
+       },
+       {
+        "id": "a",
+        "t": "8 + 5 = ?",
+        "hear": "8 + 5 = ?"
+       }
+      ],
+      "right": "m",
+      "hint": "8 equal groups of 5.",
+      "not_yet": "Not quite yet. 8 boxes of 5 is 8 equal groups: multiply.",
+      "then": [
+       {
+        "op": "total",
+        "id": "t2",
+        "bar": 0,
+        "text": "40"
+       }
+      ],
+      "after": "8 × 5 = ?, and ? is 40!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Draw it, then write it. Put ? where the unknown goes!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 7,
+           "t": "?"
+          },
+          {
+           "w": 7,
+           "t": "?"
+          },
+          {
+           "w": 7,
+           "t": "?"
+          },
+          {
+           "w": 7,
+           "t": "?"
+          },
+          {
+           "w": 7,
+           "t": "?"
+          },
+          {
+           "w": 7,
+           "t": "?"
+          }
+         ],
+         "total": "42 cards"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which equation fits the story?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "d",
+        "t": "42 ÷ 6 = ?",
+        "hear": "42 ÷ 6 = ?"
+       },
+       {
+        "id": "s",
+        "t": "42 - 6 = ?",
+        "hear": "42 - 6 = ?"
+       }
+      ],
+      "right": "d",
+      "hint": "Split 42 into 6 equal parts.",
+      "not_yet": "Not quite yet. Dealt equally means divide: 42 ÷ 6.",
+      "then": [
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 0,
+        "t": "7"
+       },
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 1,
+        "t": "7"
+       },
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 2,
+        "t": "7"
+       },
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 3,
+        "t": "7"
+       },
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 4,
+        "t": "7"
+       },
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 5,
+        "t": "7"
+       }
+      ],
+      "after": [
+       {
+        "t": "42 ÷ 6 = ?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Draw it. Write it with ?."
+    }
+   ]
+  }
+ ]
+}

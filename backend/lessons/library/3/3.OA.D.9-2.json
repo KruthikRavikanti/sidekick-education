@@ -1,0 +1,359 @@
+{
+ "id": "3-oa-d-9-2",
+ "tag": "MATH · SAY WHY",
+ "title": "Explain the pattern",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.D.9-2",
+  "name": "Explain patterns using properties (4 x n is always even)",
+  "slip": "Can't say why a pattern works"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "4 × any number",
+  "problem": "Why is 4 times any number always even?",
+  "kid_answer": "",
+  "answer": "4 is two 2s, so it's all pairs",
+  "open": true
+ },
+ "facts": [
+  "4 × 3 = 12",
+  "4 × 7 = 28",
+  "4 × 9 = 36",
+  "2 + 2 = 4",
+  "4 + 6 = 10",
+  "8 + 2 = 10"
+ ],
+ "trick": "Say why with a picture: 4 is two pairs, so 4 of anything is all pairs.",
+ "end": "It's all pairs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a pattern to explain.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "alwaysnever",
+         "at": "full",
+         "claim": "4 times a number is even",
+         "check": "even",
+         "tries": [
+          "4 × 3",
+          "4 × 7"
+         ]
+        }
+       ]
+      },
+      "Why does this always happen? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Why is 4 times a number always even?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Because",
+      "options": [
+       {
+        "id": "pairs",
+        "t": "4 is two 2s",
+        "hear": "4 is two 2s"
+       },
+       {
+        "id": "just",
+        "t": "it just is",
+        "hear": "it just is"
+       }
+      ],
+      "right": "pairs",
+      "hint": "Can 4 make pairs?",
+      "reply": {
+       "just": [
+        "Lots of kids see the pattern but can't say why.",
+        "Let's find the reason. Can 4 things be put in pairs?"
+       ],
+       "pairs": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Try a few: 4 × 3 = 12 and 4 × 7 = 28.",
+      {
+       "t": "4 × 9 = 36. All even.",
+       "do": [
+        {
+         "op": "try",
+         "id": "a",
+         "calc": "4 × 9",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Here's why. 4 is two pairs: 2 + 2.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "put",
+         "id": "o",
+         "piece": "groups",
+         "at": "full",
+         "groups": 3,
+         "each": 4,
+         "icon": "dot",
+         "sentence": "none"
+        }
+       ]
+      },
+      "4 × 3 is three groups of 4. Every 4 is two pairs.",
+      "So it's all pairs, with none left over. That's even."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "alwaysnever",
+       "at": "full",
+       "claim": "Even plus even is even",
+       "check": "even",
+       "tries": [
+        "4 + 6",
+        "8 + 2"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Why is an even number plus an even number always even?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Because",
+      "must": true,
+      "options": [
+       {
+        "id": "pairs",
+        "t": "both are all pairs",
+        "hear": "both are all pairs"
+       },
+       {
+        "id": "big",
+        "t": "the total is big",
+        "hear": "the total is big"
+       }
+      ],
+      "right": "pairs",
+      "hint": "What is an even number made of?",
+      "not_yet": "Not quite yet. Even numbers are made of pairs. Pairs plus pairs is all pairs.",
+      "then": [
+       {
+        "op": "verdict",
+        "id": "a2",
+        "show": true
+       }
+      ],
+      "after": "Both are all pairs, so the total is too!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say why with a picture: 4 is two pairs, so 4 of anything is all pairs!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "alwaysnever",
+       "at": "full",
+       "claim": "4 times a number is even",
+       "check": "even",
+       "tries": [
+        "4 × 3",
+        "4 × 7"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why is 4 times a number always even?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Because",
+      "must": true,
+      "options": [
+       {
+        "id": "pairs",
+        "t": "4 is two 2s",
+        "hear": "4 is two 2s"
+       },
+       {
+        "id": "just",
+        "t": "it just is",
+        "hear": "it just is"
+       }
+      ],
+      "right": "pairs",
+      "hint": "4 is two pairs.",
+      "not_yet": "Not quite yet. 4 is two 2s, so 4 of anything is all pairs.",
+      "then": [
+       {
+        "op": "try",
+        "id": "a3",
+        "calc": "4 × 5"
+       }
+      ],
+      "after": [
+       {
+        "t": "It's all pairs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Say why with pairs."
+    }
+   ]
+  }
+ ]
+}

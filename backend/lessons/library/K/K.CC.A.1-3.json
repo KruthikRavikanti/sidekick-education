@@ -53,7 +53,7 @@
         "after": "Forty, fifty, sixty. You jumped a whole ten each time."}},
       {"wait": 300},
       {"say": [
-        {"t": "Then seventy, eighty and ninety.", "do": [{"op": "hop", "id": "c", "from": 70, "by": 10, "times": 3, "when": 0.1}]},
+        {"t": "Then seventy, eighty and ninety.", "do": [{"op": "hop", "id": "c", "from": 70, "by": 10, "times": 2, "when": 0.1}]},
         "Last comes one hundred, all the way at the end."
       ]},
       {"wait": 400}

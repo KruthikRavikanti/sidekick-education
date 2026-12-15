@@ -1,0 +1,371 @@
+{
+ "id": "3-oa-d-8-3",
+ "tag": "MATH · DOES IT MAKE SENSE?",
+ "title": "Round to check",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.D.8-3",
+  "name": "Check answers with mental math and estimation",
+  "slip": "Doesn't check whether an answer is reasonable"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "198 + 305",
+  "problem": "Sam says 198 + 305 is about 800. Is that reasonable?",
+  "kid_answer": "",
+  "answer": "No: about 200 + 300 = 500",
+  "open": true
+ },
+ "facts": [
+  "200 + 300 = 500",
+  "198 + 305 = 503",
+  "4 × 6 = 24",
+  "24 - 5 = 19"
+ ],
+ "trick": "Round to friendly numbers. If the answer is far from your estimate, check again.",
+ "end": "No! It's about 500.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what Sam says.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "198 + 305 ≈ 800?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Is 800 a good guess? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 800 reasonable for 198 + 305?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reasonable?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Round each number.",
+      "reply": {
+       "yes": [
+        "Lots of kids accept an answer without checking.",
+        "Round first: 198 is about 200 and 305 is about 300."
+       ],
+       "no": "Yes! Let's estimate."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "e",
+       "piece": "estimate",
+       "at": "full",
+       "a": 198,
+       "b": 305,
+       "sign": "+",
+       "to": 100
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "198 is about 200. 305 is about 300.",
+       "do": [
+        {
+         "op": "round",
+         "id": "e",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "200 + 300 = 500. That's the estimate.",
+       "do": [
+        {
+         "op": "work",
+         "id": "e",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "800 is far from 500. The real answer is 503.",
+       "do": [
+        {
+         "op": "exact",
+         "id": "e",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "4 packs of 6, minus 5",
+        "Answer: 19"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 19 reasonable for 4 packs of 6, minus 5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reasonable?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "4 packs of 6 is 24.",
+      "not_yet": "Not quite yet. 4 × 6 is 24. Take 5 away: close to 19.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "24 - 5 = 19"
+       }
+      ],
+      "after": "Yes! 24 - 5 = 19."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Round to friendly numbers. If the answer is far from your estimate, check again!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "estimate",
+       "at": "full",
+       "a": 198,
+       "b": 305,
+       "sign": "+",
+       "to": 100
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 800 reasonable for 198 + 305?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reasonable?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Round each number first.",
+      "not_yet": "Not quite yet. 200 + 300 is about 500, not 800.",
+      "then": [
+       {
+        "op": "round",
+        "id": "e3"
+       },
+       {
+        "op": "work",
+        "id": "e3"
+       }
+      ],
+      "after": [
+       {
+        "t": "No! It's about 500.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Round to check."
+    }
+   ]
+  }
+ ]
+}

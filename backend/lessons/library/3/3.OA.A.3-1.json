@@ -1,0 +1,347 @@
+{
+ "id": "3-oa-a-3-1",
+ "tag": "MATH · STORY PROBLEMS",
+ "title": "Each means equal groups",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.OA.A.3-1",
+  "name": "Solve equal-groups problems",
+  "slip": "Adds the two numbers in the story"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Tables and chairs",
+  "problem": "There are 6 tables with 4 chairs at each. How many chairs?",
+  "kid_answer": "",
+  "answer": "24",
+  "open": true
+ },
+ "facts": [
+  "6 × 4 = 24",
+  "6 + 4 = 10",
+  "35 ÷ 5 = 7",
+  "7 × 5 = 35",
+  "35 + 5 = 40"
+ ],
+ "trick": "Words like \"each\" mean equal groups. Equal groups means multiply or divide.",
+ "end": "24 chairs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordproblem",
+         "at": "full",
+         "text": "There are 6 tables with 4 chairs at each. How many chairs?",
+         "big": true
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "word": "each",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "How many chairs? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many chairs?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Chairs",
+      "options": [
+       {
+        "id": "10",
+        "t": "10",
+        "hear": "10"
+       },
+       {
+        "id": "24",
+        "t": "24",
+        "hear": "24"
+       }
+      ],
+      "right": "24",
+      "hint": "4 at each of 6 tables.",
+      "reply": {
+       "10": [
+        "Lots of kids add the two numbers in the story.",
+        "But each table has 4. That's 6 groups of 4."
+       ],
+       "24": "Yes! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "groups",
+       "at": "full",
+       "groups": 6,
+       "each": 4,
+       "icon": "chair",
+       "sentence": "none"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Each table has 4 chairs. That's equal groups.",
+      {
+       "t": "6 groups of 4: 6 × 4 = 24 chairs.",
+       "do": [
+        {
+         "op": "sentence",
+         "id": "g",
+         "form": "times",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "groups",
+       "at": "full",
+       "groups": 1,
+       "each": 5,
+       "icon": "person",
+       "sentence": "none"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 35 kids make teams of 5. How many teams?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Teams",
+      "right": 7,
+      "proof": "35 ÷ 5 = 7",
+      "tiles": [
+       40,
+       7,
+       30
+      ],
+      "slip": 40,
+      "then": [
+       {
+        "op": "group",
+        "id": "g2",
+        "n": 6
+       },
+       {
+        "op": "sentence",
+        "id": "g2",
+        "form": "times"
+       }
+      ],
+      "hint": "How many 5s make 35?",
+      "not_yet": "Not quite yet. Teams of 5: how many 5s fit in 35?",
+      "after": "7 teams! 7 × 5 = 35."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Words like \"each\" mean equal groups. Equal groups means multiply or divide!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "groups",
+       "at": "full",
+       "groups": 6,
+       "each": 4,
+       "icon": "chair",
+       "sentence": "none"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many chairs?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Chairs",
+      "right": 24,
+      "proof": "6 × 4 = 24",
+      "tiles": [
+       10,
+       24,
+       20
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "sentence",
+        "id": "g3",
+        "form": "times"
+       }
+      ],
+      "hint": "6 groups of 4.",
+      "not_yet": "Not quite yet. 6 tables, 4 at each: 6 groups of 4.",
+      "after": [
+       {
+        "t": "24 chairs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Each means equal groups."
+    }
+   ]
+  }
+ ]
+}
