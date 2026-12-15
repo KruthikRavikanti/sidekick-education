@@ -1,0 +1,396 @@
+{
+ "id": "l-3-4-2",
+ "tag": "READING · WORD PARTS",
+ "title": "Starts and endings",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.4-2",
+  "name": "Use known affixes (agreeable/disagreeable)",
+  "slip": "Ignores the prefix or suffix"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Disagree, careless",
+  "problem": "What do \"disagree\" and \"careless\" mean?",
+  "kid_answer": "",
+  "answer": "not agree; without care",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Check the start and the end of a word. dis means not. less means without. pre means before.",
+ "end": "Not agree, and without care!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "disagree",
+          "careless"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What do they mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does disagree mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Disagree means...",
+      "options": [
+       {
+        "id": "lot",
+        "t": "agree a lot",
+        "hear": "agree a lot"
+       },
+       {
+        "id": "not",
+        "t": "not agree",
+        "hear": "not agree"
+       }
+      ],
+      "right": "not",
+      "hint": "Look at the start: dis.",
+      "reply": {
+       "lot": [
+        "Lots of kids see agree and stop there.",
+        "But the start, dis, changes the meaning."
+       ],
+       "not": "Yes! Let's split the words."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "dis",
+         "kind": "prefix"
+        },
+        {
+         "t": "agree",
+         "kind": "base"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Disagree has two parts: dis and agree.",
+       "do": [
+        {
+         "op": "split",
+         "id": "p",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "dis means not. So disagree means not agree.",
+       "do": [
+        {
+         "op": "means",
+         "id": "p",
+         "i": 0,
+         "text": "not",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Careless has an ending: less.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "p1",
+         "piece": "wordparts",
+         "at": "full",
+         "parts": [
+          {
+           "t": "care",
+           "kind": "base"
+          },
+          {
+           "t": "less",
+           "kind": "suffix"
+          }
+         ]
+        },
+        {
+         "op": "split",
+         "id": "p1",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "less means without. So careless means without care.",
+       "do": [
+        {
+         "op": "means",
+         "id": "p1",
+         "i": 1,
+         "text": "without",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p1"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "pre",
+         "kind": "prefix",
+         "means": "before"
+        },
+        {
+         "t": "view",
+         "kind": "base"
+        }
+       ]
+      },
+      {
+       "op": "split",
+       "id": "p2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! pre means before. What does preview mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Preview means...",
+      "must": true,
+      "options": [
+       {
+        "id": "before",
+        "t": "see before",
+        "hear": "see before"
+       },
+       {
+        "id": "again",
+        "t": "see again",
+        "hear": "see again"
+       }
+      ],
+      "right": "before",
+      "hint": "pre means before.",
+      "not_yet": "Not quite yet. pre means before, not again.",
+      "then": [],
+      "after": "See before! Like a preview of a movie."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Check the start and the end of a word. dis means not. less means without. pre means before!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "careless = [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Careless means blank."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Careless means...",
+      "tiles": [
+       "full of care",
+       "without care",
+       "care again"
+      ],
+      "right": "without care",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "less means without.",
+      "not_yet": "Not quite yet. The ending less means without.",
+      "after": [
+       {
+        "t": "Not agree, and without care!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check the start and the end."
+    }
+   ]
+  }
+ ]
+}

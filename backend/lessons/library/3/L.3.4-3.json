@@ -1,0 +1,432 @@
+{
+ "id": "l-3-4-3",
+ "tag": "READING · ROOT WORDS",
+ "title": "Same root, same idea",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.4-3",
+  "name": "Use known root words (company/companion)",
+  "slip": "Does not see the shared root"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Company, companion",
+  "problem": "\"Company\" and \"companion\" share a root. What might a companion be?",
+  "kid_answer": "",
+  "answer": "someone who keeps you company",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find a part you know inside a new word. Words that share a root share an idea.",
+ "end": "Someone who keeps you company!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "company",
+          "companion"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What might a companion be? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What might a companion be?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A companion is...",
+      "options": [
+       {
+        "id": "store",
+        "t": "a store",
+        "hear": "a store"
+       },
+       {
+        "id": "with",
+        "t": "someone with you",
+        "hear": "someone with you"
+       }
+      ],
+      "right": "with",
+      "hint": "What part do the words share?",
+      "reply": {
+       "store": [
+        "Lots of kids don't spot the shared part.",
+        "Companion has company inside it. It's about being with someone."
+       ],
+       "with": "Yes! Let's find the root."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "r",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "compan",
+       "means": "with others",
+       "words": [
+        {
+         "w": "company",
+         "means": "people who are with you"
+        },
+        {
+         "w": "companion",
+         "means": "someone who keeps you company"
+        },
+        {
+         "w": "accompany",
+         "means": "go along with someone"
+        }
+       ],
+       "shown": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Company is a word you know. When friends visit, you have company.",
+       "do": [
+        {
+         "op": "means",
+         "id": "r",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Its root is compan. It's about being with others.",
+       "do": [
+        {
+         "op": "root",
+         "id": "r",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Companion has the same root. A companion is someone who keeps you company.",
+       "do": [
+        {
+         "op": "show",
+         "id": "r",
+         "n": 1,
+         "when": 0.2
+        },
+        {
+         "op": "means",
+         "id": "r",
+         "i": 1,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Accompany means go along with someone.",
+       "do": [
+        {
+         "op": "show",
+         "id": "r",
+         "n": 1,
+         "when": 0.2
+        },
+        {
+         "op": "means",
+         "id": "r",
+         "i": 2,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "r2",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "port",
+       "means": "carry",
+       "words": [
+        {
+         "w": "transport",
+         "means": "carry across"
+        },
+        {
+         "w": "portable",
+         "means": "can be carried"
+        }
+       ]
+      },
+      {
+       "op": "root",
+       "id": "r2",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! port means carry. What does transport do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Transport...",
+      "must": true,
+      "options": [
+       {
+        "id": "across",
+        "t": "carries across",
+        "hear": "carries across"
+       },
+       {
+        "id": "stays",
+        "t": "stays put",
+        "hear": "stays put"
+       }
+      ],
+      "right": "across",
+      "hint": "port means carry.",
+      "not_yet": "Not quite yet. port means carry. A truck can transport food across town.",
+      "then": [
+       {
+        "op": "means",
+        "id": "r2",
+        "i": 0
+       }
+      ],
+      "after": "Carries across! A truck can transport food."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find a part you know inside a new word. Words that share a root share an idea!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r2"
+      },
+      {
+       "op": "put",
+       "id": "r3",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "compan",
+       "means": "with others",
+       "words": [
+        {
+         "w": "company",
+         "means": "people who are with you"
+        },
+        {
+         "w": "companion",
+         "means": "someone who keeps you company"
+        }
+       ]
+      },
+      {
+       "op": "root",
+       "id": "r3",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What might a companion be?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A companion is...",
+      "must": true,
+      "options": [
+       {
+        "id": "store",
+        "t": "a store",
+        "hear": "a store"
+       },
+       {
+        "id": "with",
+        "t": "someone with you",
+        "hear": "someone with you"
+       },
+       {
+        "id": "food",
+        "t": "a kind of food",
+        "hear": "a kind of food"
+       }
+      ],
+      "right": "with",
+      "hint": "Look for company inside it.",
+      "not_yet": "Not quite yet. Companion shares a root with company.",
+      "then": [
+       {
+        "op": "means",
+        "id": "r3",
+        "i": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Someone who keeps you company!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same root, same idea."
+    }
+   ]
+  }
+ ]
+}

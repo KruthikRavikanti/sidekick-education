@@ -473,16 +473,16 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 472,L.3.2-4,3,Reading/ELA,Language,"Capitals, punctuation, spelling",Form and use possessives,done,3/L.3.2-4.json,pass,pass,2026-12-15 05:24,"checked: speech, board, all three paths"
 473,L.3.2-5,3,Reading/ELA,Language,"Capitals, punctuation, spelling","Use conventional spelling for high-frequency words and added suffixes (sitting, smiled)",done,3/L.3.2-5.json,pass,pass,2026-12-15 05:24,"checked: speech, board, all three paths"
 474,L.3.2-6,3,Reading/ELA,Language,"Capitals, punctuation, spelling",Consult dictionaries to check spelling,done,3/L.3.2-6.json,pass,pass,2026-12-15 05:19,"checked: speech, board, all three paths"
-475,L.3.3-1,3,Reading/ELA,Language,Word and phrase choice for effect,Choose words and phrases for effect,todo,3/L.3.3-1.json,,,,
-476,L.3.3-2,3,Reading/ELA,Language,Word and phrase choice for effect,Recognize spoken vs written standard English,todo,3/L.3.3-2.json,,,,
-477,L.3.4-1,3,Reading/ELA,Language,Figure out word meanings,Use sentence context as a clue,todo,3/L.3.4-1.json,,,,
-478,L.3.4-2,3,Reading/ELA,Language,Figure out word meanings,Use known affixes (agreeable/disagreeable),todo,3/L.3.4-2.json,,,,
-479,L.3.4-3,3,Reading/ELA,Language,Figure out word meanings,Use known root words (company/companion),todo,3/L.3.4-3.json,,,,
-480,L.3.4-4,3,Reading/ELA,Language,Figure out word meanings,Use glossaries and dictionaries,todo,3/L.3.4-4.json,,,,
-481,L.3.5-1,3,Reading/ELA,Language,Word relationships and nuance,Tell literal and nonliteral meanings (take steps),todo,3/L.3.5-1.json,,,,
-482,L.3.5-2,3,Reading/ELA,Language,Word relationships and nuance,Connect words to real-life use (people who are friendly),todo,3/L.3.5-2.json,,,,
-483,L.3.5-3,3,Reading/ELA,Language,Word relationships and nuance,"Tell shades of meaning among related words (knew, believed, suspected)",todo,3/L.3.5-3.json,,,,
-484,L.3.6-1,3,Reading/ELA,Language,Academic and spatial/time words,"Use grade-appropriate academic words, including spatial and time relationships (after dinner that night)",todo,3/L.3.6-1.json,,,,
+475,L.3.3-1,3,Reading/ELA,Language,Word and phrase choice for effect,Choose words and phrases for effect,done,3/L.3.3-1.json,pass,pass,2026-12-15 05:34,"checked: speech, board, all three paths"
+476,L.3.3-2,3,Reading/ELA,Language,Word and phrase choice for effect,Recognize spoken vs written standard English,done,3/L.3.3-2.json,pass,pass,2026-12-15 05:29,"checked: speech, board, all three paths"
+477,L.3.4-1,3,Reading/ELA,Language,Figure out word meanings,Use sentence context as a clue,done,3/L.3.4-1.json,pass,pass,2026-12-15 05:30,"checked: speech, board, all three paths"
+478,L.3.4-2,3,Reading/ELA,Language,Figure out word meanings,Use known affixes (agreeable/disagreeable),done,3/L.3.4-2.json,pass,pass,2026-12-15 05:30,"checked: speech, board, all three paths"
+479,L.3.4-3,3,Reading/ELA,Language,Figure out word meanings,Use known root words (company/companion),done,3/L.3.4-3.json,pass,pass,2026-12-15 05:30,"checked: speech, board, all three paths"
+480,L.3.4-4,3,Reading/ELA,Language,Figure out word meanings,Use glossaries and dictionaries,done,3/L.3.4-4.json,pass,pass,2026-12-15 05:31,"checked: speech, board, all three paths"
+481,L.3.5-1,3,Reading/ELA,Language,Word relationships and nuance,Tell literal and nonliteral meanings (take steps),done,3/L.3.5-1.json,pass,pass,2026-12-15 05:34,"checked: speech, board, all three paths"
+482,L.3.5-2,3,Reading/ELA,Language,Word relationships and nuance,Connect words to real-life use (people who are friendly),done,3/L.3.5-2.json,pass,pass,2026-12-15 05:36,"checked: speech, board, all three paths"
+483,L.3.5-3,3,Reading/ELA,Language,Word relationships and nuance,"Tell shades of meaning among related words (knew, believed, suspected)",done,3/L.3.5-3.json,pass,pass,2026-12-15 05:35,"checked: speech, board, all three paths"
+484,L.3.6-1,3,Reading/ELA,Language,Academic and spatial/time words,"Use grade-appropriate academic words, including spatial and time relationships (after dinner that night)",done,3/L.3.6-1.json,pass,pass,2026-12-15 05:35,"checked: speech, board, all three paths"
 485,RF.3.3-1,3,Reading/ELA,Reading: Foundational Skills,Phonics: multisyllable words and affixes,Know meanings of common prefixes and derivational suffixes,todo,3/RF.3.3-1.json,,,,
 486,RF.3.3-2,3,Reading/ELA,Reading: Foundational Skills,Phonics: multisyllable words and affixes,"Decode words with common Latin suffixes (-able, -ment)",todo,3/RF.3.3-2.json,,,,
 487,RF.3.3-3,3,Reading/ELA,Reading: Foundational Skills,Phonics: multisyllable words and affixes,Decode multisyllable words,todo,3/RF.3.3-3.json,,,,

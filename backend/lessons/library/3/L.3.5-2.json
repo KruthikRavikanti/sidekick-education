@@ -1,0 +1,359 @@
+{
+ "id": "l-3-5-2",
+ "tag": "READING · WORDS IN REAL LIFE",
+ "title": "Who does it fit?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.5-2",
+  "name": "Connect words to real-life use (people who are friendly)",
+  "slip": "Cannot give examples"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Helpful",
+  "problem": "Name two people you would describe as helpful and say why.",
+  "kid_answer": "",
+  "answer": "a crossing guard and a librarian",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Connect a new word to real people and real times. Examples make a word stick.",
+ "end": "Helpful people do things for others!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "helpful"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Who is helpful? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Who is being helpful?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Helpful",
+      "options": [
+       {
+        "id": "grab",
+        "t": "grabs the last cookie",
+        "hear": "grabs the last cookie"
+       },
+       {
+        "id": "carry",
+        "t": "carries a friend's bag",
+        "hear": "carries a friend's bag"
+       }
+      ],
+      "right": "carry",
+      "hint": "Who does something for someone else?",
+      "reply": {
+       "grab": [
+        "Lots of kids know a word but can't picture it.",
+        "Grabbing the last cookie helps only you. Helpful means doing things for others."
+       ],
+       "carry": "Yes! Let's find more examples."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "frayer",
+       "at": "full",
+       "word": "helpful",
+       "cards": []
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Helpful means doing things for others.",
+       "do": [
+        {
+         "op": "write",
+         "id": "f",
+         "bin": 0,
+         "text": "does things for others",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A crossing guard is helpful. She helps kids cross the street.",
+       "do": [
+        {
+         "op": "write",
+         "id": "f",
+         "bin": 2,
+         "text": "a crossing guard",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A librarian is helpful. He helps you find a book.",
+       "do": [
+        {
+         "op": "write",
+         "id": "f",
+         "bin": 2,
+         "text": "a librarian",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Someone who hogs the swing is not helpful.",
+       "do": [
+        {
+         "op": "write",
+         "id": "f",
+         "bin": 3,
+         "text": "hogs the swing",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "frustrating",
+        "not frustrating"
+       ],
+       "cards": [
+        "a puzzle piece won't fit",
+        "you win a prize",
+        "your kite won't fly"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Frustrated means upset when things won't work. Sort the times."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "f2",
+      "right": {
+       "a puzzle piece won't fit": 0,
+       "you win a prize": 1,
+       "your kite won't fly": 0
+      },
+      "hint": "Which one would make you upset?",
+      "not_yet": "Not quite yet. Winning a prize feels great. Things that won't work are frustrating.",
+      "after": "A stuck puzzle piece and a kite that won't fly are frustrating!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Connect a new word to real people and real times. Examples make a word stick!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "helpful",
+        "not helpful"
+       ],
+       "cards": [
+        "a coach who teaches you",
+        "a kid who cuts in line",
+        "a neighbor who shovels snow"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Sort them. Who is helpful?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Helpful or not?",
+      "on": "f3",
+      "right": {
+       "a coach who teaches you": 0,
+       "a kid who cuts in line": 1,
+       "a neighbor who shovels snow": 0
+      },
+      "hint": "Who does things for others?",
+      "not_yet": "Not quite yet. Cutting in line helps only you.",
+      "after": [
+       {
+        "t": "Helpful people do things for others!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Picture real people."
+    }
+   ]
+  }
+ ]
+}

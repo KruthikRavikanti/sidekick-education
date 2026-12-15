@@ -1,0 +1,386 @@
+{
+ "id": "l-3-3-1",
+ "tag": "WRITING · STRONG WORDS",
+ "title": "Show how it happened",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.3-1",
+  "name": "Choose words and phrases for effect",
+  "slip": "Repeats the same plain words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The dog went",
+  "problem": "Make this more vivid: \"The dog went across the yard.\"",
+  "kid_answer": "",
+  "answer": "dashed (a stronger verb)",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Plain words like went and said don't show much. Pick a word that shows how it happened.",
+ "end": "Dashed! Now we can see it.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The dog went",
+          "across the yard."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Went doesn't show us much. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word shows more about how the dog moved?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows more",
+      "options": [
+       {
+        "id": "went",
+        "t": "went",
+        "hear": "went"
+       },
+       {
+        "id": "dashed",
+        "t": "dashed",
+        "hear": "dashed"
+       }
+      ],
+      "right": "dashed",
+      "hint": "Which one can you picture?",
+      "reply": {
+       "went": [
+        "Lots of kids use the same plain words again and again.",
+        "Went only says the dog moved. Dashed shows it moved fast."
+       ],
+       "dashed": "Yes! Let's try some words."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "swapword",
+       "at": "full",
+       "text": "The dog went across the yard.",
+       "spot": 2,
+       "options": [
+        "dashed",
+        "crept",
+        "limped"
+       ],
+       "notes": [
+        "plain: we can't see how",
+        "fast",
+        "slow and quiet",
+        "hurt or tired"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Went is plain. We can't see how the dog moved.",
+       "do": [
+        {
+         "op": "note",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Dashed shows the dog ran fast.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Crept shows it moved slowly and quietly.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 2,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Limped shows it was hurt.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 3,
+         "when": 0.3
+        }
+       ]
+      },
+      "One strong word paints a whole picture."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "swapword",
+       "at": "full",
+       "text": "Mia said the secret.",
+       "spot": 1,
+       "options": [
+        "whispered",
+        "shouted"
+       ],
+       "big": true,
+       "notes": [
+        "plain",
+        "softly, so few could hear",
+        "loudly, so all could hear"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which word is stronger?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stronger",
+      "must": true,
+      "options": [
+       {
+        "id": "said",
+        "t": "said",
+        "hear": "said"
+       },
+       {
+        "id": "whispered",
+        "t": "whispered",
+        "hear": "whispered"
+       }
+      ],
+      "right": "whispered",
+      "hint": "Which one shows how she said it?",
+      "not_yet": "Not quite yet. Said is plain. Which word shows how she said it?",
+      "then": [
+       {
+        "op": "pick",
+        "id": "s2",
+        "i": 1
+       },
+       {
+        "op": "note",
+        "id": "s2"
+       }
+      ],
+      "after": "Whispered! Now we can hear how she said it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Plain words like went and said don't show much. Pick a word that shows how it happened!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The dog [a] across the yard."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The dog blank across the yard. Pick the strongest word."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "The dog ___ across the yard.",
+      "tiles": [
+       "went",
+       "moved",
+       "dashed"
+      ],
+      "right": "dashed",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "Pick the word you can picture.",
+      "not_yet": "Not quite yet. Went and moved are plain. Pick the word that shows how.",
+      "after": [
+       {
+        "t": "Dashed! Now we can see it.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pick a word that shows how."
+    }
+   ]
+  }
+ ]
+}

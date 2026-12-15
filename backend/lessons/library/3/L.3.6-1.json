@@ -1,0 +1,348 @@
+{
+ "id": "l-3-6-1",
+ "tag": "WRITING · WHEN AND WHERE",
+ "title": "Say exactly when",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.6-1",
+  "name": "Use grade-appropriate academic words, including spatial and time relationships (after dinner that night)",
+  "slip": "Uses vague time words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Looking for the cat",
+  "problem": "Finish with a time phrase: \"We looked for the cat ___.\"",
+  "kid_answer": "",
+  "answer": "after dinner that night",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Tell exactly when and where. After dinner that night beats sometime. Nearby beats somewhere.",
+ "end": "After dinner that night!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence to finish.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "We looked for the cat [a]."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "When did we look? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which tells exactly when?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tells when",
+      "options": [
+       {
+        "id": "some",
+        "t": "sometime",
+        "hear": "sometime"
+       },
+       {
+        "id": "after",
+        "t": "after dinner that night",
+        "hear": "after dinner that night"
+       }
+      ],
+      "right": "after",
+      "hint": "Which one could you find on a clock?",
+      "reply": {
+       "some": [
+        "Lots of kids use vague words like sometime or then.",
+        "Sometime could be any time. After dinner that night tells exactly when."
+       ],
+       "after": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w1",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We looked for the cat [a]."
+       ],
+       "size": "big"
+      },
+      {
+       "op": "fill",
+       "id": "w1",
+       "slot": "a",
+       "value": "sometime",
+       "when": 0.1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Sometime could be morning, noon, or night. We can't tell.",
+      {
+       "t": "After dinner tells what came first.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w1",
+         "lines": [
+          "We looked for the cat",
+          "after dinner."
+         ],
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "That night tells which night.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w1",
+         "lines": [
+          "We looked for the cat",
+          "after dinner that night."
+         ],
+         "when": 0.2
+        }
+       ]
+      },
+      "Now the reader knows exactly when."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The store is [a],",
+        "so we walk there."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Place words tell where. Which word fits?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "The store is ___",
+      "tiles": [
+       "yesterday",
+       "nearby",
+       "after"
+      ],
+      "right": "nearby",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Which word tells where?",
+      "not_yet": "Not quite yet. Yesterday and after tell when. Nearby tells where.",
+      "after": "Nearby! It tells where the store is."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Tell exactly when and where. After dinner that night beats sometime. Nearby beats somewhere!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We looked for the cat",
+        "[a]."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "We looked for the cat blank. Which tells exactly when?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "We looked for the cat ___.",
+      "tiles": [
+       "sometime",
+       "then",
+       "after dinner that night"
+      ],
+      "right": "after dinner that night",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "Which one tells exactly when?",
+      "not_yet": "Not quite yet. Sometime and then could be any time.",
+      "after": [
+       {
+        "t": "After dinner that night!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Say exactly when and where."
+    }
+   ]
+  }
+ ]
+}

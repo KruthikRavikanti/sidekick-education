@@ -178,3 +178,10 @@
 - A You try board and its question must be about the same thing. "Which is a plural?" over a board about the dogs' toys became "How many dogs own the toys?"
 - The commas `place` piece draws a stray blank before a period; a write piece with a glued blank (`Macon[a] Georgia.`) reads cleaner.
 - Answer chips stay short: "went (not go)" instead of the whole fixed sentence.
+
+## Grade 3 word meaning (L.3.3 to L.3.6)
+- A shades piece with every word showing gives away which is strongest. For a "which is stronger?" turn, open only the middle word and fill the ends after the answer.
+- A frayer sort turn offers all four boxes as targets, which muddles a two-way sort. Use bins with two labels for the sort, and keep the frayer for the Watch.
+- The finish board and the end line must name the same things (the helpful sort ends on "Helpful people do things for others!", not on people the board doesn't show).
+- A long time phrase filled into a one-line sentence runs off the board; give the blank its own line.
+- swapword needs at least two options; big print wraps a six-word sentence badly, so the Watch uses the normal size.

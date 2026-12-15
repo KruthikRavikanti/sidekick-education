@@ -1,0 +1,366 @@
+{
+ "id": "l-3-3-2",
+ "tag": "WRITING · TALK OR WRITE",
+ "title": "Report words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.3-2",
+  "name": "Recognize spoken vs written standard English",
+  "slip": "Writes exactly the way they talk"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Super cool sharks",
+  "problem": "Rewrite for a school report: \"Sharks are like, super cool and stuff.\"",
+  "kid_answer": "",
+  "answer": "Sharks are fascinating animals.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "We talk to friends one way and write a report another way. Leave out like, gonna and stuff.",
+ "end": "Sharks are fascinating animals!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence for a report.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Sharks are like, super",
+          "cool and stuff."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Does this fit a school report? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Would you write this in a school report?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In a report?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it sound like talking with friends?",
+      "reply": {
+       "yes": [
+        "Lots of kids write the way they talk.",
+        "Like and stuff fit chatting with friends, not a report."
+       ],
+       "no": "Yes! Let's sort talking words from writing words."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "r",
+       "piece": "register",
+       "at": "full",
+       "cards": [
+        "Sharks are like, super cool.",
+        "Sharks are fascinating animals.",
+        "gonna",
+        "going to"
+       ]
+      },
+      {
+       "op": "tips",
+       "id": "r",
+       "show": true,
+       "when": 0.2
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "With friends, we might say: sharks are like, super cool.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "r",
+         "card": "Sharks are like, super cool.",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A report uses careful words: sharks are fascinating animals.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "r",
+         "card": "Sharks are fascinating animals.",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Gonna is for talking. In writing, we use going to.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "r",
+         "card": "gonna",
+         "bin": 1,
+         "when": 0.2
+        },
+        {
+         "op": "drop",
+         "id": "r",
+         "card": "going to",
+         "bin": 0,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "r2",
+       "piece": "register",
+       "at": "full",
+       "cards": [
+        "gotta",
+        "have to",
+        "yeah",
+        "yes"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them. Which fit a report, and which are for talking?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "r2",
+      "right": {
+       "gotta": 1,
+       "have to": 0,
+       "yeah": 1,
+       "yes": 0
+      },
+      "hint": "Which ones would a teacher write?",
+      "not_yet": "Not quite yet. Gotta and yeah are for talking. Have to and yes fit a report.",
+      "after": "Have to and yes go in a report!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "We talk to friends one way and write a report another way. Leave out like, gonna and stuff!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Sharks are like, super cool.",
+        "B: Sharks are fascinating animals."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one fits a school report?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits a report",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one sounds like a book?",
+      "not_yet": "Not quite yet. A sounds like talking. B fits a report.",
+      "then": [],
+      "after": [
+       {
+        "t": "Sharks are fascinating animals!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Talk one way, write a report another way."
+    }
+   ]
+  }
+ ]
+}

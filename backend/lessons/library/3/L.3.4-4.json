@@ -1,0 +1,407 @@
+{
+ "id": "l-3-4-4",
+ "tag": "READING · LOOK IT UP",
+ "title": "Find the meaning that fits",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.4-4",
+  "name": "Use glossaries and dictionaries",
+  "slip": "Does not check"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Nocturnal",
+  "problem": "Look up \"nocturnal.\" What does it mean?",
+  "kid_answer": "",
+  "answer": "active at night",
+  "open": true
+ },
+ "facts": [],
+ "trick": "New word? Look it up in a glossary or dictionary. If it has two meanings, pick the one that fits the sentence.",
+ "end": "Active at night!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a new word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Owls are nocturnal."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What does nocturnal mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "You don't know a word. What can you do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "I can...",
+      "options": [
+       {
+        "id": "skip",
+        "t": "skip it",
+        "hear": "skip it"
+       },
+       {
+        "id": "look",
+        "t": "look it up",
+        "hear": "look it up"
+       }
+      ],
+      "right": "look",
+      "hint": "Where are word meanings kept?",
+      "reply": {
+       "skip": [
+        "Lots of kids skip a word they don't know.",
+        "A dictionary or the glossary in the back of a book can tell you."
+       ],
+       "look": "Yes! Let's look it up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "nocturnal",
+       "say": "nok-TUR-nul",
+       "kind": "adjective",
+       "meanings": [
+        "active at night, asleep in the day"
+       ],
+       "guides": [
+        "noble",
+        "noise"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Guide words tell you which words are on the page. Nocturnal fits between noble and noise.",
+       "do": [
+        {
+         "op": "guides",
+         "id": "d",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Here's the meaning: active at night, asleep in the day.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "meaning": 1,
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      "So owls hunt at night and sleep all day.",
+      {
+       "t": "Some words have two meanings. Bark is a dog's sound, or the outside of a tree.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "d"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "multimeaning",
+         "at": "full",
+         "word": "bark",
+         "meanings": [
+          {
+           "t": "the sound a dog makes",
+           "icon": "dog"
+          },
+          {
+           "t": "the outside of a tree",
+           "icon": "tree"
+          }
+         ],
+         "sentence": "The bark on the old oak was rough."
+        }
+       ]
+      },
+      {
+       "t": "The sentence is about an oak tree. So pick the tree meaning.",
+       "do": [
+        {
+         "op": "sentence",
+         "id": "m",
+         "show": true,
+         "when": 0.2
+        },
+        {
+         "op": "pick",
+         "id": "m",
+         "i": 1,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "m2",
+       "piece": "multimeaning",
+       "at": "full",
+       "word": "bat",
+       "meanings": [
+        {
+         "t": "a stick for hitting a ball",
+         "icon": "ball"
+        },
+        {
+         "t": "an animal that flies at night",
+         "icon": "moon"
+        }
+       ],
+       "sentence": "The bat hung upside down in the cave."
+      },
+      {
+       "op": "sentence",
+       "id": "m2",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The bat hung upside down in the cave. Tap the meaning that fits."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the meaning that fits",
+      "on": "m2",
+      "right": [
+       1
+      ],
+      "hint": "What hangs upside down in a cave?",
+      "not_yet": "Not quite yet. A stick can't hang in a cave by itself. Which bat sleeps upside down?",
+      "then": [
+       {
+        "op": "pick",
+        "id": "m2",
+        "i": 1
+       }
+      ],
+      "after": "The animal! Bats sleep upside down in caves."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "New word? Look it up in a glossary or dictionary. If it has two meanings, pick the one that fits the sentence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Owls are nocturnal."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does nocturnal mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Nocturnal means...",
+      "must": true,
+      "options": [
+       {
+        "id": "night",
+        "t": "active at night",
+        "hear": "active at night"
+       },
+       {
+        "id": "day",
+        "t": "active in the day",
+        "hear": "active in the day"
+       },
+       {
+        "id": "loud",
+        "t": "very loud",
+        "hear": "very loud"
+       }
+      ],
+      "right": "night",
+      "hint": "What did the dictionary say?",
+      "not_yet": "Not quite yet. The dictionary said active at night, asleep in the day.",
+      "then": [],
+      "after": [
+       {
+        "t": "Active at night!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Not sure? Look it up."
+    }
+   ]
+  }
+ ]
+}

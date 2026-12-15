@@ -1,0 +1,355 @@
+{
+ "id": "l-3-4-1",
+ "tag": "READING · WORD CLUES",
+ "title": "The sentence helps",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.4-1",
+  "name": "Use sentence context as a clue",
+  "slip": "Ignores the sentence clues"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A fragile vase",
+  "problem": "\"The fragile vase broke when it fell.\" What does fragile mean?",
+  "kid_answer": "",
+  "answer": "breaks with a small bump",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't know a word? Read the whole sentence. The words around it give clues.",
+ "end": "Fragile means it breaks with a small bump!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a new word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "cc",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "The fragile vase broke when it fell.",
+         "word": "fragile",
+         "clues": [
+          [
+           3,
+           6
+          ]
+         ],
+         "kind": "hint",
+         "meaning": "?"
+        }
+       ]
+      },
+      "What does fragile mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does fragile mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fragile means...",
+      "options": [
+       {
+        "id": "old",
+        "t": "very old",
+        "hear": "very old"
+       },
+       {
+        "id": "breaks",
+        "t": "breaks with a bump",
+        "hear": "breaks with a bump"
+       }
+      ],
+      "right": "breaks",
+      "hint": "What happened when it fell?",
+      "reply": {
+       "old": [
+        "Lots of kids guess without reading the rest.",
+        "But the sentence tells us it broke when it fell."
+       ],
+       "breaks": "Yes! Let's find the clue."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the word we don't know: fragile.",
+       "do": [
+        {
+         "op": "word",
+         "id": "cc",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Read on. It broke when it fell. That's our clue.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "cc",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Fragile things break with a small bump. Handle them with care.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "cc",
+         "value": "breaks with a bump",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cc"
+      },
+      {
+       "op": "put",
+       "id": "cc2",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "He was reluctant to jump, so he waited.",
+       "word": "reluctant",
+       "clues": [
+        [
+         5,
+         7
+        ]
+       ],
+       "kind": "hint",
+       "meaning": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! He was reluctant to jump, so he waited. What does reluctant mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reluctant means...",
+      "must": true,
+      "options": [
+       {
+        "id": "excited",
+        "t": "excited to",
+        "hear": "excited to"
+       },
+       {
+        "id": "not",
+        "t": "not wanting to",
+        "hear": "not wanting to"
+       }
+      ],
+      "right": "not",
+      "hint": "Why did he wait?",
+      "not_yet": "Not quite yet. Read the clue: so he waited.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "cc2"
+       },
+       {
+        "op": "fill",
+        "id": "cc2",
+        "value": "not wanting to"
+       }
+      ],
+      "after": "Not wanting to! He waited instead of jumping."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't know a word? Read the whole sentence. The words around it give clues!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cc2"
+      },
+      {
+       "op": "put",
+       "id": "cc3",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "The fragile vase broke when it fell.",
+       "word": "fragile",
+       "clues": [
+        [
+         3,
+         6
+        ]
+       ],
+       "kind": "hint",
+       "meaning": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does fragile mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Fragile means...",
+      "tiles": [
+       "very old",
+       "breaks with a bump",
+       "very big"
+      ],
+      "right": "breaks with a bump",
+      "into": {
+       "id": "cc3",
+       "slot": "meaning"
+      },
+      "hint": "What happened when it fell?",
+      "not_yet": "Not quite yet. Read the clue: it broke when it fell.",
+      "after": [
+       {
+        "t": "Fragile means it breaks with a small bump!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read the whole sentence for clues."
+    }
+   ]
+  }
+ ]
+}

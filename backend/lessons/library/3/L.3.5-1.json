@@ -1,0 +1,368 @@
+{
+ "id": "l-3-5-1",
+ "tag": "READING · SAYINGS",
+ "title": "Not word for word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.5-1",
+  "name": "Tell literal and nonliteral meanings (take steps)",
+  "slip": "Reads it word for word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Take steps",
+  "problem": "\"Take steps to solve it.\" Is \"steps\" literal or nonliteral here?",
+  "kid_answer": "",
+  "answer": "nonliteral",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Literal means word for word. Nonliteral means the words stand for something else. Ask: does word for word make sense here?",
+ "end": "Nonliteral!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Take steps to solve it."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Is it word for word? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Take steps to solve it. Does it mean walk with your feet?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Walk?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can walking solve a problem?",
+      "reply": {
+       "yes": [
+        "Lots of kids read sayings word for word.",
+        "But walking won't solve a problem. Steps stands for something else here."
+       ],
+       "no": "Yes! Let's see what it means."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "figure",
+       "at": "full",
+       "text": "Take steps to solve it.",
+       "says": "walk, one foot after the other",
+       "means": "do things, one at a time, to fix it",
+       "kind": "idiom",
+       "pic": "shoe",
+       "pic2": "person"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Word for word, steps means walking, one foot after the other.",
+       "do": [
+        {
+         "op": "says",
+         "id": "f",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "But here it means do things, one at a time, to fix it.",
+       "do": [
+        {
+         "op": "means",
+         "id": "f",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "Word for word is literal. Here, steps is nonliteral.",
+      {
+       "t": "A saying like this is called an idiom.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "f",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "figure",
+       "at": "full",
+       "text": "We played a game to break the ice.",
+       "says": "smash a block of ice",
+       "means": "help people relax and start talking",
+       "kind": "idiom",
+       "pic": "snow",
+       "pic2": "person"
+      },
+      {
+       "op": "says",
+       "id": "f2",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! We played a game to break the ice. What does break the ice mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Break the ice means...",
+      "must": true,
+      "options": [
+       {
+        "id": "smash",
+        "t": "smash some ice",
+        "hear": "smash some ice"
+       },
+       {
+        "id": "talk",
+        "t": "help people start talking",
+        "hear": "help people start talking"
+       }
+      ],
+      "right": "talk",
+      "hint": "Why play a game with new friends?",
+      "not_yet": "Not quite yet. Nobody smashed ice. The game helped people relax.",
+      "then": [
+       {
+        "op": "means",
+        "id": "f2",
+        "show": true
+       }
+      ],
+      "after": "Help people start talking! It's nonliteral."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Literal means word for word. Nonliteral means the words stand for something else. Ask: does word for word make sense here!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Take steps to solve it."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is steps literal or nonliteral here?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Steps here is...",
+      "must": true,
+      "options": [
+       {
+        "id": "lit",
+        "t": "literal",
+        "hear": "literal"
+       },
+       {
+        "id": "non",
+        "t": "nonliteral",
+        "hear": "nonliteral"
+       }
+      ],
+      "right": "non",
+      "hint": "Does walking solve it?",
+      "not_yet": "Not quite yet. Nobody walks here. Steps means things to do, so it's nonliteral.",
+      "then": [],
+      "after": [
+       {
+        "t": "Nonliteral!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask: does word for word make sense?"
+    }
+   ]
+  }
+ ]
+}

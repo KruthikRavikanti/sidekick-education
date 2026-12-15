@@ -1,0 +1,394 @@
+{
+ "id": "l-3-5-3",
+ "tag": "READING · SHADES OF MEANING",
+ "title": "How sure?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.3.5-3",
+  "name": "Tell shades of meaning among related words (knew, believed, suspected)",
+  "slip": "Thinks they mean the same"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Suspected, believed, knew",
+  "problem": "Order from least sure to most sure: suspected, knew, believed.",
+  "kid_answer": "",
+  "answer": "suspected, believed, knew",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Words that are alike can be a little different. Line them up from least to most.",
+ "end": "Suspected, believed, knew!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "suspected",
+          "knew",
+          "believed"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Suspected, knew, believed. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do knew and suspected mean exactly the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exactly the same?",
+      "options": [
+       {
+        "id": "same",
+        "t": "all the same",
+        "hear": "all the same"
+       },
+       {
+        "id": "diff",
+        "t": "a bit different",
+        "hear": "a bit different"
+       }
+      ],
+      "right": "diff",
+      "hint": "How sure is each one?",
+      "reply": {
+       "same": [
+        "Lots of kids think they're exactly the same.",
+        "They're alike, but some are more sure than others."
+       ],
+       "diff": "Yes! Let's line them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "shades",
+       "at": "full",
+       "words": [
+        "suspected",
+        "believed",
+        "knew"
+       ],
+       "ends": [
+        "less sure",
+        "most sure"
+       ],
+       "big": true,
+       "open": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Suspected means you think so, but you're not sure.",
+      {
+       "t": "Believed means you feel pretty sure.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "s1",
+         "value": "believed",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Knew means you're certain. No doubt at all.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "s2",
+         "value": "knew",
+         "when": 0.3
+        },
+        {
+         "op": "ends",
+         "id": "s",
+         "show": true,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "shades",
+       "at": "full",
+       "words": [
+        "annoyed",
+        "angry",
+        "furious"
+       ],
+       "ends": [
+        "a little",
+        "a lot"
+       ],
+       "big": true,
+       "open": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is stronger: annoyed or furious?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stronger",
+      "must": true,
+      "options": [
+       {
+        "id": "annoyed",
+        "t": "annoyed",
+        "hear": "annoyed"
+       },
+       {
+        "id": "furious",
+        "t": "furious",
+        "hear": "furious"
+       }
+      ],
+      "right": "furious",
+      "hint": "Which one is really, really angry?",
+      "not_yet": "Not quite yet. Annoyed is a little upset. Furious is very angry.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "s2",
+        "slot": "s0",
+        "value": "annoyed"
+       },
+       {
+        "op": "fill",
+        "id": "s2",
+        "slot": "s2",
+        "value": "furious"
+       },
+       {
+        "op": "color",
+        "id": "s2",
+        "i": 2,
+        "on": true
+       }
+      ],
+      "after": "Furious! It's the strongest."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Words that are alike can be a little different. Line them up from least to most!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "shades",
+       "at": "full",
+       "words": [
+        "suspected",
+        "believed",
+        "knew"
+       ],
+       "ends": [
+        "less sure",
+        "most sure"
+       ],
+       "big": true,
+       "open": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Put them in order, least sure to most sure."
+     ]
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Least sure to most sure",
+      "items": [
+       "knew",
+       "suspected",
+       "believed"
+      ],
+      "right": [
+       1,
+       2,
+       0
+      ],
+      "into": {
+       "id": "s3"
+      },
+      "hint": "Start with the one that's not sure yet.",
+      "not_yet": "Not quite yet. Start with suspected. Knew is the most sure.",
+      "after": [
+       {
+        "t": "Suspected, believed, knew!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Line them up from least to most."
+    }
+   ]
+  }
+ ]
+}
