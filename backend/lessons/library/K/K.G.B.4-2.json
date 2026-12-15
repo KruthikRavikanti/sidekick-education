@@ -1,0 +1,83 @@
+{
+  "id": "k-g-b-4-2",
+  "tag": "MATH · COMPARING SHAPES",
+  "title": "How shapes are alike and different",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.G.B.4-2", "name": "Describe how two shapes are alike and different", "slip": "Compares only color or size"},
+  "source": {"label": "A problem like yours", "title": "Alike and different", "problem": "How are a square and a triangle different?", "kid_answer": "", "answer": "sides", "open": true},
+  "facts": ["4 - 3 = 1", "2 + 2 = 4"],
+  "trick": "Count sides and corners to compare shapes.",
+  "end": "Their sides! Four and three.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are a square and a triangle.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "polygon", "at": "full", "shapes": [{"kind": "square", "color": "orange"}, {"kind": "triangle", "color": "orange"}]}]},
+        "How are they different? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Look closely. What makes these two shapes different?"},
+      {"turn": {"type": "choose", "ask": "How are they different?",
+        "options": [{"id": "color", "t": "Their color", "hear": "their color"}, {"id": "sides", "t": "Their sides", "hear": "the number of sides"}],
+        "right": "sides",
+        "hint": "Are they different colors? Look again.",
+        "reply": {
+          "color": ["Lots of kids look at color first. But these two are the same color.", "Let's count their sides."],
+          "sides": "Let's count the sides and check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "The square has four sides.", "do": [{"op": "sides", "id": "p", "i": 0, "labels": ["1", "2", "3", "4"], "when": 0.5}]},
+        {"t": "The triangle has three sides.", "do": [{"op": "sides", "id": "p", "i": 1, "labels": ["1", "2", "3"], "when": 0.5}]},
+        {"t": "Four corners and three corners.", "do": [{"op": "corners", "id": "p", "i": 0, "show": true, "when": 0.2}, {"op": "corners", "id": "p", "i": 1, "show": true, "when": 0.6}]},
+        "Same color, but different sides and corners. That's the real difference."
+      ]},
+      {"wait": 400},
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "q", "piece": "polygon", "at": "full", "shapes": [{"kind": "square", "color": "sun"}, {"kind": "rectangle", "color": "lime"}]}]},
+      {"say": [
+        {"t": "Now a square and a rectangle. Different colors.", "do": [{"op": "corners", "id": "q", "i": 0, "show": true, "when": 0.6}, {"op": "corners", "id": "q", "i": 1, "show": true, "when": 0.7}]},
+        "But both have four sides and four corners. That's how they're alike."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "q"}, {"op": "put", "id": "r", "piece": "polygon", "at": "full", "shapes": [{"kind": "square", "color": "sun"}, {"kind": "triangle", "color": "sun"}, {"kind": "rectangle", "color": "orange"}, {"kind": "triangle", "turn": 180, "color": "lime"}, {"kind": "square", "size": 0.6, "color": "lime"}]}]},
+      {"say": "Your turn! Tap every shape with four sides, whatever its color."},
+      {"turn": {"type": "tap", "ask": "Tap every shape with 4 sides.", "on": "r", "right": [0, 2, 4],
+        "hint": "Count each shape's sides. Skip the ones with three.",
+        "not_yet": "Not quite yet. Count the sides. Color doesn't matter.",
+        "after": "Three shapes with four sides. They're alike in that way."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Count sides and corners to compare shapes!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "r"}, {"op": "put", "id": "p2", "piece": "polygon", "at": "full", "shapes": [{"kind": "square", "color": "orange"}, {"kind": "triangle", "color": "orange"}]}]},
+      {"say": ["Now back to the problem.", "How are a square and a triangle different?"]},
+      {"turn": {"type": "choose", "ask": "How are they different?", "must": true,
+        "options": [{"id": "color", "t": "Their color", "hear": "their color"}, {"id": "sides", "t": "Their sides", "hear": "the number of sides"}],
+        "right": "sides",
+        "hint": "They're the same color. Count their sides.",
+        "not_yet": "Not quite yet. Both are orange. What else is different?",
+        "then": [{"op": "sides", "id": "p2", "i": 0, "labels": ["1", "2", "3", "4"]}, {"op": "sides", "id": "p2", "i": 1, "labels": ["1", "2", "3"]}],
+        "after": [{"t": "Their sides! Four and three.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Sides and corners tell shapes apart."}
+    ]}
+  ]
+}

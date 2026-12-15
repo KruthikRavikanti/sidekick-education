@@ -69,3 +69,10 @@ r = run('sample', { rows: 5, cols: 10, marked: [1, 4, 7, 12, 13, 19, 22, 26, 28,
 // polygon turn
 r = run('polygon', { shapes: [{ kind: 'square', turn: 45 }] }); ok('polygon turned square has a corner on top', (() => { const q = P.polygon.pts('square', 45); return Math.min(...q.map((p) => p[1])) < 6 && q.every((p) => p[0] >= 3 && p[0] <= 97 && p[1] >= 3 && p[1] <= 97); })());
 r = run('polygon', { shapes: ['triangle'] }, [{ op: 'turn', i: 0, by: 180 }]); ok('polygon turn op', r.s.sh[0].turn === 180 && P.polygon.pts('triangle', 180)[0][1] > 80, P.polygon.pts('triangle', 180)[0]);
+// sticks
+r = run('sticks', { shape: 'triangle', placed: 1 }, [{ op: 'place', n: 2 }]); ok('sticks three placed', P.sticks.value(r.s) === 3 && (r.html.match(/data-part="c/g) || []).length === 3);
+r = run('sticks', { shape: 'triangle', gap: true }); ok('sticks gap leaves two corners joined', (r.html.match(/data-part="c/g) || []).length === 2 && r.html.indexOf('data-part="gap"') >= 0);
+r = run('sticks', { shape: 'triangle', gap: true }, [{ op: 'close' }]); ok('sticks close joins all', (r.html.match(/data-part="c/g) || []).length === 3 && r.html.indexOf('<polygon') >= 0);
+r = run('sticks', { shape: 'rectangle', bent: [1] }); ok('sticks bent side is a curve', r.html.indexOf('<path data-part="s1"') >= 0); r = run('sticks', { shape: 'rectangle', bent: [1] }, [{ op: 'straighten' }]); ok('sticks straighten', r.html.indexOf('<path') < 0);
+r = run('sticks', { shape: 'square', placed: 0 }); const kb = P.sticks.knobs(r.s); kb[0].f(); kb[0].f(); kb[1].f(); ok('sticks knobs', P.sticks.value(r.s) === 1);
+refuses('sticks too many', () => run('sticks', { shape: 'triangle' }, [{ op: 'place', n: 1 }]));

@@ -25,12 +25,12 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 24,K.G.A.2-2,K,Math,Geometry,Name shapes in any size or turn,Name a shape regardless of orientation,done,K/K.G.A.2-2.json,pass,pass,2026-12-14 22:06,"polygon turn 45 square; ticks, square corners, turn back; tap turned triangles"
 25,K.G.A.3-1,K,Math,Geometry,Flat (2D) vs solid (3D) shapes,Tell flat shapes from solid shapes,done,K/K.G.A.3-1.json,pass,pass,2026-12-14 22:11,flat and solid icons; flatsolid sort
 26,K.G.A.3-2,K,Math,Geometry,Flat (2D) vs solid (3D) shapes,"Name common solids: cube, cone, cylinder, sphere",done,K/K.G.A.3-2.json,pass,pass,2026-12-14 22:11,solid icons; match gift ball ice cream to cube sphere cone
-27,K.G.B.4-1,K,Math,Geometry,Compare and describe shapes,Count sides and corners of shapes,todo,K/K.G.B.4-1.json,,,,
-28,K.G.B.4-2,K,Math,Geometry,Compare and describe shapes,Describe how two shapes are alike and different,todo,K/K.G.B.4-2.json,,,,
-29,K.G.B.5-1,K,Math,Geometry,Build and draw shapes,Build shapes from sticks and clay,todo,K/K.G.B.5-1.json,,,,
-30,K.G.B.5-2,K,Math,Geometry,Build and draw shapes,Draw shapes with the right number of sides,todo,K/K.G.B.5-2.json,,,,
-31,K.G.B.6-1,K,Math,Geometry,Put shapes together to make bigger shapes,Combine two shapes to make a new shape,todo,K/K.G.B.6-1.json,,,,
-32,K.G.B.6-2,K,Math,Geometry,Put shapes together to make bigger shapes,Fill an outline with smaller shapes,todo,K/K.G.B.6-2.json,,,,
+27,K.G.B.4-1,K,Math,Geometry,Compare and describe shapes,Count sides and corners of shapes,done,K/K.G.B.4-1.json,pass,pass,2026-12-14 22:15,sticks triangle corners counted once; geoboard rectangle corner taps
+28,K.G.B.4-2,K,Math,Geometry,Compare and describe shapes,Describe how two shapes are alike and different,done,K/K.G.B.4-2.json,pass,pass,2026-12-14 22:15,same-color square and triangle; side numbers; tap 4-sided shapes
+29,K.G.B.5-1,K,Math,Geometry,Build and draw shapes,Build shapes from sticks and clay,done,K/K.G.B.5-1.json,pass,pass,2026-12-14 22:18,sticks with an opening; close it; build a square with knobs
+30,K.G.B.5-2,K,Math,Geometry,Build and draw shapes,Draw shapes with the right number of sides,done,K/K.G.B.5-2.json,pass,pass,2026-12-14 22:16,sticks with a bent side; straighten; build a triangle
+31,K.G.B.6-1,K,Math,Geometry,Put shapes together to make bigger shapes,Combine two shapes to make a new shape,done,K/K.G.B.6-1.json,pass,pass,2026-12-14 22:16,geoboard two triangles make a square; two squares make a rectangle
+32,K.G.B.6-2,K,Math,Geometry,Put shapes together to make bigger shapes,Fill an outline with smaller shapes,done,K/K.G.B.6-2.json,pass,pass,2026-12-14 22:17,patternblocks fill with 6 triangles; 3 rhombuses with knobs
 33,K.MD.A.1-1,K,Math,Measurement & Data,Describe measurable attributes,"Name attributes like length, height, and weight",todo,K/K.MD.A.1-1.json,,,,
 34,K.MD.A.1-2,K,Math,Measurement & Data,Describe measurable attributes,Describe several attributes of one object,todo,K/K.MD.A.1-2.json,,,,
 35,K.MD.A.2-1,K,Math,Measurement & Data,Compare two objects directly,Line up ends to compare which is longer or taller,todo,K/K.MD.A.2-1.json,,,,

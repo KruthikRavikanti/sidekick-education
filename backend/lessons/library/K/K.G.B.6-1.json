@@ -1,0 +1,79 @@
+{
+  "id": "k-g-b-6-1",
+  "tag": "MATH · PUTTING SHAPES TOGETHER",
+  "title": "Two shapes make a new one",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.G.B.6-1", "name": "Combine two shapes to make a new shape", "slip": "Doesn't see that two triangles can make a square"},
+  "source": {"label": "A problem like yours", "title": "New shapes", "problem": "Two triangles join. What shape do they make?", "kid_answer": "", "answer": "square", "open": true},
+  "facts": [],
+  "trick": "Put shapes side by side, and they make a new shape.",
+  "end": "A square! Two triangles together.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are two triangles, pushed together along their long sides.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "g", "piece": "geoboard", "at": "full", "size": 5, "bands": [{"pts": [[0, 0], [3, 0], [0, 3]], "color": "orange", "name": "a"}, {"pts": [[3, 0], [3, 3], [0, 3]], "color": "lime", "name": "b"}]}]},
+        "What new shape do they make? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Look at the outside edge of both triangles together. What shape is it?"},
+      {"turn": {"type": "choose", "ask": "What shape do they make?",
+        "options": [{"id": "tri", "t": "icon:flattriangle", "hear": "a big triangle"}, {"id": "square", "t": "icon:flatsquare", "hear": "a square"}],
+        "right": "square",
+        "hint": "Trace around the outside. How many corners?",
+        "reply": {
+          "tri": ["Two triangles, so lots of kids think it's still a triangle.", "Let's trace around the outside."],
+          "square": "Let's trace around the outside and check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Here is one triangle.", "do": [{"op": "mark", "id": "g", "part": "ba", "style": "glow", "when": 0.4}]},
+        {"t": "And here is the other one, turned around.", "do": [{"op": "mark", "id": "g", "part": "ba", "style": "off", "when": 0.05}, {"op": "mark", "id": "g", "part": "bb", "style": "glow", "when": 0.4}]},
+        {"t": "Now trace around both of them together.", "do": [{"op": "mark", "id": "g", "part": "bb", "style": "off", "when": 0.05}, {"op": "band", "id": "g", "pts": [[0, 0], [3, 0], [3, 3], [0, 3]], "color": "sun", "name": "s", "when": 0.5}]},
+        "Four sides, all the same, and four square corners.",
+        "Two triangles together make a square."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "g"}, {"op": "put", "id": "h", "piece": "geoboard", "at": "full", "size": 5, "bands": [{"pts": [[0, 1], [2, 1], [2, 3], [0, 3]], "color": "orange", "name": "a"}, {"pts": [[2, 1], [4, 1], [4, 3], [2, 3]], "color": "lime", "name": "b"}]}]},
+      {"say": "Your turn! Two squares, side by side. Tap the four corners of the big new shape."},
+      {"turn": {"type": "tap", "ask": "Tap the 4 outside corners.", "on": "h", "right": [5, 9, 15, 19],
+        "hint": "Look at the outside of both squares together. Where does it turn?",
+        "not_yet": "Not quite yet. Tap only the four outside corners, not the ones in the middle.",
+        "then": [{"op": "band", "id": "h", "pts": [[0, 1], [4, 1], [4, 3], [0, 3]], "color": "sun", "name": "r"}],
+        "after": "Two squares make a long rectangle!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Put shapes side by side, and trace around them to find the new shape!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "h"}, {"op": "put", "id": "g2", "piece": "geoboard", "at": "full", "size": 5, "bands": [{"pts": [[0, 0], [3, 0], [0, 3]], "color": "orange", "name": "a"}, {"pts": [[3, 0], [3, 3], [0, 3]], "color": "lime", "name": "b"}]}]},
+      {"say": ["Now back to the problem.", "Two triangles join. What shape do they make?"]},
+      {"turn": {"type": "choose", "ask": "What shape do they make?", "must": true,
+        "options": [{"id": "circle", "t": "icon:flatcircle", "hear": "a circle"}, {"id": "square", "t": "icon:flatsquare", "hear": "a square"}, {"id": "tri", "t": "icon:flattriangle", "hear": "a triangle"}],
+        "right": "square",
+        "hint": "Trace the outside. Four sides and four square corners.",
+        "not_yet": "Not quite yet. Count the corners around the outside.",
+        "then": [{"op": "band", "id": "g2", "pts": [[0, 0], [3, 0], [3, 3], [0, 3]], "color": "sun", "name": "s"}],
+        "after": [{"t": "A square! Two triangles together.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Shapes can team up to make new shapes."}
+    ]}
+  ]
+}

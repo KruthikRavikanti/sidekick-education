@@ -1,0 +1,78 @@
+{
+  "id": "k-g-b-5-1",
+  "tag": "MATH · BUILDING SHAPES",
+  "title": "Building closed shapes",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.G.B.5-1", "name": "Build shapes from sticks and clay", "slip": "Leaves an opening, so the shape isn't closed"},
+  "source": {"label": "A problem like yours", "title": "Build a shape", "problem": "Is this a triangle yet?", "kid_answer": "", "answer": "not yet, close it up", "open": true},
+  "facts": ["2 + 2 = 4", "1 + 1 + 1 = 3"],
+  "trick": "Every stick must touch the next one.",
+  "end": "Closed up, now it's a triangle!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are three sticks, laid out to make a triangle.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "t", "piece": "sticks", "at": "full", "shape": "triangle", "gap": true}]},
+        "Is it a triangle yet? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Look closely at every corner. Is this a triangle yet?"},
+      {"turn": {"type": "choose", "ask": "Is it a triangle yet?",
+        "options": [{"id": "yes", "t": "Yes, 3 sticks", "hear": "Yes, it has three sticks"}, {"id": "gap", "t": "Not yet", "hear": "Not yet, there's an opening"}],
+        "right": "gap",
+        "hint": "Does every stick touch the next one?",
+        "reply": {
+          "yes": ["Three sticks is right for a triangle, so lots of kids say yes.", "But look at the top corner."],
+          "gap": "Yes, something isn't right at the top. Let's look."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Look here at the top. The last stick doesn't reach the first one.", "do": [{"op": "mark", "id": "t", "part": "gap", "style": "glow", "when": 0.4}]},
+        "There's an opening, so the shape isn't closed.",
+        {"t": "Push the stick in, and press it into the clay.", "do": [{"op": "close", "id": "t", "when": 0.5}]},
+        {"t": "Now every stick touches the next one. The shape is closed.", "do": [{"op": "mark", "id": "t", "part": "c0", "style": "glow", "when": 0.4}]},
+        "A closed shape with three sides is a triangle."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "t"}, {"op": "put", "id": "s", "piece": "sticks", "at": "full", "shape": "square", "placed": 0}]},
+      {"say": "Your turn! Build a square. Add sticks until it's closed all the way around."},
+      {"turn": {"type": "adjust", "ask": "Build a closed square.", "on": "s", "right": 4,
+        "hint": "Add a stick for each side. Stop when the last one meets the first.",
+        "not_yet": "Not quite yet. A square needs a stick on every side, all joined up.",
+        "after": "Four sticks, all joined. A closed square!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Every stick must touch the next one, all the way around!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "s"}, {"op": "put", "id": "t2", "piece": "sticks", "at": "full", "shape": "triangle", "gap": true}]},
+      {"say": ["Now back to the problem.", "Is this a triangle yet?"]},
+      {"turn": {"type": "choose", "ask": "Is it a triangle yet?", "must": true,
+        "options": [{"id": "yes", "t": "Yes"}, {"id": "gap", "t": "Not yet, it's open"}],
+        "right": "gap",
+        "hint": "Check the top corner. Do the sticks touch?",
+        "not_yet": "Not quite yet. One stick doesn't reach the next one.",
+        "then": [{"op": "close", "id": "t2"}],
+        "after": [{"t": "You spotted it! It wasn't closed. Now it's a triangle.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "A shape is closed when every stick touches the next one."}
+    ]}
+  ]
+}

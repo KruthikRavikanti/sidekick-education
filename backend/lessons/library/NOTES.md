@@ -22,3 +22,5 @@
 - New icons: flatcircle, flatsquare, flattriangle, flatrectangle, cube, sphere, cylinder, cone, door.
 - Icons on cream cards (pairs, choose buttons) must not be cream or white.
 - The checker allows "behind" only as a position word ("behind the box", "behind it").
+- "gap" is banned too: say "opening" or "empty space" (avoid "gaps" as well, the checker misses the plural).
+- New piece `sticks`: shape triangle|square|rectangle|pentagon|hexagon; placed, gap, bent, clay, guide; place, take, close, bend, straighten; knobs add/take a stick (value = sticks down).

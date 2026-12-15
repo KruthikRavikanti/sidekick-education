@@ -1,0 +1,75 @@
+{
+  "id": "k-g-b-5-2",
+  "tag": "MATH · DRAWING SHAPES",
+  "title": "Straight sides make a rectangle",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.G.B.5-2", "name": "Draw shapes with the right number of sides", "slip": "Draws a curved side on a shape with corners"},
+  "source": {"label": "A problem like yours", "title": "Draw a shape", "problem": "How many straight sides does a rectangle have?", "kid_answer": "", "answer": "4", "open": true},
+  "facts": ["2 + 2 = 4", "1 + 1 + 1 = 3", "4 - 1 = 3"],
+  "trick": "Shapes with corners have straight sides.",
+  "end": "4 straight sides! A rectangle.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a drawing of a rectangle.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "r", "piece": "sticks", "at": "full", "shape": "rectangle", "bent": [1], "clay": false}]},
+        "Is it drawn just right? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Look at every side. Is this a good rectangle?"},
+      {"turn": {"type": "choose", "ask": "Is it a good rectangle?",
+        "options": [{"id": "yes", "t": "Yes", "hear": "Yes, it's a rectangle"}, {"id": "curve", "t": "Not yet", "hear": "Not yet, one side is curved"}],
+        "right": "curve",
+        "hint": "Are all four sides straight?",
+        "reply": {
+          "yes": ["It has four sides, so lots of kids say yes.", "But look at the side on the right."],
+          "curve": "Yes, one side isn't quite right. Let's look."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "This side is curved.", "do": [{"op": "mark", "id": "r", "part": "s1", "style": "glow", "when": 0.3}]},
+        {"t": "A rectangle's sides are straight. Let's straighten it.", "do": [{"op": "straighten", "id": "r", "when": 0.6}]},
+        {"t": "Now count the straight sides. One, two, three, four.", "do": [{"op": "mark", "id": "r", "part": "s1", "style": "off", "when": 0.05}, {"op": "clay", "id": "r", "show": true, "when": 0.5}]},
+        "Four straight sides and four corners. That's a rectangle."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "r"}, {"op": "put", "id": "t", "piece": "sticks", "at": "full", "shape": "triangle", "placed": 0}]},
+      {"say": "Your turn! Draw a triangle with straight sides. Add sides until it's closed."},
+      {"turn": {"type": "adjust", "ask": "Draw a closed triangle.", "on": "t", "right": 3,
+        "hint": "A triangle has three straight sides.",
+        "not_yet": "Not quite yet. Add straight sides until the last one meets the first.",
+        "after": "Three straight sides. A triangle!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Shapes with corners have straight sides!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "t"}, {"op": "put", "id": "r2", "piece": "sticks", "at": "full", "shape": "rectangle"}]},
+      {"say": ["Now back to the problem.", "How many straight sides does a rectangle have?"]},
+      {"turn": {"type": "number", "ask": "Straight sides?", "right": 4, "proof": "2 + 2 = 4", "tiles": [3, 4, 5],
+        "hint": "Count the sticks around the rectangle.",
+        "not_yet": "Not quite yet. Count each straight side once.",
+        "then": [{"op": "mark", "id": "r2", "part": "s0", "style": "glow"}, {"op": "mark", "id": "r2", "part": "s1", "style": "glow"}, {"op": "mark", "id": "r2", "part": "s2", "style": "glow"}, {"op": "mark", "id": "r2", "part": "s3", "style": "glow"}],
+        "after": [{"t": "Four straight sides! A rectangle.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "When you draw a rectangle, make four straight sides that meet at the corners."}
+    ]}
+  ]
+}

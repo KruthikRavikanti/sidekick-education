@@ -1,0 +1,82 @@
+{
+  "id": "k-g-b-4-1",
+  "tag": "MATH · SIDES AND CORNERS",
+  "title": "Counting corners",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.G.B.4-1", "name": "Count sides and corners of shapes", "slip": "Counts the first corner again at the end"},
+  "source": {"label": "A problem like yours", "title": "Sides and corners", "problem": "How many corners does a triangle have?", "kid_answer": "", "answer": "3", "open": true},
+  "facts": ["1 + 1 + 1 = 3", "3 + 1 = 4", "2 + 2 = 4"],
+  "trick": "Touch each corner once. Stop when you're back at the start.",
+  "end": "3 corners! Each one counted once.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a triangle made of sticks and clay.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "t", "piece": "sticks", "at": "full", "shape": "triangle"}]},
+        "How many corners does it have? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Count the clay corners going around. How many do you get?"},
+      {"turn": {"type": "choose", "ask": "How many corners?",
+        "options": [{"id": "3", "t": "3", "hear": "three"}, {"id": "4", "t": "4", "hear": "four"}],
+        "right": "3",
+        "hint": "When you get back to where you started, stop.",
+        "reply": {
+          "4": ["Lots of kids go all the way around and count the first corner again.", "Let's count slowly and see."],
+          "3": "Let's count slowly and check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Start at the top corner. One.", "do": [{"op": "mark", "id": "t", "part": "c0", "style": "ring", "when": 0.6}]},
+        {"t": "Go around. Two.", "do": [{"op": "mark", "id": "t", "part": "c1", "style": "glow", "when": 0.5}]},
+        {"t": "Three.", "do": [{"op": "mark", "id": "t", "part": "c2", "style": "glow", "when": 0.2}]},
+        {"t": "The next corner is the top one again. We already counted it, so we stop.", "do": [{"op": "mark", "id": "t", "part": "c0", "style": "glow", "when": 0.3}]},
+        "Three corners. And three sticks, so three sides."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "t"}, {"op": "put", "id": "g", "piece": "geoboard", "at": "full", "size": 5, "bands": [{"pts": [[0, 1], [4, 1], [4, 3], [0, 3]], "color": "lime", "name": "r"}]}]},
+      {"say": "Your turn! Here is a rectangle on a peg board. Tap each corner peg once."},
+      {"turn": {"type": "tap", "ask": "Tap each corner once.", "on": "g", "right": [5, 9, 15, 19],
+        "hint": "A corner is where the band turns. Find all the turns.",
+        "not_yet": "Not quite yet. Tap only the pegs where the band turns a corner.",
+        "after": "You touched each corner once."}},
+      {"wait": 300},
+      {"say": "How many corners does the rectangle have?"},
+      {"turn": {"type": "number", "ask": "How many corners?", "right": 4, "proof": "2 + 2 = 4", "tiles": [4, 5, 8],
+        "hint": "Count the pegs you tapped.",
+        "not_yet": "Not quite yet. Count each corner just once.",
+        "after": "Four corners. A rectangle has four sides too."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Touch each corner once, and stop when you're back at the start!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "g"}, {"op": "put", "id": "t2", "piece": "sticks", "at": "full", "shape": "triangle"}]},
+      {"say": ["Now back to the problem.", "How many corners does a triangle have?"]},
+      {"turn": {"type": "number", "ask": "Corners on a triangle?", "right": 3, "proof": "1 + 1 + 1 = 3", "tiles": [3, 4, 6], "slip": 4,
+        "hint": "Count each clay corner once.",
+        "not_yet": "Not quite yet. Stop when you get back to the first corner.",
+        "then": [{"op": "mark", "id": "t2", "part": "c0", "style": "glow"}, {"op": "mark", "id": "t2", "part": "c1", "style": "glow"}, {"op": "mark", "id": "t2", "part": "c2", "style": "glow"}],
+        "after": [{"t": "Three corners! Each one counted once.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Tri means three. A triangle has three corners and three sides."}
+    ]}
+  ]
+}
