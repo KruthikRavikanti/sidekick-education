@@ -1,0 +1,411 @@
+{
+ "id": "ri-7-5-1",
+ "tag": "READING · SECTIONS AND STRUCTURE",
+ "title": "Name the job, not the topic",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.7.5-1",
+  "name": "Analyze the structure an author uses, including how sections contribute to the whole",
+  "slip": "Describes what sections are about, not what they do"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Saving monarchs",
+  "problem": "How do the major sections contribute to the whole text? Is \"section 2 is about milkweed\" a role?",
+  "kid_answer": "",
+  "answer": "Section 1 sets the scene, section 2 explains the problem, section 3 gives a solution; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Every section has a job. Ask what it does: set the scene, explain a problem, or give a solution. Its topic is not its job.",
+ "end": "Name the job, not the topic!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Saving Monarchs",
+         "paragraphs": [
+          "Each fall, monarch butterflies fly thousands of miles to Mexico. It is one of the great trips in nature.",
+          "But their numbers have dropped. They lay eggs only on milkweed, and much of that plant has been cleared.",
+          "You can help. Plant milkweed in a yard or school garden, and monarchs will have somewhere to lay their eggs."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Here's an article in three sections."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is \"section 2 is about milkweed\" the job of section 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Its job?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does section 2 do for the whole article?",
+      "reply": {
+       "yes": [
+        "Lots of kids give the topic.",
+        "The job is what the section does: it explains the problem."
+       ],
+       "no": "Right! Let's name the jobs."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Section 1 shows the amazing trip. Its job: set the scene.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Section 2 tells why numbers dropped. Its job: explain the problem.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "So far, the plan looks like this.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "outline",
+         "at": "full",
+         "layers": [
+          {
+           "label": "Section 1",
+           "t": "sets the scene"
+          },
+          {
+           "label": "Section 2",
+           "t": "explains the problem"
+          },
+          {
+           "label": "Section 3",
+           "t": "?"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "passage",
+       "at": "full",
+       "title": "Saving Monarchs",
+       "paragraphs": [
+        "Each fall, monarch butterflies fly thousands of miles to Mexico. It is one of the great trips in nature.",
+        "But their numbers have dropped. They lay eggs only on milkweed, and much of that plant has been cleared.",
+        "You can help. Plant milkweed in a yard or school garden, and monarchs will have somewhere to lay their eggs."
+       ],
+       "big": true
+      },
+      {
+       "op": "focus",
+       "id": "y",
+       "para": 2
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the job of section 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Section 3",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "gives a solution",
+        "hear": "gives a solution"
+       },
+       {
+        "id": "no",
+        "t": "tells about plants",
+        "hear": "tells about plants"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does it ask the reader to do?",
+      "not_yet": "Not quite yet. Section 3 tells readers how to help. Its job is to give a solution.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "outline",
+        "at": "full",
+        "layers": [
+         {
+          "label": "Section 1",
+          "t": "sets the scene"
+         },
+         {
+          "label": "Section 2",
+          "t": "explains the problem"
+         },
+         {
+          "label": "Section 3",
+          "t": "gives a solution"
+         }
+        ]
+       }
+      ],
+      "after": "Gives a solution!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every section has a job. Ask what it does: set the scene, explain a problem, or give a solution. Its topic is not its job!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "outline",
+       "at": "full",
+       "layers": [
+        {
+         "label": "Section 1",
+         "t": "sets the scene"
+        },
+        {
+         "label": "Section 2",
+         "t": "explains the problem"
+        },
+        {
+         "label": "Section 3",
+         "t": "gives a solution"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do the sections work together in the whole article?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Together they",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "build problem and solution",
+        "hear": "build problem and solution"
+       },
+       {
+        "id": "no",
+        "t": "list three facts",
+        "hear": "list three facts"
+       }
+      ],
+      "right": "ok",
+      "hint": "How do sections 2 and 3 work together?",
+      "not_yet": "Not quite yet. Section 2 gives a problem and section 3 solves it. The scene in section 1 makes us care.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "i": 1,
+        "style": "sun"
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "i": 2,
+        "style": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Name the job, not the topic!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Name the job, not the topic."
+    }
+   ]
+  }
+ ]
+}

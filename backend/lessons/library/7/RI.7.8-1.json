@@ -1,0 +1,419 @@
+{
+ "id": "ri-7-8-1",
+ "tag": "READING · JUDGING AN ARGUMENT",
+ "title": "Check: on topic, and enough?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.7.8-1",
+  "name": "Trace and evaluate an argument and claims; assess whether reasoning is sound and evidence relevant and sufficient",
+  "slip": "Accepts weak evidence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Phones at lunch",
+  "problem": "Is the author's evidence relevant and sufficient? Explain. Is one person's story sufficient to prove a trend?",
+  "kid_answer": "",
+  "answer": "No: one friend's story is not enough to show something about every kid; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Check each piece of evidence two ways. Relevant: is it about the claim? Sufficient: is there enough to prove it, not just one story?",
+ "end": "On topic, and enough?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an argument.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Is the evidence strong?",
+         "sentences": [
+          "Phones should be banned at lunch.",
+          "My friend Sam talks more since he put his phone away.",
+          "So phones make every kid less social."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Here's a short argument."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does one friend's story prove something about every kid?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Prove it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is one person enough to show a trend?",
+      "reply": {
+       "yes": [
+        "Lots of kids accept one good story.",
+        "One story is a start, but it can't prove what all kids do."
+       ],
+       "no": "Right! Let's check it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's another argument: our school needs more water fountains.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Is each fact on topic?",
+         "sentences": [
+          "Our school needs more water fountains.",
+          "At lunch, lines at our two fountains last ten minutes.",
+          "Many students give up and skip drinking water.",
+          "Also, the cafeteria pizza is often cold."
+         ],
+         "big": false
+        }
+       ]
+      },
+      {
+       "t": "Long lines and kids skipping water are about the claim. Relevant!",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "i": 1,
+         "style": "sun",
+         "when": 0.4
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "i": 2,
+         "style": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Cold pizza has nothing to do with fountains. Not relevant.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "i": 1,
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "i": 2,
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "i": 3,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Relevant evidence stays on the claim. Drop the rest.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "i": 3,
+         "style": "none",
+         "when": 0.3
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "i": 1,
+         "when": 0.5
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "i": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Is the evidence enough?",
+       "sentences": [
+        "Phones should be banned at lunch.",
+        "My friend Sam talks more since he put his phone away.",
+        "So phones make every kid less social."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is one person's story enough to prove a trend?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many kids does it tell about?",
+      "not_yet": "Not quite yet. It tells about one friend. A trend needs many people.",
+      "then": [
+       {
+        "op": "light",
+        "id": "y",
+        "i": 1
+       }
+      ],
+      "after": "Not enough!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Check each piece of evidence two ways. Relevant: is it about the claim? Sufficient: is there enough to prove it, not just one story!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "On topic, and enough?",
+       "sentences": [
+        "Phones should be banned at lunch.",
+        "My friend Sam talks more since he put his phone away.",
+        "So phones make every kid less social."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the author's evidence relevant and sufficient?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Evidence is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "on topic, but not enough",
+        "hear": "on topic, but not enough"
+       },
+       {
+        "id": "no",
+        "t": "on topic, and enough",
+        "hear": "on topic, and enough"
+       }
+      ],
+      "right": "ok",
+      "hint": "It's about phones. But is one friend enough?",
+      "not_yet": "Not quite yet. Sam's story is about phones, so it's relevant. But one story can't prove every kid is less social.",
+      "then": [
+       {
+        "op": "light",
+        "id": "f",
+        "i": 1,
+        "style": "sun"
+       },
+       {
+        "op": "light",
+        "id": "f",
+        "i": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "On topic, and enough?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "On topic, and enough?"
+    }
+   ]
+  }
+ ]
+}

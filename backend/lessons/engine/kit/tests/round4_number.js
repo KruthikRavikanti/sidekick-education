@@ -496,3 +496,6 @@ ok('write: a long line is fine at small size', run('write', { lines: ['The exper
   ok('commas: an old green shirt, no comma', n.text.includes('He wore an old green shirt.') && !n.html.includes('<i>,</i>') && n.text.includes('sounds odd') && n.text.includes('so no comma'), n.text);
   refuses('commas: test only for adjectives', () => run('commas', { job: 'list', parts: ['a', 'b', 'c'] }, [{ op: 'test' }]));
 }
+// twoversions labels: custom box titles
+r = run('twoversions', { text: '?', other: '?', both: 'the same words', labels: { text: 'Reading it', other: 'Hearing it' } }, [{ op: 'fill', slot: 'other', value: 'a louder voice' }]); ok('twoversions labels', r.html.includes('Reading it') && r.html.includes('Hearing it') && r.html.includes('In both') && !r.html.includes('Only in the other'));
+refuses('twoversions long label', () => run('twoversions', { text: '?', labels: { text: 'A box title that is far too long to fit' } }));

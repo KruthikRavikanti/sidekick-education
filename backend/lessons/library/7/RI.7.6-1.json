@@ -1,0 +1,407 @@
+{
+ "id": "ri-7-6-1",
+ "tag": "READING · POINT OF VIEW",
+ "title": "Find the other side, then the author's",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.7.6-1",
+  "name": "Determine the author's point of view and how they distinguish it from others",
+  "slip": "Misses the other views the author mentions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Homework",
+  "problem": "What is the author's position, and how do they distinguish it from others' positions? Does the author mention an opposing view?",
+  "kid_answer": "",
+  "answer": "A little homework helps kids plan their time, unlike those who want it banned; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Authors often tell you what others think before giving their own view. Look for words like some people say, but and I think.",
+ "end": "Find the other side, then the author's!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an opinion.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "What is the author's position?",
+         "sentences": [
+          "Some people say homework should be banned.",
+          "They argue that kids need time to play and rest.",
+          "I agree that play matters.",
+          "But a little homework teaches kids to plan their time."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Here's a short opinion piece."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the first sentence the author's own opinion?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The author's?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who says it?",
+      "reply": {
+       "yes": [
+        "Lots of kids take the first sentence as the author's view.",
+        "Some people say tells us it's someone else's view."
+       ],
+       "no": "Right! It's what others say."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's another one, about uniforms.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "evidence",
+         "at": "full",
+         "question": "What is the author's position?",
+         "sentences": [
+          "Some students say school uniforms are boring.",
+          "They want to show their style through their clothes.",
+          "I see why style matters to them.",
+          "But I think uniforms save families time on busy mornings."
+         ],
+         "big": false
+        }
+       ]
+      },
+      {
+       "t": "Some students say tells us this is the other side.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "I see why shows the author is fair to them.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "i": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "After But I think comes the author's own view: uniforms save time.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "i": 0,
+         "style": "none",
+         "when": 0.3
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "i": 2,
+         "style": "none",
+         "when": 0.3
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "i": 3,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Does the author mention an opposing view?",
+       "sentences": [
+        "Some people say homework should be banned.",
+        "They argue that kids need time to play and rest.",
+        "I agree that play matters.",
+        "But a little homework teaches kids to plan their time."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does this author mention an opposing view?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Other view?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look for some people say.",
+      "not_yet": "Not quite yet. Some people say homework should be banned. That's the other side.",
+      "then": [
+       {
+        "op": "light",
+        "id": "y",
+        "i": 0
+       },
+       {
+        "op": "light",
+        "id": "y",
+        "i": 1
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Authors often tell you what others think before giving their own view. Look for words like some people say, but and I think!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What is the author's position?",
+       "sentences": [
+        "Some people say homework should be banned.",
+        "They argue that kids need time to play and rest.",
+        "I agree that play matters.",
+        "But a little homework teaches kids to plan their time."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the author's own position?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Author",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "some homework helps",
+        "hear": "some homework helps"
+       },
+       {
+        "id": "no",
+        "t": "ban homework",
+        "hear": "ban homework"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look after the word But.",
+      "not_yet": "Not quite yet. Banning is what some people say. After But, the author says a little homework helps.",
+      "then": [
+       {
+        "op": "light",
+        "id": "f",
+        "i": 3,
+        "style": "sun"
+       },
+       {
+        "op": "quote",
+        "id": "f",
+        "i": 3,
+        "who": "The author"
+       }
+      ],
+      "after": [
+       {
+        "t": "Find the other side, then the author's!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the other side, then the author's."
+    }
+   ]
+  }
+ ]
+}

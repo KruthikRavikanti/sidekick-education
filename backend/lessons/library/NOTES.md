@@ -588,3 +588,11 @@
 - Letter tiles wrap after about seven letters; for a long word, use chunks as word tiles (em, ba, rr, a, ss) and light the tricky chunk.
 - "easy" is banned even in a definition (portable: can be carried).
 - A number spelled as a word (twelve) still counts as a spoken number and needs backing.
+
+## Grade 7 informational reading (RI.7.1-1 to RI.7.10-1)
+
+- twoversions (and every box form built on the same helper) takes labels, so the boxes can say "Reading it" and "Hearing it" in place of "Only in the other version". Each title is 24 letters or fewer. Two tests.
+- swapword needs 2 to 5 options besides the original word, and one note per word including the original.
+- The evidence piece's title should be a question, not the claim, when the claim is also the first sentence; otherwise the same line shows twice.
+- The evidence piece has one light color. To show a sentence that does not belong, light it alone (unlight the others first), then put the light back on the ones that do.
+- Turn card choices about the author's view need to be short ("some homework helps" / "ban homework"); a full sentence on each side does not fit.

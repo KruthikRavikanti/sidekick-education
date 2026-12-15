@@ -1,0 +1,389 @@
+{
+ "id": "ri-7-4-1",
+ "tag": "READING · WORD CHOICE AND TONE",
+ "title": "A word can set the tone",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.7.4-1",
+  "name": "Analyze the impact of a specific word choice on meaning and tone",
+  "slip": "Names a word without saying what it does"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "One word",
+  "problem": "The author calls the plan \"reckless.\" How does that word affect the tone? Would \"bold\" give a different tone?",
+  "kid_answer": "",
+  "answer": "It makes the tone critical, as if the plan is careless and dangerous; yes, bold sounds admiring",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Authors pick words on purpose. Ask what feeling a word gives, and how the sentence would sound with a different word.",
+ "end": "A word can set the tone!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "swapword",
+         "at": "full",
+         "text": "The mayor has a reckless plan to close three parks.",
+         "spot": 4,
+         "options": [
+          "bold",
+          "new"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "The mayor has a reckless plan to close three parks."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is it enough to say the author used the word reckless?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does reckless make you feel about the plan?",
+      "reply": {
+       "yes": [
+        "Lots of kids just name the word.",
+        "Say what it does: reckless makes the plan sound careless and dangerous."
+       ],
+       "no": "Right! Say what it does."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here, the author says the price is cheap.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "swapword",
+         "at": "full",
+         "text": "The store sells cheap shoes.",
+         "spot": 3,
+         "options": [
+          "affordable",
+          "low-cost"
+         ],
+         "big": true,
+         "notes": [
+          "sounds low in quality",
+          "sounds like a good deal",
+          "just about the price"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Cheap can make the shoes sound low in quality.",
+       "do": [
+        {
+         "op": "note",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Swap in affordable. Now it sounds like a good deal.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "w",
+         "i": 1,
+         "when": 0.3
+        },
+        {
+         "op": "note",
+         "id": "w",
+         "when": 0.7
+        }
+       ]
+      },
+      "Same price, different tone. One word changed how we feel."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "swapword",
+       "at": "full",
+       "text": "The mayor has a reckless plan to close three parks.",
+       "spot": 4,
+       "options": [
+        "bold",
+        "risky"
+       ],
+       "big": true,
+       "notes": [
+        "careless and dangerous",
+        "daring and admired",
+        "might go badly"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Would bold give the sentence a different tone?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Different tone?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does bold sound good or bad?",
+      "not_yet": "Not quite yet. Bold sounds daring and admired. Reckless sounds careless. The tone changes.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "y",
+        "i": 1
+       },
+       {
+        "op": "note",
+        "id": "y"
+       }
+      ],
+      "after": "Yes, a different tone!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Authors pick words on purpose. Ask what feeling a word gives, and how the sentence would sound with a different word!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "swapword",
+       "at": "full",
+       "text": "The mayor has a reckless plan to close three parks.",
+       "spot": 4,
+       "options": [
+        "bold",
+        "risky"
+       ],
+       "big": true,
+       "notes": [
+        "careless and dangerous",
+        "daring and admired",
+        "might go badly"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the word reckless affect the tone?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reckless makes it",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "critical, the plan seems careless",
+        "hear": "critical, the plan seems careless"
+       },
+       {
+        "id": "no",
+        "t": "cheerful, the plan seems fun",
+        "hear": "cheerful, the plan seems fun"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is reckless a compliment?",
+      "not_yet": "Not quite yet. Reckless means careless about danger, so the author sounds critical of the plan.",
+      "then": [
+       {
+        "op": "note",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "A word can set the tone!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A word can set the tone."
+    }
+   ]
+  }
+ ]
+}

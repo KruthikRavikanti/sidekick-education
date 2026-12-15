@@ -1,0 +1,391 @@
+{
+ "id": "ri-7-7-1",
+ "tag": "READING · TEXT AND AUDIO",
+ "title": "The voice adds feeling",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.7.7-1",
+  "name": "Compare a text to an audio, video, or multimedia version, analyzing each medium's portrayal",
+  "slip": "Lists differences without saying what they do"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Hearing a speech",
+  "problem": "How does hearing the speech change its impact compared with reading it? What can a speaker's voice add?",
+  "kid_answer": "",
+  "answer": "The voice adds emphasis and emotion, so it hits harder; emphasis and emotion",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Words are the same on the page and out loud. A voice adds how they are said: louder, softer, faster, with pauses. Ask what that does to the listener.",
+ "end": "The voice adds feeling!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a speech.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "\"We never stop trying.\""
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A coach's speech to her team."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "When you hear a speech, does it have different words than the printed one?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Different words?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What changes when someone says it out loud?",
+      "reply": {
+       "yes": [
+        "Lots of kids think the words change.",
+        "The words are the same. The voice changes how they feel."
+       ],
+       "no": "Right! The voice adds something."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's compare reading the speech and hearing it.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "twoversions",
+         "at": "full",
+         "big": true,
+         "text": "?",
+         "other": "?",
+         "both": "?",
+         "labels": {
+          "text": "Reading it",
+          "other": "Hearing it"
+         }
+        }
+       ]
+      },
+      {
+       "t": "Both give the same words.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "both",
+         "value": "the same words",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Reading lets you go slowly and reread.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "text",
+         "value": "go slowly, reread",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Hearing adds her voice: a pause, then louder on never stop.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "other",
+         "value": "pauses, a louder voice",
+         "when": 0.5
+        }
+       ]
+      },
+      "That makes the listeners feel her strength."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "voice adds:",
+        "?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What can a speaker's voice add?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Voice adds",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "emphasis and emotion",
+        "hear": "emphasis and emotion"
+       },
+       {
+        "id": "no",
+        "t": "new facts",
+        "hear": "new facts"
+       }
+      ],
+      "right": "ok",
+      "hint": "Think of how she said never stop.",
+      "not_yet": "Not quite yet. The voice doesn't add facts. It adds emphasis and emotion.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "emphasis and emotion"
+       }
+      ],
+      "after": "Emphasis and emotion!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Words are the same on the page and out loud. A voice adds how they are said: louder, softer, faster, with pauses. Ask what that does to the listener!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoversions",
+       "at": "full",
+       "big": true,
+       "text": "?",
+       "other": "?",
+       "both": "?",
+       "labels": {
+        "text": "Reading it",
+        "other": "Hearing it"
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does hearing the speech change its impact?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Hearing it",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "hits harder, with feeling",
+        "hear": "hits harder, with feeling"
+       },
+       {
+        "id": "no",
+        "t": "changes the words",
+        "hear": "changes the words"
+       }
+      ],
+      "right": "ok",
+      "hint": "The words stay the same. What changes?",
+      "not_yet": "Not quite yet. The words stay the same, but her voice makes them hit harder.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "both",
+        "value": "the same words"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "text",
+        "value": "go slowly, reread"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "other",
+        "value": "pauses, a louder voice"
+       }
+      ],
+      "after": [
+       {
+        "t": "The voice adds feeling!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The voice adds feeling."
+    }
+   ]
+  }
+ ]
+}

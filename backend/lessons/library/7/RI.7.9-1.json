@@ -1,0 +1,384 @@
+{
+ "id": "ri-7-9-1",
+ "tag": "READING · TWO AUTHORS",
+ "title": "Same topic, different spotlight",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.7.9-1",
+  "name": "Analyze how two authors shape their presentations of key information differently",
+  "slip": "Summarizes both texts without comparing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Video games",
+  "problem": "How do two authors emphasize different evidence about the same topic? Can both use true facts and still disagree?",
+  "kid_answer": "",
+  "answer": "One spotlights attention skills, the other spotlights lost sleep; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Two authors can write about the same topic and pick different facts to spotlight. Ask which facts each one chose, and why.",
+ "end": "Same topic, different spotlight!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two authors.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Author A",
+          "text": "Some studies find that fast action games can sharpen attention. Players learn to track many things at once."
+         },
+         "right": {
+          "title": "Author B",
+          "text": "Games played late at night can cut into sleep. Tired students find it harder to focus in class."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two authors write about video games."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are both authors using true facts?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Both true?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Could both statements be correct?",
+      "reply": {
+       "no": [
+        "Lots of kids think one must be making it up.",
+        "Both facts can be true. Each author chose different ones."
+       ],
+       "yes": "Right! They just chose different facts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here are two authors on a new city park.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Author A",
+          "text": "The park cost the city two million dollars. That money could have fixed roads."
+         },
+         "right": {
+          "title": "Author B",
+          "text": "Since the park opened, families walk and play there every day."
+         },
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "Author A spotlights the cost.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "w",
+         "side": 0,
+         "match": "The park cost",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Author B spotlights how people use it.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "w",
+         "side": 1,
+         "match": "Since the park",
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      "Same park, different spotlight. That shapes how we feel about it."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Can both use true facts",
+        "and still disagree?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Can two authors use true facts and still disagree?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Both true?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Think of the park.",
+      "not_yet": "Not quite yet. Both park facts were true, but the authors felt differently. They chose different facts.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "yes, they spotlight different facts"
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Two authors can write about the same topic and pick different facts to spotlight. Ask which facts each one chose, and why!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Author A",
+        "text": "Some studies find that fast action games can sharpen attention. Players learn to track many things at once."
+       },
+       "right": {
+        "title": "Author B",
+        "text": "Games played late at night can cut into sleep. Tired students find it harder to focus in class."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do the two authors spotlight different evidence?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Difference",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A: attention. B: sleep.",
+        "hear": "A: attention. B: sleep."
+       },
+       {
+        "id": "no",
+        "t": "both say games help",
+        "hear": "both say games help"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does each author spotlight?",
+      "not_yet": "Not quite yet. Author A spotlights attention skills. Author B spotlights lost sleep.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "side": 0,
+        "match": "Some studies find",
+        "style": "sun"
+       },
+       {
+        "op": "highlight",
+        "id": "f",
+        "side": 1,
+        "match": "Games played late",
+        "style": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same topic, different spotlight!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same topic, different spotlight."
+    }
+   ]
+  }
+ ]
+}
