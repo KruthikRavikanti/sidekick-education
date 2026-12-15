@@ -1,0 +1,362 @@
+{
+ "id": "ga-3-gsr-6-3-1",
+ "tag": "MATH · SYMMETRY",
+ "title": "Fold it to check",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "GA-3-GSR.6.3-1",
+  "name": "Draw lines of symmetry in polygons",
+  "slip": "Misses the diagonals of a square, or adds them to a rectangle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The square",
+  "problem": "How many lines of symmetry does a square have?",
+  "kid_answer": "",
+  "answer": "4",
+  "open": true
+ },
+ "facts": [
+  "2 + 2 = 4"
+ ],
+ "trick": "Fold along the line in your head. If the halves land on each other, it's a line of symmetry.",
+ "end": "4 lines!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a square.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "y",
+         "piece": "symlines",
+         "at": "full",
+         "kind": "square",
+         "big": true
+        }
+       ]
+      },
+      "How many lines of symmetry? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many lines of symmetry does a square have?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Lines",
+      "options": [
+       {
+        "id": "2",
+        "t": "2",
+        "hear": "2"
+       },
+       {
+        "id": "4",
+        "t": "4",
+        "hear": "4"
+       }
+      ],
+      "right": "4",
+      "hint": "Try corner to corner too.",
+      "reply": {
+       "2": [
+        "Lots of kids find up and down, and across, and stop.",
+        "Try folding corner to corner too."
+       ],
+       "4": "Yes! Let's fold to check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Fold up and down. The halves match.",
+       "do": [
+        {
+         "op": "fold",
+         "id": "y",
+         "at": "v",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Fold across. They match.",
+       "do": [
+        {
+         "op": "fold",
+         "id": "y",
+         "at": "h",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Fold corner to corner. They match too!",
+       "do": [
+        {
+         "op": "fold",
+         "id": "y",
+         "at": "d1",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "And the other corners. That's 4 lines.",
+       "do": [
+        {
+         "op": "fold",
+         "id": "y",
+         "at": "d2",
+         "when": 0.3
+        },
+        {
+         "op": "all",
+         "id": "y",
+         "show": true,
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "y2",
+       "piece": "symlines",
+       "at": "full",
+       "kind": "rectangle",
+       "big": true,
+       "lines": [
+        "d1"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is this rectangle's diagonal a line of symmetry?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Symmetry?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Picture folding it corner to corner.",
+      "not_yet": "Not quite yet. Fold it: the flipped half sticks out. It doesn't match.",
+      "then": [
+       {
+        "op": "fold",
+        "id": "y2",
+        "at": "d1"
+       }
+      ],
+      "after": "No! The flipped half sticks out."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Fold along the line in your head. If the halves land on each other, it's a line of symmetry!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "y3",
+       "piece": "symlines",
+       "at": "full",
+       "kind": "square",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many lines of symmetry does a square have?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Lines",
+      "must": true,
+      "options": [
+       {
+        "id": "2",
+        "t": "2",
+        "hear": "2"
+       },
+       {
+        "id": "4",
+        "t": "4",
+        "hear": "4"
+       }
+      ],
+      "right": "4",
+      "hint": "Up, across, and both corners.",
+      "not_yet": "Not quite yet. Corner to corner works on a square too: 4 lines.",
+      "then": [
+       {
+        "op": "all",
+        "id": "y3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "4 lines!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Fold to check. Do the halves match?"
+    }
+   ]
+  }
+ ]
+}

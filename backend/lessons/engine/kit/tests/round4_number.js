@@ -98,3 +98,8 @@ r = run('graph', { bars: [{ label: 'A', v: 20 }, { label: 'B', v: 5 }], max: 30,
 r = run('write', { lines: ['1/2, 3/4, 1/4'] }); ok('write stacks a fraction before a comma', (r.html.match(/class="fr"/g) || []).length === 3 && r.text.indexOf(',') > 0);
 r = run('perimeter', { kind: 'rect', w: 6, h: 4, unit: 'cm', big: true }, [{ op: 'all' }]); ok('perimeter big', r.html.indexOf('font-size:28px') > 0 && r.text.indexOf('6 + 4 + 6 + 4 = 20 cm') >= 0); ok('perimeter plain kept', run('perimeter', { kind: 'rect', w: 6, h: 4 }).html.indexOf('font-size:28px') < 0);
 r = run('numberline', { min: 0, max: 2, step: '1/4', labels: 'wholes' }); ok('numberline wholes labels', (r.html.match(/class="nlt"/g) || []).length === 3 && r.text.indexOf(' 1 ') >= 0);
+{ const n = (k) => P.symlines.sym(run('symlines', { kind: k }).s).length; ok('symlines counts', n('square') === 4 && n('rectangle') === 2 && n('parallelogram') === 0 && n('triangle') === 3 && n('hexagon') === 6 && n('isosceles') === 1 && n('rhombus') === 2 && n('kite') === 1 && n('trapezoid') === 1 && n('pentagon') === 5 && n('octagon') === 8); }
+r = run('symlines', { kind: 'rectangle', lines: ['v', 'd1'] }, [{ op: 'fold', at: 'd1' }]); ok('symlines rectangle diagonal does not fit', r.text.indexOf('don') >= 0 && r.s.lines.length === 2);
+r = run('symlines', { kind: 'square' }, [{ op: 'fold', at: 'd1' }]); ok('symlines square diagonal fits', r.text.indexOf('the halves match') >= 0);
+r = run('symlines', { kind: 'square' }, [{ op: 'all' }]); ok('symlines all writes the count', r.text.indexOf('4 lines of symmetry') >= 0);
+refuses('symlines bad kind', () => run('symlines', { kind: 'blob' }));

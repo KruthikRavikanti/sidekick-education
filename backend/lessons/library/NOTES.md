@@ -168,3 +168,6 @@
 - Number line labels collide when points sit one tick apart; mark neighbors with an empty-label lime point instead.
 - numberline labels 'wholes' labels only whole numbers (for fractions past 1).
 - hundredchart hop colors times + 1 cells (the start plus each jump). 4, 8, 12, 16, 20 is from 4 by 4 times 4. Fixed a K lesson that colored 100 too early.
+- New piece: symlines (a shape with lines through the middle; fold shows whether halves match; all draws every line of symmetry and counts them). Use it for diagonals, which mirror can't do.
+- Pick shapes so the picture can't contradict the words: a "scalene" triangle can look right angled; use obtuse when the point is "no right angle".
+- Grade 3 math done (75). Number words with commas (6,208) are read as two numbers by the checker; back both parts with facts.

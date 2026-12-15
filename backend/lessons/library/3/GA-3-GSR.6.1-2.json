@@ -1,0 +1,394 @@
+{
+ "id": "ga-3-gsr-6-1-2",
+ "tag": "MATH · RIGHT ANGLES",
+ "title": "Only square corners",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "GA-3-GSR.6.1-2",
+  "name": "Identify right angles",
+  "slip": "Calls every corner a right angle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Square corners",
+  "problem": "Which shape has right angles: the rectangle or the triangle?",
+  "kid_answer": "",
+  "answer": "the rectangle",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 + 1 + 1 = 4"
+ ],
+ "trick": "A right angle is a square corner. Check it with the corner of a page.",
+ "end": "The rectangle!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two shapes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "polygon",
+         "at": "full",
+         "shapes": [
+          {
+           "kind": "rectangle",
+           "square": [
+            0,
+            1,
+            2,
+            3
+           ]
+          },
+          {
+           "kind": "obtuse"
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Which shape has right angles? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which shape has right angles?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Right angles",
+      "options": [
+       {
+        "id": "rect",
+        "t": "the rectangle",
+        "hear": "the rectangle"
+       },
+       {
+        "id": "both",
+        "t": "both shapes",
+        "hear": "both shapes"
+       }
+      ],
+      "right": "rect",
+      "hint": "Look for square corners.",
+      "reply": {
+       "both": [
+        "Lots of kids call every corner a right angle.",
+        "A right angle is a square corner. This triangle's corners aren't square."
+       ],
+       "rect": "Yes! Let's check the corners."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "a",
+       "piece": "angle",
+       "at": "full",
+       "deg": 90
+      }
+     ]
+    },
+    {
+     "say": [
+      "A right angle is a square corner, like the corner of a book.",
+      {
+       "t": "This corner is narrower. It's not a right angle.",
+       "do": [
+        {
+         "op": "set",
+         "id": "a",
+         "deg": 55,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "This one is wider. Not a right angle either.",
+       "do": [
+        {
+         "op": "set",
+         "id": "a",
+         "deg": 130,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Only the square corner is a right angle.",
+       "do": [
+        {
+         "op": "set",
+         "id": "a",
+         "deg": 90,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "polygon",
+       "at": "full",
+       "shapes": [
+        {
+         "kind": "rectangle"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many right angles does a rectangle have?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Right angles",
+      "right": 4,
+      "proof": "1 + 1 + 1 + 1 = 4",
+      "tiles": [
+       2,
+       4,
+       0
+      ],
+      "slip": 2,
+      "then": [
+       {
+        "op": "square",
+        "id": "p",
+        "i": 0,
+        "corner": [
+         0,
+         1,
+         2,
+         3
+        ]
+       }
+      ],
+      "hint": "Check every corner.",
+      "not_yet": "Not quite yet. Check all 4 corners. Each one is square.",
+      "after": "4! Every corner is square."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A right angle is a square corner. Check it with the corner of a page!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "polygon",
+       "at": "full",
+       "shapes": [
+        {
+         "kind": "rectangle",
+         "square": [
+          0,
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "kind": "obtuse"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which shape has right angles?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Right angles",
+      "must": true,
+      "options": [
+       {
+        "id": "rect",
+        "t": "the rectangle",
+        "hear": "the rectangle"
+       },
+       {
+        "id": "both",
+        "t": "both shapes",
+        "hear": "both shapes"
+       },
+       {
+        "id": "tri",
+        "t": "the triangle",
+        "hear": "the triangle"
+       }
+      ],
+      "right": "rect",
+      "hint": "Look for square corners.",
+      "not_yet": "Not quite yet. Only the rectangle has square corners.",
+      "then": [
+       {
+        "op": "color",
+        "id": "s3",
+        "i": 0,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "The rectangle!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A right angle is a square corner."
+    }
+   ]
+  }
+ ]
+}

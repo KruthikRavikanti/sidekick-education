@@ -1,0 +1,331 @@
+{
+ "id": "ga-3-nr-1-1-2",
+ "tag": "MATH · COMPARE",
+ "title": "Start at the biggest place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "GA-3-NR.1.1-2",
+  "name": "Compare 4-digit numbers with >, =, <",
+  "slip": "Compares from the right"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "4,089 and 4,809",
+  "problem": "Put <, >, or = : 4,089 __ 4,809",
+  "kid_answer": "",
+  "answer": "<",
+  "open": true
+ },
+ "facts": [
+  "4089 < 4809",
+  "7302 > 7230"
+ ],
+ "trick": "Compare from the left, the biggest place. The first place that's different decides.",
+ "end": "4,089 < 4,809!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two numbers to compare.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "comparesign",
+         "at": "full",
+         "left": "4,089",
+         "right": "4,809"
+        }
+       ]
+      },
+      "Which sign goes in the box? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 4,089 less than or greater than 4,809?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4,089 is",
+      "options": [
+       {
+        "id": "lt",
+        "t": "less than",
+        "hear": "less than"
+       },
+       {
+        "id": "gt",
+        "t": "greater than",
+        "hear": "greater than"
+       }
+      ],
+      "right": "lt",
+      "hint": "Start with the thousands.",
+      "reply": {
+       "gt": [
+        "Lots of kids compare from the right, and see 89 is big.",
+        "But the biggest places count most. Start from the left."
+       ],
+       "lt": "Yes! Let's check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Start from the left, at the thousands.",
+      "4 thousands and 4 thousands. The same.",
+      "Next, hundreds: 0 and 8. 0 hundreds is less.",
+      {
+       "t": "See them on the line: 4,089 is near the start.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 4000,
+         "max": 5000,
+         "step": 100,
+         "labels": "ends"
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": 4089,
+         "label": "4,089",
+         "k": "a",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": 4809,
+         "label": "4,809",
+         "k": "b",
+         "color": "lime",
+         "when": 0.7
+        }
+       ]
+      },
+      "So 4,089 < 4,809."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "7,302",
+       "right": "7,230"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is greater: 7,302 or 7,230?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Greater",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "7,302",
+        "hear": "7,302"
+       },
+       {
+        "id": "b",
+        "t": "7,230",
+        "hear": "7,230"
+       }
+      ],
+      "right": "a",
+      "hint": "Thousands are the same. Check the hundreds.",
+      "not_yet": "Not quite yet. 3 hundreds is more than 2 hundreds.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s2",
+        "to": ">"
+       }
+      ],
+      "after": "7,302! 3 hundreds beats 2 hundreds."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Compare from the left, the biggest place. The first place that's different decides!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "4,089",
+       "right": "4,809"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sign goes between 4,089 and 4,809?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Set the sign",
+      "on": "s3",
+      "right": "<",
+      "hint": "Thousands match. Compare the hundreds.",
+      "not_yet": "Not quite yet. 0 hundreds is less than 8 hundreds, so 4,089 is less.",
+      "after": [
+       {
+        "t": "4,089 < 4,809!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Start at the biggest place."
+    }
+   ]
+  }
+ ]
+}

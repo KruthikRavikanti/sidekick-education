@@ -1,0 +1,379 @@
+{
+ "id": "ga-3-nr-1-1-1",
+ "tag": "MATH · BIG NUMBERS",
+ "title": "Zero holds the place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "GA-3-NR.1.1-1",
+  "name": "Read and write 4-digit numbers in standard and expanded form",
+  "slip": "Leaves out zeros"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Three thousand forty five",
+  "problem": "Write three thousand forty five as a numeral.",
+  "kid_answer": "",
+  "answer": "3,045",
+  "open": true
+ },
+ "facts": [
+  "3000 + 40 + 5 = 3045",
+  "6000 + 200 + 8 = 6208",
+  "300 + 40 + 5 = 345",
+  "200 + 8 = 208",
+  "300 + 45 = 345"
+ ],
+ "trick": "Every place gets a digit. If a place has nothing, write 0 to hold it.",
+ "end": "3,045!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the number in words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "three thousand",
+          "forty five"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do we write this number? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How do we write three thousand forty five?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's",
+      "options": [
+       {
+        "id": "345",
+        "t": "345",
+        "hear": "345"
+       },
+       {
+        "id": "3045",
+        "t": "3,045",
+        "hear": "three thousand forty five"
+       }
+      ],
+      "right": "3045",
+      "hint": "Are there any hundreds?",
+      "reply": {
+       "345": [
+        "Lots of kids leave out the zero.",
+        "345 is only three hundred forty five. The thousands need all four places."
+       ],
+       "3045": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "thousands",
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {
+        "thousands": 3,
+        "hundreds": 0,
+        "tens": 4,
+        "ones": 5
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "3 thousands.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "col.thousands",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "No hundreds. Write 0 to hold that place.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "col.hundreds",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "4 tens and 5 ones. So it's 3,045.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "col.tens",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "e",
+       "piece": "expanded",
+       "at": "full",
+       "n": 6208
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is 6,208 in expanded form?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Expanded",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "6,000 + 200 + 8",
+        "hear": "6,000 + 200 + 8"
+       },
+       {
+        "id": "w",
+        "t": "6 + 2 + 0 + 8",
+        "hear": "6 + 2 + 0 + 8"
+       }
+      ],
+      "right": "r",
+      "hint": "What is each digit worth?",
+      "not_yet": "Not quite yet. The 6 is worth 6,000 and the 2 is worth 200.",
+      "then": [
+       {
+        "op": "open",
+        "id": "e",
+        "show": true
+       }
+      ],
+      "after": "6,000 + 200 + 8!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every place gets a digit. If a place has nothing, write 0 to hold it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "expanded",
+       "at": "full",
+       "n": 3045
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do we write three thousand forty five?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's",
+      "must": true,
+      "options": [
+       {
+        "id": "345",
+        "t": "345",
+        "hear": "345"
+       },
+       {
+        "id": "3045",
+        "t": "3,045",
+        "hear": "three thousand forty five"
+       },
+       {
+        "id": "300045",
+        "t": "300,045",
+        "hear": "300,045"
+       }
+      ],
+      "right": "3045",
+      "hint": "4 places, a 0 for the hundreds.",
+      "not_yet": "Not quite yet. 3 thousands, 0 hundreds, 4 tens, 5 ones.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p3",
+        "place": 1,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "3,045!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Zero holds an empty place."
+    }
+   ]
+  }
+ ]
+}
