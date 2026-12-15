@@ -1,0 +1,346 @@
+{
+ "id": "g7-ga1-2",
+ "tag": "SCALE · REAL AREA",
+ "title": "Both sides grow, so area grows more",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.A.1-2",
+  "name": "Find actual areas from a scale drawing",
+  "slip": "Scales the area by the factor only once"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Room on a plan",
+  "problem": "Scale 1 cm : 4 m. A room is 2 cm by 3 cm on the plan. What is its real area? Scale 1 in : 5 ft. A 2 in by 2 in square is what real area?",
+  "kid_answer": "",
+  "answer": "96 square meters; 100 square feet",
+  "open": true
+ },
+ "facts": [
+  "2 × 4 = 8",
+  "3 × 4 = 12",
+  "8 × 12 = 96",
+  "2 × 3 = 6",
+  "6 × 4 = 24",
+  "4 × 4 = 16",
+  "6 × 16 = 96",
+  "2 × 5 = 10",
+  "10 × 10 = 100",
+  "2 × 2 = 4"
+ ],
+ "trick": "Scale each side to its real length first, then multiply to get the area. Both sides grow, so the area grows by the scale factor times itself.",
+ "end": "Scale the sides, then multiply!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "similar",
+         "at": "full",
+         "shape": "rectangle",
+         "sides": [
+          2,
+          3
+         ],
+         "k": 4
+        }
+       ]
+      },
+      "A 2 cm by 3 cm room on a plan, at 1 cm to 4 m."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the real area 6 × 4 = 24?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "24?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many sides get bigger?",
+      "reply": {
+       "yes": [
+        "Lots of kids scale the area just once.",
+        "The length and the width both grow 4 times, so the area grows 4 × 4 = 16 times."
+       ],
+       "no": "Right! Let's scale both sides."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each side grows 4 times: 2 cm is 8 m, and 3 cm is 12 m.",
+       "do": [
+        {
+         "op": "sides",
+         "id": "s",
+         "show": "both",
+         "when": 0.4
+        },
+        {
+         "op": "scale",
+         "id": "s",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Real area: 8 × 12 = 96 square meters.",
+       "do": []
+      },
+      "That's 16 times the plan's 6, because both sides grew 4 times."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "similar",
+       "at": "full",
+       "shape": "rectangle",
+       "sides": [
+        2,
+        2
+       ],
+       "k": 5
+      }
+     ]
+    },
+    {
+     "say": "Your turn! At 1 inch to 5 feet, a 2 inch by 2 inch square is what real area?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Square feet",
+      "right": 100,
+      "proof": "10 × 10 = 100",
+      "tiles": [
+       100,
+       20,
+       10
+      ],
+      "slip": 20,
+      "then": [
+       {
+        "op": "sides",
+        "id": "s2",
+        "show": "both"
+       },
+       {
+        "op": "scale",
+        "id": "s2"
+       }
+      ],
+      "hint": "First make each side real: 2 × 5.",
+      "not_yet": "Not quite yet. Each side is 2 × 5 = 10 feet. Area: 10 × 10 = 100 square feet."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Scale each side to its real length first, then multiply to get the area. Both sides grow, so the area grows by the scale factor times itself!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "similar",
+       "at": "full",
+       "shape": "rectangle",
+       "sides": [
+        2,
+        3
+       ],
+       "k": 4
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the real area?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Square meters",
+      "right": 96,
+      "proof": "8 × 12 = 96",
+      "tiles": [
+       96,
+       24,
+       48
+      ],
+      "slip": 24,
+      "then": [
+       {
+        "op": "sides",
+        "id": "s3",
+        "show": "both"
+       },
+       {
+        "op": "scale",
+        "id": "s3"
+       }
+      ],
+      "hint": "Scale both sides, then multiply.",
+      "not_yet": "Not quite yet. The sides are 8 m and 12 m. 8 × 12 = 96 square meters.",
+      "after": [
+       {
+        "t": "Scale the sides, then multiply!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Scale the sides, then multiply."
+    }
+   ]
+  }
+ ]
+}

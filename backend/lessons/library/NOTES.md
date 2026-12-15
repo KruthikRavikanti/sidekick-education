@@ -537,3 +537,9 @@
 - liketerms now takes fraction coefficients ("1/2a", "-3/4x"). They are added exactly, so one third x three times is exactly x, and a fraction shows stacked on its tile. Whole-number and decimal terms work as before. Five tests.
 - percentbar with unit "$" now writes cents with two decimals ($1.20, not $1.2); whole dollars stay whole ($20).
 - commonfactors with hide shows only the two numbers at first, which looks bare on a page. Put the expression on the page and bring the factors in during Watch.
+
+## Grade 7 math 2: inequalities, scale drawings, triangles, slices (7.EE.B.4-3 to 7.G.A.3-1)
+
+- equation steps take an optional sign (=, <, >, ≤, ≥). Each row draws its own sign, and a row whose sign changed from the row above is lit, so dividing by a negative shows the flip. Two tests.
+- New piece trianglecheck: three side lengths (1 to 20). swing raises the two shorter sides from the ends of the longest. If they reach, they meet at the true apex (worked out from the three lengths); if not, they lie flat with a dashed space and "can't reach", or "they meet lying flat" when the two short sides add up to exactly the long one. sum writes the check, like "3 + 4 = 7, less than 9: no triangle". Five tests.
+- The checker counts the words in each spoken step, not in each sentence, so a step holding two sentences can still be too long. Split it into two spoken steps.

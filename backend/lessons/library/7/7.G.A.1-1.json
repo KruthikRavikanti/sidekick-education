@@ -1,0 +1,412 @@
+{
+ "id": "g7-ga1-1",
+ "tag": "SCALE · REAL LENGTHS",
+ "title": "Each inch stands for the same distance",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.A.1-1",
+  "name": "Find actual lengths from a scale drawing",
+  "slip": "Uses the scale the wrong way round"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Map distance",
+  "problem": "On a map, 1 inch = 20 miles. Two towns are 3.5 inches apart. How far apart are they really? Scale 1 cm : 4 m. A room is 2.5 cm long on the plan. Real length?",
+  "kid_answer": "",
+  "answer": "70 miles; 10 m",
+  "open": true
+ },
+ "facts": [
+  "3 × 20 = 60",
+  "0.5 × 20 = 10",
+  "60 + 10 = 70",
+  "3.5 × 20 = 70",
+  "2.5 × 4 = 10",
+  "2 × 4 = 8"
+ ],
+ "trick": "A scale says how much real distance each unit on the drawing stands for. Multiply the drawing length by that amount.",
+ "end": "Each inch, the same miles!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a map scale.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "doubleline",
+         "at": "full",
+         "top": {
+          "label": "inches",
+          "values": [
+           0,
+           1,
+           2,
+           3,
+           3.5
+          ]
+         },
+         "bottom": {
+          "label": "miles",
+          "values": [
+           0,
+           20,
+           40,
+           60,
+           "?"
+          ]
+         }
+        }
+       ]
+      },
+      "The towns are 3.5 inches apart on the map."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you divide 20 by 3.5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Divide?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Each inch stands for 20 miles.",
+      "reply": {
+       "yes": [
+        "Lots of kids use the scale backward.",
+        "Each inch stands for 20 miles, so more inches means more miles. Multiply."
+       ],
+       "no": "Right! Let's multiply."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "1 inch stands for 20 miles.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "3 inches is 60 miles. Half an inch is 10 more.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 1,
+         "style": "none",
+         "when": 0.1
+        },
+        {
+         "op": "color",
+         "id": "d",
+         "i": 3,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "3.5 × 20 = 70 miles.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "b4",
+         "value": 70,
+         "when": 0.5
+        },
+        {
+         "op": "color",
+         "id": "d",
+         "i": 4,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "cm",
+        "values": [
+         0,
+         1,
+         2,
+         2.5
+        ]
+       },
+       "bottom": {
+        "label": "meters",
+        "values": [
+         0,
+         4,
+         8,
+         "?"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The scale is 1 centimeter to 4 meters. The room is 2.5 centimeters long on the plan. How long is it really?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Meters",
+      "right": 10,
+      "proof": "2.5 × 4 = 10",
+      "tiles": [
+       10,
+       0.625,
+       6.5
+      ],
+      "slip": 0.625,
+      "then": [
+       {
+        "op": "fill",
+        "id": "d2",
+        "slot": "b3",
+        "value": 10
+       },
+       {
+        "op": "color",
+        "id": "d2",
+        "i": 3
+       }
+      ],
+      "hint": "Each centimeter is 4 meters.",
+      "not_yet": "Not quite yet. Don't divide. Each centimeter is 4 meters: 2.5 × 4 = 10."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A scale says how much real distance each unit on the drawing stands for. Multiply the drawing length by that amount!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "inches",
+        "values": [
+         0,
+         1,
+         2,
+         3,
+         3.5
+        ]
+       },
+       "bottom": {
+        "label": "miles",
+        "values": [
+         0,
+         20,
+         40,
+         60,
+         "?"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How far apart are the towns?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Miles",
+      "right": 70,
+      "proof": "3.5 × 20 = 70",
+      "tiles": [
+       70,
+       5.7,
+       23.5
+      ],
+      "slip": 5.7,
+      "then": [
+       {
+        "op": "fill",
+        "id": "d3",
+        "slot": "b4",
+        "value": 70
+       },
+       {
+        "op": "color",
+        "id": "d3",
+        "i": 4
+       }
+      ],
+      "hint": "Each inch is 20 miles.",
+      "not_yet": "Not quite yet. More inches means more miles. 3.5 × 20 = 70.",
+      "after": [
+       {
+        "t": "Each inch, the same miles!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Each inch, the same miles."
+    }
+   ]
+  }
+ ]
+}

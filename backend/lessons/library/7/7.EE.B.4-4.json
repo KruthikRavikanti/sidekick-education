@@ -1,0 +1,385 @@
+{
+ "id": "g7-eeb4-4",
+ "tag": "INEQUALITIES · GRAPH IT",
+ "title": "Open or closed, left or right",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.EE.B.4-4",
+  "name": "Graph and interpret the solution set",
+  "slip": "Uses the wrong circle or direction"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Less than -4",
+  "problem": "Graph x < -4 on a number line. You have 60 dollars; joining is 20 and classes are 5 each. What does c ≤ 8 mean?",
+  "kid_answer": "",
+  "answer": "An open circle at -4 with an arrow to the left; you can take at most 8 classes",
+  "open": true
+ },
+ "facts": [
+  "20 + 5 × 8 = 60"
+ ],
+ "trick": "Less than or greater than gets an open circle, because that number isn't included. Or equal to gets a closed circle. Less than points left; greater than points right.",
+ "end": "Open or closed, then which way!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an inequality.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "x < −4"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's draw every number that works."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is -4 itself part of x < -4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is -4 in?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is -4 less than -4?",
+      "reply": {
+       "yes": [
+        "Lots of kids fill in the circle.",
+        "-4 is not less than -4, so it's left out. That's an open circle."
+       ],
+       "no": "Right! Let's draw it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Put an open circle at -4. -4 itself is not included.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": -8,
+         "max": 2,
+         "step": 1
+        },
+        {
+         "op": "ray",
+         "id": "n",
+         "from": -4,
+         "to": -4,
+         "open": true,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Less than points left, toward smaller numbers.",
+       "do": [
+        {
+         "op": "ray",
+         "id": "n",
+         "from": -4,
+         "dir": "left",
+         "open": true,
+         "when": 0.5
+        }
+       ]
+      },
+      "Every number on the arrow, like -5 or -6.5, makes x < -4 true."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "20 + 5c ≤ 60",
+        "c ≤ 8"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! At the gym, c is the number of classes, and c ≤ 8. What does it mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "c ≤ 8 means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "at most 8 classes",
+        "hear": "at most 8 classes"
+       },
+       {
+        "id": "no",
+        "t": "at least 8 classes",
+        "hear": "at least 8 classes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can c be bigger than 8?",
+      "not_yet": "Not quite yet. c ≤ 8 means 8 or fewer. You can take at most 8 classes.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "n2",
+        "piece": "numberline",
+        "at": "full",
+        "min": 0,
+        "max": 10,
+        "step": 1
+       },
+       {
+        "op": "ray",
+        "id": "n2",
+        "from": 0,
+        "to": 8
+       }
+      ],
+      "after": "At most 8 classes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Less than or greater than gets an open circle, because that number isn't included. Or equal to gets a closed circle. Less than points left; greater than points right!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "x < −4"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you graph x < -4?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The graph",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "open, going left",
+        "hear": "open, going left"
+       },
+       {
+        "id": "no",
+        "t": "closed, going right",
+        "hear": "closed, going right"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is -4 included? Which way is less?",
+      "not_yet": "Not quite yet. -4 isn't included, so the circle is open, and less than points left.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "n3",
+        "piece": "numberline",
+        "at": "full",
+        "min": -8,
+        "max": 2,
+        "step": 1
+       },
+       {
+        "op": "ray",
+        "id": "n3",
+        "from": -4,
+        "dir": "left",
+        "open": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Open or closed, then which way!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Open or closed, then which way."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+ "id": "g7-ga3-1",
+ "tag": "SOLIDS · SLICES",
+ "title": "The slice copies the base",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.A.3-1",
+  "name": "Describe 2D shapes from slicing prisms and pyramids",
+  "slip": "Thinks every pyramid slice is a triangle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Slice it",
+  "problem": "A rectangular prism is sliced straight across, parallel to its base. What shape is the slice? A square pyramid is sliced parallel to its base. What shape?",
+  "kid_answer": "",
+  "answer": "A rectangle; a square",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A slice level with the base has the same shape as the base, only maybe smaller. A slice straight down through a pyramid's tip makes a triangle.",
+ "end": "Level slice, base shape!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a box.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "slice",
+         "at": "full",
+         "solid": "box"
+        }
+       ]
+      },
+      "Let's slice a box straight across."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is every slice of a pyramid a triangle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Think of slicing level with the square base.",
+      "reply": {
+       "yes": [
+        "Lots of kids picture only the triangle sides.",
+        "A level slice copies the square base."
+       ],
+       "no": "Right! Let's slice some."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Slice the box level with its base: the slice is a rectangle.",
+       "do": [
+        {
+         "op": "cut",
+         "id": "s",
+         "how": "across",
+         "when": 0.3
+        },
+        {
+         "op": "show",
+         "id": "s",
+         "when": 0.6
+        },
+        {
+         "op": "name",
+         "id": "s",
+         "when": 0.9
+        }
+       ]
+      },
+      {
+       "t": "Slice a square pyramid level with its base: a smaller square.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "s2",
+         "piece": "slice",
+         "at": "full",
+         "solid": "pyramid"
+        },
+        {
+         "op": "cut",
+         "id": "s2",
+         "how": "across",
+         "when": 0.3
+        },
+        {
+         "op": "show",
+         "id": "s2",
+         "when": 0.6
+        },
+        {
+         "op": "name",
+         "id": "s2",
+         "when": 0.9
+        }
+       ]
+      },
+      {
+       "t": "Only a slice straight down through the tip makes a triangle.",
+       "do": [
+        {
+         "op": "cut",
+         "id": "s2",
+         "how": "down",
+         "when": 0.3
+        },
+        {
+         "op": "show",
+         "id": "s2",
+         "when": 0.6
+        },
+        {
+         "op": "name",
+         "id": "s2",
+         "when": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "slice",
+       "at": "full",
+       "solid": "pyramid"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A square pyramid is sliced level with its base. What shape is the slice?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The slice",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a square",
+        "hear": "a square"
+       },
+       {
+        "id": "no",
+        "t": "a triangle",
+        "hear": "a triangle"
+       }
+      ],
+      "right": "ok",
+      "hint": "What shape is the base?",
+      "not_yet": "Not quite yet. A level slice copies the base, and the base is a square.",
+      "then": [
+       {
+        "op": "cut",
+        "id": "s3",
+        "how": "across"
+       },
+       {
+        "op": "show",
+        "id": "s3"
+       },
+       {
+        "op": "name",
+        "id": "s3"
+       }
+      ],
+      "after": "A square!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A slice level with the base has the same shape as the base, only maybe smaller. A slice straight down through a pyramid's tip makes a triangle!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s3"
+      },
+      {
+       "op": "put",
+       "id": "s4",
+       "piece": "slice",
+       "at": "full",
+       "solid": "box"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What shape is the slice?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Box sliced across",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a rectangle",
+        "hear": "a rectangle"
+       },
+       {
+        "id": "no",
+        "t": "a triangle",
+        "hear": "a triangle"
+       }
+      ],
+      "right": "ok",
+      "hint": "What shape is the box's base?",
+      "not_yet": "Not quite yet. A level slice copies the base, a rectangle.",
+      "then": [
+       {
+        "op": "cut",
+        "id": "s4",
+        "how": "across"
+       },
+       {
+        "op": "show",
+        "id": "s4"
+       },
+       {
+        "op": "name",
+        "id": "s4"
+       }
+      ],
+      "after": [
+       {
+        "t": "Level slice, base shape!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Level slice, base shape."
+    }
+   ]
+  }
+ ]
+}

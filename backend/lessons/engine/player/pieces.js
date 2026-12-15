@@ -1669,15 +1669,15 @@ KIT.piece('email', Object.assign({
   KIT.piece('endings', Object.assign({ spec: KSPEC("Ways to end a piece of writing, each in a box: say the main idea again, leave a final thought, call the reader to act, share the lesson, circle back to the start or tell the feeling. Closing lines are sorted into the kind they are.", "Writing a conclusion for an opinion piece, a report or a story; providing a sense of closure; a concluding statement that follows from what came before.", D, "Reading and writing organizers", { dflt: "restate, final thought, call to action", params: {"cards": ["So please recycle today.", "That is why dogs make great pets.", "Maybe one day we will live on Mars."]}, ops: [{"op": "drop", "card": "That is why dogs make great pets.", "bin": 0}, {"op": "drop", "card": "Maybe one day we will live on Mars.", "bin": 1}, {"op": "drop", "card": "So please recycle today.", "bin": 2}] }) }, KINDS('endings', D, { w: 176, dflt: ["restate", "final thought", "call to action"] }))); })();
 
 KIT.piece('equation', {
-  spec: { what: 'An equation solved line by line, with what was done to both sides written between the lines.', use: 'Solving one-step and multi-step equations and inequalities, keeping both sides balanced, checking a solution.', params: { left: 'left side text', right: 'right side text', sign: '= (default) or < > ≤ ≥' }, ops: { both: 'text: what is done to both sides, like "− 3"', step: 'left, right: the next line', ask: 'side (left | right): a blank on the newest line', color: 'row, style: sun | none' }, slots: 'left, right (on the newest line)', parts: 'row<index>, do<index>', sample: { params: { left: '2x + 3', right: '11' }, ops: [{ op: 'both', text: '− 3' }, { op: 'step', left: '2x', right: '8' }, { op: 'both', text: '÷ 2' }, { op: 'step', left: 'x', right: '4' }, { op: 'color', row: 2 }] }, group: 'Algebra and functions', version: 1 },
+  spec: { what: 'An equation solved line by line, with what was done to both sides written between the lines.', use: 'Solving one-step and multi-step equations and inequalities, keeping both sides balanced, checking a solution.', params: { left: 'left side text', right: 'right side text', sign: '= (default) or < > ≤ ≥' }, ops: { both: 'text: what is done to both sides, like "− 3"', step: 'left, right: the next line; sign: a new sign for this line, like < after dividing an inequality by a negative (it is lit)', ask: 'side (left | right): a blank on the newest line', color: 'row, style: sun | none' }, slots: 'left, right (on the newest line)', parts: 'row<index>, do<index>', sample: { params: { left: '2x + 3', right: '11' }, ops: [{ op: 'both', text: '− 3' }, { op: 'step', left: '2x', right: '8' }, { op: 'both', text: '÷ 2' }, { op: 'step', left: 'x', right: '4' }, { op: 'color', row: 2 }] }, group: 'Algebra and functions', version: 1 },
   css: `.eq{display:grid;grid-template-columns:1fr auto 1fr;gap:2px 14px;align-items:center;font:600 34px Fredoka,sans-serif;color:var(--sand);min-width:320px}.eq .l{text-align:right}.eq .s{color:var(--sun)}.eq .hl{color:var(--sun)}.eq .dl{grid-column:1/4;display:grid;grid-template-columns:1fr auto 1fr;gap:14px;font-size:20px;color:var(--lime)}.eq .dl i{font-style:normal}.eq .dl i:first-child{text-align:right}.eq .dl u{text-decoration:none;visibility:hidden;font-size:34px}`,
   init(p) { return { sign: p.sign || '=', rows: [{ l: String(p.left === undefined ? '' : p.left), r: String(p.right === undefined ? '' : p.right), st: '' }], dos: [] }; },
   width() { return 440; },
   cell(v) { return v === '?' ? '<span class="kslot">?</span>' : frac(v); },
-  draw(s) { let h = '<div class="eq">'; s.rows.forEach((r, i) => { h += `<span class="l${r.st ? ' hl' : ''}" data-part="row${i}" data-k="l${i}">${this.cell(r.l)}</span><span class="s">${esc(s.sign)}</span><span class="${r.st ? 'hl' : ''}" data-part="row${i}" data-k="r${i}">${this.cell(r.r)}</span>`; if (s.dos[i]) h += `<span class="dl" data-part="do${i}" data-k="d${i}"><i>${esc(s.dos[i])}</i><u>${esc(s.sign)}</u><i>${esc(s.dos[i])}</i></span>`; }); return h + '</div>'; },
+  draw(s) { let h = '<div class="eq">'; s.rows.forEach((r, i) => { h += `<span class="l${r.st ? ' hl' : ''}" data-part="row${i}" data-k="l${i}">${this.cell(r.l)}</span><span class="s${r.sg && r.sg !== s.sign ? ' hl' : ''}">${esc(r.sg || s.sign)}</span><span class="${r.st ? 'hl' : ''}" data-part="row${i}" data-k="r${i}">${this.cell(r.r)}</span>`; if (s.dos[i]) h += `<span class="dl" data-part="do${i}" data-k="d${i}"><i>${esc(s.dos[i])}</i><u>${esc(s.sign)}</u><i>${esc(s.dos[i])}</i></span>`; }); return h + '</div>'; },
   ops: {
     both(s, a) { s.dos[s.rows.length - 1] = String(a.text); },
-    step(s, a) { need(s.rows.length < 6, 'equation: at most 6 lines'); s.rows.push({ l: String(a.left), r: String(a.right), st: '' }); },
+    step(s, a) { need(s.rows.length < 6, 'equation: at most 6 lines'); need(!a.sign || ['=', '<', '>', '≤', '≥'].includes(a.sign), 'equation.step: sign must be = < > ≤ or ≥'); s.rows.push({ l: String(a.left), r: String(a.right), st: '', sg: a.sign || null }); },
     ask(s, a) { s.rows[s.rows.length - 1][a.side === 'left' ? 'l' : 'r'] = '?'; },
     color(s, a) { need(s.rows[a.row], 'equation.color: no such line'); s.rows[a.row].st = a.style === 'none' ? '' : 'sun'; }
   },
@@ -5133,6 +5133,33 @@ KIT.piece('triangle', {
     return SVG(520, 270, h); },
   ops: { label(s, a) { ['A', 'B', 'C', 'a', 'b', 'c'].forEach((k) => { if (a[k] !== undefined) s.lab[k] = String(a[k]); }); }, ticks(s, a) { s.ticks = Object.assign({}, a.sides); }, arcs(s, a) { s.arcs = Object.assign({}, a.angles); }, outside(s, a) { need(['A', 'B', 'none'].indexOf(a.corner) >= 0, 'triangle.outside: corner is A, B or none'); s.out = a.corner === 'none' ? null : { corner: a.corner, text: a.text === undefined ? '' : String(a.text) }; } },
   fill(s, slot, v) { need(['A', 'B', 'C', 'a', 'b', 'c'].indexOf(slot) >= 0, 'triangle.fill: no slot ' + slot); s.lab[slot] = String(v); }
+});
+
+KIT.piece('trianglecheck', {
+  spec: { what: 'Three sticks of given lengths. The longest lies along the bottom, and the other two swing up from its ends. If the two short sticks together are longer than the long one, they meet in a triangle; if not, they lie flat and cannot reach each other.', use: 'Whether three side lengths make a triangle (the triangle inequality), why the two shorter sides must add to more than the longest.', params: { sides: 'three lengths, 1 to 20' }, ops: { swing: 'show: lay the long stick down and swing the two short ones up from its ends', sum: 'show: write the two short sticks added up beside the long one, and the verdict' }, parts: 'sticks, sum', sample: { params: { sides: [3, 4, 9] }, ops: [{ op: 'swing' }, { op: 'sum' }] }, group: 'Geometry', version: 1 },
+  init(p) { const L = (p.sides || [3, 4, 5]).map(Number); need(L.length === 3 && L.every((v) => isFinite(v) && v >= 1 && v <= 20), 'trianglecheck: three lengths from 1 to 20'); const o = L.slice().sort((x, y) => x - y); return { L, a: o[0], b: o[1], c: o[2], up: false, sum: false }; },
+  width() { return 620; },
+  kind(s) { const t = +(s.a + s.b).toFixed(6); return t > s.c ? 'yes' : t === s.c ? 'flat' : 'no'; },
+  draw(s) {
+    const COLS = [C.orange, C.lime, C.sun], u = 460 / Math.max(s.c, s.a + s.b), x0 = 80, y0 = 236, fx = (v) => +v.toFixed(1); let h = '';
+    if (!s.up) {
+      s.L.forEach((v, i) => { const y = 70 + i * 62; h += `<rect x="${x0}" y="${y}" width="${fx(v * u)}" height="20" rx="10" fill="${COLS[[s.a, s.b, s.c].indexOf(v) >= 0 ? [s.a, s.b, s.c].indexOf(v) : i]}"/>` + TX(x0 - 24, y + 17, fnum(v), 'b r'); });
+    } else {
+      const P = [x0, y0], Q = [x0 + s.c * u, y0]; h += LN(P[0], y0, Q[0], y0, C.sun, 16, 'stroke-linecap="round"') + TX((P[0] + Q[0]) / 2, y0 + 44, fnum(s.c), 'b sun');
+      if (this.kind(s) === 'yes') {
+        const x = (s.a * s.a - s.b * s.b + s.c * s.c) / (2 * s.c), ht = Math.sqrt(Math.max(0, s.a * s.a - x * x)), A = [x0 + x * u, y0 - ht * u];
+        h += LN(P[0], P[1], fx(A[0]), fx(A[1]), C.orange, 16, 'stroke-linecap="round"') + LN(Q[0], Q[1], fx(A[0]), fx(A[1]), C.lime, 16, 'stroke-linecap="round"') + TX(fx((P[0] + A[0]) / 2 - 26), fx((P[1] + A[1]) / 2), fnum(s.a), 'b') + TX(fx((Q[0] + A[0]) / 2 + 26), fx((Q[1] + A[1]) / 2), fnum(s.b), 'b');
+      } else {
+        const ya = y0 - 30, ea = P[0] + s.a * u, eb = Q[0] - s.b * u;
+        h += LN(P[0], ya, fx(ea), ya, C.orange, 16, 'stroke-linecap="round"') + LN(Q[0], ya, fx(eb), ya, C.lime, 16, 'stroke-linecap="round"') + TX(fx((P[0] + ea) / 2), ya - 22, fnum(s.a), 'b') + TX(fx((Q[0] + eb) / 2), ya - 22, fnum(s.b), 'b');
+        if (this.kind(s) === 'no') h += LN(fx(ea + 10), ya - 50, fx(ea + 10), ya + 4, C.cream, 3, 'stroke-dasharray="6 5"') + LN(fx(eb - 10), ya - 50, fx(eb - 10), ya + 4, C.cream, 3, 'stroke-dasharray="6 5"') + TX(fx((ea + eb) / 2), ya - 64, "can't reach", 's');
+        else h += TX(fx(ea), ya - 64, 'they meet lying flat', 's');
+      }
+    }
+    if (s.sum) { const t = fnum(+(s.a + s.b).toFixed(6)), k = this.kind(s); h += `<g data-part="sum">` + TX(310, 32, k === 'yes' ? `${fnum(s.a)} + ${fnum(s.b)} = ${t}, more than ${fnum(s.c)}: a triangle` : k === 'flat' ? `${fnum(s.a)} + ${fnum(s.b)} = ${t}, the same as ${fnum(s.c)}: no triangle` : `${fnum(s.a)} + ${fnum(s.b)} = ${t}, less than ${fnum(s.c)}: no triangle`, 'b sun') + '</g>'; }
+    return SVG(620, 290, `<g data-part="sticks">${h}</g>`);
+  },
+  ops: { swing(s, a) { s.up = a.show !== false; }, sum(s, a) { s.sum = a.show !== false; } }
 });
 
 KIT.piece('trigratio', {

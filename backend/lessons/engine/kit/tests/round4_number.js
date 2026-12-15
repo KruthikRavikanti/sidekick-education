@@ -392,3 +392,25 @@ ok('write: a long line is fine at small size', run('write', { lines: ['The exper
   const w = run('percentbar', { whole: 80, pct: 25, unit: '$' }, [{ op: 'label' }]);
   ok('percentbar: whole dollars stay whole', w.text.includes('$20') && !w.text.includes('$20.00'));
 }
+
+// equation: a step can flip the inequality sign
+{
+  const r = run('equation', { left: '−2x + 3', right: '11', sign: '>' }, [{ op: 'both', text: '− 3' }, { op: 'step', left: '−2x', right: '8' }, { op: 'both', text: '÷ (−2)' }, { op: 'step', left: 'x', right: '−4', sign: '<' }]);
+  ok('equation: the flipped sign shows on its line', r.html.includes('<span class="s hl">&lt;</span>') || r.html.includes('<span class="s hl"><</span>'), r.html.slice(0, 400));
+  refuses('equation: refuses an odd sign', () => run('equation', { left: 'x', right: '1' }, [{ op: 'step', left: 'x', right: '1', sign: '!' }]));
+}
+
+// trianglecheck: two short sticks must add to more than the long one
+{
+  const n = run('trianglecheck', { sides: [3, 4, 9] }, [{ op: 'swing' }, { op: 'sum' }]);
+  ok('trianglecheck: 3, 4, 9 cannot reach', n.text.includes("can't reach") && n.text.includes('3 + 4 = 7, less than 9: no triangle'), n.text);
+  const y = run('trianglecheck', { sides: [10, 5, 6] }, [{ op: 'swing' }, { op: 'sum' }]);
+  ok('trianglecheck: 5, 6, 10 make a triangle', y.text.includes('5 + 6 = 11, more than 10: a triangle'), y.text);
+  const f = run('trianglecheck', { sides: [2, 3, 5] }, [{ op: 'swing' }, { op: 'sum' }]);
+  ok('trianglecheck: 2, 3, 5 lie flat', f.text.includes('lying flat') && f.text.includes('the same as 5'), f.text);
+  const r = run('trianglecheck', { sides: [3, 4, 5] }, [{ op: 'swing' }]);
+  const pts = [...r.html.matchAll(/<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  const len = (q) => Math.hypot(q[2] - q[0], q[3] - q[1]);
+  ok('trianglecheck: 3, 4, 5 sides drawn to length', pts.length >= 3 && Math.abs(len(pts[1]) / len(pts[0]) - 3 / 5) < 0.01 && Math.abs(len(pts[2]) / len(pts[0]) - 4 / 5) < 0.01, pts);
+  refuses('trianglecheck: refuses two sides', () => run('trianglecheck', { sides: [3, 4] }));
+}

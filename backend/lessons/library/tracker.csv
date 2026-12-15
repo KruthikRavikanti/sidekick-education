@@ -942,14 +942,14 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 941,7.EE.B.3-2,7,Math,Expressions & Equations,Multi-step real problems with rational numbers,Estimate to check reasonableness,done,7/7.EE.B.3-2.json,pass,pass,2026-12-15 14:18,"algebra lesson, checked frame by frame"
 942,7.EE.B.4-1,7,Math,Expressions & Equations,Equations and inequalities from word problems,Solve px + q = r and p(x + q) = r,done,7/7.EE.B.4-1.json,pass,pass,2026-12-15 14:18,"algebra lesson, checked frame by frame"
 943,7.EE.B.4-2,7,Math,Expressions & Equations,Equations and inequalities from word problems,Compare algebraic and arithmetic solutions,done,7/7.EE.B.4-2.json,pass,pass,2026-12-15 14:19,"algebra lesson, checked frame by frame"
-944,7.EE.B.4-3,7,Math,Expressions & Equations,Equations and inequalities from word problems,Solve px + q > r,todo,7/7.EE.B.4-3.json,,,,
-945,7.EE.B.4-4,7,Math,Expressions & Equations,Equations and inequalities from word problems,Graph and interpret the solution set,todo,7/7.EE.B.4-4.json,,,,
-946,7.G.A.1-1,7,Math,Geometry,Scale drawings,Find actual lengths from a scale drawing,todo,7/7.G.A.1-1.json,,,,
-947,7.G.A.1-2,7,Math,Geometry,Scale drawings,Find actual areas from a scale drawing,todo,7/7.G.A.1-2.json,,,,
-948,7.G.A.1-3,7,Math,Geometry,Scale drawings,Redraw at a different scale,todo,7/7.G.A.1-3.json,,,,
-949,7.G.A.2-1,7,Math,Geometry,Draw shapes with given conditions,Draw triangles from given angle or side measures,todo,7/7.G.A.2-1.json,,,,
-950,7.G.A.2-2,7,Math,Geometry,Draw shapes with given conditions,"Know when conditions give one, many, or no triangle",todo,7/7.G.A.2-2.json,,,,
-951,7.G.A.3-1,7,Math,Geometry,Cross sections,Describe 2D shapes from slicing prisms and pyramids,todo,7/7.G.A.3-1.json,,,,
+944,7.EE.B.4-3,7,Math,Expressions & Equations,Equations and inequalities from word problems,Solve px + q > r,done,7/7.EE.B.4-3.json,pass,pass,2026-12-15 14:28,"Grade 7 batch 2: inequalities, scale drawings, triangles, slices"
+945,7.EE.B.4-4,7,Math,Expressions & Equations,Equations and inequalities from word problems,Graph and interpret the solution set,done,7/7.EE.B.4-4.json,pass,pass,2026-12-15 14:24,"Grade 7 batch 2: inequalities, scale drawings, triangles, slices"
+946,7.G.A.1-1,7,Math,Geometry,Scale drawings,Find actual lengths from a scale drawing,done,7/7.G.A.1-1.json,pass,pass,2026-12-15 14:25,"Grade 7 batch 2: inequalities, scale drawings, triangles, slices"
+947,7.G.A.1-2,7,Math,Geometry,Scale drawings,Find actual areas from a scale drawing,done,7/7.G.A.1-2.json,pass,pass,2026-12-15 14:25,"Grade 7 batch 2: inequalities, scale drawings, triangles, slices"
+948,7.G.A.1-3,7,Math,Geometry,Scale drawings,Redraw at a different scale,done,7/7.G.A.1-3.json,pass,pass,2026-12-15 14:25,"Grade 7 batch 2: inequalities, scale drawings, triangles, slices"
+949,7.G.A.2-1,7,Math,Geometry,Draw shapes with given conditions,Draw triangles from given angle or side measures,done,7/7.G.A.2-1.json,pass,pass,2026-12-15 14:26,"Grade 7 batch 2: inequalities, scale drawings, triangles, slices"
+950,7.G.A.2-2,7,Math,Geometry,Draw shapes with given conditions,"Know when conditions give one, many, or no triangle",done,7/7.G.A.2-2.json,pass,pass,2026-12-15 14:26,"Grade 7 batch 2: inequalities, scale drawings, triangles, slices"
+951,7.G.A.3-1,7,Math,Geometry,Cross sections,Describe 2D shapes from slicing prisms and pyramids,done,7/7.G.A.3-1.json,pass,pass,2026-12-15 14:26,"Grade 7 batch 2: inequalities, scale drawings, triangles, slices"
 952,7.G.A.3-2,7,Math,Geometry,Cross sections,"Describe slices of cylinders, cones, spheres",todo,7/7.G.A.3-2.json,,,,
 953,7.G.B.4-1,7,Math,Geometry,Circles: area and circumference,"Relate radius, diameter, and circumference",todo,7/7.G.B.4-1.json,,,,
 954,7.G.B.4-2,7,Math,Geometry,Circles: area and circumference,Use C = 2(pi)r and A = (pi)r^2,todo,7/7.G.B.4-2.json,,,,

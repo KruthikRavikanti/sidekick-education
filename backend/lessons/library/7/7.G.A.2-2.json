@@ -1,0 +1,381 @@
+{
+ "id": "g7-ga2-2",
+ "tag": "TRIANGLES · ONE OR MANY",
+ "title": "Angles fix the shape, sides fix the size",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.A.2-2",
+  "name": "Know when conditions give one, many, or no triangle",
+  "slip": "Thinks three angles fix one triangle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Same angles",
+  "problem": "Triangles with angles 50, 60 and 70: is there only one possible size? Sides 3, 4 and 5: only one possible triangle?",
+  "kid_answer": "",
+  "answer": "No, many sizes with the same shape; yes",
+  "open": true
+ },
+ "facts": [
+  "50 + 60 + 70 = 180",
+  "3 + 4 = 7"
+ ],
+ "trick": "Three angles fix a triangle's shape but not its size, so many triangles fit. Three side lengths that work fix exactly one triangle.",
+ "end": "Angles: many. Sides: one!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          50,
+          70,
+          60
+         ],
+         "labels": {
+          "A": "deg",
+          "B": "deg",
+          "C": "deg"
+         },
+         "size": 0.6
+        }
+       ]
+      },
+      "Here's a triangle with angles 50, 60 and 70."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do the angles 50, 60 and 70 fix one size of triangle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One size?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could you draw it bigger with the same angles?",
+      "reply": {
+       "yes": [
+        "Lots of kids think the angles fix everything.",
+        "You can draw the same angles at any size."
+       ],
+       "no": "Right! Let's see."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Same three angles, drawn bigger.",
+       "do": [
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          50,
+          70,
+          60
+         ],
+         "labels": {
+          "A": "deg",
+          "B": "deg",
+          "C": "deg"
+         },
+         "size": 1
+        }
+       ]
+      },
+      {
+       "t": "Same shape, different sizes. Many triangles fit these angles.",
+       "do": []
+      },
+      {
+       "t": "Side lengths are different. Sides 3, 4 and 5 make only one triangle.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a"
+        },
+        {
+         "op": "putaway",
+         "id": "b"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "trianglecheck",
+         "at": "full",
+         "sides": [
+          3,
+          4,
+          5
+         ]
+        },
+        {
+         "op": "swing",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Sides 3, 4 and 5: is there only one possible triangle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only one?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can the same three sticks make a different size?",
+      "not_yet": "Not quite yet. Fixed side lengths can only meet one way, so there's only one triangle.",
+      "then": [
+       {
+        "op": "sum",
+        "id": "t"
+       }
+      ],
+      "after": "Yes! Fixed sides make one triangle."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Three angles fix a triangle's shape but not its size, so many triangles fit. Three side lengths that work fix exactly one triangle!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        50,
+        70,
+        60
+       ],
+       "labels": {
+        "A": "deg",
+        "B": "deg",
+        "C": "deg"
+       },
+       "size": 0.6
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many triangles have angles 50, 60 and 70?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "50, 60, 70",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "many sizes",
+        "hear": "many sizes"
+       },
+       {
+        "id": "no",
+        "t": "only one size",
+        "hear": "only one size"
+       }
+      ],
+      "right": "ok",
+      "hint": "Could you draw it bigger with the same angles?",
+      "not_yet": "Not quite yet. The same angles work at any size, so there are many triangles.",
+      "then": [
+       {
+        "op": "put",
+        "id": "b3",
+        "piece": "triangle",
+        "at": "full",
+        "angles": [
+         50,
+         70,
+         60
+        ],
+        "labels": {
+         "A": "deg",
+         "B": "deg",
+         "C": "deg"
+        },
+        "size": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Angles: many. Sides: one!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Angles: many. Sides: one."
+    }
+   ]
+  }
+ ]
+}

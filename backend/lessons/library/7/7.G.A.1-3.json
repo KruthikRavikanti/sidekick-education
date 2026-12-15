@@ -1,0 +1,333 @@
+{
+ "id": "g7-ga1-3",
+ "tag": "SCALE · NEW DRAWING",
+ "title": "Find the real size first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.G.A.1-3",
+  "name": "Redraw at a different scale",
+  "slip": "Changes the length the wrong way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A new drawing",
+  "problem": "A drawing at 1 cm : 2 m shows a wall 6 cm long. How long is the wall on a new drawing at 1 cm : 3 m? A 10 cm line at scale 1:50 is how long at scale 1:100?",
+  "kid_answer": "",
+  "answer": "4 cm; 5 cm",
+  "open": true
+ },
+ "facts": [
+  "6 × 2 = 12",
+  "12 ÷ 3 = 4",
+  "6 + 3 = 9",
+  "100 ÷ 50 = 2",
+  "10 ÷ 2 = 5",
+  "10 × 2 = 20"
+ ],
+ "trick": "To redraw at a new scale, find the real size first. It never changes. Then use the new scale to find the new drawing length.",
+ "end": "Real size first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a scale drawing.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Old: 6 cm, 1 cm = 2 m",
+          "New: 1 cm = 3 m"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's redraw this wall at a new scale."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you find the real wall length first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Real first?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "The real wall stays the same.",
+      "reply": {
+       "no": [
+        "Lots of kids jump straight to the new drawing.",
+        "Find the real wall first. It stays the same on any drawing."
+       ],
+       "yes": "Yes! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Real wall: 6 × 2 = 12 meters.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "Real: 6 × 2 = 12 m",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "On the new drawing, each cm is 3 m. 12 ÷ 3 = 4 cm.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "New: 12 ÷ 3 = 4 cm",
+         "when": 0.5
+        }
+       ]
+      },
+      "The real wall never changed. Only the drawing did."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "10 cm line at 1:50",
+        "New scale: 1:100"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A 10 centimeter line at scale 1 to 50. How long is it at scale 1 to 100?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "New length",
+      "right": 5,
+      "proof": "10 ÷ 2 = 5",
+      "tiles": [
+       5,
+       20,
+       10
+      ],
+      "slip": 20,
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "1:100 is half the size: 5 cm"
+       }
+      ],
+      "hint": "At 1 to 100, each centimeter stands for twice as much.",
+      "not_yet": "Not quite yet. 1 to 100 draws everything half as big as 1 to 50, so 10 ÷ 2 = 5 cm."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To redraw at a new scale, find the real size first. It never changes. Then use the new scale to find the new drawing length!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Old: 6 cm, 1 cm = 2 m",
+        "New: 1 cm = 3 m"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How long is the wall on the new drawing?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "New length",
+      "right": 4,
+      "proof": "12 ÷ 3 = 4",
+      "tiles": [
+       4,
+       9,
+       3
+      ],
+      "slip": 9,
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "Real: 12 m. New: 12 ÷ 3 = 4 cm"
+       }
+      ],
+      "hint": "Find the real wall first.",
+      "not_yet": "Not quite yet. Don't add. The real wall is 6 × 2 = 12 m. At 1 cm to 3 m, that's 12 ÷ 3 = 4 cm.",
+      "after": [
+       {
+        "t": "Real size first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Real size first."
+    }
+   ]
+  }
+ ]
+}
