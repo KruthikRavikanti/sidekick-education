@@ -240,3 +240,11 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   ok('pvshift shows 47,000 with a comma', r.text.indexOf('47,000') >= 0);
   const d = run('pvshift', { n: '45.6' }, [{ op: 'divide', by: 100 }]);
   ok('pvshift shows 0.456', d.text.indexOf('0.456') >= 0); }
+
+// fracdivide takes up to 6 wholes and 24 pieces
+{ const r = run('fracdivide', { a: '4', b: '1/5' }, [{ op: 'cut' }, { op: 'count' }, { op: 'write' }]);
+  ok('fracdivide 4 ÷ 1/5 is 20', r.text.indexOf('20') >= 0 && r.html.split('data-k="pc').length - 1 === 20);
+  const t = run('fracdivide', { a: '6', b: '1/3' }, [{ op: 'cut' }, { op: 'write' }]);
+  ok('fracdivide 6 ÷ 1/3 is 18', t.html.split('data-k="pc').length - 1 === 18);
+  let bad = false; try { run('fracdivide', { a: '6', b: '1/5' }, []); } catch (e) { bad = true; }
+  ok('fracdivide refuses 30 pieces', bad); }

@@ -1,0 +1,352 @@
+{
+ "id": "g5-nfb4-1",
+ "tag": "FRACTIONS · A FRACTION OF A NUMBER",
+ "title": "Share, then take some",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NF.B.4-1",
+  "name": "Find a fraction of a whole number or fraction",
+  "slip": "Multiplies only numerators"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "2/3 of 12",
+  "problem": "2/3 of 12 = ? 3/4 of 20 = ?",
+  "kid_answer": "",
+  "answer": "8; 15",
+  "open": true
+ },
+ "facts": [
+  "12 ÷ 3 = 4",
+  "4 × 2 = 8",
+  "20 ÷ 4 = 5",
+  "5 × 3 = 15",
+  "2 × 12 = 24",
+  "3 × 20 = 60"
+ ],
+ "trick": "The bottom number says how many equal groups. The top says how many groups to take. Divide by the bottom, then multiply by the top.",
+ "end": "Share, then take some!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some stars.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "fracset",
+         "at": "full",
+         "total": 12,
+         "num": 2,
+         "den": 3,
+         "icon": "star"
+        }
+       ]
+      },
+      "What is 2/3 of these 12 stars? Let's find out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 2/3 of 12 equal to 24?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2/3 of 12 = 24?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "2/3 of 12 is part of 12.",
+      "reply": {
+       "yes": [
+        "Lots of kids multiply by the top only.",
+        "2/3 of 12 is a part of 12, so it must be less than 12."
+       ],
+       "no": "Right! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The 3 says: make 3 equal groups. That's 4 in each.",
+       "do": [
+        {
+         "op": "split",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The 2 says: take 2 of the groups. 4 plus 4 is 8.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So 2/3 of 12 is 8.",
+       "do": [
+        {
+         "op": "write",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "fracset",
+       "at": "full",
+       "total": 20,
+       "num": 3,
+       "den": 4,
+       "icon": "star"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 3/4 of 20?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3/4 of 20",
+      "right": 15,
+      "proof": "5 × 3 = 15",
+      "tiles": [
+       15,
+       60,
+       5
+      ],
+      "slip": 60,
+      "then": [
+       {
+        "op": "split",
+        "id": "f2"
+       },
+       {
+        "op": "shade",
+        "id": "f2"
+       },
+       {
+        "op": "write",
+        "id": "f2"
+       }
+      ],
+      "hint": "4 equal groups, then take 3.",
+      "not_yet": "Not quite yet. 20 ÷ 4 = 5 in each group. Take 3 groups: 5 × 3 = 15.",
+      "after": "15!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The bottom number says how many equal groups. The top says how many groups to take. Divide by the bottom, then multiply by the top!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "fracset",
+       "at": "full",
+       "total": 12,
+       "num": 2,
+       "den": 3,
+       "icon": "star"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 2/3 of 12?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "2/3 of 12",
+      "right": 8,
+      "proof": "4 × 2 = 8",
+      "tiles": [
+       8,
+       24,
+       4
+      ],
+      "slip": 24,
+      "then": [
+       {
+        "op": "split",
+        "id": "f3"
+       },
+       {
+        "op": "shade",
+        "id": "f3"
+       },
+       {
+        "op": "write",
+        "id": "f3"
+       }
+      ],
+      "hint": "3 groups of 4. Take 2.",
+      "not_yet": "Not quite yet. 24 multiplies by the top only. 12 ÷ 3 = 4, then 4 × 2 = 8.",
+      "after": [
+       {
+        "t": "Share, then take some!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Share, then take some."
+    }
+   ]
+  }
+ ]
+}

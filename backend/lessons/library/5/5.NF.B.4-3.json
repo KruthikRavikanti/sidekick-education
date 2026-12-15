@@ -1,0 +1,371 @@
+{
+ "id": "g5-nfb4-3",
+ "tag": "FRACTIONS · AREA WITH FRACTION SIDES",
+ "title": "Length times width",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NF.B.4-3",
+  "name": "Find area of rectangles with fraction sides",
+  "slip": "Adds the fraction sides"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A small rectangle",
+  "problem": "A rectangle is 1/2 foot by 3/4 foot. What is its area? A tile is 2/3 m by 2/5 m. Area?",
+  "kid_answer": "",
+  "answer": "3/8 square foot; 4/15 square meter",
+  "open": true
+ },
+ "facts": [
+  "1 × 3 = 3",
+  "2 × 4 = 8",
+  "2 × 2 = 4",
+  "3 × 5 = 15",
+  "1/2 + 3/4 = 5/4",
+  "2/3 + 2/5 = 16/15"
+ ],
+ "trick": "Area is length times width, even with fractions. Multiply the sides. Adding them gives a length, not an area.",
+ "end": "Multiply the sides!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a small rectangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A rectangle is",
+          "1/2 foot by 3/4 foot.",
+          "Area?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How much space does it cover? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To find the area, do you add 1/2 and 3/4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add the sides?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Area is length times width.",
+      "reply": {
+       "yes": [
+        "Lots of kids add the sides.",
+        "Adding gives a distance around part of it. Area is length times width."
+       ],
+       "no": "Right! Let's multiply."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's a square foot. Mark 1/2 foot one way.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "fracarea",
+         "at": "full",
+         "a": "1/2",
+         "b": "3/4"
+        },
+        {
+         "op": "show",
+         "id": "f",
+         "what": "a",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "And 3/4 foot the other way.",
+       "do": [
+        {
+         "op": "show",
+         "id": "f",
+         "what": "both",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The rectangle covers 3 of the 8 pieces: 3/8 square foot.",
+       "do": [
+        {
+         "op": "label",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      "1 times 3 is 3, and 2 times 4 is 8. Multiply the sides."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "fracarea",
+       "at": "full",
+       "a": "2/3",
+       "b": "2/5"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A tile is 2/3 meter by 2/5 meter. What is its area?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4/15 square meter",
+        "hear": "4/15 square meter"
+       },
+       {
+        "id": "no",
+        "t": "16/15 square meters",
+        "hear": "16/15 square meters"
+       }
+      ],
+      "right": "ok",
+      "hint": "Multiply the sides.",
+      "not_yet": "Not quite yet. 16/15 adds the sides. Multiply: 2 × 2 = 4 and 3 × 5 = 15, so 4/15.",
+      "then": [
+       {
+        "op": "show",
+        "id": "f2",
+        "what": "both"
+       },
+       {
+        "op": "label",
+        "id": "f2"
+       }
+      ],
+      "after": "4/15 square meter!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Area is length times width, even with fractions. Multiply the sides. Adding them gives a length, not an area!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "fracarea",
+       "at": "full",
+       "a": "1/2",
+       "b": "3/4"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the area of the rectangle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3/8 square foot",
+        "hear": "3/8 square foot"
+       },
+       {
+        "id": "no",
+        "t": "5/4 square feet",
+        "hear": "5/4 square feet"
+       }
+      ],
+      "right": "ok",
+      "hint": "Length times width.",
+      "not_yet": "Not quite yet. 5/4 adds the sides. Multiply: 1/2 × 3/4 = 3/8.",
+      "then": [
+       {
+        "op": "show",
+        "id": "f3",
+        "what": "both"
+       },
+       {
+        "op": "label",
+        "id": "f3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Multiply the sides!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Multiply the sides."
+    }
+   ]
+  }
+ ]
+}

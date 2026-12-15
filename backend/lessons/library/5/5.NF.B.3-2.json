@@ -1,0 +1,369 @@
+{
+ "id": "g5-nfb3-2",
+ "tag": "FRACTIONS · FAIR SHARES",
+ "title": "Share the extra too",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NF.B.3-2",
+  "name": "Solve sharing problems with fraction answers",
+  "slip": "Writes the remainder only"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sharing 5 pizzas",
+  "problem": "5 pizzas are shared equally by 4 friends. How much does each get? 9 pounds of rice are split equally into 4 bags. How much in each?",
+  "kid_answer": "",
+  "answer": "5/4 (or 1 1/4) pizzas; 9/4 (or 2 1/4) pounds",
+  "open": true
+ },
+ "facts": [
+  "5 ÷ 4 = 5/4",
+  "4 × 1 = 4",
+  "5 - 4 = 1",
+  "9 ÷ 4 = 9/4",
+  "4 × 2 = 8",
+  "9 - 8 = 1"
+ ],
+ "trick": "Deal out the wholes first. Then cut what's left into equal pieces and share those too. Nothing is left over.",
+ "end": "Share the extra too!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some pizzas to share.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "share",
+         "at": "full",
+         "total": 5,
+         "plates": 4,
+         "icon": "pizza",
+         "holder": "for each friend",
+         "dealt": 1
+        }
+       ]
+      },
+      "5 pizzas for 4 friends. Each friend has 1 so far."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Each friend gets 1 pizza, and 1 is left. What happens to that one?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The last pizza",
+      "options": [
+       {
+        "id": "cut",
+        "t": "cut and share it",
+        "hear": "cut and share it"
+       },
+       {
+        "id": "left",
+        "t": "leave it over",
+        "hear": "leave it over"
+       }
+      ],
+      "right": "cut",
+      "hint": "Fair means nothing goes to waste.",
+      "reply": {
+       "left": [
+        "Lots of kids stop at the remainder.",
+        "The last pizza can be cut into 4 pieces, one for each friend."
+       ],
+       "cut": "Yes! Let's cut it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Each friend has 1 whole pizza, and 1 is left.",
+      {
+       "t": "Cut the last pizza into 4 pieces and hand them out.",
+       "do": [
+        {
+         "op": "cut",
+         "id": "s",
+         "when": 0.3
+        },
+        {
+         "op": "hand",
+         "id": "s",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Each friend gets 1 and 1/4 pizzas. That's 5/4.",
+       "do": [
+        {
+         "op": "write",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "share",
+       "at": "full",
+       "total": 9,
+       "plates": 4,
+       "icon": "bag",
+       "holder": "in each bag"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 9 pounds of rice in 4 bags. How much in each?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In each bag",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2 1/4 pounds",
+        "hear": "2 1/4 pounds"
+       },
+       {
+        "id": "no",
+        "t": "2, with 1 left",
+        "hear": "2, with 1 left"
+       }
+      ],
+      "right": "ok",
+      "hint": "Share the last pound too.",
+      "not_yet": "Not quite yet. The last pound is cut into 4 too. Each bag gets 2 1/4 pounds.",
+      "then": [
+       {
+        "op": "all",
+        "id": "s2"
+       },
+       {
+        "op": "cut",
+        "id": "s2"
+       },
+       {
+        "op": "hand",
+        "id": "s2"
+       },
+       {
+        "op": "write",
+        "id": "s2"
+       }
+      ],
+      "after": "2 1/4 pounds!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Deal out the wholes first. Then cut what's left into equal pieces and share those too. Nothing is left over!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "share",
+       "at": "full",
+       "total": 5,
+       "plates": 4,
+       "icon": "pizza",
+       "holder": "for each friend"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How much pizza does each friend get?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Each friend gets",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1 1/4 pizzas",
+        "hear": "1 1/4 pizzas"
+       },
+       {
+        "id": "no",
+        "t": "1, with 1 left",
+        "hear": "1, with 1 left"
+       }
+      ],
+      "right": "ok",
+      "hint": "Cut the last pizza into 4.",
+      "not_yet": "Not quite yet. The last pizza gets shared too, so each friend gets 1 1/4.",
+      "then": [
+       {
+        "op": "all",
+        "id": "s3"
+       },
+       {
+        "op": "cut",
+        "id": "s3"
+       },
+       {
+        "op": "hand",
+        "id": "s3"
+       },
+       {
+        "op": "write",
+        "id": "s3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Share the extra too!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Share the extra too."
+    }
+   ]
+  }
+ ]
+}

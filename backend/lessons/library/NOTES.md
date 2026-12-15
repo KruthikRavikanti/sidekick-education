@@ -370,3 +370,11 @@
 - fracadd `simplify` writes the mixed number when the answer passes 1 (17/12 = 1 5/12). Use it whenever speech says the mixed form.
 - mixed `take` with n = the pieces in the number taken away (1 8/12 is 20 twelfths) shows the subtraction directly.
 - Number line hops: one `hop` op per jump, with `when` spread across the step so they draw in order.
+
+## Grade 5 math 6: benchmarks, fractions as division, multiplying fractions (5.NF.A.2-2 to 5.NF.B.4-3)
+
+- Six lessons: checking 1/2 + 1/3 = 2/5 against 1/2 on a number line; 3 ÷ 4 = 3/4 by sharing 3 cookies with 4 friends; 5 pizzas for 4 friends (share the extra too); 2/3 of 12 with fracset; 2/3 × 4/5 and 1/2 × 3/4 ft on fracarea.
+- numberline `point` without `k` reuses one default dot, so a second unnamed point MOVES the first. Give every dot that should stay its own `k`. A scan found no older lesson that relied on two unnamed dots at once.
+- share `dealt: 1` starts with a round already dealt, so the board matches "each friend has 1 so far".
+- `fracdivide` now takes up to 6 wholes and 24 pieces (was 4 and 16), for 4 ÷ 1/5 and 6 ÷ 1/3. Tests added.
+- Keep the factor order on fracarea the same as the problem (a is the first factor), so the label reads like the problem.

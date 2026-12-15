@@ -1,0 +1,381 @@
+{
+ "id": "g5-nfb3-1",
+ "tag": "FRACTIONS · A FRACTION IS A DIVISION",
+ "title": "Top shared by bottom",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NF.B.3-1",
+  "name": "Know a/b = a / b",
+  "slip": "Thinks fractions and division are unrelated"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3 divided by 4",
+  "problem": "Write 3 ÷ 4 as a fraction. Write 7 ÷ 2 as a fraction or mixed number.",
+  "kid_answer": "",
+  "answer": "3/4; 7/2 (or 3 1/2)",
+  "open": true
+ },
+ "facts": [
+  "3 ÷ 4 = 3/4",
+  "7 ÷ 2 = 7/2",
+  "2 × 3 = 6",
+  "7 - 6 = 1"
+ ],
+ "trick": "A fraction is a division. 3/4 means 3 shared by 4. The top is what's shared, and the bottom is how many share it.",
+ "end": "Top shared by bottom!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a division.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3 ÷ 4 = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What does 3 divided by 4 look like? Let's see together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 3 divided by 4 the same as the fraction 3/4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 ÷ 4 = 3/4?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Share 3 cookies with 4 friends.",
+      "reply": {
+       "no": [
+        "Lots of kids think fractions and dividing aren't linked.",
+        "Share 3 cookies with 4 friends, and each gets 3/4 of a cookie."
+       ],
+       "yes": "Yes! Let's share and see."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "3 cookies for 4 friends. Not enough to give each a whole one.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "share",
+         "at": "full",
+         "total": 3,
+         "plates": 4,
+         "icon": "cookie",
+         "holder": "for each friend"
+        }
+       ]
+      },
+      {
+       "t": "Cut each cookie into 4 pieces.",
+       "do": [
+        {
+         "op": "cut",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Each friend gets one piece of each cookie: 3/4.",
+       "do": [
+        {
+         "op": "hand",
+         "id": "s",
+         "when": 0.4
+        },
+        {
+         "op": "write",
+         "id": "s",
+         "when": 0.8
+        }
+       ]
+      },
+      "So 3 divided by 4 is 3/4. The fraction bar means divide."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "share",
+       "at": "full",
+       "total": 7,
+       "plates": 2,
+       "icon": "cookie",
+       "holder": "for each friend"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Write 7 divided by 2 as a fraction."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "7 ÷ 2",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "7/2",
+        "hear": "7/2"
+       },
+       {
+        "id": "no",
+        "t": "2/7",
+        "hear": "2/7"
+       }
+      ],
+      "right": "ok",
+      "hint": "The top is what's shared.",
+      "not_yet": "Not quite yet. 7 is shared, so 7 goes on top: 7/2. That's 3 1/2 each.",
+      "then": [
+       {
+        "op": "all",
+        "id": "s2"
+       },
+       {
+        "op": "cut",
+        "id": "s2"
+       },
+       {
+        "op": "hand",
+        "id": "s2"
+       },
+       {
+        "op": "write",
+        "id": "s2"
+       }
+      ],
+      "after": "7/2! That's 3 1/2 each."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A fraction is a division. 3/4 means 3 shared by 4. The top is what's shared, and the bottom is how many share it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "share",
+       "at": "full",
+       "total": 3,
+       "plates": 4,
+       "icon": "cookie",
+       "holder": "for each friend"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 3 ÷ 4 as a fraction?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 ÷ 4",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3/4",
+        "hear": "3/4"
+       },
+       {
+        "id": "no",
+        "t": "4/3",
+        "hear": "4/3"
+       }
+      ],
+      "right": "ok",
+      "hint": "3 is shared by 4.",
+      "not_yet": "Not quite yet. 3 is what's shared, so it goes on top: 3/4.",
+      "then": [
+       {
+        "op": "cut",
+        "id": "s3"
+       },
+       {
+        "op": "hand",
+        "id": "s3"
+       },
+       {
+        "op": "write",
+        "id": "s3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Top shared by bottom!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Top shared by bottom."
+    }
+   ]
+  }
+ ]
+}
