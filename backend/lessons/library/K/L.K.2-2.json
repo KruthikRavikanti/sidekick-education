@@ -1,0 +1,83 @@
+{
+  "id": "l-k-2-2",
+  "tag": "READING · END MARKS",
+  "title": "Every sentence needs an end mark",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.2-2", "name": "Recognize and name end punctuation", "slip": "Leaves off the end mark"},
+  "source": {"label": "A problem like yours", "title": "End mark", "problem": "What goes at the end of \"Where is my hat\": a period or a question mark?", "kid_answer": "", "answer": "question mark", "open": true},
+  "facts": [],
+  "trick": "Telling ends with a period. Asking ends with a question mark.",
+  "end": "A question mark! It's asking.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Where is my hat. What goes at the end?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "full", "lines": ["Where is my hat [a]"], "empty": true}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Where is my hat. Is it telling something, or asking?"},
+      {"turn": {"type": "choose", "ask": "Telling or asking?",
+        "options": [{"id": "tell", "t": "telling", "hear": "telling"}, {"id": "ask", "t": "asking", "hear": "asking"}],
+        "right": "ask",
+        "hint": "Is someone waiting for an answer?",
+        "reply": {
+          "tell": ["It sounds a lot like telling, so lots of kids think so.", "But someone wants an answer. Let's see."],
+          "ask": "Yes. Asking needs a special mark."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "put", "id": "wl", "piece": "writinglines", "at": "full", "text": "I see a dog."}]},
+      {"say": [
+        "Every sentence needs a mark at the end.",
+        "I see a dog. That's telling. A telling sentence ends with a period, a little dot."
+      ]},
+      {"do": [{"op": "set", "id": "wl", "text": "Is it a dog?"}]},
+      {"say": "Is it a dog? That's asking. An asking sentence ends with a question mark."},
+      {"do": [{"op": "set", "id": "wl", "text": "Look out!"}]},
+      {"say": "Look out! That's loud and excited. It ends with an exclamation mark."},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wl"}, {"op": "put", "id": "w2", "piece": "write", "at": "full", "lines": ["Can you see me [b]"], "empty": true}]},
+      {"say": "Your turn! Can you see me. Pick the end mark."},
+      {"turn": {"type": "word", "ask": "Pick the end mark", "tiles": [".", "?"], "right": "?", "into": {"id": "w2", "slot": "b"},
+        "hint": "Is it telling, or asking?",
+        "not_yet": "Not quite yet. Can you see me is asking. Asking gets a question mark.",
+        "after": "A question mark. It's asking!"}},
+      {"do": [{"op": "set", "id": "w2", "lines": ["I like the park [c]"]}]},
+      {"say": "I like the park. Pick the end mark."},
+      {"turn": {"type": "word", "ask": "Pick the end mark", "tiles": [".", "?"], "right": ".", "into": {"id": "w2", "slot": "c"},
+        "hint": "Is it telling, or asking?",
+        "not_yet": "Not quite yet. I like the park is telling. Telling gets a period.",
+        "after": "A period. It's telling!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Telling ends with a period. Asking ends with a question mark!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "w2"}, {"op": "put", "id": "w3", "piece": "write", "at": "full", "lines": ["Where is my hat [a]"], "empty": true}]},
+      {"say": ["Now back to the problem.", "Where is my hat. Pick the end mark."]},
+      {"turn": {"type": "word", "ask": "Pick the end mark", "tiles": [".", "?"], "right": "?", "into": {"id": "w3", "slot": "a"},
+        "hint": "Where is a question word. It's asking.",
+        "not_yet": "Not quite yet. Someone wants to know where the hat is. That's asking.",
+        "after": [{"t": "A question mark! It's asking.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Every sentence gets a mark at the end."}
+    ]}
+  ]
+}

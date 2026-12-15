@@ -38,3 +38,11 @@
 - `coins` takes `values: false` (hide the cents written on coins, to know them by look) and `names: true` (coin names underneath). Penny draws orange: say "the only coin that isn't silver", not "brown".
 - `pictures` takes `graph: true` with `per: 1` for a real picture graph (columns from the bottom, names underneath). apple and orange icons look alike: never put both in one picture.
 - New piece `weekdays`: Sun to Sat, `today`, `tags` writes yesterday and tomorrow, taps for days. Use `short: true` so a phone can read it.
+
+## K reading
+- `write` takes `empty: true`: blanks draw as empty boxes. Use it whenever the answer could be a ? mark (end punctuation).
+- In `write`, a blank must be its own token: "The cat [a]" works, "The cat [a]." does not.
+- `spellchange`: run `change` before `join`, even with rule none.
+- The `net` icon looks like a magnifying glass. Don't use it for the word net.
+- `pictures` can't sit at left. Put the word piece (soundboxes, write) at left and pictures at right.
+- `scene` positions: on, in, below (say "under"). `word: false` hides its own label.

@@ -92,3 +92,6 @@ r = run('pictures', { groups: [{ n: 1, icon: 'door' }], big: true }); ok('pictur
 r = run('pictures', { groups: [{ n: 3, icon: 'cat', big: true }, { n: 6, icon: 'dog' }], per: 3 }); ok('pictures one big group', /width:88px/.test(r.html) && r.s.groups[1].big === false);
 // pictures as a picture graph
 r = run('pictures', { groups: [{ n: 4, icon: 'apple', label: 'apples' }, { n: 2, icon: 'banana', label: 'bananas' }], per: 1, graph: true }); ok('pictures graph lines up from the bottom', /class="pics bot"/.test(r.html));
+// write: empty blanks
+r = run('write', { lines: ['Where is my hat [a]'], empty: true }); ok('write empty blank has no ?', !/data-slot="a">\?</.test(r.html));
+r = run('write', { lines: ['3 + [a] = 5'] }); ok('write blank shows ? by default', /data-slot="a">\?</.test(r.html));

@@ -1,0 +1,90 @@
+{
+  "id": "l-k-2-1",
+  "tag": "READING · CAPITALS",
+  "title": "Big I and the first word",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.2-1", "name": "Capitalize the first word of a sentence and the pronoun I", "slip": "Writes a small i for I"},
+  "source": {"label": "A problem like yours", "title": "Fix it", "problem": "Fix it: i see a cat.", "kid_answer": "", "answer": "I see a cat.", "open": true},
+  "facts": [],
+  "trick": "The first word gets a capital. I, meaning me, is always a capital.",
+  "end": "I see a cat. A capital I!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Someone wrote, I see a cat.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "wl", "piece": "writinglines", "at": "full", "text": "i see a cat."}]},
+        "Can we fix it? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "wl", "part": "l0", "style": "glow"}]},
+      {"say": "Look at the first letter, i. Is it right?"},
+      {"turn": {"type": "choose", "ask": "Is the i right?",
+        "options": [{"id": "yes", "t": "yes", "hear": "yes, it's fine"}, {"id": "big", "t": "make it a capital", "hear": "make it a capital"}],
+        "right": "big",
+        "hint": "Is it the first word? Does it mean me?",
+        "reply": {
+          "yes": ["It's a short word, so lots of kids write it small.", "But this little word needs a capital. Let's see why."],
+          "big": "Yes. Let's see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "There are two reasons.",
+        "First, it starts the sentence. The first word always gets a capital.",
+        "Second, the word I means me. I is always a capital, anywhere in a sentence.",
+        {"t": "So we write a capital I. I see a cat.", "do": [{"op": "mark", "id": "wl", "part": "l0", "style": "off", "when": 0.05}, {"op": "set", "id": "wl", "text": "I see a cat.", "when": 0.4}, {"op": "color", "id": "wl", "kind": "capital", "when": 0.6}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wl"}, {"op": "put", "id": "wl2", "piece": "writinglines", "at": "full", "text": "we can go."}]},
+      {"say": "Your turn! We can go. Which letter needs to be a capital?"},
+      {"turn": {"type": "choose", "ask": "Which gets a capital?", "must": true,
+        "options": [{"id": "w", "t": "the w", "hear": "the w at the start"}, {"id": "g", "t": "the g", "hear": "the g in go"}],
+        "right": "w",
+        "hint": "Which word starts the sentence?",
+        "not_yet": "Not quite yet. The first word gets the capital.",
+        "then": [{"op": "set", "id": "wl2", "text": "We can go."}, {"op": "color", "id": "wl2", "kind": "capital"}],
+        "after": "We can go. The first word gets a capital!"}},
+      {"do": [{"op": "set", "id": "wl2", "text": "Mom and i ran."}, {"op": "color", "id": "wl2", "kind": "none"}]},
+      {"say": "Mom and I ran. Which word needs a capital now?"},
+      {"turn": {"type": "choose", "ask": "Which needs a capital?", "must": true,
+        "options": [{"id": "and", "t": "and", "hear": "and"}, {"id": "i", "t": "i", "hear": "i"}],
+        "right": "i",
+        "hint": "Which word means me?",
+        "not_yet": "Not quite yet. The word that means me is always a capital.",
+        "then": [{"op": "set", "id": "wl2", "text": "Mom and I ran."}, {"op": "color", "id": "wl2", "kind": "capital"}],
+        "after": "Mom and I ran. I is always a capital!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "The first word gets a capital. I, meaning me, is always a capital!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wl2"}, {"op": "put", "id": "wl3", "piece": "writinglines", "at": "full", "text": "i see a cat."}]},
+      {"say": ["Now back to the problem.", "Which way is written the right way?"]},
+      {"turn": {"type": "choose", "ask": "Which is right?", "must": true,
+        "options": [{"id": "small", "t": "i see a cat.", "hear": "the one with a small i"}, {"id": "big", "t": "I see a cat.", "hear": "the one with a capital I"}],
+        "right": "big",
+        "hint": "The first word, and the word I, both get a capital.",
+        "not_yet": "Not quite yet. I needs to be a capital.",
+        "then": [{"op": "set", "id": "wl3", "text": "I see a cat."}, {"op": "color", "id": "wl3", "kind": "capital"}],
+        "after": [{"t": "I see a cat. A capital I!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Capitals at the start, and a capital for I."}
+    ]}
+  ]
+}

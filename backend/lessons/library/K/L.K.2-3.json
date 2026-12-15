@@ -1,0 +1,77 @@
+{
+  "id": "l-k-2-3",
+  "tag": "READING · SPELLING SOUNDS",
+  "title": "Don't skip the middle sound",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.2-3", "name": "Write a letter for most consonant and short vowel sounds", "slip": "Writes only the first and last sounds"},
+  "source": {"label": "A problem like yours", "title": "Spell it", "problem": "Write the letters for the sounds in sun.", "kid_answer": "", "answer": "s, u, n", "open": true},
+  "facts": [],
+  "trick": "Say it slowly. One box, one letter, for every sound.",
+  "end": "S, u, n. Sun!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Let's spell the word sun.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "pictures", "at": "right", "groups": [{"n": 1, "icon": "sun"}], "count": false, "big": true}, {"op": "put", "id": "sb", "piece": "soundboxes", "at": "left", "n": 3}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Someone wrote s, n for sun. Do you think that's every sound?"},
+      {"turn": {"type": "choose", "ask": "Is s, n every sound?",
+        "options": [{"id": "yes", "t": "yes", "hear": "yes"}, {"id": "no", "t": "one is missing", "hear": "no, one is missing"}],
+        "right": "no",
+        "hint": "Say sun very slowly. How many sounds?",
+        "reply": {
+          "yes": ["The first and last sounds are the loudest, so lots of kids stop there.", "But there's a sound hiding in the middle. Listen."],
+          "no": "Yes. Let's find it."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "Say it slowly, like stretching a rubber band. Sss, uh, nnn.",
+        {"t": "First sound, sss.", "do": [{"op": "chip", "id": "sb", "i": 0, "when": 0.4}]},
+        {"t": "Middle sound, uh.", "do": [{"op": "chip", "id": "sb", "i": 1, "when": 0.4}]},
+        {"t": "Last sound, nnn.", "do": [{"op": "chip", "id": "sb", "i": 2, "when": 0.4}]},
+        "Three sounds, three boxes.",
+        {"t": "Now a letter for each. S. U. N.", "do": [{"op": "letter", "id": "sb", "i": 0, "t": "s", "when": 0.3}, {"op": "letter", "id": "sb", "i": 1, "t": "u", "when": 0.5}, {"op": "letter", "id": "sb", "i": 2, "t": "n", "when": 0.7}]},
+        {"t": "The middle letter, u, is the one that hides.", "do": [{"op": "color", "id": "sb", "i": 1, "style": "sun", "when": 0.4}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "putaway", "id": "sb"}, {"op": "put", "id": "p2", "piece": "pictures", "at": "right", "groups": [{"n": 1, "icon": "bed"}], "count": false, "big": true}, {"op": "put", "id": "sb2", "piece": "soundboxes", "at": "left", "n": 3, "letters": ["b", "", "d"]}]},
+      {"say": "Your turn! Bed. B, eh, d. Which letter goes in the middle?"},
+      {"turn": {"type": "word", "ask": "The middle sound of bed", "tiles": ["e", "a", "o"], "right": "e", "into": {"id": "sb2", "slot": "b1"},
+        "hint": "Say it slowly. B, eh, d.",
+        "not_yet": "Not quite yet. Listen to the middle: eh. That's e.",
+        "after": "E! B, e, d. Bed."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Say it slowly. One box, one letter, for every sound!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p2"}, {"op": "putaway", "id": "sb2"}, {"op": "put", "id": "p3", "piece": "pictures", "at": "right", "groups": [{"n": 1, "icon": "sun"}], "count": false, "big": true}, {"op": "put", "id": "sb3", "piece": "soundboxes", "at": "left", "n": 3, "letters": ["s", "", "n"]}]},
+      {"say": ["Now back to the problem.", "Sun. Sss, uh, nnn. Which letter goes in the middle?"]},
+      {"turn": {"type": "word", "ask": "The middle sound of sun", "tiles": ["u", "a", "i"], "right": "u", "into": {"id": "sb3", "slot": "b1"},
+        "hint": "Stretch it out. The middle sound is uh.",
+        "not_yet": "Not quite yet. Uh, like in up. That's u.",
+        "after": [{"t": "S, u, n. Sun!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Stretch the word, and every sound gets a letter."}
+    ]}
+  ]
+}

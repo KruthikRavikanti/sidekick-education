@@ -67,9 +67,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 66,L.K.1-4,K,Reading/ELA,Language,Grammar basics,"Understand question words (who, what, where, when, why, how)",done,K/L.K.1-4.json,pass,pass,2026-12-14 22:55,"who person, where place, when time; picture cards"
 67,L.K.1-5,K,Reading/ELA,Language,Grammar basics,"Use common prepositions (to, from, in, out, on, off)",done,K/L.K.1-5.json,pass,pass,2026-12-14 22:55,"in, on, under; scene moves; word tiles"
 68,L.K.1-6,K,Reading/ELA,Language,Grammar basics,Speak and write complete sentences in shared language activities,done,K/L.K.1-6.json,pass,pass,2026-12-14 22:55,who plus what they do; sentencecheck
-69,L.K.2-1,K,Reading/ELA,Language,"Capitals, punctuation, spelling",Capitalize the first word of a sentence and the pronoun I,todo,K/L.K.2-1.json,,,,
-70,L.K.2-2,K,Reading/ELA,Language,"Capitals, punctuation, spelling",Recognize and name end punctuation,todo,K/L.K.2-2.json,,,,
-71,L.K.2-3,K,Reading/ELA,Language,"Capitals, punctuation, spelling",Write a letter for most consonant and short vowel sounds,todo,K/L.K.2-3.json,,,,
+69,L.K.2-1,K,Reading/ELA,Language,"Capitals, punctuation, spelling",Capitalize the first word of a sentence and the pronoun I,done,K/L.K.2-1.json,pass,pass,2026-12-14 22:57,first word and I get capitals; writinglines
+70,L.K.2-2,K,Reading/ELA,Language,"Capitals, punctuation, spelling",Recognize and name end punctuation,done,K/L.K.2-2.json,pass,pass,2026-12-14 22:58,"telling period, asking question mark; empty blanks"
+71,L.K.2-3,K,Reading/ELA,Language,"Capitals, punctuation, spelling",Write a letter for most consonant and short vowel sounds,done,K/L.K.2-3.json,pass,pass,2026-12-14 22:59,middle vowel; soundboxes sun and bed
 72,L.K.2-4,K,Reading/ELA,Language,"Capitals, punctuation, spelling",Spell simple words phonetically,todo,K/L.K.2-4.json,,,,
 73,L.K.4-1,K,Reading/ELA,Language,Figure out word meanings,Know new meanings for familiar words (duck as a bird and duck as an action),todo,K/L.K.4-1.json,,,,
 74,L.K.4-2,K,Reading/ELA,Language,Figure out word meanings,"Use common inflections and affixes (-ed, -s, re-, un-) as clues",todo,K/L.K.4-2.json,,,,
