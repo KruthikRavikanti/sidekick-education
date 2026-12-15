@@ -1,0 +1,384 @@
+{
+ "id": "g7-spc7-1",
+ "tag": "CHANCE · EQUALLY LIKELY",
+ "title": "Count every outcome",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.C.7-1",
+  "name": "Build a uniform model (equally likely outcomes)",
+  "slip": "Says one half for \"it happens or it doesn't\""
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Roll a die",
+  "problem": "A fair die is rolled. What is the probability of a 5? A bag has 3 orange and 5 green marbles. P(orange)?",
+  "kid_answer": "",
+  "answer": "1/6; 3/8",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When every outcome is equally likely, the probability is the ways it can happen over all the outcomes.",
+ "end": "Count every outcome!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a die.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "dice",
+         "at": "full",
+         "faces": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+         ]
+        }
+       ]
+      },
+      "A fair die has 6 faces."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "A 5 either comes up or it doesn't. Is the chance one half?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One half?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many faces are equally likely?",
+      "reply": {
+       "yes": [
+        "Lots of kids count just two outcomes, yes or no.",
+        "There are 6 faces, all equally likely, and only one is a 5."
+       ],
+       "no": "Right! Let's count."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A spinner has 4 equal parts. Each is equally likely.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "spinner",
+         "at": "full",
+         "sections": [
+          "A",
+          "B",
+          "C",
+          "D"
+         ]
+        }
+       ]
+      },
+      "Landing on A is 1 out of 4, or one fourth.",
+      {
+       "t": "A bag has 1 orange marble and 3 green. Is orange one half?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "bag",
+         "at": "full",
+         "marbles": {
+          "orange": 1,
+          "lime": 3
+         }
+        }
+       ]
+      },
+      {
+       "t": "Count marbles, not colors. 1 of 4 marbles is orange: one fourth.",
+       "do": [
+        {
+         "op": "chance",
+         "id": "w2",
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "dice",
+       "at": "full",
+       "faces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A fair die is rolled. What is the chance of a 5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "P(5)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1/6",
+        "hear": "one sixth"
+       },
+       {
+        "id": "a",
+        "t": "1/2",
+        "hear": "one half"
+       },
+       {
+        "id": "b",
+        "t": "5/6",
+        "hear": "five sixths"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many faces, and how many are 5?",
+      "not_yet": "Not quite yet. There are 6 faces, and one is a 5: one sixth.",
+      "then": [
+       {
+        "op": "mark",
+        "id": "y",
+        "part": "d4",
+        "style": "sun"
+       }
+      ],
+      "after": "One sixth!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When every outcome is equally likely, the probability is the ways it can happen over all the outcomes!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "bag",
+       "at": "full",
+       "marbles": {
+        "orange": 3,
+        "lime": 5
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A bag has 3 orange and 5 green marbles. What is the chance of orange?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "P(orange)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3/8",
+        "hear": "three eighths"
+       },
+       {
+        "id": "a",
+        "t": "1/2",
+        "hear": "one half"
+       },
+       {
+        "id": "b",
+        "t": "3/5",
+        "hear": "three fifths"
+       }
+      ],
+      "right": "ok",
+      "hint": "Count all the marbles.",
+      "not_yet": "Not quite yet. 3 of the 8 marbles are orange: three eighths.",
+      "then": [
+       {
+        "op": "chance",
+        "id": "f",
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Count every outcome!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count every outcome."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,465 @@
+{
+ "id": "g7-spc8-3",
+ "tag": "CHANCE · SIMULATIONS",
+ "title": "Many tries, not a few",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.C.8-3",
+  "name": "Design simulations for compound events",
+  "slip": "Runs only a few trials"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Rainy days",
+  "problem": "Describe a simulation for \"a 50% chance of rain each of 2 days\": how would you model it and how many trials? Are 3 trials enough for a simulation?",
+  "kid_answer": "",
+  "answer": "Flip a coin twice for the two days; repeat many times (50 or more); no",
+  "open": true
+ },
+ "facts": [
+  "10 ÷ 40 × 100 = 25",
+  "4 × 10 = 40"
+ ],
+ "trick": "A simulation copies chance with coins, dice or spinners. Run it many times, because a few tries can be far off.",
+ "end": "Many tries, not a few!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a forecast.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "50% chance of rain",
+          "each of 2 days"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Each day has a 50 percent chance of rain."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is running the simulation 3 times enough?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 times?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could 3 tries be far off?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop after a few tries.",
+        "A few tries can be way off. Many tries settle down."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Flip a coin for each day. Heads means rain, R. Two flips make one try.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "trials",
+         "at": "full",
+         "results": [
+          "RR",
+          "NR",
+          "RR",
+          "NR",
+          "NR",
+          "RN",
+          "NR",
+          "RR",
+          "RR",
+          "RN",
+          "NR",
+          "RR",
+          "NN",
+          "NN",
+          "NN",
+          "NR",
+          "RN",
+          "RN",
+          "NR",
+          "NN",
+          "RR",
+          "RN",
+          "RR",
+          "RR",
+          "RN",
+          "RN",
+          "RR",
+          "NN",
+          "NR",
+          "NR",
+          "RN",
+          "RN",
+          "NR",
+          "RR",
+          "RN",
+          "NN",
+          "NN",
+          "NN",
+          "NN",
+          "NN"
+         ],
+         "target": "RR",
+         "expect": "1/4"
+        }
+       ]
+      },
+      {
+       "t": "After 3 tries, rain both days came up 2 times. That's 2 out of 3!",
+       "do": [
+        {
+         "op": "next",
+         "id": "w",
+         "n": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "After 40 tries, it's 10 out of 40, or 25%.",
+       "do": [
+        {
+         "op": "all",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "That matches the real chance, one fourth.",
+       "do": [
+        {
+         "op": "expect",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "trials",
+       "at": "full",
+       "results": [
+        "RR",
+        "NR",
+        "RR",
+        "NR",
+        "NR",
+        "RN",
+        "NR",
+        "RR",
+        "RR",
+        "RN",
+        "NR",
+        "RR",
+        "NN",
+        "NN",
+        "NN",
+        "NR",
+        "RN",
+        "RN",
+        "NR",
+        "NN",
+        "RR",
+        "RN",
+        "RR",
+        "RR",
+        "RN",
+        "RN",
+        "RR",
+        "NN",
+        "NR",
+        "NR",
+        "RN",
+        "RN",
+        "NR",
+        "RR",
+        "RN",
+        "NN",
+        "NN",
+        "NN",
+        "NN",
+        "NN"
+       ],
+       "target": "RR",
+       "expect": "1/4"
+      },
+      {
+       "op": "next",
+       "id": "y",
+       "n": 3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! After 3 tries it says 2 out of 3. Are 3 tries enough?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, run many more",
+        "hear": "no, run many more"
+       },
+       {
+        "id": "no",
+        "t": "yes, 3 is enough",
+        "hear": "yes, 3 is enough"
+       }
+      ],
+      "right": "ok",
+      "hint": "Was 2 out of 3 close to the real chance?",
+      "not_yet": "Not quite yet. 3 tries said 2 out of 3, but the real chance is one fourth. Many more tries get close.",
+      "then": [
+       {
+        "op": "all",
+        "id": "y"
+       },
+       {
+        "op": "expect",
+        "id": "y"
+       }
+      ],
+      "after": "Many more!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A simulation copies chance with coins, dice or spinners. Run it many times, because a few tries can be far off!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "50% rain, 2 days"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How would you simulate a 50% chance of rain on each of 2 days?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Simulation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2 coin flips, 50+ times",
+        "hear": "2 coin flips, 50+ times"
+       },
+       {
+        "id": "no",
+        "t": "2 coin flips, once",
+        "hear": "2 coin flips, once"
+       }
+      ],
+      "right": "ok",
+      "hint": "One try isn't enough. How many?",
+      "not_yet": "Not quite yet. Flip 2 coins for the 2 days, and repeat it many times, like 50 or more.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "heads = rain"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "text": "2 flips = 2 days"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "text": "repeat 50 times or more"
+       }
+      ],
+      "after": [
+       {
+        "t": "Many tries, not a few!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Many tries, not a few."
+    }
+   ]
+  }
+ ]
+}

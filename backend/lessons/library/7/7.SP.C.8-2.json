@@ -1,0 +1,403 @@
+{
+ "id": "g7-spc8-2",
+ "tag": "CHANCE · LISTING OUTCOMES",
+ "title": "Branch every way",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.C.8-2",
+  "name": "List sample spaces with tables and tree diagrams",
+  "slip": "Misses an outcome, like TH"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Every outcome",
+  "problem": "List the sample space for flipping two coins. How many outcomes for a coin and a die?",
+  "kid_answer": "",
+  "answer": "HH, HT, TH, TT; 12",
+  "open": true
+ },
+ "facts": [
+  "2 × 3 = 6",
+  "2 × 6 = 12",
+  "2 + 6 = 8"
+ ],
+ "trick": "Use a tree or a table so you don't miss any outcome. Heads then tails is not the same as tails then heads.",
+ "end": "Branch every way!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "flip 2 coins",
+          "list every outcome"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Flip two coins and list what can happen."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are heads-tails and tails-heads the same outcome?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which coin came up heads?",
+      "reply": {
+       "yes": [
+        "Lots of kids count them once.",
+        "The first coin is heads in one and tails in the other. They're different."
+       ],
+       "no": "Right! Let's branch it out."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pick a drink, then a snack. Start the tree with the drinks.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tree",
+         "at": "full",
+         "root": "start"
+        },
+        {
+         "op": "branch",
+         "id": "w",
+         "node": "",
+         "kids": [
+          "milk",
+          "juice"
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Each drink branches to all 3 snacks.",
+       "do": [
+        {
+         "op": "branch",
+         "id": "w",
+         "node": "0",
+         "kids": [
+          "apple",
+          "pear",
+          "nuts"
+         ],
+         "when": 0.3
+        },
+        {
+         "op": "branch",
+         "id": "w",
+         "node": "1",
+         "kids": [
+          "apple",
+          "pear",
+          "nuts"
+         ],
+         "when": 0.7
+        }
+       ]
+      },
+      "2 drinks times 3 snacks is 6 outcomes. The tree shows every one."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "coin: H or T",
+        "die: 1 to 6"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many outcomes for a coin and a die?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Outcomes",
+      "right": 12,
+      "proof": "2 × 6 = 12",
+      "tiles": [
+       12,
+       8,
+       6
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "outcomes",
+        "at": "full",
+        "rows": [
+         "H",
+         "T"
+        ],
+        "cols": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       }
+      ],
+      "hint": "Each coin side goes with all 6 numbers.",
+      "not_yet": "Not quite yet. 2 coin sides times 6 numbers is 12 outcomes.",
+      "after": "12!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Use a tree or a table so you don't miss any outcome. Heads then tails is not the same as tails then heads!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tree",
+       "at": "full",
+       "root": "start"
+      },
+      {
+       "op": "branch",
+       "id": "f",
+       "node": "",
+       "kids": [
+        "H",
+        "T"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "List every outcome for flipping two coins."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Outcomes",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "HH, HT, TH, TT",
+        "hear": "HH, HT, TH, TT"
+       },
+       {
+        "id": "no",
+        "t": "HH, HT, TT",
+        "hear": "HH, HT, TT"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does HT count the same as TH?",
+      "not_yet": "Not quite yet. Heads then tails, and tails then heads, are different. That makes 4.",
+      "then": [
+       {
+        "op": "branch",
+        "id": "f",
+        "node": "0",
+        "kids": [
+         "H",
+         "T"
+        ]
+       },
+       {
+        "op": "branch",
+        "id": "f",
+        "node": "1",
+        "kids": [
+         "H",
+         "T"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Branch every way!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Branch every way."
+    }
+   ]
+  }
+ ]
+}

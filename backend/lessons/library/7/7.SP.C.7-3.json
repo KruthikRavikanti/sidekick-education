@@ -1,0 +1,453 @@
+{
+ "id": "g7-spc7-3",
+ "tag": "CHANCE · EXPECTED OR NOT",
+ "title": "Small wobbles are normal",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.C.7-3",
+  "name": "Compare theoretical and experimental results",
+  "slip": "Thinks any difference means the model is broken"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Is the die fair?",
+  "problem": "A fair die is rolled 60 times and shows 5 thirteen times instead of 10. Is the die unfair? It shows 5 forty times out of 60. Unfair?",
+  "kid_answer": "",
+  "answer": "Not necessarily, small differences are normal; probably",
+  "open": true
+ },
+ "facts": [
+  "60 ÷ 6 = 10",
+  "20 ÷ 2 = 10",
+  "12 ÷ 20 = 0.6",
+  "100 ÷ 2 = 50"
+ ],
+ "trick": "Real results wobble a little around what we expect. A small difference is normal. A huge difference is a sign the model doesn't fit.",
+ "end": "Small wobbles are normal!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the rolls.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "graph",
+         "at": "full",
+         "big": true,
+         "bars": [
+          {
+           "label": "1",
+           "v": 9
+          },
+          {
+           "label": "2",
+           "v": 11
+          },
+          {
+           "label": "3",
+           "v": 10
+          },
+          {
+           "label": "4",
+           "v": 8
+          },
+          {
+           "label": "5",
+           "v": 13
+          },
+          {
+           "label": "6",
+           "v": 9
+          }
+         ],
+         "max": 15,
+         "step": 5
+        }
+       ]
+      },
+      "A die rolled 60 times. A 5 came up 13 times."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "A fair die should give about 10 fives. Does 13 mean it's unfair?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Unfair?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Do real results match the plan exactly?",
+      "reply": {
+       "yes": [
+        "Lots of kids think any difference means unfair.",
+        "Real results wobble a little. 13 is close to 10."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A fair coin is flipped 20 times. We expect about 10 heads.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "trials",
+         "at": "full",
+         "results": [
+          "H",
+          "T",
+          "H",
+          "H",
+          "T",
+          "H",
+          "T",
+          "H",
+          "H",
+          "T",
+          "T",
+          "H",
+          "H",
+          "T",
+          "H",
+          "T",
+          "H",
+          "H",
+          "T",
+          "H"
+         ],
+         "target": "H",
+         "expect": "1/2"
+        }
+       ]
+      },
+      {
+       "t": "It came up heads 12 times.",
+       "do": [
+        {
+         "op": "all",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "12 out of 20 is 60%, close to the expected 50%.",
+       "do": [
+        {
+         "op": "expect",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      "Small wobbles like that are normal."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "graph",
+       "at": "full",
+       "big": true,
+       "bars": [
+        {
+         "label": "1",
+         "v": 4
+        },
+        {
+         "label": "2",
+         "v": 4
+        },
+        {
+         "label": "3",
+         "v": 4
+        },
+        {
+         "label": "4",
+         "v": 4
+        },
+        {
+         "label": "5",
+         "v": 40
+        },
+        {
+         "label": "6",
+         "v": 4
+        }
+       ],
+       "max": 40,
+       "step": 10
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Now a 5 comes up 40 times out of 60. Is the die unfair?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Unfair?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "probably",
+        "hear": "probably"
+       },
+       {
+        "id": "no",
+        "t": "no, that's normal",
+        "hear": "no, that's normal"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 40 a small wobble from 10?",
+      "not_yet": "Not quite yet. 40 is far from 10. That's too big to be a wobble, so the die is probably unfair.",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "label": "5"
+       }
+      ],
+      "after": "Probably unfair!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Real results wobble a little around what we expect. A small difference is normal. A huge difference is a sign the model doesn't fit!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "graph",
+       "at": "full",
+       "big": true,
+       "bars": [
+        {
+         "label": "1",
+         "v": 9
+        },
+        {
+         "label": "2",
+         "v": 11
+        },
+        {
+         "label": "3",
+         "v": 10
+        },
+        {
+         "label": "4",
+         "v": 8
+        },
+        {
+         "label": "5",
+         "v": 13
+        },
+        {
+         "label": "6",
+         "v": 9
+        }
+       ],
+       "max": 15,
+       "step": 5
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A 5 came up 13 times in 60 rolls, not 10. Is the die unfair?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Unfair?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "not necessarily",
+        "hear": "not necessarily"
+       },
+       {
+        "id": "no",
+        "t": "yes, 13 isn't 10",
+        "hear": "yes, 13 isn't 10"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 13 close to 10?",
+      "not_yet": "Not quite yet. 13 is close to 10. Small differences happen with a fair die.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "label": "5"
+       }
+      ],
+      "after": [
+       {
+        "t": "Small wobbles are normal!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Small wobbles are normal."
+    }
+   ]
+  }
+ ]
+}

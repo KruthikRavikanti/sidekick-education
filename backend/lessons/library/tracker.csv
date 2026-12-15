@@ -987,16 +987,16 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 986,7.SP.B.3-2,7,Math,Statistics & Probability,Compare two distributions visually,Express the difference in centers as a multiple of spread,done,7/7.SP.B.3-2.json,pass,pass,2026-12-15 15:23,Grade 7 sampling and comparing data
 987,7.SP.B.4-1,7,Math,Statistics & Probability,Compare populations with center and spread,Use measures of center and variability to compare two samples,done,7/7.SP.B.4-1.json,pass,pass,2026-12-15 15:24,Grade 7 sampling and comparing data
 988,7.SP.B.4-2,7,Math,Statistics & Probability,Compare populations with center and spread,Draw informal conclusions,done,7/7.SP.B.4-2.json,pass,pass,2026-12-15 15:24,Grade 7 sampling and comparing data
-989,7.SP.C.5-1,7,Math,Statistics & Probability,Probability from 0 to 1,Express probability as a number from 0 to 1,todo,7/7.SP.C.5-1.json,,,,
-990,7.SP.C.5-2,7,Math,Statistics & Probability,Probability from 0 to 1,"Interpret near 0, near 1/2, near 1",todo,7/7.SP.C.5-2.json,,,,
-991,7.SP.C.6-1,7,Math,Statistics & Probability,Experimental probability,Estimate probability from long-run frequency,todo,7/7.SP.C.6-1.json,,,,
-992,7.SP.C.6-2,7,Math,Statistics & Probability,Experimental probability,Predict frequencies from probabilities,todo,7/7.SP.C.6-2.json,,,,
-993,7.SP.C.7-1,7,Math,Statistics & Probability,Probability models,Build a uniform model (equally likely outcomes),todo,7/7.SP.C.7-1.json,,,,
-994,7.SP.C.7-2,7,Math,Statistics & Probability,Probability models,Build a model from observed frequencies,todo,7/7.SP.C.7-2.json,,,,
-995,7.SP.C.7-3,7,Math,Statistics & Probability,Probability models,Compare theoretical and experimental results,todo,7/7.SP.C.7-3.json,,,,
-996,7.SP.C.8-1,7,Math,Statistics & Probability,Compound events,Know a compound probability is the fraction of outcomes in the sample space,todo,7/7.SP.C.8-1.json,,,,
-997,7.SP.C.8-2,7,Math,Statistics & Probability,Compound events,List sample spaces with tables and tree diagrams,todo,7/7.SP.C.8-2.json,,,,
-998,7.SP.C.8-3,7,Math,Statistics & Probability,Compound events,Design simulations for compound events,todo,7/7.SP.C.8-3.json,,,,
+989,7.SP.C.5-1,7,Math,Statistics & Probability,Probability from 0 to 1,Express probability as a number from 0 to 1,done,7/7.SP.C.5-1.json,pass,pass,2026-12-15 15:28,Grade 7 probability
+990,7.SP.C.5-2,7,Math,Statistics & Probability,Probability from 0 to 1,"Interpret near 0, near 1/2, near 1",done,7/7.SP.C.5-2.json,pass,pass,2026-12-15 15:28,Grade 7 probability
+991,7.SP.C.6-1,7,Math,Statistics & Probability,Experimental probability,Estimate probability from long-run frequency,done,7/7.SP.C.6-1.json,pass,pass,2026-12-15 15:28,Grade 7 probability
+992,7.SP.C.6-2,7,Math,Statistics & Probability,Experimental probability,Predict frequencies from probabilities,done,7/7.SP.C.6-2.json,pass,pass,2026-12-15 15:29,Grade 7 probability
+993,7.SP.C.7-1,7,Math,Statistics & Probability,Probability models,Build a uniform model (equally likely outcomes),done,7/7.SP.C.7-1.json,pass,pass,2026-12-15 15:29,Grade 7 probability
+994,7.SP.C.7-2,7,Math,Statistics & Probability,Probability models,Build a model from observed frequencies,done,7/7.SP.C.7-2.json,pass,pass,2026-12-15 15:29,Grade 7 probability
+995,7.SP.C.7-3,7,Math,Statistics & Probability,Probability models,Compare theoretical and experimental results,done,7/7.SP.C.7-3.json,pass,pass,2026-12-15 15:31,Grade 7 probability
+996,7.SP.C.8-1,7,Math,Statistics & Probability,Compound events,Know a compound probability is the fraction of outcomes in the sample space,done,7/7.SP.C.8-1.json,pass,pass,2026-12-15 15:30,Grade 7 probability
+997,7.SP.C.8-2,7,Math,Statistics & Probability,Compound events,List sample spaces with tables and tree diagrams,done,7/7.SP.C.8-2.json,pass,pass,2026-12-15 15:30,Grade 7 probability
+998,7.SP.C.8-3,7,Math,Statistics & Probability,Compound events,Design simulations for compound events,done,7/7.SP.C.8-3.json,pass,pass,2026-12-15 15:31,Grade 7 probability
 999,L.7.1-1,7,Reading/ELA,Language,"Grammar: phrases, clauses, sentences",Explain the function of phrases and clauses,todo,7/L.7.1-1.json,,,,
 1000,L.7.1-2,7,Reading/ELA,Language,"Grammar: phrases, clauses, sentences","Choose simple, compound, complex, compound-complex sentences to show relationships",todo,7/L.7.1-2.json,,,,
 1001,L.7.1-3,7,Reading/ELA,Language,"Grammar: phrases, clauses, sentences",Place phrases and clauses to avoid misplaced and dangling modifiers,todo,7/L.7.1-3.json,,,,

@@ -1,0 +1,352 @@
+{
+ "id": "g7-spc6-2",
+ "tag": "CHANCE · PREDICTING",
+ "title": "Chance times tries",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.C.6-2",
+  "name": "Predict frequencies from probabilities",
+  "slip": "Thinks a coin is due for tails"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How many reds?",
+  "problem": "The probability of red is 0.3. About how many reds in 500 spins? A fair coin landed heads 5 times in a row. Is tails more likely next?",
+  "kid_answer": "",
+  "answer": "150; no, still 1/2",
+  "open": true
+ },
+ "facts": [
+  "0.25 × 200 = 50",
+  "0.3 × 500 = 150"
+ ],
+ "trick": "Multiply the probability by the number of tries to predict about how many. And each try is fresh: a coin never owes you tails.",
+ "end": "Chance times tries!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a chance.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "P(red) = 0.3",
+          "500 spins"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "The chance of red is 0.3. Spin 500 times."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To predict, do you multiply 0.3 by 500?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.3 × 500?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "0.3 is the share of spins that land red.",
+      "reply": {
+       "no": [
+        "Lots of kids aren't sure what to do with the chance.",
+        "The chance is the share of spins. Multiply it by the number of spins."
+       ],
+       "yes": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try a chance of 0.25, with 200 spins.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "P(win) = 0.25",
+          "200 spins"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "About 0.25 of the spins should win: 0.25 × 200 = 50.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "0.25 × 200 = 50",
+         "when": 0.5
+        }
+       ]
+      },
+      "So expect about 50 wins. Maybe not exactly, but close."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "trials",
+       "at": "full",
+       "results": [
+        "H",
+        "H",
+        "H",
+        "H",
+        "H"
+       ],
+       "target": "H",
+       "expect": "1/2"
+      },
+      {
+       "op": "all",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A fair coin lands heads 5 times in a row. Is tails more likely next?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Next flip",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, still 1/2",
+        "hear": "no, still one half"
+       },
+       {
+        "id": "no",
+        "t": "yes, tails is due",
+        "hear": "yes, tails is due"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does a coin remember what it did?",
+      "not_yet": "Not quite yet. A coin has no memory. Each flip is still one half.",
+      "then": [
+       {
+        "op": "expect",
+        "id": "y"
+       }
+      ],
+      "after": "Still one half!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Multiply the probability by the number of tries to predict about how many. And each try is fresh: a coin never owes you tails!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "P(red) = 0.3",
+        "500 spins"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The chance of red is 0.3. About how many reds in 500 spins?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Reds",
+      "right": 150,
+      "proof": "0.3 × 500 = 150",
+      "tiles": [
+       150,
+       30,
+       300
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "0.3 × 500 = 150"
+       }
+      ],
+      "hint": "Multiply the chance by the number of spins.",
+      "not_yet": "Not quite yet. 0.3 × 500 = 150, so about 150 reds.",
+      "after": [
+       {
+        "t": "Chance times tries!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Chance times tries."
+    }
+   ]
+  }
+ ]
+}

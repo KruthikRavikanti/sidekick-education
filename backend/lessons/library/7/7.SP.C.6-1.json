@@ -1,0 +1,385 @@
+{
+ "id": "g7-spc6-1",
+ "tag": "CHANCE · FROM EXPERIMENTS",
+ "title": "Times it happened over tries",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.C.6-1",
+  "name": "Estimate probability from long-run frequency",
+  "slip": "Guesses one half instead of using the results"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Spinner results",
+  "problem": "A spinner lands on red 30 times in 100 spins. Estimate the probability of red. A cup lands on its side 70 times in 200 tosses. Estimate.",
+  "kid_answer": "",
+  "answer": "0.3 (or 30%); 0.35",
+  "open": true
+ },
+ "facts": [
+  "16 ÷ 40 = 0.4",
+  "70 ÷ 200 = 0.35",
+  "30 ÷ 100 = 0.3"
+ ],
+ "trick": "To estimate a probability from an experiment, divide the times it happened by the number of tries. More tries give a better estimate.",
+ "end": "Times it happened over tries!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the results.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "red: 30 of 100 spins"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A spinner lands on red 30 times in 100 spins."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "It's red or not red. Is the chance one half?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One half?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Use what really happened.",
+      "reply": {
+       "yes": [
+        "Lots of kids guess one half.",
+        "The spins tell us. Red came up 30 times out of 100."
+       ],
+       "no": "Right! Use the results."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A tack is tossed 40 times. U means it lands point up.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "trials",
+         "at": "full",
+         "results": [
+          "U",
+          "D",
+          "U",
+          "U",
+          "D",
+          "D",
+          "U",
+          "D",
+          "U",
+          "D",
+          "D",
+          "U",
+          "D",
+          "D",
+          "U",
+          "D",
+          "U",
+          "U",
+          "D",
+          "U",
+          "D",
+          "D",
+          "D",
+          "D",
+          "D",
+          "D",
+          "D",
+          "U",
+          "D",
+          "D",
+          "D",
+          "D",
+          "U",
+          "D",
+          "U",
+          "U",
+          "D",
+          "D",
+          "U",
+          "U"
+         ],
+         "target": "U"
+        }
+       ]
+      },
+      {
+       "t": "After 10 tosses, it's 5 out of 10.",
+       "do": [
+        {
+         "op": "next",
+         "id": "w",
+         "n": 10,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "After all 40, it's 16 out of 40.",
+       "do": [
+        {
+         "op": "all",
+         "id": "w",
+         "when": 0.3
+        }
+       ]
+      },
+      "16 ÷ 40 = 0.4. More tosses give a better estimate."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "side: 70 of 200 tosses"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A cup lands on its side 70 times in 200 tosses. Estimate the probability."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Probability",
+      "right": 0.35,
+      "proof": "70 ÷ 200 = 0.35",
+      "tiles": [
+       0.35,
+       0.5,
+       0.7
+      ],
+      "slip": 0.5,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "70 ÷ 200 = 0.35"
+       }
+      ],
+      "hint": "Divide the times it happened by the tosses.",
+      "not_yet": "Not quite yet. 70 ÷ 200 = 0.35.",
+      "after": "0.35!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To estimate a probability from an experiment, divide the times it happened by the number of tries. More tries give a better estimate!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "red: 30 of 100 spins"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Red came up 30 times in 100 spins. Estimate the probability of red."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Probability",
+      "right": 0.3,
+      "proof": "30 ÷ 100 = 0.3",
+      "tiles": [
+       0.3,
+       0.5,
+       0.25
+      ],
+      "slip": 0.5,
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "30 ÷ 100 = 0.3"
+       }
+      ],
+      "hint": "Divide the reds by the spins.",
+      "not_yet": "Not quite yet. 30 ÷ 100 = 0.3, or 30%.",
+      "after": [
+       {
+        "t": "Times it happened over tries!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Times it happened over tries."
+    }
+   ]
+  }
+ ]
+}

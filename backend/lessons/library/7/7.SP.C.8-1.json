@@ -1,0 +1,391 @@
+{
+ "id": "g7-spc8-1",
+ "tag": "CHANCE · TWO AT ONCE",
+ "title": "Count the outcomes, don't add",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.C.8-1",
+  "name": "Know a compound probability is the fraction of outcomes in the sample space",
+  "slip": "Adds the two chances"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two coins",
+  "problem": "Flip two coins. What is the probability of two heads? Flip a coin and roll a die. P(heads and a 6)?",
+  "kid_answer": "",
+  "answer": "1/4; 1/12",
+  "open": true
+ },
+ "facts": [
+  "2 × 3 = 6",
+  "2 × 6 = 12",
+  "2 × 2 = 4"
+ ],
+ "trick": "List every outcome. The chance is the outcomes you want over all the outcomes. Don't add the two chances.",
+ "end": "Count the outcomes, don't add!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two coins.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "flip 2 coins",
+          "P(two heads)?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Flip two coins."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the chance of two heads one half plus one half?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add them?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What would one half plus one half be?",
+      "reply": {
+       "yes": [
+        "Lots of kids add the chances.",
+        "That makes 1, which means it would always happen. List the outcomes instead."
+       ],
+       "no": "Right! Let's list them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Flip a coin and spin a 3 part spinner. Here's every outcome.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "outcomes",
+         "at": "full",
+         "rows": [
+          "H",
+          "T"
+         ],
+         "cols": [
+          "A",
+          "B",
+          "C"
+         ]
+        }
+       ]
+      },
+      "There are 2 × 3 = 6 outcomes, all equally likely.",
+      {
+       "t": "Heads and A is just 1 of them: one sixth.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "cells": [
+          [
+           0,
+           0
+          ]
+         ],
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "outcomes",
+       "at": "full",
+       "rows": [
+        "H",
+        "T"
+       ],
+       "cols": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Flip a coin and roll a die. What is the chance of heads and a 6?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "P(H and 6)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1/12",
+        "hear": "one twelfth"
+       },
+       {
+        "id": "a",
+        "t": "2/3",
+        "hear": "two thirds"
+       },
+       {
+        "id": "b",
+        "t": "1/8",
+        "hear": "one eighth"
+       }
+      ],
+      "right": "ok",
+      "hint": "Count all the outcomes in the grid.",
+      "not_yet": "Not quite yet. There are 2 × 6 = 12 outcomes, and just 1 is heads and 6: one twelfth.",
+      "then": [
+       {
+        "op": "color",
+        "id": "y",
+        "cells": [
+         [
+          0,
+          5
+         ]
+        ]
+       }
+      ],
+      "after": "One twelfth!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "List every outcome. The chance is the outcomes you want over all the outcomes. Don't add the two chances!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "outcomes",
+       "at": "full",
+       "rows": [
+        "H",
+        "T"
+       ],
+       "cols": [
+        "H",
+        "T"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Flip two coins. What is the chance of two heads?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "P(two heads)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1/4",
+        "hear": "one fourth"
+       },
+       {
+        "id": "a",
+        "t": "1/2",
+        "hear": "one half"
+       },
+       {
+        "id": "b",
+        "t": "1",
+        "hear": "one"
+       }
+      ],
+      "right": "ok",
+      "hint": "List the 4 outcomes.",
+      "not_yet": "Not quite yet. The outcomes are HH, HT, TH and TT. Two heads is 1 of 4: one fourth.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "cells": [
+         [
+          0,
+          0
+         ]
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Count the outcomes, don't add!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count the outcomes, don't add."
+    }
+   ]
+  }
+ ]
+}

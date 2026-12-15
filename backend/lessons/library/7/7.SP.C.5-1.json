@@ -1,0 +1,362 @@
+{
+ "id": "g7-spc5-1",
+ "tag": "CHANCE · 0 TO 1",
+ "title": "Always from 0 to 1",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.C.5-1",
+  "name": "Express probability as a number from 0 to 1",
+  "slip": "Gives a probability bigger than 1"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How likely?",
+  "problem": "Can a probability be 1.5? What is the probability of an impossible event?",
+  "kid_answer": "",
+  "answer": "No, it must be between 0 and 1; 0",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Every probability is a number from 0 to 1. 0 means impossible, and 1 means certain.",
+ "end": "Always from 0 to 1!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a chance line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "chanceline",
+         "at": "full",
+         "events": [
+          {
+           "t": "heads",
+           "p": "1/2"
+          }
+         ],
+         "as": "decimal"
+        }
+       ]
+      },
+      "Here's a chance line, from 0 to 1."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a probability be 1.5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1.5?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What's the biggest chance there is?",
+      "reply": {
+       "yes": [
+        "Lots of kids think very likely can go past 1.",
+        "1 means certain. Nothing is more than certain."
+       ],
+       "no": "Right! Let's see the scale."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Probability runs from 0 to 1.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "chanceline",
+         "at": "full",
+         "events": [],
+         "as": "decimal"
+        }
+       ]
+      },
+      {
+       "t": "0 means impossible, like rolling a 7 on one die.",
+       "do": [
+        {
+         "op": "place",
+         "id": "w",
+         "t": "roll a 7",
+         "p": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "1 means certain, like rolling a number from 1 to 6.",
+       "do": [
+        {
+         "op": "place",
+         "id": "w",
+         "t": "roll 1 to 6",
+         "p": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Everything else is in between, like heads at one half.",
+       "do": [
+        {
+         "op": "place",
+         "id": "w",
+         "t": "heads",
+         "p": "1/2",
+         "when": 0.5
+        }
+       ]
+      },
+      "Nothing is more likely than certain, so nothing goes past 1."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "chanceline",
+       "at": "full",
+       "events": [],
+       "as": "decimal"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the probability of an impossible event?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Probability",
+      "right": 0,
+      "proof": "0 + 0 = 0",
+      "tiles": [
+       0,
+       1,
+       0.5
+      ],
+      "slip": 0.5,
+      "then": [
+       {
+        "op": "place",
+        "id": "y",
+        "t": "impossible",
+        "p": 0
+       }
+      ],
+      "hint": "Impossible means it can never happen.",
+      "not_yet": "Not quite yet. An impossible event never happens, so its chance is 0.",
+      "after": "0!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every probability is a number from 0 to 1. 0 means impossible, and 1 means certain!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "chanceline",
+       "at": "full",
+       "events": [],
+       "as": "decimal"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Can a probability be 1.5?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1.5?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it must be 0 to 1",
+        "hear": "no, it must be 0 to 1"
+       },
+       {
+        "id": "no",
+        "t": "yes, if it's very likely",
+        "hear": "yes, if it's very likely"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does 1 mean?",
+      "not_yet": "Not quite yet. 1 means certain. Probabilities go from 0 to 1, so 1.5 can't be one.",
+      "then": [
+       {
+        "op": "place",
+        "id": "f",
+        "t": "certain",
+        "p": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Always from 0 to 1!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Always from 0 to 1."
+    }
+   ]
+  }
+ ]
+}

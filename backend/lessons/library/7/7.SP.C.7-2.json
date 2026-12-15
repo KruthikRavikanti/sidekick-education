@@ -1,0 +1,411 @@
+{
+ "id": "g7-spc7-2",
+ "tag": "CHANCE · MODELS FROM DATA",
+ "title": "Let the data build the model",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.C.7-2",
+  "name": "Build a model from observed frequencies",
+  "slip": "Ignores the results and assumes equal chances"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A bent coin",
+  "problem": "A bent coin lands heads 60 times in 100 flips. What probability model fits? A spinner lands A 25, B 50, C 25 times in 100. P(B)?",
+  "kid_answer": "",
+  "answer": "P(heads) = 0.6, P(tails) = 0.4; 0.5",
+  "open": true
+ },
+ "facts": [
+  "70 ÷ 100 = 0.7",
+  "30 ÷ 100 = 0.3",
+  "0.7 + 0.3 = 1",
+  "50 ÷ 100 = 0.5",
+  "60 ÷ 100 = 0.6",
+  "40 ÷ 100 = 0.4"
+ ],
+ "trick": "When outcomes aren't equally likely, build the model from the data. Each probability is how often it happened over all the tries.",
+ "end": "Let the data build the model!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the results.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "heads: 60",
+          "tails: 40",
+          "100 flips"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A bent coin is flipped 100 times."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "It's a coin. Is the chance of heads still one half?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Still 1/2?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Use what the flips showed.",
+      "reply": {
+       "yes": [
+        "Lots of kids ignore the data.",
+        "This coin is bent. The flips showed heads 60 out of 100."
+       ],
+       "no": "Right! Use the flips."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A tack is tossed 100 times: 70 point up, 30 down.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "result",
+          "times",
+          "probability"
+         ],
+         "rows": [
+          [
+           "up",
+           "70",
+           "[a]"
+          ],
+          [
+           "down",
+           "30",
+           "[b]"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Up: 70 ÷ 100 = 0.7.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "a",
+         "value": 0.7,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Down: 30 ÷ 100 = 0.3.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "b",
+         "value": 0.3,
+         "when": 0.5
+        }
+       ]
+      },
+      "0.7 + 0.3 = 1. A model always adds up to 1."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "lands on",
+        "times"
+       ],
+       "rows": [
+        [
+         "A",
+         "25"
+        ],
+        [
+         "B",
+         "50"
+        ],
+        [
+         "C",
+         "25"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A spinner lands A 25, B 50 and C 25 times in 100 spins. What is P(B)?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "P(B)",
+      "right": 0.5,
+      "proof": "50 ÷ 100 = 0.5",
+      "tiles": [
+       0.5,
+       0.33,
+       0.25
+      ],
+      "slip": 0.33,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "spinner",
+        "at": "full",
+        "sections": [
+         {
+          "label": "A",
+          "share": 25
+         },
+         {
+          "label": "B",
+          "share": 50
+         },
+         {
+          "label": "C",
+          "share": 25
+         }
+        ]
+       }
+      ],
+      "hint": "Divide B's times by all the spins.",
+      "not_yet": "Not quite yet. B came up 50 times in 100: 0.5.",
+      "after": "0.5!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When outcomes aren't equally likely, build the model from the data. Each probability is how often it happened over all the tries!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "heads: 60, tails: 40"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A bent coin lands heads 60 times in 100 flips. What model fits?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Model",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "heads 0.6, tails 0.4",
+        "hear": "heads 0.6, tails 0.4"
+       },
+       {
+        "id": "no",
+        "t": "heads 0.5, tails 0.5",
+        "hear": "heads 0.5, tails 0.5"
+       }
+      ],
+      "right": "ok",
+      "hint": "Divide each count by 100.",
+      "not_yet": "Not quite yet. Heads came up 60 times in 100, so 0.6. Tails 40 times, so 0.4.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "P(heads) = 0.6"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "text": "P(tails) = 0.4"
+       }
+      ],
+      "after": [
+       {
+        "t": "Let the data build the model!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Let the data build the model."
+    }
+   ]
+  }
+ ]
+}

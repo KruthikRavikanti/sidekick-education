@@ -574,3 +574,9 @@
 - New piece twodots: two dot plots on one scale. It works out each group's mean, median, MAD, range and IQR from the data, shades the overlap (or says they just touch, or don't overlap), and measures how far apart the centers are, in MADs when both MADs match. Labels sit beside their lines so they stay readable. Four tests.
 - "gap" is banned, so the distance between two centers is called the distance or the difference. "wrong" is banned too: "Is one of them a mistake?", "Is something off?".
 - The checker can't tell whether a spoken count matches what a piece works out (a sample's count, say). Work the numbers out with the piece before writing the speech; one sample in 7.SP.A.2-2 had to be changed for this.
+
+## Grade 7 math 7: probability (7.SP.C.5-1 to 7.SP.C.8-3). Grade 7 math is complete.
+
+- The bag piece only has orange, yellow, green and cream marbles, so the marble problem uses orange and green instead of red and blue.
+- The trials piece holds up to 40 goes. Lists of results are written out by hand in the generator so the counts the voice says are exact; count them before writing the speech (one coin list had 11 heads where the voice said 12, now fixed).
+- A spoken percent that is not a whole number (2 out of 3) is said as "2 out of 3", since the checker can't back a rounded 67.

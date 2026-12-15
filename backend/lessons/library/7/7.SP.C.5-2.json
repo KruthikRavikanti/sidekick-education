@@ -1,0 +1,369 @@
+{
+ "id": "g7-spc5-2",
+ "tag": "CHANCE · LIKELY OR NOT",
+ "title": "Unlikely is not impossible",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.SP.C.5-2",
+  "name": "Interpret near 0, near 1/2, near 1",
+  "slip": "Thinks unlikely means impossible"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What does it mean?",
+  "problem": "An event has probability 0.1. Is it impossible, unlikely, or likely? Probability 0.5 means?",
+  "kid_answer": "",
+  "answer": "Unlikely; as likely as not",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Near 0 means unlikely, near 1 means likely, and one half means as likely as not. Only exactly 0 is impossible.",
+ "end": "Unlikely is not impossible!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a chance.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "chanceline",
+         "at": "full",
+         "events": [
+          {
+           "t": "chance 0.1",
+           "p": 0.1
+          }
+         ]
+        }
+       ]
+      },
+      "Something has a chance of 0.1."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a chance of 0.1 impossible?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Impossible?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is 0.1 the same as 0?",
+      "reply": {
+       "yes": [
+        "Lots of kids think unlikely means impossible.",
+        "0.1 is small, but it's more than 0, so it could happen."
+       ],
+       "no": "Right! It could still happen."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Close to 0 means unlikely, but it can still happen.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "chanceline",
+         "at": "full",
+         "events": []
+        },
+        {
+         "op": "place",
+         "id": "w",
+         "t": "pick 1 red of 20",
+         "p": "1/20",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Close to 1 means likely.",
+       "do": [
+        {
+         "op": "place",
+         "id": "w",
+         "t": "mostly red spinner",
+         "p": 0.9,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Right in the middle, one half, means as likely as not.",
+       "do": [
+        {
+         "op": "place",
+         "id": "w",
+         "t": "heads",
+         "p": "1/2",
+         "when": 0.5
+        }
+       ]
+      },
+      "Only exactly 0 is impossible."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "chanceline",
+       "at": "full",
+       "events": []
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does a probability of 0.5 mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.5 means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "as likely as not",
+        "hear": "as likely as not"
+       },
+       {
+        "id": "a",
+        "t": "certain",
+        "hear": "certain"
+       },
+       {
+        "id": "b",
+        "t": "impossible",
+        "hear": "impossible"
+       }
+      ],
+      "right": "ok",
+      "hint": "0.5 is one half.",
+      "not_yet": "Not quite yet. 0.5 is right in the middle, so it's as likely to happen as not.",
+      "then": [
+       {
+        "op": "place",
+        "id": "y",
+        "t": "chance 0.5",
+        "p": 0.5
+       }
+      ],
+      "after": "As likely as not!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Near 0 means unlikely, near 1 means likely, and one half means as likely as not. Only exactly 0 is impossible!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "chanceline",
+       "at": "full",
+       "events": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "An event has a probability of 0.1. Is it impossible, unlikely, or likely?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.1 is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "unlikely",
+        "hear": "unlikely"
+       },
+       {
+        "id": "no",
+        "t": "impossible",
+        "hear": "impossible"
+       },
+       {
+        "id": "x",
+        "t": "likely",
+        "hear": "likely"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 0.1 more than 0?",
+      "not_yet": "Not quite yet. 0.1 is close to 0 but not 0, so it's unlikely, not impossible.",
+      "then": [
+       {
+        "op": "place",
+        "id": "f",
+        "t": "chance 0.1",
+        "p": 0.1
+       }
+      ],
+      "after": [
+       {
+        "t": "Unlikely is not impossible!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Unlikely is not impossible."
+    }
+   ]
+  }
+ ]
+}
