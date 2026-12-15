@@ -1,0 +1,383 @@
+{
+ "id": "1-oa-a-1-3",
+ "tag": "MATH · HOW MANY MORE",
+ "title": "How many more means find the difference",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.A.1-3",
+  "name": "Solve compare problems (how many more, how many fewer)",
+  "slip": "Adds because of the word more"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Shells",
+  "problem": "Ana has 11 shells. Ben has 7 shells. How many more shells does Ana have?",
+  "kid_answer": "",
+  "answer": "4",
+  "open": true
+ },
+ "facts": [
+  "11 - 7 = 4",
+  "11 + 7 = 18",
+  "7 + 4 = 11",
+  "13 - 6 = 7",
+  "13 + 6 = 19",
+  "6 + 7 = 13"
+ ],
+ "trick": "How many more? Match them up and count the extras.",
+ "end": "4 more shells!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are Ana's shells and Ben's shells.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "matchrows",
+         "at": "full",
+         "rows": [
+          {
+           "n": 11,
+           "icon": "shell",
+           "label": "Ana"
+          },
+          {
+           "n": 7,
+           "icon": "shell",
+           "label": "Ben"
+          }
+         ]
+        }
+       ]
+      },
+      "Ana has 11 shells. Ben has 7. How many more does Ana have? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many more do you think Ana has?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many more?",
+      "options": [
+       {
+        "id": "add",
+        "t": "18",
+        "hear": "18"
+       },
+       {
+        "id": "right",
+        "t": "4",
+        "hear": "4"
+       }
+      ],
+      "right": "right",
+      "hint": "How many of Ana's shells have no partner?",
+      "reply": {
+       "add": [
+        "The word more makes lots of kids add.",
+        "But how many more asks for the difference: Ana's extras."
+       ],
+       "right": "Yes! Let's match them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Match each of Ben's shells with one of Ana's.",
+       "do": [
+        {
+         "op": "line",
+         "id": "m",
+         "when": 0.1
+        },
+        {
+         "op": "pair",
+         "id": "m",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Ana's extra shells have no partner. 1, 2, 3, 4.",
+       "do": [
+        {
+         "op": "extra",
+         "id": "m",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "Ana has 4 more. That's 11 take away 7."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "Kim",
+         "segs": [
+          {
+           "w": 13,
+           "t": "13"
+          }
+         ],
+         "total": ""
+        },
+        {
+         "label": "Leo",
+         "segs": [
+          {
+           "w": 6,
+           "t": "6"
+          },
+          {
+           "w": 7,
+           "t": "?"
+          }
+         ],
+         "total": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Leo has 6 books. Kim has 13. How many fewer books does Leo have?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many fewer?",
+      "right": 7,
+      "proof": "13 - 6 = 7",
+      "tiles": [
+       19,
+       7,
+       6
+      ],
+      "slip": 19,
+      "hint": "How much longer is Kim's bar than Leo's?",
+      "not_yet": "Not quite yet. Find the difference between 13 and 6.",
+      "then": [
+       {
+        "op": "seg",
+        "id": "t",
+        "bar": 1,
+        "i": 1,
+        "t": "7"
+       }
+      ],
+      "after": "7 fewer! 6 and 7 more make 13."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "How many more? Match them up and count the extras!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "m2",
+       "piece": "matchrows",
+       "at": "full",
+       "rows": [
+        {
+         "n": 11,
+         "icon": "shell",
+         "label": "Ana"
+        },
+        {
+         "n": 7,
+         "icon": "shell",
+         "label": "Ben"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many more shells does Ana have?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many more?",
+      "right": 4,
+      "proof": "11 - 7 = 4",
+      "tiles": [
+       18,
+       4,
+       11
+      ],
+      "slip": 18,
+      "then": [
+       {
+        "op": "line",
+        "id": "m2"
+       },
+       {
+        "op": "pair",
+        "id": "m2"
+       },
+       {
+        "op": "extra",
+        "id": "m2",
+        "show": true
+       }
+      ],
+      "hint": "Match them up. Count Ana's extras.",
+      "not_yet": "Not quite yet. Don't add. Find how many extra Ana has.",
+      "after": [
+       {
+        "t": "4 more shells!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "How many more, how many fewer: find the difference."
+    }
+   ]
+  }
+ ]
+}

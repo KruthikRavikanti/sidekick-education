@@ -1,0 +1,414 @@
+{
+ "id": "1-oa-a-1-4",
+ "tag": "MATH · WRITE A NUMBER SENTENCE",
+ "title": "Put the box where the story is missing",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.A.1-4",
+  "name": "Write an equation with a symbol for the unknown",
+  "slip": "Puts the box in the wrong place"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Number sentence",
+  "problem": "Write a number sentence with a box for the missing number: Sam had 5 cars, got some more, and now has 12.",
+  "kid_answer": "",
+  "answer": "5 + ? = 12",
+  "open": true
+ },
+ "facts": [
+  "5 + 7 = 12",
+  "14 - 5 = 9",
+  "5 + 12 = 17"
+ ],
+ "trick": "Follow the story in order. Put the box where the story doesn't say.",
+ "end": "5 + ? = 12!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's Sam's story as a bar.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "Sam",
+           "segs": [
+            {
+             "w": 5,
+             "t": "5"
+            },
+            {
+             "w": 7,
+             "t": "?"
+            }
+           ],
+           "total": "12"
+          }
+         ]
+        }
+       ]
+      },
+      "Sam had 5 cars, got some more, and now has 12. Let's write it as a number sentence. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which number sentence matches the story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which matches?",
+      "options": [
+       {
+        "id": "wrong",
+        "t": "5 + 12 = ?",
+        "hear": "5 plus 12 equals box"
+       },
+       {
+        "id": "right",
+        "t": "5 + ? = 12",
+        "hear": "5 plus box equals 12"
+       }
+      ],
+      "right": "right",
+      "hint": "Is 12 the answer at the end, or a part?",
+      "reply": {
+       "wrong": [
+        "Lots of kids put the two numbers first.",
+        "But 12 is how many Sam has at the end. The box goes where the story is missing."
+       ],
+       "right": "Yes! Let's follow the story."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sam had 5. Write 5.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s0",
+         "style": "glow",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "He got some more. We don't know how many. Plus a box.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s0",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s1",
+         "style": "glow",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now he has 12. Equals 12.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s1",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0total",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "5 plus box equals 12.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0total",
+         "style": "off",
+         "when": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "birds",
+         "segs": [
+          {
+           "w": 5,
+           "t": "5 flew"
+          },
+          {
+           "w": 9,
+           "t": "?"
+          }
+         ],
+         "total": "14"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 14 birds sat on a wire. 5 flew away. Which number sentence matches?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which matches?",
+      "must": true,
+      "options": [
+       {
+        "id": "right",
+        "t": "14 - 5 = ?",
+        "hear": "14 minus 5 equals box"
+       },
+       {
+        "id": "wrong",
+        "t": "5 - 14 = ?",
+        "hear": "5 minus 14 equals box"
+       }
+      ],
+      "right": "right",
+      "hint": "Start with how many birds were there first.",
+      "not_yet": "Not quite yet. The story starts with 14 birds.",
+      "after": "14 - 5 = ? The box is how many are left."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Follow the story in order. Put the box where the story doesn't say!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "Sam",
+         "segs": [
+          {
+           "w": 5,
+           "t": "5"
+          },
+          {
+           "w": 7,
+           "t": "?"
+          }
+         ],
+         "total": "12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which number sentence matches Sam's story?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which matches?",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "5 + 12 = ?",
+        "hear": "5 plus 12 equals box"
+       },
+       {
+        "id": "right",
+        "t": "5 + ? = 12",
+        "hear": "5 plus box equals 12"
+       },
+       {
+        "id": "c",
+        "t": "12 + 5 = ?",
+        "hear": "12 plus 5 equals box"
+       }
+      ],
+      "right": "right",
+      "then": [
+       {
+        "op": "mark",
+        "id": "t3",
+        "part": "b0s1",
+        "style": "glow"
+       }
+      ],
+      "hint": "12 is how many at the end.",
+      "not_yet": "Not quite yet. Follow the story: had 5, got some, now 12.",
+      "after": [
+       {
+        "t": "5 + ? = 12!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The box goes where the story leaves a question."
+    }
+   ]
+  }
+ ]
+}

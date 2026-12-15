@@ -1,0 +1,385 @@
+{
+ "id": "1-oa-a-1-2",
+ "tag": "MATH · MISSING PART",
+ "title": "Find the part that is missing",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.A.1-2",
+  "name": "Solve problems with the change or start unknown (5 + ? = 12)",
+  "slip": "Adds the two numbers in the story"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sam's cars",
+  "problem": "Sam had 5 cars. He got some more. Now he has 12. How many did he get?",
+  "kid_answer": "",
+  "answer": "7",
+  "open": true
+ },
+ "facts": [
+  "5 + 7 = 12",
+  "12 - 5 = 7",
+  "5 + 12 = 17",
+  "9 + 4 = 13",
+  "9 - 4 = 5",
+  "5 + 1 = 6",
+  "6 + 1 = 7",
+  "7 + 1 = 8",
+  "8 + 1 = 9",
+  "9 + 1 = 10",
+  "10 + 1 = 11",
+  "11 + 1 = 12"
+ ],
+ "trick": "Find the whole. Then count up from the part you know.",
+ "end": "7 cars! 5 and 7 make 12.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's Sam's story as a bar.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "Sam",
+           "segs": [
+            {
+             "w": 5,
+             "t": "5"
+            },
+            {
+             "w": 7,
+             "t": "?"
+            }
+           ],
+           "total": "12"
+          }
+         ]
+        }
+       ]
+      },
+      "Sam had 5 cars. He got some more. Now he has 12. How many did he get? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many cars do you think Sam got?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many did he get?",
+      "options": [
+       {
+        "id": "add",
+        "t": "17",
+        "hear": "17"
+       },
+       {
+        "id": "right",
+        "t": "7",
+        "hear": "7"
+       }
+      ],
+      "right": "right",
+      "hint": "Is 12 a part, or the whole?",
+      "reply": {
+       "add": [
+        "5 and 12 are in the story, so lots of kids add them.",
+        "But 12 is how many Sam has at the end. That's the whole. We need the missing part."
+       ],
+       "right": "Yes! Let's count up to check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "12 is the whole: all of Sam's cars at the end. 5 is one part.",
+      {
+       "t": "Start at 5 and count up to 12.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "np",
+         "piece": "numberpath",
+         "at": "full",
+         "to": 15,
+         "on": 5,
+         "when": 0.1
+        }
+       ]
+      },
+      {
+       "t": "6, 7, 8, 9, 10, 11, 12. That's 7 hops.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "np",
+         "n": 7,
+         "when": 0.2
+        }
+       ]
+      },
+      "So Sam got 7 more cars. 5 plus 7 is 12."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "np"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "bus",
+         "segs": [
+          {
+           "w": 9,
+           "t": "9 stayed"
+          },
+          {
+           "w": 4,
+           "t": "4 off"
+          }
+         ],
+         "total": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Some kids were on a bus. 4 got off. Now there are 9. How many were on the bus at first?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many at first?",
+      "right": 13,
+      "proof": "9 + 4 = 13",
+      "tiles": [
+       5,
+       13,
+       9
+      ],
+      "slip": 5,
+      "hint": "The kids who stayed and the kids who got off were all on the bus at first.",
+      "not_yet": "Not quite yet. Put back the 4 who got off.",
+      "then": [
+       {
+        "op": "total",
+        "id": "t2",
+        "bar": 0,
+        "text": "13"
+       }
+      ],
+      "after": "13 kids! 9 stayed and 4 got off."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the whole. Then count up from the part you know!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "Sam",
+         "segs": [
+          {
+           "w": 5,
+           "t": "5"
+          },
+          {
+           "w": 7,
+           "t": "?"
+          }
+         ],
+         "total": "12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Sam had 5 cars. Now he has 12. How many did he get?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many did he get?",
+      "right": 7,
+      "proof": "12 - 5 = 7",
+      "tiles": [
+       17,
+       7,
+       6
+      ],
+      "slip": 17,
+      "then": [
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 1,
+        "t": "7"
+       }
+      ],
+      "hint": "Count up from 5 to 12.",
+      "not_yet": "Not quite yet. 12 is the whole. How many from 5 to 12?",
+      "after": [
+       {
+        "t": "7 cars! 5 and 7 make 12.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "When the story gives the whole, find the missing part."
+    }
+   ]
+  }
+ ]
+}

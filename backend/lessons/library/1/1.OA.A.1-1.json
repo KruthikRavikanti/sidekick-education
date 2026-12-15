@@ -1,0 +1,410 @@
+{
+ "id": "1-oa-a-1-1",
+ "tag": "MATH · STORY PROBLEMS",
+ "title": "Picture the story, then add or take away",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.A.1-1",
+  "name": "Solve add-to and take-from problems with the result unknown",
+  "slip": "Picks add or take away from one word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Stickers",
+  "problem": "Mia has 9 stickers. She gets 6 more. How many stickers now?",
+  "kid_answer": "",
+  "answer": "15",
+  "open": true
+ },
+ "facts": [
+  "9 + 6 = 15",
+  "9 - 6 = 3",
+  "14 - 5 = 9",
+  "14 + 5 = 19",
+  "10 + 5 = 15"
+ ],
+ "trick": "Picture the story. Getting more? Add. Losing some? Take away.",
+ "end": "15 stickers!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are Mia's 9 stickers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pictures",
+         "at": "full",
+         "groups": [
+          {
+           "n": 9,
+           "icon": "star",
+           "label": "Mia's stickers"
+          }
+         ]
+        }
+       ]
+      },
+      "Mia has 9 stickers. She gets 6 more. How many now? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should we add or take away?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add or take away?",
+      "options": [
+       {
+        "id": "take",
+        "t": "take away",
+        "hear": "take away"
+       },
+       {
+        "id": "add",
+        "t": "add",
+        "hear": "add"
+       }
+      ],
+      "right": "add",
+      "hint": "Does Mia end up with more stickers, or fewer?",
+      "reply": {
+       "take": [
+        "Lots of kids guess from one word in the story.",
+        "Instead, picture it. Mia gets more stickers, so her pile grows. That's adding."
+       ],
+       "add": "Yes! Her pile grows. Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Mia starts with 9 stickers.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "Mia",
+           "segs": [
+            {
+             "w": 9,
+             "t": "9"
+            },
+            {
+             "w": 6,
+             "t": "6"
+            }
+           ],
+           "total": "?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "She gets 6 more. Her pile grows.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s1",
+         "style": "glow",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Growing means add. 9 plus 6 is 15.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "t",
+         "part": "b0s1",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "total",
+         "id": "t",
+         "bar": 0,
+         "text": "15",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 14,
+         "icon": "bird",
+         "label": "birds"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 14 birds sat on a wire. 5 flew away. How many are left?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Birds left?",
+      "right": 9,
+      "proof": "14 - 5 = 9",
+      "tiles": [
+       19,
+       9,
+       10
+      ],
+      "slip": 19,
+      "hint": "Birds flew away. Are there more or fewer now?",
+      "not_yet": "Not quite yet. Birds left, so there are fewer. Take away.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "p2"
+       },
+       {
+        "op": "put",
+        "id": "t2",
+        "piece": "tape",
+        "at": "full",
+        "bars": [
+         {
+          "label": "birds",
+          "segs": [
+           {
+            "w": 5,
+            "t": "5 flew"
+           },
+           {
+            "w": 9,
+            "t": "9 left"
+           }
+          ],
+          "total": "14"
+         }
+        ]
+       }
+      ],
+      "after": "9 birds left! 14 take away 5."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Picture the story. Getting more? Add. Losing some? Take away!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "Mia",
+         "segs": [
+          {
+           "w": 9,
+           "t": "9"
+          },
+          {
+           "w": 6,
+           "t": "6"
+          }
+         ],
+         "total": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Mia has 9 stickers. She gets 6 more. How many now?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Stickers now?",
+      "right": 15,
+      "proof": "9 + 6 = 15",
+      "tiles": [
+       3,
+       15,
+       13
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "total",
+        "id": "t3",
+        "bar": 0,
+        "text": "15"
+       }
+      ],
+      "hint": "She gets more, so add: 9 plus 6.",
+      "not_yet": "Not quite yet. Mia gets more stickers. Add them.",
+      "after": [
+       {
+        "t": "15 stickers!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Picture what happens. That tells you to add or take away."
+    }
+   ]
+  }
+ ]
+}
