@@ -1,0 +1,76 @@
+{
+  "id": "1-nbt-c-4-3",
+  "tag": "MATH · MAKE A NEW TEN",
+  "title": "13 ones is a ten and 3",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.NBT.C.4-3", "name": "Compose a new ten when ones add to 10 or more", "slip": "Writes all the ones in the ones place, like 213"},
+  "source": {"label": "A problem like yours", "title": "Add", "problem": "27 + 6 = ?", "kid_answer": "", "answer": "33", "open": true},
+  "facts": ["27 + 6 = 33", "7 + 6 = 13", "10 + 3 = 13", "48 + 5 = 53", "8 + 5 = 13", "20 + 13 = 33"],
+  "trick": "Ten or more ones? Snap 10 into a new ten.",
+  "end": "33! 3 tens and 3 ones.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's 27 plus 6.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "b", "piece": "blocks", "at": "full", "tens": 2, "ones": 7}]},
+        "What's the answer? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "7 plus 6 is 13. So what's 27 plus 6?"},
+      {"turn": {"type": "choose", "ask": "27 + 6 = ?",
+        "options": [{"id": "wrong", "t": "213", "hear": "two one three"}, {"id": "right", "t": "33", "hear": "33"}],
+        "right": "right",
+        "hint": "Can the ones place hold 13?",
+        "reply": {
+          "wrong": ["Lots of kids write the 13 right in the ones place.", "But each place holds just one digit. 13 ones is 1 ten and 3 ones!"],
+          "right": "Yes! Let's see the new ten."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Add 6 ones. Now there are 13 ones.", "do": [{"op": "give", "id": "b", "what": "ones", "n": 6, "when": 0.3}]},
+        "That's too many for the ones place.",
+        {"t": "Snap 10 ones together into a new ten.", "do": [{"op": "join", "id": "b", "to": "tens", "when": 0.4}]},
+        {"t": "Now it's 3 tens and 3 ones. 33!", "do": [{"op": "mark", "id": "b", "part": "count.tens", "style": "glow", "when": 0.3}, {"op": "mark", "id": "b", "part": "count.tens", "style": "off", "when": 0.95}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "b2", "piece": "blocks", "at": "full", "tens": 4, "ones": 8}]},
+      {"say": "Your turn! 48 plus 5. 8 and 5 make 13 ones. Snap a new ten!"},
+      {"turn": {"type": "number", "ask": "48 + 5 = ?", "right": 53, "proof": "48 + 5 = 53", "tiles": [413, 53, 43], "slip": 413,
+        "hint": "13 ones is 1 ten and 3 ones. Add that ten to the 4 tens.",
+        "not_yet": "Not quite yet. Make a new ten from 10 of the ones.",
+        "then": [{"op": "give", "id": "b2", "what": "ones", "n": 5}, {"op": "join", "id": "b2", "to": "tens"}],
+        "after": "53! 5 tens and 3 ones."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Ten or more ones? Snap 10 into a new ten!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b2"}, {"op": "put", "id": "c", "piece": "column", "at": "full", "top": 27, "bottom": 6, "sign": "+"}]},
+      {"say": ["Now back to the problem.", "27 plus 6. What's the answer?"]},
+      {"turn": {"type": "number", "ask": "27 + 6 = ?", "right": 33, "proof": "27 + 6 = 33", "tiles": [213, 33, 23], "slip": 213,
+        "hint": "7 and 6 is 13: a new ten and 3 ones.",
+        "not_yet": "Not quite yet. Put the new ten with the tens.",
+        "then": [{"op": "note", "id": "c", "place": "tens", "text": "1"}, {"op": "answer", "id": "c", "value": 33}],
+        "after": [{"t": "33! 3 tens and 3 ones.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "The little 1 on top is the new ten we made."}
+    ]}
+  ]
+}

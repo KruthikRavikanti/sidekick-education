@@ -1,0 +1,78 @@
+{
+  "id": "1-nbt-c-4-4",
+  "tag": "MATH · SHOW YOUR THINKING",
+  "title": "Show the trade in your drawing",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.NBT.C.4-4", "name": "Explain the strategy with models or drawings", "slip": "The drawing shows 14 ones with no trade"},
+  "source": {"label": "A problem like yours", "title": "Draw it", "problem": "Solve 36 + 8 and show how with a drawing of tens and ones.", "kid_answer": "", "answer": "44, with 10 ones traded for a ten", "open": true},
+  "facts": ["36 + 8 = 44", "6 + 8 = 14", "10 + 4 = 14", "25 + 7 = 32", "5 + 7 = 12", "10 + 2 = 12"],
+  "trick": "Circle 10 ones, trade them for a ten. Your drawing should match your answer.",
+  "end": "44! The drawing shows 4 tens and 4 ones.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a drawing for 36 plus 8: 3 tens and 14 ones.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "b", "piece": "blocks", "at": "full", "tens": 3, "ones": 14}]},
+        "The answer is 44. Does the drawing show how? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Is this drawing finished?"},
+      {"turn": {"type": "choose", "ask": "Is it finished?",
+        "options": [{"id": "yes", "t": "Yes", "hear": "Yes"}, {"id": "no", "t": "Not yet", "hear": "Not yet"}],
+        "right": "no",
+        "hint": "Does it look like 4 tens and 4 ones?",
+        "reply": {
+          "yes": ["The answer 44 is right, so lots of kids stop.", "But the drawing still shows 14 ones. It should show the trade too."],
+          "no": "Right! Let's finish it."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "14 ones is too many for the ones place.", "do": [{"op": "mark", "id": "b", "part": "count.ones", "style": "glow", "when": 0.3}]},
+        {"t": "Circle 10 of them and trade them for one ten.", "do": [{"op": "mark", "id": "b", "part": "count.ones", "style": "off", "when": 0.05}, {"op": "join", "id": "b", "to": "tens", "when": 0.5}]},
+        "Now the drawing shows 4 tens and 4 ones.",
+        "That matches the answer, 44. The drawing shows how we got it."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "b2", "piece": "blocks", "at": "full", "tens": 2, "ones": 12}]},
+      {"say": "Your turn! Here's 25 plus 7: 2 tens and 12 ones. What should the drawing show next?"},
+      {"turn": {"type": "choose", "ask": "What comes next?", "must": true,
+        "options": [{"id": "trade", "t": "trade 10 for a ten", "hear": "trade 10 ones for a ten"}, {"id": "done", "t": "nothing, it's done", "hear": "nothing, it's done"}],
+        "right": "trade",
+        "hint": "Are there 10 or more ones?",
+        "not_yet": "Not quite yet. 12 ones is more than 10. What should happen?",
+        "then": [{"op": "join", "id": "b2", "to": "tens"}],
+        "after": "3 tens and 2 ones. 25 plus 7 is 32!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Circle 10 ones, trade them for a ten. Your drawing should match your answer!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b2"}, {"op": "put", "id": "b3", "piece": "blocks", "at": "full", "tens": 3, "ones": 14}]},
+      {"say": ["Now back to the problem.", "36 plus 8. Make the trade, then tell me the answer."]},
+      {"turn": {"type": "number", "ask": "36 + 8 = ?", "right": 44, "proof": "36 + 8 = 44", "tiles": [314, 44, 34], "slip": 314,
+        "hint": "Trade 10 ones for a ten: 4 tens and 4 ones.",
+        "not_yet": "Not quite yet. Trade 10 of the ones for a ten first.",
+        "then": [{"op": "join", "id": "b3", "to": "tens"}],
+        "after": [{"t": "44! The drawing shows 4 tens and 4 ones.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "A good drawing shows each step, including the trade."}
+    ]}
+  ]
+}

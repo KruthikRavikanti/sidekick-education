@@ -153,9 +153,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 152,1.NBT.B.3-1,1,Math,Number & Operations in Base Ten,Compare two-digit numbers,"Compare tens first, then ones",done,1/1.NBT.B.3-1.json,pass,pass,2026-12-15 00:29,new blockspair piece; tens first
 153,1.NBT.B.3-2,1,Math,Number & Operations in Base Ten,Compare two-digit numbers,"Use the symbols >, =, < correctly",done,1/1.NBT.B.3-2.json,pass,pass,2026-12-15 00:27,open side faces bigger; adjust and word turns
 154,1.NBT.C.4-1,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Add a two-digit and a one-digit number,done,1/1.NBT.C.4-1.json,pass,pass,2026-12-15 00:28,"ones with ones; blocks give, column"
-155,1.NBT.C.4-2,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Add a two-digit number and a multiple of 10,todo,1/1.NBT.C.4-2.json,,,,
-156,1.NBT.C.4-3,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Compose a new ten when ones add to 10 or more,todo,1/1.NBT.C.4-3.json,,,,
-157,1.NBT.C.4-4,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Explain the strategy with models or drawings,todo,1/1.NBT.C.4-4.json,,,,
+155,1.NBT.C.4-2,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Add a two-digit number and a multiple of 10,done,1/1.NBT.C.4-2.json,pass,pass,2026-12-15 00:30,tens with tens; hundredchart jump rows
+156,1.NBT.C.4-3,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Compose a new ten when ones add to 10 or more,done,1/1.NBT.C.4-3.json,pass,pass,2026-12-15 00:30,make a new ten; column note
+157,1.NBT.C.4-4,1,Math,Number & Operations in Base Ten,Add within 100 with tens and ones,Explain the strategy with models or drawings,done,1/1.NBT.C.4-4.json,pass,pass,2026-12-15 00:31,drawing shows the trade
 158,1.NBT.C.5-1,1,Math,Number & Operations in Base Ten,Find 10 more and 10 less mentally,Find 10 more than a two-digit number without counting,todo,1/1.NBT.C.5-1.json,,,,
 159,1.NBT.C.5-2,1,Math,Number & Operations in Base Ten,Find 10 more and 10 less mentally,Find 10 less than a two-digit number,todo,1/1.NBT.C.5-2.json,,,,
 160,1.NBT.C.6-1,1,Math,Number & Operations in Base Ten,Subtract multiples of 10,Subtract tens from tens (70 - 30),todo,1/1.NBT.C.6-1.json,,,,
