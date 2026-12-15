@@ -1,0 +1,373 @@
+{
+ "id": "3-nbt-a-1-3",
+ "tag": "MATH · ROUNDING",
+ "title": "Show it on a line",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NBT.A.1-3",
+  "name": "Use a number line to show rounding",
+  "slip": "Places numbers unevenly on the line"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "43",
+  "problem": "Show on a number line why 43 rounds to 40.",
+  "kid_answer": "",
+  "answer": "40",
+  "open": true
+ },
+ "facts": [
+  "43 - 40 = 3",
+  "50 - 43 = 7",
+  "3 < 7",
+  "40 + 5 = 45",
+  "47 > 45"
+ ],
+ "trick": "Mark the two tens and the halfway number. See which ten your number is closer to.",
+ "end": "40!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line from 40 to 50.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 40,
+         "max": 50,
+         "step": 1,
+         "labels": "ends"
+        }
+       ]
+      },
+      "Where does 43 go? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does 43 round to 40 or 50?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rounds to",
+      "options": [
+       {
+        "id": "40",
+        "t": "40",
+        "hear": "40"
+       },
+       {
+        "id": "50",
+        "t": "50",
+        "hear": "50"
+       }
+      ],
+      "right": "40",
+      "hint": "Is 43 before or after halfway?",
+      "reply": {
+       "50": [
+        "Lots of kids aren't sure where 43 sits on the line.",
+        "Let's count the marks and find out."
+       ],
+       "40": "Yes! Let's show it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each mark is 1. Halfway between 40 and 50 is 45.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": 45,
+         "label": "45",
+         "k": "mid",
+         "color": "lime",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Count 3 marks from 40: 43.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": 43,
+         "label": "43",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "43 is only 3 from 40, but 7 from 50.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 43,
+         "to": 40,
+         "label": "3",
+         "when": 0.2
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 43,
+         "to": 50,
+         "label": "7",
+         "when": 0.6
+        }
+       ]
+      },
+      "It's closer to 40, so it rounds to 40."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": 40,
+       "max": 50,
+       "step": 1,
+       "labels": "ends"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap where 47 goes."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap 47",
+      "on": "n2",
+      "value": 47,
+      "hint": "Count 7 marks from 40.",
+      "not_yet": "Not quite yet. Start at 40 and count 7 marks.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n2",
+        "v": 47,
+        "label": "47"
+       },
+       {
+        "op": "point",
+        "id": "n2",
+        "v": 45,
+        "label": "45",
+        "k": "mid",
+        "color": "lime"
+       }
+      ],
+      "after": "47! Past halfway, so it rounds to 50."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Mark the two tens and the halfway number. See which ten your number is closer to!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": 40,
+       "max": 50,
+       "step": 1,
+       "labels": "ends"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does 43 round to 40 or 50?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rounds to",
+      "must": true,
+      "options": [
+       {
+        "id": "40",
+        "t": "40",
+        "hear": "40"
+       },
+       {
+        "id": "50",
+        "t": "50",
+        "hear": "50"
+       }
+      ],
+      "right": "40",
+      "hint": "Count to 43. Is it before 45?",
+      "not_yet": "Not quite yet. 43 comes before halfway, so it rounds down.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n3",
+        "v": 43,
+        "label": "43"
+       },
+       {
+        "op": "point",
+        "id": "n3",
+        "v": 45,
+        "label": "45",
+        "k": "mid",
+        "color": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "40!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Mark halfway. See which side you're on."
+    }
+   ]
+  }
+ ]
+}

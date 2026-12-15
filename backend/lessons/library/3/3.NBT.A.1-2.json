@@ -1,0 +1,326 @@
+{
+ "id": "3-nbt-a-1-2",
+ "tag": "MATH · ROUNDING",
+ "title": "Past halfway? Round up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NBT.A.1-2",
+  "name": "Use the halfway point to decide which is closer",
+  "slip": "Always rounds down"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Round 67",
+  "problem": "Round 67 to the nearest ten.",
+  "kid_answer": "",
+  "answer": "70",
+  "open": true
+ },
+ "facts": [
+  "60 + 5 = 65",
+  "67 > 65",
+  "70 - 67 = 3",
+  "67 - 60 = 7",
+  "300 + 50 = 350"
+ ],
+ "trick": "Find the halfway number. At halfway or past it, round up.",
+ "end": "70!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 67 on the rounding hill.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "h",
+         "piece": "roundhill",
+         "at": "full",
+         "n": 67,
+         "to": 10
+        }
+       ]
+      },
+      "Round 67 to the nearest ten. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What's 67 rounded to the nearest ten?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rounds to",
+      "options": [
+       {
+        "id": "60",
+        "t": "60",
+        "hear": "60"
+       },
+       {
+        "id": "70",
+        "t": "70",
+        "hear": "70"
+       }
+      ],
+      "right": "70",
+      "hint": "Is 67 past halfway?",
+      "reply": {
+       "60": [
+        "Lots of kids always round down to the tens digit.",
+        "But 67 is past halfway. It's closer to 70."
+       ],
+       "70": "Yes! Let's check the hill."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Halfway between 60 and 70 is 65. That's the top of the hill.",
+       "do": [
+        {
+         "op": "mid",
+         "id": "h",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      },
+      "67 is past the top, on the 70 side.",
+      {
+       "t": "So it rolls down to 70. It's 3 away from 70, but 7 away from 60.",
+       "do": [
+        {
+         "op": "roll",
+         "id": "h",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "h2",
+       "piece": "roundhill",
+       "at": "full",
+       "n": 350,
+       "to": 100
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Round 350 to the nearest hundred. Tap where it rolls."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Where does it roll?",
+      "on": "h2",
+      "value": 400,
+      "hint": "350 is right at halfway.",
+      "not_yet": "Not quite yet. 350 is exactly halfway. Halfway rolls forward.",
+      "then": [
+       {
+        "op": "roll",
+        "id": "h2"
+       }
+      ],
+      "after": "400! Halfway rolls forward, up to 400."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the halfway number. At halfway or past it, round up!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h2"
+      },
+      {
+       "op": "put",
+       "id": "h3",
+       "piece": "roundhill",
+       "at": "full",
+       "n": 67,
+       "to": 10
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Round 67 to the nearest ten."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rounds to",
+      "must": true,
+      "options": [
+       {
+        "id": "60",
+        "t": "60",
+        "hear": "60"
+       },
+       {
+        "id": "70",
+        "t": "70",
+        "hear": "70"
+       }
+      ],
+      "right": "70",
+      "hint": "Is 67 past 65?",
+      "not_yet": "Not quite yet. 67 is past halfway, so it rounds up to 70.",
+      "then": [
+       {
+        "op": "mid",
+        "id": "h3",
+        "show": true
+       },
+       {
+        "op": "roll",
+        "id": "h3"
+       }
+      ],
+      "after": [
+       {
+        "t": "70!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Halfway or past: round up."
+    }
+   ]
+  }
+ ]
+}

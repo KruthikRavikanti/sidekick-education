@@ -1,0 +1,428 @@
+{
+ "id": "3-nf-a-1-2",
+ "tag": "MATH · FRACTIONS",
+ "title": "Count the pieces",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NF.A.1-2",
+  "name": "Know a/b is a copies of 1/b",
+  "slip": "Sees 3/4 as two separate numbers"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Three fourths",
+  "problem": "How many 1/4 pieces make 3/4?",
+  "kid_answer": "",
+  "answer": "3",
+  "open": true
+ },
+ "facts": [
+  "1/4 + 1/4 + 1/4 = 3/4",
+  "3 × 1/4 = 3/4",
+  "5 × 1/8 = 5/8"
+ ],
+ "trick": "The bottom names the piece. The top counts how many pieces you have.",
+ "end": "3 pieces!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 3/4 of a bar.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bars",
+         "at": "full",
+         "bars": [
+          {
+           "parts": 4,
+           "shaded": 3,
+           "label": "3/4"
+          }
+         ]
+        }
+       ]
+      },
+      "How many fourths make 3/4? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many 1/4 pieces make 3/4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many?",
+      "options": [
+       {
+        "id": "3",
+        "t": "3",
+        "hear": "3"
+       },
+       {
+        "id": "4",
+        "t": "4",
+        "hear": "4"
+       }
+      ],
+      "right": "3",
+      "hint": "Count the shaded pieces.",
+      "reply": {
+       "4": [
+        "Lots of kids see 3 and 4 as two separate numbers.",
+        "The 4 tells the size of each piece: fourths. The 3 counts them."
+       ],
+       "3": "Yes! Let's count them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b1",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 4,
+         "shaded": 0,
+         "label": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "The 4 means the bar is cut into fourths.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b1",
+         "part": "b0",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "One fourth: 1/4.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "b1",
+         "bar": 0,
+         "n": 1,
+         "when": 0.3
+        },
+        {
+         "op": "label",
+         "id": "b1",
+         "bar": 0,
+         "text": "1/4",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Two fourths: 2/4.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "b1",
+         "bar": 0,
+         "n": 2,
+         "when": 0.3
+        },
+        {
+         "op": "label",
+         "id": "b1",
+         "bar": 0,
+         "text": "2/4",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Three fourths: 3/4. That's 3 copies of 1/4.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "b1",
+         "bar": 0,
+         "n": 3,
+         "when": 0.3
+        },
+        {
+         "op": "label",
+         "id": "b1",
+         "bar": 0,
+         "text": "3/4",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b1"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 8,
+         "shaded": 0,
+         "label": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 5 copies of 1/8 is what fraction?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5 eighths",
+      "must": true,
+      "options": [
+       {
+        "id": "58",
+        "t": "5/8",
+        "hear": "five eighths"
+       },
+       {
+        "id": "85",
+        "t": "8/5",
+        "hear": "eight fifths"
+       }
+      ],
+      "right": "58",
+      "hint": "The piece is an eighth. How many?",
+      "not_yet": "Not quite yet. The pieces are eighths, so 8 goes on the bottom. 5 of them.",
+      "then": [
+       {
+        "op": "shade",
+        "id": "b2",
+        "bar": 0,
+        "n": 5
+       },
+       {
+        "op": "label",
+        "id": "b2",
+        "bar": 0,
+        "text": "5/8"
+       }
+      ],
+      "after": "5/8! 5 pieces, each 1/8."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The bottom names the piece. The top counts how many pieces you have!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 4,
+         "shaded": 3,
+         "label": "3/4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many 1/4 pieces make 3/4?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many?",
+      "must": true,
+      "options": [
+       {
+        "id": "3",
+        "t": "3",
+        "hear": "3"
+       },
+       {
+        "id": "4",
+        "t": "4",
+        "hear": "4"
+       },
+       {
+        "id": "7",
+        "t": "7",
+        "hear": "7"
+       }
+      ],
+      "right": "3",
+      "hint": "Count the shaded fourths.",
+      "not_yet": "Not quite yet. Count the shaded pieces: each one is 1/4.",
+      "then": [
+       {
+        "op": "label",
+        "id": "b3",
+        "bar": 0,
+        "text": "3 fourths"
+       }
+      ],
+      "after": [
+       {
+        "t": "3 pieces!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The top counts the pieces."
+    }
+   ]
+  }
+ ]
+}

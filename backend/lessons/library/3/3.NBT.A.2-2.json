@@ -1,0 +1,392 @@
+{
+ "id": "3-nbt-a-2-2",
+ "tag": "MATH · SUBTRACT 3 DIGITS",
+ "title": "Top take away bottom",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NBT.A.2-2",
+  "name": "Subtract 3-digit numbers with regrouping, including across zeros",
+  "slip": "Takes the smaller digit from the larger in each place"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "604 - 278",
+  "problem": "604 - 278 = ?",
+  "kid_answer": "",
+  "answer": "326",
+  "open": true
+ },
+ "facts": [
+  "604 - 278 = 326",
+  "14 - 8 = 6",
+  "9 - 7 = 2",
+  "5 - 2 = 3",
+  "500 - 163 = 337",
+  "8 - 4 = 4",
+  "7 - 0 = 7",
+  "6 - 2 = 4",
+  "326 + 278 = 604",
+  "10 - 1 = 9"
+ ],
+ "trick": "Always take the bottom from the top. Not enough? Open the next place.",
+ "end": "326!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem in columns.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "column",
+         "at": "full",
+         "top": 604,
+         "bottom": 278,
+         "sign": "−"
+        }
+       ]
+      },
+      "604 take away 278. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is 604 - 278?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The answer",
+      "options": [
+       {
+        "id": "474",
+        "t": "474",
+        "hear": "474"
+       },
+       {
+        "id": "326",
+        "t": "326",
+        "hear": "326"
+       }
+      ],
+      "right": "326",
+      "hint": "Can you take 8 from 4?",
+      "reply": {
+       "474": [
+        "Lots of kids take the smaller digit from the bigger one in each place.",
+        "But it's always top take away bottom. 4 take away 8 needs more ones."
+       ],
+       "326": "Yes! Let's see how."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {
+        "hundreds": 6,
+        "tens": 0,
+        "ones": 4
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "604: 6 hundreds, 0 tens, 4 ones. We need more ones, but there are no tens.",
+      {
+       "t": "Open a hundred into 10 tens.",
+       "do": [
+        {
+         "op": "ungroup",
+         "id": "p",
+         "from": "hundreds",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now open a ten into 10 ones. 14 ones!",
+       "do": [
+        {
+         "op": "ungroup",
+         "id": "p",
+         "from": "tens",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Take away 8 ones: 14 - 8 = 6.",
+       "do": [
+        {
+         "op": "take",
+         "id": "p",
+         "place": "ones",
+         "n": 8,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Take away 7 tens: 9 - 7 = 2.",
+       "do": [
+        {
+         "op": "take",
+         "id": "p",
+         "place": "tens",
+         "n": 7,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Take away 2 hundreds: 5 - 2 = 3. It's 326.",
+       "do": [
+        {
+         "op": "take",
+         "id": "p",
+         "place": "hundreds",
+         "n": 2,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "column",
+       "at": "full",
+       "top": 500,
+       "bottom": 163,
+       "sign": "−"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 500 - 163?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "500 - 163",
+      "right": 337,
+      "proof": "500 - 163 = 337",
+      "tiles": [
+       463,
+       337,
+       447
+      ],
+      "slip": 463,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c2",
+        "value": 337
+       }
+      ],
+      "hint": "Open a hundred, then a ten.",
+      "not_yet": "Not quite yet. Top take away bottom. Open a hundred, then a ten.",
+      "after": "337!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Always take the bottom from the top. Not enough? Open the next place!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "column",
+       "at": "full",
+       "top": 604,
+       "bottom": 278,
+       "sign": "−"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 604 - 278?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "604 - 278",
+      "right": 326,
+      "proof": "604 - 278 = 326",
+      "tiles": [
+       474,
+       326,
+       436
+      ],
+      "slip": 474,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c3",
+        "value": 326
+       }
+      ],
+      "hint": "Open a hundred, then a ten.",
+      "not_yet": "Not quite yet. 4 take away 8 needs more ones. Open a hundred, then a ten.",
+      "after": [
+       {
+        "t": "326!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Top take away bottom. Open when you need more."
+    }
+   ]
+  }
+ ]
+}

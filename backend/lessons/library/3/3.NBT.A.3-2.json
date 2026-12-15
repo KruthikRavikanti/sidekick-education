@@ -1,0 +1,397 @@
+{
+ "id": "3-nbt-a-3-2",
+ "tag": "MATH · TIMES TENS",
+ "title": "Why it makes a zero",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NBT.A.3-2",
+  "name": "Use place value to explain the product",
+  "slip": "Says \"just add a zero\" and can't say why"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "5 × 30",
+  "problem": "Explain why 5 × 30 = 150 using tens.",
+  "kid_answer": "",
+  "answer": "5 × 3 tens = 15 tens = 150",
+  "open": true
+ },
+ "facts": [
+  "5 × 3 = 15",
+  "3 + 3 = 6",
+  "6 + 3 = 9",
+  "9 + 3 = 12",
+  "12 + 3 = 15",
+  "5 × 30 = 150",
+  "15 × 10 = 150",
+  "7 × 6 = 42",
+  "7 × 60 = 420",
+  "7 + 6 = 13"
+ ],
+ "trick": "Count the tens: 5 groups of 3 tens is 15 tens, and 15 tens is 150.",
+ "end": "15 tens is 150!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the fact.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "5 × 30 = 150"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Why is 5 × 30 equal to 150? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "5 × 30 is 5 groups of 3 tens. How many tens is that?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many?",
+      "options": [
+       {
+        "id": "ones",
+        "t": "15 ones",
+        "hear": "15 ones"
+       },
+       {
+        "id": "tens",
+        "t": "15 tens",
+        "hear": "15 tens"
+       }
+      ],
+      "right": "tens",
+      "hint": "30 is 3 tens.",
+      "reply": {
+       "ones": [
+        "Lots of kids just say add a zero.",
+        "30 is 3 tens, not 3 ones. So we get 15 tens."
+       ],
+       "tens": "Yes! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {
+        "hundreds": 0,
+        "tens": 0,
+        "ones": 0
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "30 is 3 tens. Each disk here is a ten.",
+      {
+       "t": "5 groups of 3 tens: 3, 6, 9, 12, 15 tens.",
+       "do": [
+        {
+         "op": "add",
+         "id": "p",
+         "place": "tens",
+         "n": 3,
+         "when": 0.1
+        },
+        {
+         "op": "add",
+         "id": "p",
+         "place": "tens",
+         "n": 3,
+         "when": 0.3
+        },
+        {
+         "op": "add",
+         "id": "p",
+         "place": "tens",
+         "n": 3,
+         "when": 0.5
+        },
+        {
+         "op": "add",
+         "id": "p",
+         "place": "tens",
+         "n": 3,
+         "when": 0.7
+        },
+        {
+         "op": "add",
+         "id": "p",
+         "place": "tens",
+         "n": 3,
+         "when": 0.9
+        }
+       ]
+      },
+      "5 × 3 = 15. So it's 15 tens.",
+      {
+       "t": "Trade 10 of those tens for 1 hundred. 5 tens are left.",
+       "do": [
+        {
+         "op": "regroup",
+         "id": "p",
+         "from": "tens",
+         "when": 0.6
+        }
+       ]
+      },
+      "1 hundred and 5 tens is 150. That's why the zero shows up!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "7 × 60 = [a] tens"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 7 × 60 is how many tens?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many tens?",
+      "right": 42,
+      "proof": "7 × 6 = 42",
+      "tiles": [
+       13,
+       42,
+       420
+      ],
+      "slip": 13,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w2",
+        "slot": "a",
+        "value": "42"
+       }
+      ],
+      "hint": "60 is 6 tens.",
+      "not_yet": "Not quite yet. 7 groups of 6 tens: 7 × 6 tens.",
+      "after": "42 tens! That's 420."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Count the tens: 5 groups of 3 tens is 15 tens, and 15 tens is 150!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "5 × 30 = 150"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "5 × 30 is how many tens?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many?",
+      "must": true,
+      "options": [
+       {
+        "id": "ones",
+        "t": "15 ones",
+        "hear": "15 ones"
+       },
+       {
+        "id": "tens",
+        "t": "15 tens",
+        "hear": "15 tens"
+       }
+      ],
+      "right": "tens",
+      "hint": "30 is 3 tens.",
+      "not_yet": "Not quite yet. 5 groups of 3 tens is 15 tens.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "5 × 3 tens = 15 tens = 150"
+       }
+      ],
+      "after": [
+       {
+        "t": "15 tens is 150!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count the tens: 15 tens is 150."
+    }
+   ]
+  }
+ ]
+}

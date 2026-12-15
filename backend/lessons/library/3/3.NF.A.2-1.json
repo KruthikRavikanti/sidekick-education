@@ -1,0 +1,356 @@
+{
+ "id": "3-nf-a-2-1",
+ "tag": "MATH · FRACTIONS ON A LINE",
+ "title": "Count the spaces",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NF.A.2-1",
+  "name": "Split 0 to 1 into b equal parts to find 1/b",
+  "slip": "Counts tick marks instead of spaces"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "One fourth",
+  "problem": "Mark 1/4 on a number line from 0 to 1.",
+  "kid_answer": "",
+  "answer": "the first mark after 0",
+  "open": true
+ },
+ "facts": [
+  "1/4 + 1/4 + 1/4 + 1/4 = 1",
+  "1/6 × 6 = 1"
+ ],
+ "trick": "Fourths means 4 equal spaces from 0 to 1. Count spaces, not marks.",
+ "end": "1/4!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line from 0 to 1.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 0,
+         "max": 1,
+         "step": "1/4",
+         "labels": "ends"
+        }
+       ]
+      },
+      "Where is 1/4? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To make fourths, what do we need between 0 and 1?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fourths need",
+      "options": [
+       {
+        "id": "marks",
+        "t": "4 marks in between",
+        "hear": "4 marks in between"
+       },
+       {
+        "id": "spaces",
+        "t": "4 equal spaces",
+        "hear": "4 equal spaces"
+       }
+      ],
+      "right": "spaces",
+      "hint": "Count the gaps between marks.",
+      "reply": {
+       "marks": [
+        "Lots of kids draw 4 marks in between.",
+        "But 4 marks make 5 spaces. Fourths need 4 equal spaces."
+       ],
+       "spaces": "Yes! Let's count the spaces."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "0 to 1 is one whole. Fourths cut it into 4 equal spaces.",
+      {
+       "t": "Count the spaces: 1, 2, 3, 4.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 0,
+         "to": "1/4",
+         "label": "1",
+         "when": 0.1
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": "1/4",
+         "to": "1/2",
+         "label": "2",
+         "when": 0.35
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": "1/2",
+         "to": "3/4",
+         "label": "3",
+         "when": 0.6
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": "3/4",
+         "to": 1,
+         "label": "4",
+         "when": 0.85
+        }
+       ]
+      },
+      {
+       "t": "One space from 0 lands on 1/4.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": "1/4",
+         "label": "1/4",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 1,
+       "step": "1/6",
+       "labels": "ends"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This line is cut into sixths. Tap 1/6."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap 1/6",
+      "on": "n2",
+      "value": "1/6",
+      "hint": "One space from 0.",
+      "not_yet": "Not quite yet. 1/6 is one space after 0.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n2",
+        "v": "1/6",
+        "label": "1/6"
+       }
+      ],
+      "after": "1/6! One space from 0."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Fourths means 4 equal spaces from 0 to 1. Count spaces, not marks!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 1,
+       "step": "1/4",
+       "labels": "ends"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Fourths need what between 0 and 1?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fourths need",
+      "must": true,
+      "options": [
+       {
+        "id": "marks",
+        "t": "4 marks in between",
+        "hear": "4 marks in between"
+       },
+       {
+        "id": "spaces",
+        "t": "4 equal spaces",
+        "hear": "4 equal spaces"
+       }
+      ],
+      "right": "spaces",
+      "hint": "Count the gaps.",
+      "not_yet": "Not quite yet. 4 marks would make 5 spaces. Fourths need 4 spaces.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n3",
+        "v": "1/4",
+        "label": "1/4"
+       }
+      ],
+      "after": [
+       {
+        "t": "1/4!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count spaces, not marks."
+    }
+   ]
+  }
+ ]
+}

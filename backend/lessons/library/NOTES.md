@@ -164,3 +164,6 @@
 - Don't show a regular polygon with every side labelled when the side is the answer; use polygon with "?" sides.
 - Two shapes compared by area must share one unit size: put both in one rectparts, not two shape pieces.
 - Spoken counting (5, 10, 15...) needs facts backing every number said.
+- The checker can't see whether a picture's numbers match the words. 376 + 458 first had 13 tens on the chart (it's 12). Recount every board state by hand against the speech.
+- Number line labels collide when points sit one tick apart; mark neighbors with an empty-label lime point instead.
+- numberline labels 'wholes' labels only whole numbers (for fractions past 1).

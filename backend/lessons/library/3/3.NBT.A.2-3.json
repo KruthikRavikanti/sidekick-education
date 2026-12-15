@@ -1,0 +1,363 @@
+{
+ "id": "3-nbt-a-2-3",
+ "tag": "MATH · CHECK YOUR WORK",
+ "title": "Add it back to check",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NBT.A.2-3",
+  "name": "Use the relationship of addition and subtraction to check",
+  "slip": "Doesn't check the answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Check it",
+  "problem": "Is 604 - 278 = 326 right? Check with addition.",
+  "kid_answer": "",
+  "answer": "Yes: 326 + 278 = 604",
+  "open": true
+ },
+ "facts": [
+  "326 + 278 = 604",
+  "6 + 8 = 14",
+  "2 + 7 + 1 = 10",
+  "3 + 2 + 1 = 6",
+  "5 + 6 = 11",
+  "525 + 256 = 781",
+  "781 > 731",
+  "731 - 256 = 475",
+  "475 + 256 = 731"
+ ],
+ "trick": "Add the answer to the number you took away. You should get back the top number.",
+ "end": "Yes! It checks out.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the answer to check.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "604 - 278 = 326"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Is this right? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How can we check 604 - 278 = 326?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Check by",
+      "options": [
+       {
+        "id": "looks",
+        "t": "it looks right",
+        "hear": "it looks right"
+       },
+       {
+        "id": "add",
+        "t": "add it back",
+        "hear": "add it back"
+       }
+      ],
+      "right": "add",
+      "hint": "Adding undoes taking away.",
+      "reply": {
+       "looks": [
+        "Lots of kids just say it looks right.",
+        "Adding undoes taking away. Let's add it back and see."
+       ],
+       "add": "Yes! Let's add it back."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "c",
+       "piece": "column",
+       "at": "full",
+       "top": 326,
+       "bottom": 278,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Add the answer and the number we took away: 326 + 278.",
+      {
+       "t": "Ones: 6 + 8 = 14. Tens: 2 + 7 + 1 = 10.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "ones",
+         "digit": 4,
+         "when": 0.3
+        },
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "tens",
+         "digit": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Hundreds: 3 + 2 + 1 = 6.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "c",
+         "value": 604
+        }
+       ]
+      },
+      "604! That's the number we started with. So 326 is right."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "column",
+       "at": "full",
+       "top": 525,
+       "bottom": 256,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Someone says 731 - 256 = 525. Check: what is 525 + 256?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "525 + 256",
+      "right": 781,
+      "proof": "525 + 256 = 781",
+      "tiles": [
+       731,
+       781,
+       771
+      ],
+      "slip": 731,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c2",
+        "value": 781
+       }
+      ],
+      "hint": "Add it column by column.",
+      "not_yet": "Not quite yet. 5 + 6 = 11. Carry the ten.",
+      "after": "781! That's not 731, so 525 isn't right. It should be 475."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Add the answer to the number you took away. You should get back the top number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "column",
+       "at": "full",
+       "top": 326,
+       "bottom": 278,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 604 - 278 = 326 right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is it right?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Does it add back to 604?",
+      "not_yet": "Not quite yet. 326 + 278 = 604. It adds back, so it's right.",
+      "then": [
+       {
+        "op": "answer",
+        "id": "c3",
+        "value": 604
+       }
+      ],
+      "after": [
+       {
+        "t": "Yes! It checks out.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Add it back to check."
+    }
+   ]
+  }
+ ]
+}

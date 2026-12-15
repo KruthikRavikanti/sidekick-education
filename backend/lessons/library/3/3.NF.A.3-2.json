@@ -1,0 +1,341 @@
+{
+ "id": "3-nf-a-3-2",
+ "tag": "MATH · EQUAL FRACTIONS",
+ "title": "Cut every piece the same way",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NF.A.3-2",
+  "name": "Generate simple equivalent fractions (1/2 = 2/4) with models",
+  "slip": "Adds the same number to top and bottom"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "1/2 = ?/4",
+  "problem": "1/2 = ?/4",
+  "kid_answer": "",
+  "answer": "2",
+  "open": true
+ },
+ "facts": [
+  "1/2 = 2/4",
+  "2 × 2 = 4",
+  "1 × 2 = 2",
+  "2/3 = 4/6",
+  "3 × 2 = 6",
+  "1 + 2 = 3",
+  "2 + 3 = 5"
+ ],
+ "trick": "Cut every piece into the same number of parts. Then the top and bottom both multiply.",
+ "end": "2!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "1/2 = [a]/4"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "1/2 is how many fourths? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "1/2 is how many fourths?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many?",
+      "options": [
+       {
+        "id": "3",
+        "t": "3",
+        "hear": "3"
+       },
+       {
+        "id": "2",
+        "t": "2",
+        "hear": "2"
+       }
+      ],
+      "right": "2",
+      "hint": "Cut each half into 2.",
+      "reply": {
+       "3": [
+        "Lots of kids add 2 to the top and the bottom.",
+        "But equal fractions come from cutting pieces, which multiplies."
+       ],
+       "2": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "fracscale",
+       "at": "full",
+       "num": 1,
+       "den": 2
+      }
+     ]
+    },
+    {
+     "say": [
+      "Start with 1/2.",
+      {
+       "t": "Cut every half into 2 pieces. The bottom: 2 × 2 = 4.",
+       "do": [
+        {
+         "op": "times",
+         "id": "f",
+         "k": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      "The shaded part gets cut too. The top: 1 × 2 = 2.",
+      "So 1/2 = 2/4. Same amount, smaller pieces."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "2/3 = [a]/6"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 2/3 is how many sixths?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many sixths?",
+      "right": 4,
+      "proof": "2 × 2 = 4",
+      "tiles": [
+       5,
+       4,
+       3
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w2",
+        "slot": "a",
+        "value": "4"
+       }
+      ],
+      "hint": "3 × 2 = 6. Do the same to the top.",
+      "not_yet": "Not quite yet. The bottom was multiplied by 2. Multiply the top by 2 too.",
+      "after": "4! 2/3 = 4/6."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Cut every piece into the same number of parts. Then the top and bottom both multiply!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "1/2 = [a]/4"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "1/2 is how many fourths?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many?",
+      "right": 2,
+      "proof": "1 × 2 = 2",
+      "tiles": [
+       3,
+       2,
+       4
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "2"
+       }
+      ],
+      "hint": "The bottom doubled. Double the top.",
+      "not_yet": "Not quite yet. Cutting doubles both: 1 × 2 = 2.",
+      "after": [
+       {
+        "t": "2!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Multiply top and bottom by the same number."
+    }
+   ]
+  }
+ ]
+}

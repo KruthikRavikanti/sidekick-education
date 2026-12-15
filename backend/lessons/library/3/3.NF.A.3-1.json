@@ -1,0 +1,385 @@
+{
+ "id": "3-nf-a-3-1",
+ "tag": "MATH · SAME AMOUNT",
+ "title": "Bigger numbers, same size",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NF.A.3-1",
+  "name": "Know equivalent fractions name the same point or size",
+  "slip": "Thinks 2/4 is bigger than 1/2"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Half and two fourths",
+  "problem": "Are 1/2 and 2/4 the same amount of the same whole?",
+  "kid_answer": "",
+  "answer": "Yes",
+  "open": true
+ },
+ "facts": [
+  "1/2 = 2/4",
+  "1/2 = 3/6"
+ ],
+ "trick": "Line up the pieces. If they reach the same spot, the fractions are equal.",
+ "end": "Yes! Same amount.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fraction wall.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "fractionwall",
+         "at": "full",
+         "rows": [
+          1,
+          2,
+          4
+         ]
+        }
+       ]
+      },
+      "Are 1/2 and 2/4 the same? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are 1/2 and 2/4 the same amount?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no, 2/4 is more",
+        "hear": "no, 2/4 is more"
+       }
+      ],
+      "right": "yes",
+      "hint": "Line them up.",
+      "reply": {
+       "no": [
+        "Lots of kids think bigger numbers mean more.",
+        "But fourths are smaller pieces. Let's line them up."
+       ],
+       "yes": "Yes! Let's line them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Color 1/2: one of the 2 halves.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "den": 2,
+         "n": 1,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Color 2/4: two of the 4 fourths.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "den": 4,
+         "n": 2,
+         "style": "orange",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "They end at the same spot! 1/2 = 2/4.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "v": "1/2",
+         "when": 0.4
+        }
+       ]
+      },
+      "More pieces, but each piece is smaller."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "fractionwall",
+       "at": "full",
+       "rows": [
+        2,
+        6
+       ]
+      },
+      {
+       "op": "color",
+       "id": "w2",
+       "den": 2,
+       "n": 1,
+       "style": "sun",
+       "when": 0.3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 3/6 the same as 1/2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no, 3/6 is more",
+        "hear": "no, 3/6 is more"
+       }
+      ],
+      "right": "yes",
+      "hint": "Color 3 sixths and compare.",
+      "not_yet": "Not quite yet. 3 sixths reach the same spot as 1 half.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w2",
+        "den": 6,
+        "n": 3,
+        "style": "orange"
+       },
+       {
+        "op": "line",
+        "id": "w2",
+        "v": "1/2"
+       }
+      ],
+      "after": "Yes! 3/6 = 1/2."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Line up the pieces. If they reach the same spot, the fractions are equal!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "fractionwall",
+       "at": "full",
+       "rows": [
+        1,
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Are 1/2 and 2/4 the same amount?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no, 2/4 is more",
+        "hear": "no, 2/4 is more"
+       }
+      ],
+      "right": "yes",
+      "hint": "Line them up.",
+      "not_yet": "Not quite yet. 2 fourths reach the same spot as 1 half.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w3",
+        "den": 2,
+        "n": 1,
+        "style": "sun"
+       },
+       {
+        "op": "color",
+        "id": "w3",
+        "den": 4,
+        "n": 2,
+        "style": "orange"
+       },
+       {
+        "op": "line",
+        "id": "w3",
+        "v": "1/2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Yes! Same amount.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same spot means the same amount."
+    }
+   ]
+  }
+ ]
+}

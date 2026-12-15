@@ -1,0 +1,359 @@
+{
+ "id": "3-nbt-a-2-1",
+ "tag": "MATH · ADD 3 DIGITS",
+ "title": "Don't lose the new ten",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NBT.A.2-1",
+  "name": "Add 3-digit numbers with regrouping",
+  "slip": "Forgets to add the regrouped ten or hundred"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "376 + 458",
+  "problem": "376 + 458 = ?",
+  "kid_answer": "",
+  "answer": "834",
+  "open": true
+ },
+ "facts": [
+  "376 + 458 = 834",
+  "6 + 8 = 14",
+  "7 + 5 = 12",
+  "12 + 1 = 13",
+  "7 + 5 + 1 = 13",
+  "3 + 4 + 1 = 8",
+  "538 + 197 = 735",
+  "8 + 7 = 15",
+  "3 + 9 + 1 = 13",
+  "5 + 1 + 1 = 7",
+  "7 + 5 = 12",
+  "3 + 4 = 7"
+ ],
+ "trick": "When a place makes 10 or more, trade 10 for one in the next place. Then add it in!",
+ "end": "834!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem in columns.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "column",
+         "at": "full",
+         "top": 376,
+         "bottom": 458,
+         "sign": "+"
+        }
+       ]
+      },
+      "376 plus 458. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is 376 + 458?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The sum",
+      "options": [
+       {
+        "id": "724",
+        "t": "724",
+        "hear": "724"
+       },
+       {
+        "id": "834",
+        "t": "834",
+        "hear": "834"
+       }
+      ],
+      "right": "834",
+      "hint": "Did each new ten get added?",
+      "reply": {
+       "724": [
+        "Lots of kids forget to add the new ten and new hundred.",
+        "Each trade makes one more in the next place. Let's watch where they go."
+       ],
+       "834": "Yes! Let's see the trades."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {
+        "hundreds": 7,
+        "tens": 12,
+        "ones": 14
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Put them together: 7 hundreds, 12 tens, 14 ones.",
+      {
+       "t": "14 ones: trade 10 ones for 1 ten. 4 ones stay.",
+       "do": [
+        {
+         "op": "regroup",
+         "id": "p",
+         "from": "ones",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now 13 tens: trade 10 tens for 1 hundred. 3 tens stay.",
+       "do": [
+        {
+         "op": "regroup",
+         "id": "p",
+         "from": "tens",
+         "when": 0.4
+        }
+       ]
+      },
+      "Now 8 hundreds, 3 tens, 4 ones: 834."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "column",
+       "at": "full",
+       "top": 538,
+       "bottom": 197,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 538 + 197? Add each new ten."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "538 + 197",
+      "right": 735,
+      "proof": "538 + 197 = 735",
+      "tiles": [
+       625,
+       735,
+       725
+      ],
+      "slip": 625,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c2",
+        "value": 735
+       }
+      ],
+      "hint": "8 + 7 = 15. Carry the ten. Then 3 + 9 + 1.",
+      "not_yet": "Not quite yet. Carry each new ten and new hundred into the next place.",
+      "after": "735!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a place makes 10 or more, trade 10 for one in the next place. Then add it in!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "column",
+       "at": "full",
+       "top": 376,
+       "bottom": 458,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 376 + 458?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "376 + 458",
+      "right": 834,
+      "proof": "376 + 458 = 834",
+      "tiles": [
+       724,
+       834,
+       824
+      ],
+      "slip": 724,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c3",
+        "value": 834
+       }
+      ],
+      "hint": "Add each new ten into the next place.",
+      "not_yet": "Not quite yet. Each trade adds one more to the next place.",
+      "after": [
+       {
+        "t": "834!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Trade, then add the new ten in."
+    }
+   ]
+  }
+ ]
+}

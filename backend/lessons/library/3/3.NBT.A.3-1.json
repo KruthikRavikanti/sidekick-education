@@ -1,0 +1,352 @@
+{
+ "id": "3-nbt-a-3-1",
+ "tag": "MATH · TIMES TENS",
+ "title": "8 tens, 9 times",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NBT.A.3-1",
+  "name": "Think of 9 x 80 as 9 x 8 tens",
+  "slip": "Answers 72, losing the tens"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "9 × 80",
+  "problem": "9 × 80 = ?",
+  "kid_answer": "",
+  "answer": "720",
+  "open": true
+ },
+ "facts": [
+  "9 × 8 = 72",
+  "9 × 80 = 720",
+  "72 × 10 = 720",
+  "6 × 4 = 24",
+  "6 × 40 = 240",
+  "24 × 10 = 240"
+ ],
+ "trick": "80 is 8 tens. So 9 × 80 is 9 × 8 tens: 72 tens, which is 720.",
+ "end": "720!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "9 × 80"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "9 times 80. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is 9 × 80?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "9 × 80",
+      "options": [
+       {
+        "id": "72",
+        "t": "72",
+        "hear": "72"
+       },
+       {
+        "id": "720",
+        "t": "720",
+        "hear": "720"
+       }
+      ],
+      "right": "720",
+      "hint": "80 is 8 tens.",
+      "reply": {
+       "72": [
+        "Lots of kids find 9 × 8 and stop.",
+        "But it's 80, not 8. 80 is 8 tens, so the answer is tens too."
+       ],
+       "720": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "80 is 8 tens.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "9 × 8 tens",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "9 × 8 = 72. So it's 72 tens.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "72 tens",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "72 tens: each digit slides up one place. 720!",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "pvshift",
+         "at": "full",
+         "n": 72
+        },
+        {
+         "op": "times",
+         "id": "s",
+         "by": 10,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "6 × 40"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 6 × 40?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "6 × 40",
+      "right": 240,
+      "proof": "6 × 40 = 240",
+      "tiles": [
+       24,
+       240,
+       2400
+      ],
+      "slip": 24,
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "6 × 4 tens = 24 tens = 240"
+       }
+      ],
+      "hint": "40 is 4 tens.",
+      "not_yet": "Not quite yet. 6 × 4 tens is 24 tens. How much is 24 tens?",
+      "after": "240! 24 tens."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "80 is 8 tens. So 9 × 80 is 9 × 8 tens: 72 tens, which is 720!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "9 × 80"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 9 × 80?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "9 × 80",
+      "right": 720,
+      "proof": "9 × 80 = 720",
+      "tiles": [
+       72,
+       720,
+       7200
+      ],
+      "slip": 72,
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "9 × 8 tens = 72 tens = 720"
+       }
+      ],
+      "hint": "80 is 8 tens.",
+      "not_yet": "Not quite yet. 9 × 8 tens is 72 tens. That's 720.",
+      "after": [
+       {
+        "t": "720!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Think in tens."
+    }
+   ]
+  }
+ ]
+}

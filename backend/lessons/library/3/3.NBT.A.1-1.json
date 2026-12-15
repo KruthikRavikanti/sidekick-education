@@ -1,0 +1,414 @@
+{
+ "id": "3-nbt-a-1-1",
+ "tag": "MATH · ROUNDING",
+ "title": "Which tens is it between?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NBT.A.1-1",
+  "name": "Find the two tens or hundreds a number is between",
+  "slip": "Picks tens that are too far apart"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "67",
+  "problem": "Which two tens is 67 between?",
+  "kid_answer": "",
+  "answer": "60 and 70",
+  "open": true
+ },
+ "facts": [
+  "60 < 67",
+  "67 < 70",
+  "70 - 60 = 10",
+  "300 < 342",
+  "342 < 400",
+  "60 + 20 = 80",
+  "340 + 10 = 350",
+  "70 + 10 = 80"
+ ],
+ "trick": "Look at the tens digit. 67 has 6 tens, so it sits between 60 and the next ten, 70.",
+ "end": "60 and 70!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 67 on a number line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 0,
+         "max": 100,
+         "step": 10,
+         "labels": "all"
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": 67,
+         "label": "67",
+         "when": 0.5
+        }
+       ]
+      },
+      "Which two tens is 67 between? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which two tens is 67 between?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Between",
+      "options": [
+       {
+        "id": "68",
+        "t": "60 and 80",
+        "hear": "60 and 80"
+       },
+       {
+        "id": "67",
+        "t": "60 and 70",
+        "hear": "60 and 70"
+       }
+      ],
+      "right": "67",
+      "hint": "The tens are next door to each other.",
+      "reply": {
+       "68": [
+        "Lots of kids pick tens that are too far apart.",
+        "The two tens must be next door: one just before, one just after."
+       ],
+       "67": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "67 has 6 tens. So it's past 60.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": 60,
+         "label": "",
+         "k": "lo",
+         "color": "lime",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "It hasn't reached the next ten, 70.",
+       "do": [
+        {
+         "op": "point",
+         "id": "n",
+         "v": 70,
+         "label": "",
+         "k": "hi",
+         "color": "lime",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So 67 sits between 60 and 70, like a ball on a hill.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "n"
+        },
+        {
+         "op": "put",
+         "id": "h",
+         "piece": "roundhill",
+         "at": "full",
+         "n": 67,
+         "to": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 1000,
+       "step": 100,
+       "labels": "all"
+      },
+      {
+       "op": "point",
+       "id": "n2",
+       "v": 342,
+       "label": "342",
+       "when": 0.3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which two hundreds is 342 between?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Between",
+      "must": true,
+      "options": [
+       {
+        "id": "34",
+        "t": "340 and 350",
+        "hear": "340 and 350"
+       },
+       {
+        "id": "34h",
+        "t": "300 and 400",
+        "hear": "300 and 400"
+       }
+      ],
+      "right": "34h",
+      "hint": "342 has 3 hundreds.",
+      "not_yet": "Not quite yet. We want hundreds. 342 has 3 hundreds, so it's after 300.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n2",
+        "v": 300,
+        "label": "",
+        "k": "lo",
+        "color": "lime"
+       },
+       {
+        "op": "point",
+        "id": "n2",
+        "v": 400,
+        "label": "",
+        "k": "hi",
+        "color": "lime"
+       }
+      ],
+      "after": "300 and 400!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look at the tens digit. 67 has 6 tens, so it sits between 60 and the next ten, 70!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 100,
+       "step": 10,
+       "labels": "all"
+      },
+      {
+       "op": "point",
+       "id": "n3",
+       "v": 67,
+       "label": "67"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which two tens is 67 between?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Between",
+      "must": true,
+      "options": [
+       {
+        "id": "68",
+        "t": "60 and 80",
+        "hear": "60 and 80"
+       },
+       {
+        "id": "67",
+        "t": "60 and 70",
+        "hear": "60 and 70"
+       },
+       {
+        "id": "78",
+        "t": "70 and 80",
+        "hear": "70 and 80"
+       }
+      ],
+      "right": "67",
+      "hint": "67 has 6 tens.",
+      "not_yet": "Not quite yet. 67 is past 60 but not yet 70.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n3",
+        "v": 60,
+        "label": "",
+        "k": "lo",
+        "color": "lime"
+       },
+       {
+        "op": "point",
+        "id": "n3",
+        "v": 70,
+        "label": "",
+        "k": "hi",
+        "color": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "60 and 70!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the ten just before and just after."
+    }
+   ]
+  }
+ ]
+}

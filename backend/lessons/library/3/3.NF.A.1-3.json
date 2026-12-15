@@ -1,0 +1,440 @@
+{
+ "id": "3-nf-a-1-3",
+ "tag": "MATH · FRACTIONS",
+ "title": "Half of what?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NF.A.1-3",
+  "name": "Identify the whole for a fraction",
+  "slip": "Thinks a half is always the same amount"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two pizzas",
+  "problem": "Half of a big pizza and half of a small pizza: same amount?",
+  "kid_answer": "",
+  "answer": "No: the wholes are different sizes",
+  "open": true
+ },
+ "facts": [
+  "1/2 + 1/2 = 1",
+  "2 < 3"
+ ],
+ "trick": "A fraction is part of a whole. A bigger whole means a bigger part.",
+ "end": "No! The wholes are different.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two pizzas.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "big pizza",
+           "segs": [
+            {
+             "w": 6,
+             "t": "1/2"
+            },
+            {
+             "w": 6,
+             "t": ""
+            }
+           ]
+          },
+          {
+           "label": "small pizza",
+           "segs": [
+            {
+             "w": 3,
+             "t": "1/2"
+            },
+            {
+             "w": 3,
+             "t": ""
+            }
+           ]
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Are the two halves the same amount? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is half of the big pizza the same as half of the small pizza?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same amount?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Are the pizzas the same size?",
+      "reply": {
+       "yes": [
+        "Lots of kids think a half is always the same amount.",
+        "But each half is half of its own pizza. The pizzas aren't the same size."
+       ],
+       "no": "Yes! Let's compare."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each half is half of its own pizza.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 0,
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 1,
+         "i": 0,
+         "color": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      "The big pizza's half is longer.",
+      "So always ask: half of what? The whole matters."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "small",
+         "segs": [
+          {
+           "w": 2,
+           "t": "1/2"
+          },
+          {
+           "w": 2,
+           "t": ""
+          }
+         ]
+        },
+        {
+         "label": "big",
+         "segs": [
+          {
+           "w": 3,
+           "t": "1/4"
+          },
+          {
+           "w": 3,
+           "t": ""
+          },
+          {
+           "w": 3,
+           "t": ""
+          },
+          {
+           "w": 3,
+           "t": ""
+          }
+         ]
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Can 1/2 of a small thing be smaller than 1/4 of a big thing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can it?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Compare the two shaded parts.",
+      "not_yet": "Not quite yet. Look: the half of the small bar is shorter than the fourth of the big bar.",
+      "then": [
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 0,
+        "color": "sun"
+       },
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 1,
+        "i": 0,
+        "color": "sun"
+       }
+      ],
+      "after": "Yes! The big whole makes even its fourth bigger."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A fraction is part of a whole. A bigger whole means a bigger part!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "big pizza",
+         "segs": [
+          {
+           "w": 6,
+           "t": "1/2"
+          },
+          {
+           "w": 6,
+           "t": ""
+          }
+         ]
+        },
+        {
+         "label": "small pizza",
+         "segs": [
+          {
+           "w": 3,
+           "t": "1/2"
+          },
+          {
+           "w": 3,
+           "t": ""
+          }
+         ]
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Same amount?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same amount?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Half of what?",
+      "not_yet": "Not quite yet. The big pizza's half is bigger. The wholes are different.",
+      "then": [
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 0,
+        "color": "sun"
+       },
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 1,
+        "i": 0,
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "No! The wholes are different.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask: half of what?"
+    }
+   ]
+  }
+ ]
+}

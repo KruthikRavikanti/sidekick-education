@@ -1,0 +1,360 @@
+{
+ "id": "3-nf-a-2-3",
+ "tag": "MATH · FRACTIONS PAST 1",
+ "title": "Fractions keep going",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NF.A.2-3",
+  "name": "Place fractions greater than 1 on the number line",
+  "slip": "Thinks fractions are always less than 1"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Five fourths",
+  "problem": "Where is 5/4 on a number line?",
+  "kid_answer": "",
+  "answer": "one fourth past 1",
+  "open": true
+ },
+ "facts": [
+  "4/4 = 1",
+  "1 + 1/4 = 5/4",
+  "4/4 + 1/4 = 5/4",
+  "4/4 + 3/4 = 7/4",
+  "7/4 < 2",
+  "1 < 7/4"
+ ],
+ "trick": "Four fourths make 1 whole. Keep counting fourths past 1.",
+ "end": "Past 1!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a number line from 0 to 2.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 0,
+         "max": 2,
+         "step": "1/4",
+         "labels": "wholes"
+        }
+       ]
+      },
+      "Where does 5/4 go? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where does 5/4 go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5/4 goes",
+      "options": [
+       {
+        "id": "before",
+        "t": "before 1",
+        "hear": "before 1"
+       },
+       {
+        "id": "past",
+        "t": "past 1",
+        "hear": "past 1"
+       }
+      ],
+      "right": "past",
+      "hint": "How many fourths make 1?",
+      "reply": {
+       "before": [
+        "Lots of kids think fractions are always less than 1.",
+        "But 4 fourths already make 1. 5 fourths is one more."
+       ],
+       "past": "Yes! Let's count."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Count fourths from 0. 4 fourths reach 1. So 4/4 = 1.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 0,
+         "to": 1,
+         "label": "4 fourths",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "One more fourth: 5/4. It's just past 1.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 1,
+         "to": "5/4",
+         "label": "",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": "5/4",
+         "label": "5/4",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 2,
+       "step": "1/4",
+       "labels": "wholes"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Where is 7/4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "7/4 is",
+      "must": true,
+      "options": [
+       {
+        "id": "lt1",
+        "t": "less than 1",
+        "hear": "less than 1"
+       },
+       {
+        "id": "mid",
+        "t": "between 1 and 2",
+        "hear": "between 1 and 2"
+       },
+       {
+        "id": "gt2",
+        "t": "more than 2",
+        "hear": "more than 2"
+       }
+      ],
+      "right": "mid",
+      "hint": "4 fourths make 1. 8 fourths make 2.",
+      "not_yet": "Not quite yet. 7 fourths is past 4 fourths but not yet 8 fourths.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n2",
+        "v": "7/4",
+        "label": "7/4"
+       }
+      ],
+      "after": "Between 1 and 2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Four fourths make 1 whole. Keep counting fourths past 1!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "numberline",
+       "at": "full",
+       "min": 0,
+       "max": 2,
+       "step": "1/4",
+       "labels": "wholes"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does 5/4 go?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5/4 goes",
+      "must": true,
+      "options": [
+       {
+        "id": "before",
+        "t": "before 1",
+        "hear": "before 1"
+       },
+       {
+        "id": "past",
+        "t": "past 1",
+        "hear": "past 1"
+       }
+      ],
+      "right": "past",
+      "hint": "4/4 is 1.",
+      "not_yet": "Not quite yet. 4 fourths make 1, so 5 fourths is past it.",
+      "then": [
+       {
+        "op": "point",
+        "id": "n3",
+        "v": "5/4",
+        "label": "5/4"
+       }
+      ],
+      "after": [
+       {
+        "t": "Past 1!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Keep counting past 1."
+    }
+   ]
+  }
+ ]
+}

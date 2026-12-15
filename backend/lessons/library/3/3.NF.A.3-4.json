@@ -1,0 +1,341 @@
+{
+ "id": "3-nf-a-3-4",
+ "tag": "MATH · COMPARE FRACTIONS",
+ "title": "More pieces, smaller pieces",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.NF.A.3-4",
+  "name": "Compare fractions with the same numerator or denominator",
+  "slip": "Thinks 1/8 > 1/4 because 8 > 4"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "1/8 or 1/4",
+  "problem": "Which is greater: 1/8 or 1/4?",
+  "kid_answer": "",
+  "answer": "1/4",
+  "open": true
+ },
+ "facts": [
+  "1/4 > 1/8",
+  "3/8 < 5/8"
+ ],
+ "trick": "Same top? The smaller bottom wins: bigger pieces. Same bottom? More pieces wins.",
+ "end": "1/4!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two fractions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "comparesign",
+         "at": "full",
+         "left": "1/8",
+         "right": "1/4"
+        }
+       ]
+      },
+      "Which is greater? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is greater: 1/8 or 1/4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Greater",
+      "options": [
+       {
+        "id": "18",
+        "t": "1/8",
+        "hear": "one eighth"
+       },
+       {
+        "id": "14",
+        "t": "1/4",
+        "hear": "one fourth"
+       }
+      ],
+      "right": "14",
+      "hint": "Which piece is bigger?",
+      "reply": {
+       "18": [
+        "Lots of kids pick 1/8 because 8 is bigger than 4.",
+        "But cutting into 8 makes smaller pieces than cutting into 4."
+       ],
+       "14": "Yes! Let's see the pieces."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 4,
+         "shaded": 1,
+         "label": "1/4"
+        },
+        {
+         "parts": 8,
+         "shaded": 1,
+         "label": "1/8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Cut a bar into 4. Cut the same bar into 8.",
+      {
+       "t": "Eighths are smaller pieces. More pieces, smaller pieces.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "b1",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "So 1/4 is greater than 1/8.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "b0",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "3/8",
+       "right": "5/8"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Same size pieces: 3/8 and 5/8. Turn the sign to show which is greater."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Set the sign",
+      "on": "s2",
+      "right": "<",
+      "hint": "Both are eighths. 3 pieces or 5?",
+      "not_yet": "Not quite yet. Both are eighths, so 5 pieces is more than 3.",
+      "then": [],
+      "after": "3/8 < 5/8! Same pieces, more of them."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Same top? The smaller bottom wins: bigger pieces. Same bottom? More pieces wins!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "comparesign",
+       "at": "full",
+       "left": "1/8",
+       "right": "1/4"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is greater: 1/8 or 1/4?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Greater",
+      "must": true,
+      "options": [
+       {
+        "id": "18",
+        "t": "1/8",
+        "hear": "one eighth"
+       },
+       {
+        "id": "14",
+        "t": "1/4",
+        "hear": "one fourth"
+       }
+      ],
+      "right": "14",
+      "hint": "Fourths are bigger pieces.",
+      "not_yet": "Not quite yet. 8 pieces are smaller than 4 pieces. 1/4 is greater.",
+      "then": [
+       {
+        "op": "sign",
+        "id": "s3",
+        "to": "<"
+       }
+      ],
+      "after": [
+       {
+        "t": "1/4!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "More pieces means smaller pieces."
+    }
+   ]
+  }
+ ]
+}
