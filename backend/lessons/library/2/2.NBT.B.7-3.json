@@ -1,0 +1,363 @@
+{
+ "id": "2-nbt-b-7-3",
+ "tag": "MATH · SHOW THE TRADES",
+ "title": "Where the new ten comes from",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.B.7-3",
+  "name": "Show the work with models and drawings",
+  "slip": "Can't say why a ten or hundred is traded"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "245 + 178",
+  "problem": "245 + 178 = ?",
+  "kid_answer": "",
+  "answer": "423",
+  "open": true
+ },
+ "facts": [
+  "245 + 178 = 423",
+  "5 + 8 = 13",
+  "4 + 7 = 11",
+  "11 + 1 = 12",
+  "2 + 1 = 3",
+  "3 + 1 = 4",
+  "13 - 10 = 3",
+  "12 - 10 = 2",
+  "400 + 20 + 3 = 423"
+ ],
+ "trick": "10 ones make a ten. 10 tens make a hundred. Trade them up.",
+ "end": "423!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are all the hundreds, tens, and ones.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pvchart",
+         "at": "full",
+         "places": [
+          "hundreds",
+          "tens",
+          "ones"
+         ],
+         "counts": {
+          "hundreds": 3,
+          "tens": 11,
+          "ones": 13
+         }
+        }
+       ]
+      },
+      "245 + 178, all put together. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where does the new ten come from?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New ten from?",
+      "options": [
+       {
+        "id": "ones",
+        "t": "13 ones",
+        "hear": "13 ones"
+       },
+       {
+        "id": "air",
+        "t": "nowhere",
+        "hear": "nowhere"
+       }
+      ],
+      "right": "ones",
+      "hint": "How many ones are there?",
+      "reply": {
+       "air": [
+        "Lots of kids carry a ten without knowing why.",
+        "There are 13 ones. 10 of them make the new ten!"
+       ],
+       "ones": "Yes! Let's trade."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "13 ones. Trade 10 ones for 1 ten. 3 ones stay.",
+       "do": [
+        {
+         "op": "regroup",
+         "id": "p",
+         "from": "ones",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now 12 tens. Trade 10 tens for 1 hundred. 2 tens stay.",
+       "do": [
+        {
+         "op": "regroup",
+         "id": "p",
+         "from": "tens",
+         "when": 0.4
+        }
+       ]
+      },
+      "4 hundreds, 2 tens, 3 ones: 423."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {
+        "hundreds": 2,
+        "tens": 12,
+        "ones": 5
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 12 tens. What can you trade?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Trade?",
+      "must": true,
+      "options": [
+       {
+        "id": "none",
+        "t": "nothing",
+        "hear": "nothing"
+       },
+       {
+        "id": "hund",
+        "t": "10 tens for 1 hundred",
+        "hear": "10 tens for 1 hundred"
+       }
+      ],
+      "right": "hund",
+      "hint": "10 tens make 1 hundred.",
+      "not_yet": "Not quite yet. 12 tens is more than 10 tens.",
+      "then": [
+       {
+        "op": "regroup",
+        "id": "p2",
+        "from": "tens"
+       }
+      ],
+      "after": "Trade 10 tens for a hundred: 3 hundreds, 2 tens, 5 ones!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "10 ones make a ten. 10 tens make a hundred. Trade them up!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {
+        "hundreds": 3,
+        "tens": 11,
+        "ones": 13
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 245 + 178?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "245 + 178",
+      "right": 423,
+      "proof": "245 + 178 = 423",
+      "tiles": [
+       31113,
+       423,
+       323
+      ],
+      "slip": 31113,
+      "then": [
+       {
+        "op": "regroup",
+        "id": "p3",
+        "from": "ones"
+       },
+       {
+        "op": "regroup",
+        "id": "p3",
+        "from": "tens"
+       }
+      ],
+      "hint": "Trade 10 ones, then 10 tens.",
+      "not_yet": "Not quite yet. Trade up: 10 ones for a ten, 10 tens for a hundred.",
+      "after": [
+       {
+        "t": "423!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Trade 10 for 1 in the next place."
+    }
+   ]
+  }
+ ]
+}

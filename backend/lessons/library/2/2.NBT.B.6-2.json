@@ -1,0 +1,350 @@
+{
+ "id": "2-nbt-b-6-2",
+ "tag": "MATH · SMART ORDER",
+ "title": "Pick a friendly pair",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.B.6-2",
+  "name": "Use properties to choose an easy order",
+  "slip": "Always adds left to right"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "18 + 35 + 12",
+  "problem": "18 + 35 + 12 = ?",
+  "kid_answer": "",
+  "answer": "65",
+  "open": true
+ },
+ "facts": [
+  "18 + 12 = 30",
+  "30 + 35 = 65",
+  "18 + 35 + 12 = 65",
+  "27 + 13 = 40",
+  "40 + 40 = 80",
+  "27 + 40 + 13 = 80",
+  "8 + 2 = 10",
+  "7 + 3 = 10",
+  "18 + 35 = 53"
+ ],
+ "trick": "You can add in any order. Look for two numbers that make a ten.",
+ "end": "18 + 12 = 30. Then 30 + 35 = 65!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "18 + 35 + 12"
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "Which two numbers would you add first? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which two would you add first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add first?",
+      "options": [
+       {
+        "id": "ltr",
+        "t": "18 + 35",
+        "hear": "18 + 35"
+       },
+       {
+        "id": "pair",
+        "t": "18 + 12",
+        "hear": "18 + 12"
+       }
+      ],
+      "right": "pair",
+      "hint": "8 and 2 make 10.",
+      "reply": {
+       "ltr": [
+        "Lots of kids always go left to right.",
+        "You can add in any order! 18 and 12 make a friendly 30."
+       ],
+       "pair": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Move the 12 next to the 18. The total doesn't change.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "18 + 12 + 35",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "18 + 12 = 30. A friendly number!",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "30 + 35",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "30 + 35 = 65.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= 65",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "27 + 40 + 13"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which two would you add first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add first?",
+      "must": true,
+      "options": [
+       {
+        "id": "ltr",
+        "t": "27 + 40",
+        "hear": "27 + 40"
+       },
+       {
+        "id": "pair",
+        "t": "27 + 13",
+        "hear": "27 + 13"
+       }
+      ],
+      "right": "pair",
+      "hint": "7 and 3 make 10.",
+      "not_yet": "Not quite yet. Look for ones that make a ten.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "40 + 40 = 80"
+       }
+      ],
+      "after": "27 + 13 = 40. Then 40 + 40 = 80!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "You can add in any order. Look for two numbers that make a ten!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "18 + 35 + 12"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 18 + 35 + 12?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Total",
+      "right": 65,
+      "proof": "30 + 35 = 65",
+      "tiles": [
+       55,
+       65,
+       75
+      ],
+      "slip": 55,
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "30 + 35 = 65"
+       }
+      ],
+      "hint": "18 + 12 first.",
+      "not_yet": "Not quite yet. 18 + 12 = 30, then add 35.",
+      "after": [
+       {
+        "t": "18 + 12 = 30. Then 30 + 35 = 65!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Add a friendly pair first."
+    }
+   ]
+  }
+ ]
+}

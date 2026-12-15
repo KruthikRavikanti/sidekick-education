@@ -1,0 +1,366 @@
+{
+ "id": "2-nbt-b-9-2",
+ "tag": "MATH · MOVE IT AROUND",
+ "title": "Same total, easier problem",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.B.9-2",
+  "name": "Explain a strategy using properties of operations",
+  "slip": "Can't see why two ways give the same answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "38 + 25 and 40 + 23",
+  "problem": "Is 38 + 25 = 40 + 23?",
+  "kid_answer": "",
+  "answer": "Yes, both are 63",
+  "open": true
+ },
+ "facts": [
+  "38 + 25 = 63",
+  "40 + 23 = 63",
+  "19 + 6 = 25",
+  "20 + 5 = 25",
+  "38 + 2 = 40",
+  "25 - 2 = 23"
+ ],
+ "trick": "Move some from one number to the other. The total stays the same.",
+ "end": "Both make 63! Move 2, same total.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two problems.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "38 + 25",
+          "40 + 23"
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "38 + 25 and 40 + 23. Same answer? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do they have the same answer?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same?",
+      "options": [
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look at 38 and 40.",
+      "reply": {
+       "no": [
+        "They look different, so lots of kids say no.",
+        "But 2 just moved from 25 over to 38. The total didn't change."
+       ],
+       "yes": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w1",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "38 + 25"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Take 2 from 25. Give it to 38.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "38 + 2 = 40",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "25 take away 2 is 23.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "25 - 2 = 23",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "So 40 + 23, which is 63. Same total!",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "40 + 23 = 63",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "19 + 6 = 20 + 5 ?"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! True or false: 19 + 6 = 20 + 5."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "True or false?",
+      "must": true,
+      "options": [
+       {
+        "id": "f",
+        "t": "false",
+        "hear": "false"
+       },
+       {
+        "id": "t",
+        "t": "true",
+        "hear": "true"
+       }
+      ],
+      "right": "t",
+      "hint": "1 moved from 6 to 19.",
+      "not_yet": "Not quite yet. 1 moved from the 6 to the 19. The total stays the same.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "25 = 25"
+       }
+      ],
+      "after": "True! Both make 25."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Move some from one number to the other. The total stays the same!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "38 + 25"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 38 + 25?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "38 + 25",
+      "right": 63,
+      "proof": "40 + 23 = 63",
+      "tiles": [
+       53,
+       63,
+       513
+      ],
+      "slip": 53,
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "= 40 + 23 = 63"
+       }
+      ],
+      "hint": "Move 2: 40 + 23.",
+      "not_yet": "Not quite yet. Make it 40 + 23. Then add.",
+      "after": [
+       {
+        "t": "Both make 63! Move 2, same total.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Move some over to make an easier problem."
+    }
+   ]
+  }
+ ]
+}

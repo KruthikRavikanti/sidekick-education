@@ -1,0 +1,379 @@
+{
+ "id": "2-nbt-b-7-1",
+ "tag": "MATH · ADD HUNDREDS",
+ "title": "One digit in each place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.B.7-1",
+  "name": "Add 3-digit numbers, composing tens and hundreds",
+  "slip": "Writes a two-digit number in one place"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "358 + 276",
+  "problem": "358 + 276 = ?",
+  "kid_answer": "",
+  "answer": "634",
+  "open": true
+ },
+ "facts": [
+  "358 + 276 = 634",
+  "8 + 6 = 14",
+  "5 + 7 + 1 = 13",
+  "3 + 2 + 1 = 6",
+  "467 + 285 = 752",
+  "7 + 5 = 12",
+  "6 + 8 + 1 = 15",
+  "4 + 2 + 1 = 7",
+  "14 - 10 = 4",
+  "13 - 10 = 3"
+ ],
+ "trick": "Only one digit fits in each place. 10 or more? Carry the ten to the next place.",
+ "end": "634!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem in columns.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "column",
+         "at": "full",
+         "top": 358,
+         "bottom": 276,
+         "sign": "+"
+        }
+       ]
+      },
+      "358 plus 276. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "8 + 6 = 14. What goes in the ones place?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ones place?",
+      "options": [
+       {
+        "id": "14",
+        "t": "14",
+        "hear": "14"
+       },
+       {
+        "id": "4",
+        "t": "4",
+        "hear": "4"
+       }
+      ],
+      "right": "4",
+      "hint": "Only one digit fits in a place.",
+      "reply": {
+       "14": [
+        "Lots of kids squeeze 14 into one place.",
+        "Only one digit fits. Write 4, and carry the ten."
+       ],
+       "4": "Yes! Let's carry the ten."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Ones: 8 + 6 = 14. Write 4, carry 1 ten.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "c",
+         "place": "ones",
+         "when": 0.1
+        },
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "ones",
+         "digit": 4,
+         "when": 0.4
+        },
+        {
+         "op": "note",
+         "id": "c",
+         "place": "tens",
+         "text": "1",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Tens: 5 + 7 + 1 = 13. Write 3, carry 1 hundred.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "c",
+         "place": "tens",
+         "when": 0.1
+        },
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "tens",
+         "digit": 3,
+         "when": 0.4
+        },
+        {
+         "op": "note",
+         "id": "c",
+         "place": "hundreds",
+         "text": "1",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Hundreds: 3 + 2 + 1 = 6. It's 634.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "c",
+         "place": "hundreds",
+         "when": 0.1
+        },
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "hundreds",
+         "digit": 6,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "column",
+       "at": "full",
+       "top": 467,
+       "bottom": 285,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 467 + 285?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "467 + 285",
+      "right": 752,
+      "proof": "467 + 285 = 752",
+      "tiles": [
+       652,
+       752,
+       61412
+      ],
+      "slip": 61412,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c2",
+        "value": 752
+       }
+      ],
+      "hint": "7 + 5 = 12. Carry. Then 6 + 8 + 1.",
+      "not_yet": "Not quite yet. Carry each new ten and new hundred."
+     }
+    },
+    {
+     "say": "752!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Only one digit fits in each place. 10 or more? Carry the ten to the next place!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "column",
+       "at": "full",
+       "top": 358,
+       "bottom": 276,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 358 + 276?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "358 + 276",
+      "right": 634,
+      "proof": "358 + 276 = 634",
+      "tiles": [
+       51214,
+       634,
+       524
+      ],
+      "slip": 51214,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c3",
+        "value": 634
+       }
+      ],
+      "hint": "One digit in each place.",
+      "not_yet": "Not quite yet. Carry the tens: one digit in each place.",
+      "after": [
+       {
+        "t": "634!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Carry when a place adds to 10 or more."
+    }
+   ]
+  }
+ ]
+}

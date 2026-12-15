@@ -1,0 +1,337 @@
+{
+ "id": "2-nbt-b-8-1",
+ "tag": "MATH · TEN MORE",
+ "title": "Ten more changes the tens",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.B.8-1",
+  "name": "Add or subtract 10 to a 3-digit number",
+  "slip": "Changes the ones digit"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "347 + 10",
+  "problem": "347 + 10 = ?",
+  "kid_answer": "",
+  "answer": "357",
+  "open": true
+ },
+ "facts": [
+  "347 + 10 = 357",
+  "347 + 1 = 348",
+  "592 - 10 = 582",
+  "592 - 1 = 591"
+ ],
+ "trick": "Add or take 10? Only the tens digit changes.",
+ "end": "357!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 347 in blocks.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "blocks",
+         "at": "full",
+         "hundreds": 3,
+         "tens": 4,
+         "ones": 7
+        }
+       ]
+      },
+      "347 plus 10. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is 347 + 10?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "347 + 10?",
+      "options": [
+       {
+        "id": "348",
+        "t": "348",
+        "hear": "348"
+       },
+       {
+        "id": "357",
+        "t": "357",
+        "hear": "357"
+       }
+      ],
+      "right": "357",
+      "hint": "10 is one ten.",
+      "reply": {
+       "348": [
+        "Lots of kids change the ones digit.",
+        "But 10 is one whole ten. Add a ten rod."
+       ],
+       "357": "Yes! Let's add a ten."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Add one ten rod.",
+       "do": [
+        {
+         "op": "give",
+         "id": "b",
+         "what": "tens",
+         "n": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "4 tens become 5 tens. The hundreds and ones stay put: 357.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "count.tens",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {
+        "hundreds": 5,
+        "tens": 9,
+        "ones": 2
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 592 - 10?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "592 - 10",
+      "right": 582,
+      "proof": "592 - 10 = 582",
+      "tiles": [
+       591,
+       582,
+       492
+      ],
+      "slip": 591,
+      "then": [
+       {
+        "op": "take",
+        "id": "p",
+        "place": "tens",
+        "n": 1
+       }
+      ],
+      "hint": "Take away one ten.",
+      "not_yet": "Not quite yet. 10 is a ten. Change the tens digit."
+     }
+    },
+    {
+     "say": "582!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Add or take 10? Only the tens digit changes!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "blocks",
+       "at": "full",
+       "hundreds": 3,
+       "tens": 4,
+       "ones": 7
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 347 + 10?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "347 + 10",
+      "right": 357,
+      "proof": "347 + 10 = 357",
+      "tiles": [
+       348,
+       357,
+       447
+      ],
+      "slip": 348,
+      "then": [
+       {
+        "op": "give",
+        "id": "b2",
+        "what": "tens",
+        "n": 1
+       }
+      ],
+      "hint": "Add one ten.",
+      "not_yet": "Not quite yet. 10 more changes the tens digit.",
+      "after": [
+       {
+        "t": "357!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "10 more or less changes the tens."
+    }
+   ]
+  }
+ ]
+}

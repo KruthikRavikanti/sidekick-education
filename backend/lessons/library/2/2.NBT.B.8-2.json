@@ -1,0 +1,337 @@
+{
+ "id": "2-nbt-b-8-2",
+ "tag": "MATH · HUNDRED MORE",
+ "title": "A hundred more changes the hundreds",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.B.8-2",
+  "name": "Add or subtract 100 to a 3-digit number",
+  "slip": "Changes the tens digit"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "347 + 100",
+  "problem": "347 + 100 = ?",
+  "kid_answer": "",
+  "answer": "447",
+  "open": true
+ },
+ "facts": [
+  "347 + 100 = 447",
+  "347 + 10 = 357",
+  "815 - 100 = 715",
+  "815 - 10 = 805"
+ ],
+ "trick": "Add or take 100? Only the hundreds digit changes.",
+ "end": "447!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 347 in blocks.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "blocks",
+         "at": "full",
+         "hundreds": 3,
+         "tens": 4,
+         "ones": 7
+        }
+       ]
+      },
+      "347 plus 100. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is 347 + 100?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "347 + 100?",
+      "options": [
+       {
+        "id": "357",
+        "t": "357",
+        "hear": "357"
+       },
+       {
+        "id": "447",
+        "t": "447",
+        "hear": "447"
+       }
+      ],
+      "right": "447",
+      "hint": "100 is one hundred.",
+      "reply": {
+       "357": [
+        "Lots of kids change the tens digit.",
+        "But 100 is a whole hundred. Add a hundred flat."
+       ],
+       "447": "Yes! Let's add a hundred."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Add one hundred flat.",
+       "do": [
+        {
+         "op": "give",
+         "id": "b",
+         "what": "hundreds",
+         "n": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "3 hundreds become 4. The tens and ones stay: 447.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "b",
+         "part": "count.hundreds",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pvchart",
+       "at": "full",
+       "places": [
+        "hundreds",
+        "tens",
+        "ones"
+       ],
+       "counts": {
+        "hundreds": 8,
+        "tens": 1,
+        "ones": 5
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 815 - 100?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "815 - 100",
+      "right": 715,
+      "proof": "815 - 100 = 715",
+      "tiles": [
+       805,
+       715,
+       814
+      ],
+      "slip": 805,
+      "then": [
+       {
+        "op": "take",
+        "id": "p",
+        "place": "hundreds",
+        "n": 1
+       }
+      ],
+      "hint": "Take away one hundred.",
+      "not_yet": "Not quite yet. 100 is a hundred. Change the hundreds digit."
+     }
+    },
+    {
+     "say": "715!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Add or take 100? Only the hundreds digit changes!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "blocks",
+       "at": "full",
+       "hundreds": 3,
+       "tens": 4,
+       "ones": 7
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 347 + 100?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "347 + 100",
+      "right": 447,
+      "proof": "347 + 100 = 447",
+      "tiles": [
+       357,
+       447,
+       348
+      ],
+      "slip": 357,
+      "then": [
+       {
+        "op": "give",
+        "id": "b2",
+        "what": "hundreds",
+        "n": 1
+       }
+      ],
+      "hint": "Add one hundred.",
+      "not_yet": "Not quite yet. 100 more changes the hundreds digit.",
+      "after": [
+       {
+        "t": "447!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "100 more or less changes the hundreds."
+    }
+   ]
+  }
+ ]
+}

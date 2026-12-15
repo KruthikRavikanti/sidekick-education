@@ -1,0 +1,358 @@
+{
+ "id": "2-nbt-b-5-1",
+ "tag": "MATH · ADD WITH TENS",
+ "title": "Make a new ten",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.B.5-1",
+  "name": "Add two-digit numbers using place value",
+  "slip": "Forgets to make a new ten"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "47 + 38",
+  "problem": "47 + 38 = ?",
+  "kid_answer": "",
+  "answer": "85",
+  "open": true
+ },
+ "facts": [
+  "47 + 38 = 85",
+  "7 + 8 = 15",
+  "15 - 10 = 5",
+  "4 + 3 + 1 = 8",
+  "56 + 29 = 85",
+  "6 + 9 = 15",
+  "5 + 2 + 1 = 8",
+  "40 + 30 + 5 = 75",
+  "80 + 5 = 85"
+ ],
+ "trick": "Add the ones. 10 or more ones? Make a new ten and carry it over.",
+ "end": "85!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem in columns.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "column",
+         "at": "full",
+         "top": 47,
+         "bottom": 38,
+         "sign": "+"
+        }
+       ]
+      },
+      "47 plus 38. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is 47 + 38?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "47 + 38?",
+      "options": [
+       {
+        "id": "75",
+        "t": "75",
+        "hear": "75"
+       },
+       {
+        "id": "85",
+        "t": "85",
+        "hear": "85"
+       }
+      ],
+      "right": "85",
+      "hint": "7 + 8 is more than 10.",
+      "reply": {
+       "75": [
+        "Lots of kids forget the new ten.",
+        "7 + 8 is 15: that's a ten and 5 ones. The ten has to go somewhere!"
+       ],
+       "85": "Yes! Let's see the new ten."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Ones first: 7 + 8 = 15.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "c",
+         "place": "ones",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "15 is 1 ten and 5 ones. Write 5. Carry the 1 ten.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "ones",
+         "digit": 5,
+         "when": 0.3
+        },
+        {
+         "op": "note",
+         "id": "c",
+         "place": "tens",
+         "text": "1",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Tens: 4 + 3 + 1 = 8. So it's 85.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "c",
+         "place": "tens",
+         "when": 0.2
+        },
+        {
+         "op": "answer",
+         "id": "c",
+         "place": "tens",
+         "digit": 8,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "column",
+       "at": "full",
+       "top": 56,
+       "bottom": 29,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 56 + 29?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "56 + 29",
+      "right": 85,
+      "proof": "56 + 29 = 85",
+      "tiles": [
+       75,
+       85,
+       715
+      ],
+      "slip": 75,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c2",
+        "value": 85
+       }
+      ],
+      "hint": "6 + 9 is 15. Carry the ten.",
+      "not_yet": "Not quite yet. 6 + 9 = 15 makes a new ten. Add it to the tens."
+     }
+    },
+    {
+     "say": "85!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Add the ones. 10 or more ones? Make a new ten and carry it over!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "column",
+       "at": "full",
+       "top": 47,
+       "bottom": 38,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 47 + 38?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "47 + 38",
+      "right": 85,
+      "proof": "47 + 38 = 85",
+      "tiles": [
+       75,
+       85,
+       715
+      ],
+      "slip": 75,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c3",
+        "value": 85
+       }
+      ],
+      "hint": "7 + 8 = 15. Carry the ten.",
+      "not_yet": "Not quite yet. Don't forget the new ten from 7 + 8.",
+      "after": [
+       {
+        "t": "85!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Make a new ten when the ones add to 10 or more."
+    }
+   ]
+  }
+ ]
+}

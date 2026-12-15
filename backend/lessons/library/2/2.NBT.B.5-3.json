@@ -1,0 +1,370 @@
+{
+ "id": "2-nbt-b-5-3",
+ "tag": "MATH · CHECK IT",
+ "title": "Check with adding",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.B.5-3",
+  "name": "Use the relationship of addition and subtraction to check",
+  "slip": "Doesn't check whether the answer makes sense"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "70 - 26",
+  "problem": "Is 70 - 26 = 54?",
+  "kid_answer": "",
+  "answer": "No, it is 44",
+  "open": true
+ },
+ "facts": [
+  "54 + 26 = 80",
+  "44 + 26 = 70",
+  "70 - 26 = 44",
+  "35 + 28 = 63",
+  "63 - 28 = 35",
+  "4 + 6 = 10",
+  "5 + 2 + 1 = 8",
+  "5 + 8 = 13",
+  "3 + 2 + 1 = 6"
+ ],
+ "trick": "Subtracted? Add your answer back. You should land on the start.",
+ "end": "No! 70 - 26 is 44.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what someone wrote.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "70 - 26 = 54 ?"
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "Someone says 70 - 26 = 54. Is that right? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How can we check it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Check by...",
+      "options": [
+       {
+        "id": "again",
+        "t": "subtract again",
+        "hear": "subtract again"
+       },
+       {
+        "id": "add",
+        "t": "adding 54 + 26",
+        "hear": "adding 54 + 26"
+       }
+      ],
+      "right": "add",
+      "hint": "Adding undoes taking away.",
+      "reply": {
+       "again": [
+        "Lots of kids don't check, or just do it the same way again.",
+        "Adding undoes taking away. Add the answer back: 54 + 26."
+       ],
+       "add": "Yes! Let's add."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "c",
+       "piece": "column",
+       "at": "full",
+       "top": 54,
+       "bottom": 26,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "54 + 26 is 80.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "c",
+         "value": 80
+        }
+       ]
+      },
+      "We should get back to 70. 80 doesn't match, so 54 doesn't check out."
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c1",
+       "piece": "column",
+       "at": "full",
+       "top": 44,
+       "bottom": 26,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Try 44: 44 + 26 = 70. It matches! So 70 - 26 = 44.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "c1",
+         "value": 70
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c1"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "column",
+       "at": "full",
+       "top": 35,
+       "bottom": 28,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Ben says 63 - 28 = 35. Check it: what is 35 + 28?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "35 + 28",
+      "right": 63,
+      "proof": "35 + 28 = 63",
+      "tiles": [
+       53,
+       63,
+       73
+      ],
+      "slip": 53,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c2",
+        "value": 63
+       }
+      ],
+      "hint": "5 + 8 is 13. Carry the ten.",
+      "not_yet": "Not quite yet. 5 + 8 = 13 makes a new ten."
+     }
+    },
+    {
+     "say": "63! We got back to the start, so Ben is right."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Subtracted? Add your answer back. You should land on the start!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "column",
+       "at": "full",
+       "top": 44,
+       "bottom": 26,
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "So what is 70 - 26 really?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "70 - 26",
+      "right": 44,
+      "proof": "70 - 26 = 44",
+      "tiles": [
+       54,
+       44,
+       56
+      ],
+      "slip": 54,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c3",
+        "value": 70
+       }
+      ],
+      "hint": "Check: 44 + 26.",
+      "not_yet": "Not quite yet. 54 didn't check out. Which answer adds back to 70?",
+      "after": [
+       {
+        "t": "No! 70 - 26 is 44.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check subtraction by adding back."
+    }
+   ]
+  }
+ ]
+}

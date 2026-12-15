@@ -1,0 +1,383 @@
+{
+ "id": "2-nbt-b-9-1",
+ "tag": "MATH · EXPLAIN WITH TENS",
+ "title": "Say why it works",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.B.9-1",
+  "name": "Explain a strategy using place value",
+  "slip": "Lists steps without saying why"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "46 + 37",
+  "problem": "46 + 37 = ?",
+  "kid_answer": "",
+  "answer": "83",
+  "open": true
+ },
+ "facts": [
+  "46 + 37 = 83",
+  "40 + 30 = 70",
+  "6 + 7 = 13",
+  "70 + 13 = 83",
+  "85 - 30 = 55",
+  "80 - 30 = 50",
+  "50 + 5 = 55",
+  "4 + 3 = 7"
+ ],
+ "trick": "Split each number into tens and ones. Add tens with tens, ones with ones.",
+ "end": "83! Tens with tens, ones with ones.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a way to add with tens and ones.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "46 + 37"
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "How do we solve 46 + 37 with tens and ones? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Split into tens and ones. What are the tens?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The tens?",
+      "options": [
+       {
+        "id": "digits",
+        "t": "4 + 3",
+        "hear": "4 + 3"
+       },
+       {
+        "id": "tens",
+        "t": "40 + 30",
+        "hear": "40 + 30"
+       }
+      ],
+      "right": "tens",
+      "hint": "The 4 in 46 means 4 tens.",
+      "reply": {
+       "digits": [
+        "Lots of kids add the digits without saying what they mean.",
+        "The 4 means 4 tens, which is 40. The 3 means 30."
+       ],
+       "tens": "Yes! Let's explain each step."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "strategy",
+       "at": "full",
+       "a": 46,
+       "b": 37,
+       "how": "tens",
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Split them. 46 is 40 and 6. 37 is 30 and 7.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Tens with tens: 40 + 30 = 70. Ones with ones: 6 + 7 = 13.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Put them back together: 70 + 13 = 83.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "It works because 46 is 40 and 6, and 37 is 30 and 7.",
+       "do": [
+        {
+         "op": "note",
+         "id": "s",
+         "show": true,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "blocks",
+       "at": "full",
+       "tens": 8,
+       "ones": 5
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 85 - 30. Take away 3 tens. What's left?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "85 - 30",
+      "right": 55,
+      "proof": "85 - 30 = 55",
+      "tiles": [
+       55,
+       82,
+       65
+      ],
+      "slip": 82,
+      "then": [
+       {
+        "op": "take",
+        "id": "b",
+        "what": "tens",
+        "n": 3
+       }
+      ],
+      "hint": "8 tens take away 3 tens.",
+      "not_yet": "Not quite yet. 30 is 3 tens. The ones stay at 5."
+     }
+    },
+    {
+     "say": "55! 8 tens minus 3 tens is 5 tens."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Split each number into tens and ones. Add tens with tens, ones with ones!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "46 + 37"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Solve 46 + 37 with tens and ones."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "46 + 37",
+      "right": 83,
+      "proof": "70 + 13 = 83",
+      "tiles": [
+       73,
+       83,
+       713
+      ],
+      "slip": 73,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "s2",
+        "piece": "strategy",
+        "at": "full",
+        "a": 46,
+        "b": 37,
+        "how": "tens",
+        "sign": "+"
+       },
+       {
+        "op": "all",
+        "id": "s2"
+       }
+      ],
+      "hint": "70 + 13.",
+      "not_yet": "Not quite yet. Tens make 70. Ones make 13. Put them together.",
+      "after": [
+       {
+        "t": "83! Tens with tens, ones with ones.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tens with tens, ones with ones."
+    }
+   ]
+  }
+ ]
+}

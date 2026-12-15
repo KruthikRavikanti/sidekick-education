@@ -1,0 +1,370 @@
+{
+ "id": "2-nbt-b-7-2",
+ "tag": "MATH · SUBTRACT ACROSS ZERO",
+ "title": "Open a hundred",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.NBT.B.7-2",
+  "name": "Subtract 3-digit numbers, decomposing tens and hundreds",
+  "slip": "Gets stuck at a zero (403 - 156)"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "403 - 156",
+  "problem": "403 - 156 = ?",
+  "kid_answer": "",
+  "answer": "247",
+  "open": true
+ },
+ "facts": [
+  "403 - 156 = 247",
+  "13 - 6 = 7",
+  "9 - 5 = 4",
+  "3 - 1 = 2",
+  "500 - 238 = 262",
+  "247 + 156 = 403",
+  "300 + 100 = 400",
+  "90 + 10 = 100",
+  "262 + 238 = 500"
+ ],
+ "trick": "No tens to open? Open a hundred into 10 tens first.",
+ "end": "247!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem in columns.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "column",
+         "at": "full",
+         "top": 403,
+         "bottom": 156,
+         "sign": "−"
+        }
+       ]
+      },
+      "403 take away 156. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "3 take away 6 needs a ten, but there are 0 tens. What do we do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What do we do?",
+      "options": [
+       {
+        "id": "stuck",
+        "t": "skip it",
+        "hear": "skip it"
+       },
+       {
+        "id": "hundred",
+        "t": "open a hundred",
+        "hear": "open a hundred"
+       }
+      ],
+      "right": "hundred",
+      "hint": "A hundred is 10 tens.",
+      "reply": {
+       "stuck": [
+        "Lots of kids get stuck at the zero.",
+        "Open a hundred! It becomes 10 tens. Then open a ten."
+       ],
+       "hundred": "Yes! Let's open it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Open a hundred: 4 hundreds become 3. The 0 tens become 10 tens.",
+       "do": [
+        {
+         "op": "strike",
+         "id": "c",
+         "place": "hundreds",
+         "when": 0.2
+        },
+        {
+         "op": "note",
+         "id": "c",
+         "place": "hundreds",
+         "text": "3",
+         "when": 0.4
+        },
+        {
+         "op": "strike",
+         "id": "c",
+         "place": "tens",
+         "when": 0.6
+        },
+        {
+         "op": "note",
+         "id": "c",
+         "place": "tens",
+         "text": "10",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Now open a ten: 10 tens become 9. 3 ones become 13.",
+       "do": [
+        {
+         "op": "note",
+         "id": "c",
+         "place": "tens",
+         "text": "9",
+         "when": 0.3
+        },
+        {
+         "op": "note",
+         "id": "c",
+         "place": "ones",
+         "text": "13",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "13 - 6 = 7. 9 - 5 = 4. 3 - 1 = 2. It's 247.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "c",
+         "value": 247
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "column",
+       "at": "full",
+       "top": 500,
+       "bottom": 238,
+       "sign": "−"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is 500 - 238?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "500 - 238",
+      "right": 262,
+      "proof": "500 - 238 = 262",
+      "tiles": [
+       338,
+       262,
+       372
+      ],
+      "slip": 338,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c2",
+        "value": 262
+       }
+      ],
+      "hint": "Open a hundred, then a ten.",
+      "not_yet": "Not quite yet. Open a hundred into tens, then a ten into ones."
+     }
+    },
+    {
+     "say": "262!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "No tens to open? Open a hundred into 10 tens first!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "column",
+       "at": "full",
+       "top": 403,
+       "bottom": 156,
+       "sign": "−"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 403 - 156?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "403 - 156",
+      "right": 247,
+      "proof": "403 - 156 = 247",
+      "tiles": [
+       353,
+       247,
+       257
+      ],
+      "slip": 353,
+      "then": [
+       {
+        "op": "answer",
+        "id": "c3",
+        "value": 247
+       }
+      ],
+      "hint": "Open a hundred, then a ten.",
+      "not_yet": "Not quite yet. Check it: your answer plus 156 should make 403.",
+      "after": [
+       {
+        "t": "247!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Open a hundred to get tens."
+    }
+   ]
+  }
+ ]
+}

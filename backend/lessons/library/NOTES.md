@@ -101,3 +101,9 @@
 - Never write a.m. or p.m. in kid text: the sentence splitter breaks at the dot. Use AM and PM. Number line points need their own k names or the next point replaces the last.
 - dotplot and graph take big: true.
 - Number lines for count-on or skip-count questions: labels ends, plus a labeled start point, or the line shows the answer.
+
+## Grade 2 adding and subtracting (2.NBT.B)
+- Keep the problem and answer short (like "245 + 178 = ?" and "423"). Long ones overflow the top bar on phones. The lesson can explain the idea; the top bar only holds the problem.
+- A slip tile has to be the number the slip really makes. Writing each place's total without carrying: 358 + 276 gives 5|12|14 = 51214.
+- The strategy piece sizes itself for all its lines, so at one line it looks small and empty. Show the problem with a write piece first, then swap in the strategy piece when the lines start coming.
+- Don't use "easy" anywhere. "A friendly number" works instead.
