@@ -1,0 +1,76 @@
+{
+  "id": "rl-k-6-1",
+  "tag": "READING · WHO MADE THE BOOK",
+  "title": "Words by the author, pictures by the illustrator",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RL.K.6-1", "name": "Name the author and illustrator and what each does", "slip": "Thinks the illustrator writes the words"},
+  "source": {"label": "A problem like yours", "title": "The Lost Kite", "problem": "Who writes the words of a book: the author or the illustrator?", "kid_answer": "", "answer": "the author", "open": true},
+  "facts": [],
+  "trick": "Author writes. Illustrator draws. Look for by and pictures by on the cover.",
+  "end": "The author! Ana Ruiz wrote the words.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a storybook, The Lost Kite.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "bk", "piece": "book", "at": "full", "title": "The Lost Kite", "author": "Ana Ruiz", "illustrator": "Sam Lee", "icon": "kite", "big": true}]},
+        "Who writes the words? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Who do you think writes the words?"},
+      {"turn": {"type": "choose", "ask": "Who writes the words?",
+        "options": [{"id": "ill", "t": "the illustrator", "hear": "the illustrator"}, {"id": "author", "t": "the author", "hear": "the author"}],
+        "right": "author",
+        "hint": "Author and writer sound alike in their job.",
+        "reply": {
+          "ill": ["Illustrator is a long, important word, so lots of kids pick it.", "But the illustrator's job is pictures. Let's look at the cover."],
+          "author": "Yes. Let's find both names."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "Look at the cover. It says by Ana Ruiz.",
+        {"t": "By tells us the author. Ana Ruiz wrote the words.", "do": [{"op": "name", "id": "bk", "part": "author", "show": true, "when": 0.4}]},
+        "It also says pictures by Sam Lee.",
+        {"t": "Sam Lee is the illustrator. Sam drew the pictures.", "do": [{"op": "name", "id": "bk", "part": "illustrator", "show": true, "when": 0.4}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "bk"}]},
+      {"say": "Your turn! Tap the name of the person who drew the pictures."},
+      {"turn": {"type": "tap", "ask": "Tap who drew it", "on": "bk", "value": "illustrator",
+        "hint": "Look for the words pictures by.",
+        "not_yet": "Not quite yet. The illustrator's name comes after pictures by.",
+        "then": [{"op": "name", "id": "bk", "part": "illustrator", "show": true}],
+        "after": "Sam Lee, the illustrator!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Author writes. Illustrator draws. Look for by and pictures by on the cover!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "bk"}]},
+      {"say": ["Now back to the problem.", "Tap the name of the person who wrote the words."]},
+      {"turn": {"type": "tap", "ask": "Tap who wrote it", "on": "bk", "value": "author",
+        "hint": "Look for the word by, right under the picture.",
+        "not_yet": "Not quite yet. The author's name comes after by.",
+        "then": [{"op": "name", "id": "bk", "part": "author", "show": true}],
+        "after": [{"t": "The author! Ana Ruiz wrote the words.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Every book is made by an author and an illustrator, working together."}
+    ]}
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "rl-k-9-1",
+  "tag": "READING · COMPARE TWO STORIES",
+  "title": "How are their adventures the same?",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RL.K.9-1", "name": "Compare the adventures and experiences of characters in familiar stories", "slip": "Retells each story without comparing"},
+  "source": {"label": "A problem like yours", "title": "Pip and Sam", "problem": "Pip lost her hat. Sam lost his kite. How are their adventures the same?", "kid_answer": "", "answer": "both lost something and got it back", "open": true},
+  "facts": [],
+  "trick": "Line the two stories up. Look straight down: same or different?",
+  "end": "Both lost something and got it back!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are two stories, side by side.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "sr", "piece": "storyrows", "at": "full", "rows": [
+          {"name": "Pip", "icon": "duck", "panels": [{"icons": ["hat"], "text": "lost a hat"}, {"icons": ["dog"], "text": "Max found it"}, {"icons": ["heart"], "text": "was happy"}]},
+          {"name": "Sam", "icon": "bear", "panels": [{"icons": ["tree", "kite"], "text": "lost a kite"}, {"icons": ["owl"], "text": "Owl got it"}, {"icons": ["heart"], "text": "was happy"}]}
+        ]}]},
+        "Pip the duck lost her hat. Max found it. Pip was happy.",
+        "Sam the bear lost his kite in a tree. Owl got it down. Sam was happy.",
+        "How are their adventures the same? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Let's start with the end. How do both stories end?"},
+      {"turn": {"type": "choose", "ask": "Both stories end...",
+        "options": [{"id": "pip", "t": "Pip was happy", "hear": "Pip was happy"}, {"id": "both", "t": "both were happy", "hear": "both were happy"}],
+        "right": "both",
+        "hint": "Look at the end of both rows.",
+        "reply": {
+          "pip": ["That's true for Pip! Lots of kids tell one story at a time.", "To compare, we look at both stories together."],
+          "both": "Yes! You looked at both stories."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "Here's how to compare. Look straight down one part at a time.",
+        {"t": "At the end, Pip was happy. Sam was happy. Same!", "do": [{"op": "tagcol", "id": "sr", "col": 2, "as": "same", "when": 0.6}]},
+        {"t": "At the start, Pip lost a hat. Sam lost a kite.", "do": [{"op": "mark", "id": "sr", "part": "col0", "when": 0.2}]},
+        {"t": "A hat and a kite are different things, but both lost something. Same!", "do": [{"op": "tagcol", "id": "sr", "col": 0, "as": "same", "when": 0.7}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"say": "Your turn! One part is different. Tap that part."},
+      {"turn": {"type": "tap", "ask": "Tap what's different", "on": "sr", "right": [1],
+        "hint": "Who helped Pip? Who helped Sam?",
+        "not_yet": "Not quite yet. That part is the same in both. Find the part that changes.",
+        "then": [{"op": "tagcol", "id": "sr", "col": 1, "as": "different"}],
+        "after": "Max helped Pip, but Owl helped Sam. Different helpers!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Line the two stories up. Look straight down: same or different?"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "sr"}]},
+      {"say": ["Now back to the problem.", "How are Pip's and Sam's adventures the same?"]},
+      {"turn": {"type": "choose", "ask": "The same?", "must": true,
+        "options": [{"id": "both", "t": "both lost something", "hear": "both lost something and got it back"}, {"id": "hat", "t": "a hat got lost", "hear": "a hat got lost"}],
+        "right": "both",
+        "hint": "Look straight down the first part.",
+        "not_yet": "Not quite yet. Only Pip lost a hat. What happened to both?",
+        "then": [{"op": "tagcol", "id": "sr", "col": 0, "as": "same"}, {"op": "tagcol", "id": "sr", "col": 2, "as": "same"}],
+        "after": [{"t": "Both lost something and got it back!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Comparing means looking at both stories at once."}
+    ]}
+  ]
+}

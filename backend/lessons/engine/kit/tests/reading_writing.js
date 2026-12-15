@@ -29,3 +29,13 @@ r = run('argument', { claim: 'c', reasons: [{ t: 'r', ev: ['?'] }] }, [{ op: 'fi
 r = run('essay', { thesis: 'T', points: ['a', 'b', '?'] }, [{ op: 'fill', slot: 'p2', value: 'c' }]); ok('essay fill', r.s.v.p2 === 'c');
 r = run('senses', { senses: ['see', 'hear'], cards: ['bang', 'red'] }, [{ op: 'drop', card: 'red', bin: 0 }]); ok('senses drop', r.s.bins[0].cards[0] === 'red' && r.s.pool.join() === 'bang');
 r = run('tenses', { past: 'ran', present: 'runs', future: 'will run', sentence: '? fast, Sam.' }, [{ op: 'point', when: 'past' }]); has('tenses capital at start', r, 'Ran fast, Sam.');
+r = run('book', { title: 'The Lost Kite', author: 'Ana Ruiz', illustrator: 'Sam Lee', icon: 'kite', big: true }); ok('book big byline', /class="kt dk"[^>]*>by Ana Ruiz/.test(r.html) && /class="kt dk"[^>]*>pictures by Sam Lee/.test(r.html));
+r = run('book', { title: 'The Lost Kite', author: 'Ana Ruiz', illustrator: 'Sam Lee', icon: 'kite' }); ok('book small byline stays', /class="kt xs dk"[^>]*>pictures by Sam Lee/.test(r.html));
+// storyrows
+const SR = { rows: [{ name: 'Pip', icon: 'duck', panels: [{ icons: ['hat'], text: 'lost a hat' }, { icons: ['dog'], text: 'Max found it' }, { icons: ['heart'], text: 'happy' }] }, { name: 'Sam', icon: 'person', panels: [{ icons: ['kite'], text: 'lost a kite' }, { icons: ['person'], text: 'Dad got it' }, { icons: ['heart'], text: 'happy' }] }] };
+r = run('storyrows', SR); has('storyrows names', r, 'Pip'); ok('storyrows three columns', (r.html.match(/class="src/g) || []).length === 3); ok('storyrows width', P.storyrows.width(r.s) === 108 + 3 * 174);
+r = run('storyrows', SR, [{ op: 'tagcol', col: 0, as: 'same' }, { op: 'tagcol', col: 1, as: 'different' }]); ok('storyrows same tag', /srt same">same</.test(r.html)); ok('storyrows different tag', /srt diff">different</.test(r.html));
+r = run('storyrows', SR, [{ op: 'tagcol', col: 0, as: 'same' }, { op: 'clear' }]); ok('storyrows clear', !/srt same/.test(r.html));
+refuses('storyrows needs two rows', () => run('storyrows', { rows: [SR.rows[0]] }));
+refuses('storyrows rows match', () => run('storyrows', { rows: [SR.rows[0], { name: 'Sam', panels: [{ icons: ['kite'], text: 'a' }, { icons: ['kite'], text: 'b' }] }] }));
+refuses('storyrows text short', () => run('storyrows', { rows: [{ name: 'A', panels: [{ icons: ['kite'], text: 'this is far too long' }, { icons: ['kite'], text: 'b' }] }, { name: 'B', panels: [{ icons: ['kite'], text: 'a' }, { icons: ['kite'], text: 'b' }] }] }));

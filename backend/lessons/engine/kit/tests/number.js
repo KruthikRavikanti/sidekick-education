@@ -81,9 +81,9 @@ refuses('countboard more than 20', () => run('countboard', { n: 21 }));
 refuses('countboard count past the end', () => run('countboard', { n: 3 }, [{ op: 'count', n: 4 }]));
 r = run('countboard', { n: 9, layout: 'scatter' }, [{ op: 'count', n: 9 }]); ok('countboard scatter counts top to bottom', (() => { const at = P.countboard.place(r.s).at; const ys = r.s.order.map((k) => at[r.s.items.findIndex((it) => it.k === k)][1]); return ys.every((y, i) => i === 0 || Math.round(y / 40) >= Math.round(ys[i - 1] / 40)); })());
 // matchrows
-r = run('matchrows', { rows: [{ n: 5, icon: 'ball', wide: true, big: true, label: 'Row A' }, { n: 7, icon: 'ball', label: 'Row B' }] }, [{ op: 'pair' }, { op: 'extra' }]); ok('matchrows pairs five', r.s.pairs === 5 && (r.html.match(/<line /g) || []).length === 5); ok('matchrows rings two extra', (r.html.match(/mri ex/g) || []).length === 2);
+r = run('matchrows', { rows: [{ n: 5, icon: 'ball', wide: true, big: true, label: 'Row A' }, { n: 7, icon: 'ball', label: 'Row B' }] }, [{ op: 'pair' }, { op: 'extra' }]); ok('matchrows pairs five', r.s.pairs === 5 && (r.html.match(/<line /g) || []).length === 5); ok('matchrows rings two extra', (r.html.match(/mri mrx/g) || []).length === 2);
 ok('matchrows wide row reaches further', P.matchrows.left(r.s, 0, 4) > P.matchrows.left(r.s, 1, 6));
-r = run('matchrows', { rows: [{ n: 4 }, { n: 4 }] }, [{ op: 'pair', n: 2 }, { op: 'pair', n: 5 }, { op: 'extra' }, { op: 'count' }]); ok('matchrows same has no extra', r.s.pairs === 4 && (r.html.match(/mri ex/g) || []).length === 0); has('matchrows counts', r, '4');
+r = run('matchrows', { rows: [{ n: 4 }, { n: 4 }] }, [{ op: 'pair', n: 2 }, { op: 'pair', n: 5 }, { op: 'extra' }, { op: 'count' }]); ok('matchrows same has no extra', r.s.pairs === 4 && (r.html.match(/mri mrx/g) || []).length === 0); has('matchrows counts', r, '4');
 r = run('matchrows', { rows: [{ n: 3, wide: true }, { n: 6 }] }, [{ op: 'line' }]); ok('matchrows lined up stack', P.matchrows.left(r.s, 0, 2) === P.matchrows.left(r.s, 1, 2));
 r = run('matchrows', { rows: [{ n: 3 }, { n: 6 }] }); P.matchrows.tap(r.s, 'r1', 4); P.matchrows.tap(r.s, 'r1', 3); ok('matchrows taps per row', P.matchrows.picked(r.s, 'r1').join() === '3,4' && P.matchrows.picked(r.s, 'r0').length === 0);
 refuses('matchrows 13 in a row', () => run('matchrows', { rows: [{ n: 13 }, { n: 2 }] }));

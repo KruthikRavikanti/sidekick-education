@@ -1,0 +1,78 @@
+{
+  "id": "rl-k-7-1",
+  "tag": "READING · PICTURES IN STORIES",
+  "title": "Which part does the picture show?",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RL.K.7-1", "name": "Describe how pictures connect to the story", "slip": "Describes the picture without linking it to the words"},
+  "source": {"label": "A problem like yours", "title": "Picture match", "problem": "A picture shows Max the dog with a hat. What part of Pip's Hat does it show?", "kid_answer": "", "answer": "Max found the hat", "open": true},
+  "facts": [],
+  "trick": "Who is in the picture? Find that part of the story.",
+  "end": "Max found the hat! The picture shows that part.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a picture from Pip's Hat.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "dog", "label": "Max"}, {"n": 1, "icon": "hat", "label": "hat"}], "count": false, "big": true}]},
+        "What part of the story does it show? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What does this picture show?"},
+      {"turn": {"type": "choose", "ask": "It shows...",
+        "options": [{"id": "dog", "t": "a dog", "hear": "a dog"}, {"id": "found", "t": "Max finding the hat", "hear": "Max finding the hat"}],
+        "right": "found",
+        "hint": "Which dog is it, and what does he do in the story?",
+        "reply": {
+          "dog": ["It is a dog, and lots of kids stop there.", "But which part of the story is it? Let's connect it."],
+          "found": "Yes! Let's see how you knew."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "Pip's Hat", "sentences": ["Pip the duck lost her hat at the park.", "Max the dog found it on a bench.", "Pip was so happy!"]}]},
+      {"say": [
+        "The picture shows a dog with a hat. Which dog? Max!",
+        {"t": "What does Max do in the story? Max the dog found it on a bench.", "do": [{"op": "light", "id": "ev", "i": 1, "style": "sun", "when": 0.4}]},
+        "So the picture shows the part where Max finds the hat."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev"}, {"op": "put", "id": "p2", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "duck", "label": "Pip"}, {"n": 1, "icon": "heart", "label": "happy"}], "count": false, "big": true}]},
+      {"say": "Your turn! This picture shows Pip with a big heart. What part of the story is it?"},
+      {"turn": {"type": "choose", "ask": "It shows...", "must": true,
+        "options": [{"id": "lost", "t": "Pip lost her hat", "hear": "Pip lost her hat"}, {"id": "happy", "t": "Pip was happy", "hear": "Pip was so happy"}],
+        "right": "happy",
+        "hint": "A heart means feeling good.",
+        "not_yet": "Not quite yet. Losing a hat isn't happy. Which part is?",
+        "after": "Pip was so happy! That's the end of the story."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Who is in the picture? Find that part of the story!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p2"}, {"op": "put", "id": "p3", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "dog", "label": "Max"}, {"n": 1, "icon": "hat", "label": "hat"}], "count": false, "big": true}]},
+      {"say": ["Now back to the problem.", "What part of Pip's Hat does this picture show?"]},
+      {"turn": {"type": "choose", "ask": "It shows...", "must": true,
+        "options": [{"id": "lost", "t": "Pip lost her hat", "hear": "Pip lost her hat"}, {"id": "found", "t": "Max found the hat", "hear": "Max found the hat"}, {"id": "happy", "t": "Pip was happy", "hear": "Pip was happy"}],
+        "right": "found",
+        "hint": "Max is the one in the picture.",
+        "not_yet": "Not quite yet. What does Max do in the story?",
+        "after": [{"t": "Max found the hat! The picture shows that part.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Every picture shows a part of the story."}
+    ]}
+  ]
+}

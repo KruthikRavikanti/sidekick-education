@@ -54,3 +54,10 @@
 - `evidence` takes `big: true` (bigger print, narrower card). Use it in K to 2 so the sentences can be read on a phone.
 - Turn cards: keep the ask under about 20 characters when options are long, and option text under about 18. The robot fails a card whose question wraps past two lines.
 - `storypage` takes `bigpic: true` when the lesson is about the picture. `venn` has no write op: give it the card and drop it.
+
+## Dec 14 (K reading, RL.K.6 to 9)
+- After every kit rebuild, read the "problem(s)" count. Four style clashes had crept in (bookparts .bk/.pt, matchrows .ex, storypage .pic). Renamed to bpb/bpt, mrx/mrk, spic. Piece ops must not share a board op name (mark, put, show...): storyrows uses tagcol.
+- matchrows rings used box-shadow; switched to outline (no shadows rule).
+- book piece: big: true gives readable bylines on small screens. Use it whenever a turn asks about the author or illustrator.
+- New piece storyrows: two stories as rows of picture panels lined up part by part. Columns tap, tagcol marks same or different. Good for RL.K.9, RL.1.9, RL.2.9 and any compare-two-versions lesson for young readers. twotexts is too wordy for K.
+- A "picture shows" lesson needs the picture to show the event, not just the character (Max plus the hat, not Max alone).
