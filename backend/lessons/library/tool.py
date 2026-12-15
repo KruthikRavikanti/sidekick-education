@@ -113,6 +113,17 @@ def sheet(folder_path, out):
     for p in ph:
         canvas.paste(p, (x, 0))
         x += p.size[0] + 8
+    # the Watch part, line by line, in a strip underneath (three across)
+    watch = [Image.open(folder_path / n) for n in sorted(p.name for p in folder_path.glob('watch*.png'))]
+    if watch:
+        ww = (width - 16) // 3
+        wt = [im.resize((ww, int(im.size[1] * ww / im.size[0]))) for im in watch]
+        wh = wt[0].size[1]
+        full = Image.new('RGB', (width, canvas.size[1] + 8 + ((len(wt) + 2) // 3) * (wh + 8)), (243, 236, 219))
+        full.paste(canvas, (0, 0))
+        for i, t in enumerate(wt):
+            full.paste(t, ((i % 3) * (ww + 8), canvas.size[1] + 8 + (i // 3) * (wh + 8)))
+        canvas = full
     canvas.save(out, quality=78)
 
 

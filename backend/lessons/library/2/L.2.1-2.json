@@ -1,0 +1,342 @@
+{
+ "id": "l-2-1-2",
+ "tag": "WRITING · MORE THAN ONE",
+ "title": "Some words change inside",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.1-2",
+  "name": "Form irregular plural nouns (feet, children, teeth)",
+  "slip": "Writes foots or childs"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "One foot, two feet",
+  "problem": "One foot, two ___. One child, two ___.",
+  "kid_answer": "",
+  "answer": "feet, children",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Some words don't add s. They change: foot, feet. child, children. tooth, teeth.",
+ "end": "Children!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a blank.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "One foot, two [a]."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "One foot, two blank. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "One foot, two blank. Which word fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Two ___",
+      "options": [
+       {
+        "id": "foots",
+        "t": "foots",
+        "hear": "foots"
+       },
+       {
+        "id": "feet",
+        "t": "feet",
+        "hear": "feet"
+       }
+      ],
+      "right": "feet",
+      "hint": "Say it out loud.",
+      "reply": {
+       "foots": [
+        "Lots of kids just add an s.",
+        "But foot changes inside: one foot, two feet."
+       ],
+       "feet": "Yes! Let's see more words like that."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w1",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "one cat, two cats"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Most words just add s. One cat, two cats.",
+      {
+       "t": "But some words change inside. One foot, two feet.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "one foot, two feet",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "One tooth, two teeth.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "one tooth, two teeth",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "One child, two children.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "one child, two children",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "One mouse, two [a]."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! One mouse, two blank."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Two ___",
+      "tiles": [
+       "mouses",
+       "mice"
+      ],
+      "right": "mice",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "This one changes inside too.",
+      "not_yet": "Not quite yet. Mouse changes inside, like foot and feet.",
+      "after": "Mice!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some words don't add s. They change: foot, feet. child, children. tooth, teeth!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "One child, two [a]."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "One child, two blank."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Two ___",
+      "tiles": [
+       "childs",
+       "children",
+       "childrens"
+      ],
+      "right": "children",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "Child changes inside.",
+      "not_yet": "Not quite yet. Say it out loud: one child, two...",
+      "after": [
+       {
+        "t": "Children!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Some words change inside instead of adding s."
+    }
+   ]
+  }
+ ]
+}

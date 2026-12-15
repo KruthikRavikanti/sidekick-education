@@ -1,0 +1,351 @@
+{
+ "id": "l-2-2-3",
+ "tag": "WRITING · APOSTROPHES",
+ "title": "The little mark",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.2-3",
+  "name": "Use apostrophes for contractions and possessives",
+  "slip": "Writes its for it is"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "It's raining",
+  "problem": "___ raining. (it is)",
+  "kid_answer": "",
+  "answer": "It's",
+  "open": true
+ },
+ "facts": [],
+ "trick": "It's with the little mark means it is. The mark sits where letters drop out.",
+ "end": "It's raining!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a blank.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "[a] raining."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Blank raining. It means it is. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word means it is?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It is",
+      "options": [
+       {
+        "id": "its",
+        "t": "its",
+        "hear": "its"
+       },
+       {
+        "id": "it's",
+        "t": "it's",
+        "hear": "it's with the mark"
+       }
+      ],
+      "right": "it's",
+      "hint": "Look for the little mark.",
+      "reply": {
+       "its": [
+        "Lots of kids leave out the little mark.",
+        "It's with the mark means it is."
+       ],
+       "it's": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "ct",
+       "piece": "contraction",
+       "at": "full",
+       "words": [
+        "it",
+        "is"
+       ],
+       "short": "it's"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "It is. The i in is drops out.",
+       "do": [
+        {
+         "op": "missing",
+         "id": "ct",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The little mark takes its place. It's.",
+       "do": [
+        {
+         "op": "squeeze",
+         "id": "ct",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The mark can also show who owns something. Mia's hat.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "ct"
+        },
+        {
+         "op": "put",
+         "id": "po",
+         "piece": "possessive",
+         "at": "full",
+         "owner": "Mia",
+         "thing": "hat",
+         "icon": "hat"
+        },
+        {
+         "op": "own",
+         "id": "po",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "po"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "This is [a] hat."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The hat belongs to Mia. This is blank hat."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "___ hat",
+      "tiles": [
+       "Mias",
+       "Mia's"
+      ],
+      "right": "Mia's",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Show it belongs to Mia.",
+      "not_yet": "Not quite yet. Add the little mark before the s.",
+      "after": "Mia's hat!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "It's with the little mark means it is. The mark sits where letters drop out!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "[a] raining."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Blank raining. It means it is."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "___ raining",
+      "tiles": [
+       "Its",
+       "It's"
+      ],
+      "right": "It's",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "It is.",
+      "not_yet": "Not quite yet. It is needs the little mark.",
+      "after": [
+       {
+        "t": "It's raining!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The mark shows where letters dropped out."
+    }
+   ]
+  }
+ ]
+}

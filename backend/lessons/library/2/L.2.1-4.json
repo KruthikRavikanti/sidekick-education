@@ -1,0 +1,345 @@
+{
+ "id": "l-2-1-4",
+ "tag": "WRITING · YESTERDAY WORDS",
+ "title": "Some action words change",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.1-4",
+  "name": "Form past tense of irregular verbs (sat, hid, told)",
+  "slip": "Writes sitted or telled"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sit and sat",
+  "problem": "Today I sit. Yesterday I ___.",
+  "kid_answer": "",
+  "answer": "sat",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Some action words don't add ed. Say it out loud: sit, sat. tell, told. hide, hid.",
+ "end": "Sat!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Today I sit.",
+          "Yesterday I [a]."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Today I sit. Yesterday I blank. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word fits? Yesterday I blank."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Yesterday I ___",
+      "options": [
+       {
+        "id": "sitted",
+        "t": "sitted",
+        "hear": "sitted"
+       },
+       {
+        "id": "sat",
+        "t": "sat",
+        "hear": "sat"
+       }
+      ],
+      "right": "sat",
+      "hint": "Say it out loud.",
+      "reply": {
+       "sitted": [
+        "Lots of kids add ed to every action word.",
+        "But sit changes inside: yesterday I sat."
+       ],
+       "sat": "Yes! Let's see more words like that."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w1",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "walk, walked"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Lots of action words add ed for yesterday. Walk, walked.",
+      {
+       "t": "Some words change instead. Sit, sat.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "sit, sat",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Tell, told.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "tell, told",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Hide, hid.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "hide, hid",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Today I tell.",
+        "Yesterday I [a]."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Today I tell. Yesterday I blank."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Yesterday I ___",
+      "tiles": [
+       "telled",
+       "told"
+      ],
+      "right": "told",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Say it out loud.",
+      "not_yet": "Not quite yet. Tell changes inside, like sit and sat.",
+      "after": "Told!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some action words don't add ed. Say it out loud: sit, sat. tell, told. hide, hid!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Today I sit.",
+        "Yesterday I [a]."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Today I sit. Yesterday I blank."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Yesterday I ___",
+      "tiles": [
+       "sitted",
+       "sat",
+       "sits"
+      ],
+      "right": "sat",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "Sit changes inside.",
+      "not_yet": "Not quite yet. Say it out loud: today I sit, yesterday I...",
+      "after": [
+       {
+        "t": "Sat!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Some action words change instead of adding ed."
+    }
+   ]
+  }
+ ]
+}

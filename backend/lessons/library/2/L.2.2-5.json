@@ -1,0 +1,392 @@
+{
+ "id": "l-2-2-5",
+ "tag": "SPELLING · CHECK IT",
+ "title": "Not sure? Look it up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.2-5",
+  "name": "Check spellings with beginning dictionaries",
+  "slip": "Never checks a spelling"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Because",
+  "problem": "Which is spelled right: becuz or because?",
+  "kid_answer": "",
+  "answer": "because",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Not sure how to spell it? Check a word wall or a dictionary.",
+ "end": "Because!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two ways to spell it.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "becuz",
+          "because"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which one is spelled right? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Not sure how to spell a word? What can you do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Not sure?",
+      "options": [
+       {
+        "id": "guess",
+        "t": "just guess",
+        "hear": "just guess"
+       },
+       {
+        "id": "look",
+        "t": "look it up",
+        "hear": "look it up"
+       }
+      ],
+      "right": "look",
+      "hint": "Where are words spelled for you?",
+      "reply": {
+       "guess": [
+        "Lots of kids just guess and move on.",
+        "A word wall or a dictionary can tell you for sure."
+       ],
+       "look": "Yes! Let's look it up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "because",
+       "say": "bee KUZ",
+       "kind": "joining word",
+       "meanings": [
+        "for the reason that"
+       ],
+       "guides": [
+        "beach",
+        "bell"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Because starts with the letters b and e. Find the b pages.",
+       "do": [
+        {
+         "op": "guides",
+         "id": "d",
+         "when": 0.3
+        }
+       ]
+      },
+      "The words at the top tell what's on the page. Beach to bell. Because fits in between.",
+      {
+       "t": "There it is. b e c a u s e.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "meaning": 1,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "frend",
+        "friend"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is spelled right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spelled right?",
+      "must": true,
+      "options": [
+       {
+        "id": "frend",
+        "t": "frend",
+        "hear": "frend"
+       },
+       {
+        "id": "friend",
+        "t": "friend",
+        "hear": "friend"
+       }
+      ],
+      "right": "friend",
+      "hint": "Check it in the dictionary.",
+      "not_yet": "Not quite yet. It sounds like frend, but there's a sneaky i.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "d2",
+        "piece": "dictionary",
+        "at": "full",
+        "word": "friend",
+        "say": "FREND",
+        "kind": "noun",
+        "meanings": [
+         "a person you like"
+        ],
+        "guides": [
+         "free",
+         "frog"
+        ]
+       }
+      ],
+      "after": "Friend, with an i!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Not sure how to spell it? Check a word wall or a dictionary!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "becuz",
+        "because"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is spelled right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spelled right?",
+      "must": true,
+      "options": [
+       {
+        "id": "becuz",
+        "t": "becuz",
+        "hear": "becuz"
+       },
+       {
+        "id": "because",
+        "t": "because",
+        "hear": "because"
+       }
+      ],
+      "right": "because",
+      "hint": "Look it up.",
+      "not_yet": "Not quite yet. Check the dictionary page.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "d3",
+        "piece": "dictionary",
+        "at": "full",
+        "word": "because",
+        "say": "bee KUZ",
+        "kind": "joining word",
+        "meanings": [
+         "for the reason that"
+        ],
+        "guides": [
+         "beach",
+         "bell"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Because!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Not sure? Check it."
+    }
+   ]
+  }
+ ]
+}

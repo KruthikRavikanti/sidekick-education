@@ -1,0 +1,336 @@
+{
+ "id": "l-2-1-5",
+ "tag": "WRITING · QUICK OR QUICKLY",
+ "title": "Thing or action?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.1-5",
+  "name": "Choose adjectives or adverbs correctly",
+  "slip": "Writes \"runs quick\""
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "She runs quickly",
+  "problem": "She runs ___. (quick or quickly)",
+  "kid_answer": "",
+  "answer": "quickly",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Telling about a thing? Quick. Telling how someone does something? Add ly: quickly.",
+ "end": "Quickly!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a blank.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "She runs [a]."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "She runs blank. Quick or quickly? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word fits? She runs blank."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "She runs ___",
+      "options": [
+       {
+        "id": "quick",
+        "t": "quick",
+        "hear": "quick"
+       },
+       {
+        "id": "quickly",
+        "t": "quickly",
+        "hear": "quickly"
+       }
+      ],
+      "right": "quickly",
+      "hint": "Does it tell how she runs?",
+      "reply": {
+       "quick": [
+        "Lots of kids say runs quick.",
+        "But this word tells how she runs. Telling how needs ly: quickly."
+       ],
+       "quickly": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w1",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "a quick fox"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Quick can tell about a thing. A quick fox.",
+      {
+       "t": "When the word tells how someone does something, add ly. She runs quickly.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "She runs quickly.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Same with quiet. A quiet dog. It walks quietly.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "a quiet dog",
+         "when": 0.3
+        },
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "It walks quietly.",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "It is a [a] dog."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! It is a blank dog. Quiet or quietly?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "A ___ dog",
+      "tiles": [
+       "quiet",
+       "quietly"
+      ],
+      "right": "quiet",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "This word tells about the dog.",
+      "not_yet": "Not quite yet. It tells about a thing, the dog. No ly.",
+      "after": "Quiet! It tells about the dog."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Telling about a thing? Quick. Telling how someone does something? Add ly: quickly!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "She runs [a]."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "She runs blank."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "She runs ___",
+      "tiles": [
+       "quick",
+       "quickly"
+      ],
+      "right": "quickly",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "It tells how she runs.",
+      "not_yet": "Not quite yet. Telling how she runs needs ly.",
+      "after": [
+       {
+        "t": "Quickly!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Telling how someone does something? Add ly."
+    }
+   ]
+  }
+ ]
+}

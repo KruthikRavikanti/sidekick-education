@@ -1,0 +1,351 @@
+{
+ "id": "l-2-1-1",
+ "tag": "WRITING · GROUP WORDS",
+ "title": "Every group has a name",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.1-1",
+  "name": "Use collective nouns (group)",
+  "slip": "Says \"a bunch of\" for every group"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A flock of birds",
+  "problem": "A ___ of birds flew by.",
+  "kid_answer": "",
+  "answer": "flock",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Groups have their own names: a flock of birds, a team of players, a school of fish.",
+ "end": "Flock! A flock of birds.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a blank.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A [a] of birds flew by."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A blank of birds flew by. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word fits? A blank of birds flew by."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A ___ of birds",
+      "options": [
+       {
+        "id": "bunch",
+        "t": "bunch",
+        "hear": "bunch"
+       },
+       {
+        "id": "flock",
+        "t": "flock",
+        "hear": "flock"
+       }
+      ],
+      "right": "flock",
+      "hint": "Birds have their own group word.",
+      "reply": {
+       "bunch": [
+        "Lots of kids say a bunch of for everything.",
+        "But birds have their own group word: a flock."
+       ],
+       "flock": "Yes! Let's see more group words."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "collective",
+       "at": "full",
+       "group": "flock",
+       "of": "birds",
+       "n": 6
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Lots of birds flying together make a flock.",
+       "do": [
+        {
+         "op": "gather",
+         "id": "g",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A flock counts as one group.",
+       "do": [
+        {
+         "op": "one",
+         "id": "g",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Players on the same side make a team.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "g"
+        },
+        {
+         "op": "put",
+         "id": "g2",
+         "piece": "collective",
+         "at": "full",
+         "group": "team",
+         "of": "players",
+         "n": 5
+        },
+        {
+         "op": "gather",
+         "id": "g2",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A [a] of fish swam by."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A blank of fish swam by. Which group word fits?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "A ___ of fish",
+      "tiles": [
+       "school",
+       "bunch",
+       "flock"
+      ],
+      "right": "school",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Fish swim in a group like a class.",
+      "not_yet": "Not quite yet. A group of fish has a funny name, like a place you learn.",
+      "after": "A school of fish!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Groups have their own names: a flock of birds, a team of players, a school of fish!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A [a] of birds flew by."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A blank of birds flew by."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "A ___ of birds",
+      "tiles": [
+       "bunch",
+       "flock",
+       "team"
+      ],
+      "right": "flock",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "Birds fly in a...",
+      "not_yet": "Not quite yet. Which word is the group name for birds?",
+      "after": [
+       {
+        "t": "Flock! A flock of birds.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the group's own name."
+    }
+   ]
+  }
+ ]
+}

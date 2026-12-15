@@ -1,0 +1,340 @@
+{
+ "id": "l-2-1-6",
+ "tag": "WRITING · JOIN SENTENCES",
+ "title": "One joining word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.1-6",
+  "name": "Write and expand simple and compound sentences",
+  "slip": "Strings ideas together with and, and, and"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "It rained",
+  "problem": "Join: It rained. We stayed in.",
+  "kid_answer": "",
+  "answer": "It rained, so we stayed in.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Join two ideas with a comma and one joining word: so, but, and. Then stop!",
+ "end": "It rained, so we stayed in.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two short sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "cb",
+         "piece": "combine",
+         "at": "full",
+         "a": "It rained.",
+         "b": "We stayed in.",
+         "joiners": [
+          "so",
+          "but"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Let's join these two sentences. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which joining word fits best?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Join with...",
+      "options": [
+       {
+        "id": "but",
+        "t": "but",
+        "hear": "but"
+       },
+       {
+        "id": "so",
+        "t": "so",
+        "hear": "so"
+       }
+      ],
+      "right": "so",
+      "hint": "Why did we stay in?",
+      "reply": {
+       "but": [
+        "Lots of kids grab any joining word.",
+        "But is for a surprise. The rain is why we stayed in, so we use so."
+       ],
+       "so": "Yes! Let's join them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The rain is the reason. So tells what happened because of it.",
+       "do": [
+        {
+         "op": "join",
+         "id": "cb",
+         "with": "so",
+         "when": 0.4
+        }
+       ]
+      },
+      "A comma, then so. One joining word is enough. Don't keep adding and, and, and.",
+      {
+       "t": "You can also make a sentence longer with details. The dog barked.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "cb"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The dog barked."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Which dog? How? The little dog barked loudly.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w1",
+         "text": "The little dog barked loudly.",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "cb2",
+       "piece": "combine",
+       "at": "full",
+       "a": "I was hungry.",
+       "b": "I ate a snack.",
+       "joiners": [
+        "so",
+        "but"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! I was hungry. I ate a snack. Join them."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Join with...",
+      "tiles": [
+       "so",
+       "but"
+      ],
+      "right": "so",
+      "into": {
+       "id": "cb2",
+       "slot": "joiner"
+      },
+      "hint": "Being hungry is the reason.",
+      "not_yet": "Not quite yet. Being hungry is why I ate. Which word tells that?",
+      "after": "I was hungry, so I ate a snack."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Join two ideas with a comma and one joining word: so, but, and. Then stop!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cb2"
+      },
+      {
+       "op": "put",
+       "id": "cb3",
+       "piece": "combine",
+       "at": "full",
+       "a": "It rained.",
+       "b": "We stayed in.",
+       "joiners": [
+        "so",
+        "but"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "It rained. We stayed in. Join them."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Join with...",
+      "tiles": [
+       "so",
+       "but"
+      ],
+      "right": "so",
+      "into": {
+       "id": "cb3",
+       "slot": "joiner"
+      },
+      "hint": "The rain is the reason.",
+      "not_yet": "Not quite yet. The rain is why we stayed in.",
+      "after": [
+       {
+        "t": "It rained, so we stayed in.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A comma and one joining word."
+    }
+   ]
+  }
+ ]
+}

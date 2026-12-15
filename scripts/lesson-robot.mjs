@@ -68,12 +68,16 @@ async function playThrough(mode) {
     if (!loaded) { run.errors.push(trouble.errors[0] || 'the page never loaded its lesson'); return run; }
     await page.waitForTimeout(300);
     const parts = await page.evaluate(() => S.L.parts.length);
+    if (mode === 'right' && outDir) await page.evaluate(() => { window.__botStop = true; });
     await page.evaluate(() => { void start(0); });
     const began = Date.now();
     let ended = false;
+    let said = 0, watchShots = 0;
     while (Date.now() - began < BUDGET_MS) {
       const info = await page.evaluate(() => __bot.info());
       if (info.ended) { ended = true; break; }
+      // The Watch part has no turns, so take a picture each time one of its lines finishes (up to 6), for the contact sheet.
+      if (mode === 'right' && outDir && info.said !== said) { said = info.said; if (watchShots < 8) { watchShots += 1; await page.waitForTimeout(450); await shot(page, `watch${watchShots}`); } await page.evaluate(() => { S.playing = true; }); }
       // A lesson that stopped with an error will never reach its end. Say so now instead of waiting.
       if (await page.evaluate(() => (window.__errors || []).some((line) => String(line).startsWith('lesson stopped')))) break;
       if (info.turn) {

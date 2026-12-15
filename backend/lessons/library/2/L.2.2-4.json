@@ -1,0 +1,373 @@
+{
+ "id": "l-2-2-4",
+ "tag": "SPELLING · PATTERNS",
+ "title": "Where does it go?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.2-4",
+  "name": "Generalize spelling patterns (cage to badge, boy to boil)",
+  "slip": "Spells by sound alone, like boyl or baj"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Boil",
+  "problem": "Spell boil: b __ l (oi or oy)",
+  "kid_answer": "",
+  "answer": "boil",
+  "open": true
+ },
+ "facts": [],
+ "trick": "oy goes at the end: boy, toy. oi goes in the middle: boil, coin.",
+ "end": "Boil!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the word with a blank.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "b[a]l"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Boil. Which letters make the middle sound? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How do you spell boil?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spell boil",
+      "options": [
+       {
+        "id": "boyl",
+        "t": "boyl",
+        "hear": "boyl"
+       },
+       {
+        "id": "boil",
+        "t": "boil",
+        "hear": "boil"
+       }
+      ],
+      "right": "boil",
+      "hint": "The sound is in the middle.",
+      "reply": {
+       "boyl": [
+        "Lots of kids spell it just like it sounds.",
+        "But this sound has a pattern. In the middle, it's oi."
+       ],
+       "boil": "Yes! Let's see the pattern."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "soundspell",
+       "at": "full",
+       "sound": "oy sound",
+       "spellings": [
+        {
+         "s": "oy",
+         "word": "boy"
+        },
+        {
+         "s": "oi",
+         "word": "coin"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "At the end of a word, use oy. Boy, toy.",
+       "do": [
+        {
+         "op": "color",
+         "id": "s",
+         "i": 0,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "In the middle, use oi. Coin, boil.",
+       "do": [
+        {
+         "op": "color",
+         "id": "s",
+         "i": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Patterns help with j at the end too. Cage, badge.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "s2",
+         "piece": "soundspell",
+         "at": "full",
+         "sound": "j at the end",
+         "spellings": [
+          {
+           "s": "ge",
+           "word": "cage"
+          },
+          {
+           "s": "dge",
+           "word": "badge"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "A short sound before it, like badge, gets dge.",
+       "do": [
+        {
+         "op": "color",
+         "id": "s2",
+         "i": 1,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "bri[a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The i in bridge is short. How do you spell bridge?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "bri___",
+      "tiles": [
+       "ge",
+       "dge"
+      ],
+      "right": "dge",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "Short sound before it.",
+      "not_yet": "Not quite yet. After a short sound, like in badge, use dge.",
+      "after": "Bridge!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "oy goes at the end: boy, toy. oi goes in the middle: boil, coin!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "b[a]l"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Spell boil."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "b___l",
+      "tiles": [
+       "oy",
+       "oi"
+      ],
+      "right": "oi",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "The sound is in the middle.",
+      "not_yet": "Not quite yet. In the middle of a word, use oi.",
+      "after": [
+       {
+        "t": "Boil!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "oy at the end, oi in the middle."
+    }
+   ]
+  }
+ ]
+}

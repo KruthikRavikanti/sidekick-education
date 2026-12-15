@@ -1,0 +1,346 @@
+{
+ "id": "l-2-2-2",
+ "tag": "WRITING · LETTERS",
+ "title": "Commas say hi and bye",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.2-2",
+  "name": "Use commas in greetings and closings of letters",
+  "slip": "Leaves out the commas"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A letter to Grandma",
+  "problem": "Add commas: Dear Grandma ... Love Sam",
+  "kid_answer": "",
+  "answer": "Dear Grandma, ... Love, Sam",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A comma goes after the greeting and after the closing.",
+ "end": "Dear Grandma, with a comma!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a letter.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Dear Grandma",
+          "Thank you for the kite.",
+          "Love",
+          "Sam"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "This letter needs commas. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where does the first comma go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Comma after...",
+      "options": [
+       {
+        "id": "dear",
+        "t": "Dear",
+        "hear": "Dear"
+       },
+       {
+        "id": "grandma",
+        "t": "Grandma",
+        "hear": "Grandma"
+       }
+      ],
+      "right": "grandma",
+      "hint": "The comma comes after the whole greeting.",
+      "reply": {
+       "dear": [
+        "Lots of kids leave the comma out, or put it after Dear.",
+        "The comma goes after the whole greeting: Dear Grandma, then the comma."
+       ],
+       "grandma": "Yes! Let's fix the letter."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "l",
+       "piece": "letter",
+       "at": "full",
+       "date": "May 4",
+       "greeting": "Dear Grandma,",
+       "body": "Thank you for the kite. It flies so high!",
+       "closing": "Love,",
+       "signature": "Sam"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "The greeting says hi. A comma goes after it.",
+       "do": [
+        {
+         "op": "name",
+         "id": "l",
+         "part": "greeting",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The closing says bye. A comma goes after it too.",
+       "do": [
+        {
+         "op": "name",
+         "id": "l",
+         "part": "closing",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Then your name. No comma there.",
+       "do": [
+        {
+         "op": "name",
+         "id": "l",
+         "part": "signature",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "l"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "[a]",
+        "Max"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Pick the closing for Max's letter."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Closing",
+      "tiles": [
+       "Your friend,",
+       "Your, friend"
+      ],
+      "right": "Your friend,",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "The comma goes after the whole closing.",
+      "not_yet": "Not quite yet. The comma comes at the end of the closing.",
+      "after": "Your friend, Max!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A comma goes after the greeting and after the closing!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "[a]",
+        "Thank you for the kite."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Pick the greeting with the comma in the right spot."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Greeting",
+      "tiles": [
+       "Dear, Grandma",
+       "Dear Grandma,"
+      ],
+      "right": "Dear Grandma,",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "After the whole greeting.",
+      "not_yet": "Not quite yet. The comma goes after Grandma.",
+      "after": [
+       {
+        "t": "Dear Grandma, with a comma!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A comma after hi, a comma after bye."
+    }
+   ]
+  }
+ ]
+}

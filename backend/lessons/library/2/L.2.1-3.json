@@ -1,0 +1,357 @@
+{
+ "id": "l-2-1-3",
+ "tag": "WRITING · MYSELF, HIMSELF",
+ "title": "Him plus self",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.1-3",
+  "name": "Use reflexive pronouns (myself, ourselves)",
+  "slip": "Writes hisself or theirselves"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "He built it",
+  "problem": "He built it all by ___.",
+  "kid_answer": "",
+  "answer": "himself",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Him plus self is himself. Them plus selves is themselves.",
+ "end": "Himself!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a blank.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "He built it all by [a]."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "He built it all by blank. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word fits? He built it all by blank."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "By ___",
+      "options": [
+       {
+        "id": "his",
+        "t": "hisself",
+        "hear": "hisself"
+       },
+       {
+        "id": "him",
+        "t": "himself",
+        "hear": "himself"
+       }
+      ],
+      "right": "him",
+      "hint": "Think: him plus self.",
+      "reply": {
+       "his": [
+        "Lots of kids say hisself.",
+        "But the word is himself: him plus self."
+       ],
+       "him": "Yes! Let's see the pattern."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pronouns",
+       "at": "full",
+       "rows": [
+        "I",
+        "he",
+        "we",
+        "they"
+       ],
+       "cols": [
+        "gets",
+        "self"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "We say it to him. Him plus self makes himself.",
+       "do": [
+        {
+         "op": "light",
+         "id": "p",
+         "row": "he",
+         "col": "gets",
+         "when": 0.3
+        },
+        {
+         "op": "light",
+         "id": "p",
+         "row": "he",
+         "col": "self",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Me plus self: myself.",
+       "do": [
+        {
+         "op": "light",
+         "id": "p",
+         "row": "I",
+         "col": "self",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Them plus selves: themselves. Not theirselves.",
+       "do": [
+        {
+         "op": "light",
+         "id": "p",
+         "row": "they",
+         "col": "self",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We did it all by [a]."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! We did it all by blank."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "By ___",
+      "tiles": [
+       "ourselves",
+       "weselves"
+      ],
+      "right": "ourselves",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "We goes with us and our.",
+      "not_yet": "Not quite yet. We is our plus selves.",
+      "after": "Ourselves!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Him plus self is himself. Them plus selves is themselves!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "He built it all by [a]."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "He built it all by blank."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "By ___",
+      "tiles": [
+       "hisself",
+       "himself"
+      ],
+      "right": "himself",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "Him plus self.",
+      "not_yet": "Not quite yet. Think: him plus self.",
+      "after": [
+       {
+        "t": "Himself!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Him plus self is himself."
+    }
+   ]
+  }
+ ]
+}

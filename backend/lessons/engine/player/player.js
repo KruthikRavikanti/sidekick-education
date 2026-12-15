@@ -280,6 +280,13 @@ function drawMouth(who, v) {
   const t = $('tg' + k); t.setAttribute('visibility', open && h > 15 ? 'visible' : 'hidden'); t.setAttribute('cy', (126 + h * .7).toFixed(1)); t.setAttribute('ry', (h * .2).toFixed(1));
 }
 const level = (c, pos) => { const i = Math.floor(pos / .04); return !c.e || i < 0 || i >= c.e.length ? (c.e ? 0 : .5 + .4 * Math.sin(pos * 18)) : (+c.e[i]) / 9; };
+/* The checking robot photographs the Watch part one sentence at a time: when it asks, the lesson holds at the end of each
+   sentence (its moves done, its caption still showing) until the robot has taken the picture and presses play again. */
+function botHold() {
+  if (S.held) return !S.playing;
+  if (!window.__botStop || !S.L || !S.L.parts[S.beat] || S.L.parts[S.beat].name !== 'Watch') return false;
+  S.held = true; S.playing = false; S.said = (S.said || 0) + 1; return true;
+}
 function say(id, tk) {
   return new Promise((res, rej) => {
     const c = S.L.clips[id]; if (!c) { fail('no voice clip called ' + id); return res(); }
@@ -300,12 +307,13 @@ function say(id, tk) {
       if (clip.restart) { clip.restart = false; clip.pos = 0; if (S.sound) { try { audio.currentTime = 0; if (S.playing) audio.play().catch(() => {}); } catch (e) {} } }
       if (S.sound) { clip.pos = audio.currentTime; if (audio.ended || clip.pos >= c.d - .02) ended = true; if (S.playing) { if (clip.pos === lastPos) { stuck += dt; if (stuck > 2.5) soundOff(); } else stuck = 0; lastPos = clip.pos; } }
       else if (S.playing) { clip.pos += dt * rate(); if (clip.pos >= c.d) ended = true; }
+      let np = 0; for (let i = 0; i < c.s.length; i++) if (clip.pos >= c.s[i].a - .12) np = i;
+      if (window.__botStop && (np !== part || ended)) { const pre = [], lim = ended ? Infinity : c.s[np].a; while (todo.length && todo[0].at < lim) pre.push(todo.shift().a); if (pre.length) act(pre); if (botHold()) return requestAnimationFrame(tick); }
       const fire = []; while (todo.length && (ended || clip.pos >= todo[0].at)) fire.push(todo.shift().a);
       if (fire.length) act(fire);
-      let np = 0; for (let i = 0; i < c.s.length; i++) if (clip.pos >= c.s[i].a - .12) np = i;
-      if (np !== part) { part = np; $('cap').textContent = c.s[part].t; }
+      if (np !== part) { part = np; $('cap').textContent = c.s[part].t; S.held = false; }
       mouthNow += ((S.playing && !ended ? level(c, clip.pos) : 0) - mouthNow) * .5; drawMouth(c.who, mouthNow);
-      if (ended) { drawMouth(c.who, 0); mouthNow = 0; $('head').classList.remove('talking'); if (S.clip === clip) S.clip = null; return res(); }
+      if (ended) { S.held = false; drawMouth(c.who, 0); mouthNow = 0; $('head').classList.remove('talking'); if (S.clip === clip) S.clip = null; return res(); }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -613,7 +621,7 @@ document.querySelectorAll('[data-home]').forEach((b) => b.addEventListener('clic
 
 /* ---------- the robot's door (used by the pipeline's check, not by kids) ---------- */
 window.__bot = {
-  info() { const t = S.turn; return { started: S.started, ended: S.ended, part: S.beat, turn: t ? { type: t.type, must: !!t.must, tries: t._tries || 0, n: S.turnN } : null, errors: window.__errors.slice(), pieces: Object.keys(INST) }; },
+  info() { const t = S.turn; return { started: S.started, ended: S.ended, part: S.beat, said: S.said || 0, partName: S.L && S.L.parts[S.beat] ? S.L.parts[S.beat].name : '', turn: t ? { type: t.type, must: !!t.must, tries: t._tries || 0, n: S.turnN } : null, errors: window.__errors.slice(), pieces: Object.keys(INST) }; },
   right() { const t = S.turn; if (!t) return; if (t.type === 'match') { applyRight(t); layout(); sfx.chime(); return done(true); } if (t.type === 'adjust') { applyRight(t); layout(); return checkAdjust(); } if (t.type === 'choose') return choose(t.right !== undefined ? t.right : t.options[0].id); if (t.type === 'number' || t.type === 'word') return submitNumber(t.right); if (t.type === 'pick') { t._on = {}; t.right.forEach((k) => { t._on[k] = true; }); return checkPick(); } if (t.type === 'order') return submitOrder(t.right.slice()); if (t.type === 'sort') { let n = 0; while (S.turn === t && INST[t.on].s.pool.length && n++ < 50) { const c = INST[t.on].s.pool[0]; submitSort(c, t.right[c]); } return; } if (t.type === 'tap') { applyRight(t); if (t.count) return done(true); return checkTap(); } },
   wrong() { const t = S.turn; if (!t) return; if (t.type === 'match') { const l = Object.keys(t.right)[0], n = INST[t.on].s.R.length; return matchTry(l, (+t.right[l] + 1) % n); } if (t.type === 'adjust') { const i = INST[t.on]; i.P.knobs(i.s)[0].f(); if (String(i.P.value(i.s)) === String(t.right)) i.P.knobs(i.s)[0].f(); drawInst(i); layout(); return checkAdjust(); } if (t.type === 'choose') { const o = t.options.filter((v) => v.id !== t.right)[0]; return o && choose(t.slip || o.id); } if (t.type === 'number') return submitNumber(t.slip !== undefined ? t.slip : Number(t.right) + 1); if (t.type === 'word') return submitNumber(t.tiles.filter((v) => String(v) !== String(t.right))[0]); if (t.type === 'pick') { t._on = {}; const o = t.options.filter((v) => t.right.map(String).indexOf(String(v.id)) < 0)[0]; t._on[o ? o.id : t.right[0]] = true; return checkPick(); } if (t.type === 'order') return submitOrder(t.right.slice().reverse()); if (t.type === 'sort') { const c = INST[t.on].s.pool[0]; return submitSort(c, (t.right[c] + 1) % INST[t.on].s.bins.length); } if (t.type === 'tap' && !t.count) { const i = INST[t.on], g = grpOf(t, i), want = rightSet(t, i) || []; const total = i.pi.querySelectorAll('[data-tap^="' + g + ':"]').length; for (let k = 0; k < total; k++) if (want.indexOf(k) < 0) { i.P.tap(i.s, g, k); break; } drawInst(i); layout(); return checkTap(); } },
   /* The smallest words on any piece, in real pixels on this screen. */

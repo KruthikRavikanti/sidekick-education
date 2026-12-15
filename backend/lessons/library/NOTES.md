@@ -114,3 +114,11 @@
 - Grid dots: unshaded dots were nearly invisible (dark on dark). Player CSS now draws unshaded dots sand and shaded dots orange.
 - Mirror piece: reflect shows lime squares only where the flip lands on an empty square. That makes "do the halves match?" visible: lime squares mean no match. To show a real line of symmetry, hide one half and reflect the other.
 - Symmetry on everyday shapes: the polygon arrow with fold h is symmetric, fold v is not. Good "any line through the middle" contrast.
+
+## Watch frames on the contact sheet (from Grade 2 reading on)
+- The robot now photographs the Watch part one sentence at a time. On the right-answer run it sets window.__botStop; the player holds at the end of each Watch sentence (that sentence's moves done, its caption still up) until the robot has taken the picture and presses play. Real lessons never hold. The sheet puts these frames in a strip under the usual frames (up to 8).
+- Lessons before Grade 2 reading were reviewed without Watch frames. Recheck them in the final whole-library pass.
+- How big a piece looks: on a laptop the board gives a piece about 280px of height and pieces scale up to fill it, so wide, short pieces look biggest. On a phone the width (about 330px) is the limit, so narrow pieces look biggest. A tall stacked layout makes things smaller on a laptop (tried for collective: reverted).
+- write blanks can now sit inside a word or next to a mark (b[a]l, [a].). The width counts filled blanks, so a long answer no longer runs off a phone screen.
+- New big options: pronouns (2 or 3 cols), combine, proofread. collective has a stacked big layout, but don't use it (smaller on laptops).
+- End a "Your turn!" line with the instruction, not with the example sentence. The bubble shows only the last sentence while the kid answers.

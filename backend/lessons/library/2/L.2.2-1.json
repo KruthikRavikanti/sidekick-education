@@ -1,0 +1,364 @@
+{
+ "id": "l-2-2-1",
+ "tag": "WRITING · CAPITALS",
+ "title": "Names get capitals",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.2-1",
+  "name": "Capitalize holidays, product names, geographic names",
+  "slip": "Leaves holidays and places lowercase"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Florida on Thanksgiving",
+  "problem": "Fix it: we went to florida on thanksgiving.",
+  "kid_answer": "",
+  "answer": "We went to Florida on Thanksgiving.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Names of places, holidays, and things you buy start with a capital letter.",
+ "end": "We went to Florida on Thanksgiving.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence to fix.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "proofread",
+         "at": "full",
+         "text": "we went to florida on thanksgiving.",
+         "big": true
+        }
+       ]
+      },
+      "Let's fix the capitals. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which words need a capital letter?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which words?",
+      "options": [
+       {
+        "id": "went",
+        "t": "went, on",
+        "hear": "went, on"
+       },
+       {
+        "id": "names",
+        "t": "florida, thanksgiving",
+        "hear": "florida, thanksgiving"
+       }
+      ],
+      "right": "names",
+      "hint": "Look for names.",
+      "reply": {
+       "went": [
+        "Lots of kids only fix the first word.",
+        "Florida is a place. Thanksgiving is a holiday. Names get capitals."
+       ],
+       "names": "Yes! And the first word too."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A sentence starts with a capital. We.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 0,
+         "kind": "capital",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Florida is the name of a place. Capital F.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 3,
+         "kind": "capital",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Thanksgiving is a holiday. Capital T.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 5,
+         "kind": "capital",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Now it's right.",
+       "do": [
+        {
+         "op": "clean",
+         "id": "p",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "proofread",
+       "at": "full",
+       "text": "i like oreo cookies.",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the words that need a capital."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the words",
+      "on": "p2",
+      "right": [
+       0,
+       2
+      ],
+      "hint": "Look for I and a name you can buy.",
+      "not_yet": "Not quite yet. I always gets a capital. So does the name of a thing you buy.",
+      "then": [
+       {
+        "op": "fix",
+        "id": "p2",
+        "i": 0,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p2",
+        "i": 2,
+        "kind": "capital"
+       },
+       {
+        "op": "clean",
+        "id": "p2"
+       }
+      ],
+      "after": "I like Oreo cookies!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Names of places, holidays, and things you buy start with a capital letter!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "proofread",
+       "at": "full",
+       "text": "we went to florida on thanksgiving.",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Tap the words that need a capital."
+     ]
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the words",
+      "on": "p3",
+      "right": [
+       0,
+       3,
+       5
+      ],
+      "hint": "The first word, a place, and a holiday.",
+      "not_yet": "Not quite yet. Find the first word, the place, and the holiday.",
+      "then": [
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 0,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 3,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 5,
+        "kind": "capital"
+       },
+       {
+        "op": "clean",
+        "id": "p3"
+       }
+      ],
+      "after": [
+       {
+        "t": "We went to Florida on Thanksgiving.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Names get capitals."
+    }
+   ]
+  }
+ ]
+}
