@@ -1,0 +1,84 @@
+{
+  "id": "ga-k-mdr-7-3-1",
+  "tag": "MATH · PICTURE GRAPHS",
+  "title": "Find the right column",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "GA-K-MDR.7.3-1", "name": "Answer questions using a simple graph or sorted objects", "slip": "Reads the tallest column no matter what the question asks"},
+  "source": {"label": "A problem like yours", "title": "Fruit graph", "problem": "Kids picked fruit: 4 apples, 2 bananas, 5 pears. How many picked bananas?", "kid_answer": "", "answer": "2", "open": true},
+  "facts": ["4 + 2 + 5 = 11"],
+  "trick": "Find the column the question names. Count only that one.",
+  "end": "Two! Just the banana column.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Kids picked their favorite fruit. Each picture is one kid.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "g", "piece": "pictures", "at": "full", "groups": [{"n": 4, "icon": "apple", "label": "apples"}, {"n": 2, "icon": "banana", "label": "bananas"}, {"n": 5, "icon": "pear", "label": "pears"}], "per": 1, "count": false, "graph": true}]},
+        "How many kids picked bananas? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "How many kids do you think picked bananas?"},
+      {"turn": {"type": "choose", "ask": "How many picked bananas?",
+        "options": [{"id": "2", "t": "2", "hear": "two"}, {"id": "5", "t": "5", "hear": "five"}, {"id": "11", "t": "11", "hear": "eleven"}],
+        "right": "2",
+        "hint": "Find the bananas first.",
+        "reply": {
+          "5": ["Five is the tallest column, the pears. Lots of kids read the tallest one.", "But the question asks about bananas."],
+          "11": ["Eleven is every kid, all the fruit together.", "The question asks only about bananas."],
+          "2": "Let's check it together."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "First, find the banana column.", "do": [{"op": "mark", "id": "g", "part": "g1", "style": "glow", "when": 0.4}]},
+        "Then count only that column. One, two.",
+        "Two kids picked bananas.",
+        {"t": "The tallest column is the pears. It answers a different question: which was picked the most?", "do": [{"op": "mark", "id": "g", "part": "g1", "style": "off", "when": 0.05}, {"op": "mark", "id": "g", "part": "g2", "style": "glow", "when": 0.5}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "g", "part": "g2", "style": "off"}]},
+      {"say": "Your turn! How many kids picked apples?"},
+      {"turn": {"type": "number", "ask": "How many picked apples?", "right": 4, "proof": "2 + 2 = 4", "tiles": [2, 4, 5], "slip": 5,
+        "hint": "Find the apple column. Count only those.",
+        "not_yet": "Not quite yet. Count just the apples.",
+        "then": [{"op": "mark", "id": "g", "part": "g0", "style": "glow"}],
+        "after": "Four kids picked apples."}},
+      {"do": [{"op": "mark", "id": "g", "part": "g0", "style": "off"}]},
+      {"say": "Which fruit was picked the most?"},
+      {"turn": {"type": "choose", "ask": "Picked the most?", "must": true,
+        "options": [{"id": "apple", "t": "icon:apple", "hear": "apples"}, {"id": "banana", "t": "icon:banana", "hear": "bananas"}, {"id": "pear", "t": "icon:pear", "hear": "pears"}],
+        "right": "pear",
+        "hint": "The most means the tallest column.",
+        "not_yet": "Not quite yet. Which column is the tallest?",
+        "after": "Pears! Five kids, the tallest column."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Find the column the question names. Count only that one!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"say": ["Now back to the problem.", "How many kids picked bananas?"]},
+      {"turn": {"type": "number", "ask": "How many picked bananas?", "right": 2, "proof": "1 + 1 = 2", "tiles": [2, 5, 11], "slip": 5,
+        "hint": "Find the banana column first.",
+        "not_yet": "Not quite yet. Count only the bananas.",
+        "then": [{"op": "mark", "id": "g", "part": "g1", "style": "glow"}],
+        "after": [{"t": "Two! Just the banana column.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "The question tells you which column to read."}
+    ]}
+  ]
+}

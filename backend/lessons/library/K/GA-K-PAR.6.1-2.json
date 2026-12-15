@@ -1,0 +1,85 @@
+{
+  "id": "ga-k-par-6-1-2",
+  "tag": "MATH · PATTERNS",
+  "title": "Keep the pattern going",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "GA-K-PAR.6.1-2", "name": "Extend and create repeating patterns with shapes and numbers", "slip": "Adds something new instead of repeating"},
+  "source": {"label": "A problem like yours", "title": "Keep going", "problem": "1, 2, 2, 1, 2, 2, 1, __, __", "kid_answer": "", "answer": "2, 2", "open": true},
+  "facts": [],
+  "trick": "Say the repeating part again and again. Nothing new joins in.",
+  "end": "Two, two! The pattern keeps going.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "One, two, two, one, two, two, one.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pt", "piece": "pattern", "at": "full", "items": [1, 2, 2, 1, 2, 2, 1, "?", "?"]}]},
+        "What comes next? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think fills the two blanks?"},
+      {"turn": {"type": "choose", "ask": "What comes next?",
+        "options": [{"id": "22", "t": "2, 2", "hear": "two, then two"}, {"id": "34", "t": "3, 4", "hear": "three, then four"}],
+        "right": "22",
+        "hint": "Does this pattern ever count up to three?",
+        "reply": {
+          "34": ["Lots of kids keep counting up, three, four.", "But a repeating pattern only uses what's already there."],
+          "22": "Let's check by finding the part that repeats."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "The part that repeats is one, two, two.", "do": [{"op": "unit", "id": "pt", "n": 3, "when": 0.5}]},
+        "It goes one, two, two. One, two, two.",
+        "The last one we see is a one. So the next two are two and two.",
+        {"t": "One, two, two!", "do": [{"op": "fill", "id": "pt", "slot": "p7", "value": 2, "when": 0.3}, {"op": "fill", "id": "pt", "slot": "p8", "value": 2, "when": 0.6}]},
+        "No new numbers. Just the same part, again."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pt"}, {"op": "put", "id": "pt2", "piece": "pattern", "at": "full", "items": [5, 5, 3, 5, 5, 3, 5, "?", "?"]}]},
+      {"say": "Your turn! Five, five, three, five, five, three, five. What comes next?"},
+      {"turn": {"type": "number", "ask": "What comes next?", "right": 5, "proof": "2 + 3 = 5", "tiles": [3, 5, 6], "slip": 6, "into": {"id": "pt2", "slot": "p7"},
+        "hint": "The part that repeats is five, five, three.",
+        "not_yet": "Not quite yet. Say it: five, five, three. Five, five, three. Five...",
+        "after": "Five!"}},
+      {"say": "And after that?"},
+      {"turn": {"type": "number", "ask": "And after that?", "right": 3, "proof": "1 + 2 = 3", "tiles": [3, 5, 7], "slip": 7, "into": {"id": "pt2", "slot": "p8"},
+        "hint": "Five, five, then what?",
+        "not_yet": "Not quite yet. After two fives comes the three.",
+        "after": "Three! Five, five, three."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Say the repeating part again and again. Nothing new joins in!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pt2"}, {"op": "put", "id": "pt3", "piece": "pattern", "at": "full", "items": [1, 2, 2, 1, 2, 2, 1, "?", "?"]}]},
+      {"say": ["Now back to the problem.", "One, two, two, one, two, two, one. What comes next?"]},
+      {"turn": {"type": "number", "ask": "What comes next?", "right": 2, "proof": "1 + 1 = 2", "tiles": [1, 2, 3], "slip": 3, "into": {"id": "pt3", "slot": "p7"},
+        "hint": "One, two, two. One, two, two. One...",
+        "not_yet": "Not quite yet. After a one comes a two.",
+        "after": "Two."}},
+      {"say": "And the last one?"},
+      {"turn": {"type": "number", "ask": "And the last one?", "right": 2, "proof": "1 + 1 = 2", "tiles": [1, 2, 4], "slip": 4, "into": {"id": "pt3", "slot": "p8"},
+        "hint": "One, two, then what?",
+        "not_yet": "Not quite yet. The repeating part is one, two, two.",
+        "after": [{"t": "Two, two! The pattern keeps going.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Repeat the part, and the pattern goes on forever."}
+    ]}
+  ]
+}

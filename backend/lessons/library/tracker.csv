@@ -55,12 +55,12 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 54,K.OA.A.4-2,K,Math,Operations & Algebraic Thinking,Find the partner that makes 10,Find the number that makes 10 with any number 1 to 9,done,K/K.OA.A.4-2.json,pass,pass,2026-12-14 22:43,fingers down make ten; hands
 55,K.OA.A.5-1,K,Math,Operations & Algebraic Thinking,Add and subtract within 5 quickly,Know addition facts within 5 without counting every object,done,K/K.OA.A.5-1.json,pass,pass,2026-12-14 22:42,"start big, count on"
 56,K.OA.A.5-2,K,Math,Operations & Algebraic Thinking,Add and subtract within 5 quickly,Know subtraction facts within 5,done,K/K.OA.A.5-2.json,pass,pass,2026-12-14 22:43,start isn't a hop; numberpath back
-57,GA-K-MDR.7.3-1,K,Math,,Ask and answer questions with simple data (Georgia K),Answer questions using a simple graph or sorted objects,todo,K/GA-K-MDR.7.3-1.json,,,,
-58,GA-K-NR.1.4-1,K,Math,,"Coins: pennies, nickels, dimes (Georgia K)","Identify pennies, nickels, and dimes by look",todo,K/GA-K-NR.1.4-1.json,,,,
-59,GA-K-NR.1.4-2,K,Math,,"Coins: pennies, nickels, dimes (Georgia K)",Know the name and value of each coin,todo,K/GA-K-NR.1.4-2.json,,,,
-60,GA-K-PAR.6.1-1,K,Math,,Repeating patterns (Georgia K),"Find the unit that repeats (AB, ABB, ABC)",todo,K/GA-K-PAR.6.1-1.json,,,,
-61,GA-K-PAR.6.1-2,K,Math,,Repeating patterns (Georgia K),Extend and create repeating patterns with shapes and numbers,todo,K/GA-K-PAR.6.1-2.json,,,,
-62,GA-K-PAR.6.2-1,K,Math,,"Time patterns: before, after, daily events (Georgia K)",Describe the order of daily events with time words,todo,K/GA-K-PAR.6.2-1.json,,,,
+57,GA-K-MDR.7.3-1,K,Math,,Ask and answer questions with simple data (Georgia K),Answer questions using a simple graph or sorted objects,done,K/GA-K-MDR.7.3-1.json,pass,pass,2026-12-14 22:47,picture graph columns; find the column the question names
+58,GA-K-NR.1.4-1,K,Math,,"Coins: pennies, nickels, dimes (Georgia K)","Identify pennies, nickels, and dimes by look",done,K/GA-K-NR.1.4-1.json,pass,pass,2026-12-14 22:46,"coins by look, values hidden; tap dimes and pennies"
+59,GA-K-NR.1.4-2,K,Math,,"Coins: pennies, nickels, dimes (Georgia K)",Know the name and value of each coin,done,K/GA-K-NR.1.4-2.json,pass,pass,2026-12-14 22:46,each coin's value; nickel equals five pennies
+60,GA-K-PAR.6.1-1,K,Math,,Repeating patterns (Georgia K),"Find the unit that repeats (AB, ABB, ABC)",done,K/GA-K-PAR.6.1-1.json,pass,pass,2026-12-14 22:48,tap the repeating chunk; unit bracket
+61,GA-K-PAR.6.1-2,K,Math,,Repeating patterns (Georgia K),Extend and create repeating patterns with shapes and numbers,done,K/GA-K-PAR.6.1-2.json,pass,pass,2026-12-14 22:49,"repeat, don't add new; fill pattern blanks"
+62,GA-K-PAR.6.2-1,K,Math,,"Time patterns: before, after, daily events (Georgia K)",Describe the order of daily events with time words,done,K/GA-K-PAR.6.2-1.json,pass,pass,2026-12-14 22:50,new piece weekdays; yesterday today tomorrow taps
 63,L.K.1-1,K,Reading/ELA,Language,Grammar basics,Print many upper- and lowercase letters,todo,K/L.K.1-1.json,,,,
 64,L.K.1-2,K,Reading/ELA,Language,Grammar basics,Use common nouns and verbs,todo,K/L.K.1-2.json,,,,
 65,L.K.1-3,K,Reading/ELA,Language,Grammar basics,Form regular plurals by adding s or es,todo,K/L.K.1-3.json,,,,

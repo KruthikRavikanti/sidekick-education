@@ -1,0 +1,84 @@
+{
+  "id": "ga-k-nr-1-4-2",
+  "tag": "MATH · COINS",
+  "title": "What each coin is worth",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "GA-K-NR.1.4-2", "name": "Know the name and value of each coin", "slip": "Counts every coin as 1 cent"},
+  "source": {"label": "A problem like yours", "title": "Coin value", "problem": "How many cents is a nickel worth?", "kid_answer": "", "answer": "5", "open": true},
+  "facts": ["1 + 1 + 1 + 1 + 1 = 5", "5 + 5 = 10"],
+  "trick": "Penny 1 cent. Nickel 5 cents. Dime 10 cents.",
+  "end": "Five cents! A nickel is worth five pennies.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a nickel.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "coins", "at": "full", "coins": ["n"], "values": false, "names": true}]},
+        "How many cents is it worth? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "How many cents do you think a nickel is worth?"},
+      {"turn": {"type": "choose", "ask": "A nickel is worth...",
+        "options": [{"id": "1", "t": "1 cent", "hear": "one cent"}, {"id": "5", "t": "5 cents", "hear": "five cents"}, {"id": "10", "t": "10 cents", "hear": "ten cents"}],
+        "right": "5",
+        "hint": "A nickel is worth more than a penny.",
+        "reply": {
+          "1": ["It's one coin, so lots of kids say one cent.", "But each kind of coin has its own value. Let's see."],
+          "10": ["Ten cents is a dime.", "Let's see what a nickel is worth."],
+          "5": "Let's see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "put", "id": "c2", "piece": "coins", "at": "full", "coins": ["p", "n", "d"], "names": true}]},
+      {"say": [
+        "Each coin has its own value.",
+        "A penny is worth one cent.",
+        "A nickel is worth five cents.",
+        "A dime is worth ten cents."
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "c2"}, {"op": "put", "id": "c3", "piece": "coins", "at": "full", "coins": ["n", "p", "p", "p", "p", "p"], "names": true}]},
+      {"say": [
+        "One nickel buys the same as five pennies.",
+        "One coin, but it's worth five cents."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c3"}, {"op": "put", "id": "c4", "piece": "coins", "at": "full", "coins": ["d"], "values": false, "names": true}]},
+      {"say": "Your turn! Here is a dime. How many cents is it worth?"},
+      {"turn": {"type": "number", "ask": "A dime is worth...", "right": 10, "proof": "5 + 5 = 10", "tiles": [1, 5, 10], "slip": 1,
+        "hint": "The dime is the small silver coin. It's worth the most of these three.",
+        "not_yet": "Not quite yet. A dime is worth more than a nickel.",
+        "then": [{"op": "putaway", "id": "c4"}, {"op": "put", "id": "c5", "piece": "coins", "at": "full", "coins": ["d"], "names": true}],
+        "after": "Ten cents! A dime is worth ten."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Penny one cent. Nickel five cents. Dime ten cents!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c5"}, {"op": "put", "id": "c6", "piece": "coins", "at": "full", "coins": ["n"], "values": false, "names": true}]},
+      {"say": ["Now back to the problem.", "How many cents is a nickel worth?"]},
+      {"turn": {"type": "number", "ask": "A nickel is worth...", "right": 5, "proof": "1 + 1 + 1 + 1 + 1 = 5", "tiles": [1, 5, 10], "slip": 1,
+        "hint": "A nickel buys the same as five pennies.",
+        "not_yet": "Not quite yet. One nickel is worth more than one cent.",
+        "then": [{"op": "putaway", "id": "c6"}, {"op": "put", "id": "c7", "piece": "coins", "at": "full", "coins": ["n"], "names": true}],
+        "after": [{"t": "Five cents! A nickel is worth five pennies.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Every coin has its own value."}
+    ]}
+  ]
+}

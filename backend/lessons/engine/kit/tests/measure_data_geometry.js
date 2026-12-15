@@ -85,3 +85,12 @@ refuses('weighpans five in a pan', () => run('weighpans', { left: { n: 5 } }));
 // lengths start shift and one thing
 r = run('lengths', { items: [{ name: 'crayon', len: 5, start: 4 }, { name: 'marker', len: 7, start: 0 }], aligned: false }); ok('lengths start shift kept', r.s.it[0].st === 4 && r.s.it[1].st === 0);
 r = run('lengths', { items: [{ name: 'pencil', len: 8 }] }); ok('lengths one thing', r.s.it.length === 1);
+// coins: hide values, show names
+r = run('coins', { coins: ['p', 'n', 'd'], values: false, names: true }); ok('coins names shown', /nickel/.test(r.html) && /dime/.test(r.html)); ok('coins values hidden', !/5¢/.test(r.html));
+r = run('coins', { coins: ['p', 'n'] }); ok('coins values by default', /5¢/.test(r.html) && !/coinn/.test(r.html));
+// weekdays
+r = run('weekdays', { today: 1 }); has('weekdays shows Monday', r, 'Monday'); ok('weekdays no tags at first', !/tomorrow/.test(r.html));
+r = run('weekdays', { today: 1 }, [{ op: 'tags', show: true }]); ok('weekdays tags', /yesterday/.test(r.html) && /tomorrow/.test(r.html));
+r = run('weekdays', { today: 0, tags: true }); ok('weekdays Sunday has no yesterday in the row', !/yesterday/.test(r.html) && /tomorrow/.test(r.html));
+r = run('weekdays', { today: 4 }, [{ op: 'today', d: 5 }]); ok('weekdays move today', r.s.today === 5);
+refuses('weekdays today 7', () => run('weekdays', { today: 7 }));

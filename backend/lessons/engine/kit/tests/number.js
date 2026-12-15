@@ -90,3 +90,5 @@ refuses('matchrows 13 in a row', () => run('matchrows', { rows: [{ n: 13 }, { n:
 r = run('pictures', { groups: [{ n: 1, icon: 'door' }], big: true }); ok('pictures big draws 84 px', r.html.indexOf('width="84"') >= 0 && P.pictures.width(r.s) > P.pictures.width(P.pictures.init({ groups: [{ n: 1, icon: 'door' }] })));
 // pictures: one group big
 r = run('pictures', { groups: [{ n: 3, icon: 'cat', big: true }, { n: 6, icon: 'dog' }], per: 3 }); ok('pictures one big group', /width:88px/.test(r.html) && r.s.groups[1].big === false);
+// pictures as a picture graph
+r = run('pictures', { groups: [{ n: 4, icon: 'apple', label: 'apples' }, { n: 2, icon: 'banana', label: 'bananas' }], per: 1, graph: true }); ok('pictures graph lines up from the bottom', /class="pics bot"/.test(r.html));

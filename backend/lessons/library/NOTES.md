@@ -35,3 +35,6 @@
 - Number turns take no `reply` or `must`. In You try, use a choose turn with number options when each answer needs its own reply. Order turns take no `must`.
 - K and grade 1 story problems: show pictures, not the `wordproblem` piece. Kids this age hear the story; the word problem text shrinks to unreadable on a phone.
 - The `pictures` op `group` (n, icon) adds a new group, good for "more came".
+- `coins` takes `values: false` (hide the cents written on coins, to know them by look) and `names: true` (coin names underneath). Penny draws orange: say "the only coin that isn't silver", not "brown".
+- `pictures` takes `graph: true` with `per: 1` for a real picture graph (columns from the bottom, names underneath). apple and orange icons look alike: never put both in one picture.
+- New piece `weekdays`: Sun to Sat, `today`, `tags` writes yesterday and tomorrow, taps for days. Use `short: true` so a phone can read it.

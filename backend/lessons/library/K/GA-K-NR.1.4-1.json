@@ -1,0 +1,82 @@
+{
+  "id": "ga-k-nr-1-4-1",
+  "tag": "MATH · COINS",
+  "title": "Penny, nickel, dime",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "GA-K-NR.1.4-1", "name": "Identify pennies, nickels, and dimes by look", "slip": "Thinks the bigger coin is worth more"},
+  "source": {"label": "A problem like yours", "title": "Which coin?", "problem": "Which coin is the smallest silver coin: penny, nickel, or dime?", "kid_answer": "", "answer": "dime", "open": true},
+  "facts": [],
+  "trick": "Penny is the only one that isn't silver. Dime is the smallest.",
+  "end": "The dime! Smallest and silver.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are three coins: a penny, a nickel and a dime.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "coins", "at": "full", "coins": ["n", "p", "d"], "values": false}]},
+        "Which one is the smallest silver coin? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which coin do you think is the dime?"},
+      {"turn": {"type": "choose", "ask": "Which is the dime?",
+        "options": [{"id": "big", "t": "the biggest", "hear": "the biggest one"}, {"id": "small", "t": "the smallest", "hear": "the smallest one"}],
+        "right": "small",
+        "hint": "The dime is a tiny, thin coin.",
+        "reply": {
+          "big": ["Lots of kids think the big one is worth the most, so it must be the dime.", "But the dime is the little one. Let's meet each coin."],
+          "small": "Yes. Let's meet each coin."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "put", "id": "c2", "piece": "coins", "at": "full", "coins": ["p", "n", "d"], "values": false, "names": true}]},
+      {"say": [
+        "The penny is the only coin that isn't silver.",
+        "The nickel is silver and big.",
+        "The dime is silver and the smallest of all.",
+        "Even though the dime is small, it's worth more than a nickel. Size doesn't tell you."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c2"}, {"op": "put", "id": "c3", "piece": "coins", "at": "full", "coins": ["n", "d", "p", "d", "n", "p"], "values": false}]},
+      {"say": "Your turn! Tap both dimes."},
+      {"turn": {"type": "tap", "ask": "Tap both dimes", "on": "c3", "right": [1, 3],
+        "hint": "Dimes are the smallest silver coins.",
+        "not_yet": "Not quite yet. Look for the two smallest silver coins.",
+        "after": "Those are the dimes!"}},
+      {"do": [{"op": "putaway", "id": "c3"}, {"op": "put", "id": "c4", "piece": "coins", "at": "full", "coins": ["d", "p", "n", "n", "p"], "values": false}]},
+      {"say": "Now tap both pennies."},
+      {"turn": {"type": "tap", "ask": "Tap both pennies", "on": "c4", "right": [1, 4],
+        "hint": "Pennies are the only coins that aren't silver.",
+        "not_yet": "Not quite yet. Find the two coins that aren't silver.",
+        "after": "Those are the pennies!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Penny is the only one that isn't silver. Dime is the smallest!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "c4"}, {"op": "put", "id": "c5", "piece": "coins", "at": "full", "coins": ["n", "p", "d"], "values": false}]},
+      {"say": ["Now back to the problem.", "Tap the smallest silver coin."]},
+      {"turn": {"type": "tap", "ask": "Tap the smallest silver coin", "on": "c5", "right": [2],
+        "hint": "Skip the penny. Which silver coin is smaller?",
+        "not_yet": "Not quite yet. Find the tiniest silver coin.",
+        "then": [{"op": "putaway", "id": "c5"}, {"op": "put", "id": "c6", "piece": "coins", "at": "full", "coins": ["n", "p", "d"], "values": false, "names": true}],
+        "after": [{"t": "The dime! Smallest and silver.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Now you know three coins by how they look."}
+    ]}
+  ]
+}

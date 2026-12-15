@@ -1,0 +1,85 @@
+{
+  "id": "ga-k-par-6-2-1",
+  "tag": "MATH · TIME WORDS",
+  "title": "Yesterday, today, tomorrow",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "GA-K-PAR.6.2-1", "name": "Describe the order of daily events with time words", "slip": "Mixes up yesterday and tomorrow"},
+  "source": {"label": "A problem like yours", "title": "Tomorrow", "problem": "If today is Monday, what day is tomorrow?", "kid_answer": "", "answer": "Tuesday", "open": true},
+  "facts": [],
+  "trick": "Yesterday is the day before. Tomorrow is the day after.",
+  "end": "Tuesday! The day after Monday.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are the days of the week. Today is Monday.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "wk", "piece": "weekdays", "at": "full", "today": 1, "short": true}]},
+        "What day is tomorrow? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What day do you think is tomorrow?"},
+      {"turn": {"type": "choose", "ask": "Tomorrow is...",
+        "options": [{"id": "sun", "t": "Sunday", "hear": "Sunday"}, {"id": "tue", "t": "Tuesday", "hear": "Tuesday"}],
+        "right": "tue",
+        "hint": "Tomorrow hasn't happened yet. It's the next day.",
+        "reply": {
+          "sun": ["Sunday was yesterday. Lots of kids mix up yesterday and tomorrow.", "Let's look at the days in order."],
+          "tue": "Let's look at the days in order."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Today is Monday.", "do": [{"op": "mark", "id": "wk", "part": "d1", "style": "glow", "when": 0.3}]},
+        "Yesterday already happened. It's the day before.",
+        {"t": "The day before Monday is Sunday. That was yesterday.", "do": [{"op": "mark", "id": "wk", "part": "d1", "style": "off", "when": 0.05}, {"op": "tags", "id": "wk", "show": true, "when": 0.5}]},
+        "Tomorrow hasn't happened yet. It's the day after.",
+        {"t": "The day after Monday is Tuesday. That's tomorrow.", "do": [{"op": "mark", "id": "wk", "part": "d2", "style": "glow", "when": 0.5}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "wk", "part": "d2", "style": "off"}, {"op": "putaway", "id": "wk"}, {"op": "put", "id": "wk2", "piece": "weekdays", "at": "full", "today": 4, "short": true}]},
+      {"say": "Your turn! Now today is Thursday. Tap tomorrow."},
+      {"turn": {"type": "tap", "ask": "Tap tomorrow", "on": "wk2", "right": [5],
+        "hint": "Tomorrow is the day right after today.",
+        "not_yet": "Not quite yet. Find Thursday. Then go one day after it.",
+        "then": [{"op": "clear", "id": "wk2"}],
+        "after": "Friday! The day after Thursday."}},
+      {"say": "Now tap yesterday."},
+      {"turn": {"type": "tap", "ask": "Tap yesterday", "on": "wk2", "right": [3],
+        "hint": "Yesterday is the day right before today.",
+        "not_yet": "Not quite yet. Go one day before Thursday.",
+        "then": [{"op": "clear", "id": "wk2"}, {"op": "tags", "id": "wk2", "show": true}],
+        "after": "Wednesday! The day before Thursday."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Yesterday is the day before. Tomorrow is the day after!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "wk2"}, {"op": "put", "id": "wk3", "piece": "weekdays", "at": "full", "today": 1, "short": true}]},
+      {"say": ["Now back to the problem.", "Today is Monday. What day is tomorrow?"]},
+      {"turn": {"type": "choose", "ask": "Tomorrow is...", "must": true,
+        "options": [{"id": "sun", "t": "Sunday", "hear": "Sunday"}, {"id": "tue", "t": "Tuesday", "hear": "Tuesday"}, {"id": "wed", "t": "Wednesday", "hear": "Wednesday"}],
+        "right": "tue",
+        "hint": "The very next day after Monday.",
+        "not_yet": "Not quite yet. Tomorrow is the day right after Monday.",
+        "then": [{"op": "tags", "id": "wk3", "show": true}],
+        "after": [{"t": "Tuesday! The day after Monday.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Before is yesterday. After is tomorrow."}
+    ]}
+  ]
+}

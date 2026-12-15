@@ -1,0 +1,76 @@
+{
+  "id": "ga-k-par-6-1-1",
+  "tag": "MATH · PATTERNS",
+  "title": "Find the part that repeats",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "GA-K-PAR.6.1-1", "name": "Find the unit that repeats (AB, ABB, ABC)", "slip": "Copies the pattern without seeing what repeats"},
+  "source": {"label": "A problem like yours", "title": "What repeats?", "problem": "circle, circle, square, circle, circle, square. What part repeats?", "kid_answer": "", "answer": "circle, circle, square", "open": true},
+  "facts": [],
+  "trick": "Find where it starts over. That chunk is what repeats.",
+  "end": "Circle, circle, square! That's the part that repeats.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Circle, circle, square, circle, circle, square.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pt", "piece": "pattern", "at": "full", "items": ["circle:sun", "circle:sun", "square:orange", "circle:sun", "circle:sun", "square:orange"]}]},
+        "What part repeats? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "How many shapes come before it starts over?"},
+      {"turn": {"type": "choose", "ask": "How many before it repeats?",
+        "options": [{"id": "2", "t": "2", "hear": "two"}, {"id": "3", "t": "3", "hear": "three"}],
+        "right": "3",
+        "hint": "Say the shapes out loud. When do you hear the start again?",
+        "reply": {
+          "2": ["Lots of kids see circle, square and stop there.", "But look closely. Two circles come before each square."],
+          "3": "Let's find those three."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "Say it out loud. Circle, circle, square.",
+        "Then it starts over. Circle, circle, square.",
+        {"t": "So the part that repeats is circle, circle, square.", "do": [{"op": "unit", "id": "pt", "n": 3, "when": 0.4}]},
+        {"t": "Now we know what comes next. Circle!", "do": [{"op": "extend", "id": "pt", "items": ["circle:sun"], "when": 0.6}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pt"}, {"op": "put", "id": "pt2", "piece": "pattern", "at": "full", "items": ["star:sun", "heart:orange", "triangle:lime", "star:sun", "heart:orange", "triangle:lime"]}]},
+      {"say": "Your turn! Star, heart, triangle, star, heart, triangle. Tap the part that repeats, just once."},
+      {"turn": {"type": "tap", "ask": "Tap the part that repeats", "on": "pt2", "right": [0, 1, 2],
+        "hint": "Start at the beginning. Stop when the star comes back.",
+        "not_yet": "Not quite yet. Tap from the first star up to just before the next star.",
+        "then": [{"op": "unit", "id": "pt2", "n": 3}],
+        "after": "Star, heart, triangle. Then it starts over!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Find where it starts over. That chunk is what repeats!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pt2"}, {"op": "put", "id": "pt3", "piece": "pattern", "at": "full", "items": ["circle:sun", "circle:sun", "square:orange", "circle:sun", "circle:sun", "square:orange"]}]},
+      {"say": ["Now back to the problem.", "Tap the part that repeats, just once."]},
+      {"turn": {"type": "tap", "ask": "Tap the part that repeats", "on": "pt3", "right": [0, 1, 2],
+        "hint": "Two circles, then a square. Then it starts over.",
+        "not_yet": "Not quite yet. Tap the shapes up to just before it starts over.",
+        "then": [{"op": "unit", "id": "pt3", "n": 3}],
+        "after": [{"t": "Circle, circle, square! That's the part that repeats.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Find the repeating part and you can keep any pattern going."}
+    ]}
+  ]
+}
