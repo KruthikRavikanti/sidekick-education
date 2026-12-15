@@ -519,3 +519,8 @@
 - Player fix (engine/player/app.css, one line): at the end of a lesson the right answer is shown in the "problem like yours" line, and it was set never to wrap. Long answers ran off the right edge, and on a phone most answers were cut off. The final answer may now wrap onto more lines. This is the only player change on this branch; it should go in with the library when it moves into Sidekick.
 - "fail" is banned too, so a theme like "keep trying, even when you fail" is written "keep trying, don't quit" or "even when things don't work".
 - plotmountain text was 15px with 12px labels; it is now 18px and 13px, with the mountain moved down so the climax box no longer sits on the peak. Only RL.6.3-1 uses it.
+
+## Grade 6 literature 2 (RL.6.4-1 to RL.6.9-1)
+
+- Two pieces at "full" stand side by side on the board. That is on purpose in a few lessons (a table beside its graph), but in RL.6.5-1 the page's poem was never put away, so the finish showed two copies. A scan of the whole library for two full pieces up at once found 10 lessons, all on purpose; RL.6.5-1 was the only slip and is fixed.
+- RL.6.7-1 asks the child to picture a film of the lighthouse scene; no real film is named.

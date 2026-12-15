@@ -1,0 +1,342 @@
+{
+ "id": "rl-6-7-1",
+ "tag": "READING · BOOK AND FILM",
+ "title": "What each version shows",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.6.7-1",
+  "name": "Compare reading a text to listening to or viewing an audio, video, or live version",
+  "slip": "Says which one they liked better"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The lighthouse scene",
+  "problem": "Compare what you see and hear when reading the lighthouse scene with what you see in a film version. Which showed Nora's thoughts more clearly?",
+  "kid_answer": "",
+  "answer": "The text gives her thoughts; the film gives the howling wind and flickering light; the text",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A text and a film tell the same scene with different tools. Words can share thoughts. A film can show sound, light and movement. Compare what each one gives you.",
+ "end": "Compare the tools!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a scene.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Lighthouse",
+         "paragraphs": [
+          "On the fourth night, she climbed the iron stairs alone, trimmed the wick as she had watched him do so often, and coaxed the flame back to life. Far out in the dark, a fishing boat turned toward the light."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Here's the lighthouse scene. Picture a film of it too."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is I liked the movie better a comparison?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A comparison?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it say what each one shows?",
+      "reply": {
+       "yes": [
+        "Lots of kids pick a favorite and stop.",
+        "A comparison says what each version gives you."
+       ],
+       "no": "Right! Let's compare."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Both versions show Nora climbing the stairs and lighting the lamp.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "v",
+         "piece": "twoversions",
+         "at": "full",
+         "big": true,
+         "text": "?",
+         "other": "?",
+         "both": "Nora relights the lamp"
+        }
+       ]
+      },
+      {
+       "t": "The text gives what she remembers: Grandpa trimming the wick.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "v",
+         "slot": "text",
+         "value": "her memories of Grandpa",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A film could add the howling wind and the flickering light.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "v",
+         "slot": "other",
+         "value": "howling wind, flickering light",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which version shows Nora's thoughts more clearly?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Her thoughts",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the text",
+        "hear": "the text"
+       },
+       {
+        "id": "no",
+        "t": "the film",
+        "hear": "the film"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one can put her thoughts into words?",
+      "not_yet": "Not quite yet. A film shows what she does. The text can tell what she thinks and remembers.",
+      "then": [
+       {
+        "op": "color",
+        "id": "v",
+        "slot": "text"
+       }
+      ],
+      "after": "The text! Words can share her thoughts."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A text and a film tell the same scene with different tools. Words can share thoughts. A film can show sound, light and movement. Compare what each one gives you!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "v"
+      },
+      {
+       "op": "put",
+       "id": "v3",
+       "piece": "twoversions",
+       "at": "full",
+       "big": true,
+       "text": "her memories of Grandpa",
+       "other": "howling wind, flickering light",
+       "both": "Nora relights the lamp"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does a film add?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The film adds",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "sounds and light",
+        "hear": "sounds and light"
+       },
+       {
+        "id": "no",
+        "t": "her thoughts",
+        "hear": "her thoughts"
+       }
+      ],
+      "right": "ok",
+      "hint": "What can you hear and see in a film?",
+      "not_yet": "Not quite yet. Her thoughts come through words. A film adds sounds and light, like the wind and the flickering lamp.",
+      "then": [
+       {
+        "op": "color",
+        "id": "v3",
+        "slot": "other"
+       }
+      ],
+      "after": [
+       {
+        "t": "Compare the tools!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Compare the tools."
+    }
+   ]
+  }
+ ]
+}

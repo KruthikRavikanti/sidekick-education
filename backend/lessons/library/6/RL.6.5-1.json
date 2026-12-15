@@ -1,0 +1,355 @@
+{
+ "id": "rl-6-5-1",
+ "tag": "READING · WHY THIS PART IS HERE",
+ "title": "Say the part's job",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.6.5-1",
+  "name": "Analyze how a sentence, chapter, scene, or stanza fits the structure and develops theme, setting, or plot",
+  "slip": "Describes the part but not its role"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The old dock",
+  "problem": "How does the middle stanza help develop the theme? Why does the poem repeat its first stanza at the end?",
+  "kid_answer": "",
+  "answer": "It shows the storms the dock lives through; repeating it stresses that the dock still stands, which is the theme",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Every part of a poem or story has a role. Ask what it adds to the theme, the setting or the plot, not just what it says.",
+ "end": "What does this part add?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a poem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "The tide comes in, the tide goes out,",
+          "and still the old dock stands.",
+          "",
+          "The storms have tried to tear it down,",
+          "the waves have slapped its planks.",
+          "",
+          "The tide comes in, the tide goes out,",
+          "and still the old dock stands."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Read this short poem."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is it repeats the first stanza a full answer about its role?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Full answer?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Why would the poet repeat it?",
+      "reply": {
+       "yes": [
+        "Lots of kids describe the part.",
+        "Its role is why it's there: what it adds to the theme."
+       ],
+       "no": "Right! Let's find why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The same lines open and close the poem.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "m",
+         "line": 0,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "m",
+         "line": 1,
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "m",
+         "line": 4,
+         "when": 0.6
+        },
+        {
+         "op": "highlight",
+         "id": "m",
+         "line": 5,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "In between, storms try to tear the dock down.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "m",
+         "line": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Repeating the stanza stresses the theme: the dock still stands, through every storm.",
+       "do": []
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Why does the poem repeat this stanza?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why repeat",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the dock lasts",
+        "hear": "the dock lasts"
+       },
+       {
+        "id": "no",
+        "t": "to fill space",
+        "hear": "to fill space"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does the repeated line say about the dock?",
+      "not_yet": "Not quite yet. Poets choose every line. Repeating and still the old dock stands stresses that it lasts.",
+      "then": [],
+      "after": "Yes! It stresses that the dock lasts."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every part of a poem or story has a role. Ask what it adds to the theme, the setting or the plot, not just what it says!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "poem",
+       "at": "full",
+       "lines": [
+        "The tide comes in, the tide goes out,",
+        "and still the old dock stands.",
+        "",
+        "The storms have tried to tear it down,",
+        "the waves have slapped its planks.",
+        "",
+        "The tide comes in, the tide goes out,",
+        "and still the old dock stands."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the middle stanza add?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Middle stanza",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "shows the storms",
+        "hear": "shows the storms"
+       },
+       {
+        "id": "no",
+        "t": "describes waves",
+        "hear": "describes waves"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does it add to the theme of lasting?",
+      "not_yet": "Not quite yet. It does describe waves, but its job is to show the storms the dock lives through.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "m3",
+        "line": 2
+       },
+       {
+        "op": "highlight",
+        "id": "m3",
+        "line": 3
+       }
+      ],
+      "after": [
+       {
+        "t": "What does this part add?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "What does this part add?"
+    }
+   ]
+  }
+ ]
+}

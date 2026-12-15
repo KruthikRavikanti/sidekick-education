@@ -1,0 +1,357 @@
+{
+ "id": "rl-6-9-1",
+ "tag": "READING · SAME THEME, TWO FORMS",
+ "title": "Compare the tools each form uses",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.6.9-1",
+  "name": "Compare texts in different forms or genres on similar themes and topics",
+  "slip": "Summarizes each one instead of comparing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Missing someone",
+  "problem": "Compare how a poem and a short story treat the theme of loss. Do the two forms use different tools?",
+  "kid_answer": "",
+  "answer": "The poem uses one image, the empty chair; the story shows loss through actions over time; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Two forms can share a theme and still use different tools. A poem may use one strong image. A story may use events and actions. Compare how each one gets the theme across.",
+ "end": "Same theme, different tools!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two texts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Poem: The Chair",
+          "text": "The chair by the window still holds his shape. Nobody sits there now."
+         },
+         "right": {
+          "title": "Story: The Garden",
+          "text": "After Grandpa was gone, Eli kept watering his tomatoes. Every morning, he told the plants about his day."
+         },
+         "big": true
+        }
+       ]
+      },
+      "A poem and a story about missing someone."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is retelling each one the same as comparing them?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Comparing means how they differ.",
+      "reply": {
+       "yes": [
+        "Lots of kids retell one, then the other.",
+        "Comparing means how each one shows the theme."
+       ],
+       "no": "Right! Let's compare."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The poem uses one image: an empty chair that still holds his shape.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "The chair by the window",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The story shows loss through actions: Eli keeps watering and talking to the plants.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "Every morning",
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Same theme, missing someone. The poem uses an image. The story uses actions over time.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "poem: one image",
+          "story: actions over time"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Do the two forms use different tools?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Different tools?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the poem tell a series of events?",
+      "not_yet": "Not quite yet. The poem uses one image, the chair. The story uses actions over days. Those are different tools.",
+      "then": [],
+      "after": "Yes! An image in one, actions in the other."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Two forms can share a theme and still use different tools. A poem may use one strong image. A story may use events and actions. Compare how each one gets the theme across!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Poem: The Chair",
+        "text": "The chair by the window still holds his shape. Nobody sits there now."
+       },
+       "right": {
+        "title": "Story: The Garden",
+        "text": "After Grandpa was gone, Eli kept watering his tomatoes. Every morning, he told the plants about his day."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do the poem and the story differ?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How they differ",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "image and actions",
+        "hear": "image and actions"
+       },
+       {
+        "id": "no",
+        "t": "they're the same",
+        "hear": "they're the same"
+       }
+      ],
+      "right": "ok",
+      "hint": "What tool does each one use?",
+      "not_yet": "Not quite yet. They share a theme, but the poem uses an image and the story uses actions.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "side": 0,
+        "match": "The chair by the window",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "side": 1,
+        "match": "Every morning",
+        "style": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same theme, different tools!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same theme, different tools."
+    }
+   ]
+  }
+ ]
+}

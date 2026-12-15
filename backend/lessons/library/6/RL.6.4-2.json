@@ -1,0 +1,378 @@
+{
+ "id": "rl-6-4-2",
+ "tag": "READING · TONE",
+ "title": "Point to the words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.6.4-2",
+  "name": "Analyze how word choice affects meaning and tone",
+  "slip": "Names a tone with no words to back it"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A gray Monday",
+  "problem": "What is the tone of this passage? Which words create it? Would swapping \"strolled\" for \"trudged\" change the tone?",
+  "kid_answer": "",
+  "answer": "Gloomy, from sagged, heavy gray, trudged and dragging; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Tone is the feeling the words give a passage. Name the tone, then point to the exact words that create it.",
+ "end": "Name it, then point to it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a passage.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Monday",
+         "paragraphs": [
+          "The sky sagged with heavy gray clouds. Max trudged up the hill, dragging his bag behind him."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read this short passage."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you name a tone without pointing to any words?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Without words?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How would anyone know you're right?",
+      "reply": {
+       "yes": [
+        "Lots of kids name a tone and stop.",
+        "Point to the words that create it, so a reader can see it too."
+       ],
+       "no": "Right! Let's find the words."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sagged and heavy gray clouds make the sky feel dull and low.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "The sky sagged",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Trudged and dragging show Max moving slowly, unwilling.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Max trudged up the hill",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Those words create a gloomy tone.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Tone: gloomy",
+          "sagged, gray, trudged, dragging"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "swapword",
+       "at": "full",
+       "text": "Max trudged up the hill to school.",
+       "spot": 1,
+       "options": [
+        "strolled",
+        "raced"
+       ],
+       "big": true,
+       "notes": [
+        "slow and unwilling",
+        "relaxed and calm",
+        "excited, in a hurry"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Would swapping trudged for strolled change the tone?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Change it?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does strolling feel the same as trudging?",
+      "not_yet": "Not quite yet. Trudged is slow and unwilling. Strolled is relaxed and calm, so the tone changes.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "s",
+        "i": 1
+       },
+       {
+        "op": "note",
+        "id": "s"
+       }
+      ],
+      "after": "Yes! Strolled feels relaxed, not gloomy."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Tone is the feeling the words give a passage. Name the tone, then point to the exact words that create it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "Monday",
+       "paragraphs": [
+        "The sky sagged with heavy gray clouds. Max trudged up the hill, dragging his bag behind him."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the tone?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tone",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "gloomy",
+        "hear": "gloomy"
+       },
+       {
+        "id": "no",
+        "t": "cheerful",
+        "hear": "cheerful"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at sagged, gray and trudged.",
+      "not_yet": "Not quite yet. Nothing here sounds happy. Sagged, gray and trudged make it gloomy.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "The sky sagged",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "Max trudged up the hill",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Name it, then point to it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Name it, then point to it."
+    }
+   ]
+  }
+ ]
+}

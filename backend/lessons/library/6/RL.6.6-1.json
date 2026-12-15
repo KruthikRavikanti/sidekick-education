@@ -1,0 +1,357 @@
+{
+ "id": "rl-6-6-1",
+ "tag": "READING · NARRATOR'S VIEW",
+ "title": "How the narrator sees it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.6.6-1",
+  "name": "Explain how an author develops the narrator's or speaker's point of view",
+  "slip": "Only says first or third person"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Millbrook",
+  "problem": "How does the author show the narrator's point of view about the town? Cite words. Is naming \"first person\" a full answer?",
+  "kid_answer": "",
+  "answer": "The narrator finds the town dull: \"nothing ever happened here\" and \"the same\" again and again; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Point of view is more than who is telling. It is how the narrator feels about things. Find the words and the repeats that show it.",
+ "end": "Who tells it, and how they feel!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "v",
+         "piece": "pointofview",
+         "at": "full",
+         "text": "I had lived in Millbrook my whole life, and nothing ever happened here. The same three stores, the same gray sidewalks, the same long Tuesdays.",
+         "big": true
+        }
+       ]
+      },
+      "Read how the narrator talks about her town."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is first person a full answer about the narrator's point of view?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Full answer?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How does the narrator feel about the town?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at first person.",
+        "Point of view also means how the narrator feels about things."
+       ],
+       "no": "Right! Let's find how she feels."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "I and my show it's first person. The narrator lives there.",
+       "do": [
+        {
+         "op": "scan",
+         "id": "v",
+         "when": 0.4
+        },
+        {
+         "op": "verdict",
+         "id": "v",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "She says nothing ever happened here, and the same, three times.",
+       "do": []
+      },
+      {
+       "t": "So her point of view: Millbrook is dull. The repeats make it feel dull too.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "v"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "She finds Millbrook dull:",
+          "nothing ever happened,",
+          "the same, the same, the same"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "v2",
+       "piece": "pointofview",
+       "at": "full",
+       "text": "I had lived in Millbrook my whole life, and nothing ever happened here. The same three stores, the same gray sidewalks, the same long Tuesdays.",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which words show the narrator thinks the town is dull?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows it",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "nothing ever happened",
+        "hear": "nothing ever happened"
+       },
+       {
+        "id": "no",
+        "t": "my whole life",
+        "hear": "my whole life"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which words judge the town?",
+      "not_yet": "Not quite yet. My whole life just says how long. Nothing ever happened here shows she finds it dull.",
+      "then": [
+       {
+        "op": "scan",
+        "id": "v2"
+       }
+      ],
+      "after": "Yes! That shows how she feels."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Point of view is more than who is telling. It is how the narrator feels about things. Find the words and the repeats that show it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "v2"
+      },
+      {
+       "op": "put",
+       "id": "v3",
+       "piece": "pointofview",
+       "at": "full",
+       "text": "I had lived in Millbrook my whole life, and nothing ever happened here. The same three stores, the same gray sidewalks, the same long Tuesdays.",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the narrator feel about the town?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The town is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "dull to her",
+        "hear": "dull to her"
+       },
+       {
+        "id": "no",
+        "t": "exciting to her",
+        "hear": "exciting to her"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at nothing ever happened and the same.",
+      "not_yet": "Not quite yet. Nothing ever happened and the same, again and again, show she finds it dull.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "v3"
+       },
+       {
+        "op": "put",
+        "id": "w3",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "She finds Millbrook dull:",
+         "nothing ever happened,",
+         "the same, the same, the same"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Who tells it, and how they feel!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Who tells it, and how they feel."
+    }
+   ]
+  }
+ ]
+}

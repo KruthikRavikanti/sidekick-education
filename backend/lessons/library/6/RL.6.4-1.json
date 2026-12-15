@@ -1,0 +1,355 @@
+{
+ "id": "rl-6-4-1",
+ "tag": "READING · WORDS WITH FEELING",
+ "title": "What the word suggests",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.6.4-1",
+  "name": "Determine figurative and connotative meanings",
+  "slip": "Gives only the dictionary meaning"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The crouching house",
+  "problem": "\"The house crouched at the end of the lane.\" What does \"crouched\" suggest? Which has a warmer feeling: \"house\" or \"home\"?",
+  "kid_answer": "",
+  "answer": "Something low and threatening, an uneasy mood; home",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Writers pick words for what they suggest, not just what they mean. Ask what feeling or picture the word brings, and how it sets the mood.",
+ "end": "What does it suggest?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line from a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "figure",
+         "at": "full",
+         "text": "The house crouched at the end of the lane.",
+         "says": "The house bent down low",
+         "means": "The house looks low and threatening",
+         "kind": "personification",
+         "big": true
+        }
+       ]
+      },
+      "Read this line from a story."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does crouched only mean bent down low here?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only that?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can a house really crouch?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at the dictionary meaning.",
+        "A house can't bend. Crouched makes it seem like an animal waiting to pounce."
+       ],
+       "no": "Right! Let's see what it suggests."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Taken exactly, the house bent down low. But houses can't bend.",
+       "do": [
+        {
+         "op": "says",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Crouched makes the house act like an animal, ready to spring.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So it suggests something low and threatening. The mood feels uneasy.",
+       "do": [
+        {
+         "op": "means",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "n",
+       "piece": "connotation",
+       "at": "full",
+       "cards": [
+        "house",
+        "home"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which word feels warmer: house or home?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Warmer",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "home",
+        "hear": "home"
+       },
+       {
+        "id": "no",
+        "t": "house",
+        "hear": "house"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one makes you think of family?",
+      "not_yet": "Not quite yet. A house is just a building. Home brings family and comfort, so it feels warmer.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "n",
+        "card": "house",
+        "bin": 1
+       },
+       {
+        "op": "drop",
+        "id": "n",
+        "card": "home",
+        "bin": 2
+       }
+      ],
+      "after": "Home! It feels like family."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Writers pick words for what they suggest, not just what they mean. Ask what feeling or picture the word brings, and how it sets the mood!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "figure",
+       "at": "full",
+       "text": "The house crouched at the end of the lane.",
+       "says": "The house bent down low",
+       "means": "The house looks low and threatening",
+       "kind": "personification",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does crouched suggest?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Crouched suggests",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "low and threatening",
+        "hear": "low and threatening"
+       },
+       {
+        "id": "no",
+        "t": "just bent down",
+        "hear": "just bent down"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can a house really crouch? What acts that way?",
+      "not_yet": "Not quite yet. That's only the dictionary meaning. Crouched makes the house seem low and threatening.",
+      "then": [
+       {
+        "op": "kind",
+        "id": "f3"
+       },
+       {
+        "op": "means",
+        "id": "f3"
+       }
+      ],
+      "after": [
+       {
+        "t": "What does it suggest?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "What does it suggest?"
+    }
+   ]
+  }
+ ]
+}
