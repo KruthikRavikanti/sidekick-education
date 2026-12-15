@@ -1,0 +1,330 @@
+{
+ "id": "ri-1-1-1",
+ "tag": "READING · LOOK IN THE TEXT",
+ "title": "Find it in the words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.1.1-1",
+  "name": "Answer questions using key details in a text",
+  "slip": "Answers from what they already know"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What ants carry",
+  "problem": "Read: \"Ants live in a nest. Ants carry food to the nest. They can carry big leaves too!\" What does the text say ants carry?",
+  "kid_answer": "",
+  "answer": "food and big leaves",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The answer is in the words. Look back and find it.",
+ "end": "Food and big leaves. It says so in the text!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a page from a book about ants.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Ants live in a nest. Ants carry food to the nest. They can carry big leaves too!",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "What does the text say ants carry? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does the text say ants carry?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What does it say?",
+      "options": [
+       {
+        "id": "crumbs",
+        "t": "cake crumbs",
+        "hear": "cake crumbs"
+       },
+       {
+        "id": "leaves",
+        "t": "big leaves",
+        "hear": "big leaves"
+       }
+      ],
+      "right": "leaves",
+      "hint": "Look at the last sentence.",
+      "reply": {
+       "crumbs": [
+        "Lots of kids answer from what they already know.",
+        "Ants might carry crumbs, but this text doesn't say that. Let's look in the words."
+       ],
+       "leaves": "Yes! Let's find where it says that."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The question asks what the text says. So we look back in the words.",
+      {
+       "t": "Here: ants carry food to the nest.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "food",
+         "style": "hl"
+        }
+       ]
+      },
+      {
+       "t": "And here: they can carry big leaves too!",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "big leaves",
+         "style": "hl"
+        }
+       ]
+      },
+      "Two answers, and both came from the text."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Bees make honey. They keep it in the hive.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Where does the text say bees keep honey? Tap the word."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the word",
+      "on": "t2",
+      "match": "hive",
+      "hint": "Look at the second sentence.",
+      "not_yet": "Not quite yet. Read the second sentence. Where do they keep it?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "hive",
+        "style": "hl"
+       }
+      ],
+      "after": "The hive! The text says so."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The answer is in the words. Look back and find it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Ants live in a nest. Ants carry food to the nest. They can carry big leaves too!",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the text say ants carry?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What does it say?",
+      "must": true,
+      "options": [
+       {
+        "id": "sticks",
+        "t": "sticks and rocks",
+        "hear": "sticks and rocks"
+       },
+       {
+        "id": "food",
+        "t": "food and leaves",
+        "hear": "food and leaves"
+       }
+      ],
+      "right": "food",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "food",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "big leaves",
+        "style": "hl"
+       }
+      ],
+      "hint": "Find the word carry.",
+      "not_yet": "Not quite yet. Look for the word carry in the text.",
+      "after": [
+       {
+        "t": "Food and big leaves. It says so in the text!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look back in the text for the answer."
+    }
+   ]
+  }
+ ]
+}

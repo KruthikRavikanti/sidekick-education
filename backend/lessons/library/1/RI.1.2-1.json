@@ -1,0 +1,384 @@
+{
+ "id": "ri-1-2-1",
+ "tag": "READING · MAIN TOPIC",
+ "title": "What is it all about?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.1.2-1",
+  "name": "Identify the main topic",
+  "slip": "Names one fun fact as the topic"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "All about ants",
+  "problem": "Read: \"Ants live in big groups. Ants have six legs. Ants can lift heavy things.\" What is the main topic?",
+  "kid_answer": "",
+  "answer": "ants",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Ask: what are all the sentences about? That's the main topic.",
+ "end": "Ants! Every sentence is about ants.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a page about ants.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Ants live in big groups. Ants have six legs. Ants can lift heavy things.",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "What is this page mostly about? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is the main topic?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Main topic?",
+      "options": [
+       {
+        "id": "legs",
+        "t": "six legs",
+        "hear": "six legs"
+       },
+       {
+        "id": "ants",
+        "t": "ants",
+        "hear": "ants"
+       }
+      ],
+      "right": "ants",
+      "hint": "What is every sentence about?",
+      "reply": {
+       "legs": [
+        "Six legs is a fun fact, and lots of kids pick the fun fact.",
+        "But it's just one fact. The topic is what every sentence is about."
+       ],
+       "ants": "Yes! Let's see how you can tell."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Look at the start of each sentence. Ants, ants, ants.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Ants",
+         "style": "hl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "web",
+       "at": "full",
+       "big": true,
+       "center": "Ants",
+       "spokes": [
+        "big groups",
+        "six legs",
+        "lift heavy things"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "The topic goes in the middle: ants.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "w",
+         "part": "center",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The facts go around it. Six legs is one fact.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "i": 1,
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Owls hunt at night. Owls have big eyes. Owls can turn their heads.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the main topic of this page?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Main topic?",
+      "must": true,
+      "options": [
+       {
+        "id": "eyes",
+        "t": "big eyes",
+        "hear": "big eyes"
+       },
+       {
+        "id": "owls",
+        "t": "owls",
+        "hear": "owls"
+       },
+       {
+        "id": "night",
+        "t": "night",
+        "hear": "night"
+       }
+      ],
+      "right": "owls",
+      "hint": "What is every sentence about?",
+      "not_yet": "Not quite yet. Big eyes is one fact. What are all the sentences about?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "Owls",
+        "style": "hl"
+       }
+      ],
+      "after": "Owls! Every sentence is about owls."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask: what are all the sentences about? That's the main topic!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "web",
+       "at": "full",
+       "big": true,
+       "center": "?",
+       "spokes": [
+        "big groups",
+        "six legs",
+        "lift heavy things"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What goes in the middle? What is it all about?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Main topic?",
+      "must": true,
+      "options": [
+       {
+        "id": "heavy",
+        "t": "heavy things",
+        "hear": "heavy things"
+       },
+       {
+        "id": "legs",
+        "t": "six legs",
+        "hear": "six legs"
+       },
+       {
+        "id": "ants",
+        "t": "ants",
+        "hear": "ants"
+       }
+      ],
+      "right": "ants",
+      "then": [
+       {
+        "op": "center",
+        "id": "w2",
+        "text": "Ants"
+       }
+      ],
+      "hint": "Not one fact. What are they all about?",
+      "not_yet": "Not quite yet. That's one fact. What is every fact about?",
+      "after": [
+       {
+        "t": "Ants! Every sentence is about ants.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find what every sentence is about."
+    }
+   ]
+  }
+ ]
+}

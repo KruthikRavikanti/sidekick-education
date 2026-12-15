@@ -1,0 +1,374 @@
+{
+ "id": "ri-1-10-1",
+ "tag": "READING · FACT BOOKS",
+ "title": "A page that teaches",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.1.10-1",
+  "name": "Read informational texts of grade 1 complexity with support",
+  "slip": "Avoids fact books"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A frog page",
+  "problem": "Read this page: \"Frogs. A frog starts as an egg. Then it is a tadpole. Then it grows legs!\" What did it teach you?",
+  "kid_answer": "",
+  "answer": "how a frog grows: egg, tadpole, legs",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Fact books teach real things. Read one sentence at a time and ask: what did I learn?",
+ "end": "It taught how a frog grows!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a page from a fact book.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Frogs. A frog starts as an egg. Then it is a tadpole. Then it grows legs!",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "This is a page from a fact book. What does it teach? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What did this page teach you?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What did it teach?",
+      "options": [
+       {
+        "id": "eat",
+        "t": "what frogs eat",
+        "hear": "what frogs eat"
+       },
+       {
+        "id": "grow",
+        "t": "how frogs grow",
+        "hear": "how frogs grow"
+       }
+      ],
+      "right": "grow",
+      "hint": "Look at egg, tadpole, legs.",
+      "reply": {
+       "eat": [
+        "Lots of kids guess before they read it all.",
+        "The page doesn't talk about food. Let's read one sentence at a time."
+       ],
+       "grow": "Yes! Let's read it one sentence at a time."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The title says Frogs. That's what it's about.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Frogs.",
+         "style": "hl"
+        }
+       ]
+      },
+      {
+       "t": "A frog starts as an egg. Fact one.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "egg.",
+         "style": "hl"
+        }
+       ]
+      },
+      {
+       "t": "Then it is a tadpole. Fact two.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "tadpole.",
+         "style": "hl"
+        }
+       ]
+      },
+      {
+       "t": "Then it grows legs. Fact three.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "legs!",
+         "style": "hl"
+        }
+       ]
+      },
+      "Egg, tadpole, legs. The page teaches how a frog grows."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Bees. Bees live in a hive. Bees make honey.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Read this page. What fact did you learn?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which fact?",
+      "must": true,
+      "options": [
+       {
+        "id": "pets",
+        "t": "Bees are pets.",
+        "hear": "Bees are pets."
+       },
+       {
+        "id": "honey",
+        "t": "Bees make honey.",
+        "hear": "Bees make honey."
+       }
+      ],
+      "right": "honey",
+      "hint": "Read the last sentence.",
+      "not_yet": "Not quite yet. Read each sentence. Which one is on the page?",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "honey.",
+        "style": "hl"
+       }
+      ],
+      "after": "Bees make honey. A real fact!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Fact books teach real things. Read one sentence at a time and ask: what did I learn!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Frogs. A frog starts as an egg. Then it is a tadpole. Then it grows legs!",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What did the frog page teach you?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What did it teach?",
+      "must": true,
+      "options": [
+       {
+        "id": "sing",
+        "t": "singing",
+        "hear": "singing"
+       },
+       {
+        "id": "grow",
+        "t": "growing up",
+        "hear": "growing up"
+       },
+       {
+        "id": "eat",
+        "t": "eating",
+        "hear": "eating"
+       }
+      ],
+      "right": "grow",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "egg.",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "tadpole.",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "legs!",
+        "style": "hl"
+       }
+      ],
+      "hint": "Egg, tadpole, legs.",
+      "not_yet": "Not quite yet. Read each sentence again. What changes?",
+      "after": [
+       {
+        "t": "It taught how a frog grows!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read fact books one sentence at a time."
+    }
+   ]
+  }
+ ]
+}

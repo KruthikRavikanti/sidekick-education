@@ -1,0 +1,352 @@
+{
+ "id": "ri-1-4-1",
+ "tag": "READING · NEW WORDS",
+ "title": "What does that word mean?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.1.4-1",
+  "name": "Ask and answer questions to clarify words and phrases",
+  "slip": "Skips words they do not know"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Colony",
+  "problem": "The book says \"Ants live in a colony, a big group.\" What is a colony?",
+  "kid_answer": "",
+  "answer": "a big group of ants",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Stop at a new word. Ask what it means, and look around it for clues.",
+ "end": "A colony is a big group of ants!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a page about ants.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Ants live in a colony, a big group. The colony has a queen.",
+         "size": "big",
+         "wide": 560
+        }
+       ]
+      },
+      "Colony. That's a new word. What does it mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is a colony?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What is a colony?",
+      "options": [
+       {
+        "id": "food",
+        "t": "a kind of food",
+        "hear": "a kind of food"
+       },
+       {
+        "id": "group",
+        "t": "a big group",
+        "hear": "a big group"
+       }
+      ],
+      "right": "group",
+      "hint": "Look right after the comma.",
+      "reply": {
+       "food": [
+        "Lots of kids skip a new word and guess.",
+        "But the text tells us. Let's look around the word."
+       ],
+       "group": "Yes! Let's see the clue."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Colony. A new word. Stop and ask: what does it mean?",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "colony,",
+         "style": "circle"
+        }
+       ]
+      },
+      {
+       "t": "Look right after it: a big group. That's the clue!",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "a big group.",
+         "style": "under"
+        }
+       ]
+      },
+      "So a colony is a big group of ants."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "A cub is a baby bear. The cub drinks milk.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is a cub?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What is a cub?",
+      "must": true,
+      "options": [
+       {
+        "id": "cat",
+        "t": "a big cat",
+        "hear": "a big cat"
+       },
+       {
+        "id": "bear",
+        "t": "a baby bear",
+        "hear": "a baby bear"
+       }
+      ],
+      "right": "bear",
+      "hint": "Read the first sentence.",
+      "not_yet": "Not quite yet. The first sentence tells you.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "cub",
+        "style": "circle"
+       },
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "a baby bear.",
+        "style": "under"
+       }
+      ],
+      "after": "A baby bear! The text told us."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Stop at a new word. Ask what it means, and look around it for clues!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Ants live in a colony, a big group. The colony has a queen.",
+       "size": "big",
+       "wide": 560
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is a colony?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What is a colony?",
+      "must": true,
+      "options": [
+       {
+        "id": "hill",
+        "t": "a hill",
+        "hear": "a hill"
+       },
+       {
+        "id": "group",
+        "t": "a big group",
+        "hear": "a big group"
+       },
+       {
+        "id": "food",
+        "t": "ant food",
+        "hear": "ant food"
+       }
+      ],
+      "right": "group",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "colony,",
+        "style": "circle"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "a big group.",
+        "style": "under"
+       }
+      ],
+      "hint": "Read the words after colony.",
+      "not_yet": "Not quite yet. The clue comes right after the comma.",
+      "after": [
+       {
+        "t": "A colony is a big group of ants!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Ask what a new word means."
+    }
+   ]
+  }
+ ]
+}

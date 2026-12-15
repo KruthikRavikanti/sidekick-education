@@ -89,3 +89,6 @@
 - scoops: the piece is as wide as its sentence now, so short sentences print larger on phones.
 - Choose options: keep the two or three options together under about 30 characters, or the turn card shrinks to tiny print on desktop. A retell can be "lost it, found it".
 - Reading a printed word with text options lets a kid match letters by eye. Better: key-word picture options (icon:apple for short a, icon:rain for long a), rhymes ("said, like red"), or meaning ("now" / "before").
+- text piece for grade 1 passages: size big with wide 560, so phones print it near 16px.
+- causeeffect: big: true for K to 2 (560 wide, 25px boxes).
+- An order turn into word tiles: start the tiles as "?" (empty strings draw as blobs), and keep items to one short word each.

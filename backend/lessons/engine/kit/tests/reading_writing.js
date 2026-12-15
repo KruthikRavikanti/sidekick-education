@@ -46,3 +46,4 @@ r = run('vowelsound', { word: 'cape', spot: 1, sound: 'long', quiet: true }); ok
 r = run('vowelsound', { word: 'cape', spot: 1, sound: 'long', quiet: true, big: true }, [{ op: 'sign' }]); has('vowelsound quiet shows after sign', r, 'it says its own name'); ok('vowelsound big print', /font-size:74px/.test(r.html));
 r = run('vowelsound', { word: 'bite', spot: 1, quiet: true }, [{ op: 'set', sound: 'long' }]); has('vowelsound set shows the name', r, 'long i');
 r = run('bins', { bins: ['Quick sound', 'Says its name'], cards: ['kit', 'kite'], big: true }, [{ op: 'drop', card: 'kite', bin: 1 }]); ok('bins big class', /class="bins binsbig"/.test(r.html)); has('bins big drop', r, 'kite');
+r = run('causeeffect', { causes: ['Ants work together'], effects: ['?'], big: true }, [{ op: 'fill', slot: 'e0', value: 'they build a nest' }]); ok('causeeffect big class', /class="ce cebig"/.test(r.html)); has('causeeffect big fill', r, 'they build a nest');
