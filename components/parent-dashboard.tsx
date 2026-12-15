@@ -25,6 +25,7 @@ import type { GameHistoryItem } from "@/lib/game-types";
 import { RequireMode, useAccountSession } from "./account-session";
 import { HomeworkUploads } from "./homework-uploads";
 import { ParentGameHistory } from "./game-history";
+import { ParentLessonHistory } from "./lesson-history";
 import { SkillMap } from "./skill-map";
 import { GoogleAuthButton } from "./google-auth";
 import {
@@ -454,11 +455,12 @@ function ParentSettings() {
   );
 }
 
-type View = "map" | "work" | "games" | "family";
+export type View = "map" | "work" | "games" | "lessons" | "family";
 const views: { key: View; label: string }[] = [
   { key: "map", label: "Skill map" },
   { key: "work", label: "Work" },
   { key: "games", label: "Games" },
+  { key: "lessons", label: "Lessons" },
   { key: "family", label: "Family and settings" },
 ];
 
@@ -497,11 +499,11 @@ function WorkSummary({ data }: { data: DashboardData }) {
   );
 }
 
-function ParentContent() {
+function ParentContent({ initialView, initialChild }: { initialView?: View; initialChild?: string }) {
   const { session, accept, activity } = useAccountSession();
   const [profiles, setProfiles] = useState<KidProfile[]>([]);
   const [selected, setSelected] = useState("");
-  const [view, setView] = useState<View>("map");
+  const [view, setView] = useState<View>(initialView ?? "map");
   const [data, setData] = useState<DashboardData | null>(null);
   const [games, setGames] = useState<GameHistoryItem[]>([]);
   const [review, setReview] = useState<{
@@ -533,7 +535,12 @@ function ParentContent() {
       .then((next) => {
         if (active) {
           setProfiles(next.profiles);
-          setSelected(next.profiles[0]?.id || "");
+          // Coming back from a lesson opens the same child again.
+          setSelected(
+            next.profiles.some((p) => p.id === initialChild)
+              ? initialChild!
+              : next.profiles[0]?.id || "",
+          );
           if (!next.profiles.length) setView("family");
           setLoaded(true);
         }
@@ -553,6 +560,7 @@ function ParentContent() {
       active = false;
       controller.abort();
     };
+    // Read once, when the portal opens: later choices are the parent's own.
   }, [session?.version]);
   // Read the child's picture again whenever the child or the page changes, and after an upload changes.
   useEffect(() => {
@@ -682,6 +690,14 @@ function ParentContent() {
                 profile={profiles.find((profile) => profile.id === selected)}
               />
             ) : null
+          ) : shown === "lessons" ? (
+            selected ? (
+              <ParentLessonHistory
+                key={`lessons:${selected}`}
+                kidId={selected}
+                profile={profiles.find((profile) => profile.id === selected)}
+              />
+            ) : null
           ) : shown === "work" ? (
             selected ? (
               <>
@@ -710,10 +726,10 @@ function ParentContent() {
   );
 }
 
-export function ParentDashboard() {
+export function ParentDashboard({ initialView, initialChild }: { initialView?: View; initialChild?: string } = {}) {
   return (
     <RequireMode mode="parent">
-      <ParentContent />
+      <ParentContent initialView={initialView} initialChild={initialChild} />
     </RequireMode>
   );
 }

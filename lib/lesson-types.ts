@@ -20,3 +20,22 @@ export type LessonView = LessonCard & {
   messageToken: string;
   frameVersion: string;
 };
+// One of a child's lessons in the parent portal, and how the child watched it.
+export type LessonHistoryItem = LessonCard & {
+  createdAt: number;
+  uploadId: string;
+  // Built on a question the child got right, taken one step further.
+  fromRightAnswer: boolean;
+  // How many times the child watched it to the end, and the latest of those watches.
+  watched: number;
+  lastWatchedAt: number | null;
+  fromStart: boolean;
+  minutesWatched: number;
+  turns: number;
+  firstTry: number;
+};
+// One of a child's lessons, for a parent to watch.
+export type ParentLessonView = LessonCard & {
+  uploadId: string;
+  frameVersion: string;
+};

@@ -134,6 +134,57 @@ def finish(security, kid_id, lesson_id, body, active):
         return dict(ok=True)
 
 
+# ------------------------------------------------------------------ the parent portal
+
+def _parent_lesson(conn, security, kid_id, lesson_id, active):
+    authorize(security, conn, kid_id, active, 'parent')
+    lesson = library.owned_lesson(conn, kid_id, lesson_id)
+    if not lesson:
+        raise AccountError('not_found', 'That lesson was not found.', 404)
+    return lesson
+
+
+def history(security, kid_id, active):
+    """A parent's list of the lessons made for one child, newest first, and how each was watched.
+
+    A watch is kept only when the child reaches the end of the lesson. `firstTry` counts the child's turns, in their
+    latest watch, that they got on the first try."""
+    settings = LessonSettings.from_env()
+    with security.db.transaction() as conn:
+        authorize(security, conn, kid_id, active, 'parent')
+        rows = conn.execute('SELECT * FROM lessons WHERE kid_id=? ORDER BY created_at DESC LIMIT 50', (kid_id,)).fetchall()
+        out = []
+        for row in rows:
+            views = conn.execute('SELECT whole,ms,turns_json,created_at FROM lesson_views WHERE kid_id=? AND lesson_id=? ORDER BY created_at',
+                                 (kid_id, row['id'])).fetchall()
+            last = views[-1] if views else None
+            turns = [turn for turn in (library.decode(last['turns_json'], []) or []) if isinstance(turn, dict)] if last else []
+            script = library.decode(row['lesson_json'], {}) or {}
+            out.append(dict(**_card(conn, row), createdAt=row['created_at'], uploadId=row['upload_id'],
+                            fromRightAnswer=bool((script.get('source') or {}).get('right')),
+                            watched=len(views), lastWatchedAt=last['created_at'] if last else None,
+                            fromStart=bool(last['whole']) if last else False, minutesWatched=round(last['ms'] / 60000) if last else 0,
+                            turns=len(turns), firstTry=sum(1 for turn in turns if int(turn.get('tries') or 0) == 0)))
+        return dict(enabled=settings.enabled, lessons=out)
+
+
+def parent_lesson(security, kid_id, lesson_id, active):
+    """One of the child's lessons, for a parent to watch."""
+    with security.db.transaction() as conn:
+        lesson = _parent_lesson(conn, security, kid_id, lesson_id, active)
+        return dict(**_card(conn, lesson), uploadId=lesson['upload_id'], frameVersion=lesson['frame_version'])
+
+
+def parent_frame(security, kid_id, lesson_id, active):
+    """The same locked lesson for a parent to watch. It gets a token of its own and no button at the end, so a parent
+    watching is never kept as the child's watch."""
+    with security.db.transaction() as conn:
+        lesson = _parent_lesson(conn, security, kid_id, lesson_id, active)
+        sound = library.audio(conn, lesson_id)
+    html, nonce = build_document(library.decode(lesson['lesson_json']), lesson['kit_js'], sound)
+    return html, frame_headers(nonce)
+
+
 _smoke = {'status': 'not_run'}
 
 

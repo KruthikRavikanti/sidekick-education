@@ -17,7 +17,7 @@ from backend.lessons.engine import checks, intake
 from backend.lessons.engine.kit import assemble, catalog
 from backend.lessons.writer import KeyItem, LessonKey, LessonReview, ReviewNote
 from backend.provider import ExtractionError
-from backend.tests.account_helpers import create_child, mutate, picker, select_child, unlock
+from backend.tests.account_helpers import create_child, mutate, picker, select_child, setup_pin, signup, unlock
 
 ENGINE = Path(frame.__file__).resolve().parent / 'engine'
 SHIPPED = {path.stem: json.loads(path.read_text(encoding='utf-8')) for path in sorted((ENGINE / 'lessons').glob('*.json'))}
@@ -1372,3 +1372,63 @@ def test_a_child_whose_answers_were_all_right_still_gets_a_lesson(family, securi
         outcome = json.loads(conn.execute('SELECT outcome_json FROM lesson_jobs WHERE upload_id=?', (all_right,)).fetchone()[0])
     assert outcome['code'] == 'built' and outcome['fromRightAnswer'] is True
     assert 'from=right_answer' in capsys.readouterr().out
+
+
+
+# ------------------------------------------------------------------ the parent portal
+
+def test_a_parent_sees_each_lesson_and_how_it_was_watched_and_can_watch_it(family, security_context, lessons_on, client_factory):
+    child, client = family
+    upload_id = upload(security_context, child)
+    stand_ins()
+    ask(client, upload_id)
+    lesson_id = suggestion(client, upload_id)['lesson']['id']
+    view = client.get(f'/api/lessons/kid/{lesson_id}').json()
+    path = f"/api/lessons/parent/{child['id']}"
+    # A child's session cannot read the parent's list.
+    assert client.get(path + '/history').status_code == 403 and client.get(f'{path}/{lesson_id}/frame').status_code == 403
+    picker(client); unlock(client)
+    made = client.get(path + '/history').json()
+    assert made['enabled'] is True and len(made['lessons']) == 1
+    entry = made['lessons'][0]
+    assert entry['id'] == lesson_id and entry['title'] == AREA['title'] and entry['skill'] and 'Number 4' in entry['problem']
+    assert entry['uploadId'] == upload_id and entry['watched'] == 0 and entry['lastWatchedAt'] is None and entry['fromRightAnswer'] is False
+
+    # The child watches it to the end: two turns, the first on the first try.
+    select_child(client, child['id'])
+    body = {'token': view['messageToken'], 'key': key(), 'result': {'turns': [{'type': 'choose', 'tries': 0}, {'type': 'number', 'tries': 2}], 'ms': 125_000, 'whole': True}}
+    assert mutate(client, 'POST', f'/api/lessons/kid/{lesson_id}/finish', json=body).json() == {'ok': True}
+    picker(client); unlock(client)
+    entry = client.get(path + '/history').json()['lessons'][0]
+    assert entry['watched'] == 1 and entry['lastWatchedAt'] and entry['fromStart'] is True and entry['minutesWatched'] == 2
+    assert entry['turns'] == 2 and entry['firstTry'] == 1
+
+    # The parent can watch it too. Their frame has a token of its own and no button at the end, so their watch is never
+    # kept as the child's.
+    assert client.get(f'{path}/{lesson_id}').json() == {**{k: entry[k] for k in ('id', 'title', 'skill', 'problem', 'minutes')},
+                                                         'uploadId': upload_id, 'frameVersion': 'lesson-1'}
+    page = client.get(f'{path}/{lesson_id}/frame')
+    assert page.status_code == 200 and 'sandbox allow-scripts' in page.headers['content-security-policy']
+    assert view['messageToken'] not in page.text and '"next":null' in page.text and 'Alex' not in page.text
+    with security_context.db.transaction() as conn:
+        assert conn.execute('SELECT COUNT(*) FROM lesson_views').fetchone()[0] == 1
+
+    # Another family can see none of it, a sibling's id does not reach it, and signed out is signed out.
+    sibling = create_child(client, name='Sam').json()
+    assert client.get(f"/api/lessons/parent/{sibling['id']}/history").json()['lessons'] == []
+    assert client.get(f"/api/lessons/parent/{sibling['id']}/{lesson_id}").status_code == 404
+    other = client_factory()
+    signup(other, 'other@example.test'); setup_pin(other); unlock(other)
+    for url in (path + '/history', f'{path}/{lesson_id}', f'{path}/{lesson_id}/frame'):
+        assert other.get(url).status_code == 404
+    assert client_factory().get(f'{path}/{lesson_id}/frame').status_code == 401
+
+
+def test_a_lesson_taken_one_step_further_is_marked_so_for_the_parent(family, security_context, lessons_on):
+    child, client = family
+    all_right = upload(security_context, child, [('Area of a 5 by 3 rectangle =', '15', 'correct', SKILL)])
+    stand_ins()
+    ask(client, all_right)
+    picker(client); unlock(client)
+    entry = client.get(f"/api/lessons/parent/{child['id']}/history").json()['lessons'][0]
+    assert entry['fromRightAnswer'] is True
