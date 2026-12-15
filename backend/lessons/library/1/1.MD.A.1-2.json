@@ -1,0 +1,80 @@
+{
+  "id": "1-md-a-1-2",
+  "tag": "MATH · COMPARE WITH A STRING",
+  "title": "Use a string to compare",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.MD.A.1-2", "name": "Compare two lengths using a third object", "slip": "Says you can't tell when the two things aren't side by side"},
+  "source": {"label": "A problem like yours", "title": "Desk and rug", "problem": "A string is as long as the desk. The same string is shorter than the rug. Which is longer, the desk or the rug?", "kid_answer": "", "answer": "the rug", "open": true},
+  "facts": [],
+  "trick": "Can't move them? Use a string to carry the length over.",
+  "end": "The rug! It's longer than the string, and the string matches the desk.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "A desk and a rug are in different places. We can't put them side by side.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "l", "piece": "lengths", "at": "full", "aligned": false, "items": [{"name": "desk", "len": 6, "color": "orange", "start": 0}, {"name": "string", "len": 6, "color": "cream", "start": 3}, {"name": "rug", "len": 8, "color": "lime", "start": 4}]}]},
+        "But we have a string. Which is longer, the desk or the rug? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think? Which is longer?"},
+      {"turn": {"type": "choose", "ask": "Which is longer?",
+        "options": [{"id": "cant", "t": "can't tell", "hear": "We can't tell"}, {"id": "rug", "t": "the rug", "hear": "the rug"}],
+        "right": "rug",
+        "hint": "The string can help.",
+        "reply": {
+          "cant": ["They're far apart, so lots of kids say we can't tell.", "But the string can carry a length from one place to another!"],
+          "rug": "Yes! Let's see how the string tells us."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "First, the string goes next to the desk. They're the same length.", "do": [{"op": "mark", "id": "l", "part": "i0", "style": "glow", "when": 0.4}, {"op": "mark", "id": "l", "part": "i1", "style": "glow", "when": 0.5}]},
+        {"t": "Then we carry the string to the rug. The rug is longer than the string.", "do": [{"op": "mark", "id": "l", "part": "i0", "style": "off", "when": 0.05}, {"op": "mark", "id": "l", "part": "i2", "style": "glow", "when": 0.6}]},
+        "The string matches the desk. The rug is longer than the string.",
+        {"t": "So the rug is longer than the desk! Let's line them up to check.", "do": [{"op": "mark", "id": "l", "part": "i1", "style": "off", "when": 0.05}, {"op": "mark", "id": "l", "part": "i2", "style": "off", "when": 0.05}, {"op": "align", "id": "l", "show": true, "when": 0.6}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "l"}, {"op": "put", "id": "l2", "piece": "lengths", "at": "full", "aligned": false, "items": [{"name": "orange stick", "len": 4, "color": "orange", "start": 4}, {"name": "my arm", "len": 6, "color": "cream", "start": 1}, {"name": "green stick", "len": 8, "color": "lime", "start": 0}]}]},
+      {"say": "Your turn! The orange stick is shorter than my arm. The green stick is longer than my arm. Which stick is longer?"},
+      {"turn": {"type": "choose", "ask": "Which is longer?", "must": true,
+        "options": [{"id": "orange", "t": "orange stick", "hear": "the orange stick"}, {"id": "green", "t": "green stick", "hear": "the green stick"}],
+        "right": "green",
+        "hint": "Which stick is longer than the arm?",
+        "not_yet": "Not quite yet. The orange stick is shorter than the arm. Which one is longer than the arm?",
+        "then": [{"op": "align", "id": "l2", "show": true}],
+        "after": "The green stick! It's longer than the arm, and the arm is longer than the orange stick."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Can't move them? Use a string to carry the length over!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "l2"}, {"op": "put", "id": "l3", "piece": "lengths", "at": "full", "aligned": false, "items": [{"name": "desk", "len": 6, "color": "orange", "start": 0}, {"name": "string", "len": 6, "color": "cream", "start": 3}, {"name": "rug", "len": 8, "color": "lime", "start": 4}]}]},
+      {"say": ["Now back to the problem.", "The string matches the desk. The string is shorter than the rug. Which is longer, the desk or the rug?"]},
+      {"turn": {"type": "choose", "ask": "Which is longer?", "must": true,
+        "options": [{"id": "desk", "t": "the desk", "hear": "the desk"}, {"id": "rug", "t": "the rug", "hear": "the rug"}],
+        "right": "rug",
+        "hint": "The rug is longer than the string. The string is as long as the desk.",
+        "not_yet": "Not quite yet. The desk is the same as the string. Is the rug longer or shorter than the string?",
+        "then": [{"op": "align", "id": "l3", "show": true}],
+        "after": [{"t": "The rug! It's longer than the string, and the string matches the desk.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "A string, a strip, or a stick can help you compare things that are far apart."}
+    ]}
+  ]
+}

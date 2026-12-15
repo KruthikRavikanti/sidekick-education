@@ -1,0 +1,78 @@
+{
+  "id": "1-md-a-1-1",
+  "tag": "MATH · ORDER BY LENGTH",
+  "title": "Line up the ends first",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.MD.A.1-1", "name": "Order three objects by length", "slip": "Orders by where the tips end without lining up the starting ends"},
+  "source": {"label": "A problem like yours", "title": "Pencil, crayon, marker", "problem": "A pencil is longer than a crayon. A marker is longer than the pencil. Put them in order from shortest to longest.", "kid_answer": "", "answer": "crayon, pencil, marker", "open": true},
+  "facts": [],
+  "trick": "Line up the starting ends. Then look at the other end.",
+  "end": "Crayon, pencil, marker! Shortest to longest.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a pencil, a crayon, and a marker.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "l", "piece": "lengths", "at": "full", "aligned": false, "items": [{"name": "pencil", "len": 7, "color": "orange", "start": 2}, {"name": "crayon", "len": 4, "color": "sun", "start": 6}, {"name": "marker", "len": 9, "color": "lime", "start": 0}]}]},
+        "The pencil is longer than the crayon. The marker is longer than the pencil.",
+        "Let's put them in order, shortest to longest. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Look at the picture. Which one looks the longest?"},
+      {"turn": {"type": "choose", "ask": "Looks longest?",
+        "options": [{"id": "crayon", "t": "the crayon", "hear": "the crayon"}, {"id": "marker", "t": "the marker", "hear": "the marker"}],
+        "right": "marker",
+        "hint": "Where does each one start?",
+        "reply": {
+          "crayon": ["Its tip reaches farthest, so lots of kids pick it.", "But it starts way over! We have to line up the starting ends."],
+          "marker": "Yes! Let's line them up to be sure."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "These don't start at the same place. That's not fair.",
+        {"t": "Let's line up the starting ends.", "do": [{"op": "align", "id": "l", "show": true, "when": 0.4}]},
+        {"t": "Now look at the other end. The crayon is shortest.", "do": [{"op": "mark", "id": "l", "part": "i1", "style": "glow", "when": 0.5}]},
+        {"t": "The pencil is in the middle.", "do": [{"op": "mark", "id": "l", "part": "i1", "style": "off", "when": 0.05}, {"op": "mark", "id": "l", "part": "i0", "style": "glow", "when": 0.4}]},
+        {"t": "And the marker is longest. Just like the words said!", "do": [{"op": "mark", "id": "l", "part": "i0", "style": "off", "when": 0.05}, {"op": "mark", "id": "l", "part": "i2", "style": "glow", "when": 0.4}, {"op": "mark", "id": "l", "part": "i2", "style": "off", "when": 0.95}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "l"}, {"op": "put", "id": "l2", "piece": "lengths", "at": "full", "items": [{"name": "train A", "len": 3, "color": "orange"}, {"name": "train B", "len": 7, "color": "sun"}, {"name": "train C", "len": 5, "color": "lime"}]}, {"op": "measure", "id": "l2", "show": true}]},
+      {"say": "Your turn! Three cube trains, lined up. Tap them from longest to shortest."},
+      {"turn": {"type": "order", "ask": "Longest to shortest", "items": ["train A", "train B", "train C"], "right": [1, 2, 0],
+        "hint": "The ends are lined up. Which one reaches farthest?",
+        "not_yet": "Not quite yet. Start with the one that reaches farthest.",
+        "then": [{"op": "label", "id": "l2", "show": true}],
+        "after": "B, C, A. Seven, five, three cubes!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Line up the starting ends. Then look at the other end!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "l2"}, {"op": "put", "id": "l3", "piece": "lengths", "at": "full", "aligned": false, "items": [{"name": "pencil", "len": 7, "color": "orange", "start": 2}, {"name": "crayon", "len": 4, "color": "sun", "start": 6}, {"name": "marker", "len": 9, "color": "lime", "start": 0}]}]},
+      {"say": ["Now back to the problem.", "The crayon is shorter than the pencil. The marker is longer than the pencil. Tap them from shortest to longest."]},
+      {"turn": {"type": "order", "ask": "Shortest to longest", "items": ["pencil", "marker", "crayon"], "right": [2, 0, 1],
+        "hint": "The ends aren't lined up. Use the words: the crayon is shorter than the pencil.",
+        "not_yet": "Not quite yet. Line up the ends in your head. Start with the shortest one.",
+        "then": [{"op": "align", "id": "l3", "show": true}],
+        "after": [{"t": "Crayon, pencil, marker! Shortest to longest.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "When you compare lengths, always line up the ends."}
+    ]}
+  ]
+}

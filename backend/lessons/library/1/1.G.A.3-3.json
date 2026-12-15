@@ -1,0 +1,81 @@
+{
+  "id": "1-g-a-3-3",
+  "tag": "MATH · HALF OR FOURTH",
+  "title": "More shares, smaller shares",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "1.G.A.3-3", "name": "Know more equal shares means smaller shares", "slip": "Thinks a fourth is bigger than a half because 4 is more than 2"},
+  "source": {"label": "A problem like yours", "title": "Cookie shares", "problem": "Which is bigger: half of a cookie or a fourth of the same cookie?", "kid_answer": "", "answer": "half", "open": true},
+  "facts": [],
+  "trick": "More people sharing means a smaller piece for each.",
+  "end": "Half! A half is bigger than a fourth.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a cookie.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "c", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "cookie"}], "count": false, "big": true}]},
+        "Which is bigger: half of it, or a fourth of it? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What do you think? Which piece is bigger?"},
+      {"turn": {"type": "choose", "ask": "Which is bigger?",
+        "options": [{"id": "fourth", "t": "a fourth", "hear": "a fourth"}, {"id": "half", "t": "a half", "hear": "a half"}],
+        "right": "half",
+        "hint": "Would you rather share with 1 friend or 3 friends?",
+        "reply": {
+          "fourth": ["4 is more than 2, so lots of kids pick the fourth.", "But more shares means each share is smaller. Let's cut and see."],
+          "half": "Yes! Let's cut and see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "c"}, {"op": "put", "id": "p", "piece": "pie", "at": "full", "pies": [{"parts": 2, "shaded": 1, "label": "a half"}, {"parts": 4, "shaded": 1, "label": "a fourth"}]}]},
+      {"say": [
+        "Here's one cookie cut into 2 equal shares, and one cut into 4.",
+        {"t": "Look at one half. It covers a lot of the cookie.", "do": [{"op": "mark", "id": "p", "part": "p0", "style": "glow", "when": 0.4}]},
+        {"t": "Now one fourth. It's much smaller.", "do": [{"op": "mark", "id": "p", "part": "p0", "style": "off", "when": 0.05}, {"op": "mark", "id": "p", "part": "p1", "style": "glow", "when": 0.3}]},
+        {"t": "The same cookie, cut into more shares. So each share gets smaller.", "do": [{"op": "mark", "id": "p", "part": "p1", "style": "off", "when": 0.6}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "p2", "piece": "pie", "at": "full", "pies": [{"parts": 2, "shaded": 1, "label": ""}]}]},
+      {"say": "Your turn! This pie has 2 equal shares. If we cut it into 4 instead, are the shares bigger or smaller?"},
+      {"turn": {"type": "choose", "ask": "4 shares are...", "must": true,
+        "options": [{"id": "bigger", "t": "bigger", "hear": "bigger"}, {"id": "smaller", "t": "smaller", "hear": "smaller"}],
+        "right": "smaller",
+        "hint": "Same pie, more pieces.",
+        "not_yet": "Not quite yet. The pie doesn't grow. What happens to each piece?",
+        "then": [{"op": "split", "id": "p2", "pie": 0, "times": 2}, {"op": "shade", "id": "p2", "pie": 0, "n": 1}],
+        "after": "Smaller! More shares, smaller shares."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "More people sharing means a smaller piece for each!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p2"}, {"op": "put", "id": "b", "piece": "bars", "at": "full", "bars": [{"parts": 2, "shaded": 1, "label": "half"}, {"parts": 4, "shaded": 1, "label": "fourth"}]}]},
+      {"say": ["Now back to the problem.", "Here's the cookie as two bars, lined up. Which is bigger: a half or a fourth?"]},
+      {"turn": {"type": "choose", "ask": "Which is bigger?", "must": true,
+        "options": [{"id": "half", "t": "a half", "hear": "a half"}, {"id": "fourth", "t": "a fourth", "hear": "a fourth"}],
+        "right": "half",
+        "hint": "Which colored part reaches farther?",
+        "not_yet": "Not quite yet. The fourth is one of 4 shares. Is that piece bigger or smaller?",
+        "then": [{"op": "mark", "id": "b", "part": "b0", "style": "glow"}],
+        "after": [{"t": "Half! A half is bigger than a fourth.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "The more shares you cut, the smaller each share gets."}
+    ]}
+  ]
+}

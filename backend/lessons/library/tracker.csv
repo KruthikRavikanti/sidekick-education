@@ -131,9 +131,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 130,1.G.A.2-2,1,Math,Geometry,Compose 2D and 3D shapes,Combine 3D shapes into a composite shape,done,1/1.G.A.2-2.json,pass,pass,2026-12-15 00:07,new solidstack piece; tower apart and named
 131,1.G.A.3-1,1,Math,Geometry,Halves and fourths,Split circles and rectangles into 2 and 4 equal shares,done,1/1.G.A.3-1.json,pass,pass,2026-12-15 00:08,geoboard unequal cut; pie sizes for uneven circle
 132,1.G.A.3-2,1,Math,Geometry,Halves and fourths,"Use words: halves, fourths, quarters, half of",done,1/1.G.A.3-2.json,pass,pass,2026-12-15 00:08,half vs fourth with pie split
-133,1.G.A.3-3,1,Math,Geometry,Halves and fourths,Know more equal shares means smaller shares,todo,1/1.G.A.3-3.json,,,,
-134,1.MD.A.1-1,1,Math,Measurement & Data,Order and compare lengths,Order three objects by length,todo,1/1.MD.A.1-1.json,,,,
-135,1.MD.A.1-2,1,Math,Measurement & Data,Order and compare lengths,Compare two lengths using a third object,todo,1/1.MD.A.1-2.json,,,,
+133,1.G.A.3-3,1,Math,Geometry,Halves and fourths,Know more equal shares means smaller shares,done,1/1.G.A.3-3.json,pass,pass,2026-12-15 00:10,half vs fourth: pies then lined-up bars
+134,1.MD.A.1-1,1,Math,Measurement & Data,Order and compare lengths,Order three objects by length,done,1/1.MD.A.1-1.json,pass,pass,2026-12-15 00:11,misaligned tips; align ends; order turns
+135,1.MD.A.1-2,1,Math,Measurement & Data,Order and compare lengths,Compare two lengths using a third object,done,1/1.MD.A.1-2.json,pass,pass,2026-12-15 00:11,string carries the length
 136,1.MD.A.2-1,1,Math,Measurement & Data,Measure with same-size units,Lay units end to end with no gaps or overlaps,todo,1/1.MD.A.2-1.json,,,,
 137,1.MD.A.2-2,1,Math,Measurement & Data,Measure with same-size units,Count the units to give a length,todo,1/1.MD.A.2-2.json,,,,
 138,1.MD.A.2-3,1,Math,Measurement & Data,Measure with same-size units,Use same-size units only,todo,1/1.MD.A.2-3.json,,,,
