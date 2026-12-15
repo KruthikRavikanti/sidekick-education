@@ -223,3 +223,12 @@
 - On a coordgrid, overlays in sun on top of an orange shape outline are hard to tell apart. Draw a shape as cream sides, then light the sides that matter in sun, lime or orange.
 - coordgrid cells are at most 44 px, and the grid is sized to fit 520 by 270. Keep the range small (0 to 8 by 0 to 7) so each cell is big.
 - A sentence of 23 words fails the checker; split it into two spoken steps.
+
+## Grade 4 measurement and conversions (4.MD.A)
+- elapsed now takes hide: true. The end time shows as a dashed ? until the last jump lands. Use it for every "what time will it be?" problem; without it the board prints the answer. 3.MD.A.1-3 got the same fix in its Watch.
+- elapsed always jumps the friendly way: up to the next hour, then whole hours, then the minutes left. The words must follow that order. "Hours first" lessons do not match the board.
+- For one plain rectangle, use grid with rows_label and cols_label, not rectparts: rectparts only writes side lengths after a cut. "6 rows of 9" means 6 across the board top to bottom; count the drawn rows before writing the line.
+- An unshaded grid is faint on the dark board. For a turn where kids may count, shade it when it goes up and ring it on the right answer.
+- Watch lines about perimeter need a perimeter board. Show a fresh example on a write piece (22 ft, length 8 ft) whose answer differs from the turn's.
+- "Wrong" hides in replies too ("the wrong formula"). Say "the other formula".
+- Chips like 10:75 are useful kid slips. Back the 75 with a fact such as 50 + 25 = 75.

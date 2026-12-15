@@ -1,0 +1,395 @@
+{
+ "id": "4-md-a-3-2",
+ "tag": "MATH · MISSING SIDE",
+ "title": "Work backward",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.A.3-2",
+  "name": "Find an unknown side from area or perimeter",
+  "slip": "Uses the wrong formula"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Missing width",
+  "problem": "A rectangle has area 48 square feet and length 8 feet. What is its width?",
+  "kid_answer": "",
+  "answer": "6 feet",
+  "open": true
+ },
+ "facts": [
+  "8 × 6 = 48",
+  "48 ÷ 8 = 6",
+  "9 + 9 = 18",
+  "26 - 18 = 8",
+  "8 ÷ 2 = 4",
+  "8 + 8 = 16",
+  "22 - 16 = 6",
+  "6 ÷ 2 = 3"
+ ],
+ "trick": "Check which you know: area or perimeter. Area is length times width, so divide. Perimeter is all four sides, so take away the known sides and halve.",
+ "end": "6 feet!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a rectangle with a missing side.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Area = 48 square feet",
+          "8 ft × [a] ft"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What's the width? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The area is 48. Which question finds the width?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ask",
+      "options": [
+       {
+        "id": "times",
+        "t": "8 times what is 48?",
+        "hear": "8 times what is 48?"
+       },
+       {
+        "id": "plus",
+        "t": "8 plus what is 48?",
+        "hear": "8 plus what is 48?"
+       }
+      ],
+      "right": "times",
+      "hint": "Area is length times width.",
+      "reply": {
+       "plus": [
+        "Lots of kids reach for the other formula.",
+        "Area is length times width, not plus. Ask: 8 times what is 48?"
+       ],
+       "times": "Yes! Let's work backward."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Area is length times width. 8 times what is 48?",
+      {
+       "t": "48 divided by 8 is 6.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "a",
+         "value": "6",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Check: 6 rows of 8 squares make 48.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "grid",
+         "at": "full",
+         "rows": 6,
+         "cols": 8,
+         "rows_label": "6 ft",
+         "cols_label": "8 ft"
+        },
+        {
+         "op": "shade",
+         "id": "r",
+         "all": true,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "For perimeter, it's different.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r"
+        },
+        {
+         "op": "put",
+         "id": "w4",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Perimeter = 22 ft",
+          "Length = 8 ft"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Take away the two lengths: 22 take away 16 is 6.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w4",
+         "text": "22 - 8 - 8 = 6",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "That's two widths, so halve it: 3 feet.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w4",
+         "text": "6 ÷ 2 = 3 ft",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w4"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Perimeter = 26 m",
+        "9 m + 9 m + [a] m + [a] m"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The perimeter is 26 meters and the length is 9 meters. What is the width?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Width, in meters",
+      "right": 4,
+      "proof": "8 ÷ 2 = 4",
+      "tiles": [
+       4,
+       17,
+       8
+      ],
+      "slip": 17,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w2",
+        "slot": "a",
+        "value": "4"
+       }
+      ],
+      "hint": "Take away the two 9s, then halve.",
+      "not_yet": "Not quite yet. 26 - 18 = 8 is for two widths. Halve it.",
+      "after": "4 meters!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Check which you know: area or perimeter. Area is length times width, so divide. Perimeter is all four sides, so take away the known sides and halve!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Area = 48 square feet",
+        "8 ft × [a] ft"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Area 48, length 8. What is the width?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Width, in feet",
+      "right": 6,
+      "proof": "48 ÷ 8 = 6",
+      "tiles": [
+       6,
+       40,
+       24
+      ],
+      "slip": 40,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "6"
+       }
+      ],
+      "hint": "8 times what is 48?",
+      "not_yet": "Not quite yet. Area is length times width. Divide: 48 ÷ 8.",
+      "after": [
+       {
+        "t": "6 feet!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Area: divide. Perimeter: subtract, then halve."
+    }
+   ]
+  }
+ ]
+}

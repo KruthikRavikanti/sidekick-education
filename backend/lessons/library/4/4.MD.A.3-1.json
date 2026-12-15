@@ -1,0 +1,363 @@
+{
+ "id": "4-md-a-3-1",
+ "tag": "MATH · AREA AND PERIMETER",
+ "title": "Inside or around?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.A.3-1",
+  "name": "Apply A = l x w and P = 2l + 2w",
+  "slip": "Mixes up the formulas"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "9 by 6 rectangle",
+  "problem": "A rectangle is 9 feet by 6 feet. Find its area and its perimeter.",
+  "kid_answer": "",
+  "answer": "area 54 square feet, perimeter 30 feet",
+  "open": true
+ },
+ "facts": [
+  "9 × 6 = 54",
+  "9 + 6 + 9 + 6 = 30",
+  "2 × 9 = 18",
+  "2 × 6 = 12",
+  "18 + 12 = 30",
+  "12 × 5 = 60"
+ ],
+ "trick": "Area covers the inside: length times width, in square units. Perimeter is the walk around: add all four sides.",
+ "end": "54 square feet, 30 feet!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a rectangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "grid",
+         "at": "full",
+         "rows": 6,
+         "cols": 9,
+         "rows_label": "6 ft",
+         "cols_label": "9 ft"
+        }
+       ]
+      },
+      "Area and perimeter. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one is the distance all the way around?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Around",
+      "options": [
+       {
+        "id": "area",
+        "t": "area",
+        "hear": "area"
+       },
+       {
+        "id": "per",
+        "t": "perimeter",
+        "hear": "perimeter"
+       }
+      ],
+      "right": "per",
+      "hint": "Peri means around.",
+      "reply": {
+       "area": [
+        "Lots of kids mix up area and perimeter.",
+        "Area covers the inside. Perimeter is the walk around the edge."
+       ],
+       "per": "Yes! Let's find both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Area covers the inside: 6 rows of 9 squares.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "r",
+         "all": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "9 times 6 is 54 square feet.",
+      {
+       "t": "Perimeter walks around: 9, 6, 9, 6.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "perimeter",
+         "at": "full",
+         "w": 9,
+         "h": 6,
+         "unit": "ft",
+         "big": true
+        },
+        {
+         "op": "walk",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "walk",
+         "id": "p",
+         "when": 0.5
+        },
+        {
+         "op": "walk",
+         "id": "p",
+         "when": 0.5
+        },
+        {
+         "op": "walk",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "That's 30 feet. Area is square feet. Perimeter is just feet."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "r2",
+       "piece": "grid",
+       "at": "full",
+       "rows": 5,
+       "cols": 12,
+       "rows_label": "5 m",
+       "cols_label": "12 m"
+      },
+      {
+       "op": "shade",
+       "id": "r2",
+       "all": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A field is 12 meters by 5 meters. What is its area, in square meters?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 60,
+      "proof": "12 × 5 = 60",
+      "tiles": [
+       60,
+       34,
+       17
+      ],
+      "slip": 34,
+      "then": [
+       {
+        "op": "ring",
+        "id": "r2"
+       }
+      ],
+      "hint": "Length times width.",
+      "not_yet": "Not quite yet. 34 is the walk around. Area is 12 × 5.",
+      "after": "60 square meters!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Area covers the inside: length times width, in square units. Perimeter is the walk around: add all four sides!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "perimeter",
+       "at": "full",
+       "w": 9,
+       "h": 6,
+       "unit": "ft",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the perimeter of the 9 by 6 rectangle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Perimeter, in feet",
+      "right": 30,
+      "proof": "18 + 12 = 30",
+      "tiles": [
+       30,
+       54,
+       15
+      ],
+      "slip": 54,
+      "then": [
+       {
+        "op": "all",
+        "id": "p3"
+       }
+      ],
+      "hint": "Add all four sides.",
+      "not_yet": "Not quite yet. 54 is the area. Walk around: 9 + 6 + 9 + 6.",
+      "after": [
+       {
+        "t": "54 square feet, 30 feet!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Inside is area. Around is perimeter."
+    }
+   ]
+  }
+ ]
+}

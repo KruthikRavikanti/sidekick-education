@@ -1,0 +1,377 @@
+{
+ "id": "4-md-a-2-1",
+ "tag": "MATH · UNITS IN WORD PROBLEMS",
+ "title": "Make the units match",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.A.2-1",
+  "name": "Solve problems with distance, time, volume, mass, and money",
+  "slip": "Ignores units"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cutting rope",
+  "problem": "A rope is 3 meters long. You cut off 120 centimeters. How many centimeters are left?",
+  "kid_answer": "",
+  "answer": "180",
+  "open": true
+ },
+ "facts": [
+  "3 × 100 = 300",
+  "300 - 120 = 180",
+  "2 × 60 = 120",
+  "120 + 15 = 135"
+ ],
+ "trick": "Before you add or subtract, make the units match. Change the bigger unit into the smaller one first.",
+ "end": "180 centimeters!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "wp",
+         "piece": "wordproblem",
+         "at": "full",
+         "text": "A rope is 3 meters long. You cut off 120 centimeters. How many centimeters are left?"
+        }
+       ]
+      },
+      "How much rope is left? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you take 120 away from 3 right away?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Right away?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at the units.",
+      "reply": {
+       "yes": [
+        "Lots of kids skip the units.",
+        "3 is meters and 120 is centimeters. Make them match first."
+       ],
+       "no": "Yes! Let's match the units."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Meters and centimeters don't match.",
+       "do": [
+        {
+         "op": "numbers",
+         "id": "wp",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Change meters to centimeters: 3 meters is 300 centimeters.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "wp"
+        },
+        {
+         "op": "put",
+         "id": "tp",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "rope",
+           "segs": [
+            {
+             "w": 120,
+             "t": "120 cut"
+            },
+            {
+             "w": 180,
+             "t": "?"
+            }
+           ],
+           "total": "300 cm"
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "300 take away 120 is 180.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "tp",
+         "bar": 0,
+         "i": 1,
+         "t": "180",
+         "when": 0.4
+        }
+       ]
+      },
+      "180 centimeters of rope are left."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tp"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "2 hours 15 minutes",
+        "= [a] minutes"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A movie is 2 hours 15 minutes long. How many minutes is that?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Minutes",
+      "right": 135,
+      "proof": "120 + 15 = 135",
+      "tiles": [
+       135,
+       215,
+       35
+      ],
+      "slip": 215,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w2",
+        "slot": "a",
+        "value": "135"
+       }
+      ],
+      "hint": "2 hours is 120 minutes. Then add 15.",
+      "not_yet": "Not quite yet. Change the hours first: 2 × 60 = 120. Then add 15.",
+      "after": "135 minutes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Before you add or subtract, make the units match. Change the bigger unit into the smaller one first!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "tp3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "rope",
+         "segs": [
+          {
+           "w": 120,
+           "t": "120 cut"
+          },
+          {
+           "w": 180,
+           "t": "?"
+          }
+         ],
+         "total": "300 cm"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many centimeters are left?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "cm left",
+      "right": 180,
+      "proof": "300 - 120 = 180",
+      "tiles": [
+       180,
+       117,
+       120
+      ],
+      "slip": 117,
+      "then": [
+       {
+        "op": "seg",
+        "id": "tp3",
+        "bar": 0,
+        "i": 1,
+        "t": "180"
+       }
+      ],
+      "hint": "Change 3 m to 300 cm first.",
+      "not_yet": "Not quite yet. 3 meters is 300 centimeters: 300 - 120.",
+      "after": [
+       {
+        "t": "180 centimeters!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Match the units first."
+    }
+   ]
+  }
+ ]
+}

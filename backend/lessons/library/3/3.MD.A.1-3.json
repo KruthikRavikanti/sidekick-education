@@ -130,7 +130,8 @@
        "piece": "elapsed",
        "at": "full",
        "from": "4:15",
-       "to": "5:05"
+       "to": "5:05",
+       "hide": true
       }
      ]
     },

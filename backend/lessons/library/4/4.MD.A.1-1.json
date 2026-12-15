@@ -1,0 +1,402 @@
+{
+ "id": "4-md-a-1-1",
+ "tag": "MATH · METRIC UNITS",
+ "title": "Smaller unit, more of them",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.A.1-1",
+  "name": "Know relationships within metric units (1 m = 100 cm)",
+  "slip": "Divides when converting to a smaller unit"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Meters to centimeters",
+  "problem": "3 meters = ? centimeters",
+  "kid_answer": "",
+  "answer": "300",
+  "open": true
+ },
+ "facts": [
+  "1 × 100 = 100",
+  "2 × 100 = 200",
+  "3 × 100 = 300",
+  "5 × 1000 = 5000"
+ ],
+ "trick": "Going to a smaller unit, you need more of them, so multiply. 1 m is 100 cm. 1 kg is 1,000 g.",
+ "end": "300 centimeters!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a measurement to change.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3 m = [a] cm"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How many centimeters? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Centimeters are smaller than meters. Will there be more of them, or fewer?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Centimeters",
+      "options": [
+       {
+        "id": "more",
+        "t": "more",
+        "hear": "more"
+       },
+       {
+        "id": "fewer",
+        "t": "fewer",
+        "hear": "fewer"
+       }
+      ],
+      "right": "more",
+      "hint": "Small steps or big steps to cover the same length?",
+      "reply": {
+       "fewer": [
+        "Lots of kids divide when changing to a smaller unit.",
+        "Small units are tiny, so it takes more of them to cover the same length. Multiply."
+       ],
+       "more": "Yes! Let's count them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "meters",
+        "values": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       "bottom": {
+        "label": "centimeters",
+        "values": [
+         0,
+         100,
+         200,
+         "?"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "1 meter is 100 centimeters.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 1,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "2 meters is 200 centimeters.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "i": 2,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "3 meters is 3 times 100: 300 centimeters.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "d",
+         "slot": "b3",
+         "value": "300",
+         "when": 0.4
+        },
+        {
+         "op": "color",
+         "id": "d",
+         "i": 3,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "Smaller unit, so we multiplied. More of them."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "kilograms",
+        "values": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5
+        ]
+       },
+       "bottom": {
+        "label": "grams",
+        "values": [
+         0,
+         1000,
+         2000,
+         3000,
+         4000,
+         "?"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 1 kilogram is 1,000 grams. How many grams in 5 kilograms?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "5 kg = ? g",
+      "right": 5000,
+      "proof": "5 × 1000 = 5000",
+      "tiles": [
+       5000,
+       500,
+       50
+      ],
+      "slip": 500,
+      "then": [
+       {
+        "op": "fill",
+        "id": "d2",
+        "slot": "b5",
+        "value": "5000"
+       }
+      ],
+      "hint": "Grams are smaller. Multiply by 1,000.",
+      "not_yet": "Not quite yet. Each kilogram is 1,000 grams: 5 × 1,000.",
+      "after": "5,000 grams!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Going to a smaller unit, you need more of them, so multiply. 1 m is 100 cm. 1 kg is 1,000 g!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "3 m = [a] cm"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "3 meters is how many centimeters?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3 m = ? cm",
+      "right": 300,
+      "proof": "3 × 100 = 300",
+      "tiles": [
+       300,
+       30,
+       3
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "300"
+       }
+      ],
+      "hint": "Each meter is 100 centimeters.",
+      "not_yet": "Not quite yet. Multiply by 100: 3 × 100.",
+      "after": [
+       {
+        "t": "300 centimeters!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Smaller unit: multiply."
+    }
+   ]
+  }
+ ]
+}

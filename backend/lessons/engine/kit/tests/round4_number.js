@@ -111,3 +111,14 @@ r = run('linekinds', { figures: [{ kind: 'ray', ends: ['P', 'Q'] }] }, [{ op: 's
 refuses('linekinds bad kind', () => run('linekinds', { figures: ['circle'] }));
 refuses('linekinds too many', () => run('linekinds', { figures: ['point', 'point', 'point', 'point', 'point'] }));
 refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{ kind: 'point', ends: ['A', 'B'] }] }));
+
+// elapsed: hide keeps the end time a question until the last jump lands
+{ let r = run('elapsed', { from: '2:30', to: '4:15', hide: true }, []);
+  ok('elapsed hide: end is a ?', r.html.includes('>?<') && !r.html.includes('4:15'));
+  r = run('elapsed', { from: '2:30', to: '4:15', hide: true }, [{ op: 'hop' }, { op: 'hop' }]);
+  ok('elapsed hide: still hidden before the last jump', !r.html.includes('4:15'));
+  r = run('elapsed', { from: '2:30', to: '4:15', hide: true }, [{ op: 'all' }]);
+  ok('elapsed hide: shown after the last jump', r.html.includes('4:15'));
+  r = run('elapsed', { from: '2:30', to: '4:15' }, []);
+  ok('elapsed: end shown when not hidden', r.html.includes('4:15'));
+  ok('elapsed: friendly jumps 30 min, 1 hr, 15 min', JSON.stringify(r.s.hops.map((h) => h.t)) === JSON.stringify(['+ 30 min', '+ 1 hr', '+ 15 min'])); }

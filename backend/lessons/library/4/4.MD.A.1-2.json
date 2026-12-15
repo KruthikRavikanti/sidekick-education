@@ -1,0 +1,340 @@
+{
+ "id": "4-md-a-1-2",
+ "tag": "MATH · FEET, INCHES, HOURS",
+ "title": "Not always 10",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.MD.A.1-2",
+  "name": "Know relationships within customary units and time (1 ft = 12 in)",
+  "slip": "Uses 10 or 100 for every conversion"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Feet to inches",
+  "problem": "4 feet = ? inches",
+  "kid_answer": "",
+  "answer": "48",
+  "open": true
+ },
+ "facts": [
+  "4 × 12 = 48",
+  "3 × 60 = 180",
+  "12 + 12 = 24",
+  "24 + 12 = 36",
+  "36 + 12 = 48",
+  "60 < 100",
+  "1 × 16 = 16"
+ ],
+ "trick": "Learn the link for each pair. 1 foot is 12 inches. 1 hour is 60 minutes. 1 pound is 16 ounces. Then multiply.",
+ "end": "48 inches!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a measurement to change.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "4 ft = [a] in"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How many inches? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many inches are in 1 foot?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1 foot =",
+      "options": [
+       {
+        "id": "10",
+        "t": "10 inches",
+        "hear": "10 inches"
+       },
+       {
+        "id": "12",
+        "t": "12 inches",
+        "hear": "12 inches"
+       }
+      ],
+      "right": "12",
+      "hint": "Look at a ruler.",
+      "reply": {
+       "10": [
+        "Lots of kids use 10 for every unit.",
+        "Feet and inches don't use 10. A foot is 12 inches."
+       ],
+       "12": "Yes! Let's use it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "u",
+       "piece": "unitchain",
+       "at": "full",
+       "family": "length",
+       "v": 4,
+       "unit": "ft"
+      }
+     ]
+    },
+    {
+     "say": [
+      "The link between feet and inches is 12.",
+      {
+       "t": "4 feet is 4 times 12 inches.",
+       "do": [
+        {
+         "op": "go",
+         "id": "u",
+         "to": "in",
+         "when": 0.4
+        }
+       ]
+      },
+      "4 times 12 is 48. So 4 feet is 48 inches.",
+      "Inches are smaller, so we multiplied."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "u"
+      },
+      {
+       "op": "put",
+       "id": "u2",
+       "piece": "unitchain",
+       "at": "full",
+       "family": "time",
+       "v": 3,
+       "unit": "hr"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 1 hour is 60 minutes. How many minutes in 3 hours?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "3 hr = ? min",
+      "right": 180,
+      "proof": "3 × 60 = 180",
+      "tiles": [
+       180,
+       300,
+       30
+      ],
+      "slip": 300,
+      "then": [
+       {
+        "op": "go",
+        "id": "u2",
+        "to": "min"
+       }
+      ],
+      "hint": "1 hour is 60 minutes.",
+      "not_yet": "Not quite yet. Hours use 60, not 100: 3 × 60.",
+      "after": "180 minutes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Learn the link for each pair. 1 foot is 12 inches. 1 hour is 60 minutes. 1 pound is 16 ounces. Then multiply!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "u2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "4 ft = [a] in"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "4 feet is how many inches?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "4 ft = ? in",
+      "right": 48,
+      "proof": "4 × 12 = 48",
+      "tiles": [
+       48,
+       40,
+       400
+      ],
+      "slip": 40,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w3",
+        "slot": "a",
+        "value": "48"
+       }
+      ],
+      "hint": "1 foot is 12 inches.",
+      "not_yet": "Not quite yet. Feet use 12, not 10: 4 × 12.",
+      "after": [
+       {
+        "t": "48 inches!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Know the link, then multiply."
+    }
+   ]
+  }
+ ]
+}
