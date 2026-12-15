@@ -1,0 +1,378 @@
+{
+ "id": "rl-8-10-1",
+ "tag": "READING · GRADE 8 STORIES",
+ "title": "Sum it up, then find the lesson",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.8.10-1",
+  "name": "Read literature at the high end of grades 6-8 band independently",
+  "slip": "Loses track in a longer story"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The last bus",
+  "problem": "Read the story and summarize it. What theme is building?",
+  "kid_answer": "",
+  "answer": "Maya misses the bus and plans to walk alone, but the rain and dark hill change her mind, so she accepts a ride; accepting help is not a weakness",
+  "open": true
+ },
+ "facts": [],
+ "trick": "After each part of a story, ask what changed. At the end, ask what the main character learned. That points to the theme.",
+ "end": "Sum it up, then find the lesson!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Last Bus",
+         "paragraphs": [
+          "Maya missed the last bus, and her phone was dead. \"I'll walk,\" she told herself. \"I don't need anyone.\"",
+          "Halfway up the dark, rainy hill, she saw Mr. Ortiz closing his shop. He held up his car keys. Maya almost shook her head.",
+          "Then she pictured her mother waiting by the window. \"Yes,\" she said. \"Thank you.\" Asking for help didn't feel weak at all."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Here's a short story."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a summary need every detail, like her phone being dead?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every detail?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A summary keeps only what matters most.",
+      "reply": {
+       "yes": [
+        "Lots of kids pack in every detail.",
+        "A summary keeps the main events and skips small details."
+       ],
+       "no": "Right! Just the main events."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Part one: Maya misses the bus and decides to walk alone.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Part two: on the dark hill, Mr. Ortiz offers a ride.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Part three: she thinks of her mother and says yes.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 2,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Put together, that's the summary.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "summary",
+         "at": "full",
+         "big": true,
+         "somebody": "Maya",
+         "wanted": "to get home alone",
+         "but": "rain and a dark hill",
+         "so": "she took a ride",
+         "then": "help didn't feel weak"
+        },
+        {
+         "op": "join",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "passage",
+       "at": "full",
+       "title": "The Last Bus",
+       "paragraphs": [
+        "Maya missed the last bus, and her phone was dead. \"I'll walk,\" she told herself. \"I don't need anyone.\"",
+        "Halfway up the dark, rainy hill, she saw Mr. Ortiz closing his shop. He held up his car keys. Maya almost shook her head.",
+        "Then she pictured her mother waiting by the window. \"Yes,\" she said. \"Thank you.\" Asking for help didn't feel weak at all."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What theme is building in this story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Theme",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "asking for help is brave",
+        "hear": "asking for help is brave"
+       },
+       {
+        "id": "no",
+        "t": "buses are often late",
+        "hear": "buses are often late"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does Maya learn at the end?",
+      "not_yet": "Not quite yet. Buses are a detail. At the end, Maya learns asking for help isn't weak.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "y",
+        "match": "Asking for help",
+        "style": "hl"
+       }
+      ],
+      "after": "Asking for help takes courage!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "After each part of a story, ask what changed. At the end, ask what the main character learned. That points to the theme!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Maya misses the bus and tries to walk home alone, but she finally accepts a ride from Mr. Ortiz."
+       },
+       "right": {
+        "title": "B",
+        "text": "Maya's phone is dead, it's raining, and Mr. Ortiz has keys."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which summary is better, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best summary",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one has the main events in order?",
+      "not_yet": "Not quite yet. B lists small details. A tells the main events: she misses the bus, walks, then accepts a ride.",
+      "then": [],
+      "after": [
+       {
+        "t": "Sum it up, then find the lesson!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Sum it up, then find the lesson."
+    }
+   ]
+  }
+ ]
+}

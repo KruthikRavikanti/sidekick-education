@@ -1,0 +1,373 @@
+{
+ "id": "rl-8-6-1",
+ "tag": "READING · DRAMATIC IRONY",
+ "title": "We know what they don't",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.8.6-1",
+  "name": "Analyze how differences in point of view of characters and audience create suspense or humor",
+  "slip": "Misses what the reader knows that the character doesn't"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The dark kitchen",
+  "problem": "What does the reader know that Ana does not? How does that create suspense or humor? What is this called?",
+  "kid_answer": "",
+  "answer": "Her family is hiding for a surprise party; we wait for her to find out, which is funny and tense; dramatic irony",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When the reader knows something a character doesn't, that's dramatic irony. It makes us wait, worry or laugh.",
+ "end": "We know what they don't!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a scene.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "text",
+         "at": "full",
+         "text": "Ana tiptoes into the dark kitchen for a secret snack. She has no idea her whole family is crouched behind the counter.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Ana in the dark kitchen."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does Ana know her family is hiding?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ana knows?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Read the second sentence.",
+      "reply": {
+       "yes": [
+        "Look again.",
+        "She has no idea. Only we know."
+       ],
+       "no": "Right! Only we know."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "What does the reader know? The family is hiding behind the counter.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "twoversions",
+         "at": "full",
+         "big": true,
+         "labels": {
+          "text": "The reader knows",
+          "other": "Ana thinks",
+          "both": "So we feel"
+         },
+         "text": "?",
+         "other": "?",
+         "both": "?"
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "text",
+         "value": "the family is hiding",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "What does Ana think? She's sneaking a snack alone.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "other",
+         "value": "she's alone with a snack",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "That difference makes us wait for the surprise. It's funny and tense.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "both",
+         "value": "funny and tense",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We know more than Ana."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! When the reader knows more than a character, what is it called?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's called",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "dramatic irony",
+        "hear": "dramatic irony"
+       },
+       {
+        "id": "no",
+        "t": "verbal irony",
+        "hear": "verbal irony"
+       }
+      ],
+      "right": "ok",
+      "hint": "Verbal irony is saying the opposite of what you mean.",
+      "not_yet": "Not quite yet. Verbal irony is about what someone says. When we know more than a character, it's dramatic irony.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "dramatic irony"
+       }
+      ],
+      "after": "Dramatic irony!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When the reader knows something a character doesn't, that's dramatic irony. It makes us wait, worry or laugh!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoversions",
+       "at": "full",
+       "big": true,
+       "labels": {
+        "text": "The reader knows",
+        "other": "Ana thinks",
+        "both": "So we feel"
+       },
+       "text": "?",
+       "other": "she's alone with a snack",
+       "both": "funny and tense"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the reader know that Ana does not?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "We know",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the family is hiding",
+        "hear": "the family is hiding"
+       },
+       {
+        "id": "no",
+        "t": "Ana is hungry",
+        "hear": "Ana is hungry"
+       }
+      ],
+      "right": "ok",
+      "hint": "What doesn't Ana know?",
+      "not_yet": "Not quite yet. Ana knows she's hungry. She doesn't know her family is hiding, and we do.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "text",
+        "value": "the family is hiding"
+       }
+      ],
+      "after": [
+       {
+        "t": "We know what they don't!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The family is hiding."
+    }
+   ]
+  }
+ ]
+}

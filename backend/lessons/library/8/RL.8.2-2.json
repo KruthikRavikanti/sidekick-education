@@ -1,0 +1,384 @@
+{
+ "id": "rl-8-2-2",
+ "tag": "READING · OBJECTIVE SUMMARY",
+ "title": "Tell it, don't rate it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.8.2-2",
+  "name": "Write an objective summary",
+  "slip": "Adds opinions to a summary"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The last bus",
+  "problem": "Write an objective summary of the story. Is \"boring\" objective?",
+  "kid_answer": "",
+  "answer": "Maya misses the bus, tries to walk home alone in the rain, then accepts a ride from Mr. Ortiz; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An objective summary tells what happens in your own words. Leave out words like boring, sweet or silly that rate the story.",
+ "end": "Tell it, don't rate it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Last Bus",
+         "paragraphs": [
+          "Maya missed the last bus, and her phone was dead. \"I'll walk,\" she told herself. \"I don't need anyone.\"",
+          "Halfway up the dark, rainy hill, she saw Mr. Ortiz closing his shop. He held up his car keys. Maya almost shook her head.",
+          "Then she pictured her mother waiting by the window. \"Yes,\" she said. \"Thank you.\" Asking for help didn't feel weak at all."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Let's sum up The Last Bus."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a summary say whether you liked the story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rate it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Objective means no opinions.",
+      "reply": {
+       "yes": [
+        "Lots of kids add what they think.",
+        "A summary tells what happens. Your opinion belongs somewhere else."
+       ],
+       "no": "Right! Just tell it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's sort some sentences.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "summary",
+          "opinion"
+         ],
+         "cards": [
+          "Maya misses the bus.",
+          "The ending is too sweet.",
+          "She accepts a ride.",
+          "Maya was silly to walk."
+         ],
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "Maya misses the bus: that happens. Summary.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Maya misses the bus.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The ending is too sweet rates the story. Opinion.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "The ending is too sweet.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "She accepts a ride happens. Silly is a judgment.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "She accepts a ride.",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Maya was silly to walk.",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"This story is boring.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is \"this story is boring\" objective?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Objective?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is boring something that happens in the story?",
+      "not_yet": "Not quite yet. Boring is your opinion of the story, so it isn't objective.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "boring is an opinion"
+       }
+      ],
+      "after": "Not objective!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An objective summary tells what happens in your own words. Leave out words like boring, sweet or silly that rate the story!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Maya misses the bus and starts to walk home in the rain. Then she accepts a ride from Mr. Ortiz."
+       },
+       "right": {
+        "title": "B",
+        "text": "In this sweet story, silly Maya finally gets a ride."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which summary is objective, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Objective",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one has no rating words?",
+      "not_yet": "Not quite yet. B says sweet and silly, which are opinions. A only tells what happens.",
+      "then": [],
+      "after": [
+       {
+        "t": "Tell it, don't rate it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tell it, don't rate it."
+    }
+   ]
+  }
+ ]
+}

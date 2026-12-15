@@ -682,3 +682,10 @@
 - `argument` with `counter` and `rebut` shows "admit it, then answer it" well after the passage has been read.
 - A `tchart` with written "+" and "−" cards works for weighing two media; keep each card to about 20 letters.
 - "easy" is banned even in "easy to picture"; say "helps you picture".
+
+## Grade 8 literature (RL.8.1-1 to RL.8.9-1)
+
+- One short story, The Last Bus (about 65 words), carries evidence, reading on your own, theme development, summary and dialogue. Keep a three-paragraph `passage` under about 70 words, or the robot finds the words too small.
+- A poem typed into `twotexts` loses its line breaks. For structure lessons, put a `poem` piece beside a `text` piece with `wide: 300` so they sit side by side.
+- "gap" is banned in speech even for "the gap between what we know and what they know"; say "difference".
+- `twoversions` with `labels` for text, other and both makes a clean three-box frame: reader knows / character thinks / so we feel, and book / film / why change it.

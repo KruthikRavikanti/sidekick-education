@@ -1,0 +1,360 @@
+{
+ "id": "rl-8-7-1",
+ "tag": "READING · BOOK AND FILM",
+ "title": "Ask why the director changed it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.8.7-1",
+  "name": "Analyze how a filmed or live production stays faithful to or departs from the text",
+  "slip": "Lists differences without asking why"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The last bus on film",
+  "problem": "Where does the film depart from the text, and why might the director have chosen that? Is every change a mistake?",
+  "kid_answer": "",
+  "answer": "In the book Maya pictures her mother in her mind; the film shows a lit window with her mother's face, because a film has to show thoughts as pictures; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When a film changes a story, ask why. Often the director needs a way to show on screen what a book can tell in words.",
+ "end": "Ask why the director changed it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the book and the film.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twoversions",
+         "at": "full",
+         "big": true,
+         "labels": {
+          "text": "The book",
+          "other": "The film",
+          "both": "Why change it?"
+         },
+         "text": "Maya pictures her mother in her mind",
+         "other": "?",
+         "both": "?"
+        }
+       ]
+      },
+      "The Last Bus, as a book and a film."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If a film changes part of the book, is that always a mistake?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A mistake?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can a camera show what someone is thinking?",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "Directors often change things on purpose, to make the story work on screen."
+       ],
+       "no": "Right! Let's ask why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "In the book, Maya pictures her mother in her mind.",
+       "do": [
+        {
+         "op": "color",
+         "id": "t",
+         "slot": "text",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "In the film, she passes a lit window, and we see her mother's face there.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "other",
+         "value": "a lit window shows her mother",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Why? A camera can't show a thought, so the director turns it into a picture.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "t",
+         "slot": "both",
+         "value": "to show a thought on screen",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The film adds thunder when",
+        "Maya almost says no."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Why might the director add thunder at that moment?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why thunder?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "to build tension",
+        "hear": "to build tension"
+       },
+       {
+        "id": "no",
+        "t": "it's a mistake",
+        "hear": "it's a mistake"
+       }
+      ],
+      "right": "ok",
+      "hint": "How does thunder make a scene feel?",
+      "not_yet": "Not quite yet. It's on purpose. Thunder makes that moment feel tense, the way the book does with words.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "sound shows the tension"
+       }
+      ],
+      "after": "To build tension!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a film changes a story, ask why. Often the director needs a way to show on screen what a book can tell in words!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoversions",
+       "at": "full",
+       "big": true,
+       "labels": {
+        "text": "The book",
+        "other": "The film",
+        "both": "Why change it?"
+       },
+       "text": "Maya pictures her mother in her mind",
+       "other": "a lit window shows her mother",
+       "both": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why might the director show the lit window?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The window change",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "shows a thought",
+        "hear": "shows a thought"
+       },
+       {
+        "id": "no",
+        "t": "is a mistake",
+        "hear": "is a mistake"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can a camera show what Maya is thinking?",
+      "not_yet": "Not quite yet. The book tells her thoughts in words. The film needs a picture, so it adds the window.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "both",
+        "value": "to show a thought on screen"
+       }
+      ],
+      "after": [
+       {
+        "t": "Ask why the director changed it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "To show a thought on screen."
+    }
+   ]
+  }
+ ]
+}

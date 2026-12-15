@@ -1,0 +1,346 @@
+{
+ "id": "rl-8-3-1",
+ "tag": "READING · DIALOGUE",
+ "title": "Ask what the line does",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.8.3-1",
+  "name": "Analyze how lines of dialogue or incidents propel action, reveal character, or provoke a decision",
+  "slip": "Repeats what was said instead of explaining it"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What Maya says",
+  "problem": "How does a line of dialogue reveal Maya's character or push the action forward? Is repeating what was said analysis?",
+  "kid_answer": "",
+  "answer": "\"I don't need anyone\" reveals her pride; \"Yes, thank you\" is the decision that turns the story; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "For each line of dialogue, ask what it does. It can show who the character is, or change what happens next.",
+ "end": "Ask what the line does!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what Maya says.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "bubbles",
+         "at": "full",
+         "lines": [
+          {
+           "who": "Maya",
+           "icon": "person",
+           "says": "I don't need anyone."
+          },
+          {
+           "who": "Maya",
+           "icon": "person",
+           "says": "Yes. Thank you."
+          }
+         ]
+        }
+       ]
+      },
+      "Two things Maya says."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is it analysis to say \"Maya says she doesn't need anyone\"?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Analysis?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "That just repeats the line.",
+      "reply": {
+       "yes": [
+        "Lots of kids repeat the line.",
+        "Analysis says what the line does: it shows her pride."
+       ],
+       "no": "Right! Say what it does."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "I don't need anyone shows who Maya is: proud and stubborn.",
+       "do": [
+        {
+         "op": "write",
+         "id": "p",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Yes, thank you is a choice. It changes what happens next: she gets in the car.",
+       "do": [
+        {
+         "op": "write",
+         "id": "p",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      "One line reveals character. The other pushes the action forward."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Maya says, \"Yes. Thank you.\""
+       },
+       "right": {
+        "title": "B",
+        "text": "Her yes is a turning point: Maya finally lets someone help her."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is analysis, A or B?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Analysis",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says what the line does?",
+      "not_yet": "Not quite yet. A only repeats the line. B explains what it does to the story.",
+      "then": [],
+      "after": "B! It explains the effect."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "For each line of dialogue, ask what it does. It can show who the character is, or change what happens next!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "bubbles",
+       "at": "full",
+       "lines": [
+        {
+         "who": "Maya",
+         "icon": "person",
+         "says": "I don't need anyone."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does \"I don't need anyone\" do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "I don't need anyone",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "shows her pride",
+        "hear": "shows her pride"
+       },
+       {
+        "id": "no",
+        "t": "moves the car",
+        "hear": "moves the car"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does it tell us about Maya?",
+      "not_yet": "Not quite yet. The line doesn't change what happens. It shows who Maya is: proud.",
+      "then": [
+       {
+        "op": "write",
+        "id": "f",
+        "i": 0
+       }
+      ],
+      "after": [
+       {
+        "t": "Ask what the line does!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It shows her pride."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,376 @@
+{
+ "id": "rl-8-5-1",
+ "tag": "READING · COMPARING STRUCTURE",
+ "title": "Say what each shape does",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.8.5-1",
+  "name": "Compare the structure of two or more texts and analyze how structure contributes to meaning and style",
+  "slip": "Describes the structure without its effect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Rain two ways",
+  "problem": "Compare the structure of a poem and a story about rain, and how each structure adds to meaning. Is \"one is longer\" analysis?",
+  "kid_answer": "",
+  "answer": "The poem's short, broken lines slow you down so each image stands out; the story's one long sentence flows like time passing; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Notice how each text is built. Then say what its shape does: slow you down, speed you up, or make one part stand out.",
+ "end": "Say what each shape does!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two texts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "Rain.",
+          "Then more rain.",
+          "The street goes quiet,",
+          "one gray drop at a time."
+         ],
+         "size": "big"
+        },
+        {
+         "op": "put",
+         "id": "t2",
+         "piece": "text",
+         "at": "full",
+         "text": "It rained all afternoon, and by evening the street was empty and quiet as people stayed inside.",
+         "size": "big",
+         "wide": 300
+        }
+       ]
+      },
+      "A poem and a story about the same rain."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is \"the story is longer\" an analysis of structure?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Analysis?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it say what the structure does?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at describing.",
+        "Say what the shape does to the reader, not just how it looks."
+       ],
+       "no": "Right! Say what it does."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The poem uses short lines and breaks. Rain. Then more rain.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "line": 0,
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "line": 1,
+         "when": 0.7
+        }
+       ]
+      },
+      "The breaks make you pause, so each picture stands out, like drops falling one by one.",
+      {
+       "t": "The story is one long sentence. It flows, like the afternoon slipping by.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t2",
+         "match": "It rained all afternoon, and by evening the street was empty",
+         "style": "under",
+         "when": 0.5
+        }
+       ]
+      },
+      "Same rain, two shapes, two feelings."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "The poem is shorter than the story."
+       },
+       "right": {
+        "title": "B",
+        "text": "The poem's breaks slow us down, so each image stands out."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is analysis, A or B?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Analysis",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says what the structure does?",
+      "not_yet": "Not quite yet. A only describes the length. B says what the structure does to the reader.",
+      "then": [],
+      "after": "B! It explains the effect."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Notice how each text is built. Then say what its shape does: slow you down, speed you up, or make one part stand out!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "poem",
+       "at": "full",
+       "lines": [
+        "Rain.",
+        "Then more rain.",
+        "The street goes quiet,",
+        "one gray drop at a time."
+       ],
+       "size": "big"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "text",
+       "at": "full",
+       "text": "It rained all afternoon, and by evening the street was empty and quiet as people stayed inside.",
+       "size": "big",
+       "wide": 300
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What do the poem's short lines do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Short lines",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "slow you down",
+        "hear": "slow you down"
+       },
+       {
+        "id": "no",
+        "t": "just save space",
+        "hear": "just save space"
+       }
+      ],
+      "right": "ok",
+      "hint": "How do you read a line that stops after one word?",
+      "not_yet": "Not quite yet. The short lines make you pause, so each image gets its own moment.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "line": 0
+       },
+       {
+        "op": "highlight",
+        "id": "f",
+        "line": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Say what each shape does!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "They slow you down."
+    }
+   ]
+  }
+ ]
+}

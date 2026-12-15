@@ -1,0 +1,369 @@
+{
+ "id": "rl-8-2-1",
+ "tag": "READING · THEME DEVELOPMENT",
+ "title": "Show how each part builds the theme",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.8.2-1",
+  "name": "Analyze theme development, including its relationship to characters, setting, plot",
+  "slip": "States the theme without showing how it develops"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The last bus",
+  "problem": "Explain how the theme is developed through the character, the setting and the plot. Is stating the theme enough?",
+  "kid_answer": "",
+  "answer": "Maya's pride, the cold rain and dark hill, and her choice to say yes all build the theme that asking for help takes courage; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't stop at naming the theme. Show how the character, the setting and the plot each push toward it.",
+ "end": "Show how each part builds the theme!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the theme.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "theme",
+         "at": "full",
+         "big": true,
+         "topic": "asking for help",
+         "learns": "help isn't weakness",
+         "message": "Asking for help takes courage."
+        }
+       ]
+      },
+      "The theme of The Last Bus."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is naming the theme enough to explain how it develops?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How does the story get you there?",
+      "reply": {
+       "yes": [
+        "Lots of kids stop at the theme.",
+        "Show how the character, setting and plot each build it."
+       ],
+       "no": "Right! Let's connect the parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Character: Maya starts out proud. I don't need anyone.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "Character",
+          "Setting",
+          "Plot"
+         ],
+         "cards": []
+        },
+        {
+         "op": "write",
+         "id": "w",
+         "bin": 0,
+         "text": "proud at first",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Setting: rain and a dark hill make going alone hard.",
+       "do": [
+        {
+         "op": "write",
+         "id": "w",
+         "bin": 1,
+         "text": "rain, dark hill",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Plot: she faces a choice and says yes.",
+       "do": [
+        {
+         "op": "write",
+         "id": "w",
+         "bin": 2,
+         "text": "she accepts the ride",
+         "when": 0.5
+        }
+       ]
+      },
+      "All three push toward the same lesson: asking for help takes courage."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Theme: asking for help takes courage."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is writing just this sentence enough to explain how the theme develops?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, show how",
+        "hear": "no, show how"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it show how the story builds the theme?",
+      "not_yet": "Not quite yet. It names the theme but doesn't show how the character, setting and plot build it.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "+ character, setting, plot"
+       }
+      ],
+      "after": "No! Show how."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't stop at naming the theme. Show how the character, the setting and the plot each push toward it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "Character",
+        "Setting",
+        "Plot"
+       ],
+       "cards": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the setting help develop the theme?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The setting",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "makes going alone hard",
+        "hear": "makes going alone hard"
+       },
+       {
+        "id": "no",
+        "t": "is just the weather",
+        "hear": "is just the weather"
+       }
+      ],
+      "right": "ok",
+      "hint": "Why rain and a dark hill?",
+      "not_yet": "Not quite yet. The rain and dark hill make walking alone hard, which pushes Maya to accept help.",
+      "then": [
+       {
+        "op": "write",
+        "id": "f",
+        "bin": 1,
+        "text": "rain, dark hill"
+       }
+      ],
+      "after": [
+       {
+        "t": "Show how each part builds the theme!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It makes going alone hard."
+    }
+   ]
+  }
+ ]
+}

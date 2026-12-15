@@ -1,0 +1,374 @@
+{
+ "id": "rl-8-4-1",
+ "tag": "READING · ALLUSION AND TONE",
+ "title": "Say what the borrowed story adds",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.8.4-1",
+  "name": "Analyze the impact of word choices on meaning and tone, including analogies and allusions",
+  "slip": "Names the device without its effect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Up the hill",
+  "problem": "\"Climbing the hill felt like Sisyphus pushing his rock.\" How does the allusion affect the meaning and tone? Is naming \"allusion\" enough?",
+  "kid_answer": "",
+  "answer": "It makes the climb feel endless and hopeless, so the tone is weary; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An allusion borrows a famous story. Ask what that story brings with it, and how that changes the feeling of the scene.",
+ "end": "Say what the borrowed story adds!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "allusion",
+         "at": "full",
+         "big": true,
+         "word": "like Sisyphus pushing his rock",
+         "from": "?",
+         "known": "?",
+         "means": "?"
+        }
+       ]
+      },
+      "Climbing the hill felt like Sisyphus pushing his rock."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is it enough to say \"the author uses an allusion\"?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does the allusion make you feel?",
+      "reply": {
+       "yes": [
+        "Lots of kids just name the device.",
+        "Say what it adds: the feeling it brings to the scene."
+       ],
+       "no": "Right! Say what it adds."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's one: opening the group chat was opening Pandora's box.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "allusion",
+         "at": "full",
+         "big": true,
+         "word": "opening Pandora's box",
+         "from": "?",
+         "known": "?",
+         "means": "?"
+        }
+       ]
+      },
+      {
+       "t": "Pandora is from a Greek myth.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "from",
+         "value": "Pandora, a Greek myth",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "She opened a box and let out every trouble in the world.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "known",
+         "value": "let out every trouble",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So the chat set off a flood of trouble. The tone is dread, with a little humor.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "means",
+         "value": "a flood of trouble",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "allusion",
+       "at": "full",
+       "big": true,
+       "word": "like Sisyphus pushing his rock",
+       "from": "Sisyphus, a Greek myth",
+       "known": "pushes a rock uphill forever",
+       "means": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sisyphus pushes a rock uphill forever. What does the allusion add to the climb?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It adds",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "an endless, tired feeling",
+        "hear": "an endless, tired feeling"
+       },
+       {
+        "id": "no",
+        "t": "a happy feeling",
+        "hear": "a happy feeling"
+       }
+      ],
+      "right": "ok",
+      "hint": "Would pushing a rock forever feel good?",
+      "not_yet": "Not quite yet. Sisyphus never finishes, so the climb feels endless and tiring.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "means",
+        "value": "an endless, weary climb"
+       }
+      ],
+      "after": "Endless and tiring!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An allusion borrows a famous story. Ask what that story brings with it, and how that changes the feeling of the scene!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "allusion",
+       "at": "full",
+       "big": true,
+       "word": "like Sisyphus pushing his rock",
+       "from": "Sisyphus, a Greek myth",
+       "known": "pushes a rock uphill forever",
+       "means": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What tone does the Sisyphus allusion create?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The tone",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "weary",
+        "hear": "weary"
+       },
+       {
+        "id": "no",
+        "t": "cheerful",
+        "hear": "cheerful"
+       }
+      ],
+      "right": "ok",
+      "hint": "How would an endless climb feel?",
+      "not_yet": "Not quite yet. The allusion makes the climb feel endless, so the tone is weary, not cheerful.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "means",
+        "value": "an endless, weary climb"
+       }
+      ],
+      "after": [
+       {
+        "t": "Say what the borrowed story adds!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Weary. Say what the borrowed story adds."
+    }
+   ]
+  }
+ ]
+}

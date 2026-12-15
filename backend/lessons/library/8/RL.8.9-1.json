@@ -1,0 +1,388 @@
+{
+ "id": "rl-8-9-1",
+ "tag": "READING · OLD PATTERNS, NEW STORIES",
+ "title": "Find the old pattern, then what's new",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.8.9-1",
+  "name": "Analyze how a modern work draws on themes, events, or character types from myths and traditional stories",
+  "slip": "Misses the link to the older story"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ray's journey",
+  "problem": "How does this modern story draw on a traditional pattern? Is the \"hero's journey\" a pattern from older stories?",
+  "kid_answer": "",
+  "answer": "It follows the hero's journey: a call, a mentor, a test and a return, made new with a robotics contest; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Many new stories reuse old patterns, like the hero's journey. Find the pattern, then say what the new story changes to make it fresh.",
+ "end": "Find the old pattern, then what's new!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "text",
+         "at": "full",
+         "text": "Ray, a quiet farm kid, is invited to a robotics contest in the city. An old engineer coaches him. He fails, tries again, and comes home changed.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Here's a short summary of a modern story."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is this story's shape brand new?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Brand new?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Think of heroes in myths who leave home and return.",
+      "reply": {
+       "yes": [
+        "Lots of kids miss the old pattern.",
+        "Heroes in myths leave home, meet a guide, face a test and come back changed."
+       ],
+       "no": "Right! It's an old pattern."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The hero's journey is an old pattern. First, a call to adventure.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "Hero's journey",
+          "Ray's story"
+         ],
+         "cards": []
+        },
+        {
+         "op": "write",
+         "id": "w",
+         "bin": 0,
+         "text": "a call to adventure",
+         "when": 0.3
+        },
+        {
+         "op": "write",
+         "id": "w",
+         "bin": 1,
+         "text": "invited to a contest",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "A wise mentor helps. Here, an old engineer.",
+       "do": [
+        {
+         "op": "write",
+         "id": "w",
+         "bin": 0,
+         "text": "a wise mentor",
+         "when": 0.3
+        },
+        {
+         "op": "write",
+         "id": "w",
+         "bin": 1,
+         "text": "an old engineer",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "A hard test, then a return home, changed.",
+       "do": [
+        {
+         "op": "write",
+         "id": "w",
+         "bin": 0,
+         "text": "a test, a return",
+         "when": 0.3
+        },
+        {
+         "op": "write",
+         "id": "w",
+         "bin": 1,
+         "text": "fails, tries, goes home",
+         "when": 0.7
+        }
+       ]
+      },
+      "The story makes it new: the quest is a robotics contest, not a dragon."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "hero's journey:",
+        "an old pattern?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is the hero's journey a pattern from older stories?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Old pattern?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Think of heroes in myths.",
+      "not_yet": "Not quite yet. Myths and legends use the hero's journey again and again. It's an old pattern.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "from myths and legends"
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Many new stories reuse old patterns, like the hero's journey. Find the pattern, then say what the new story changes to make it fresh!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "Hero's journey",
+        "Ray's story"
+       ],
+       "cards": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the story make the old pattern new?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What's new",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a robotics contest",
+        "hear": "a robotics contest"
+       },
+       {
+        "id": "no",
+        "t": "nothing at all",
+        "hear": "nothing at all"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does Ray's quest look like?",
+      "not_yet": "Not quite yet. The pattern is old, but the quest is new: a robotics contest instead of a dragon.",
+      "then": [
+       {
+        "op": "write",
+        "id": "f",
+        "bin": 1,
+        "text": "a robotics contest"
+       }
+      ],
+      "after": [
+       {
+        "t": "Find the old pattern, then what's new!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A robotics contest."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,386 @@
+{
+ "id": "rl-8-1-1",
+ "tag": "READING · STRONGEST EVIDENCE",
+ "title": "Pick the line that proves it best",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.8.1-1",
+  "name": "Cite the evidence that most strongly supports analysis",
+  "slip": "Cites a line that is only loosely related"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The last bus",
+  "problem": "Which single line best supports the claim that Maya is too proud to accept help? Explain why it is strongest. Is every related quote equally strong?",
+  "kid_answer": "",
+  "answer": "\"I don't need anyone,\" because it shows her pride in her own words; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Many lines can relate to a claim. The strongest one proves it most directly, often in the character's own words.",
+ "end": "Pick the line that proves it best!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a claim.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Claim: At first, Maya is too proud to accept help.",
+         "sentences": [
+          "Maya missed the last bus.",
+          "\"I'll walk,\" she told herself. \"I don't need anyone.\"",
+          "Halfway up the dark, rainy hill, she saw Mr. Ortiz.",
+          "Maya almost shook her head."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "A claim about Maya, and four lines from the story."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is every line about Maya equally strong evidence for this claim?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "All equal?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does missing the bus show pride?",
+      "reply": {
+       "yes": [
+        "Lots of kids grab any related line.",
+        "Some lines are about Maya but don't show pride at all."
+       ],
+       "no": "Right! Some prove it better."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Missing the bus and the rainy hill are about her night, not her pride.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 0,
+         "style": "none",
+         "when": 0.3
+        },
+        {
+         "op": "light",
+         "id": "e",
+         "i": 2,
+         "style": "none",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "She almost shook her head. That hints at pride, but it's not certain.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 3,
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "I don't need anyone says it outright, in her own words. That's the strongest.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 1,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Claim: At first, Maya is too proud to accept help.",
+       "sentences": [
+        "Maya missed the last bus.",
+        "\"I'll walk,\" she told herself. \"I don't need anyone.\"",
+        "Halfway up the dark, rainy hill, she saw Mr. Ortiz.",
+        "Maya almost shook her head."
+       ],
+       "big": false
+      },
+      {
+       "op": "light",
+       "id": "y",
+       "i": 0,
+       "style": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is \"Maya missed the last bus home\" strong evidence that she's proud?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strong?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it's unrelated",
+        "hear": "no, it's unrelated"
+       },
+       {
+        "id": "no",
+        "t": "yes, it's about her",
+        "hear": "yes, it's about her"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does missing a bus show pride?",
+      "not_yet": "Not quite yet. It's about Maya, but anyone can miss a bus. It shows nothing about pride.",
+      "then": [
+       {
+        "op": "light",
+        "id": "y",
+        "i": 0,
+        "style": "none"
+       },
+       {
+        "op": "light",
+        "id": "y",
+        "i": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "No! Look for her own words."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Many lines can relate to a claim. The strongest one proves it most directly, often in the character's own words!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Claim: At first, Maya is too proud to accept help.",
+       "sentences": [
+        "Maya almost shook her head.",
+        "\"I'll walk,\" she told herself. \"I don't need anyone.\""
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which line best shows that Maya is too proud to accept help?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strongest line",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "I don't need anyone.",
+        "hear": "I don't need anyone."
+       },
+       {
+        "id": "no",
+        "t": "Maya shook her head.",
+        "hear": "Maya almost shook her head."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which line says it outright?",
+      "not_yet": "Not quite yet. Almost shaking her head only hints. I don't need anyone states her pride in her own words.",
+      "then": [
+       {
+        "op": "light",
+        "id": "f",
+        "i": 1,
+        "style": "sun"
+       },
+       {
+        "op": "quote",
+        "id": "f",
+        "i": 1,
+        "who": "Maya"
+       }
+      ],
+      "after": [
+       {
+        "t": "Pick the line that proves it best!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pick the line that proves it best."
+    }
+   ]
+  }
+ ]
+}
