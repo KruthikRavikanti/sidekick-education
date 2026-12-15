@@ -363,3 +363,10 @@
 - The speech splitter breaks at every question mark, so a spoken line must never hold an equation with a ? blank ("What number makes 16 × ? = 672?" left "= 672?" alone). Say "What number times 16 makes 672?" instead. A scan found two old turn "after" lines that spoke "5 + ? = 12!" and "45 - ? = 27!" (1.OA.A.1-4, 2.OA.A.1-4); both now say what to do in words and were rechecked.
 - In partials rows use the real minus sign (− 2.36), not a hyphen.
 - "easy" is banned even in "easy chunk": say "friendly".
+
+## Grade 5 math 5: decimal division, why the point goes there, unlike fractions (5.NBT.B.7-3 to 5.NF.A.2-1)
+
+- Six lessons: 7.2 ÷ 0.8 as 9 hops of 0.8 on a number line; 0.3 × 0.2 on a fracarea square (a tenth of a tenth is a hundredth); common denominators; 2/3 + 1/4 with fracadd; 3 1/4 − 1 2/3 with a whole broken into 12 twelfths on the mixed piece; fraction stories (join means add, use up means subtract).
+- fracadd `simplify` writes the mixed number when the answer passes 1 (17/12 = 1 5/12). Use it whenever speech says the mixed form.
+- mixed `take` with n = the pieces in the number taken away (1 8/12 is 20 twelfths) shows the subtraction directly.
+- Number line hops: one `hop` op per jump, with `when` spread across the step so they draw in order.

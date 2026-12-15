@@ -1,0 +1,416 @@
+{
+ "id": "g5-nfa2-1",
+ "tag": "FRACTIONS · WORD PROBLEMS",
+ "title": "Joining or taking away?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NF.A.2-1",
+  "name": "Solve add and subtract fraction word problems",
+  "slip": "Chooses the wrong operation"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ana's walk",
+  "problem": "Ana walked 3/4 mile and then 2/3 mile. How far in all? A bottle had 7/8 liter. You drank 1/2 liter. How much is left?",
+  "kid_answer": "",
+  "answer": "17/12 miles (or 1 5/12); 3/8 liter",
+  "open": true
+ },
+ "facts": [
+  "9 + 8 = 17",
+  "7 - 4 = 3",
+  "12 + 5 = 17",
+  "9 - 8 = 1"
+ ],
+ "trick": "Picture the story. Joining amounts means add. Using up or taking away means subtract. Then make same size pieces.",
+ "end": "Picture the story!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Ana walked 3/4 mile,",
+          "then 2/3 mile.",
+          "How far in all?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's picture the story together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Ana walks one part, then another. Do you add or subtract?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How far in all?",
+      "options": [
+       {
+        "id": "add",
+        "t": "add",
+        "hear": "add"
+       },
+       {
+        "id": "sub",
+        "t": "subtract",
+        "hear": "subtract"
+       }
+      ],
+      "right": "add",
+      "hint": "The walks join together.",
+      "reply": {
+       "sub": [
+        "Lots of kids pick the operation too fast.",
+        "Both walks happen, one after the other. They join, so add."
+       ],
+       "add": "Yes! The walks join. Let's add."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Same size first: twelfths. 3/4 is 9/12, and 2/3 is 8/12.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "fracadd",
+         "at": "full",
+         "a": "3/4",
+         "b": "2/3",
+         "sign": "+"
+        },
+        {
+         "op": "common",
+         "id": "f",
+         "when": 0.3
+        },
+        {
+         "op": "convert",
+         "id": "f",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Add: 9 plus 8 is 17. 17/12 miles.",
+       "do": [
+        {
+         "op": "work",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "That's more than 1 mile: 1 and 5/12 miles.",
+       "do": [
+        {
+         "op": "simplify",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A bottle had 7/8 liter.",
+        "You drank 1/2 liter.",
+        "How much is left?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Drinking uses some up. How much is left?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Left",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3/8 liter",
+        "hear": "3/8 liter"
+       },
+       {
+        "id": "no",
+        "t": "1 3/8 liters",
+        "hear": "1 3/8 liters"
+       }
+      ],
+      "right": "ok",
+      "hint": "Drinking takes some away.",
+      "not_yet": "Not quite yet. 1 3/8 adds. Drinking takes away: 7/8 − 4/8 = 3/8.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "fracadd",
+        "at": "full",
+        "a": "7/8",
+        "b": "1/2",
+        "sign": "−"
+       },
+       {
+        "op": "common",
+        "id": "f2"
+       },
+       {
+        "op": "convert",
+        "id": "f2"
+       },
+       {
+        "op": "work",
+        "id": "f2"
+       }
+      ],
+      "after": "3/8 liter!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Picture the story. Joining amounts means add. Using up or taking away means subtract. Then make same size pieces!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Ana walked 3/4 mile,",
+        "then 2/3 mile.",
+        "How far in all?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How far did Ana walk in all?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How far in all?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1 5/12 miles",
+        "hear": "1 5/12 miles"
+       },
+       {
+        "id": "no",
+        "t": "1/12 mile",
+        "hear": "1/12 mile"
+       }
+      ],
+      "right": "ok",
+      "hint": "The walks join.",
+      "not_yet": "Not quite yet. 1/12 takes away. The walks join, so add: 9/12 + 8/12 = 17/12, which is 1 5/12.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "f3",
+        "piece": "fracadd",
+        "at": "full",
+        "a": "3/4",
+        "b": "2/3",
+        "sign": "+"
+       },
+       {
+        "op": "common",
+        "id": "f3"
+       },
+       {
+        "op": "convert",
+        "id": "f3"
+       },
+       {
+        "op": "work",
+        "id": "f3"
+       },
+       {
+        "op": "simplify",
+        "id": "f3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Picture the story!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Picture the story."
+    }
+   ]
+  }
+ ]
+}

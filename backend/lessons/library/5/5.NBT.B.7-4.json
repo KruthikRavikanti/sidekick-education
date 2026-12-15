@@ -1,0 +1,379 @@
+{
+ "id": "g5-nbtb7-4",
+ "tag": "DECIMALS · WHY THE POINT GOES THERE",
+ "title": "A tenth of a tenth",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.B.7-4",
+  "name": "Explain the strategy with models",
+  "slip": "Cannot justify where the point goes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "0.3 times 0.2",
+  "problem": "Explain why 0.3 x 0.2 = 0.06 using tenths. Is 0.5 x 0.5 more or less than 0.5?",
+  "kid_answer": "",
+  "answer": "3 tenths x 2 tenths = 6 hundredths; less (0.25)",
+  "open": true
+ },
+ "facts": [
+  "3 × 2 = 6",
+  "0.3 × 0.2 = 0.06",
+  "5 × 5 = 25",
+  "0.5 × 0.5 = 0.25",
+  "6 ÷ 100 = 0.06",
+  "25 ÷ 100 = 0.25"
+ ],
+ "trick": "A tenth of a tenth is a hundredth. So tenths times tenths makes hundredths, and the answer has two decimal places.",
+ "end": "Tenths times tenths make hundredths!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a decimal product.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "0.3 × 0.2 = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What size are the pieces? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "3 tenths times 2 tenths. Is the answer in tenths or hundredths?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The pieces are",
+      "options": [
+       {
+        "id": "h",
+        "t": "hundredths",
+        "hear": "hundredths"
+       },
+       {
+        "id": "t",
+        "t": "tenths",
+        "hear": "tenths"
+       }
+      ],
+      "right": "h",
+      "hint": "Cut a tenth into 10 pieces.",
+      "reply": {
+       "t": [
+        "Lots of kids can't say where the point goes.",
+        "A tenth of a tenth is a hundredth. So the pieces are hundredths."
+       ],
+       "h": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Shade 3 tenths one way, and 2 tenths the other way.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "fracarea",
+         "at": "full",
+         "a": "3/10",
+         "b": "2/10"
+        },
+        {
+         "op": "show",
+         "id": "f",
+         "what": "a",
+         "when": 0.3
+        },
+        {
+         "op": "show",
+         "id": "f",
+         "what": "both",
+         "when": 0.7
+        }
+       ]
+      },
+      "They overlap in 6 small squares. Each one is a hundredth.",
+      {
+       "t": "So 0.3 times 0.2 is 6 hundredths: 0.06.",
+       "do": [
+        {
+         "op": "label",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      "Tenths times tenths make hundredths. That's why there are two decimal places."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "0.5 × 0.5",
+        "more or less than 0.5?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 0.5 times 0.5 more or less than 0.5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.5 × 0.5 is",
+      "must": true,
+      "options": [
+       {
+        "id": "less",
+        "t": "less than 0.5",
+        "hear": "less than 0.5"
+       },
+       {
+        "id": "more",
+        "t": "more than 0.5",
+        "hear": "more than 0.5"
+       }
+      ],
+      "right": "less",
+      "hint": "It's half of a half.",
+      "not_yet": "Not quite yet. 0.5 × 0.5 is half of 0.5, which is 0.25. That's less.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "fracarea",
+        "at": "full",
+        "a": "5/10",
+        "b": "5/10"
+       },
+       {
+        "op": "show",
+        "id": "f2",
+        "what": "both"
+       },
+       {
+        "op": "label",
+        "id": "f2"
+       }
+      ],
+      "after": "Less! It's 0.25, half of a half."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A tenth of a tenth is a hundredth. So tenths times tenths makes hundredths, and the answer has two decimal places!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "fracarea",
+       "at": "full",
+       "a": "3/10",
+       "b": "2/10"
+      },
+      {
+       "op": "show",
+       "id": "f3",
+       "what": "a"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 0.3 × 0.2?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "0.3 × 0.2",
+      "right": 0.06,
+      "proof": "0.3 × 0.2 = 0.06",
+      "tiles": [
+       0.06,
+       0.6,
+       0.006
+      ],
+      "slip": 0.6,
+      "then": [
+       {
+        "op": "show",
+        "id": "f3",
+        "what": "both"
+       },
+       {
+        "op": "label",
+        "id": "f3"
+       }
+      ],
+      "hint": "Tenths times tenths make hundredths.",
+      "not_yet": "Not quite yet. 0.6 is tenths. The overlap is 6 hundredths: 0.06.",
+      "after": [
+       {
+        "t": "Tenths times tenths make hundredths!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tenths times tenths make hundredths."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,434 @@
+{
+ "id": "g5-nbtb7-3",
+ "tag": "DECIMALS · DIVIDING",
+ "title": "How many fit?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NBT.B.7-3",
+  "name": "Divide decimals",
+  "slip": "Ignores the decimal in the divisor"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "7.2 divided by 0.8",
+  "problem": "7.2 ÷ 0.8 = ? 4.5 ÷ 0.15 = ?",
+  "kid_answer": "",
+  "answer": "9; 30",
+  "open": true
+ },
+ "facts": [
+  "0.8 × 9 = 7.2",
+  "72 ÷ 8 = 9",
+  "7.2 ÷ 8 = 0.9",
+  "450 ÷ 15 = 30",
+  "0.15 × 30 = 4.5",
+  "7.2 × 10 = 72",
+  "0.8 × 10 = 8",
+  "4.5 × 100 = 450",
+  "0.15 × 100 = 15"
+ ],
+ "trick": "Dividing asks how many fit. Multiply both numbers by 10 or 100 until the divisor is a whole number. The answer stays the same.",
+ "end": "How many fit?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a decimal division.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "7.2 ÷ 0.8 = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How many 0.8s fit in 7.2? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 7.2 divided by 0.8 the same as 7.2 divided by 8?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same as ÷ 8?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "0.8 is less than 1.",
+      "reply": {
+       "yes": [
+        "Lots of kids skip the point in 0.8.",
+        "0.8 is less than 1, so lots of them fit in 7.2. Dividing by 8 gives only 0.9."
+       ],
+       "no": "Right! Let's count how many fit."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Jump by 0.8 from 0 to 7.2.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "numberline",
+         "at": "full",
+         "min": 0,
+         "max": 7.2,
+         "step": 0.8
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 0.0,
+         "to": 0.8,
+         "when": 0.1
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 0.8,
+         "to": 1.6,
+         "when": 0.19
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 1.6,
+         "to": 2.4,
+         "when": 0.28
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 2.4,
+         "to": 3.2,
+         "when": 0.37
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 3.2,
+         "to": 4.0,
+         "when": 0.45999999999999996
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 4.0,
+         "to": 4.8,
+         "when": 0.5499999999999999
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 4.8,
+         "to": 5.6,
+         "when": 0.64
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 5.6,
+         "to": 6.4,
+         "when": 0.73
+        },
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 6.4,
+         "to": 7.2,
+         "when": 0.82
+        }
+       ]
+      },
+      "Count the jumps: 9. So 7.2 divided by 0.8 is 9.",
+      {
+       "t": "Shortcut: times both by 10. 72 divided by 8 is 9. Same answer.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "n"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "7.2 ÷ 0.8",
+          "72 ÷ 8 = 9"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "4.5 ÷ 0.15 = ?",
+        "450 ÷ 15 = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Times both by 100: 450 divided by 15. What is 4.5 divided by 0.15?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "4.5 ÷ 0.15",
+      "right": 30,
+      "proof": "450 ÷ 15 = 30",
+      "tiles": [
+       30,
+       3,
+       0.3
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "4.5 ÷ 0.15",
+         "450 ÷ 15 = 30"
+        ],
+        "size": "big"
+       }
+      ],
+      "hint": "15 × 30 = 450.",
+      "not_yet": "Not quite yet. Times both by 100: 450 ÷ 15 = 30.",
+      "after": "30!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Dividing asks how many fit. Multiply both numbers by 10 or 100 until the divisor is a whole number. The answer stays the same!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "7.2 ÷ 0.8 = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 7.2 ÷ 0.8?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "7.2 ÷ 0.8",
+      "right": 9,
+      "proof": "72 ÷ 8 = 9",
+      "tiles": [
+       9,
+       0.9,
+       90
+      ],
+      "slip": 0.9,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "7.2 ÷ 0.8",
+         "72 ÷ 8 = 9"
+        ],
+        "size": "big"
+       }
+      ],
+      "hint": "How many 0.8s fit in 7.2?",
+      "not_yet": "Not quite yet. 0.9 divides by 8, not 0.8. Times both by 10: 72 ÷ 8 = 9.",
+      "after": [
+       {
+        "t": "How many fit?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "How many fit?"
+    }
+   ]
+  }
+ ]
+}

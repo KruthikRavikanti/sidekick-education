@@ -1,0 +1,401 @@
+{
+ "id": "g5-nfa1-3",
+ "tag": "FRACTIONS · MIXED NUMBERS",
+ "title": "A whole is 12 twelfths",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "5.NF.A.1-3",
+  "name": "Add and subtract mixed numbers with unlike denominators",
+  "slip": "Regroups 1 as 10 instead of b/b"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Mixed numbers",
+  "problem": "2 1/2 + 1 2/3 = ? 3 1/4 - 1 2/3 = ?",
+  "kid_answer": "",
+  "answer": "4 1/6; 1 7/12",
+  "open": true
+ },
+ "facts": [
+  "12 + 3 = 15",
+  "15 - 8 = 7",
+  "2 - 1 = 1",
+  "12 + 8 = 20",
+  "36 + 3 = 39",
+  "39 - 20 = 19",
+  "3 + 4 = 7",
+  "2 + 1 = 3",
+  "3 + 1 = 4",
+  "10 + 3 = 13",
+  "13 - 8 = 5"
+ ],
+ "trick": "Make same size pieces first. Need more pieces to take away? Break 1 whole. In twelfths, 1 whole is 12 pieces, not 10.",
+ "end": "A whole is all its pieces!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a mixed number problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3 1/4 − 1 2/3 = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's take it away together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Say you break 1 whole into twelfths. How many twelfths do you get?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1 whole is",
+      "options": [
+       {
+        "id": "12",
+        "t": "12 twelfths",
+        "hear": "12 twelfths"
+       },
+       {
+        "id": "10",
+        "t": "10 twelfths",
+        "hear": "10 twelfths"
+       }
+      ],
+      "right": "12",
+      "hint": "How many twelfths make one bar?",
+      "reply": {
+       "10": [
+        "Lots of kids trade a whole for 10, like with tens.",
+        "A whole bar cut in twelfths has 12 pieces, not 10."
+       ],
+       "12": "Yes! Let's use that."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Same size first: 3 1/4 is 3 3/12, and 1 2/3 is 1 8/12.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3 1/4 = 3 3/12",
+          "1 2/3 = 1 8/12"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Only 3 twelfths, and we need to take 8. Break a whole: 2 15/12.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w1"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "mixed",
+         "at": "full",
+         "whole": 3,
+         "num": 3,
+         "den": 12,
+         "form": "mixed"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3 3/12 = 2 15/12"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Take away 1 8/12. That leaves 1 7/12.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w2"
+        },
+        {
+         "op": "take",
+         "id": "m",
+         "n": 20,
+         "when": 0.5
+        }
+       ]
+      },
+      "A whole is always all its pieces."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "2 1/2 + 1 2/3 = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 1/2 is 3/6 and 2/3 is 4/6. What is 2 1/2 plus 1 2/3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2 1/2 + 1 2/3",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4 1/6",
+        "hear": "4 1/6"
+       },
+       {
+        "id": "no",
+        "t": "3 3/5",
+        "hear": "3 3/5"
+       }
+      ],
+      "right": "ok",
+      "hint": "7/6 is more than 1 whole.",
+      "not_yet": "Not quite yet. 3/6 + 4/6 = 7/6, which is 1 1/6. Add it to 3 wholes: 4 1/6.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "2 3/6 + 1 4/6",
+         "= 3 7/6",
+         "= 4 1/6"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "4 1/6!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Make same size pieces first. Need more pieces to take away? Break 1 whole. In twelfths, 1 whole is 12 pieces, not 10!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w3b"
+      },
+      {
+       "op": "put",
+       "id": "m2",
+       "piece": "mixed",
+       "at": "full",
+       "whole": 3,
+       "num": 3,
+       "den": 12,
+       "form": "mixed"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 3 1/4 − 1 2/3?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 1/4 − 1 2/3",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1 7/12",
+        "hear": "1 7/12"
+       },
+       {
+        "id": "no",
+        "t": "1 5/12",
+        "hear": "1 5/12"
+       }
+      ],
+      "right": "ok",
+      "hint": "A whole is 12 twelfths.",
+      "not_yet": "Not quite yet. 1 5/12 trades the whole for 10. Use 12: 15/12 − 8/12 = 7/12, so 1 7/12.",
+      "then": [
+       {
+        "op": "take",
+        "id": "m2",
+        "n": 20
+       }
+      ],
+      "after": [
+       {
+        "t": "A whole is all its pieces!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A whole is all its pieces."
+    }
+   ]
+  }
+ ]
+}
