@@ -1,0 +1,77 @@
+{
+  "id": "l-k-5-1",
+  "tag": "READING · WORD GROUPS",
+  "title": "What kind of thing is it?",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.5-1", "name": "Sort objects into categories (shapes, foods)", "slip": "Groups things by a look, like color, instead of what they are"},
+  "source": {"label": "A problem like yours", "title": "Odd one out", "problem": "Which does not belong: circle, square, banana?", "kid_answer": "", "answer": "banana", "open": true},
+  "facts": [],
+  "trick": "Ask what kind of thing each one is. Then group them.",
+  "end": "The banana! It's a food, not a shape.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "A circle, a square and a banana.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pr", "piece": "picturerow", "at": "full", "items": [{"icon": "flatcircle", "name": "circle"}, {"icon": "flatsquare", "name": "square"}, "banana"], "names": true}]},
+        "Which one does not belong? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which one do you think does not belong?"},
+      {"turn": {"type": "choose", "ask": "Which doesn't belong?",
+        "options": [{"id": "circle", "t": "icon:flatcircle", "hear": "the circle"}, {"id": "square", "t": "icon:flatsquare", "hear": "the square"}, {"id": "banana", "t": "icon:banana", "hear": "the banana"}],
+        "right": "banana",
+        "hint": "What kind of thing is each one?",
+        "reply": {
+          "square": ["The circle and the banana are both yellow, so lots of kids put them together.", "But color isn't what kind of thing it is. Let's look again."],
+          "circle": ["Let's think about what kind of thing each one is.", "Then we'll see which is different."],
+          "banana": "Let's check why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "Ask, what kind of thing is it?",
+        {"t": "A circle is a shape. A square is a shape.", "do": [{"op": "color", "id": "pr", "name": "circle", "style": "sun", "when": 0.2}, {"op": "color", "id": "pr", "name": "square", "style": "sun", "when": 0.6}]},
+        "A banana is a food. You can eat it.",
+        "Two shapes and one food. The banana doesn't belong."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pr"}, {"op": "put", "id": "b", "piece": "bins", "at": "full", "bins": ["foods", "animals"], "cards": ["icon:apple", "icon:dog", "icon:bread", "icon:cat"]}]},
+      {"say": "Your turn! Sort these into foods and animals."},
+      {"turn": {"type": "sort", "ask": "Food or animal?", "on": "b", "right": {"icon:apple": 0, "icon:dog": 1, "icon:bread": 0, "icon:cat": 1},
+        "hint": "Can you eat it, or is it alive?",
+        "not_yet": "Not quite yet. Ask: what kind of thing is it?",
+        "after": "Apple and bread are foods. Dog and cat are animals."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Ask what kind of thing each one is. Then group them!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "pr2", "piece": "picturerow", "at": "full", "items": [{"icon": "flatcircle", "name": "circle"}, {"icon": "flatsquare", "name": "square"}, "banana"], "names": true}]},
+      {"say": ["Now back to the problem.", "Circle, square, banana. Which does not belong?"]},
+      {"turn": {"type": "choose", "ask": "Which doesn't belong?", "must": true,
+        "options": [{"id": "circle", "t": "icon:flatcircle", "hear": "the circle"}, {"id": "square", "t": "icon:flatsquare", "hear": "the square"}, {"id": "banana", "t": "icon:banana", "hear": "the banana"}],
+        "right": "banana",
+        "hint": "Two are shapes. One is a food.",
+        "not_yet": "Not quite yet. Find the one that isn't a shape.",
+        "after": [{"t": "The banana! It's a food, not a shape.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "What kind of thing is it? That's how to group."}
+    ]}
+  ]
+}

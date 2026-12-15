@@ -1,0 +1,80 @@
+{
+  "id": "l-k-5-3",
+  "tag": "READING · WORDS IN REAL LIFE",
+  "title": "Find soft things",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.5-3", "name": "Connect words to real-life use (places at school that are colorful)", "slip": "Knows the word but can't find it in real life"},
+  "source": {"label": "A problem like yours", "title": "Soft things", "problem": "Name two things that are soft.", "kid_answer": "", "answer": "a teddy bear, a sock", "open": true},
+  "facts": [],
+  "trick": "Picture the word. Then look around for things that fit.",
+  "end": "A teddy bear and a sock. Both soft!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Name two things that are soft.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "w", "piece": "write", "at": "full", "lines": ["soft"]}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What does soft feel like?"},
+      {"turn": {"type": "choose", "ask": "Soft feels...",
+        "options": [{"id": "squish", "t": "squishy", "hear": "squishy and gentle"}, {"id": "hard", "t": "hard", "hear": "hard and bumpy"}],
+        "right": "squish",
+        "hint": "Think of your pillow.",
+        "reply": {
+          "hard": ["Hard is the opposite of soft.", "Soft things squish when you press them. Let's find some."],
+          "squish": "Yes! Let's find squishy things."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "w"}, {"op": "put", "id": "pr", "piece": "picturerow", "at": "full", "items": [{"icon": "bear", "name": "teddy bear"}, "rock", "sock", "key"], "names": true}]},
+      {"say": [
+        "Picture each one in your hand. Does it squish?",
+        {"t": "A teddy bear squishes. Soft!", "do": [{"op": "color", "id": "pr", "name": "teddy bear", "style": "sun", "when": 0.4}]},
+        "A rock doesn't squish. Hard.",
+        {"t": "A sock squishes. Soft!", "do": [{"op": "color", "id": "pr", "name": "sock", "style": "sun", "when": 0.4}]},
+        "A key is hard. So the soft ones are the teddy bear and the sock."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pr"}, {"op": "put", "id": "pr2", "piece": "picturerow", "at": "full", "items": ["drum", "leaf", "bell", "snail"], "names": true}]},
+      {"say": "Your turn! Now the word is loud. Tap every thing that can be loud."},
+      {"turn": {"type": "pick", "ask": "Tap the loud things",
+        "options": [{"id": "drum", "t": "icon:drum"}, {"id": "leaf", "t": "icon:leaf"}, {"id": "bell", "t": "icon:bell"}, {"id": "snail", "t": "icon:snail"}],
+        "right": ["drum", "bell"],
+        "hint": "Which ones make a big sound?",
+        "not_yet": "Not quite yet. A leaf and a snail are quiet. Which make big sounds?",
+        "after": "A drum and a bell. Bang! Ring! Loud!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Picture the word. Then look around for things that fit!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "pr2"}, {"op": "put", "id": "pr3", "piece": "picturerow", "at": "full", "items": ["block", {"icon": "bear", "name": "teddy bear"}, "key", "sock"], "names": true}]},
+      {"say": ["Now back to the problem.", "Tap two things that are soft."]},
+      {"turn": {"type": "pick", "ask": "Tap the soft things",
+        "options": [{"id": "block", "t": "icon:block"}, {"id": "bear", "t": "icon:bear"}, {"id": "key", "t": "icon:key"}, {"id": "sock", "t": "icon:sock"}],
+        "right": ["bear", "sock"],
+        "hint": "Which ones squish when you press them?",
+        "not_yet": "Not quite yet. A block and a key are hard.",
+        "after": [{"t": "A teddy bear and a sock. Both soft!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Words are all around you. Go find them."}
+    ]}
+  ]
+}

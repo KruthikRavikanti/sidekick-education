@@ -1,0 +1,80 @@
+{
+  "id": "l-k-5-2",
+  "tag": "READING · OPPOSITES",
+  "title": "As far apart as you can get",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "L.K.5-2", "name": "Use opposites for common verbs and adjectives", "slip": "Gives a close word instead of the opposite"},
+  "source": {"label": "A problem like yours", "title": "Opposite", "problem": "What is the opposite of hot?", "kid_answer": "", "answer": "cold", "open": true},
+  "facts": [],
+  "trick": "An opposite is the other end. Not close, all the way across.",
+  "end": "Cold! The other end from hot.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "What is the opposite of hot?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "o", "piece": "opposites", "at": "full", "pairs": [["hot", "cold"]], "hide": [0]}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which do you think is the opposite of hot?"},
+      {"turn": {"type": "choose", "ask": "Opposite of hot?",
+        "options": [{"id": "warm", "t": "warm", "hear": "warm"}, {"id": "cold", "t": "cold", "hear": "cold"}],
+        "right": "cold",
+        "hint": "Which one is the very other end from hot?",
+        "reply": {
+          "warm": ["Warm goes with hot, so lots of kids pick it.", "But warm is close to hot. An opposite is far away. Watch."],
+          "cold": "Let's see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "o"}, {"op": "put", "id": "sh", "piece": "shades", "at": "full", "words": ["cold", "cool", "warm", "hot"], "ends": ["", ""]}]},
+      {"say": [
+        "Here's a line from cold to hot.",
+        {"t": "Warm is right next to hot. That's close.", "do": [{"op": "color", "id": "sh", "i": 2, "on": true, "when": 0.4}]},
+        {"t": "The opposite is all the way at the other end. Cold.", "do": [{"op": "color", "id": "sh", "i": 2, "on": false, "when": 0.05}, {"op": "color", "id": "sh", "i": 0, "on": true, "when": 0.5}]},
+        "Hot and cold are opposites. So are up and down, big and small."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "sh"}, {"op": "put", "id": "o2", "piece": "opposites", "at": "full", "pairs": [["up", "down"], ["big", "small"]], "hide": [0, 1]}]},
+      {"say": "Your turn! What is the opposite of up?"},
+      {"turn": {"type": "word", "ask": "Opposite of up", "tiles": ["high", "down"], "right": "down", "into": {"id": "o2", "slot": "p0"},
+        "hint": "Up points to the sky. Where's the other way?",
+        "not_yet": "Not quite yet. High is close to up. Go the other way.",
+        "after": "Down! The other way from up."}},
+      {"say": "What is the opposite of big?"},
+      {"turn": {"type": "word", "ask": "Opposite of big", "tiles": ["huge", "small"], "right": "small", "into": {"id": "o2", "slot": "p1"},
+        "hint": "Huge is even bigger. Go the other way.",
+        "not_yet": "Not quite yet. Huge is close to big. What's the other end?",
+        "after": "Small! The other end from big."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "An opposite is the other end. Not close, all the way across!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "o2"}, {"op": "put", "id": "o3", "piece": "opposites", "at": "full", "pairs": [["hot", "cold"]], "hide": [0]}]},
+      {"say": ["Now back to the problem.", "What is the opposite of hot?"]},
+      {"turn": {"type": "word", "ask": "Opposite of hot", "tiles": ["warm", "cold"], "right": "cold", "into": {"id": "o3", "slot": "p0"},
+        "hint": "Go all the way to the other end.",
+        "not_yet": "Not quite yet. Warm is close to hot. What's the other end?",
+        "after": [{"t": "Cold! The other end from hot.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Opposites live at the two ends."}
+    ]}
+  ]
+}

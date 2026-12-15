@@ -73,9 +73,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 72,L.K.2-4,K,Reading/ELA,Language,"Capitals, punctuation, spelling",Spell simple words phonetically,done,K/L.K.2-4.json,pass,pass,2026-12-14 23:00,stretch the word; order letter tiles for bug and pig
 73,L.K.4-1,K,Reading/ELA,Language,Figure out word meanings,Know new meanings for familiar words (duck as a bird and duck as an action),done,K/L.K.4-1.json,pass,pass,2026-12-14 23:01,duck and bat meanings; multimeaning tap
 74,L.K.4-2,K,Reading/ELA,Language,Figure out word meanings,"Use common inflections and affixes (-ed, -s, re-, un-) as clues",done,K/L.K.4-2.json,pass,pass,2026-12-14 23:01,"un means not, ed already happened; wordparts"
-75,L.K.5-1,K,Reading/ELA,Language,Word relationships,"Sort objects into categories (shapes, foods)",todo,K/L.K.5-1.json,,,,
-76,L.K.5-2,K,Reading/ELA,Language,Word relationships,Use opposites for common verbs and adjectives,todo,K/L.K.5-2.json,,,,
-77,L.K.5-3,K,Reading/ELA,Language,Word relationships,Connect words to real-life use (places at school that are colorful),todo,K/L.K.5-3.json,,,,
+75,L.K.5-1,K,Reading/ELA,Language,Word relationships,"Sort objects into categories (shapes, foods)",done,K/L.K.5-1.json,pass,pass,2026-12-14 23:02,what kind of thing; color trap; sort foods animals
+76,L.K.5-2,K,Reading/ELA,Language,Word relationships,Use opposites for common verbs and adjectives,done,K/L.K.5-2.json,pass,pass,2026-12-14 23:03,opposite is the other end; shades line; opposites fill
+77,L.K.5-3,K,Reading/ELA,Language,Word relationships,Connect words to real-life use (places at school that are colorful),done,K/L.K.5-3.json,pass,pass,2026-12-14 23:03,soft and loud things; picturerow and pick
 78,L.K.5-4,K,Reading/ELA,Language,Word relationships,"Act out shades of meaning among verbs (walk, march, strut)",todo,K/L.K.5-4.json,,,,
 79,L.K.6-1,K,Reading/ELA,Language,Use new words,"Use words and phrases learned through conversations, reading, and being read to",todo,K/L.K.6-1.json,,,,
 80,RF.K.1-1,K,Reading/ELA,Reading: Foundational Skills,Print concepts,"Follow print left to right, top to bottom, page by page",todo,K/RF.K.1-1.json,,,,
