@@ -1,0 +1,368 @@
+{
+ "id": "ri-6-2-2",
+ "tag": "READING · SUMMARIZE",
+ "title": "Only what the text says",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.6.2-2",
+  "name": "Summarize without opinions",
+  "slip": "Adds opinions to a summary"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Plastic bags",
+  "problem": "Summarize the article without opinions. Does \"I agree\" belong in a summary?",
+  "kid_answer": "",
+  "answer": "Bags take years to break down and harm animals; fees mean far fewer bags are used; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A summary tells the main points of the text in your own words. Leave out what you think or feel. Save that for a response.",
+ "end": "Just the text, no me!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Plastic Bags",
+         "paragraphs": [
+          "Plastic bags can take hundreds of years to break down. Many end up in rivers and oceans, where animals mistake them for food.",
+          "Some cities now charge a small fee for each bag. In those places, people bring their own bags, and far fewer plastic bags are used."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Let's summarize this article."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does I think bag fees are great belong in a summary?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Belongs?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who thinks it: the author or you?",
+      "reply": {
+       "yes": [
+        "Lots of kids add what they think.",
+        "A summary tells only what the text says. Your opinion goes somewhere else."
+       ],
+       "no": "Right! Let's sort some sentences."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sort each sentence: from the text, or an opinion?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "from the text",
+          "opinion"
+         ],
+         "cards": [
+          "Bags take years to break down.",
+          "I think bag fees are great.",
+          "Fees cut how many bags are used.",
+          "Plastic bags are so gross."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Bags take years to break down, and fees cut bag use. Those come from the text.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "Bags take years to break down.",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "Fees cut how many bags are used.",
+         "bin": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "I think and so gross are feelings. They stay out.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "I think bag fees are great.",
+         "bin": 1,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "Plastic bags are so gross.",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"I agree with the author.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does I agree belong in a summary?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Belongs?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it from the text, or your opinion?",
+      "not_yet": "Not quite yet. I agree is your opinion, so it stays out of a summary.",
+      "then": [],
+      "after": "No! It's your opinion."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A summary tells the main points of the text in your own words. Leave out what you think or feel. Save that for a response!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "Plastic Bags",
+       "paragraphs": [
+        "Plastic bags can take hundreds of years to break down. Many end up in rivers and oceans, where animals mistake them for food.",
+        "Some cities now charge a small fee for each bag. In those places, people bring their own bags, and far fewer plastic bags are used."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which belongs in a summary?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Summary sentence",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Fees cut bag use.",
+        "hear": "Fees cut bag use."
+       },
+       {
+        "id": "no",
+        "t": "Fees are a great idea.",
+        "hear": "Fees are a great idea."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one only tells what the text says?",
+      "not_yet": "Not quite yet. A great idea is an opinion. Fees cut bag use is what the text says.",
+      "then": [],
+      "after": [
+       {
+        "t": "Just the text, no me!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Just the text, no me."
+    }
+   ]
+  }
+ ]
+}

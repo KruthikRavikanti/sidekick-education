@@ -1,0 +1,379 @@
+{
+ "id": "ri-6-10-1",
+ "tag": "READING · DENSE ARTICLES",
+ "title": "One paragraph at a time",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.6.10-1",
+  "name": "Read literary nonfiction in the grades 6-8 band with support",
+  "slip": "Skips the hard parts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The longest trip",
+  "problem": "Read the article and state the central idea. Which evidence is strongest?",
+  "kid_answer": "",
+  "answer": "The Arctic tern makes the longest trip of any bird; it may fly far enough to reach the moon and back three times",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A dense article gets easier in chunks. Read one paragraph and say its point in a few words. Then put the points together to find the central idea.",
+ "end": "Chunk it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Longest Trip",
+         "paragraphs": [
+          "Each year, the Arctic tern flies from the top of the world to the bottom and back again. No other bird makes a longer trip.",
+          "Along the way, terns ride the wind, rest on the waves and snatch fish from the sea. Over a lifetime, one tern may fly far enough to reach the moon and back three times."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "This article packs in a lot. Let's take it in chunks."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "This article is dense. Should you skip the hard parts?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Skip them?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What could you do instead?",
+      "reply": {
+       "yes": [
+        "Lots of kids skip dense parts.",
+        "Take it one paragraph at a time instead."
+       ],
+       "no": "Right! One chunk at a time."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph one, in a few words: terns fly pole to pole every year.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "No other bird makes a longer trip",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Paragraph two: they ride the wind and fish along the way, for huge distances.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Put them together: the Arctic tern makes the longest trip of any bird.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The Arctic tern makes the",
+          "longest trip of any bird."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "passage",
+       "at": "full",
+       "title": "The Longest Trip",
+       "paragraphs": [
+        "Each year, the Arctic tern flies from the top of the world to the bottom and back again. No other bird makes a longer trip.",
+        "Along the way, terns ride the wind, rest on the waves and snatch fish from the sea. Over a lifetime, one tern may fly far enough to reach the moon and back three times."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which detail is the strongest evidence for that idea?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strongest",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "to the moon and back",
+        "hear": "to the moon and back"
+       },
+       {
+        "id": "no",
+        "t": "snatch fish",
+        "hear": "snatch fish"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which detail shows how long the trip is?",
+      "not_yet": "Not quite yet. Snatching fish is about food. Flying to the moon and back three times shows how long the trip is.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p2",
+        "match": "Over a lifetime",
+        "style": "hl"
+       }
+      ],
+      "after": "Yes! It shows how far they fly."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A dense article gets easier in chunks. Read one paragraph and say its point in a few words. Then put the points together to find the central idea!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "The Longest Trip",
+       "paragraphs": [
+        "Each year, the Arctic tern flies from the top of the world to the bottom and back again. No other bird makes a longer trip.",
+        "Along the way, terns ride the wind, rest on the waves and snatch fish from the sea. Over a lifetime, one tern may fly far enough to reach the moon and back three times."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the central idea?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Central idea",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the longest bird trip",
+        "hear": "the longest bird trip"
+       },
+       {
+        "id": "no",
+        "t": "terns eat fish",
+        "hear": "terns eat fish"
+       }
+      ],
+      "right": "ok",
+      "hint": "Put the two paragraphs together.",
+      "not_yet": "Not quite yet. Eating fish is one detail. Both paragraphs are about the tern's huge trip.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "p3"
+       },
+       {
+        "op": "put",
+        "id": "w3",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "The Arctic tern makes the",
+         "longest trip of any bird."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Chunk it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Chunk it."
+    }
+   ]
+  }
+ ]
+}

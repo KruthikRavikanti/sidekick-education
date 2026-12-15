@@ -1,0 +1,402 @@
+{
+ "id": "ri-6-7-1",
+ "tag": "READING · TEXT AND CHART TOGETHER",
+ "title": "Each one adds something",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.6.7-1",
+  "name": "Integrate information from different media or formats to build understanding",
+  "slip": "Uses only the words or only the chart"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bike lanes",
+  "problem": "Use the chart and the article together to explain the trend. Did the chart add anything the text did not?",
+  "kid_answer": "",
+  "answer": "Rentals jumped in March, when the new bike lanes opened, and kept rising; yes, the numbers",
+  "open": true
+ },
+ "facts": [
+  "2 × 100 = 200",
+  "6 × 100 = 600",
+  "9 × 100 = 900"
+ ],
+ "trick": "An article and a chart each tell part of the story. The words can explain why. The chart shows how much. Use both to explain what happened.",
+ "end": "Words say why, charts show how much!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "New bike lanes opened in our city in March. Since then, more people have been renting bikes to get to work and school.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Here's a short news article."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the article alone tell you how much rentals grew?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How much?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it give any numbers?",
+      "reply": {
+       "yes": [
+        "Lots of kids read only the words.",
+        "The article says more people rent bikes, but it never says how many."
+       ],
+       "no": "Right! Let's look at the chart."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The chart shows the numbers: about 200 bikes a month before March.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "linegraph",
+         "at": "full",
+         "title": "Bikes rented each month (hundreds)",
+         "labels": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun"
+         ],
+         "lines": [
+          {
+           "name": "bikes",
+           "values": [
+            2,
+            2,
+            6,
+            7,
+            8,
+            9
+           ]
+          }
+         ],
+         "max": 10,
+         "step": 2
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "line": 0,
+         "i": 1,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "In March, rentals jumped to 600, then kept climbing to 900.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "line": 0,
+         "i": 2,
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "g",
+         "line": 0,
+         "i": 5,
+         "when": 0.8
+        }
+       ]
+      },
+      "Together: the lanes opened in March, and that is when rentals jumped."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Did the chart add anything the article didn't?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Added?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, the numbers",
+        "hear": "yes, the numbers"
+       },
+       {
+        "id": "no",
+        "t": "no, nothing new",
+        "hear": "no, nothing new"
+       }
+      ],
+      "right": "ok",
+      "hint": "Did the article give any numbers?",
+      "not_yet": "Not quite yet. The article never says how many. The chart adds the numbers: 200 before, 600 in March.",
+      "then": [
+       {
+        "op": "point",
+        "id": "g",
+        "line": 0,
+        "i": 2
+       }
+      ],
+      "after": "Yes! The chart adds the numbers."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An article and a chart each tell part of the story. The words can explain why. The chart shows how much. Use both to explain what happened!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "New bike lanes opened in our city in March. Since then, more people have been renting bikes to get to work and school.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What happened to bike rentals?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The trend",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "jumped when lanes opened",
+        "hear": "jumped when lanes opened"
+       },
+       {
+        "id": "no",
+        "t": "stayed about the same",
+        "hear": "stayed about the same"
+       }
+      ],
+      "right": "ok",
+      "hint": "When did the lanes open? What did the chart do then?",
+      "not_yet": "Not quite yet. The chart jumps in March, the same month the lanes opened.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "t3"
+       },
+       {
+        "op": "put",
+        "id": "g3",
+        "piece": "linegraph",
+        "at": "full",
+        "title": "Bikes rented each month (hundreds)",
+        "labels": [
+         "Jan",
+         "Feb",
+         "Mar",
+         "Apr",
+         "May",
+         "Jun"
+        ],
+        "lines": [
+         {
+          "name": "bikes",
+          "values": [
+           2,
+           2,
+           6,
+           7,
+           8,
+           9
+          ]
+         }
+        ],
+        "max": 10,
+        "step": 2
+       },
+       {
+        "op": "point",
+        "id": "g3",
+        "line": 0,
+        "i": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Words say why, charts show how much!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Words say why, charts show how much."
+    }
+   ]
+  }
+ ]
+}

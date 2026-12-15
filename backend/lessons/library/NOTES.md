@@ -505,3 +505,11 @@
 - `replay.js` (in this folder) replays every board action of every lesson against the kit in a second or two, without the browser. Run it after any kit change: `node backend/lessons/library/replay.js backend/lessons/library/*/*.json`. All lessons replay with no refusals after this batch's changes.
 - Spaces inside a write line collapse, so "look at    examine" reads as one phrase. Put choices on separate lines.
 - Watch for tone in the language lessons: the dash shows on the board as a mark being taught, but speech still never uses one.
+
+## Grade 6 informational reading (RI.6.1-1 to RI.6.9-1)
+
+- All passages are short and written fresh for the library. RI.6.3-1 uses Mary Anderson and the windshield wiper (patent granted in 1903), kept to facts that are well documented. RI.6.9-1 uses an invented pilot, June Park, so no real person is given made-up words.
+- evidence: each sentence must be 90 letters or fewer, and a quoted sentence needs the wider card (leave big off) or the words get too small.
+- argument: the evidence boxes are called e<reason>_<n>, like e1_0, not r1e0.
+- bins with whole sentences reads better without big (wider boxes).
+- A long answer on the "problem like yours" line pushes the finish screen down. Keep answers short.

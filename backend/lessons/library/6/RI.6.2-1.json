@@ -1,0 +1,368 @@
+{
+ "id": "ri-6-2-1",
+ "tag": "READING · CENTRAL IDEA",
+ "title": "What all the details add up to",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.6.2-1",
+  "name": "Determine a central idea and how details convey it",
+  "slip": "Picks one detail as the central idea"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Clever octopuses",
+  "problem": "What is the central idea, and which details convey it? Is one interesting fact the central idea?",
+  "kid_answer": "",
+  "answer": "Octopuses are smart: they open jars, hide in shells and squirt ink; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The central idea is what the whole text is about. Each detail is one piece of proof. Ask what all the details add up to.",
+ "end": "Add up the details!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Clever Octopuses",
+         "paragraphs": [
+          "Octopuses are some of the smartest animals in the sea. In labs, they have learned to open jars to get the food inside.",
+          "Some octopuses carry coconut shells and hide inside them. Others squirt ink to escape. Each trick shows a sharp mind at work."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read about octopuses. What's the big idea?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is octopuses squirt ink the central idea?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Central idea?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is the whole text about ink?",
+      "reply": {
+       "yes": [
+        "Lots of kids grab one cool fact.",
+        "Squirting ink is one detail. The central idea is what all the details add up to."
+       ],
+       "no": "Right! Let's add them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The first sentence names the big idea: octopuses are smart.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Octopuses are some of the smartest",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Each detail shows it: opening jars, hiding in shells, squirting ink.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "ideatrack",
+         "at": "full",
+         "idea": "octopuses are smart",
+         "stops": [
+          {
+           "where": "opens jars",
+           "how": "learns"
+          },
+          {
+           "where": "coconut shells",
+           "how": "plans"
+          },
+          {
+           "where": "ink",
+           "how": "escapes"
+          }
+         ]
+        },
+        {
+         "op": "all",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      },
+      "The details convey the central idea. Each one is a piece of proof."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is one interesting fact the central idea?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One fact?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is the whole text about one fact?",
+      "not_yet": "Not quite yet. One fact is a detail. The central idea is what all the facts add up to.",
+      "then": [],
+      "after": "No! One fact is just a detail."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The central idea is what the whole text is about. Each detail is one piece of proof. Ask what all the details add up to!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "Clever Octopuses",
+       "paragraphs": [
+        "Octopuses are some of the smartest animals in the sea. In labs, they have learned to open jars to get the food inside.",
+        "Some octopuses carry coconut shells and hide inside them. Others squirt ink to escape. Each trick shows a sharp mind at work."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the central idea?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Central idea",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "octopuses are smart",
+        "hear": "octopuses are smart"
+       },
+       {
+        "id": "no",
+        "t": "octopuses open jars",
+        "hear": "octopuses open jars"
+       }
+      ],
+      "right": "ok",
+      "hint": "What do all the details add up to?",
+      "not_yet": "Not quite yet. Opening jars is one detail. All the details show that octopuses are smart.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "p3"
+       },
+       {
+        "op": "put",
+        "id": "t3",
+        "piece": "ideatrack",
+        "at": "full",
+        "idea": "octopuses are smart",
+        "stops": [
+         {
+          "where": "opens jars",
+          "how": "learns"
+         },
+         {
+          "where": "coconut shells",
+          "how": "plans"
+         },
+         {
+          "where": "ink",
+          "how": "escapes"
+         }
+        ]
+       },
+       {
+        "op": "all",
+        "id": "t3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Add up the details!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Add up the details."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "id": "ri-6-9-1",
+ "tag": "READING · TWO ACCOUNTS",
+ "title": "Compare what each one stresses",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.6.9-1",
+  "name": "Compare one author's presentation of events with another's",
+  "slip": "Summarizes each one instead of comparing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "June the pilot",
+  "problem": "Compare a memoir and a biography of the same person. How do they differ? Which is firsthand?",
+  "kid_answer": "",
+  "answer": "The memoir stresses her feelings; the biography stresses facts and big events; the memoir",
+  "open": true
+ },
+ "facts": [],
+ "trick": "To compare two accounts, don't just retell each one. Say what each one stresses. A memoir tells feelings from the inside. A biography tells facts from the outside.",
+ "end": "Compare, don't retell!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two accounts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "From June's memoir",
+          "text": "My hands shook on my first takeoff. I was sure everyone could see how scared I was."
+         },
+         "right": {
+          "title": "From a biography",
+          "text": "June Park earned her pilot's license at nineteen. She went on to fly mail routes across three states."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two accounts of the same pilot."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is comparing the same as retelling each one?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Comparing means looking at how they differ.",
+      "reply": {
+       "yes": [
+        "Lots of kids retell one, then the other.",
+        "Comparing means saying how they differ."
+       ],
+       "no": "Right! Let's compare."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The memoir is firsthand. June tells her own feelings: she was scared.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 0,
+         "match": "I was sure",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The biography is secondhand. Someone else tells facts and big events.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "side": 1,
+         "match": "She went on",
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So the memoir stresses feelings, and the biography stresses facts.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "memoir: feelings, inside",
+          "biography: facts, outside"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "k",
+       "piece": "accounts",
+       "at": "full",
+       "cards": [
+        "June's memoir",
+        "a biography"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is firsthand?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Firsthand",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the memoir",
+        "hear": "the memoir"
+       },
+       {
+        "id": "no",
+        "t": "the biography",
+        "hear": "the biography"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who wrote it: June, or someone else?",
+      "not_yet": "Not quite yet. Someone else wrote the biography. June wrote her memoir herself, so it's firsthand.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "k",
+        "card": "June's memoir",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "k",
+        "card": "a biography",
+        "bin": 1
+       }
+      ],
+      "after": "The memoir! June wrote it herself."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To compare two accounts, don't just retell each one. Say what each one stresses. A memoir tells feelings from the inside. A biography tells facts from the outside!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "k"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "From June's memoir",
+        "text": "My hands shook on my first takeoff. I was sure everyone could see how scared I was."
+       },
+       "right": {
+        "title": "From a biography",
+        "text": "June Park earned her pilot's license at nineteen. She went on to fly mail routes across three states."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do the two accounts differ?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How they differ",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "feelings and facts",
+        "hear": "feelings and facts"
+       },
+       {
+        "id": "no",
+        "t": "they say the same",
+        "hear": "they say the same"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does each one stress?",
+      "not_yet": "Not quite yet. The memoir stresses how she felt. The biography stresses facts and big events.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "side": 0,
+        "match": "I was sure",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "side": 1,
+        "match": "She went on",
+        "style": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Compare, don't retell!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Compare, don't retell."
+    }
+   ]
+  }
+ ]
+}

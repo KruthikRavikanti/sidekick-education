@@ -1,0 +1,350 @@
+{
+ "id": "ri-6-4-1",
+ "tag": "READING · WORDS IN CONTEXT",
+ "title": "Science words have science meanings",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.6.4-1",
+  "name": "Determine figurative, connotative, and technical meanings of words",
+  "slip": "Uses the everyday meaning"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A bacterial culture",
+  "problem": "In a science article, what does \"culture\" mean in \"a bacterial culture\"? \"The policy was a band-aid.\" What does that mean?",
+  "kid_answer": "",
+  "answer": "Bacteria grown in a lab; a quick fix that does not solve the real problem",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Many words have an everyday meaning and a special meaning. In a science article, look for the science meaning. In other writing, a word may be figurative.",
+ "end": "Which meaning fits here?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word with two meanings.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "multimeaning",
+         "at": "full",
+         "word": "culture",
+         "meanings": [
+          "the arts and ways of a group",
+          "living cells grown in a lab"
+         ],
+         "sentence": "The scientist checked the bacterial culture."
+        }
+       ]
+      },
+      "Culture can mean more than one thing."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In a science article, does culture mean art and music?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Art and music?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at bacterial and scientist.",
+      "reply": {
+       "yes": [
+        "Lots of kids use the everyday meaning.",
+        "In science, a culture is living cells grown in a lab."
+       ],
+       "no": "Right! Let's check the sentence."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the sentence.",
+       "do": [
+        {
+         "op": "sentence",
+         "id": "m",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Scientist and bacterial are science words, so pick the science meaning.",
+       "do": []
+      },
+      {
+       "t": "A bacterial culture is bacteria grown in a lab.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "m",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "figure",
+       "at": "full",
+       "text": "The policy was a band-aid.",
+       "says": "The policy was a bandage",
+       "means": "A quick fix that doesn't solve the real problem",
+       "kind": "metaphor",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The policy was a band-aid. What does that mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a quick fix",
+        "hear": "a quick fix"
+       },
+       {
+        "id": "no",
+        "t": "a real bandage",
+        "hear": "a real bandage"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does a band-aid do to a big cut?",
+      "not_yet": "Not quite yet. A policy isn't a real bandage. A band-aid covers a cut but doesn't fix what caused it: a quick fix.",
+      "then": [
+       {
+        "op": "kind",
+        "id": "f"
+       },
+       {
+        "op": "means",
+        "id": "f"
+       }
+      ],
+      "after": "A quick fix that doesn't solve the real problem!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Many words have an everyday meaning and a special meaning. In a science article, look for the science meaning. In other writing, a word may be figurative!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "multimeaning",
+       "at": "full",
+       "word": "culture",
+       "meanings": [
+        "the arts and ways of a group",
+        "living cells grown in a lab"
+       ],
+       "sentence": "The scientist checked the bacterial culture."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does culture mean here?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Culture means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "cells grown in a lab",
+        "hear": "cells grown in a lab"
+       },
+       {
+        "id": "no",
+        "t": "art and music",
+        "hear": "art and music"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is this a science sentence?",
+      "not_yet": "Not quite yet. Art and music is the everyday meaning. In science, a culture is cells grown in a lab.",
+      "then": [
+       {
+        "op": "sentence",
+        "id": "m3"
+       },
+       {
+        "op": "pick",
+        "id": "m3",
+        "i": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Which meaning fits here?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Which meaning fits here?"
+    }
+   ]
+  }
+ ]
+}

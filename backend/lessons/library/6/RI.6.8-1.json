@@ -1,0 +1,348 @@
+{
+ "id": "ri-6-8-1",
+ "tag": "READING · TRACE THE ARGUMENT",
+ "title": "Find each claim",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.6.8-1",
+  "name": "Trace an argument and its specific claims",
+  "slip": "Can't find the claims"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Longer recess",
+  "problem": "List the author's claims. Is \"many experts agree\" a claim or support?",
+  "kid_answer": "",
+  "answer": "A longer recess; moving helps kids pay attention; play builds friendships; support, and weak support",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An argument has a main claim and smaller claims that back it up. Support is what is offered as proof. Weak support, like many experts agree, names no one.",
+ "end": "Claims, then support!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an argument.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "More Recess",
+         "paragraphs": [
+          "Schools should give students a longer recess.",
+          "First, kids who move during the day pay better attention in class. Second, outdoor play builds friendships. Many experts agree that play matters."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read this argument. What does the author claim?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is many experts agree a claim?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A claim?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it say something new, or try to prove something?",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up claims and support.",
+        "Many experts agree is offered as support. It's weak support, because it names no experts."
+       ],
+       "no": "Right! It's support. Let's find the claims."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The main claim: schools should give a longer recess.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Schools should give",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Two claims back it up: moving helps kids pay attention, and play builds friendships.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Schools should give a longer recess",
+         "reasons": [
+          {
+           "t": "Moving helps kids pay attention",
+           "ev": []
+          },
+          {
+           "t": "Outdoor play builds friendships",
+           "ev": [
+            "Many experts agree"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Many experts agree is support, but weak. Which experts?",
+       "do": [
+        {
+         "op": "color",
+         "id": "a",
+         "slot": "e1_0",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which one is a claim the author makes?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A claim",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "play builds friendships",
+        "hear": "play builds friendships"
+       },
+       {
+        "id": "no",
+        "t": "many experts agree",
+        "hear": "many experts agree"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says something the author wants you to believe?",
+      "not_yet": "Not quite yet. Many experts agree is support. Play builds friendships is a claim.",
+      "then": [],
+      "after": "Yes! That's a claim that backs up the main one."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An argument has a main claim and smaller claims that back it up. Support is what is offered as proof. Weak support, like many experts agree, names no one!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "More Recess",
+       "paragraphs": [
+        "Schools should give students a longer recess.",
+        "First, kids who move during the day pay better attention in class. Second, outdoor play builds friendships. Many experts agree that play matters."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the main claim?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Main claim",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a longer recess",
+        "hear": "a longer recess"
+       },
+       {
+        "id": "no",
+        "t": "many experts agree",
+        "hear": "many experts agree"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does the whole argument try to prove?",
+      "not_yet": "Not quite yet. Many experts agree is support. The main claim is that schools should give a longer recess.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "Schools should give",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Claims, then support!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Claims, then support."
+    }
+   ]
+  }
+ ]
+}

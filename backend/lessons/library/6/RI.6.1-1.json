@@ -1,0 +1,368 @@
+{
+ "id": "ri-6-1-1",
+ "tag": "READING · CITE THE TEXT",
+ "title": "Point to the exact words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.6.1-1",
+  "name": "Cite evidence for explicit statements and inferences",
+  "slip": "Retells without citing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Why sleep matters",
+  "problem": "What does the author claim about sleep? Cite the evidence. Is restating the article in your own words the same as citing?",
+  "kid_answer": "",
+  "answer": "A claim with a quote, like \"students who slept well remembered more new words\"; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "To cite evidence, quote the author's exact words in quotation marks and say who wrote them. Retelling in your own words is not citing.",
+ "end": "Quote the exact words!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "What does the author claim about sleep?",
+         "sentences": [
+          "Sleep is not wasted time.",
+          "While you sleep, your brain sorts what you learned that day and stores it.",
+          "Students who slept well remembered more new words than students who stayed up late."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Let's find what the author claims, and the proof."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is retelling the article in your own words the same as citing it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can a reader check your exact source?",
+      "reply": {
+       "yes": [
+        "Lots of kids retell and stop.",
+        "Citing means pointing to the author's exact words, in quotation marks, so a reader can check them."
+       ],
+       "no": "Right! Let's cite."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The claim: sleep is not wasted time.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The evidence: students who slept well remembered more new words.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Cite it: quote the exact words, and say who wrote them.",
+       "do": [
+        {
+         "op": "quote",
+         "id": "e",
+         "i": 2,
+         "who": "The author",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What does the brain do during sleep?",
+       "sentences": [
+        "Sleep is not wasted time.",
+        "While you sleep, your brain sorts what you learned that day and stores it.",
+        "Students who slept well remembered more new words than students who stayed up late."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence would you cite?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cite",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "While you sleep...",
+        "hear": "While you sleep..."
+       },
+       {
+        "id": "no",
+        "t": "Sleep is not wasted...",
+        "hear": "Sleep is not wasted..."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one tells what the brain does?",
+      "not_yet": "Not quite yet. That's the claim. While you sleep, your brain sorts what you learned tells what the brain does.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e2",
+        "i": 1
+       },
+       {
+        "op": "quote",
+        "id": "e2",
+        "i": 1,
+        "who": "The author"
+       }
+      ],
+      "after": "Yes! It names what the brain does."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To cite evidence, quote the author's exact words in quotation marks and say who wrote them. Retelling in your own words is not citing!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What does the author claim about sleep?",
+       "sentences": [
+        "Sleep is not wasted time.",
+        "While you sleep, your brain sorts what you learned that day and stores it.",
+        "Students who slept well remembered more new words than students who stayed up late."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does citing mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Citing means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "quoting exact words",
+        "hear": "quoting exact words"
+       },
+       {
+        "id": "no",
+        "t": "retelling it",
+        "hear": "retelling it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can a reader check your words against the text?",
+      "not_yet": "Not quite yet. Retelling is your own words. Citing quotes the author's exact words.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 2
+       },
+       {
+        "op": "quote",
+        "id": "e3",
+        "i": 2,
+        "who": "The author"
+       }
+      ],
+      "after": [
+       {
+        "t": "Quote the exact words!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Quote the exact words."
+    }
+   ]
+  }
+ ]
+}

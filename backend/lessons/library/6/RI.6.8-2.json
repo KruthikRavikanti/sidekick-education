@@ -1,0 +1,358 @@
+{
+ "id": "ri-6-8-2",
+ "tag": "READING · CHECK THE PROOF",
+ "title": "Does it come with evidence?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.6.8-2",
+  "name": "Tell supported claims from unsupported ones",
+  "slip": "Believes every claim"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Fruit or chips",
+  "problem": "Which claim is supported by evidence and which is not? What evidence is missing?",
+  "kid_answer": "",
+  "answer": "Fewer stomachaches is supported (40 fewer); tastes better is not; a taste test of students",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Check every claim for proof. A supported claim comes with facts, numbers or examples. A claim with no evidence shouldn't convince you yet.",
+ "end": "Where's the proof?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an argument.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Fruit, Not Chips",
+         "paragraphs": [
+          "Our school should sell fruit instead of chips.",
+          "When the school tried fruit for a month, the nurse saw 40 fewer stomachaches. Fruit also tastes better than chips."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read this argument about snacks."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does every claim in an argument come with evidence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every claim?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look for proof after each claim.",
+      "reply": {
+       "yes": [
+        "Lots of kids believe every claim.",
+        "Some come with proof and some don't. Check each one."
+       ],
+       "no": "Right! Let's check each one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Claim: fruit means fewer stomachaches. Evidence: the nurse saw 40 fewer. It's supported.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "When the school tried fruit",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Claim: fruit tastes better than chips. There's no evidence at all.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Fruit also tastes better",
+         "style": "under",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Sort them: supported, or not supported.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "supported",
+          "not supported"
+         ],
+         "cards": [
+          "fewer stomachaches",
+          "tastes better"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "fewer stomachaches",
+         "bin": 0,
+         "when": 0.4
+        },
+        {
+         "op": "drop",
+         "id": "t",
+         "card": "tastes better",
+         "bin": 1,
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! What evidence would support fruit tastes better?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Evidence",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a taste test of students",
+        "hear": "a taste test of students"
+       },
+       {
+        "id": "no",
+        "t": "saying it again",
+        "hear": "saying it again"
+       }
+      ],
+      "right": "ok",
+      "hint": "What could you count or test?",
+      "not_yet": "Not quite yet. Saying it again isn't proof. A taste test with students would give real evidence.",
+      "then": [],
+      "after": "A taste test! That would give real proof."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Check every claim for proof. A supported claim comes with facts, numbers or examples. A claim with no evidence shouldn't convince you yet!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "Fruit, Not Chips",
+       "paragraphs": [
+        "Our school should sell fruit instead of chips.",
+        "When the school tried fruit for a month, the nurse saw 40 fewer stomachaches. Fruit also tastes better than chips."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which claim is supported?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Supported",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "fewer stomachaches",
+        "hear": "fewer stomachaches"
+       },
+       {
+        "id": "no",
+        "t": "tastes better",
+        "hear": "tastes better"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which claim has a number to back it up?",
+      "not_yet": "Not quite yet. Tastes better has no evidence. Fewer stomachaches comes with the nurse's count.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "When the school tried fruit",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Where's the proof?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Where's the proof?"
+    }
+   ]
+  }
+ ]
+}

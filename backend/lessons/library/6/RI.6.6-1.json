@@ -1,0 +1,345 @@
+{
+ "id": "ri-6-6-1",
+ "tag": "READING · AUTHOR'S PURPOSE",
+ "title": "Why it was written",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.6.6-1",
+  "name": "Determine the author's point of view or purpose and how it is conveyed",
+  "slip": "Names the topic instead of the purpose"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Library cards",
+  "problem": "What is the author's purpose, and how is it conveyed? Is the topic the same as the purpose?",
+  "kid_answer": "",
+  "answer": "To persuade the town to give every student a library card, using words like should and let's; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The topic is what a text is about. The purpose is why the author wrote it: to persuade, inform or entertain. Clue words show it.",
+ "end": "Topic is what, purpose is why!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "A Card for Every Kid",
+         "paragraphs": [
+          "Every student should get a free library card on the first day of school.",
+          "A card costs the town very little, but it opens up thousands of books. Students who read more do better in every subject. Let's sign every kid up this fall."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read this short article."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is library cards the author's purpose?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The purpose?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is that what it's about, or why it was written?",
+      "reply": {
+       "yes": [
+        "Lots of kids name the topic.",
+        "Library cards is what it's about. The purpose is why the author wrote it."
+       ],
+       "no": "Right! Let's find why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The topic is what it's about: library cards.",
+       "do": []
+      },
+      {
+       "t": "Clue words: should, and let's sign every kid up. They push the reader to act.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Every student should get",
+         "style": "hl",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Let's sign every kid up",
+         "style": "hl",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "So the purpose is to persuade the town to give every student a card.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "authorpurpose",
+         "at": "full",
+         "cards": [
+          "Every kid should get a card."
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "a",
+         "card": "Every kid should get a card.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is the topic the same as the purpose?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Topic is what. Purpose is why.",
+      "not_yet": "Not quite yet. The topic is what the text is about. The purpose is why the author wrote it.",
+      "then": [],
+      "after": "No! Topic is what, purpose is why."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The topic is what a text is about. The purpose is why the author wrote it: to persuade, inform or entertain. Clue words show it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "A Card for Every Kid",
+       "paragraphs": [
+        "Every student should get a free library card on the first day of school.",
+        "A card costs the town very little, but it opens up thousands of books. Students who read more do better in every subject. Let's sign every kid up this fall."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the author's purpose?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Purpose",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "to persuade",
+        "hear": "to persuade"
+       },
+       {
+        "id": "no",
+        "t": "library cards",
+        "hear": "library cards"
+       }
+      ],
+      "right": "ok",
+      "hint": "Why did the author write it?",
+      "not_yet": "Not quite yet. Library cards is the topic. The author wants the town to act, so the purpose is to persuade.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "Let's sign every kid up",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Topic is what, purpose is why!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Topic is what, purpose is why."
+    }
+   ]
+  }
+ ]
+}

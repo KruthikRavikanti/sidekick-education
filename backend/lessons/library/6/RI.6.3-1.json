@@ -1,0 +1,362 @@
+{
+ "id": "ri-6-3-1",
+ "tag": "READING · HOW AN AUTHOR BUILDS IT",
+ "title": "A story, an example, then why it matters",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.6.3-1",
+  "name": "Analyze how a key individual, event, or idea is introduced, illustrated, and elaborated",
+  "slip": "Lists facts about the person"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The windshield wiper",
+  "problem": "How does the author introduce and elaborate on the inventor? Is an anecdote a way to introduce an idea?",
+  "kid_answer": "",
+  "answer": "With a story (the snowy ride), then an example (her plan), then why it matters; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Authors bring in a person or idea with a short story, called an anecdote. Then they show examples and explain why it matters. Name what the author does, not just the facts.",
+ "end": "Story, example, why it matters!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Wiper",
+         "paragraphs": [
+          "On a snowy day in New York City, Mary Anderson rode a streetcar. She watched the driver open his window again and again to clear the glass.",
+          "Back home, she drew a plan for a lever inside the car that swung a blade across the window. In 1903, she was granted a patent for her idea. Today, almost every car has wipers."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read about an inventor. How does the author bring her in?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the author just list facts about her?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just facts?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How does the article start?",
+      "reply": {
+       "yes": [
+        "Lots of kids see only a list of facts.",
+        "But the author opens with a story about a snowy streetcar ride."
+       ],
+       "no": "Right! Let's see what the author does."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The author introduces her with a short story, an anecdote: the snowy ride.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "On a snowy day",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Next, an example shows her idea: a lever that swings a blade.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Back home, she drew",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Last, the author elaborates on why it matters: almost every car has wipers.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "ideatrack",
+         "at": "full",
+         "idea": "Mary Anderson's wiper",
+         "stops": [
+          {
+           "where": "snowy ride",
+           "how": "an anecdote"
+          },
+          {
+           "where": "her plan",
+           "how": "an example"
+          },
+          {
+           "where": "every car",
+           "how": "why it matters"
+          }
+         ]
+        },
+        {
+         "op": "all",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is an anecdote a way to introduce an idea?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Anecdote",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "How did this article begin?",
+      "not_yet": "Not quite yet. This article begins with an anecdote, the snowy ride. A short story pulls the reader in.",
+      "then": [
+       {
+        "op": "color",
+        "id": "t",
+        "i": 0
+       }
+      ],
+      "after": "Yes! The snowy ride is one."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Authors bring in a person or idea with a short story, called an anecdote. Then they show examples and explain why it matters. Name what the author does, not just the facts!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "The Wiper",
+       "paragraphs": [
+        "On a snowy day in New York City, Mary Anderson rode a streetcar. She watched the driver open his window again and again to clear the glass.",
+        "Back home, she drew a plan for a lever inside the car that swung a blade across the window. In 1903, she was granted a patent for her idea. Today, almost every car has wipers."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does the author introduce her?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "She is introduced",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "with a short story",
+        "hear": "with a short story"
+       },
+       {
+        "id": "no",
+        "t": "with a list of dates",
+        "hear": "with a list of dates"
+       }
+      ],
+      "right": "ok",
+      "hint": "How does the article begin?",
+      "not_yet": "Not quite yet. The article begins with a story about a snowy ride, an anecdote.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "On a snowy day",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Story, example, why it matters!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Story, example, why it matters."
+    }
+   ]
+  }
+ ]
+}

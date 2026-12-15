@@ -1,0 +1,348 @@
+{
+ "id": "ri-6-5-1",
+ "tag": "READING · WHAT EACH PART DOES",
+ "title": "Name the job, not just the topic",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.6.5-1",
+  "name": "Analyze how a sentence, paragraph, chapter, or section contributes to the ideas",
+  "slip": "Says what a paragraph is about, not its job"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "School gardens",
+  "problem": "How does each paragraph contribute to the ideas? Is \"it tells about plants\" a job?",
+  "kid_answer": "",
+  "answer": "Paragraph 1 states the idea, paragraph 2 gives an example, paragraph 3 answers a worry; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Every paragraph has a job. It might state the idea, give an example, explain a cause or answer a worry. Name the job, not just the topic.",
+ "end": "Name the job!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "School Gardens",
+         "paragraphs": [
+          "School gardens help students learn. Kids who grow food see science happen right in front of them.",
+          "At one school, students measured how fast bean plants grew in sun and in shade. They charted the results for a month.",
+          "Some people worry that gardens take time away from class. But the garden is the class: students do math and science while they dig."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Each paragraph here does a different job."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is it tells about bean plants a job?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A job?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A job is what the paragraph does for the idea.",
+      "reply": {
+       "yes": [
+        "Lots of kids say what a paragraph is about.",
+        "A job is what it does for the big idea, like giving an example."
+       ],
+       "no": "Right! Let's name each job."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph one's job: it states the big idea. Gardens help students learn.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Paragraph two's job: it gives an example of learning in a garden.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Paragraph three's job: it answers a worry, a counterpoint.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "focus",
+       "id": "p"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What job does paragraph three do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Its job",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "answers a worry",
+        "hear": "answers a worry"
+       },
+       {
+        "id": "no",
+        "t": "tells about digging",
+        "hear": "tells about digging"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at its first sentence: some people worry.",
+      "not_yet": "Not quite yet. That's what it's about. Its job is to answer a worry that gardens take time from class.",
+      "then": [
+       {
+        "op": "focus",
+        "id": "p",
+        "para": 2
+       },
+       {
+        "op": "highlight",
+        "id": "p",
+        "match": "Some people worry",
+        "style": "hl"
+       }
+      ],
+      "after": "It answers a worry!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every paragraph has a job. It might state the idea, give an example, explain a cause or answer a worry. Name the job, not just the topic!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "School Gardens",
+       "paragraphs": [
+        "School gardens help students learn. Kids who grow food see science happen right in front of them.",
+        "At one school, students measured how fast bean plants grew in sun and in shade. They charted the results for a month.",
+        "Some people worry that gardens take time away from class. But the garden is the class: students do math and science while they dig."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What job does paragraph 2 do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Paragraph 2's job",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "gives an example",
+        "hear": "gives an example"
+       },
+       {
+        "id": "no",
+        "t": "tells about beans",
+        "hear": "tells about beans"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does it do for the big idea?",
+      "not_yet": "Not quite yet. Beans are the topic. The job is to give an example of learning in a garden.",
+      "then": [
+       {
+        "op": "focus",
+        "id": "p3",
+        "para": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Name the job!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Name the job."
+    }
+   ]
+  }
+ ]
+}
