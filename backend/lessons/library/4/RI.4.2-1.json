@@ -1,0 +1,388 @@
+{
+ "id": "ri-4-2-1",
+ "tag": "READING · MAIN IDEA",
+ "title": "Topic or main idea?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.4.2-1",
+  "name": "Determine the main idea and explain how key details support it",
+  "slip": "Picks a detail as main idea"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Volcanoes",
+  "problem": "State the main idea and two details that support it. Is \"volcanoes\" a main idea or a topic?",
+  "kid_answer": "",
+  "answer": "Main idea: volcanoes change the land around them. Details: lava cools into new rock; ash makes soil rich. Volcanoes is the topic.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The topic is a word or two, like volcanoes. The main idea is a whole sentence about the topic. The details back it up.",
+ "end": "A sentence, not just a word!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a paragraph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Volcanoes",
+         "paragraphs": [
+          "Volcanoes can change the land around them. Hot lava cools into new rock. Ash from an eruption makes the soil rich for farming. Some eruptions even build brand new islands in the ocean."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "What's the main idea? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is volcanoes a main idea, or a topic?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Volcanoes is...",
+      "options": [
+       {
+        "id": "topic",
+        "t": "a topic",
+        "hear": "a topic"
+       },
+       {
+        "id": "main",
+        "t": "a main idea",
+        "hear": "a main idea"
+       }
+      ],
+      "right": "topic",
+      "hint": "Does one word tell what the author says about it?",
+      "reply": {
+       "main": [
+        "Lots of kids name the topic and stop.",
+        "Volcanoes is what it's about. The main idea says something about volcanoes."
+       ],
+       "topic": "Yes! Now let's find what it says."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The topic is volcanoes. What does the author say about them?",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Volcanoes can change",
+         "style": "under",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Lava cools into new rock.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Hot lava",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Ash makes the soil rich.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Ash from",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Eruptions build new islands.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Some eruptions",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Every detail shows one thing: volcanoes change the land.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "wb",
+         "piece": "web",
+         "at": "full",
+         "center": "change the land",
+         "spokes": [
+          "new rock",
+          "rich soil",
+          "new islands"
+         ],
+         "big": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "wb"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "passage",
+       "at": "full",
+       "title": "Sharks",
+       "paragraphs": [
+        "Sharks have senses that make them great hunters. They can smell tiny amounts of blood in the water. They can feel small movements nearby. Some can even sense the electricity of a beating heart."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is the main idea?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Main idea",
+      "must": true,
+      "options": [
+       {
+        "id": "topic",
+        "t": "Sharks",
+        "hear": "Sharks"
+       },
+       {
+        "id": "main",
+        "t": "Sharks have hunting senses.",
+        "hear": "Sharks have hunting senses."
+       }
+      ],
+      "right": "main",
+      "hint": "Which one is a whole idea about sharks?",
+      "not_yet": "Not quite yet. Sharks is just the topic. The main idea says what about sharks.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p2",
+        "match": "Sharks have senses",
+        "style": "hl"
+       }
+      ],
+      "after": "Yes! The details all back it up."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The topic is a word or two, like volcanoes. The main idea is a whole sentence about the topic. The details back it up!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "Volcanoes",
+       "paragraphs": [
+        "Volcanoes can change the land around them. Hot lava cools into new rock. Ash from an eruption makes the soil rich for farming. Some eruptions even build brand new islands in the ocean."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the main idea?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Main idea",
+      "must": true,
+      "options": [
+       {
+        "id": "topic",
+        "t": "Volcanoes",
+        "hear": "Volcanoes"
+       },
+       {
+        "id": "main",
+        "t": "Volcanoes change the land.",
+        "hear": "Volcanoes change the land."
+       }
+      ],
+      "right": "main",
+      "hint": "A topic is a word. A main idea is a sentence.",
+      "not_yet": "Not quite yet. Volcanoes is the topic. The main idea says what volcanoes do.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "Volcanoes can change",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "A sentence, not just a word!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Topic is a word. Main idea is a sentence."
+    }
+   ]
+  }
+ ]
+}

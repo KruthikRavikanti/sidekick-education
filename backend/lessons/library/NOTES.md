@@ -291,3 +291,11 @@
 - Give-aways avoided: the end-mark turn shows sentences without their marks (sentencekinds cards carry the mark, so a sort there answers itself); synonyms and antonyms uses plain words, not the opposites piece (its two-way arrow says "opposite").
 - Two dictionary entries side by side shrink the left one; one entry whose meanings carry the pronunciation ("MIN-it: 60 seconds") reads better.
 - swapword needs at least two options; when two words change at once ("moved quickly" to "sprinted"), show it on a write board instead.
+
+## Grade 4 foundational reading and informational text 1 (RF.4.3-1 to RI.4.4-1)
+
+- Ten lessons: long words by chunks, read to understand, expression, catch and fix, inferring with details, packed nonfiction, main idea vs topic, summarizing, what and why, science and history words. All passages are original and short (about 40 to 50 words).
+- Kit: `passage` and `script` take `big: true`. Big print only helps a short passage: a long one gets taller, the board scales it down, and it ends up smaller than before. Keep big passages to about 50 words; otherwise leave big off.
+- `evidence` with `big` narrows the card, so long sentences wrap and shrink. With four or five longer sentences, leave big off and shorten the sentences instead.
+- `wordparts` colors the base differently from the prefix and suffix, so "tap the base word" on it answers itself. Ask on a plain write board, then show the parts.
+- `web` center text over about 15 letters spills out of the circle.

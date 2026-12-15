@@ -1,0 +1,399 @@
+{
+ "id": "rf-4-4-2",
+ "tag": "READING · READ WITH EXPRESSION",
+ "title": "Let the marks lead your voice",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.4.4-2",
+  "name": "Read aloud with accuracy, rate, and expression",
+  "slip": "Ignores punctuation when reading aloud"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Did you hear that?",
+  "problem": "Read this dialogue with expression.",
+  "kid_answer": "",
+  "answer": "Voice goes up at the question, soft for the whisper, strong at the exclamation marks.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read at talking speed, and let the marks lead your voice. Go up at a question mark, down at a period, and strong at an exclamation mark. A comma means a short pause.",
+ "end": "Up, down, strong!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short scene.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "script",
+         "at": "full",
+         "title": "The cabin at night",
+         "lines": [
+          {
+           "who": "MIA",
+           "t": "Did you hear that?",
+           "note": "whispering"
+          },
+          {
+           "who": "JAY",
+           "t": "It's just the wind."
+          },
+          {
+           "who": "MIA",
+           "t": "No, listen! Something is scratching at the door!"
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "How should this sound? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What should your voice do at a question mark?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At a question mark",
+      "options": [
+       {
+        "id": "up",
+        "t": "go up at the end",
+        "hear": "go up at the end"
+       },
+       {
+        "id": "flat",
+        "t": "stay flat",
+        "hear": "stay flat"
+       }
+      ],
+      "right": "up",
+      "hint": "Ask a question out loud. What does your voice do?",
+      "reply": {
+       "flat": [
+        "Lots of kids read right through the marks.",
+        "When we ask a question, our voice goes up at the end."
+       ],
+       "up": "Yes! Let's listen to each line."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Did you hear that? Your voice goes up at the end.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "s",
+         "line": 0,
+         "part": "line",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The note says whispering, so say it softly.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "s",
+         "line": 0,
+         "part": "note",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "It's just the wind. A period: calm, and your voice goes down.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "s",
+         "when": 0.1
+        },
+        {
+         "op": "highlight",
+         "id": "s",
+         "line": 1,
+         "part": "line",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "No, listen! Pause at the comma, then say it strongly.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "s",
+         "when": 0.1
+        },
+        {
+         "op": "highlight",
+         "id": "s",
+         "line": 2,
+         "part": "line",
+         "when": 0.3
+        }
+       ]
+      },
+      "Read at the speed you talk. Not too fast, not too slow."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Are you coming with us, Sam?",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What should your voice do at the end of this line?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At the end",
+      "must": true,
+      "options": [
+       {
+        "id": "up",
+        "t": "go up",
+        "hear": "go up"
+       },
+       {
+        "id": "down",
+        "t": "go down",
+        "hear": "go down"
+       }
+      ],
+      "right": "up",
+      "hint": "Look at the end mark.",
+      "not_yet": "Not quite yet. It ends with a question mark, so your voice goes up.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "Sam?",
+        "style": "hl"
+       }
+      ],
+      "after": "Up! It's a question."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read at talking speed, and let the marks lead your voice. Go up at a question mark, down at a period, and strong at an exclamation mark. A comma means a short pause!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "script",
+       "at": "full",
+       "title": "The cabin at night",
+       "lines": [
+        {
+         "who": "MIA",
+         "t": "Did you hear that?",
+         "note": "whispering"
+        },
+        {
+         "who": "JAY",
+         "t": "It's just the wind."
+        },
+        {
+         "who": "MIA",
+         "t": "No, listen! Something is scratching at the door!"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How should Mia's last line sound?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Mia's last line",
+      "must": true,
+      "options": [
+       {
+        "id": "strong",
+        "t": "strong and excited",
+        "hear": "strong and excited"
+       },
+       {
+        "id": "calm",
+        "t": "calm and quiet",
+        "hear": "calm and quiet"
+       }
+      ],
+      "right": "strong",
+      "hint": "Look at the end mark.",
+      "not_yet": "Not quite yet. It ends with an exclamation mark. Mia is scared, so it's strong.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "s3",
+        "line": 2,
+        "part": "line"
+       }
+      ],
+      "after": [
+       {
+        "t": "Up, down, strong!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Let the marks lead your voice."
+    }
+   ]
+  }
+ ]
+}

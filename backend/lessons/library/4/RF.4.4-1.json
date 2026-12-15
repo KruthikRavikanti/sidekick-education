@@ -1,0 +1,375 @@
+{
+ "id": "rf-4-4-1",
+ "tag": "READING · READ TO UNDERSTAND",
+ "title": "Stop and sum it up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.4.4-1",
+  "name": "Read grade-level text with purpose and understanding",
+  "slip": "Reads without understanding"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The long trip",
+  "problem": "Read the passage and sum it up.",
+  "kid_answer": "",
+  "answer": "Monarchs fly south to Mexico each fall, and their young finish the trip back north.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read with a purpose. After each paragraph, stop and say what it was about in a few words. Then put the pieces together.",
+ "end": "A long trip, in two parts!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short passage.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The long trip",
+         "paragraphs": [
+          "Every fall, monarch butterflies fly south from Canada and the United States. They spend the winter in forests in Mexico.",
+          "In spring, they head north, lay eggs, and die. Their children and grandchildren finish the trip."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read it. Then let's sum it up together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is the passage mostly about?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Mostly about...",
+      "options": [
+       {
+        "id": "trip",
+        "t": "the monarchs' long trip",
+        "hear": "the monarchs' long trip"
+       },
+       {
+        "id": "look",
+        "t": "what monarchs look like",
+        "hear": "what monarchs look like"
+       }
+      ],
+      "right": "trip",
+      "hint": "What do the monarchs do in both paragraphs?",
+      "reply": {
+       "look": [
+        "Lots of kids read every word but miss what it's about.",
+        "The passage never describes their wings. It tells about a long trip."
+       ],
+       "trip": "Yes! Let's check each paragraph."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph one, in a few words: monarchs fly south to Mexico.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Every fall",
+         "style": "hl",
+         "when": 0.5
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "They spend",
+         "style": "hl",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Paragraph two: in spring they head north, and their young finish the trip.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "In spring",
+         "style": "hl",
+         "when": 0.5
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Their children",
+         "style": "hl",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Put the pieces together.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Monarchs fly south each fall.",
+          "Their young finish the trip north."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "That's the whole passage in two short sentences."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Hummingbirds beat their wings very fast, so they need lots of energy. They sip nectar from many flowers every day. At night, they rest to save energy.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Read it. Which one sums it up best?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sums it up",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "need energy, so eat and rest",
+        "hear": "need energy, so eat and rest"
+       },
+       {
+        "id": "x",
+        "t": "they sip nectar",
+        "hear": "they sip nectar"
+       }
+      ],
+      "right": "r",
+      "hint": "Which one covers the whole thing?",
+      "not_yet": "Not quite yet. Sipping nectar is one detail. The best one covers energy, eating and resting.",
+      "then": [],
+      "after": "Yes! Energy, eating and resting, all in one."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read with a purpose. After each paragraph, stop and say what it was about in a few words. Then put the pieces together!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "The long trip",
+       "paragraphs": [
+        "Every fall, monarch butterflies fly south from Canada and the United States. They spend the winter in forests in Mexico.",
+        "In spring, they head north, lay eggs, and die. Their children and grandchildren finish the trip."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one sums up the passage?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sums it up",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "their long trip south and back",
+        "hear": "their long trip south and back"
+       },
+       {
+        "id": "x",
+        "t": "resting in Mexico",
+        "hear": "resting in Mexico"
+       }
+      ],
+      "right": "r",
+      "hint": "Which one covers both paragraphs?",
+      "not_yet": "Not quite yet. Resting is one detail. The trip south and back covers both paragraphs.",
+      "then": [],
+      "after": [
+       {
+        "t": "A long trip, in two parts!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Stop after each paragraph and sum it up."
+    }
+   ]
+  }
+ ]
+}

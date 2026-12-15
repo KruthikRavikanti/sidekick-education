@@ -1,0 +1,477 @@
+{
+ "id": "rf-4-3-1",
+ "tag": "READING · LONG WORDS",
+ "title": "Chunk it, then read it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.4.3-1",
+  "name": "Use letter-sound patterns, syllables, and morphology to read unfamiliar multisyllable words",
+  "slip": "Guesses from the first syllable"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Transportation",
+  "problem": "Read: unbelievable, transportation, independence, microscope.",
+  "kid_answer": "",
+  "answer": "unbelievable, transportation, independence, microscope",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't guess from the first part. Find the parts you know, read every chunk, then put them together.",
+ "end": "Every chunk counts!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a long word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "transportation"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How do you read this long word? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Someone saw trans and guessed transformer. Is that right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Transformer?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at the end of the word.",
+      "reply": {
+       "yes": [
+        "Lots of kids read the first part and guess the rest.",
+        "Trans is right, but the rest says port, a, tion. Not former."
+       ],
+       "no": "Right! Let's read every chunk."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "trans",
+         "kind": "prefix"
+        },
+        {
+         "t": "port",
+         "kind": "base"
+        },
+        {
+         "t": "ation",
+         "kind": "suffix"
+        }
+       ]
+      },
+      {
+       "op": "split",
+       "id": "p",
+       "when": 0.2
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Find the parts you know. Trans means across.",
+       "do": [
+        {
+         "op": "means",
+         "id": "p",
+         "i": 0,
+         "text": "across",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Port means carry, like in portable.",
+       "do": [
+        {
+         "op": "means",
+         "id": "p",
+         "i": 1,
+         "text": "carry",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Ation is an ending that makes it a noun. Say it ay shun.",
+       "do": [
+        {
+         "op": "means",
+         "id": "p",
+         "i": 2,
+         "text": "makes a noun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Put it together: transportation. A way of carrying things across.",
+       "do": [
+        {
+         "op": "split",
+         "id": "p",
+         "show": false,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Independence works the same way. In, depend, ence.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "p1",
+         "piece": "wordparts",
+         "at": "full",
+         "parts": [
+          {
+           "t": "in",
+           "kind": "prefix"
+          },
+          {
+           "t": "depend",
+           "kind": "base"
+          },
+          {
+           "t": "ence",
+           "kind": "suffix"
+          }
+         ]
+        },
+        {
+         "op": "split",
+         "id": "p1",
+         "when": 0.3
+        },
+        {
+         "op": "means",
+         "id": "p1",
+         "i": 0,
+         "text": "not",
+         "when": 0.6
+        }
+       ]
+      },
+      "Not depending on anyone. Independence!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "disagreement"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which part is the base word you already know?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Base word",
+      "must": true,
+      "options": [
+       {
+        "id": "agree",
+        "t": "agree",
+        "hear": "agree"
+       },
+       {
+        "id": "ment",
+        "t": "ment",
+        "hear": "ment"
+       }
+      ],
+      "right": "agree",
+      "hint": "Which part is a word all by itself?",
+      "not_yet": "Not quite yet. Ment is an ending. Agree is a word by itself.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "p2",
+        "piece": "wordparts",
+        "at": "full",
+        "parts": [
+         {
+          "t": "dis",
+          "kind": "prefix"
+         },
+         {
+          "t": "agree",
+          "kind": "base"
+         },
+         {
+          "t": "ment",
+          "kind": "suffix"
+         }
+        ]
+       },
+       {
+        "op": "split",
+        "id": "p2"
+       }
+      ],
+      "after": "Agree! Dis, agree, ment. Disagreement."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't guess from the first part. Find the parts you know, read every chunk, then put them together!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "microscope"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you read it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Read it",
+      "must": true,
+      "options": [
+       {
+        "id": "guess",
+        "t": "microwave",
+        "hear": "microwave"
+       },
+       {
+        "id": "all",
+        "t": "mi cro scope",
+        "hear": "microscope"
+       }
+      ],
+      "right": "all",
+      "hint": "Read the last chunk too.",
+      "not_yet": "Not quite yet. Micro is right, but the last chunk says scope. Microscope.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "s3",
+        "piece": "syllables",
+        "at": "full",
+        "word": "microscope",
+        "parts": [
+         "mi",
+         "cro",
+         "scope"
+        ]
+       },
+       {
+        "op": "split",
+        "id": "s3"
+       },
+       {
+        "op": "clap",
+        "id": "s3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Every chunk counts!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read every chunk, then put it together."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,440 @@
+{
+ "id": "ri-4-4-1",
+ "tag": "READING · SCIENCE AND HISTORY WORDS",
+ "title": "The text explains it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.4.4-1",
+  "name": "Determine meanings of general academic and domain-specific words",
+  "slip": "Skips technical words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Erosion",
+  "problem": "\"Erosion, the wearing away of soil, changed the cliff.\" What is erosion?",
+  "kid_answer": "",
+  "answer": "The wearing away of soil",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't skip a big science or history word. Look right next to it. The text often explains it between commas, or after the word or.",
+ "end": "The wearing away of soil!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a science sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "Erosion, the wearing away of soil, changed the cliff.",
+         "word": "Erosion",
+         "clues": [
+          [
+           1,
+           5
+          ]
+         ],
+         "kind": "definition",
+         "meaning": "?",
+         "big": true
+        }
+       ]
+      },
+      "What is erosion? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you skip a big word like erosion?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Skip it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could it be important?",
+      "reply": {
+       "yes": [
+        "Lots of kids skip the hard topic words.",
+        "But in science, the big word is often the most important one. Look for the clue."
+       ],
+       "no": "Right! Let's find the clue."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the big word: erosion.",
+       "do": [
+        {
+         "op": "word",
+         "id": "c",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Right after it, between commas: the wearing away of soil.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "c",
+         "n": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The commas hold the meaning. Erosion is the wearing away of soil.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "c",
+         "show": true,
+         "when": 0.2
+        },
+        {
+         "op": "fill",
+         "id": "c",
+         "value": "wearing away of soil",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "The word or can do it too. Colonists, or settlers.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c"
+        },
+        {
+         "op": "put",
+         "id": "c1",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "The colonists, or settlers, built homes.",
+         "word": "colonists",
+         "clues": [
+          [
+           2,
+           3
+          ]
+         ],
+         "kind": "same",
+         "meaning": "?",
+         "big": true
+        },
+        {
+         "op": "word",
+         "id": "c1",
+         "show": true,
+         "when": 0.3
+        },
+        {
+         "op": "clue",
+         "id": "c1",
+         "n": 0,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "So colonists means settlers.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "c1",
+         "value": "settlers",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c1"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "A predator, an animal that hunts other animals, needs sharp senses.",
+       "word": "predator",
+       "clues": [
+        [
+         2,
+         7
+        ]
+       ],
+       "kind": "definition",
+       "meaning": "?",
+       "big": true
+      },
+      {
+       "op": "word",
+       "id": "c2",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Look between the commas. What is a predator?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A predator is",
+      "must": true,
+      "options": [
+       {
+        "id": "hunt",
+        "t": "an animal that hunts others",
+        "hear": "an animal that hunts others"
+       },
+       {
+        "id": "sense",
+        "t": "an animal with sharp senses",
+        "hear": "an animal with sharp senses"
+       }
+      ],
+      "right": "hunt",
+      "hint": "Read the words between the commas.",
+      "not_yet": "Not quite yet. Sharp senses come after. Between the commas it says an animal that hunts other animals.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "c2"
+       },
+       {
+        "op": "fill",
+        "id": "c2",
+        "value": "a hunting animal"
+       }
+      ],
+      "after": "An animal that hunts other animals!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't skip a big science or history word. Look right next to it. The text often explains it between commas, or after the word or!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "Erosion, the wearing away of soil, changed the cliff.",
+       "word": "Erosion",
+       "clues": [
+        [
+         1,
+         5
+        ]
+       ],
+       "kind": "definition",
+       "meaning": "?",
+       "big": true
+      },
+      {
+       "op": "word",
+       "id": "c3",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is erosion?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Erosion is",
+      "must": true,
+      "options": [
+       {
+        "id": "r",
+        "t": "the wearing away of soil",
+        "hear": "the wearing away of soil"
+       },
+       {
+        "id": "x",
+        "t": "a tall cliff",
+        "hear": "a tall cliff"
+       }
+      ],
+      "right": "r",
+      "hint": "Look between the commas.",
+      "not_yet": "Not quite yet. The cliff is what changed. Between the commas it says the wearing away of soil.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "c3"
+       },
+       {
+        "op": "fill",
+        "id": "c3",
+        "value": "wearing away of soil"
+       }
+      ],
+      "after": [
+       {
+        "t": "The wearing away of soil!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look next to the big word."
+    }
+   ]
+  }
+ ]
+}

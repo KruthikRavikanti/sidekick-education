@@ -1,0 +1,397 @@
+{
+ "id": "rf-4-4-3",
+ "tag": "READING · CATCH AND FIX",
+ "title": "Stop, look, reread",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.4.4-3",
+  "name": "Self-correct using context and rereading",
+  "slip": "Keeps going after errors"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Telescope",
+  "problem": "Someone read: \"The scientist looked through the telephone at the distant planet.\" What should they do?",
+  "kid_answer": "",
+  "answer": "Stop, look at the word again, and reread: telescope.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When a sentence stops making sense, don't keep going. Stop, look at the word again, and reread the sentence.",
+ "end": "Telescope! Now it makes sense.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what someone read.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "The scientist looked through the telephone at the distant planet.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Someone read it like this. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The sentence stopped making sense. What should they do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What to do",
+      "options": [
+       {
+        "id": "go",
+        "t": "keep going",
+        "hear": "keep going"
+       },
+       {
+        "id": "stop",
+        "t": "stop and reread",
+        "hear": "stop and reread"
+       }
+      ],
+      "right": "stop",
+      "hint": "Can you look at a planet through a phone?",
+      "reply": {
+       "go": [
+        "Lots of kids keep going after a slip.",
+        "If it stops making sense, the rest won't make sense either. Stop and reread."
+       ],
+       "stop": "Yes! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Stop. You can't look at a planet through a telephone.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "telephone",
+         "style": "circle",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Look at the word again. Tele, scope. It's telescope.",
+       "do": [
+        {
+         "op": "replace",
+         "id": "t",
+         "match": "telephone",
+         "with": "telescope",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Reread the whole sentence. Now it makes sense.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "telescope",
+         "style": "hl",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Reread is a fix-up tool. Chunk it helps with long words.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "fx",
+         "piece": "fixup",
+         "at": "full",
+         "kinds": [
+          "reread",
+          "chunk it"
+         ],
+         "cards": [
+          "A word doesn't fit",
+          "I can't read a long word"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "fx",
+         "card": "A word doesn't fit",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "fx",
+         "card": "I can't read a long word",
+         "bin": 1,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "fx"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "We could see the stars from the window of our little cabinet.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Someone read this. Which word fixes it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fix it",
+      "must": true,
+      "options": [
+       {
+        "id": "cabin",
+        "t": "cabin",
+        "hear": "cabin"
+       },
+       {
+        "id": "cabinet",
+        "t": "cabinet",
+        "hear": "cabinet"
+       }
+      ],
+      "right": "cabin",
+      "hint": "Can you sleep in a cupboard?",
+      "not_yet": "Not quite yet. A cabinet is a cupboard. A cabin is a little house.",
+      "then": [
+       {
+        "op": "replace",
+        "id": "t2",
+        "match": "cabinet",
+        "with": "cabin."
+       },
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "cabin",
+        "style": "hl"
+       }
+      ],
+      "after": "Cabin! A little house."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a sentence stops making sense, don't keep going. Stop, look at the word again, and reread the sentence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "The scientist looked through the telephone at the distant planet.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which word makes it make sense?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fix it",
+      "must": true,
+      "options": [
+       {
+        "id": "phone",
+        "t": "telephone",
+        "hear": "telephone"
+       },
+       {
+        "id": "scope",
+        "t": "telescope",
+        "hear": "telescope"
+       }
+      ],
+      "right": "scope",
+      "hint": "What do you look at planets through?",
+      "not_yet": "Not quite yet. A telephone is for calling. You look at planets through a telescope.",
+      "then": [
+       {
+        "op": "replace",
+        "id": "t3",
+        "match": "telephone",
+        "with": "telescope"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "telescope",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Telescope! Now it makes sense.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Stop, look again, and reread."
+    }
+   ]
+  }
+ ]
+}

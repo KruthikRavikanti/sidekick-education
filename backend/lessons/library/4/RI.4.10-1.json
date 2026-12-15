@@ -1,0 +1,376 @@
+{
+ "id": "ri-4-10-1",
+ "tag": "READING · PACKED NONFICTION",
+ "title": "One chunk at a time",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.4.10-1",
+  "name": "Read informational texts in the grades 4-5 band with support",
+  "slip": "Avoids dense nonfiction"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Glaciers",
+  "problem": "Read the article. What is the main idea? What evidence does the author give?",
+  "kid_answer": "",
+  "answer": "Glaciers shape the land: they carve valleys and carry huge rocks far away.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A packed text isn't a stop sign. Read one paragraph at a time, picture it, and say what it taught you.",
+ "end": "Glaciers shape the land!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Rivers of ice",
+         "paragraphs": [
+          "Glaciers are giant sheets of ice. They form where snow piles up, year after year, and packs into ice.",
+          "As a glacier slides slowly downhill, it scrapes the ground like sandpaper. It carves deep valleys and carries huge rocks far away."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "This one is packed with facts. Let's read it together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "A paragraph is packed with facts. What helps most?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What helps",
+      "options": [
+       {
+        "id": "chunk",
+        "t": "one paragraph at a time",
+        "hear": "one paragraph at a time"
+       },
+       {
+        "id": "skip",
+        "t": "skip to the end",
+        "hear": "skip to the end"
+       }
+      ],
+      "right": "chunk",
+      "hint": "How do you eat a giant sandwich?",
+      "reply": {
+       "skip": [
+        "Lots of kids skip packed nonfiction.",
+        "Skipping misses the facts. Take it one paragraph at a time."
+       ],
+       "chunk": "Yes! One chunk at a time."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph one. Picture snow piling up, year after year, packing into ice.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "They form where",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Paragraph two. Picture a sheet of ice scraping the ground like sandpaper.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "As a glacier",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "It carves valleys and moves huge rocks.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "It carves",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Put it together: glaciers shape the land. Valleys and rocks are the evidence.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "wb",
+         "piece": "web",
+         "at": "full",
+         "center": "shape the land",
+         "spokes": [
+          "carve valleys",
+          "move huge rocks"
+         ],
+         "big": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "wb"
+      },
+      {
+       "op": "put",
+       "id": "fx",
+       "piece": "fixup",
+       "at": "full",
+       "kinds": [
+        "reread",
+        "picture it",
+        "slow down"
+       ],
+       "cards": [
+        "I can't see it in my head",
+        "I lost track of what I read"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which fix-up tool helps with each problem?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "fx",
+      "right": {
+       "I can't see it in my head": 1,
+       "I lost track of what I read": 0
+      },
+      "hint": "Make a picture in your mind, or go back.",
+      "not_yet": "Not quite yet. If you can't see it, picture it. If you lost track, reread.",
+      "after": "Picture it, and reread. Two tools for packed text!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A packed text isn't a stop sign. Read one paragraph at a time, picture it, and say what it taught you!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "fx"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "Rivers of ice",
+       "paragraphs": [
+        "Glaciers are giant sheets of ice. They form where snow piles up, year after year, and packs into ice.",
+        "As a glacier slides slowly downhill, it scrapes the ground like sandpaper. It carves deep valleys and carries huge rocks far away."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Glaciers shape the land. Which detail proves it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Evidence",
+      "must": true,
+      "options": [
+       {
+        "id": "valley",
+        "t": "It carves deep valleys.",
+        "hear": "It carves deep valleys."
+       },
+       {
+        "id": "snow",
+        "t": "Snow piles up.",
+        "hear": "Snow piles up."
+       }
+      ],
+      "right": "valley",
+      "hint": "Which detail shows a glacier changing the land?",
+      "not_yet": "Not quite yet. Snow piling up is how a glacier starts. Carving valleys shows it shaping the land.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "It carves",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Glaciers shape the land!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One chunk at a time, then put it together."
+    }
+   ]
+  }
+ ]
+}

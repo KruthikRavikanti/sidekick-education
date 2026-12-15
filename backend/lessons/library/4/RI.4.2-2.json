@@ -1,0 +1,379 @@
+{
+ "id": "ri-4-2-2",
+ "tag": "READING · SUMMARIZE",
+ "title": "Short, and in your words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.4.2-2",
+  "name": "Summarize the text",
+  "slip": "Copies sentences instead of summarizing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sea otters",
+  "problem": "Summarize the article in your own words.",
+  "kid_answer": "",
+  "answer": "Sea otters stay warm with thick fur, and they protect kelp forests by eating sea urchins.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A summary is short and in your own words. Keep the big ideas, drop the small details, and don't copy sentences.",
+ "end": "Short, and in my words!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Sea otters",
+         "paragraphs": [
+          "Sea otters live in cold ocean water. Unlike seals, they have no thick fat. Instead, they have the thickest fur of any animal. They comb it for hours to keep it fluffy and warm.",
+          "Sea otters also protect kelp forests. They eat sea urchins, which chew through kelp."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "How do we sum this up? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is copying sentences from the text a summary?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A summary?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is a summary short or long?",
+      "reply": {
+       "yes": [
+        "Lots of kids copy sentences and call it a summary.",
+        "Copying keeps it long. A summary is short and in your own words."
+       ],
+       "no": "Right! Let's make one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph one, the big idea: thick fur keeps them warm.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Instead, they have",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Combing for hours is a small detail. We can drop it.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "They comb it",
+         "style": "dim",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Paragraph two, the big idea: they protect kelp by eating urchins.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Sea otters also",
+         "style": "hl",
+         "when": 0.5
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "They eat sea urchins",
+         "style": "hl",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Now say it short, in new words.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Thick fur keeps sea otters warm.",
+          "They eat urchins, so kelp can grow."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Owls hunt at night. Their large eyes gather light, and their soft feathers let them fly without a sound. They can turn their heads very far to look around.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is a summary, not a copy?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Summary",
+      "must": true,
+      "options": [
+       {
+        "id": "sum",
+        "t": "Owls are night hunters.",
+        "hear": "Owls are night hunters."
+       },
+       {
+        "id": "copy",
+        "t": "Their eyes gather light.",
+        "hear": "Their eyes gather light."
+       }
+      ],
+      "right": "sum",
+      "hint": "Which one is short and covers it all?",
+      "not_yet": "Not quite yet. That one copies part of a sentence. The summary covers the whole text in new words.",
+      "then": [],
+      "after": "Yes! Short, and in new words."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A summary is short and in your own words. Keep the big ideas, drop the small details, and don't copy sentences!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "Sea otters",
+       "paragraphs": [
+        "Sea otters live in cold ocean water. Unlike seals, they have no thick fat. Instead, they have the thickest fur of any animal. They comb it for hours to keep it fluffy and warm.",
+        "Sea otters also protect kelp forests. They eat sea urchins, which chew through kelp."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the best summary?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Summary",
+      "must": true,
+      "options": [
+       {
+        "id": "sum",
+        "t": "warm fur, and saving kelp",
+        "hear": "warm fur, and saving kelp"
+       },
+       {
+        "id": "copy",
+        "t": "combing fur for hours",
+        "hear": "combing fur for hours"
+       }
+      ],
+      "right": "sum",
+      "hint": "Which one covers both paragraphs, in new words?",
+      "not_yet": "Not quite yet. That one copies a small detail. The summary covers both big ideas.",
+      "then": [],
+      "after": [
+       {
+        "t": "Short, and in my words!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Short, big ideas, your own words."
+    }
+   ]
+  }
+ ]
+}

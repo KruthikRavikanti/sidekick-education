@@ -1,0 +1,380 @@
+{
+ "id": "ri-4-3-1",
+ "tag": "READING · WHAT AND WHY",
+ "title": "Tell why, too",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.4.3-1",
+  "name": "Explain what happened and why, based on specific information in the text",
+  "slip": "Explains what without why"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The big dam",
+  "problem": "Explain what happened and why, using the text. The dam was built because ___.",
+  "kid_answer": "",
+  "answer": "A dam was built because the river flooded farms in spring and ran low in dry summers.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Tell what happened, then tell why. Clue words like because and so join the why to the what.",
+ "end": "The what and the why!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The big dam",
+         "paragraphs": [
+          "The Colorado River used to flood farms every spring. In dry summers, it ran low, and crops dried up.",
+          "So workers built the Hoover Dam. It holds back water in a huge lake, ready for farms and cities when they need it."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "What happened, and why? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Workers built a dam. Is that the whole answer?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Whole answer?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It tells what happened. What's missing?",
+      "reply": {
+       "yes": [
+        "Lots of kids tell what happened and stop.",
+        "That's the what. We still need the why."
+       ],
+       "no": "Right! We need the why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "What happened? Workers built a dam across the river.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "So workers built",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      "The clue word so points back to the why.",
+      {
+       "t": "Why? The river flooded farms in spring, and ran low in dry summers.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "The Colorado River",
+         "style": "hl",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "In dry summers",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Put the why and the what together.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "ce",
+         "piece": "causeeffect",
+         "at": "full",
+         "causes": [
+          "spring floods",
+          "dry summers"
+         ],
+         "effects": [
+          "a dam was built"
+         ],
+         "signal": "so",
+         "big": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "ce"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Long ago, ships crashed on rocky coasts at night because sailors could not see the rocks. So people built lighthouses. A bright light at the top warned ships to steer away.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Why did people build lighthouses?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Because...",
+      "must": true,
+      "options": [
+       {
+        "id": "see",
+        "t": "sailors couldn't see rocks",
+        "hear": "sailors couldn't see rocks"
+       },
+       {
+        "id": "light",
+        "t": "lights look pretty",
+        "hear": "lights look pretty"
+       }
+      ],
+      "right": "see",
+      "hint": "Find the word because.",
+      "not_yet": "Not quite yet. The text says ships crashed because sailors couldn't see the rocks.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "because sailors could not see the rocks",
+        "style": "hl"
+       }
+      ],
+      "after": "Yes! Ships kept crashing in the dark."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Tell what happened, then tell why. Clue words like because and so join the why to the what!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "The big dam",
+       "paragraphs": [
+        "The Colorado River used to flood farms every spring. In dry summers, it ran low, and crops dried up.",
+        "So workers built the Hoover Dam. It holds back water in a huge lake, ready for farms and cities when they need it."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "The dam was built because..."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Because...",
+      "must": true,
+      "options": [
+       {
+        "id": "why",
+        "t": "floods and dry summers",
+        "hear": "floods and dry summers"
+       },
+       {
+        "id": "what",
+        "t": "to make a lake",
+        "hear": "to make a lake"
+       }
+      ],
+      "right": "why",
+      "hint": "Look at the first paragraph.",
+      "not_yet": "Not quite yet. The lake is what the dam made. The reason was spring floods and dry summers.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "The Colorado River",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "In dry summers",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "The what and the why!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tell what happened, and tell why."
+    }
+   ]
+  }
+ ]
+}

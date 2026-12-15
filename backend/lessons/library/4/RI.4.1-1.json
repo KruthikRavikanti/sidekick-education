@@ -1,0 +1,384 @@
+{
+ "id": "ri-4-1-1",
+ "tag": "READING · PROVE YOUR THINKING",
+ "title": "Details back it up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.4.1-1",
+  "name": "Refer to details and examples when explaining and inferring",
+  "slip": "Infers without evidence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The town that moved",
+  "problem": "Why did the town move? Give two details from the text.",
+  "kid_answer": "",
+  "answer": "To get away from the floods: the river flooded it every spring, and now it stays dry high above the river.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An inference is a smart guess. Back it up: point to the details that made you think it.",
+ "end": "Floods, then dry!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Why did the town move?",
+         "sentences": [
+          "Every spring, the river flooded Pine Hill.",
+          "Water filled the streets and shops.",
+          "One summer, families rolled their houses up the steep hill.",
+          "Since then, the town has stayed dry, high above the river."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Why did the town move? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Why do you think the town moved?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The town moved...",
+      "options": [
+       {
+        "id": "flood",
+        "t": "to get away from floods",
+        "hear": "to get away from floods"
+       },
+       {
+        "id": "gold",
+        "t": "to look for gold",
+        "hear": "to look for gold"
+       }
+      ],
+      "right": "flood",
+      "hint": "What kept happening every spring?",
+      "reply": {
+       "gold": [
+        "Lots of kids guess without looking back at the text.",
+        "The text never says gold. It says the river flooded the town every spring."
+       ],
+       "flood": "Yes! Now let's find the proof."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The text never says why. We have to work it out.",
+      {
+       "t": "Detail one: the river flooded the town every spring.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Detail two: now the town stays dry, high above the river.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What the text says, plus what I know, makes an inference.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "in",
+         "piece": "infer",
+         "at": "full",
+         "boxes": [
+          {
+           "label": "The text says",
+           "text": "It flooded every spring. Now it stays dry up high."
+          },
+          {
+           "label": "I know",
+           "text": "High ground stays dry in a flood."
+          },
+          {
+           "label": "So I think",
+           "text": "?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "They moved up the hill to get away from the floods.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "in",
+         "slot": "b2",
+         "value": "They moved to escape the floods.",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "in"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Which detail shows the town is safe now?",
+       "sentences": [
+        "Every spring, the river flooded Pine Hill.",
+        "Water filled the streets and shops.",
+        "One summer, families rolled their houses up the steep hill.",
+        "Since then, the town has stayed dry, high above the river."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the detail that shows the town is safe now."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the detail",
+      "on": "e2",
+      "right": [
+       3
+      ],
+      "hint": "Find the word dry.",
+      "not_yet": "Not quite yet. Look for the sentence that tells what the town is like now.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e2",
+        "i": 3
+       }
+      ],
+      "after": "The town has stayed dry. That backs up the inference."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An inference is a smart guess. Back it up: point to the details that made you think it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Why did the town move?",
+       "sentences": [
+        "Every spring, the river flooded Pine Hill.",
+        "Water filled the streets and shops.",
+        "One summer, families rolled their houses up the steep hill.",
+        "Since then, the town has stayed dry, high above the river."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why did the town move?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The town moved...",
+      "must": true,
+      "options": [
+       {
+        "id": "flood",
+        "t": "to escape the floods",
+        "hear": "to escape the floods"
+       },
+       {
+        "id": "gold",
+        "t": "to look for gold",
+        "hear": "to look for gold"
+       }
+      ],
+      "right": "flood",
+      "hint": "What do the two details show?",
+      "not_yet": "Not quite yet. The river flooded it every spring, and now it stays dry up high. They moved to escape the floods.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 0
+       },
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 3
+       }
+      ],
+      "after": [
+       {
+        "t": "Floods, then dry!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Infer, then point to the details."
+    }
+   ]
+  }
+ ]
+}

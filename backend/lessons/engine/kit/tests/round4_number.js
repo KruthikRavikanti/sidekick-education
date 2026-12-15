@@ -185,3 +185,15 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   ok('dictionary big adds the big class', r.html.includes('dybig'));
   ok('dictionary big keeps the meanings', r.text.includes('60 seconds') && r.text.includes('very, very small'));
   ok('dictionary without big has no big class', !run('dictionary', { word: 'bat', meanings: ['a stick'] }, []).html.includes('dybig')); }
+
+// passage big print
+{ const r = run('passage', { title: 'Rivers of ice', paragraphs: ['Glaciers are giant sheets of ice.', 'They carve deep valleys.'], big: true }, [{ op: 'highlight', match: 'They carve', style: 'hl' }]);
+  ok('passage big adds the big class', r.html.includes('pabig'));
+  ok('passage big keeps the words', r.text.includes('carve deep valleys'));
+  ok('passage without big has no big class', !run('passage', { paragraphs: ['One. Two.'] }, []).html.includes('pabig')); }
+
+// script big print
+{ const r = run('script', { title: 'The cabin', lines: [{ who: 'MIA', t: 'Did you hear that?', note: 'whispering' }, { who: 'JAY', t: 'It is the wind.' }], big: true }, [{ op: 'highlight', line: 0, part: 'line' }]);
+  ok('script big adds the big class', r.html.includes('scbig'));
+  ok('script big keeps the lines', r.text.includes('Did you hear that?') && r.text.includes('whispering'));
+  ok('script without big has no big class', !run('script', { lines: [{ who: 'A', t: 'Hi.' }] }, []).html.includes('scbig')); }
