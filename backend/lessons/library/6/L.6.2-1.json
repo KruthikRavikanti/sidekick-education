@@ -1,0 +1,384 @@
+{
+ "id": "l-6-2-1",
+ "tag": "PUNCTUATION · EXTRA INFORMATION",
+ "title": "Lift it out, mark both sides",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.2-1",
+  "name": "Use commas, parentheses, dashes for nonrestrictive elements",
+  "slip": "Leaves out the commas"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "My brother",
+  "problem": "Punctuate: \"My brother who is ten loves chess.\" Punctuate: \"Atlanta the capital of Georgia is large.\"",
+  "kid_answer": "",
+  "answer": "My brother, who is ten, loves chess; Atlanta, the capital of Georgia, is large.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Some words add extra information. Lift them out: if the sentence still works, they are extra. Mark them off with commas, parentheses or dashes.",
+ "end": "Lift it out, mark both sides!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "aside",
+         "at": "full",
+         "before": "My brother",
+         "aside": "who is ten",
+         "after": "loves chess",
+         "big": true
+        }
+       ]
+      },
+      "Read this sentence. Does it need any marks?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this sentence need commas?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Commas?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Is who is ten needed, or extra?",
+      "reply": {
+       "no": [
+        "Lots of kids leave them out.",
+        "But who is ten is extra information, and extra information gets marked off."
+       ],
+       "yes": "Yes! Let's find the extra part."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Who is ten adds extra information.",
+       "do": [
+        {
+         "op": "color",
+         "id": "a",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Lift it out. My brother loves chess still works, so it's extra.",
+       "do": [
+        {
+         "op": "lift",
+         "id": "a",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Put it back with a comma on both sides.",
+       "do": [
+        {
+         "op": "lift",
+         "id": "a",
+         "show": false,
+         "when": 0.1
+        },
+        {
+         "op": "punct",
+         "id": "a",
+         "kind": "comma",
+         "when": 0.4
+        },
+        {
+         "op": "rule",
+         "id": "a",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Parentheses or dashes can do the same job.",
+       "do": [
+        {
+         "op": "punct",
+         "id": "a",
+         "kind": "paren",
+         "when": 0.3
+        },
+        {
+         "op": "punct",
+         "id": "a",
+         "kind": "dash",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "aside",
+       "at": "full",
+       "before": "Atlanta",
+       "aside": "the capital of Georgia",
+       "after": "is large",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Where do the commas go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Commas",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "both sides",
+        "hear": "both sides"
+       },
+       {
+        "id": "no",
+        "t": "after Georgia only",
+        "hear": "after Georgia only"
+       }
+      ],
+      "right": "ok",
+      "hint": "Lift out the extra part. Mark both sides of it.",
+      "not_yet": "Not quite yet. The capital of Georgia is extra. It gets a comma on both sides, after Atlanta and after Georgia.",
+      "then": [
+       {
+        "op": "color",
+        "id": "a2"
+       },
+       {
+        "op": "punct",
+        "id": "a2",
+        "kind": "comma"
+       }
+      ],
+      "after": "Both sides! Atlanta, the capital of Georgia, is large."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some words add extra information. Lift them out: if the sentence still works, they are extra. Mark them off with commas, parentheses or dashes!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "aside",
+       "at": "full",
+       "before": "My brother",
+       "aside": "who is ten",
+       "after": "loves chess",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where do the commas go?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Commas",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "both sides of who is ten",
+        "hear": "both sides of who is ten"
+       },
+       {
+        "id": "no",
+        "t": "no commas",
+        "hear": "no commas"
+       }
+      ],
+      "right": "ok",
+      "hint": "Lift out who is ten. Does the sentence still work?",
+      "not_yet": "Not quite yet. Who is ten is extra, so it needs a comma on both sides.",
+      "then": [
+       {
+        "op": "color",
+        "id": "a3"
+       },
+       {
+        "op": "punct",
+        "id": "a3",
+        "kind": "comma"
+       },
+       {
+        "op": "rule",
+        "id": "a3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Lift it out, mark both sides!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Lift it out, mark both sides."
+    }
+   ]
+  }
+ ]
+}

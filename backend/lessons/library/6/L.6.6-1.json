@@ -1,0 +1,349 @@
+{
+ "id": "l-6-6-1",
+ "tag": "WORDS · SCHOOL WORDS",
+ "title": "Use the exact word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.6-1",
+  "name": "Acquire and use grade-appropriate academic and domain-specific words",
+  "slip": "Avoids new words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Analyze and evidence",
+  "problem": "Use \"analyze\" and \"evidence\" correctly in a sentence. Which is the academic word: \"look at\" or \"examine\"?",
+  "kid_answer": "",
+  "answer": "Such as \"We analyzed the evidence.\"; examine",
+  "open": true
+ },
+ "facts": [],
+ "trick": "School subjects have exact words, like analyze, evidence and examine. Learn what each one means, then use it to say exactly what you mean.",
+ "end": "Use the exact word!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a school word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "k",
+         "piece": "wordcard",
+         "at": "full",
+         "word": "analyze",
+         "beats": "an·a·lyze",
+         "kind": "verb",
+         "meaning": "to study the parts closely",
+         "sentence": "We analyze the data to find a pattern."
+        }
+       ]
+      },
+      "Here's a word you'll see a lot in school."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is examine more exact than look at?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More exact?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Examine means look at closely and carefully.",
+      "reply": {
+       "no": [
+        "Lots of kids stick with everyday words.",
+        "But examine means look closely and carefully. It says more."
+       ],
+       "yes": "Yes! Let's learn two more."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Analyze means to study the parts closely.",
+       "do": []
+      },
+      {
+       "t": "Evidence means facts that show something is true.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "k"
+        },
+        {
+         "op": "put",
+         "id": "k2",
+         "piece": "wordcard",
+         "at": "full",
+         "word": "evidence",
+         "beats": "ev·i·dence",
+         "kind": "noun",
+         "meaning": "facts that show something is true",
+         "sentence": "The footprints were evidence of a fox."
+        }
+       ]
+      },
+      {
+       "t": "Use them together: We analyzed the evidence to find the cause.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "k2"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "We analyzed the evidence",
+          "to find the cause."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "look at",
+        "or",
+        "examine"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is the academic word: look at, or examine?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Academic word",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "examine",
+        "hear": "examine"
+       },
+       {
+        "id": "no",
+        "t": "look at",
+        "hear": "look at"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one sounds like a science report?",
+      "not_yet": "Not quite yet. Look at is an everyday phrase. Examine is the exact school word.",
+      "then": [],
+      "after": "Examine!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "School subjects have exact words, like analyze, evidence and examine. Learn what each one means, then use it to say exactly what you mean!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: We analyzed the evidence.",
+        "B: The evidence analyzed us."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence uses both words right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Uses both right",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who can analyze: people or evidence?",
+      "not_yet": "Not quite yet. Evidence can't analyze anything. People analyze evidence, so A is right.",
+      "then": [],
+      "after": [
+       {
+        "t": "Use the exact word!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the exact word."
+    }
+   ]
+  }
+ ]
+}

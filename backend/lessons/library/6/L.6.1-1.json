@@ -1,0 +1,383 @@
+{
+ "id": "l-6-1-1",
+ "tag": "GRAMMAR · I OR ME",
+ "title": "Cover the other person",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.1-1",
+  "name": "Use subjective, objective, possessive pronoun case",
+  "slip": "Writes \"me and him went\""
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Going to the store",
+  "problem": "Fill in: ___ and ___ went to the store. (Me and him, or He and I) Give it to ___. (she or her)",
+  "kid_answer": "",
+  "answer": "He and I; her",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Cover the other person and try each pronoun alone. I, he, she, we and they do the action. Me, him, her, us and them come after words like to and for.",
+ "end": "Cover one, try it alone!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Me and him went",
+          "to the store."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's how someone wrote it."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is \"Me and him went to the store\" right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Right?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Try each one alone: me went? him went?",
+      "reply": {
+       "yes": [
+        "Lots of kids say it that way.",
+        "But try each one alone. Me went? Him went? Neither one works."
+       ],
+       "no": "Right! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Cover one person. Him went? No: he went. Me went? No: I went.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pronouns",
+         "at": "full",
+         "rows": [
+          "I",
+          "he",
+          "she",
+          "we",
+          "they"
+         ],
+         "cols": [
+          "does",
+          "gets"
+         ],
+         "big": true
+        },
+        {
+         "op": "light",
+         "id": "p",
+         "row": "he",
+         "col": "does",
+         "when": 0.5
+        },
+        {
+         "op": "light",
+         "id": "p",
+         "row": "I",
+         "col": "does",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "I, he, she, we and they do the action. Me, him and her get it.",
+       "do": []
+      },
+      {
+       "t": "Put yourself last: He and I went to the store.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "revise",
+         "at": "full",
+         "before": "Me and him went to the store.",
+         "after": "He and I went to the store."
+        },
+        {
+         "op": "show",
+         "id": "r",
+         "what": "marks",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Give it to ___."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Give it to ___. Which word fits: she or her?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Give it to",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "her",
+        "hear": "her"
+       },
+       {
+        "id": "no",
+        "t": "she",
+        "hear": "she"
+       }
+      ],
+      "right": "ok",
+      "hint": "The word comes after to. Does it do the action or get it?",
+      "not_yet": "Not quite yet. After to, use the word that gets the action: her.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "Give it to her."
+       }
+      ],
+      "after": "Her! It comes after to."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Cover the other person and try each pronoun alone. I, he, she, we and they do the action. Me, him, her, us and them come after words like to and for!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "___ and ___ went",
+        "to the store."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is right?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "He and I went",
+        "hear": "He and I went"
+       },
+       {
+        "id": "no",
+        "t": "Me and him went",
+        "hear": "Me and him went"
+       }
+      ],
+      "right": "ok",
+      "hint": "Cover one person and try each one alone.",
+      "not_yet": "Not quite yet. Me went and him went don't work. He went and I went do: He and I went.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "He and I went to the store."
+       }
+      ],
+      "after": [
+       {
+        "t": "Cover one, try it alone!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Cover one, try it alone."
+    }
+   ]
+  }
+ ]
+}

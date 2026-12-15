@@ -207,7 +207,7 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
 // write: a long line widens the board (the player scales it to fit) instead of spilling past a 960 px cap
 { const r = run('write', { lines: ['Sharks have skeletons'] }, [{ op: 'line', text: 'Cartilage is the bendy stuff in your ears.' }]);
   ok('write grows past 960 for a long line', P.write.width(r.s) > 960);
-  ok('write stays within 1500', P.write.width(run('write', { lines: ['x'.repeat(80)] }).s) === 1500); }
+  refuses('write refuses a line wider than the board', () => run('write', { lines: ['x'.repeat(80)] })); ok('write: 48 letters still fit', P.write.width(run('write', { lines: ['x'.repeat(47)] }).s) <= 1500); }
 
 // coordgrid big print: axis numbers and labels at full size
 { const small = run('coordgrid', { xmax: 6, ymax: 6 }, [{ op: 'point', x: 3, y: 5, label: '(3, 5)' }]), big = run('coordgrid', { xmax: 6, ymax: 6, big: true }, [{ op: 'point', x: 3, y: 5, label: '(3, 5)' }]);
@@ -349,3 +349,25 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   const q = run('histogram', { start: 0, size: 10, counts: [4, 6, 5, 3], max: 8, step: 2 }, [{ op: 'point', i: 2 }, { op: 'point', i: 3 }]);
   ok('histogram: point alone moves the light', (q.html.match(/fill="#ffd45c"/g) || []).length === 1);
 }
+
+// aside: commas, parentheses and dashes round extra information
+{
+  const txt = (r) => r.text.replace(/\s+([,.)])/g, '$1').replace(/\(\s+/g, '(').trim();
+  const a = run('aside', { before: 'My brother', aside: 'who is ten', after: 'loves chess' }, [{ op: 'punct', kind: 'comma' }]);
+  ok('aside: commas on both sides', txt(a).includes('My brother, who is ten, loves chess.'));
+  const b = run('aside', { before: 'I met Ana', aside: 'my cousin', after: '' }, [{ op: 'punct', kind: 'comma' }, { op: 'rule' }]);
+  ok('aside: at the end, one comma then the stop', txt(b).includes('I met Ana, my cousin.') && b.text.includes('comma before it'));
+  const c = run('aside', { before: 'The trip', aside: 'all three days', after: 'was fun' }, [{ op: 'punct', kind: 'paren' }]);
+  ok('aside: parentheses', txt(c).includes('The trip (all three days) was fun.'));
+  const d = run('aside', { before: 'The prize', aside: 'a gold cup', after: 'was mine' }, [{ op: 'punct', kind: 'dash' }]);
+  ok('aside: dashes hug the words', d.html.includes('The prize</span><span class="asdmk" data-part="marks">—</span>'));
+  const e = run('aside', { before: 'My brother', aside: 'who is ten', after: 'loves chess' }, [{ op: 'lift' }]);
+  ok('aside: lift reads the sentence without the extra part', e.html.includes('Still a whole sentence') && e.html.includes('asdupx'));
+  refuses('aside: refuses a missing extra part', () => run('aside', { before: 'My brother', aside: '', after: 'loves chess' }));
+  refuses('aside: refuses an unknown mark', () => run('aside', { before: 'A', aside: 'B', after: 'C' }, [{ op: 'punct', kind: 'colon' }]));
+}
+
+// write: refuses a line too long for the board
+refuses('write: refuses a line that runs off the board', () => run('write', { lines: ['The experiment was conducted carefully, and it was super awesome.'] }));
+refuses('write: refuses an added line that runs off the board', () => run('write', { lines: ['ok'] }, [{ op: 'line', text: 'The experiment was conducted carefully, and it was super awesome.' }]));
+ok('write: a long line is fine at small size', run('write', { lines: ['The experiment was conducted carefully, and it was great.'], size: 'small' }).html.length > 0);

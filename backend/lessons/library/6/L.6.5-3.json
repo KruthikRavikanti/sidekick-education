@@ -1,0 +1,359 @@
+{
+ "id": "l-6-5-3",
+ "tag": "WORDS · SHADES OF FEELING",
+ "title": "Same meaning, different feeling",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.5-3",
+  "name": "Tell connotations of words with similar meanings (stingy, economical)",
+  "slip": "Treats similar words as the same"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Stingy or thrifty",
+  "problem": "Which word is more negative: stingy or thrifty? Put these in order from negative to positive: cheap, economical, stingy.",
+  "kid_answer": "",
+  "answer": "stingy; stingy, cheap, economical",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Words can mean nearly the same thing and still feel different. Pick the word whose feeling, negative or positive, matches what you mean.",
+ "end": "Same meaning, different feeling!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "n",
+         "piece": "connotation",
+         "at": "full",
+         "cards": [
+          "stingy",
+          "thrifty"
+         ]
+        }
+       ]
+      },
+      "Both words mean careful with money."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do stingy and thrifty feel the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same feeling?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would you like to be called stingy?",
+      "reply": {
+       "yes": [
+        "Lots of kids swap them freely.",
+        "But stingy sounds mean, and thrifty sounds smart."
+       ],
+       "no": "Right! Let's sort them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Stingy sounds mean, like someone who won't share.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "n",
+         "card": "stingy",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Thrifty sounds smart, like someone who saves well.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "n",
+         "card": "thrifty",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      "Same meaning, different feeling. Pick the one that matches what you mean."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "connotation",
+       "at": "full",
+       "cards": [
+        "cheap",
+        "economical",
+        "stingy"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Put cheap, economical and stingy in order, from negative to positive. Which word goes first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Goes first",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "stingy",
+        "hear": "stingy"
+       },
+       {
+        "id": "no",
+        "t": "economical",
+        "hear": "economical"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one sounds the most mean? Start there.",
+      "not_yet": "Not quite yet. Economical sounds smart, so it goes last. Stingy is most negative, then cheap, then economical.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "n2",
+        "card": "stingy",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "n2",
+        "card": "cheap",
+        "bin": 1
+       },
+       {
+        "op": "drop",
+        "id": "n2",
+        "card": "economical",
+        "bin": 2
+       }
+      ],
+      "after": "Stingy first! Then cheap, then economical."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Words can mean nearly the same thing and still feel different. Pick the word whose feeling, negative or positive, matches what you mean!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n2"
+      },
+      {
+       "op": "put",
+       "id": "n3",
+       "piece": "connotation",
+       "at": "full",
+       "cards": [
+        "stingy",
+        "thrifty"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which word is more negative?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More negative",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "stingy",
+        "hear": "stingy"
+       },
+       {
+        "id": "no",
+        "t": "thrifty",
+        "hear": "thrifty"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one would hurt to be called?",
+      "not_yet": "Not quite yet. Thrifty sounds smart. Stingy sounds mean, so it's more negative.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "n3",
+        "card": "stingy",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "n3",
+        "card": "thrifty",
+        "bin": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Same meaning, different feeling!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same meaning, different feeling."
+    }
+   ]
+  }
+ ]
+}

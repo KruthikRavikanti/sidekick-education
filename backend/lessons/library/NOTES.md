@@ -497,3 +497,11 @@
 - towers: the count under each tower is now 28px and the dashed mean line's value is 28px and kept inside the drawing. The nine lessons that use towers (K to 6) were rechecked and still pass.
 - histogram: bigger title, scale and edge numbers, and `point` with also: true lights a second bar, so "20 to 29 and 30 to 39" can show both new bins.
 - The 6.SP.A.2-1 brief suggested coins and price tags; those don't fit, so it uses number cards with the middle and range.
+
+## Grade 6 language (L.6.1-1 to L.6.6-1)
+
+- New kit piece `aside`: a sentence with an extra part (who is ten, the capital of Georgia). `lift` takes the extra part out to show the sentence still works, `punct` puts commas, parentheses or dashes round it (an extra part at the end gets one comma, then the stop), and `rule` writes the rule. Seven tests.
+- `write` used to let a line run off both edges of the board when it was longer than about 48 letters, and the robot didn't notice. It now refuses such a line with a message to split it (65 letters at size small). The old test that expected a silent cap was changed to expect the refusal.
+- `replay.js` (in this folder) replays every board action of every lesson against the kit in a second or two, without the browser. Run it after any kit change: `node backend/lessons/library/replay.js backend/lessons/library/*/*.json`. All lessons replay with no refusals after this batch's changes.
+- Spaces inside a write line collapse, so "look at    examine" reads as one phrase. Put choices on separate lines.
+- Watch for tone in the language lessons: the dash shows on the board as a mark being taught, but speech still never uses one.

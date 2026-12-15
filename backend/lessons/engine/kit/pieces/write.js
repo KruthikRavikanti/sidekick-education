@@ -1,7 +1,9 @@
 KIT.piece('write', {
   css: `.wglue{display:inline-flex;align-items:center;gap:.04em}`,
   spec: {"what": "Lines of written math or words, with blanks to fill.", "use": "Number sentences, equations, steps of working, anything a teacher would write on the board. A token like [a] or ? is a blank. A token like 3/4 is drawn as a stacked fraction.", "params": {"lines": "list of strings; put spaces between tokens", "size": "big | small", "empty": "true draws blanks as empty boxes with no ? inside (use when the answer is itself a ? mark)"}, "ops": {"line": {"text": "add a line"}, "fill": {"slot": "blank name", "value": ""}, "erase": {"line": "index"}, "set": {"lines": "replace everything"}}, "slots": "the name inside [ ], or q<line>_<token> for a bare ?. A named blank may sit inside a word or next to a mark, like b[a]l or [a].", "parts": "l<line>, l<line>.t<token>", "sample": {"params": {"lines": ["3 × 6 = [p]"]}, "ops": [{"op": "line", "text": "3 × 5 + 3 × 1 = [q]"}, {"op": "fill", "slot": "q", "value": 18}, {"op": "fill", "slot": "p", "value": 18}]}, "group": "General", "version": 1},
-  init(p) { return { lines: (p.lines || []).map((t, i) => ({ k: i, t: String(t) })), fills: {}, nk: 100, size: p.size || 'big', empty: !!p.empty }; },
+  init(p) { const s = { lines: (p.lines || []).map((t, i) => ({ k: i, t: String(t) })), fills: {}, nk: 100, size: p.size || 'big', empty: !!p.empty }; this.fits(s); return s; },
+  /* a line longer than the board can hold runs off both edges, so refuse it */
+  fits(s) { const max = s.size === 'small' ? 65 : 48; s.lines.forEach((l, li) => need(this.chars(s, l, li) <= max, 'write: the line "' + l.t.slice(0, 40) + '..." is too long to fit the board; split it into shorter lines')); },
   /* how many letters a line takes up once its blanks are filled (an empty blank is about two letters wide) */
   chars(s, l, li) { return TOK(l.t).reduce((n, t, i) => { const g = this.glued(t), k = g ? g[1] : slotOf(t, i, li); if (!k) return n + t.length + 1; const v = s.fills[k] !== undefined ? String(s.fills[k]).length + 1 : 2; return n + (g ? g[0].length + g[2].length : 0) + v + 1; }, 0); },
   width(s) { return Math.max(300, Math.min(1500, s.lines.reduce((m, l, li) => Math.max(m, this.chars(s, l, li) * (s.size === 'small' ? 22 : 30) + 60), 0))); },
@@ -20,10 +22,10 @@ KIT.piece('write', {
     }).join('') + '</div>').join('') + '</div>';
   },
   ops: {
-    line(s, a) { need(s.lines.length < 5, 'write.line: at most 5 lines'); s.lines.push({ k: s.nk++, t: String(a.text) }); },
+    line(s, a) { need(s.lines.length < 5, 'write.line: at most 5 lines'); s.lines.push({ k: s.nk++, t: String(a.text) }); PIECES.write.fits(s); },
     fill(s, a) { PIECES.write.fill(s, a.slot, a.value); },
     erase(s, a) { need(s.lines[a.line], 'write.erase: no such line'); s.lines.splice(a.line, 1); },
-    set(s, a) { s.lines = a.lines.map((t) => ({ k: s.nk++, t: String(t) })); s.fills = {}; }
+    set(s, a) { s.lines = a.lines.map((t) => ({ k: s.nk++, t: String(t) })); s.fills = {}; PIECES.write.fits(s); }
   },
-  fill(s, slot, v) { need(this.slots(s).indexOf(slot) >= 0, 'write: no blank called ' + slot); s.fills[slot] = String(v); }
+  fill(s, slot, v) { need(this.slots(s).indexOf(slot) >= 0, 'write: no blank called ' + slot); s.fills[slot] = String(v); this.fits(s); }
 });

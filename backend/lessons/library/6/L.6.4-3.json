@@ -1,0 +1,353 @@
+{
+ "id": "l-6-4-3",
+ "tag": "WORDS · USE A DICTIONARY",
+ "title": "Pick the meaning that fits the sentence",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.4-3",
+  "name": "Use references for meaning and part of speech",
+  "slip": "Picks the first meaning listed"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "I object",
+  "problem": "Use a dictionary to find the part of speech and meaning of \"object\" in \"I object.\" Which meaning fits?",
+  "kid_answer": "",
+  "answer": "Verb, to disagree; the verb meaning",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Many words have more than one meaning, and even more than one part of speech. Check how the word is used in the sentence, then pick the meaning that fits.",
+ "end": "Fit it to the sentence!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word with two meanings.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "multimeaning",
+         "at": "full",
+         "word": "object",
+         "meanings": [
+          "a thing you can touch (noun)",
+          "to disagree (verb)"
+         ],
+         "sentence": "I object."
+        }
+       ]
+      },
+      "Object has two meanings. Which one fits here?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In I object, is object a thing you can touch?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A thing?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What job does object do after I?",
+      "reply": {
+       "yes": [
+        "Lots of kids pick the first meaning they see.",
+        "But here object comes right after I. It's something I do."
+       ],
+       "no": "Right! Let's check the sentence."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The dictionary lists two meanings for object.",
+       "do": []
+      },
+      {
+       "t": "In I object, the word comes after I. It's something I do, so it's a verb.",
+       "do": [
+        {
+         "op": "sentence",
+         "id": "m",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The verb meaning fits: I disagree.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "m",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "m2",
+       "piece": "multimeaning",
+       "at": "full",
+       "word": "present",
+       "meanings": [
+        "a gift (noun)",
+        "to show to a group (verb)",
+        "here now (adjective)"
+       ],
+       "sentence": "She will present her project."
+      },
+      {
+       "op": "sentence",
+       "id": "m2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! She will present her project. Which meaning fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Present means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "to show to a group",
+        "hear": "to show to a group"
+       },
+       {
+        "id": "no",
+        "t": "a gift",
+        "hear": "a gift"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does she do with her project?",
+      "not_yet": "Not quite yet. She will do something with her project, so present is a verb here: to show to a group.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "m2",
+        "i": 1
+       }
+      ],
+      "after": "To show to a group! It's a verb here."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Many words have more than one meaning, and even more than one part of speech. Check how the word is used in the sentence, then pick the meaning that fits!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m2"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "multimeaning",
+       "at": "full",
+       "word": "object",
+       "meanings": [
+        "a thing you can touch (noun)",
+        "to disagree (verb)"
+       ],
+       "sentence": "I object."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does object mean in I object?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Object means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "to disagree",
+        "hear": "to disagree"
+       },
+       {
+        "id": "no",
+        "t": "a thing",
+        "hear": "a thing"
+       }
+      ],
+      "right": "ok",
+      "hint": "It comes right after I.",
+      "not_yet": "Not quite yet. After I, object is something I do. It's the verb: to disagree.",
+      "then": [
+       {
+        "op": "sentence",
+        "id": "m3"
+       },
+       {
+        "op": "pick",
+        "id": "m3",
+        "i": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Fit it to the sentence!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Fit it to the sentence."
+    }
+   ]
+  }
+ ]
+}

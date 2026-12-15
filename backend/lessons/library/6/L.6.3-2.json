@@ -1,0 +1,390 @@
+{
+ "id": "l-6-3-2",
+ "tag": "STYLE · KEEP THE TONE",
+ "title": "Formal all the way",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.3-2",
+  "name": "Keep style and tone consistent",
+  "slip": "Switches between formal words and slang"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The experiment",
+  "problem": "Fix the tone shift: \"The experiment was conducted carefully, and it was super awesome.\" Is mixing formal words and slang consistent?",
+  "kid_answer": "",
+  "answer": "...and the results were impressive; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Pick a tone that fits the writing, and keep it. A report stays formal from start to end. Slang belongs in chats with friends.",
+ "end": "Pick a tone, keep it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The experiment was conducted",
+          "carefully, and it was",
+          "super awesome."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Read this line from a lab report."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the whole sentence sound equally formal?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same tone?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Compare conducted carefully with super awesome.",
+      "reply": {
+       "yes": [
+        "Lots of kids miss the switch.",
+        "Conducted carefully sounds formal, but super awesome is chatty slang."
+       ],
+       "no": "Right! Let's sort the halves."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sort the two halves.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "register",
+         "at": "full",
+         "cards": [
+          "conducted carefully",
+          "super awesome"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "g",
+         "card": "conducted carefully",
+         "bin": 0,
+         "when": 0.4
+        },
+        {
+         "op": "drop",
+         "id": "g",
+         "card": "super awesome",
+         "bin": 1,
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "A lab report should stay formal all the way through.",
+       "do": [
+        {
+         "op": "color",
+         "id": "g",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Swap the slang: the results were impressive.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "g"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "revise",
+         "at": "full",
+         "before": "The experiment was conducted carefully, and it was super awesome.",
+         "after": "The experiment was conducted carefully, and the results were impressive."
+        },
+        {
+         "op": "show",
+         "id": "r",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "register",
+       "at": "full",
+       "cards": []
+      },
+      {
+       "op": "tips",
+       "id": "g2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is mixing formal words and slang in one report consistent?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Consistent?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the tone stay the same?",
+      "not_yet": "Not quite yet. Switching from formal words to slang changes the tone midway. That isn't consistent.",
+      "then": [],
+      "after": "No! The tone should stay the same."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Pick a tone that fits the writing, and keep it. A report stays formal from start to end. Slang belongs in chats with friends!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The experiment was conducted",
+        "carefully, and ..."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which ending keeps the tone?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ending",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "results were impressive",
+        "hear": "results were impressive"
+       },
+       {
+        "id": "no",
+        "t": "it was super awesome",
+        "hear": "it was super awesome"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one sounds like a report?",
+      "not_yet": "Not quite yet. Super awesome is slang. The results were impressive keeps the formal tone.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "r3",
+        "piece": "revise",
+        "at": "full",
+        "before": "The experiment was conducted carefully, and it was super awesome.",
+        "after": "The experiment was conducted carefully, and the results were impressive."
+       },
+       {
+        "op": "show",
+        "id": "r3",
+        "what": "marks"
+       }
+      ],
+      "after": [
+       {
+        "t": "Pick a tone, keep it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pick a tone, keep it."
+    }
+   ]
+  }
+ ]
+}

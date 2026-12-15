@@ -1,0 +1,352 @@
+{
+ "id": "l-6-5-1",
+ "tag": "WORDS · PERSONIFICATION",
+ "title": "A thing acting like a person",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.5-1",
+  "name": "Interpret figures of speech (personification)",
+  "slip": "Reads the words exactly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The whispering wind",
+  "problem": "\"The wind whispered through the trees.\" What figure of speech is this, and what does it mean? Can wind really whisper?",
+  "kid_answer": "",
+  "answer": "Personification; the wind was soft and quiet; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Personification gives a thing an action only people can do. Ask what the person action is like, and that is what the thing is doing.",
+ "end": "Things acting like people!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line from a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "figure",
+         "at": "full",
+         "text": "The wind whispered through the trees.",
+         "says": "The wind spoke in a quiet voice",
+         "means": "The wind blew softly and quietly",
+         "kind": "personification",
+         "big": true
+        }
+       ]
+      },
+      "Read this line from a story."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can wind really whisper?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Really?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who whispers?",
+      "reply": {
+       "yes": [
+        "Lots of kids read it exactly.",
+        "But only people whisper. The writer gives the wind a person's action."
+       ],
+       "no": "Right! Only people whisper."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Taken exactly, the wind spoke in a quiet voice.",
+       "do": [
+        {
+         "op": "says",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A thing doing a person's action is called personification.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A whisper is soft and quiet. So the wind blew softly.",
+       "do": [
+        {
+         "op": "means",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "f2",
+       "piece": "figure",
+       "at": "full",
+       "text": "The sun smiled down on us.",
+       "says": "The sun had a face and smiled",
+       "means": "The sun shone warmly on us",
+       "kind": "personification",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The sun smiled down on us. What does it mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the sun shone warmly",
+        "hear": "the sun shone warmly"
+       },
+       {
+        "id": "no",
+        "t": "the sun has a face",
+        "hear": "the sun has a face"
+       }
+      ],
+      "right": "ok",
+      "hint": "What is a smile like? Warm and friendly.",
+      "not_yet": "Not quite yet. The sun has no face. A smile is warm, so the sun shone warmly.",
+      "then": [
+       {
+        "op": "kind",
+        "id": "f2"
+       },
+       {
+        "op": "means",
+        "id": "f2"
+       }
+      ],
+      "after": "The sun shone warmly!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Personification gives a thing an action only people can do. Ask what the person action is like, and that is what the thing is doing!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "figure",
+       "at": "full",
+       "text": "The wind whispered through the trees.",
+       "says": "The wind spoke in a quiet voice",
+       "means": "The wind blew softly and quietly",
+       "kind": "personification",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What figure of speech is this?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Figure of speech",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "personification",
+        "hear": "personification"
+       },
+       {
+        "id": "no",
+        "t": "a simile",
+        "hear": "a simile"
+       }
+      ],
+      "right": "ok",
+      "hint": "A thing doing a person's action.",
+      "not_yet": "Not quite yet. A simile uses like or as. Here the wind does a person's action: personification.",
+      "then": [
+       {
+        "op": "kind",
+        "id": "f3"
+       },
+       {
+        "op": "means",
+        "id": "f3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Things acting like people!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Things acting like people."
+    }
+   ]
+  }
+ ]
+}

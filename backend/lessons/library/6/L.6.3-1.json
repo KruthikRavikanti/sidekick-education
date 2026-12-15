@@ -1,0 +1,332 @@
+{
+ "id": "l-6-3-1",
+ "tag": "STYLE · MIX IT UP",
+ "title": "Don't start every sentence the same",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.3-1",
+  "name": "Vary sentence patterns for meaning, interest, style",
+  "slip": "Writes sentences that all sound alike"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Woke, ate, left",
+  "problem": "Make this flow: \"I woke up. I ate. I left.\" Write three sentences that start in different ways.",
+  "kid_answer": "",
+  "answer": "Such as \"After waking up, I ate and left.\"; three sentences with different starts",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When every sentence starts the same way, writing sounds choppy. Join some sentences, and start others with a time word or a describing phrase.",
+ "end": "Mix up the starts!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I woke up. I ate. I left."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Read these three sentences out loud."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do all three sentences start the same way?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same start?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look at the first word of each.",
+      "reply": {
+       "no": [
+        "Look again.",
+        "Each one starts with I, so it sounds choppy."
+       ],
+       "yes": "Yes! Each one starts with I."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Three short sentences, each starting with I. It sounds choppy.",
+       "do": []
+      },
+      {
+       "t": "Start with a time phrase, and join the last two with and.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "revise",
+         "at": "full",
+         "before": "I woke up. I ate. I left.",
+         "after": "After waking up, I ate and left."
+        },
+        {
+         "op": "show",
+         "id": "r",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      },
+      "After waking up, I ate and left. Now it flows."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: I ran. I jumped. I fell.",
+        "B: First, I ran. Then I jumped.",
+        "Suddenly, I fell."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which set starts its sentences in different ways?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Different starts",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at the first word of each sentence.",
+      "not_yet": "Not quite yet. In A, every sentence starts with I. B starts with first, then and suddenly.",
+      "then": [],
+      "after": "B! First, then, suddenly."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When every sentence starts the same way, writing sounds choppy. Join some sentences, and start others with a time word or a describing phrase!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: After waking up, I ate and left.",
+        "B: I woke up. Then I ate. Then I left."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which version flows better?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Flows better",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one doesn't start every sentence with I?",
+      "not_yet": "Not quite yet. B starts every sentence with I then. A starts with a time phrase and joins the rest.",
+      "then": [],
+      "after": [
+       {
+        "t": "Mix up the starts!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Mix up the starts."
+    }
+   ]
+  }
+ ]
+}

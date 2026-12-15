@@ -1,0 +1,358 @@
+{
+ "id": "l-6-1-3",
+ "tag": "GRAMMAR · STAY THE SAME",
+ "title": "Start with you, stay with you",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.1-3",
+  "name": "Fix shifts in pronoun number and person",
+  "slip": "Shifts from \"you\" to \"they\""
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Study hard",
+  "problem": "Fix: \"When you study hard, they get good grades.\" Is \"A student should bring his or her book\" consistent with \"A student\"?",
+  "kid_answer": "",
+  "answer": "When you study hard, you get good grades; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Once a sentence picks a pronoun for someone, keep it. If it starts with you, stay with you. If it is about one student, use words for one person.",
+ "end": "Pick one, keep it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "swapword",
+         "at": "full",
+         "text": "When you study hard, they get good grades.",
+         "spot": 4,
+         "options": [
+          "you",
+          "we"
+         ],
+         "big": true,
+         "notes": [
+          "someone else",
+          "the same person",
+          "a new group"
+         ]
+        }
+       ]
+      },
+      "Read this sentence about studying."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does they mean the same person as you here?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same person?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who studies? Who gets the grades?",
+      "reply": {
+       "yes": [
+        "Lots of kids switch from you to they midway.",
+        "But they sounds like someone else got the grades."
+       ],
+       "no": "Right! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The sentence starts with you.",
+       "do": []
+      },
+      {
+       "t": "Then it shifts to they, as if someone else gets the grades.",
+       "do": [
+        {
+         "op": "note",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Stay with you: When you study hard, you get good grades.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 1,
+         "when": 0.3
+        },
+        {
+         "op": "note",
+         "id": "s",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A student should bring",
+        "his or her book."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A student should bring his or her book. Does his or her match a student?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Matches?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, it matches",
+        "hear": "yes, it matches"
+       },
+       {
+        "id": "no",
+        "t": "no, it shifts",
+        "hear": "no, it shifts"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many people is a student?",
+      "not_yet": "Not quite yet. A student is one person, and his or her is for one person. It matches.",
+      "then": [],
+      "after": "Yes! One student, so his or her matches."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Once a sentence picks a pronoun for someone, keep it. If it starts with you, stay with you. If it is about one student, use words for one person!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "swapword",
+       "at": "full",
+       "text": "When you study hard, they get good grades.",
+       "spot": 4,
+       "options": [
+        "you",
+        "we"
+       ],
+       "big": true,
+       "notes": [
+        "someone else",
+        "the same person",
+        "a new group"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which ending fixes it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The fix",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "you get good grades",
+        "hear": "you get good grades"
+       },
+       {
+        "id": "no",
+        "t": "they get good grades",
+        "hear": "they get good grades"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who studies? Keep the same pronoun.",
+      "not_yet": "Not quite yet. They shifts to someone else. Stay with you: you get good grades.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "s3",
+        "i": 1
+       },
+       {
+        "op": "note",
+        "id": "s3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Pick one, keep it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pick one, keep it."
+    }
+   ]
+  }
+ ]
+}

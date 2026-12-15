@@ -1,0 +1,388 @@
+{
+ "id": "l-6-4-2",
+ "tag": "WORDS · GREEK AND LATIN ROOTS",
+ "title": "The root carries the meaning",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.4-2",
+  "name": "Use Greek or Latin affixes and roots (audience, auditory)",
+  "slip": "Reads long words without looking for the root"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Aud means hear",
+  "problem": "\"Aud\" means hear. What do audience and auditory share? \"Vis\" means see. What does visible mean?",
+  "kid_answer": "",
+  "answer": "Hearing; able to be seen",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Many long words are built on old Greek and Latin roots. Find the root you know, and you know part of the meaning.",
+ "end": "Find the root!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word family.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "rootfamily",
+         "at": "full",
+         "root": "aud",
+         "means": "hear",
+         "words": [
+          {
+           "w": "audience",
+           "means": "people who hear a show"
+          },
+          {
+           "w": "auditory",
+           "means": "about hearing"
+          },
+          {
+           "w": "audio",
+           "means": "sound you can hear"
+          }
+         ]
+        }
+       ]
+      },
+      "Here are three words. What do they share?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do audience and auditory share a root?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same root?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look at the first three letters.",
+      "reply": {
+       "no": [
+        "Lots of kids read long words as one big chunk.",
+        "Both start with aud, an old Latin root."
+       ],
+       "yes": "Yes! Both start with aud."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Audience and auditory both start with aud.",
+       "do": [
+        {
+         "op": "color",
+         "id": "r",
+         "i": 0,
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "r",
+         "i": 1,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Aud means hear.",
+       "do": [
+        {
+         "op": "root",
+         "id": "r",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "An audience hears a show. Auditory is about hearing.",
+       "do": [
+        {
+         "op": "means",
+         "id": "r",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "r2",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "vis",
+       "means": "see",
+       "words": [
+        {
+         "w": "visible",
+         "means": "able to be seen"
+        },
+        {
+         "w": "vision",
+         "means": "the power to see"
+        },
+        {
+         "w": "invisible",
+         "means": "not able to be seen"
+        }
+       ]
+      },
+      {
+       "op": "root",
+       "id": "r2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Vis means see. What does visible mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Visible means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "able to be seen",
+        "hear": "able to be seen"
+       },
+       {
+        "id": "no",
+        "t": "able to be heard",
+        "hear": "able to be heard"
+       }
+      ],
+      "right": "ok",
+      "hint": "The root is vis. What does vis mean?",
+      "not_yet": "Not quite yet. Vis means see, so visible means able to be seen.",
+      "then": [
+       {
+        "op": "means",
+        "id": "r2"
+       }
+      ],
+      "after": "Able to be seen!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Many long words are built on old Greek and Latin roots. Find the root you know, and you know part of the meaning!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r2"
+      },
+      {
+       "op": "put",
+       "id": "r3",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "aud",
+       "means": "hear",
+       "words": [
+        {
+         "w": "audience",
+         "means": "people who hear a show"
+        },
+        {
+         "w": "auditory",
+         "means": "about hearing"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What do audience and auditory share?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Both are about",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "hearing",
+        "hear": "hearing"
+       },
+       {
+        "id": "no",
+        "t": "seeing",
+        "hear": "seeing"
+       }
+      ],
+      "right": "ok",
+      "hint": "Aud is the root. What does aud mean?",
+      "not_yet": "Not quite yet. Aud means hear, so audience and auditory are both about hearing.",
+      "then": [
+       {
+        "op": "root",
+        "id": "r3"
+       },
+       {
+        "op": "means",
+        "id": "r3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Find the root!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the root."
+    }
+   ]
+  }
+ ]
+}

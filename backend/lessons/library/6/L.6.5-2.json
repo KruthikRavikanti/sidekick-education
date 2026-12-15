@@ -1,0 +1,359 @@
+{
+ "id": "l-6-5-2",
+ "tag": "WORDS · ANALOGIES",
+ "title": "Find how the first pair is linked",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.5-2",
+  "name": "Use relationships between words (cause/effect, part/whole)",
+  "slip": "Misses how the words are related"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Finger and hand",
+  "problem": "Finish the analogy: finger is to hand as toe is to ___. Rain is to flood as spark is to ___.",
+  "kid_answer": "",
+  "answer": "foot; fire",
+  "open": true
+ },
+ "facts": [],
+ "trick": "In an analogy, both pairs are linked the same way. Name the link in the first pair, then use the same link for the second pair.",
+ "end": "Same link, both pairs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an analogy.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "analogy",
+         "at": "full",
+         "a": "finger",
+         "b": "hand",
+         "c": "toe",
+         "d": "?",
+         "link": "is part of a"
+        }
+       ]
+      },
+      "Finger is to hand as toe is to what?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a finger part of a hand?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Part of?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "What is a hand made of?",
+      "reply": {
+       "no": [
+        "Look again.",
+        "A hand is made of a palm and fingers. A finger is one part of it."
+       ],
+       "yes": "Yes! That's the link."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Name the link: a finger is part of a hand.",
+       "do": [
+        {
+         "op": "link",
+         "id": "a",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Use the same link: a toe is part of what?",
+       "do": [
+        {
+         "op": "color",
+         "id": "a",
+         "i": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A toe is part of a foot.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "d",
+         "value": "foot",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "analogy",
+       "at": "full",
+       "a": "rain",
+       "b": "flood",
+       "c": "spark",
+       "d": "?",
+       "link": "can cause a"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Rain is to flood as spark is to what?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spark is to",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "fire",
+        "hear": "fire"
+       },
+       {
+        "id": "no",
+        "t": "cloud",
+        "hear": "cloud"
+       }
+      ],
+      "right": "ok",
+      "hint": "What can lots of rain cause?",
+      "not_yet": "Not quite yet. Rain can cause a flood. Use the same link: a spark can cause a fire.",
+      "then": [
+       {
+        "op": "link",
+        "id": "a2"
+       },
+       {
+        "op": "fill",
+        "id": "a2",
+        "slot": "d",
+        "value": "fire"
+       }
+      ],
+      "after": "Fire! A spark can cause a fire."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In an analogy, both pairs are linked the same way. Name the link in the first pair, then use the same link for the second pair!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "analogy",
+       "at": "full",
+       "a": "finger",
+       "b": "hand",
+       "c": "toe",
+       "d": "?",
+       "link": "is part of a"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Toe is to what?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Toe is to",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "foot",
+        "hear": "foot"
+       },
+       {
+        "id": "no",
+        "t": "sock",
+        "hear": "sock"
+       }
+      ],
+      "right": "ok",
+      "hint": "A finger is part of a hand.",
+      "not_yet": "Not quite yet. A toe goes in a sock, but it isn't part of one. A toe is part of a foot.",
+      "then": [
+       {
+        "op": "link",
+        "id": "a3"
+       },
+       {
+        "op": "fill",
+        "id": "a3",
+        "slot": "d",
+        "value": "foot"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same link, both pairs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same link, both pairs."
+    }
+   ]
+  }
+ ]
+}

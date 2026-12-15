@@ -1,0 +1,358 @@
+{
+ "id": "l-6-1-4",
+ "tag": "GRAMMAR · WHO IS HE?",
+ "title": "Make it point to one person",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.1-4",
+  "name": "Fix vague pronouns",
+  "slip": "Uses he, it or they when it is unclear who"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sam and Jo",
+  "problem": "Fix the vague pronoun: \"Sam told Jo that he was late.\" In \"They say it is cold,\" who is \"they\"?",
+  "kid_answer": "",
+  "answer": "Sam told Jo, \"I am late.\" (or name who was late); unclear",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A pronoun must point to one clear person or thing. If it could mean two people, or no one at all, use the name instead.",
+ "end": "One clear person!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "refers",
+         "at": "full",
+         "text": "Sam told Jo that he was late.",
+         "from": 4,
+         "to": [
+          0,
+          2
+         ]
+        }
+       ]
+      },
+      "Read this sentence about Sam and Jo."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you tell who was late?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can you tell?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could he be Sam? Could he be Jo?",
+      "reply": {
+       "yes": [
+        "Lots of kids think it's clear.",
+        "But he could be Sam or Jo. The reader can't tell."
+       ],
+       "no": "Right! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "He could point to Sam, or to Jo.",
+       "do": [
+        {
+         "op": "point",
+         "id": "r",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So the sentence is unclear.",
+       "do": [
+        {
+         "op": "verdict",
+         "id": "r",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Name the person: Sam told Jo, I am late.",
+       "do": [
+        {
+         "op": "rewrite",
+         "id": "r",
+         "text": "Sam told Jo, \"I am late.\"",
+         "to": 0,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "They say it is cold."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! They say it is cold. Who is they?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who is they?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "it's unclear",
+        "hear": "it's unclear"
+       },
+       {
+        "id": "no",
+        "t": "it's clear",
+        "hear": "it's clear"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is anyone named before they?",
+      "not_yet": "Not quite yet. No one is named, so they points to no one. Name who: the weather report says it is cold.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "The weather report says it is cold."
+       }
+      ],
+      "after": "Unclear! No one is named."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A pronoun must point to one clear person or thing. If it could mean two people, or no one at all, use the name instead!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "r3",
+       "piece": "refers",
+       "at": "full",
+       "text": "Sam told Jo that he was late.",
+       "from": 4,
+       "to": [
+        0,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you fix it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The fix",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "name who was late",
+        "hear": "name who was late"
+       },
+       {
+        "id": "no",
+        "t": "keep he",
+        "hear": "keep he"
+       }
+      ],
+      "right": "ok",
+      "hint": "Could the reader tell who he is?",
+      "not_yet": "Not quite yet. He could be Sam or Jo. Name the person who was late.",
+      "then": [
+       {
+        "op": "point",
+        "id": "r3"
+       },
+       {
+        "op": "verdict",
+        "id": "r3"
+       },
+       {
+        "op": "rewrite",
+        "id": "r3",
+        "text": "Sam told Jo, \"I am late.\"",
+        "to": 0
+       }
+      ],
+      "after": [
+       {
+        "t": "One clear person!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One clear person."
+    }
+   ]
+  }
+ ]
+}

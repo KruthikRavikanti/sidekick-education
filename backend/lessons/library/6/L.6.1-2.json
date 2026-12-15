@@ -1,0 +1,386 @@
+{
+ "id": "l-6-1-2",
+ "tag": "GRAMMAR · MYSELF",
+ "title": "Myself needs an I first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.1-2",
+  "name": "Use intensive pronouns (myself, ourselves)",
+  "slip": "Uses \"myself\" to do the action"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Myself and Tom",
+  "problem": "Fill in: I made it ___. (myself or me) Is \"Myself and Tom went\" right? Fix it.",
+  "kid_answer": "",
+  "answer": "myself; no; Tom and I went.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A self word, like myself or ourselves, points back to someone already named in the sentence. It can add force: I made it myself. It never starts a sentence as the one doing the action.",
+ "end": "Myself needs an I first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Myself and Tom went."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a sentence with myself."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can myself be the one doing the action, at the start?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Myself points back to an I.",
+      "reply": {
+       "yes": [
+        "Lots of kids use myself to sound polite.",
+        "But myself only points back to an I that is already in the sentence."
+       ],
+       "no": "Right! Let's see where myself belongs."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A self word points back to someone already named.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pronouns",
+         "at": "full",
+         "rows": [
+          "I",
+          "we"
+         ],
+         "cols": [
+          "does",
+          "self"
+         ],
+         "big": true
+        },
+        {
+         "op": "light",
+         "id": "p",
+         "row": "I",
+         "col": "self",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "I made it myself. Myself points back to I and adds force.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I made it myself."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Myself and Ana ran has no I to point back to. Say: Ana and I ran.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w1"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "revise",
+         "at": "full",
+         "before": "Myself and Ana ran.",
+         "after": "Ana and I ran."
+        },
+        {
+         "op": "show",
+         "id": "r",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Myself and Tom went."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Fix it: myself and Tom went."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fix it",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Tom and I went.",
+        "hear": "Tom and I went."
+       },
+       {
+        "id": "no",
+        "t": "Tom and myself went.",
+        "hear": "Tom and myself went."
+       }
+      ],
+      "right": "ok",
+      "hint": "Who does the action? Use the word that does it.",
+      "not_yet": "Not quite yet. Myself still has no I to point back to. Use I: Tom and I went.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "Tom and I went."
+       }
+      ],
+      "after": "Tom and I went!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A self word, like myself or ourselves, points back to someone already named in the sentence. It can add force: I made it myself. It never starts a sentence as the one doing the action!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I made it ___."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which word fits?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "I made it",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "myself",
+        "hear": "myself"
+       },
+       {
+        "id": "no",
+        "t": "me",
+        "hear": "me"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look for an I earlier in the sentence.",
+      "not_yet": "Not quite yet. I is already in the sentence, so myself can point back to it: I made it myself.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "I made it myself."
+       }
+      ],
+      "after": [
+       {
+        "t": "Myself needs an I first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Myself needs an I first."
+    }
+   ]
+  }
+ ]
+}

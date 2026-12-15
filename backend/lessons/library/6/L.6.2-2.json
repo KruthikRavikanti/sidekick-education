@@ -1,0 +1,382 @@
+{
+ "id": "l-6-2-2",
+ "tag": "SPELLING · CHECK IT YOURSELF",
+ "title": "Spell check can miss words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.2-2",
+  "name": "Spell correctly",
+  "slip": "Trusts spell check to catch everything"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Their or they're",
+  "problem": "Spell: receive, believe, weird, neighbor. Is spell check always right about \"their\" and \"there\"?",
+  "kid_answer": "",
+  "answer": "All four spelled right; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Spell check only asks: is this a real word? It can't tell their from there or they're. Read your work yourself, and learn the tricky words.",
+ "end": "Read it yourself!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Spell check: no mistakes!",
+          "Their going to the park."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Spell check says this sentence is fine."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the sentence spelled right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spelled right?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Read it as they are going.",
+      "reply": {
+       "yes": [
+        "Lots of kids trust spell check.",
+        "But their is a real word, so spell check lets it pass. The sentence needs they're."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Spell check only asks, is it a real word? Their is real, so it passes.",
+       "do": []
+      },
+      {
+       "t": "But the meaning is they are, so it needs they're.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "swapword",
+         "at": "full",
+         "text": "Their going to the park.",
+         "spot": 0,
+         "options": [
+          "They're",
+          "There"
+         ],
+         "big": true,
+         "notes": [
+          "owns something",
+          "they are",
+          "a place"
+         ]
+        },
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 1,
+         "when": 0.4
+        },
+        {
+         "op": "note",
+         "id": "s",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Some words just need learning: receive, believe, weird, neighbor.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "receive, believe,",
+          "weird, neighbor"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "their",
+        "there",
+        "they're"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is spell check always right about their and there?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spell check",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Are their and there both real words?",
+      "not_yet": "Not quite yet. Both are real words, so spell check can't tell which one you meant.",
+      "then": [],
+      "after": "No! Both are real words, so you have to check."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Spell check only asks: is this a real word? It can't tell their from there or they're. Read your work yourself, and learn the tricky words!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Which is spelled right?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which spellings are right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spelled right",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "receive, believe",
+        "hear": "receive, believe"
+       },
+       {
+        "id": "no",
+        "t": "recieve, beleive",
+        "hear": "recieve, beleive"
+       }
+      ],
+      "right": "ok",
+      "hint": "After c, it's e then i.",
+      "not_yet": "Not quite yet. It's receive, with e then i after the c, and believe, with i then e.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w4",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "receive, believe,",
+         "weird, neighbor"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Read it yourself!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read it yourself."
+    }
+   ]
+  }
+ ]
+}

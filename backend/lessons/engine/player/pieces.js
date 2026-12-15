@@ -470,6 +470,38 @@ KIT.piece('articles', {
   tap(s, g, i) { const was = s.x[i]; s.x = {}; if (!was) s.x[i] = true; }, picked: PICK.picked
 });
 
+KIT.piece('aside', {
+  spec: { what: 'A sentence with an extra part that adds information, like "who is ten" or "the capital of Georgia". The piece can lift the extra part out to show the sentence still works without it, and put commas, parentheses or dashes round it.', use: 'Commas, parentheses and dashes round extra information (nonrestrictive and parenthetical elements), appositives, telling needed words from extra ones.', params: { before: 'the words before the extra part, like "My brother"', aside: 'the extra part, like "who is ten"', after: 'the words after it, like "loves chess" (leave empty when the extra part ends the sentence)', end: 'the end mark (default .)', big: 'true for bigger words (small screens)' }, ops: { lift: 'show: lift the extra part out, so the sentence is read without it (show: false puts it back)', punct: 'kind: comma | paren | dash | none: the marks round the extra part', rule: 'show: write the rule for the marks in use', color: 'show: light the extra part' }, parts: 'before, aside, after, marks, rule', sample: { params: { before: 'My brother', aside: 'who is ten', after: 'loves chess' }, ops: [{ op: 'color' }, { op: 'lift' }, { op: 'lift', show: false }, { op: 'punct', kind: 'comma' }, { op: 'rule' }] }, group: 'Reading and writing organizers', version: 1 },
+  css: `.asdb{width:640px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}.asdup{min-height:58px;display:flex;align-items:flex-end;justify-content:center}.asdupx{background:var(--tint);color:var(--forest);border-radius:14px;padding:6px 16px;font:600 26px/1.2 Fredoka,sans-serif}.asdupx em{display:block;font:700 15px Nunito,sans-serif;font-style:normal;color:var(--orange)}.asdln{font:600 30px/1.5 Fredoka,sans-serif;color:var(--cream);max-width:620px}.asdx{border-radius:10px;padding:0 6px}.asdx.asdon{background:var(--tint);color:var(--forest)}.asdmk{color:var(--sun);font-weight:700;font-size:1.15em}.asdgap{display:inline-block;width:48px;border-bottom:4px dotted var(--sand);margin:0 6px;vertical-align:middle}.asdok{font:700 18px Nunito,sans-serif;color:var(--lime)}.asdrl{background:var(--sand);color:var(--forest);border-radius:12px;padding:8px 14px;font:700 19px/1.3 Nunito,sans-serif;max-width:560px}.asdb.big .asdln{font-size:34px}.asdb.big .asdupx{font-size:30px}.asdb.big .asdrl{font-size:21px}`,
+  init(p) {
+    const t = (v) => String(v === undefined ? '' : v).trim(), b = t(p.before), a = t(p.aside), f = t(p.after), e = p.end === undefined ? '.' : t(p.end);
+    need(b && a, 'aside: give the words before and the extra part');
+    need((b + ' ' + a + ' ' + f).split(/\s+/).length <= 18, 'aside: up to 18 words');
+    need(['.', '!', '?'].includes(e), 'aside: end with . ! or ?');
+    return { b, a, f, e, big: !!p.big, up: false, mk: 'none', rule: false, on: false };
+  },
+  width() { return 640; },
+  marks: { comma: [',', ','], paren: ['(', ')'], dash: ['—', '—'], none: ['', ''] },
+  draw(s) {
+    const M = this.marks[s.mk], mk = (g) => g ? `<span class="asdmk" data-part="marks">${esc(g)}</span>` : '', end = s.f ? '' : s.e;
+    let line;
+    if (s.up) line = `<span data-part="before">${esc(s.b)}</span><span class="asdgap"></span>` + (s.f ? `<span data-part="after">${esc(s.f)}</span>` : '') + esc(s.e);
+    else {
+      const open = s.mk === 'paren' ? ' ' + mk(M[0]) : s.mk === 'dash' ? mk(M[0]) : mk(M[0]) + ' ', close = s.f ? (s.mk === 'paren' ? mk(M[1]) + ' ' : s.mk === 'dash' ? mk(M[1]) : mk(M[1]) + ' ') : (s.mk === 'paren' ? mk(M[1]) : '');
+      line = `<span data-part="before">${esc(s.b)}</span>` + (s.mk === 'none' ? ' ' : open) + `<span class="asdx${s.on ? ' asdon' : ''}" data-part="aside">${esc(s.a)}</span>` + (s.mk === 'none' ? (s.f ? ' ' : '') : close) + (s.f ? `<span data-part="after">${esc(s.f)}</span>` : '') + esc(s.f ? s.e : end);
+    }
+    const lead = s.f ? 'on both sides' : 'before it';
+    const rules = { comma: s.f ? 'Extra information gets a comma on both sides.' : 'Extra information at the end gets a comma before it.', paren: 'Parentheses hold extra information quietly, like a whisper.', dash: 'Dashes make extra information stand out.', none: 'Extra information needs a mark ' + lead + '.' };
+    return `<div class="asdb${s.big ? ' big' : ''}"><div class="asdup">${s.up ? `<div class="asdupx"><em>extra</em>${esc(s.a)}</div>` : ''}</div><div class="asdln">${line}</div>${s.up ? '<div class="asdok">Still a whole sentence</div>' : ''}${s.rule ? `<div class="asdrl" data-part="rule">${esc(rules[s.mk])}</div>` : ''}</div>`;
+  },
+  ops: {
+    lift(s, a) { s.up = a.show !== false; },
+    punct(s, a) { need(['comma', 'paren', 'dash', 'none'].includes(a.kind), 'aside.punct: comma, paren, dash or none'); s.mk = a.kind; },
+    rule(s, a) { s.rule = a.show !== false; },
+    color(s, a) { s.on = a.show !== false; }
+  }
+});
+
 (() => { const D = { "persuade": { sign: "P", tip: "wants you to agree or to do something" }, "inform": { sign: "I", tip: "gives facts about a real topic" }, "entertain": { sign: "E", tip: "tells a story for you to enjoy" }, "explain": { tip: "tells how to do something or how it works" }, "describe": { tip: "helps you picture something" } };
   KIT.piece('authorpurpose', Object.assign({ spec: KSPEC("Why an author wrote something, as boxes: to persuade, to inform or to entertain, with explain and describe available too. Texts are sorted into the purpose they serve.", "Author's purpose, telling apart texts that argue, texts that give facts and texts told for enjoyment, how purpose shapes what an author includes.", D, "Reading and writing organizers", { dflt: "persuade, inform, entertain", params: {"cards": ["an advert for a bike", "a page about frogs", "a funny story"]}, ops: [{"op": "drop", "card": "an advert for a bike", "bin": 0}, {"op": "drop", "card": "a page about frogs", "bin": 1}, {"op": "drop", "card": "a funny story", "bin": 2}] }) }, KINDS('authorpurpose', D, { w: 176, dflt: ["persuade", "inform", "entertain"] }))); })();
 
@@ -5622,7 +5654,9 @@ KIT.piece('wordproblem', {
 KIT.piece('write', {
   css: `.wglue{display:inline-flex;align-items:center;gap:.04em}`,
   spec: {"what": "Lines of written math or words, with blanks to fill.", "use": "Number sentences, equations, steps of working, anything a teacher would write on the board. A token like [a] or ? is a blank. A token like 3/4 is drawn as a stacked fraction.", "params": {"lines": "list of strings; put spaces between tokens", "size": "big | small", "empty": "true draws blanks as empty boxes with no ? inside (use when the answer is itself a ? mark)"}, "ops": {"line": {"text": "add a line"}, "fill": {"slot": "blank name", "value": ""}, "erase": {"line": "index"}, "set": {"lines": "replace everything"}}, "slots": "the name inside [ ], or q<line>_<token> for a bare ?. A named blank may sit inside a word or next to a mark, like b[a]l or [a].", "parts": "l<line>, l<line>.t<token>", "sample": {"params": {"lines": ["3 × 6 = [p]"]}, "ops": [{"op": "line", "text": "3 × 5 + 3 × 1 = [q]"}, {"op": "fill", "slot": "q", "value": 18}, {"op": "fill", "slot": "p", "value": 18}]}, "group": "General", "version": 1},
-  init(p) { return { lines: (p.lines || []).map((t, i) => ({ k: i, t: String(t) })), fills: {}, nk: 100, size: p.size || 'big', empty: !!p.empty }; },
+  init(p) { const s = { lines: (p.lines || []).map((t, i) => ({ k: i, t: String(t) })), fills: {}, nk: 100, size: p.size || 'big', empty: !!p.empty }; this.fits(s); return s; },
+  /* a line longer than the board can hold runs off both edges, so refuse it */
+  fits(s) { const max = s.size === 'small' ? 65 : 48; s.lines.forEach((l, li) => need(this.chars(s, l, li) <= max, 'write: the line "' + l.t.slice(0, 40) + '..." is too long to fit the board; split it into shorter lines')); },
   /* how many letters a line takes up once its blanks are filled (an empty blank is about two letters wide) */
   chars(s, l, li) { return TOK(l.t).reduce((n, t, i) => { const g = this.glued(t), k = g ? g[1] : slotOf(t, i, li); if (!k) return n + t.length + 1; const v = s.fills[k] !== undefined ? String(s.fills[k]).length + 1 : 2; return n + (g ? g[0].length + g[2].length : 0) + v + 1; }, 0); },
   width(s) { return Math.max(300, Math.min(1500, s.lines.reduce((m, l, li) => Math.max(m, this.chars(s, l, li) * (s.size === 'small' ? 22 : 30) + 60), 0))); },
@@ -5641,12 +5675,12 @@ KIT.piece('write', {
     }).join('') + '</div>').join('') + '</div>';
   },
   ops: {
-    line(s, a) { need(s.lines.length < 5, 'write.line: at most 5 lines'); s.lines.push({ k: s.nk++, t: String(a.text) }); },
+    line(s, a) { need(s.lines.length < 5, 'write.line: at most 5 lines'); s.lines.push({ k: s.nk++, t: String(a.text) }); PIECES.write.fits(s); },
     fill(s, a) { PIECES.write.fill(s, a.slot, a.value); },
     erase(s, a) { need(s.lines[a.line], 'write.erase: no such line'); s.lines.splice(a.line, 1); },
-    set(s, a) { s.lines = a.lines.map((t) => ({ k: s.nk++, t: String(t) })); s.fills = {}; }
+    set(s, a) { s.lines = a.lines.map((t) => ({ k: s.nk++, t: String(t) })); s.fills = {}; PIECES.write.fits(s); }
   },
-  fill(s, slot, v) { need(this.slots(s).indexOf(slot) >= 0, 'write: no blank called ' + slot); s.fills[slot] = String(v); }
+  fill(s, slot, v) { need(this.slots(s).indexOf(slot) >= 0, 'write: no blank called ' + slot); s.fills[slot] = String(v); this.fits(s); }
 });
 
 KIT.piece('writinglines', {

@@ -1,0 +1,372 @@
+{
+ "id": "l-6-4-1",
+ "tag": "WORDS · CONTEXT CLUES",
+ "title": "Look at the words around it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.6.4-1",
+  "name": "Use context as a clue",
+  "slip": "Skips the words around a hard word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Arid land",
+  "problem": "\"The arid land was parched and cracked.\" What does arid mean? \"He was candid, telling the whole truth.\" What does candid mean?",
+  "kid_answer": "",
+  "answer": "Very dry; honest",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When a word is new, read the words around it. They often describe it, explain it or give an example.",
+ "end": "Read around the word!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a new word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "The arid land was parched and cracked.",
+         "word": "arid",
+         "clues": [
+          "parched",
+          "cracked"
+         ],
+         "kind": "same",
+         "meaning": "?",
+         "big": true
+        }
+       ]
+      },
+      "Arid is a new word. Let's figure it out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do parched and cracked give a hint about arid?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A hint?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "What does land look like when it's parched and cracked?",
+      "reply": {
+       "no": [
+        "Lots of kids skip the words around a hard word.",
+        "Parched and cracked describe the same land. They're a strong hint."
+       ],
+       "yes": "Yes! Let's use them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the new word: arid.",
+       "do": [
+        {
+         "op": "word",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Parched and cracked describe the same land.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Land that is parched and cracked has no water. Arid means very dry.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "c",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "c",
+         "value": "very dry",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "He was candid, telling the whole truth.",
+       "word": "candid",
+       "clues": [
+        "telling",
+        "truth"
+       ],
+       "kind": "definition",
+       "meaning": "?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! He was candid, telling the whole truth. What does candid mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Candid means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "honest",
+        "hear": "honest"
+       },
+       {
+        "id": "no",
+        "t": "angry",
+        "hear": "angry"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at the words right after it.",
+      "not_yet": "Not quite yet. Telling the whole truth explains candid. It means honest.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "c2"
+       },
+       {
+        "op": "fill",
+        "id": "c2",
+        "value": "honest"
+       }
+      ],
+      "after": "Honest! He told the whole truth."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a word is new, read the words around it. They often describe it, explain it or give an example!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "The arid land was parched and cracked.",
+       "word": "arid",
+       "clues": [
+        "parched",
+        "cracked"
+       ],
+       "kind": "same",
+       "meaning": "?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does arid mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Arid means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "very dry",
+        "hear": "very dry"
+       },
+       {
+        "id": "no",
+        "t": "very wet",
+        "hear": "very wet"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does parched land need?",
+      "not_yet": "Not quite yet. Parched and cracked land has no water. Arid means very dry.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "c3"
+       },
+       {
+        "op": "fill",
+        "id": "c3",
+        "value": "very dry"
+       }
+      ],
+      "after": [
+       {
+        "t": "Read around the word!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read around the word."
+    }
+   ]
+  }
+ ]
+}
