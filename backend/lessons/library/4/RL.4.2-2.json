@@ -1,0 +1,371 @@
+{
+ "id": "rl-4-2-2",
+ "tag": "READING · SUMMARIZE A STORY",
+ "title": "Just the big events",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.4.2-2",
+  "name": "Summarize the text",
+  "slip": "Retells every event"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The big race",
+  "problem": "Summarize the story in a few sentences. Should a summary include every event?",
+  "kid_answer": "",
+  "answer": "Sam wanted to win, but he tripped. He got up, kept running, and finished proud. No, not every event.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A summary keeps only the big events. Tell who wanted what, what got in the way, and how it ended. Leave out the small stuff.",
+ "end": "Only the big events!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The big race",
+         "paragraphs": [
+          "Sam wanted to win the school race. He practiced every day. On race day, he tied his shoes twice.",
+          "At the start, Sam tripped and fell. Other runners passed him. He got up and kept running. He didn't win, but he finished with a big smile."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "How do we sum it up? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a summary include every event?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every event?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is a summary short or long?",
+      "reply": {
+       "yes": [
+        "Lots of kids retell everything.",
+        "That's a retelling. A summary keeps only the big events."
+       ],
+       "no": "Right! Let's pick the big ones."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Tying his shoes twice is a small detail. Leave it out.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "On race day",
+         "style": "dim",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Big events: he tripped, got up, and finished smiling.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "At the start",
+         "style": "hl",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "He got up",
+         "style": "hl",
+         "when": 0.5
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "He didn't win",
+         "style": "hl",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Fill a summary frame.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "su",
+         "piece": "summary",
+         "at": "full",
+         "big": true,
+         "somebody": "Sam",
+         "wanted": "to win the race",
+         "but": "he tripped",
+         "so": "he kept running",
+         "then": "?"
+        }
+       ]
+      },
+      {
+       "t": "Then he finished proud. That's the whole story, short.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "su",
+         "slot": "then",
+         "value": "he finished proud",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "su"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "keep it",
+        "leave it out"
+       ],
+       "cards": [
+        "he tripped",
+        "tied his shoes"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them: keep it in the summary, or leave it out?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b",
+      "right": {
+       "he tripped": 0,
+       "tied his shoes": 1
+      },
+      "hint": "Which one changes the story?",
+      "not_yet": "Not quite yet. Tripping is a big event. Tying his shoes is a small detail.",
+      "after": "Keep the trip. Leave out the shoes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A summary keeps only the big events. Tell who wanted what, what got in the way, and how it ended. Leave out the small stuff!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "The big race",
+       "paragraphs": [
+        "Sam wanted to win the school race. He practiced every day. On race day, he tied his shoes twice.",
+        "At the start, Sam tripped and fell. Other runners passed him. He got up and kept running. He didn't win, but he finished with a big smile."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which belongs in a summary?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In the summary",
+      "must": true,
+      "options": [
+       {
+        "id": "trip",
+        "t": "he tripped but kept going",
+        "hear": "he tripped but kept going"
+       },
+       {
+        "id": "shoe",
+        "t": "he tied his shoes twice",
+        "hear": "he tied his shoes twice"
+       }
+      ],
+      "right": "trip",
+      "hint": "Which one is a big event?",
+      "not_yet": "Not quite yet. Tying his shoes is a small detail. Tripping but keeping going is a big event.",
+      "then": [],
+      "after": [
+       {
+        "t": "Only the big events!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Keep the big events. Leave out the small stuff."
+    }
+   ]
+  }
+ ]
+}

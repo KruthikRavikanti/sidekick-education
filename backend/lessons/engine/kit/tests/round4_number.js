@@ -197,3 +197,9 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   ok('script big adds the big class', r.html.includes('scbig'));
   ok('script big keeps the lines', r.text.includes('Did you hear that?') && r.text.includes('whispering'));
   ok('script without big has no big class', !run('script', { lines: [{ who: 'A', t: 'Hi.' }] }, []).html.includes('scbig')); }
+
+// argument: a lit evidence box must use the sun style (its own background rule came later and won)
+{ const fs = require('fs'), src = fs.readFileSync(__dirname + '/../pieces/argument.js', 'utf8');
+  ok('argument lit evidence box overrides the evidence background', src.includes('.argb.arge.argo'));
+  const r = run('argument', { claim: 'Recycling helps', reasons: [{ t: 'less trash', ev: ['trash cut in half'] }] }, [{ op: 'color', slot: 'e0_0' }]);
+  ok('argument color lights the evidence box', /arge[^"]*argo|argo[^"]*arge/.test(r.html)); }

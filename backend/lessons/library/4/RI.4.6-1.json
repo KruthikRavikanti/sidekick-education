@@ -1,0 +1,382 @@
+{
+ "id": "ri-4-6-1",
+ "tag": "READING · WHO WAS THERE?",
+ "title": "Firsthand or secondhand",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.4.6-1",
+  "name": "Compare firsthand and secondhand accounts of the same event",
+  "slip": "Cannot tell which is which"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The storm",
+  "problem": "A diary entry by someone who was there: firsthand or secondhand? How does the diary differ from a news report?",
+  "kid_answer": "",
+  "answer": "Firsthand. The diary gives feelings and close-up details; the report gives facts from a distance.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Firsthand means the writer was there. Look for I, me and we, plus feelings. Secondhand means the writer learned about it later and reports facts.",
+ "end": "Firsthand: I was there!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two texts about one storm.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "tt",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Maya's diary",
+          "text": "The storm hit last night. I saw our fence blow over. I hugged my dog all night!"
+         },
+         "right": {
+          "title": "News report",
+          "text": "A storm hit Elm Town on Tuesday. Winds reached 60 miles per hour. Many trees fell."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two texts about one storm. Let's compare them together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Maya was there. Is her diary firsthand or secondhand?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Maya's diary",
+      "options": [
+       {
+        "id": "first",
+        "t": "firsthand",
+        "hear": "firsthand"
+       },
+       {
+        "id": "second",
+        "t": "secondhand",
+        "hear": "secondhand"
+       }
+      ],
+      "right": "first",
+      "hint": "Did she see it herself?",
+      "reply": {
+       "second": [
+        "Lots of kids mix these up.",
+        "Maya saw the storm herself. That makes her diary firsthand."
+       ],
+       "first": "Yes! Let's see how they differ."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Maya writes I saw. She was there, so it's firsthand.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 0,
+         "match": "I saw",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "She tells her feelings: she hugged her dog all night.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 0,
+         "match": "I hugged",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The report gives facts from a distance, like wind speed. It's secondhand.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 1,
+         "match": "Winds reached",
+         "style": "lime",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Diaries and interviews are firsthand. Textbooks are secondhand.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "tt"
+        },
+        {
+         "op": "put",
+         "id": "ac",
+         "piece": "accounts",
+         "at": "full",
+         "cards": [
+          "a diary entry",
+          "a textbook chapter"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "ac",
+         "card": "a diary entry",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "ac",
+         "card": "a textbook chapter",
+         "bin": 1,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "ac"
+      },
+      {
+       "op": "put",
+       "id": "ac2",
+       "piece": "accounts",
+       "at": "full",
+       "cards": [
+        "a firefighter's own story",
+        "an encyclopedia article"
+       ],
+       "tips": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them: firsthand or secondhand?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "ac2",
+      "right": {
+       "a firefighter's own story": 0,
+       "an encyclopedia article": 1
+      },
+      "hint": "Who saw it with their own eyes?",
+      "not_yet": "Not quite yet. The firefighter was there: firsthand. The encyclopedia learned about it later: secondhand.",
+      "after": "The firefighter was there. Firsthand!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Firsthand means the writer was there. Look for I, me and we, plus feelings. Secondhand means the writer learned about it later and reports facts!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "ac2"
+      },
+      {
+       "op": "put",
+       "id": "tt3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Maya's diary",
+        "text": "The storm hit last night. I saw our fence blow over. I hugged my dog all night!"
+       },
+       "right": {
+        "title": "News report",
+        "text": "A storm hit Elm Town on Tuesday. Winds reached 60 miles per hour. Many trees fell."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How is the diary different from the report?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The diary gives...",
+      "must": true,
+      "options": [
+       {
+        "id": "feel",
+        "t": "feelings, up close",
+        "hear": "feelings, up close"
+       },
+       {
+        "id": "num",
+        "t": "exact wind speed",
+        "hear": "exact wind speed"
+       }
+      ],
+      "right": "feel",
+      "hint": "What does Maya tell that the report doesn't?",
+      "not_yet": "Not quite yet. The wind speed is in the report. The diary tells how Maya felt, up close.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "tt3",
+        "side": 0,
+        "match": "I hugged",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Firsthand: I was there!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Was the writer there?"
+    }
+   ]
+  }
+ ]
+}

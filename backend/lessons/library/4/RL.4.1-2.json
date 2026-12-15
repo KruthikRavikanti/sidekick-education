@@ -1,0 +1,389 @@
+{
+ "id": "rl-4-1-2",
+ "tag": "READING · READ BETWEEN THE LINES",
+ "title": "Clues show feelings",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.4.1-2",
+  "name": "Make inferences supported by the text",
+  "slip": "Makes guesses not supported by the text"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Moving day",
+  "problem": "How does Nora feel about moving? The story never says. What clues tell you?",
+  "kid_answer": "",
+  "answer": "Sad to leave: she sighed and blinked hard.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The story won't always say how someone feels. Look at what they do, then ask: when do people act like that?",
+ "end": "Sighs and blinks: she's sad!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Nora stared at the stack of boxes and sighed. She touched the marks on the wall where Mom measured her every year. Then she turned away and blinked hard.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "How does Nora feel? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is she stared at the boxes and sighed a clue to how she feels?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A clue?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "When do people sigh?",
+      "reply": {
+       "no": [
+        "Lots of kids look only for feeling words.",
+        "Actions are clues too. A sigh tells us something."
+       ],
+       "yes": "Yes! Let's find more clues."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Clue one: she sighed at the boxes.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "sighed",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Clue two: she turned away and blinked hard.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "blinked hard",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Add what we know about people.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "in",
+         "piece": "infer",
+         "at": "full",
+         "boxes": [
+          {
+           "label": "The text says",
+           "text": "She sighed and blinked hard."
+          },
+          {
+           "label": "I know",
+           "text": "People do that when they're sad."
+          },
+          {
+           "label": "So I think",
+           "text": "?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Nora is sad to leave her home.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "in",
+         "slot": "b2",
+         "value": "Nora is sad to leave.",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "in"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Omar checked the clock again and again. His foot bounced under his desk.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How does Omar feel?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Omar feels",
+      "must": true,
+      "options": [
+       {
+        "id": "imp",
+        "t": "impatient",
+        "hear": "impatient"
+       },
+       {
+        "id": "sleepy",
+        "t": "sleepy",
+        "hear": "sleepy"
+       }
+      ],
+      "right": "imp",
+      "hint": "Why would someone keep checking the clock?",
+      "not_yet": "Not quite yet. Sleepy people don't bounce their feet. Checking the clock again and again shows he can't wait.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "again and again",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "bounced",
+        "style": "hl"
+       }
+      ],
+      "after": "Impatient! He can't wait."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The story won't always say how someone feels. Look at what they do, then ask: when do people act like that!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Nora stared at the stack of boxes and sighed. She touched the marks on the wall where Mom measured her every year. Then she turned away and blinked hard.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does Nora feel about moving?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Nora feels",
+      "must": true,
+      "options": [
+       {
+        "id": "sad",
+        "t": "sad to leave",
+        "hear": "sad to leave"
+       },
+       {
+        "id": "glad",
+        "t": "excited to go",
+        "hear": "excited to go"
+       }
+      ],
+      "right": "sad",
+      "hint": "Look at the sigh and the blinking.",
+      "not_yet": "Not quite yet. Excited people don't sigh and blink hard. Those clues show she's sad.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "sighed",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "blinked hard",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Sighs and blinks: she's sad!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the clues, not a guess."
+    }
+   ]
+  }
+ ]
+}

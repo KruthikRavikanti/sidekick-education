@@ -1,0 +1,392 @@
+{
+ "id": "ri-4-9-1",
+ "tag": "READING · TWO TEXTS, ONE TOPIC",
+ "title": "Blend the facts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.4.9-1",
+  "name": "Integrate information from two texts on the same topic to write or speak knowledgeably",
+  "slip": "Reports two texts separately"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sea turtles",
+  "problem": "Use both articles to write about sea turtles. Did your sentences use both sources?",
+  "kid_answer": "",
+  "answer": "Sea turtles hatch on beaches, swim thousands of miles, and some come back to the same beach to lay eggs.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't report one text, then the other. Blend them: join a fact from each text in one sentence.",
+ "end": "Blend the facts!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two articles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "tt",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Sea turtle babies",
+          "text": "Sea turtles lay eggs on sandy beaches. The babies hatch at night and crawl to the sea."
+         },
+         "right": {
+          "title": "Ocean travelers",
+          "text": "Sea turtles swim thousands of miles. Some come back to the beach where they hatched."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two articles about sea turtles. Let's use them together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you write about the first text, then the second, separately?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Separately?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can one sentence use both?",
+      "reply": {
+       "yes": [
+        "Lots of kids report one text, then the other.",
+        "Strong writers blend facts from both texts together."
+       ],
+       "no": "Right! Let's blend them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Text one: sea turtles lay eggs on beaches.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 0,
+         "match": "Sea turtles lay eggs",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Text two: some come back to the beach where they hatched.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 1,
+         "match": "Some come back",
+         "style": "lime",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Blend them into one sentence.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "tt"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Sea turtles come back to the",
+          "beach where they hatched",
+          "to lay their eggs."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Now one sentence uses both texts."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Baby turtles crawl to the sea,",
+        "then swim thousands of miles.",
+        "B: Sea turtles lay eggs on beaches."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence uses both texts?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Uses both",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "a",
+      "hint": "Look for a fact from each text.",
+      "not_yet": "Not quite yet. B only uses the first text. A joins crawling to the sea with swimming far.",
+      "then": [],
+      "after": "A! It blends both texts."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't report one text, then the other. Blend them: join a fact from each text in one sentence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Sea turtles hatch on sandy",
+        "beaches, then swim",
+        "thousands of miles."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does this sentence use both texts?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Both texts?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Sandy beaches is from one text. Swimming far is from the other.",
+      "not_yet": "Not quite yet. Sandy beaches comes from the first text, and swimming thousands of miles comes from the second.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "tt3",
+        "piece": "twotexts",
+        "at": "full",
+        "left": {
+         "title": "Sea turtle babies",
+         "text": "Sea turtles lay eggs on sandy beaches. The babies hatch at night and crawl to the sea."
+        },
+        "right": {
+         "title": "Ocean travelers",
+         "text": "Sea turtles swim thousands of miles. Some come back to the beach where they hatched."
+        },
+        "big": true
+       },
+       {
+        "op": "highlight",
+        "id": "tt3",
+        "side": 0,
+        "match": "Sea turtles lay eggs",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "tt3",
+        "side": 1,
+        "match": "Sea turtles swim",
+        "style": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Blend the facts!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Blend facts from both texts."
+    }
+   ]
+  }
+ ]
+}

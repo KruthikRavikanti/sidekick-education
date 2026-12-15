@@ -299,3 +299,11 @@
 - `evidence` with `big` narrows the card, so long sentences wrap and shrink. With four or five longer sentences, leave big off and shorten the sentences instead.
 - `wordparts` colors the base differently from the prefix and suffix, so "tap the base word" on it answers itself. Ask on a plain write board, then show the parts.
 - `web` center text over about 15 letters spills out of the circle.
+
+## Grade 4 informational text 2 and literature 1 (RI.4.5-1 to RL.4.2-2)
+
+- Ten lessons: text structure, firsthand and secondhand, graphs and timelines, reasons and evidence, blending two texts, story details, inference from clues, longer chapters (conflict), theme, story summary.
+- Kit fix: `argument` lit evidence boxes. The evidence box's own background rule came after the lit-box rule, so a lit evidence box stayed green with dark text (unreadable). Now `.argb.arge.argo` wins. W.3.1-2 lights no boxes, so nothing earlier changes.
+- KINDS pieces (accounts, fixup, factopinion and others) show a tip under each box. When a turn's card repeats a tip's words ("who was there"), the tip answers it; pass `tips: false` on that turn.
+- The checker bans "wrong" even in idioms ("when things go wrong"). Use "fall apart" or "get in the way".
+- A finish that speaks a sentence must also show it on the board.

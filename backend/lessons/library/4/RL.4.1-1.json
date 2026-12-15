@@ -1,0 +1,363 @@
+{
+ "id": "rl-4-1-1",
+ "tag": "READING · STORY DETAILS",
+ "title": "Point to the words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.4.1-1",
+  "name": "Refer to details and examples when explaining what the text says",
+  "slip": "Answers without evidence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The catch",
+  "problem": "After the story: What happened when the ball flew toward Leo? Give a detail.",
+  "kid_answer": "",
+  "answer": "He caught it: \"The ball landed in his glove.\"",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Answer with what the story says. Then point to the exact words that show it.",
+ "end": "The ball landed in his glove!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "What happened when the ball flew toward Leo?",
+         "sentences": [
+          "Leo grabbed his glove and ran onto the field.",
+          "The ball flew high, right toward him.",
+          "He held up his glove and squeezed his eyes shut.",
+          "Thwack! The ball landed in his glove.",
+          "His whole team cheered."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "What happened? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What happened when the ball flew toward Leo?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Leo...",
+      "options": [
+       {
+        "id": "catch",
+        "t": "caught it",
+        "hear": "caught it"
+       },
+       {
+        "id": "miss",
+        "t": "missed it",
+        "hear": "missed it"
+       }
+      ],
+      "right": "catch",
+      "hint": "Read what happened right after.",
+      "reply": {
+       "miss": [
+        "Lots of kids answer from a feeling, not the words.",
+        "Leo shut his eyes, but the story says the ball landed in his glove."
+       ],
+       "catch": "Yes! Now let's point to the proof."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The ball flew right toward him.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "He held up his glove and shut his eyes.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Then: the ball landed in his glove. That's the proof.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "We can quote it.",
+       "do": [
+        {
+         "op": "quote",
+         "id": "e",
+         "i": 3,
+         "who": "The story",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Which sentence shows his team was happy?",
+       "sentences": [
+        "Leo grabbed his glove and ran onto the field.",
+        "The ball flew high, right toward him.",
+        "He held up his glove and squeezed his eyes shut.",
+        "Thwack! The ball landed in his glove.",
+        "His whole team cheered."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the sentence that shows his team was happy."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the sentence",
+      "on": "e2",
+      "right": [
+       4
+      ],
+      "hint": "What do people do when they're happy for you?",
+      "not_yet": "Not quite yet. Look for what the team did at the end.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e2",
+        "i": 4
+       }
+      ],
+      "after": "His whole team cheered!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Answer with what the story says. Then point to the exact words that show it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "evidence",
+       "at": "full",
+       "question": "How do you know Leo caught the ball?",
+       "sentences": [
+        "Leo grabbed his glove and ran onto the field.",
+        "The ball flew high, right toward him.",
+        "He held up his glove and squeezed his eyes shut.",
+        "Thwack! The ball landed in his glove.",
+        "His whole team cheered."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you know Leo caught the ball?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How do you know?",
+      "must": true,
+      "options": [
+       {
+        "id": "glove",
+        "t": "landed in his glove",
+        "hear": "landed in his glove"
+       },
+       {
+        "id": "ran",
+        "t": "ran onto the field",
+        "hear": "ran onto the field"
+       }
+      ],
+      "right": "glove",
+      "hint": "Which words show the catch?",
+      "not_yet": "Not quite yet. Running onto the field happened first. The proof is: the ball landed in his glove.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 3
+       }
+      ],
+      "after": [
+       {
+        "t": "The ball landed in his glove!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Answer, then point to the words."
+    }
+   ]
+  }
+ ]
+}

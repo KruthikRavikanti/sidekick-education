@@ -1,0 +1,394 @@
+{
+ "id": "rl-4-10-1",
+ "tag": "READING · LONGER STORIES",
+ "title": "Track the trouble",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.4.10-1",
+  "name": "Read literature in the grades 4-5 band with support at the high end",
+  "slip": "Struggles with longer texts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The lost map",
+  "problem": "Read the chapter and sum it up. What is the main conflict so far?",
+  "kid_answer": "",
+  "answer": "Ava finds a map, it goes missing, and she thinks Ben took it. The conflict: Ava and Ben, over the map.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "In a long story, keep track as you go: who wants what, and what is in the way. That trouble is the conflict.",
+ "end": "Who wants what, and what's in the way!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the first chapter.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Chapter 1: The lost map",
+         "paragraphs": [
+          "Ava found an old map in Grandpa's attic. A red X was drawn near the creek behind the farm.",
+          "The next morning, the map was gone. Her cousin Ben grinned at breakfast. Ava was sure he had taken it, and she would get it back."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Read the chapter. Then let's keep track together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What should you keep track of in a long chapter?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Track...",
+      "options": [
+       {
+        "id": "want",
+        "t": "who wants what",
+        "hear": "who wants what"
+       },
+       {
+        "id": "all",
+        "t": "every little detail",
+        "hear": "every little detail"
+       }
+      ],
+      "right": "want",
+      "hint": "What keeps the story moving?",
+      "reply": {
+       "all": [
+        "Lots of kids try to hold every detail and get lost.",
+        "Track the big things: who wants what, and what is in the way."
+       ],
+       "want": "Yes! Let's track it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Who? Ava. What does she want? To follow the map to the X.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 0,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "A red X",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "What's in the way? The map is gone, and Ben grinned.",
+       "do": [
+        {
+         "op": "focus",
+         "id": "p",
+         "para": 1,
+         "when": 0.2
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "The next morning",
+         "style": "hl",
+         "when": 0.4
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Her cousin Ben",
+         "style": "hl",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Put it in a summary frame.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "su",
+         "piece": "summary",
+         "at": "full",
+         "big": true,
+         "somebody": "Ava",
+         "wanted": "to follow the map",
+         "but": "the map vanished",
+         "so": "she suspects Ben",
+         "then": "?"
+        }
+       ]
+      },
+      {
+       "t": "Then? She plans to get it back. That's the trouble so far: Ava and Ben, over the map.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "su",
+         "slot": "then",
+         "value": "she'll get it back",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "su"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Mila wanted to sing in the show. But on the big day, she lost her voice.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What's in Mila's way?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In her way",
+      "must": true,
+      "options": [
+       {
+        "id": "voice",
+        "t": "she lost her voice",
+        "hear": "she lost her voice"
+       },
+       {
+        "id": "show",
+        "t": "she wanted to sing",
+        "hear": "she wanted to sing"
+       }
+      ],
+      "right": "voice",
+      "hint": "What stops her from getting what she wants?",
+      "not_yet": "Not quite yet. Wanting to sing is her goal. Losing her voice is what's in the way.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "she lost her voice",
+        "style": "hl"
+       }
+      ],
+      "after": "She lost her voice! That's the trouble."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In a long story, keep track as you go: who wants what, and what is in the way. That trouble is the conflict!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "passage",
+       "at": "full",
+       "title": "Chapter 1: The lost map",
+       "paragraphs": [
+        "Ava found an old map in Grandpa's attic. A red X was drawn near the creek behind the farm.",
+        "The next morning, the map was gone. Her cousin Ben grinned at breakfast. Ava was sure he had taken it, and she would get it back."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the main conflict so far?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The conflict",
+      "must": true,
+      "options": [
+       {
+        "id": "ben",
+        "t": "Ava and Ben, over the map",
+        "hear": "Ava and Ben, over the map"
+       },
+       {
+        "id": "grandpa",
+        "t": "Ava and Grandpa",
+        "hear": "Ava and Grandpa"
+       }
+      ],
+      "right": "ben",
+      "hint": "Who does Ava think took the map?",
+      "not_yet": "Not quite yet. Grandpa just owns the attic. Ava thinks Ben took the map.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p3",
+        "match": "Her cousin Ben",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Who wants what, and what's in the way!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Track who wants what, and the trouble."
+    }
+   ]
+  }
+ ]
+}

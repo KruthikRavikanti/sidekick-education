@@ -1,0 +1,396 @@
+{
+ "id": "ri-4-5-1",
+ "tag": "READING · HOW IT IS BUILT",
+ "title": "Find the shape",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.4.5-1",
+  "name": "Describe the structure: chronology, comparison, cause/effect, problem/solution",
+  "slip": "Calls every text \"facts\""
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Maple Park",
+  "problem": "A text tells a problem (trash in the park) and how the town fixed it. What structure is it?",
+  "kid_answer": "",
+  "answer": "Problem and solution",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Every article has a shape. It might go in time order, or compare two things. It might tell causes and effects, or a problem and its fix.",
+ "end": "Problem and solution!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Trash kept piling up in Maple Park, and families stopped going there. So the town added trash cans and a monthly cleanup day. Now the park is clean again.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "How is this text built? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is this text just a list of facts?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just facts?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is there a problem that gets fixed?",
+      "reply": {
+       "yes": [
+        "Lots of kids call every article facts.",
+        "It has facts, but they're built into a shape: a problem, then a fix."
+       ],
+       "no": "Right! It has a shape. Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First, a problem: trash piling up.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Trash kept piling up",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Then a fix: trash cans and a cleanup day.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "So the town added trash cans",
+         "style": "under",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "That shape is problem and solution.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "st",
+         "piece": "structures",
+         "at": "full"
+        },
+        {
+         "op": "point",
+         "id": "st",
+         "kind": "problem",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Clue words help, like problem, so and solved.",
+       "do": [
+        {
+         "op": "signals",
+         "id": "st",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A text that goes by dates or steps is in time order.",
+       "do": [
+        {
+         "op": "point",
+         "id": "st",
+         "kind": "sequence",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "st"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "In 1900, the Wright brothers tested gliders. Three years later, they flew the first airplane. By 1905, their plane could stay up for half an hour.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How is this text built?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Structure",
+      "must": true,
+      "options": [
+       {
+        "id": "time",
+        "t": "time order",
+        "hear": "time order"
+       },
+       {
+        "id": "same",
+        "t": "alike and different",
+        "hear": "alike and different"
+       }
+      ],
+      "right": "time",
+      "hint": "Look at how each sentence starts.",
+      "not_yet": "Not quite yet. It isn't comparing two things. Each sentence moves forward in time.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "In 1900",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "Three years later",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "By 1905",
+        "style": "hl"
+       }
+      ],
+      "after": "Time order! The dates march forward."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every article has a shape. It might go in time order, or compare two things. It might tell causes and effects, or a problem and its fix!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Trash kept piling up in Maple Park, and families stopped going there. So the town added trash cans and a monthly cleanup day. Now the park is clean again.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the structure of the park text?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Structure",
+      "must": true,
+      "options": [
+       {
+        "id": "prob",
+        "t": "problem and solution",
+        "hear": "problem and solution"
+       },
+       {
+        "id": "facts",
+        "t": "just facts",
+        "hear": "just facts"
+       }
+      ],
+      "right": "prob",
+      "hint": "Is there a problem that gets fixed?",
+      "not_yet": "Not quite yet. The trash is a problem, and the town fixes it.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "Trash kept piling up",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "So the town added trash cans",
+        "style": "under"
+       }
+      ],
+      "after": [
+       {
+        "t": "Problem and solution!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the shape of the text."
+    }
+   ]
+  }
+ ]
+}

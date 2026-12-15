@@ -1,0 +1,384 @@
+{
+ "id": "rl-4-2-1",
+ "tag": "READING · THEME",
+ "title": "A message for everyone",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.4.2-1",
+  "name": "Determine a theme from details in the text",
+  "slip": "States a topic (friendship) instead of a theme"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The sand castle",
+  "problem": "What is a theme of this story? Which is a theme: \"friendship\" or \"true friends stick together in hard times\"?",
+  "kid_answer": "",
+  "answer": "When plans fall apart, try again. \"True friends stick together in hard times\" is a theme; \"friendship\" is a topic.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A topic is a word, like friendship. A theme is a whole sentence: a message that is true for everyone, not just the characters.",
+ "end": "A sentence, for everyone!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Jada and Kim built a sand castle. A wave crashed and knocked it flat. Kim wanted to quit, but Jada said, \"Let's build it farther from the water.\" Together they built an even bigger castle.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "What's the message? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one is a theme: friendship, or true friends stick together in hard times?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A theme",
+      "options": [
+       {
+        "id": "word",
+        "t": "friendship",
+        "hear": "friendship"
+       },
+       {
+        "id": "sent",
+        "t": "friends stick together",
+        "hear": "friends stick together"
+       }
+      ],
+      "right": "sent",
+      "hint": "Is it a word or a message?",
+      "reply": {
+       "word": [
+        "Lots of kids name a topic.",
+        "Friendship is one word. A theme is a full message, like true friends stick together."
+       ],
+       "sent": "Yes! A theme is a message."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Trouble hits: a wave knocks the castle flat.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "knocked it flat.",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Kim wants to quit, but Jada tries a new way.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "farther from the water.\"",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Build it up: topic, what they learn, then the message.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "th",
+         "piece": "theme",
+         "at": "full",
+         "big": true,
+         "topic": "?",
+         "learns": "?",
+         "message": "?"
+        }
+       ]
+      },
+      {
+       "t": "Topic: not giving up.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "th",
+         "slot": "topic",
+         "value": "not giving up",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "They learn to try again a new way.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "th",
+         "slot": "learns",
+         "value": "try a new way",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The message for everyone: when a plan falls apart, keep trying.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "th",
+         "slot": "message",
+         "value": "when plans fall apart, keep trying",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "th"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Eli found a wallet on the bus. He could have kept the cash, but he turned it in. The owner thanked him, and Eli felt proud.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is a theme?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A theme",
+      "must": true,
+      "options": [
+       {
+        "id": "topic",
+        "t": "honesty",
+        "hear": "honesty"
+       },
+       {
+        "id": "theme",
+        "t": "Doing right feels good.",
+        "hear": "Doing right feels good."
+       }
+      ],
+      "right": "theme",
+      "hint": "Is it one word, or a message for everyone?",
+      "not_yet": "Not quite yet. Honesty is the topic. The theme is a message: doing the right thing feels good.",
+      "then": [],
+      "after": "Yes! That's a message for everyone."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A topic is a word, like friendship. A theme is a whole sentence: a message that is true for everyone, not just the characters!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Jada and Kim built a sand castle. A wave crashed and knocked it flat. Kim wanted to quit, but Jada said, \"Let's build it farther from the water.\" Together they built an even bigger castle.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the theme of the sand castle story?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The theme",
+      "must": true,
+      "options": [
+       {
+        "id": "topic",
+        "t": "not giving up",
+        "hear": "not giving up"
+       },
+       {
+        "id": "theme",
+        "t": "When plans fall apart, try again.",
+        "hear": "When plans fall apart, try again."
+       }
+      ],
+      "right": "theme",
+      "hint": "A theme is a whole sentence.",
+      "not_yet": "Not quite yet. That's just a topic. The theme is a message: when plans fall apart, try again.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "farther from the water.\"",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "A sentence, for everyone!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Topic is a word. Theme is a message."
+    }
+   ]
+  }
+ ]
+}

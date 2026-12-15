@@ -1,0 +1,408 @@
+{
+ "id": "ri-4-8-1",
+ "tag": "READING · REASONS AND EVIDENCE",
+ "title": "Does it back the point?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.4.8-1",
+  "name": "Explain how an author uses reasons and evidence to support points",
+  "slip": "Lists evidence without linking it to the point"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Recycling",
+  "problem": "The author says recycling helps. What reasons and evidence does the author give? Is \"many people recycle\" evidence that recycling helps?",
+  "kid_answer": "",
+  "answer": "Reasons: it saves trees and keeps trash out of landfills; evidence: our school cut its trash in half. \"Many people recycle\" is weak: it does not show any help.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An author gives reasons for a point, and evidence for each reason. Good evidence shows the point is true, not just that people do it.",
+ "end": "Evidence backs the reason!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what the author wrote.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Recycling helps our planet. When we recycle paper, fewer trees are cut down. Recycling also keeps trash out of landfills. At our school, recycling cut our trash in half.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "What backs up the author's point? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is many people recycle evidence that recycling helps?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Good evidence?",
+      "options": [
+       {
+        "id": "weak",
+        "t": "no, it doesn't show help",
+        "hear": "no, it doesn't show help"
+       },
+       {
+        "id": "strong",
+        "t": "yes, it proves it",
+        "hear": "yes, it proves it"
+       }
+      ],
+      "right": "weak",
+      "hint": "Does it show the planet is better off?",
+      "reply": {
+       "strong": [
+        "Lots of kids count any fact as evidence.",
+        "Lots of people doing something doesn't show it helps. Evidence must show the help."
+       ],
+       "weak": "Right! Let's find the real evidence."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The author's point: recycling helps our planet.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Recycling helps",
+         "style": "under",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Reason one: it saves trees.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "When we recycle paper",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Reason two: less trash. The evidence: our school cut its trash in half.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Recycling also keeps",
+         "style": "hl",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "At our school",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Lay it out: the point, the reasons, and the evidence under each one.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Recycling helps",
+         "reasons": [
+          {
+           "t": "saves trees",
+           "ev": [
+            "fewer trees are cut"
+           ]
+          },
+          {
+           "t": "less trash",
+           "ev": [
+            "trash cut in half"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Each piece of evidence backs a reason. Each reason backs the point.",
+       "do": [
+        {
+         "op": "color",
+         "id": "a",
+         "slot": "e1_0",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "argument",
+       "at": "full",
+       "claim": "Recycling helps",
+       "reasons": [
+        {
+         "t": "saves trees",
+         "ev": [
+          "fewer trees are cut"
+         ]
+        },
+        {
+         "t": "less trash",
+         "ev": [
+          "?"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which evidence backs the reason less trash?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Backs it up",
+      "must": true,
+      "options": [
+       {
+        "id": "half",
+        "t": "trash cut in half",
+        "hear": "trash cut in half"
+       },
+       {
+        "id": "many",
+        "t": "many people recycle",
+        "hear": "many people recycle"
+       }
+      ],
+      "right": "half",
+      "hint": "Which one shows there's less trash?",
+      "not_yet": "Not quite yet. Many people recycling doesn't show less trash. Our school's trash was cut in half.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "a2",
+        "slot": "e1_0",
+        "value": "trash cut in half"
+       }
+      ],
+      "after": "Trash cut in half! That shows less trash."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An author gives reasons for a point, and evidence for each reason. Good evidence shows the point is true, not just that people do it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Recycling helps our planet. When we recycle paper, fewer trees are cut down. Recycling also keeps trash out of landfills. At our school, recycling cut our trash in half.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is strong evidence that recycling helps?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strong evidence",
+      "must": true,
+      "options": [
+       {
+        "id": "half",
+        "t": "Our trash was cut in half.",
+        "hear": "Our trash was cut in half."
+       },
+       {
+        "id": "many",
+        "t": "Many people recycle.",
+        "hear": "Many people recycle."
+       }
+      ],
+      "right": "half",
+      "hint": "Which one shows recycling helps?",
+      "not_yet": "Not quite yet. Lots of people doing it doesn't prove it helps. Cutting trash in half does.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "At our school",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Evidence backs the reason!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Evidence must back the reason."
+    }
+   ]
+  }
+ ]
+}

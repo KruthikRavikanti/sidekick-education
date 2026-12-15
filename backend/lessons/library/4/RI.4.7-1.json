@@ -1,0 +1,372 @@
+{
+ "id": "ri-4-7-1",
+ "tag": "READING · GRAPHS AND TIMELINES",
+ "title": "The picture adds facts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.4.7-1",
+  "name": "Interpret information from charts, graphs, diagrams, timelines and explain how it adds to the text",
+  "slip": "Ignores graphics"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Spring rain",
+  "problem": "The article says some springs are much wetter than others. Read the bar graph: which year had the most rain?",
+  "kid_answer": "",
+  "answer": "2024",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't skip the graph or timeline. Read its title, find the biggest or the first, then ask what it shows that the words didn't.",
+ "end": "The graph shows how much!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph from an article.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "graph",
+         "at": "full",
+         "big": true,
+         "title": "Spring rain on Rosa's farm (inches)",
+         "bars": [
+          {
+           "label": "2023",
+           "v": 9
+          },
+          {
+           "label": "2024",
+           "v": 14
+          },
+          {
+           "label": "2025",
+           "v": 6
+          }
+         ],
+         "max": 16,
+         "step": 2
+        }
+       ]
+      },
+      "The article says some springs are wetter. Let's read the graph together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you skip the graph and just read the words?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Skip it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could the graph tell you something new?",
+      "reply": {
+       "yes": [
+        "Lots of kids skip right past graphs.",
+        "The graph often tells you something the words don't. Read it too."
+       ],
+       "no": "Right! Let's read it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Start with the title: spring rain on Rosa's farm, in inches.",
+      {
+       "t": "Find the tallest bar. That year had the most rain.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "label": "2024",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The shortest bar shows the driest spring.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "label": "2025",
+         "when": 0.4
+        }
+       ]
+      },
+      "The words said some springs are wetter. The graph shows exactly how much."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "tl",
+       "piece": "timeline",
+       "at": "full",
+       "start": 0,
+       "end": 30,
+       "step": 5,
+       "events": [
+        {
+         "v": 0,
+         "t": "egg"
+        },
+        {
+         "v": 4,
+         "t": "caterpillar"
+        },
+        {
+         "v": 16,
+         "t": "chrysalis"
+        },
+        {
+         "v": 26,
+         "t": "butterfly"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This timeline shows a monarch growing up. Tap what comes right after the caterpillar."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "After the caterpillar",
+      "on": "tl",
+      "right": [
+       2
+      ],
+      "hint": "Move along the line to the next event.",
+      "not_yet": "Not quite yet. Follow the line forward from the caterpillar to the very next event.",
+      "then": [
+       {
+        "op": "color",
+        "id": "tl",
+        "i": 2
+       }
+      ],
+      "after": "The chrysalis! The timeline shows the order at a glance."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't skip the graph or timeline. Read its title, find the biggest or the first, then ask what it shows that the words didn't!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tl"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "graph",
+       "at": "full",
+       "big": true,
+       "title": "Spring rain on Rosa's farm (inches)",
+       "bars": [
+        {
+         "label": "2023",
+         "v": 9
+        },
+        {
+         "label": "2024",
+         "v": 14
+        },
+        {
+         "label": "2025",
+         "v": 6
+        }
+       ],
+       "max": 16,
+       "step": 2
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which year had the most rain?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Most rain",
+      "must": true,
+      "options": [
+       {
+        "id": "y24",
+        "t": "2024",
+        "hear": "2024"
+       },
+       {
+        "id": "y25",
+        "t": "2025",
+        "hear": "2025"
+       }
+      ],
+      "right": "y24",
+      "hint": "Find the tallest bar.",
+      "not_yet": "Not quite yet. 2025 has the shortest bar. The tallest bar is 2024.",
+      "then": [
+       {
+        "op": "point",
+        "id": "g3",
+        "label": "2024"
+       }
+      ],
+      "after": [
+       {
+        "t": "The graph shows how much!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read the graph. It adds facts."
+    }
+   ]
+  }
+ ]
+}
