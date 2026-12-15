@@ -1,0 +1,392 @@
+{
+ "id": "l-1-2-1",
+ "tag": "WRITING · CAPITAL LETTERS",
+ "title": "Names and days get capitals",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.2-1",
+  "name": "Capitalize dates and names of people",
+  "slip": "Writes names in small letters"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Fix it",
+  "problem": "Fix it: my friend sam came on monday.",
+  "kid_answer": "",
+  "answer": "My friend Sam came on Monday.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Capitals go on the first word, names of people, and days and months.",
+ "end": "My friend Sam came on Monday.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence to fix.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "proofread",
+         "at": "full",
+         "text": "my friend sam came on monday"
+        }
+       ]
+      },
+      "My friend sam came on monday. Let's fix it. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which words need a capital letter?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which need capitals?",
+      "options": [
+       {
+        "id": "right",
+        "t": "my, sam, monday",
+        "hear": "my, sam, and monday"
+       },
+       {
+        "id": "wrong",
+        "t": "friend, came",
+        "hear": "friend and came"
+       }
+      ],
+      "right": "right",
+      "hint": "Look for the first word, a name, and a day.",
+      "reply": {
+       "wrong": [
+        "Lots of kids leave names in small letters.",
+        "The first word, names, and days get capitals. Friend and came don't."
+       ],
+       "right": "Yes! Let's fix each one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The first word of a sentence gets a capital.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 0,
+         "kind": "capital",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Sam is a person's name. Capital S.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 2,
+         "kind": "capital",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Monday is the name of a day. Capital M.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 5,
+         "kind": "capital",
+         "when": 0.5
+        },
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 5,
+         "kind": "end",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "And a period at the end.",
+       "do": [
+        {
+         "op": "clean",
+         "id": "p",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "proofread",
+       "at": "full",
+       "text": "we saw anna in may"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! We saw anna in may. Tap every word that needs a capital."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the words",
+      "on": "p2",
+      "right": [
+       0,
+       2,
+       4
+      ],
+      "hint": "First word, a name, and a month.",
+      "not_yet": "Not quite yet. Find the first word, the name, and the month.",
+      "then": [
+       {
+        "op": "fix",
+        "id": "p2",
+        "i": 0,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p2",
+        "i": 2,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p2",
+        "i": 4,
+        "kind": "capital"
+       },
+       {
+        "op": "clean",
+        "id": "p2",
+        "show": true
+       }
+      ],
+      "after": "We saw Anna in May!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Capitals go on the first word, names of people, and days and months!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "proofread",
+       "at": "full",
+       "text": "my friend sam came on monday"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which words get capital letters?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which get capitals?",
+      "must": true,
+      "options": [
+       {
+        "id": "right",
+        "t": "My, Sam, Monday",
+        "hear": "Capitals on My, Sam, and Monday"
+       },
+       {
+        "id": "wrong",
+        "t": "My, Friend, Came",
+        "hear": "Capitals on My, Friend, and Came"
+       }
+      ],
+      "right": "right",
+      "then": [
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 0,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 2,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 5,
+        "kind": "capital"
+       },
+       {
+        "op": "fix",
+        "id": "p3",
+        "i": 5,
+        "kind": "end"
+       },
+       {
+        "op": "clean",
+        "id": "p3",
+        "show": true
+       }
+      ],
+      "hint": "Sam is a name. Monday is a day.",
+      "not_yet": "Not quite yet. Friend isn't a name. Sam and Monday are.",
+      "after": [
+       {
+        "t": "My friend Sam came on Monday.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Names of people, days, and months always start with a capital."
+    }
+   ]
+  }
+ ]
+}

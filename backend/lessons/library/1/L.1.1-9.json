@@ -1,0 +1,348 @@
+{
+ "id": "l-1-1-9",
+ "tag": "WRITING · WHERE AND WHEN WORDS",
+ "title": "Across, during, toward",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.1-9",
+  "name": "Use common prepositions (during, beyond, toward)",
+  "slip": "Leaves the little word out"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Across",
+  "problem": "Finish: We walked ___ the bridge. (across, during)",
+  "kid_answer": "",
+  "answer": "across",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Little words like across and during tell where or when.",
+ "end": "Across! We walked across the bridge.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a blank.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "We walked [a] the bridge."
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "We walked blank the bridge. Across or during? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "walked ___ the bridge",
+      "options": [
+       {
+        "id": "during",
+        "t": "during",
+        "hear": "during"
+       },
+       {
+        "id": "across",
+        "t": "across",
+        "hear": "across"
+       }
+      ],
+      "right": "across",
+      "hint": "Does it tell where, or when?",
+      "reply": {
+       "during": [
+        "During tells when, like during lunch.",
+        "We need a where word. We walked from one side to the other: across."
+       ],
+       "across": "Yes! Let's see what these words do."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "We walked across the bridge. Across tells where we went.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "storypage",
+         "at": "full",
+         "lines": [
+          "We walked across",
+          "the bridge."
+         ],
+         "when": 0.1
+        },
+        {
+         "op": "light",
+         "id": "s",
+         "words": [
+          2
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "We ate during the movie. During tells when we ate.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "s2",
+         "piece": "storypage",
+         "at": "full",
+         "lines": [
+          "We ate during",
+          "the movie."
+         ],
+         "when": 0.1
+        },
+        {
+         "op": "light",
+         "id": "s2",
+         "words": [
+          2
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      "Without these little words, the sentence doesn't make sense."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We ate [a] the movie."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! We ate blank the movie. During or beyond?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "ate ___ the movie",
+      "tiles": [
+       "during",
+       "beyond"
+      ],
+      "right": "during",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "We ate while the movie was on. Which word tells when?",
+      "not_yet": "Not quite yet. Beyond tells where. We need a when word.",
+      "after": "During! We ate during the movie."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Little words like across and during tell where or when!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "We walked [a] the bridge."
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "We walked blank the bridge."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "walked ___ the bridge",
+      "tiles": [
+       "across",
+       "during"
+      ],
+      "right": "across",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "From one side to the other.",
+      "not_yet": "Not quite yet. We need a word that tells where.",
+      "after": [
+       {
+        "t": "Across! We walked across the bridge.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Where words and when words make sentences clear."
+    }
+   ]
+  }
+ ]
+}

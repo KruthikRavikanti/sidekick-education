@@ -1,0 +1,351 @@
+{
+ "id": "l-1-1-8",
+ "tag": "WRITING · A OR AN",
+ "title": "An before a vowel sound",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.1-8",
+  "name": "Use determiners (a, an, this, that)",
+  "slip": "Writes a apple"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "An apple",
+  "problem": "___ apple (a or an)",
+  "kid_answer": "",
+  "answer": "an",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Say it out loud. If the next word starts with a vowel sound, use an.",
+ "end": "An apple!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's apple with a blank before it.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "articles",
+         "at": "full",
+         "word": "apple"
+        },
+        {
+         "op": "ask",
+         "id": "a",
+         "show": true
+        }
+       ]
+      },
+      "Blank apple. A or an? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one sounds right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "___ apple",
+      "options": [
+       {
+        "id": "a",
+        "t": "a apple",
+        "hear": "a apple"
+       },
+       {
+        "id": "an",
+        "t": "an apple",
+        "hear": "an apple"
+       }
+      ],
+      "right": "an",
+      "hint": "Say both out loud. Which one is smooth?",
+      "reply": {
+       "a": [
+        "Lots of kids write a apple.",
+        "Say it: a apple is bumpy. Words that start with a vowel sound get an."
+       ],
+       "an": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Apple starts with the sound a. That's a vowel sound.",
+       "do": [
+        {
+         "op": "first",
+         "id": "a",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      },
+      "Vowels are a, e, i, o, u.",
+      {
+       "t": "Before a vowel sound, use an. An apple.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "a",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Ball starts with b, not a vowel. So it's a ball.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "articles",
+         "at": "full",
+         "word": "ball"
+        },
+        {
+         "op": "pick",
+         "id": "b",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "pt",
+       "piece": "pointing",
+       "at": "full",
+       "near": true,
+       "many": false,
+       "thing": "book",
+       "things": "books"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! One book, right here. Blank book is mine. This or these?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "___ book is mine.",
+      "must": true,
+      "options": [
+       {
+        "id": "this",
+        "t": "This",
+        "hear": "This"
+       },
+       {
+        "id": "these",
+        "t": "These",
+        "hear": "These"
+       }
+      ],
+      "right": "this",
+      "hint": "Is it one book or more?",
+      "not_yet": "Not quite yet. These is for more than one. There's just one book.",
+      "then": [
+       {
+        "op": "word",
+        "id": "pt",
+        "show": true
+       }
+      ],
+      "after": "This book is mine! This is for one thing close by."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say it out loud. If the next word starts with a vowel sound, use an!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pt"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "articles",
+       "at": "full",
+       "word": "apple"
+      },
+      {
+       "op": "ask",
+       "id": "a2",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Blank apple. A or an?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "___ apple",
+      "tiles": [
+       "a",
+       "an"
+      ],
+      "right": "an",
+      "into": {
+       "id": "a2",
+       "slot": "article"
+      },
+      "hint": "Apple starts with a vowel sound.",
+      "not_yet": "Not quite yet. Say it: a apple is bumpy.",
+      "after": [
+       {
+        "t": "An apple!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Listen to the first sound of the next word."
+    }
+   ]
+  }
+ ]
+}

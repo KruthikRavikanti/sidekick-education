@@ -195,10 +195,10 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 194,L.1.1-5,1,Reading/ELA,Language,Grammar and usage,"Use verbs for past, present, and future",done,1/L.1.1-5.json,pass,pass,2026-12-15 01:01,time word decides the verb form
 195,L.1.1-6,1,Reading/ELA,Language,Grammar and usage,Use frequently occurring adjectives,done,1/L.1.1-6.json,pass,pass,2026-12-15 01:00,describing words tell what kind
 196,L.1.1-7,1,Reading/ELA,Language,Grammar and usage,"Use conjunctions (and, but, or, so, because)",done,1/L.1.1-7.json,pass,pass,2026-12-15 01:00,joining words by job
-197,L.1.1-8,1,Reading/ELA,Language,Grammar and usage,"Use determiners (a, an, this, that)",todo,1/L.1.1-8.json,,,,
-198,L.1.1-9,1,Reading/ELA,Language,Grammar and usage,"Use common prepositions (during, beyond, toward)",todo,1/L.1.1-9.json,,,,
-199,L.1.2-1,1,Reading/ELA,Language,"Capitals, punctuation, spelling",Capitalize dates and names of people,todo,1/L.1.2-1.json,,,,
-200,L.1.2-2,1,Reading/ELA,Language,"Capitals, punctuation, spelling",Use end punctuation correctly,todo,1/L.1.2-2.json,,,,
+197,L.1.1-8,1,Reading/ELA,Language,Grammar and usage,"Use determiners (a, an, this, that)",done,1/L.1.1-8.json,pass,pass,2026-12-15 01:03,a vs an by first sound; this vs these
+198,L.1.1-9,1,Reading/ELA,Language,Grammar and usage,"Use common prepositions (during, beyond, toward)",done,1/L.1.1-9.json,pass,pass,2026-12-15 01:03,where and when words
+199,L.1.2-1,1,Reading/ELA,Language,"Capitals, punctuation, spelling",Capitalize dates and names of people,done,1/L.1.2-1.json,pass,pass,2026-12-15 01:04,"capitals on first word, names, days"
+200,L.1.2-2,1,Reading/ELA,Language,"Capitals, punctuation, spelling",Use end punctuation correctly,done,1/L.1.2-2.json,pass,pass,2026-12-15 01:03,end marks by sentence kind
 201,L.1.2-3,1,Reading/ELA,Language,"Capitals, punctuation, spelling",Use commas in dates and lists,todo,1/L.1.2-3.json,,,,
 202,L.1.2-4,1,Reading/ELA,Language,"Capitals, punctuation, spelling",Spell common spelling patterns and irregular high-frequency words,todo,1/L.1.2-4.json,,,,
 203,L.1.2-5,1,Reading/ELA,Language,"Capitals, punctuation, spelling",Spell untaught words phonetically,todo,1/L.1.2-5.json,,,,

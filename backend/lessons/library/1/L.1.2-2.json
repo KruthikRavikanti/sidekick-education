@@ -1,0 +1,357 @@
+{
+ "id": "l-1-2-2",
+ "tag": "WRITING · END MARKS",
+ "title": "Pick the end mark",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.2-2",
+  "name": "Use end punctuation correctly",
+  "slip": "Puts a period on every sentence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "End mark",
+  "problem": "Which end mark? \"Can you help me\"",
+  "kid_answer": "",
+  "answer": "?",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Telling: period. Asking: question mark. Strong feeling: exclamation mark.",
+ "end": "A question mark! Can you help me?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with no end mark.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Can you help me [a]"
+         ],
+         "size": "big",
+         "empty": true
+        }
+       ]
+      },
+      "Can you help me. Which end mark goes there? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which end mark fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which end mark?",
+      "options": [
+       {
+        "id": "dot",
+        "t": ".",
+        "hear": "a period"
+       },
+       {
+        "id": "q",
+        "t": "?",
+        "hear": "a question mark"
+       }
+      ],
+      "right": "q",
+      "hint": "Is it telling or asking?",
+      "reply": {
+       "dot": [
+        "Lots of kids put a period on every sentence.",
+        "But this one asks something. Asking sentences end with a question mark."
+       ],
+       "q": "Yes! It asks. Let's look at all three marks."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each kind of sentence has its own end mark.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "k",
+         "piece": "sentencekinds",
+         "at": "full",
+         "kinds": [
+          "statement",
+          "question",
+          "exclamation"
+         ],
+         "cards": [
+          "I like dogs.",
+          "Can you help me?",
+          "Look out!"
+         ],
+         "when": 0.1
+        }
+       ]
+      },
+      {
+       "t": "I like dogs. It tells. Period.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "k",
+         "card": "I like dogs.",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Can you help me? It asks. Question mark.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "k",
+         "card": "Can you help me?",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Look out! A warning, with strong feeling. Exclamation mark.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "k",
+         "card": "Look out!",
+         "bin": 2,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "k"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Look out [a]"
+       ],
+       "size": "big",
+       "empty": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Look out. Pick the end mark."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Look out ___",
+      "tiles": [
+       ".",
+       "?",
+       "!"
+      ],
+      "right": "!",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "It's a warning, said with strong feeling.",
+      "not_yet": "Not quite yet. A warning needs a mark that shouts.",
+      "after": "Look out! An exclamation mark."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Telling: period. Asking: question mark. Strong feeling: exclamation mark!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Can you help me [a]"
+       ],
+       "size": "big",
+       "empty": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Can you help me. Which end mark?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Can you help me ___",
+      "tiles": [
+       ".",
+       "?",
+       "!"
+      ],
+      "right": "?",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "It asks something.",
+      "not_yet": "Not quite yet. Asking sentences end with a question mark.",
+      "after": [
+       {
+        "t": "A question mark! Can you help me?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The end mark tells the reader how to say it."
+    }
+   ]
+  }
+ ]
+}
