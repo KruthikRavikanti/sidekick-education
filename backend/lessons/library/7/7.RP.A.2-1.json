@@ -1,0 +1,554 @@
+{
+ "id": "g7-rpa2-1",
+ "tag": "PROPORTIONAL · TABLES AND GRAPHS",
+ "title": "Same ratio, through zero",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.RP.A.2-1",
+  "name": "Decide if a relationship is proportional from a table or graph",
+  "slip": "Calls any straight line proportional"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Proportional?",
+  "problem": "Table: x = 1, 2, 3 and y = 4, 8, 12. Proportional? What about x = 1, 2, 3 and y = 3, 5, 7? A line goes through (0, 2) and (1, 4). Proportional?",
+  "kid_answer": "",
+  "answer": "First yes (y/x is always 4); second no; the line, no",
+  "open": true
+ },
+ "facts": [
+  "3 ÷ 1 = 3",
+  "6 ÷ 2 = 3",
+  "9 ÷ 3 = 3",
+  "5 ÷ 2 = 2.5",
+  "4 ÷ 1 = 4",
+  "8 ÷ 2 = 4",
+  "12 ÷ 3 = 4",
+  "2 × 3 + 1 = 7"
+ ],
+ "trick": "A proportional relationship has the same y ÷ x every time. Its graph is a straight line through (0, 0).",
+ "end": "Same ratio, through zero!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 4,
+         "ymin": 0,
+         "ymax": 10,
+         "ystep": 2
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "through": [
+          [
+           0,
+           2
+          ],
+          [
+           4,
+           10
+          ]
+         ]
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 2
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 1,
+         "y": 4
+        }
+       ]
+      },
+      "A straight line through (0, 2) and (1, 4)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is every straight line proportional?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every one?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Where does a proportional line start?",
+      "reply": {
+       "yes": [
+        "Lots of kids think straight means proportional.",
+        "It also has to go through (0, 0)."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's a table. x is 1, 2, 3 and y is 3, 6, 9.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "x",
+          "y",
+          "y ÷ x"
+         ],
+         "rows": [
+          [
+           "1",
+           "3",
+           "[a]"
+          ],
+          [
+           "2",
+           "6",
+           "[b]"
+          ],
+          [
+           "3",
+           "9",
+           "[c]"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Divide each y by its x. It's 3 every time.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "a",
+         "value": 3,
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "b",
+         "value": 3,
+         "when": 0.5
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "c",
+         "value": 3,
+         "when": 0.7
+        }
+       ]
+      },
+      "The same ratio every time means it's proportional.",
+      {
+       "t": "Its graph is a straight line through (0, 0).",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 4,
+         "ymin": 0,
+         "ymax": 10,
+         "ystep": 2
+        },
+        {
+         "op": "point",
+         "id": "w2",
+         "x": 1,
+         "y": 3,
+         "when": 0.2
+        },
+        {
+         "op": "point",
+         "id": "w2",
+         "x": 2,
+         "y": 6,
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "w2",
+         "x": 3,
+         "y": 9,
+         "when": 0.4
+        },
+        {
+         "op": "line",
+         "id": "w2",
+         "through": [
+          [
+           0,
+           0
+          ],
+          [
+           3,
+           9
+          ]
+         ],
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "A line that starts above 0, like y = 2x + 1, is not proportional.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w2",
+         "through": [
+          [
+           0,
+           1
+          ],
+          [
+           3,
+           7
+          ]
+         ],
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "x",
+        "y",
+        "y ÷ x"
+       ],
+       "rows": [
+        [
+         "1",
+         "3",
+         "[a]"
+        ],
+        [
+         "2",
+         "5",
+         "[b]"
+        ],
+        [
+         "3",
+         "7",
+         "[c]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! x is 1, 2, 3 and y is 3, 5, 7. Is it proportional?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Proportional?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Divide each y by its x. Is it the same each time?",
+      "not_yet": "Not quite yet. y ÷ x is 3, then 2.5, then even less. It changes, so it's not proportional.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "a",
+        "value": 3
+       },
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "b",
+        "value": 2.5
+       },
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "c",
+        "value": "7/3"
+       }
+      ],
+      "after": "Not proportional!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A proportional relationship has the same y ÷ x every time. Its graph is a straight line through (0, 0)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 4,
+       "ymin": 0,
+       "ymax": 10,
+       "ystep": 2
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "through": [
+        [
+         0,
+         2
+        ],
+        [
+         4,
+         10
+        ]
+       ]
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 0,
+       "y": 2
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 1,
+       "y": 4
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A line goes through (0, 2) and (1, 4). Is it proportional?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Proportional?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the line go through (0, 0)?",
+      "not_yet": "Not quite yet. The line starts at 2, not at 0, so it's not proportional.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 0,
+        "y": 0,
+        "label": "(0, 0)",
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same ratio, through zero!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same ratio, through zero."
+    }
+   ]
+  }
+ ]
+}

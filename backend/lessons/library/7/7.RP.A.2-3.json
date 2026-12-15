@@ -1,0 +1,431 @@
+{
+ "id": "g7-rpa2-3",
+ "tag": "PROPORTIONAL · EQUATIONS",
+ "title": "Multiply by the constant",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.RP.A.2-3",
+  "name": "Write equations y = kx",
+  "slip": "Writes y = x + k"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ticket costs",
+  "problem": "Each ticket costs 7 dollars. Write an equation for total cost t of n tickets. y is proportional to x with constant 2.5. Equation?",
+  "kid_answer": "",
+  "answer": "t = 7n; y = 2.5x",
+  "open": true
+ },
+ "facts": [
+  "3 × 2 = 6",
+  "2 + 3 = 5",
+  "7 × 2 = 14",
+  "2 + 7 = 9"
+ ],
+ "trick": "In a proportional relationship, y is always k times x. Write y = kx, then check it with one row of the table.",
+ "end": "Multiply by the constant!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a table.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "tickets n",
+          "cost t"
+         ],
+         "rows": [
+          [
+           "1",
+           "7"
+          ],
+          [
+           "2",
+           "14"
+          ],
+          [
+           "3",
+           "21"
+          ]
+         ]
+        }
+       ]
+      },
+      "Each ticket costs 7 dollars."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the equation t = n + 7?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "t = n + 7?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Try it with 2 tickets.",
+      "reply": {
+       "yes": [
+        "Lots of kids add the 7.",
+        "Check 2 tickets: n + 7 gives 9, but they cost 14."
+       ],
+       "no": "Right! Let's write it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try notebooks that cost 3 dollars each.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "n",
+          "t"
+         ],
+         "rows": [
+          [
+           "1",
+           "3"
+          ],
+          [
+           "2",
+           "6"
+          ],
+          [
+           "3",
+           "9"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Each time, t is 3 times n.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "w",
+         "part": "r1",
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "So the equation is t = 3n.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "t = 3n"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Check: n + 3 would give 5 for 2 notebooks, not 6.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w2",
+         "text": "n + 3 gives 5, not 6",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "k = 2.5"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! y is proportional to x, with constant 2.5. Which equation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "y = 2.5x",
+        "hear": "y = 2.5x"
+       },
+       {
+        "id": "no",
+        "t": "y = x + 2.5",
+        "hear": "y = x + 2.5"
+       }
+      ],
+      "right": "ok",
+      "hint": "Proportional means y is k times x.",
+      "not_yet": "Not quite yet. Proportional means multiply: y = 2.5x.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "y = 2.5x"
+       }
+      ],
+      "after": "y = 2.5x!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In a proportional relationship, y is always k times x. Write y = kx, then check it with one row of the table!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "tickets n",
+        "cost t"
+       ],
+       "rows": [
+        [
+         "1",
+         "7"
+        ],
+        [
+         "2",
+         "14"
+        ],
+        [
+         "3",
+         "21"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Each ticket costs 7 dollars. Which equation gives the cost t of n tickets?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "t = 7n",
+        "hear": "t = 7n"
+       },
+       {
+        "id": "no",
+        "t": "t = n + 7",
+        "hear": "t = n + 7"
+       }
+      ],
+      "right": "ok",
+      "hint": "Check it with 2 tickets.",
+      "not_yet": "Not quite yet. 2 tickets cost 14, and 7 × 2 = 14. So t = 7n.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "t = 7n",
+         "7 × 2 = 14"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Multiply by the constant!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Multiply by the constant."
+    }
+   ]
+  }
+ ]
+}

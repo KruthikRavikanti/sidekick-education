@@ -1,0 +1,383 @@
+{
+ "id": "g7-rpa3-2",
+ "tag": "PERCENT · SALES AND TIPS",
+ "title": "Find the part, then add or take",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.RP.A.3-2",
+  "name": "Solve tax, tip, discount, interest problems",
+  "slip": "Takes the percent off as dollars"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "On sale",
+  "problem": "A 60-dollar jacket is 25% off. What is the sale price? A 40-dollar meal with a 15% tip costs how much?",
+  "kid_answer": "",
+  "answer": "45 dollars; 46 dollars",
+  "open": true
+ },
+ "facts": [
+  "80 × 0.1 = 8",
+  "80 - 8 = 72",
+  "40 × 0.15 = 6",
+  "40 + 6 = 46",
+  "60 × 0.25 = 15",
+  "60 - 15 = 45",
+  "60 - 25 = 35"
+ ],
+ "trick": "A percent is a part of the price, not a number of dollars. Find that part first, then take it off or add it on.",
+ "end": "Find the part, then add or take!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a receipt.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "receipt",
+         "at": "full",
+         "items": [
+          {
+           "t": "Jacket",
+           "price": 60
+          }
+         ]
+        },
+        {
+         "op": "subtotal",
+         "id": "p"
+        }
+       ]
+      },
+      "A 60 dollar jacket is 25 percent off."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 25 percent off the same as 25 dollars off?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "25 dollars off?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "25 percent is a part of the price.",
+      "reply": {
+       "yes": [
+        "Lots of kids take off 25 dollars.",
+        "25 percent of 60 dollars is 15 dollars."
+       ],
+       "no": "Right! Let's find the part."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try 80 dollar shoes at 10 percent off.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "receipt",
+         "at": "full",
+         "items": [
+          {
+           "t": "Shoes",
+           "price": 80
+          }
+         ]
+        },
+        {
+         "op": "subtotal",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "10 percent of 80 is 8 dollars.",
+       "do": [
+        {
+         "op": "discount",
+         "id": "w",
+         "pct": 10,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Take it off: 80 − 8 = 72 dollars.",
+       "do": [
+        {
+         "op": "total",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "Find the part first, then take it off."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "receipt",
+       "at": "full",
+       "items": [
+        {
+         "t": "Meal",
+         "price": 40
+        }
+       ]
+      },
+      {
+       "op": "subtotal",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A 40 dollar meal with a 15 percent tip. How much in all?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Dollars",
+      "right": 46,
+      "proof": "40 + 6 = 46",
+      "tiles": [
+       46,
+       55,
+       6
+      ],
+      "slip": 55,
+      "then": [
+       {
+        "op": "tip",
+        "id": "y",
+        "pct": 15
+       },
+       {
+        "op": "total",
+        "id": "y"
+       }
+      ],
+      "hint": "15 percent of 40 is 10 percent plus 5 percent.",
+      "not_yet": "Not quite yet. 15 percent of 40 is 6 dollars. 40 + 6 = 46.",
+      "after": "46 dollars!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A percent is a part of the price, not a number of dollars. Find that part first, then take it off or add it on!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "receipt",
+       "at": "full",
+       "items": [
+        {
+         "t": "Jacket",
+         "price": 60
+        }
+       ]
+      },
+      {
+       "op": "subtotal",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "A 60 dollar jacket is 25 percent off. What is the sale price?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Dollars",
+      "right": 45,
+      "proof": "60 - 15 = 45",
+      "tiles": [
+       45,
+       35,
+       15
+      ],
+      "slip": 35,
+      "then": [
+       {
+        "op": "discount",
+        "id": "f",
+        "pct": 25
+       },
+       {
+        "op": "total",
+        "id": "f"
+       }
+      ],
+      "hint": "25 percent is one fourth of the price.",
+      "not_yet": "Not quite yet. 25 percent of 60 is 15 dollars. 60 − 15 = 45.",
+      "after": [
+       {
+        "t": "Find the part, then add or take!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the part, then add or take."
+    }
+   ]
+  }
+ ]
+}

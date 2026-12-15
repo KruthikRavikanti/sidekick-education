@@ -465,3 +465,12 @@ ok('write: a long line is fine at small size', run('write', { lines: ['The exper
   ok('prismbase: rect, V = base × height = 60', q.text.includes('V = base × height') && q.text.includes('V = 60 cubic units') && q.text.includes('side face'), q.text);
   refuses('prismbase: refuses a length of 0', () => run('prismbase', { base: 'tri', B: 5, len: 0 }));
 }
+
+// percentchange: names for the bars and a word for the percent
+{
+  const r = run('percentchange', { from: 40, to: 50, names: ['actual', 'guess'], word: 'error' }, [{ op: 'change' }, { op: 'percent' }]);
+  ok('percentchange: actual and guess, 25% error', r.text.includes('actual') && r.text.includes('guess') && r.text.includes('25% error') && !r.text.includes('was'), r.text);
+  const d = run('percentchange', { from: 80, to: 60 }, [{ op: 'percent' }]);
+  ok('percentchange: default words unchanged', d.text.includes('was') && d.text.includes('25% less'), d.text);
+  refuses('percentchange: refuses three names', () => run('percentchange', { from: 4, to: 5, names: ['a', 'b', 'c'] }));
+}

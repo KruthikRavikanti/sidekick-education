@@ -970,15 +970,15 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 969,7.NS.A.2-4,7,Math,The Number System,Multiply and divide rational numbers,Convert fractions to decimals with long division; terminating or repeating,done,7/7.NS.A.2-4.json,pass,pass,2026-12-15 15:03,Grade 7 number system: signed numbers
 970,7.NS.A.3-1,7,Math,The Number System,Problems with rational numbers,Solve real problems with all four operations on rational numbers,done,7/7.NS.A.3-1.json,pass,pass,2026-12-15 15:04,Grade 7 number system: signed numbers
 971,7.NS.A.3-2,7,Math,The Number System,Problems with rational numbers,Use estimation to check,done,7/7.NS.A.3-2.json,pass,pass,2026-12-15 15:01,Grade 7 number system: signed numbers
-972,7.RP.A.1-1,7,Math,Ratios & Proportional Relationships,Unit rates with fractions,Compute unit rates from ratios of fractions,todo,7/7.RP.A.1-1.json,,,,
-973,7.RP.A.1-2,7,Math,Ratios & Proportional Relationships,Unit rates with fractions,Interpret the unit rate in context,todo,7/7.RP.A.1-2.json,,,,
-974,7.RP.A.2-1,7,Math,Ratios & Proportional Relationships,Proportional relationships,Decide if a relationship is proportional from a table or graph,todo,7/7.RP.A.2-1.json,,,,
-975,7.RP.A.2-2,7,Math,Ratios & Proportional Relationships,Proportional relationships,Find the constant of proportionality,todo,7/7.RP.A.2-2.json,,,,
-976,7.RP.A.2-3,7,Math,Ratios & Proportional Relationships,Proportional relationships,Write equations y = kx,todo,7/7.RP.A.2-3.json,,,,
-977,7.RP.A.2-4,7,Math,Ratios & Proportional Relationships,Proportional relationships,"Explain what (0,0) and (1, r) mean on the graph",todo,7/7.RP.A.2-4.json,,,,
-978,7.RP.A.3-1,7,Math,Ratios & Proportional Relationships,Multistep ratio and percent problems,Solve percent increase and decrease problems,todo,7/7.RP.A.3-1.json,,,,
-979,7.RP.A.3-2,7,Math,Ratios & Proportional Relationships,Multistep ratio and percent problems,"Solve tax, tip, discount, interest problems",todo,7/7.RP.A.3-2.json,,,,
-980,7.RP.A.3-3,7,Math,Ratios & Proportional Relationships,Multistep ratio and percent problems,Find percent error,todo,7/7.RP.A.3-3.json,,,,
+972,7.RP.A.1-1,7,Math,Ratios & Proportional Relationships,Unit rates with fractions,Compute unit rates from ratios of fractions,done,7/7.RP.A.1-1.json,pass,pass,2026-12-15 15:09,Grade 7 ratios and percents
+973,7.RP.A.1-2,7,Math,Ratios & Proportional Relationships,Unit rates with fractions,Interpret the unit rate in context,done,7/7.RP.A.1-2.json,pass,pass,2026-12-15 15:12,Grade 7 ratios and percents
+974,7.RP.A.2-1,7,Math,Ratios & Proportional Relationships,Proportional relationships,Decide if a relationship is proportional from a table or graph,done,7/7.RP.A.2-1.json,pass,pass,2026-12-15 15:12,Grade 7 ratios and percents
+975,7.RP.A.2-2,7,Math,Ratios & Proportional Relationships,Proportional relationships,Find the constant of proportionality,done,7/7.RP.A.2-2.json,pass,pass,2026-12-15 15:10,Grade 7 ratios and percents
+976,7.RP.A.2-3,7,Math,Ratios & Proportional Relationships,Proportional relationships,Write equations y = kx,done,7/7.RP.A.2-3.json,pass,pass,2026-12-15 15:13,Grade 7 ratios and percents
+977,7.RP.A.2-4,7,Math,Ratios & Proportional Relationships,Proportional relationships,"Explain what (0,0) and (1, r) mean on the graph",done,7/7.RP.A.2-4.json,pass,pass,2026-12-15 15:11,Grade 7 ratios and percents
+978,7.RP.A.3-1,7,Math,Ratios & Proportional Relationships,Multistep ratio and percent problems,Solve percent increase and decrease problems,done,7/7.RP.A.3-1.json,pass,pass,2026-12-15 15:11,Grade 7 ratios and percents
+979,7.RP.A.3-2,7,Math,Ratios & Proportional Relationships,Multistep ratio and percent problems,"Solve tax, tip, discount, interest problems",done,7/7.RP.A.3-2.json,pass,pass,2026-12-15 15:11,Grade 7 ratios and percents
+980,7.RP.A.3-3,7,Math,Ratios & Proportional Relationships,Multistep ratio and percent problems,Find percent error,done,7/7.RP.A.3-3.json,pass,pass,2026-12-15 15:11,Grade 7 ratios and percents
 981,7.SP.A.1-1,7,Math,Statistics & Probability,Samples and populations,Know a sample can represent a population,todo,7/7.SP.A.1-1.json,,,,
 982,7.SP.A.1-2,7,Math,Statistics & Probability,Samples and populations,Know random sampling gives representative samples,todo,7/7.SP.A.1-2.json,,,,
 983,7.SP.A.2-1,7,Math,Statistics & Probability,Inferences from random samples,Estimate a population value from a sample,todo,7/7.SP.A.2-1.json,,,,

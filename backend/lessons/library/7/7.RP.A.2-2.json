@@ -1,0 +1,420 @@
+{
+ "id": "g7-rpa2-2",
+ "tag": "PROPORTIONAL · THE CONSTANT",
+ "title": "y over x, for one x",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.RP.A.2-2",
+  "name": "Find the constant of proportionality",
+  "slip": "Divides x by y instead of y by x"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find k",
+  "problem": "y is proportional to x and y = 15 when x = 6. What is the constant of proportionality? 4 pounds cost 10 dollars. Constant in dollars per pound?",
+  "kid_answer": "",
+  "answer": "2.5; 2.5",
+  "open": true
+ },
+ "facts": [
+  "12 ÷ 3 = 4",
+  "6 × 4 = 24",
+  "24 ÷ 6 = 4",
+  "10 ÷ 4 = 2.5",
+  "15 ÷ 6 = 2.5",
+  "6 ÷ 15 = 0.4"
+ ],
+ "trick": "The constant of proportionality is y divided by x. It tells how much y goes with 1 x.",
+ "end": "y over x, for one x!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "y = 15 when x = 6"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "y is proportional to x. When x is 6, y is 15."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the constant 6 divided by 15?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "6 ÷ 15?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The constant tells how much y for 1 x.",
+      "reply": {
+       "yes": [
+        "Lots of kids divide the other way.",
+        "The constant is y divided by x: 15 ÷ 6."
+       ],
+       "no": "Right! y divided by x."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try y = 12 when x = 3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "doubleline",
+         "at": "full",
+         "top": {
+          "label": "x",
+          "values": [
+           0,
+           1,
+           3
+          ]
+         },
+         "bottom": {
+          "label": "y",
+          "values": [
+           0,
+           "?",
+           12
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "t": "Find y for 1 x. Divide 12 by 3: 4.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "w",
+         "from": 2,
+         "to": 1,
+         "label": "÷ 3",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "b1",
+         "value": 4,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "So k = y ÷ x = 12 ÷ 3 = 4.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "k = y ÷ x",
+          "= 12 ÷ 3 = 4"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Check: 6 x's would give 24, and 24 ÷ 6 is 4 too."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "pounds",
+        "values": [
+         0,
+         1,
+         4
+        ]
+       },
+       "bottom": {
+        "label": "dollars",
+        "values": [
+         0,
+         "?",
+         10
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 4 pounds cost 10 dollars. How many dollars per pound?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Dollars per pound",
+      "right": 2.5,
+      "proof": "10 ÷ 4 = 2.5",
+      "tiles": [
+       2.5,
+       0.4,
+       40
+      ],
+      "slip": 0.4,
+      "then": [
+       {
+        "op": "hop",
+        "id": "y",
+        "from": 2,
+        "to": 1,
+        "label": "÷ 4"
+       },
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "b1",
+        "value": 2.5
+       }
+      ],
+      "hint": "Dollars divided by pounds.",
+      "not_yet": "Not quite yet. 10 ÷ 4 = 2.5 dollars for each pound.",
+      "after": "2.5 dollars per pound!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The constant of proportionality is y divided by x. It tells how much y goes with 1 x!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "x",
+        "values": [
+         0,
+         1,
+         6
+        ]
+       },
+       "bottom": {
+        "label": "y",
+        "values": [
+         0,
+         "?",
+         15
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "y is 15 when x is 6. What is the constant?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "k",
+      "right": 2.5,
+      "proof": "15 ÷ 6 = 2.5",
+      "tiles": [
+       2.5,
+       0.4,
+       9
+      ],
+      "slip": 0.4,
+      "then": [
+       {
+        "op": "hop",
+        "id": "f",
+        "from": 2,
+        "to": 1,
+        "label": "÷ 6"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "b1",
+        "value": 2.5
+       }
+      ],
+      "hint": "y divided by x.",
+      "not_yet": "Not quite yet. k = y ÷ x = 15 ÷ 6 = 2.5.",
+      "after": [
+       {
+        "t": "y over x, for one x!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "y over x, for one x."
+    }
+   ]
+  }
+ ]
+}

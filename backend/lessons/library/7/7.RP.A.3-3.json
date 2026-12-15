@@ -1,0 +1,368 @@
+{
+ "id": "g7-rpa3-3",
+ "tag": "PERCENT · ERROR",
+ "title": "Divide by the actual",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.RP.A.3-3",
+  "name": "Find percent error",
+  "slip": "Divides by the estimate instead of the actual amount"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Good guess?",
+  "problem": "You estimate 50 people; 40 come. What is the percent error? A scale reads 10.5 kg for a true 10 kg. Percent error?",
+  "kid_answer": "",
+  "answer": "25%; 5%",
+  "open": true
+ },
+ "facts": [
+  "30 - 25 = 5",
+  "5 ÷ 25 × 100 = 20",
+  "10.5 - 10 = 0.5",
+  "0.5 ÷ 10 × 100 = 5",
+  "50 - 40 = 10",
+  "10 ÷ 40 × 100 = 25",
+  "10 ÷ 50 × 100 = 20"
+ ],
+ "trick": "Percent error is how far off you were, divided by the actual amount. Compare with what really happened.",
+ "end": "Divide by the actual!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a guess.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "percentchange",
+         "at": "full",
+         "from": 40,
+         "to": 50,
+         "names": [
+          "actual",
+          "estimate"
+         ],
+         "word": "error"
+        }
+       ]
+      },
+      "You guessed 50 people. 40 came."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do you divide the error by your estimate, 50?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Divide by 50?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Compare with what really happened.",
+      "reply": {
+       "yes": [
+        "Lots of kids divide by the estimate.",
+        "Percent error compares with the actual amount, 40."
+       ],
+       "no": "Right! Divide by the actual amount."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try: you guess 30 people, and 25 come.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "percentchange",
+         "at": "full",
+         "from": 25,
+         "to": 30,
+         "names": [
+          "actual",
+          "estimate"
+         ],
+         "word": "error"
+        }
+       ]
+      },
+      {
+       "t": "You were off by 5.",
+       "do": [
+        {
+         "op": "change",
+         "id": "w",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Compare with the actual 25: 5 out of 25 is 20%.",
+       "do": [
+        {
+         "op": "percent",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      "That's a 20% error."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "percentchange",
+       "at": "full",
+       "from": 10,
+       "to": 10.5,
+       "unit": "kg",
+       "names": [
+        "true",
+        "reading"
+       ],
+       "word": "error"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A scale reads 10.5 kg for a true 10 kg. What's the percent error?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Percent",
+      "right": 5,
+      "proof": "0.5 ÷ 10 × 100 = 5",
+      "tiles": [
+       5,
+       0.5,
+       4.8
+      ],
+      "slip": 4.8,
+      "then": [
+       {
+        "op": "change",
+        "id": "y"
+       },
+       {
+        "op": "percent",
+        "id": "y"
+       }
+      ],
+      "hint": "The scale is off by 0.5. Compare with the true 10.",
+      "not_yet": "Not quite yet. 0.5 out of 10 is 5%.",
+      "after": "5%!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Percent error is how far off you were, divided by the actual amount. Compare with what really happened!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "percentchange",
+       "at": "full",
+       "from": 40,
+       "to": 50,
+       "names": [
+        "actual",
+        "estimate"
+       ],
+       "word": "error"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "You guessed 50 people, and 40 came. What is the percent error?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Percent",
+      "right": 25,
+      "proof": "10 ÷ 40 × 100 = 25",
+      "tiles": [
+       25,
+       20,
+       10
+      ],
+      "slip": 20,
+      "then": [
+       {
+        "op": "change",
+        "id": "f"
+       },
+       {
+        "op": "percent",
+        "id": "f"
+       }
+      ],
+      "hint": "You were off by 10. Compare with the actual 40.",
+      "not_yet": "Not quite yet. You were off by 10, and 10 out of the actual 40 is 25%.",
+      "after": [
+       {
+        "t": "Divide by the actual!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Divide by the actual."
+    }
+   ]
+  }
+ ]
+}

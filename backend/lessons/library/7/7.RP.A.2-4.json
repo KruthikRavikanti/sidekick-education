@@ -1,0 +1,454 @@
+{
+ "id": "g7-rpa2-4",
+ "tag": "PROPORTIONAL · READING POINTS",
+ "title": "Over first, then up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.RP.A.2-4",
+  "name": "Explain what (0,0) and (1, r) mean on the graph",
+  "slip": "Reads a point the wrong way round"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cost graph",
+  "problem": "On a graph of cost vs pounds, what does the point (1, 2.5) mean? What does (0, 0) mean on that graph?",
+  "kid_answer": "",
+  "answer": "1 pound costs $2.50; 0 pounds cost 0 dollars",
+  "open": true
+ },
+ "facts": [
+  "3 × 1 = 3"
+ ],
+ "trick": "Read a point as (x, y): first the bottom scale, then up. The point (1, r) shows the unit rate.",
+ "end": "Over first, then up!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 5,
+         "ymin": 0,
+         "ymax": 12.5,
+         "ystep": 2.5,
+         "xlabel": "pounds",
+         "ylabel": "dollars"
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "through": [
+          [
+           0,
+           0
+          ],
+          [
+           5,
+           12.5
+          ]
+         ]
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 1,
+         "y": 2.5
+        }
+       ]
+      },
+      "A graph of cost against pounds."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the point (1, 2.5) mean 1 dollar buys 2.5 pounds?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1 dollar?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which scale is along the bottom?",
+      "reply": {
+       "yes": [
+        "Lots of kids read the point backward.",
+        "x comes first: 1 pound. y is the cost: 2.5 dollars."
+       ],
+       "no": "Right! Let's read it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's a walk at a steady speed: hours along, miles up.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 5,
+         "ymin": 0,
+         "ymax": 15,
+         "ystep": 3,
+         "xlabel": "hours",
+         "ylabel": "miles"
+        },
+        {
+         "op": "line",
+         "id": "w",
+         "through": [
+          [
+           0,
+           0
+          ],
+          [
+           5,
+           15
+          ]
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Point (1, 3) means in 1 hour, you walk 3 miles.",
+       "do": [
+        {
+         "op": "point",
+         "id": "w",
+         "x": 1,
+         "y": 3,
+         "label": "(1, 3)",
+         "color": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      "That's the unit rate: 3 miles per hour.",
+      {
+       "t": "Point (0, 0) means in 0 hours, you walk 0 miles.",
+       "do": [
+        {
+         "op": "point",
+         "id": "w",
+         "x": 0,
+         "y": 0,
+         "label": "(0, 0)",
+         "color": "sun",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 5,
+       "ymin": 0,
+       "ymax": 12.5,
+       "ystep": 2.5,
+       "xlabel": "pounds",
+       "ylabel": "dollars"
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "through": [
+        [
+         0,
+         0
+        ],
+        [
+         5,
+         12.5
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does (0, 0) mean on the cost graph?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(0, 0)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "0 pounds cost 0 dollars",
+        "hear": "0 pounds cost 0 dollars"
+       },
+       {
+        "id": "no",
+        "t": "1 pound is free",
+        "hear": "1 pound is free"
+       }
+      ],
+      "right": "ok",
+      "hint": "x is pounds and y is dollars.",
+      "not_yet": "Not quite yet. x is 0 pounds and y is 0 dollars. Buy nothing, pay nothing.",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "x": 0,
+        "y": 0,
+        "label": "(0, 0)",
+        "color": "sun"
+       }
+      ],
+      "after": "Buy nothing, pay nothing!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read a point as (x, y): first the bottom scale, then up. The point (1, r) shows the unit rate!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 5,
+       "ymin": 0,
+       "ymax": 12.5,
+       "ystep": 2.5,
+       "xlabel": "pounds",
+       "ylabel": "dollars"
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "through": [
+        [
+         0,
+         0
+        ],
+        [
+         5,
+         12.5
+        ]
+       ]
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 1,
+       "y": 2.5
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the point (1, 2.5) mean on the cost graph?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(1, 2.5)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1 pound costs $2.50",
+        "hear": "1 pound costs 2 dollars and 50 cents"
+       },
+       {
+        "id": "no",
+        "t": "1 dollar buys 2.5 pounds",
+        "hear": "1 dollar buys 2.5 pounds"
+       }
+      ],
+      "right": "ok",
+      "hint": "x first: pounds. Then y: dollars.",
+      "not_yet": "Not quite yet. x is 1 pound and y is 2.5 dollars. So 1 pound costs $2.50.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 1,
+        "y": 2.5,
+        "label": "(1, 2.5)",
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Over first, then up!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Over first, then up."
+    }
+   ]
+  }
+ ]
+}

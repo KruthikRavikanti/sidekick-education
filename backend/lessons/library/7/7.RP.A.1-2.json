@@ -1,0 +1,455 @@
+{
+ "id": "g7-rpa1-2",
+ "tag": "RATES · UNITS",
+ "title": "Per means for each 1",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.RP.A.1-2",
+  "name": "Interpret the unit rate in context",
+  "slip": "Gives the rate with the units the wrong way round"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Filling a tank",
+  "problem": "A hose fills 2/3 of a tank in 1/6 hour. Give the rate with units. 1/2 pound costs 3 dollars. Rate with units?",
+  "kid_answer": "",
+  "answer": "4 tanks per hour; 6 dollars per pound",
+  "open": true
+ },
+ "facts": [
+  "4 × 1/2 = 2",
+  "2 × 3 = 6",
+  "6 × 2/3 = 4",
+  "2/3 ÷ 1/6 = 4"
+ ],
+ "trick": "Per means for each 1. Put what you count first and the 1 thing second, like tanks per hour.",
+ "end": "Per means for each 1!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a hose.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "2/3 tank in 1/6 hour"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A hose fills two thirds of a tank in one sixth of an hour."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the rate measured in hours per tank?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Hours per tank?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does the hose fill each hour?",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up which unit goes first.",
+        "The hose fills tanks, so it's tanks per hour."
+       ],
+       "no": "Right! Let's find the rate."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try a snail. It crawls one half foot in one fourth of a minute.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "doubleline",
+         "at": "full",
+         "top": {
+          "label": "minutes",
+          "values": [
+           0,
+           "1/4",
+           "2/4",
+           "3/4",
+           1
+          ]
+         },
+         "bottom": {
+          "label": "feet",
+          "values": [
+           0,
+           "1/2",
+           "?",
+           "?",
+           "?"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "t": "4 fourths make a minute, so it crawls 4 × 1/2 = 2 feet.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "b2",
+         "value": 1,
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "b3",
+         "value": "3/2",
+         "when": 0.5
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "b4",
+         "value": 2,
+         "when": 0.7
+        },
+        {
+         "op": "color",
+         "id": "w",
+         "i": 4,
+         "when": 0.8
+        }
+       ]
+      },
+      "So the rate is 2 feet per minute.",
+      "Per means for each 1. Feet are what you count, and 1 minute is the 1."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "pounds",
+        "values": [
+         0,
+         "1/2",
+         1
+        ]
+       },
+       "bottom": {
+        "label": "dollars",
+        "values": [
+         0,
+         3,
+         "?"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! One half pound costs 3 dollars. What's the rate?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rate",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "6 dollars per pound",
+        "hear": "6 dollars per pound"
+       },
+       {
+        "id": "a",
+        "t": "6 pounds per dollar",
+        "hear": "6 pounds per dollar"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does 1 whole pound cost?",
+      "not_yet": "Not quite yet. Two halves make a pound, so it costs 2 × 3 = 6 dollars per pound.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "b2",
+        "value": 6
+       },
+       {
+        "op": "color",
+        "id": "y",
+        "i": 2
+       }
+      ],
+      "after": "6 dollars per pound!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Per means for each 1. Put what you count first and the 1 thing second, like tanks per hour!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "hours",
+        "values": [
+         0,
+         "1/6",
+         "2/6",
+         "3/6",
+         "4/6",
+         "5/6",
+         1
+        ]
+       },
+       "bottom": {
+        "label": "tanks",
+        "values": [
+         0,
+         "2/3",
+         "?",
+         "?",
+         "?",
+         "?",
+         "?"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Two thirds of a tank in one sixth of an hour. What is the rate?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rate",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4 tanks per hour",
+        "hear": "4 tanks per hour"
+       },
+       {
+        "id": "a",
+        "t": "4 hours per tank",
+        "hear": "4 hours per tank"
+       }
+      ],
+      "right": "ok",
+      "hint": "6 sixths make an hour.",
+      "not_yet": "Not quite yet. 6 sixths make an hour, so 6 × 2/3 = 4 tanks per hour.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "b2",
+        "value": "4/3"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "b3",
+        "value": 2
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "b4",
+        "value": "8/3"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "b5",
+        "value": "10/3"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "b6",
+        "value": 4
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "i": 6
+       }
+      ],
+      "after": [
+       {
+        "t": "Per means for each 1!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Per means for each 1."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,456 @@
+{
+ "id": "g7-rpa1-1",
+ "tag": "RATES · FRACTION RATES",
+ "title": "Scale up to 1 whole",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "7.RP.A.1-1",
+  "name": "Compute unit rates from ratios of fractions",
+  "slip": "Multiplies the two fractions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Walking speed",
+  "problem": "You walk 1/2 mile in 1/4 hour. What is your speed in miles per hour? 3/4 cup of sugar makes 1/2 batch. How much sugar per batch?",
+  "kid_answer": "",
+  "answer": "2 miles per hour; 1 1/2 cups",
+  "open": true
+ },
+ "facts": [
+  "4 × 3/4 = 3",
+  "3/4 ÷ 1/4 = 3",
+  "2 × 3/4 = 6/4",
+  "6/4 = 3/2",
+  "4 × 1/2 = 2",
+  "1/2 ÷ 1/4 = 2",
+  "1/2 × 1/4 = 1/8"
+ ],
+ "trick": "A unit rate is the amount for 1 whole. Scale up to 1 whole, or divide the amount by the time, even when both are fractions.",
+ "end": "Scale up to 1 whole!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a walk.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "1/2 mile in 1/4 hour"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "You walk one half mile in one fourth of an hour."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To find miles per hour, do you multiply one half by one fourth?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Multiply?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many fourths of an hour make 1 hour?",
+      "reply": {
+       "yes": [
+        "Lots of kids multiply the fractions.",
+        "That gives one eighth, much too slow. Scale up to a whole hour instead."
+       ],
+       "no": "Right! Let's scale up to 1 hour."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Let's try three fourths of a mile in one fourth of an hour.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "doubleline",
+         "at": "full",
+         "top": {
+          "label": "hours",
+          "values": [
+           0,
+           "1/4",
+           "2/4",
+           "3/4",
+           1
+          ]
+         },
+         "bottom": {
+          "label": "miles",
+          "values": [
+           0,
+           "3/4",
+           "?",
+           "?",
+           "?"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "t": "Each fourth of an hour adds three fourths of a mile.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "b2",
+         "value": "6/4",
+         "when": 0.4
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "b3",
+         "value": "9/4",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "4 fourths make 1 hour, so 4 × 3/4 = 3 miles.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "b4",
+         "value": 3,
+         "when": 0.5
+        },
+        {
+         "op": "color",
+         "id": "w",
+         "i": 4,
+         "when": 0.6
+        }
+       ]
+      },
+      "Or divide: 3/4 ÷ 1/4 = 3. That's 3 miles per hour."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "batches",
+        "values": [
+         0,
+         "1/2",
+         1
+        ]
+       },
+       "bottom": {
+        "label": "cups",
+        "values": [
+         0,
+         "3/4",
+         "?"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Three fourths cup of sugar makes one half batch. How much for a whole batch?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cups per batch",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1 1/2 cups",
+        "hear": "one and one half cups"
+       },
+       {
+        "id": "a",
+        "t": "3/8 cup",
+        "hear": "three eighths cup"
+       },
+       {
+        "id": "b",
+        "t": "3/4 cup",
+        "hear": "three fourths cup"
+       }
+      ],
+      "right": "ok",
+      "hint": "Two halves make a whole batch.",
+      "not_yet": "Not quite yet. Two halves make a batch, so double three fourths: six fourths, or one and one half cups.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "b2",
+        "value": "6/4"
+       },
+       {
+        "op": "color",
+        "id": "y",
+        "i": 2
+       }
+      ],
+      "after": "1 1/2 cups!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A unit rate is the amount for 1 whole. Scale up to 1 whole, or divide the amount by the time, even when both are fractions!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "doubleline",
+       "at": "full",
+       "top": {
+        "label": "hours",
+        "values": [
+         0,
+         "1/4",
+         "2/4",
+         "3/4",
+         1
+        ]
+       },
+       "bottom": {
+        "label": "miles",
+        "values": [
+         0,
+         "1/2",
+         "?",
+         "?",
+         "?"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "You walk one half mile in one fourth of an hour. What is your speed?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Speed",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2 miles per hour",
+        "hear": "2 miles per hour"
+       },
+       {
+        "id": "a",
+        "t": "1/8 mile per hour",
+        "hear": "one eighth mile per hour"
+       },
+       {
+        "id": "b",
+        "t": "1/2 mile per hour",
+        "hear": "one half mile per hour"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many fourths of an hour make 1 hour?",
+      "not_yet": "Not quite yet. 4 fourths make an hour, so 4 × 1/2 = 2 miles in an hour.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "b2",
+        "value": 1
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "b3",
+        "value": "3/2"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "b4",
+        "value": 2
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "i": 4
+       }
+      ],
+      "after": [
+       {
+        "t": "Scale up to 1 whole!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Scale up to 1 whole."
+    }
+   ]
+  }
+ ]
+}

@@ -562,3 +562,9 @@
 - numberline dots without a key "k" replace each other. Give each dot its own k when more than one should stay up (the generator now does this for you).
 - signs and repeating write their working at normal size; repeating says "repeats" or "stops" under the working instead of beside it, so long lines no longer run into it.
 - Speech says "negative 5" for a value and "minus" for taking away; the board shows the symbols.
+
+## Grade 7 math 5: ratios, rates and percents (7.RP.A.1-1 to 7.RP.A.3-3). 7.RP is complete.
+
+- percentchange takes names for its two bars (like actual and estimate) and a word for the percent (like error), so it also serves percent error. The default words are unchanged. Three tests.
+- Turn cards with three long choices do not fit; keep long choices to two.
+- A coordinate grid much taller than it is wide (like 0 to 4 across and 0 to 10 up) comes out thin. Give it a bigger y step so it is closer to square.
