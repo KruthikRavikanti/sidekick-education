@@ -1117,21 +1117,21 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1116,8.SP.A.3-2,8,Math,Statistics & Probability,Use linear models,Interpret slope and intercept in context,done,8/8.SP.A.3-2.json,pass,pass,2026-12-15 17:51,Grade 8 number system and statistics
 1117,8.SP.A.4-1,8,Math,Statistics & Probability,Two-way tables,Make two-way frequency tables,done,8/8.SP.A.4-1.json,pass,pass,2026-12-15 17:48,Grade 8 number system and statistics
 1118,8.SP.A.4-2,8,Math,Statistics & Probability,Two-way tables,Use relative frequencies to find associations,done,8/8.SP.A.4-2.json,pass,pass,2026-12-15 17:48,Grade 8 number system and statistics
-1119,L.8.1-1,8,Reading/ELA,Language,"Grammar: verbals, voice, mood","Explain gerunds, participles, infinitives",todo,8/L.8.1-1.json,,,,
-1120,L.8.1-2,8,Reading/ELA,Language,"Grammar: verbals, voice, mood",Form and use active and passive voice,todo,8/L.8.1-2.json,,,,
-1121,L.8.1-3,8,Reading/ELA,Language,"Grammar: verbals, voice, mood","Form and use indicative, imperative, interrogative, conditional, subjunctive mood",todo,8/L.8.1-3.json,,,,
-1122,L.8.1-4,8,Reading/ELA,Language,"Grammar: verbals, voice, mood",Fix inappropriate shifts in voice and mood,todo,8/L.8.1-4.json,,,,
-1123,L.8.2-1,8,Reading/ELA,Language,Punctuation and spelling,"Use punctuation (comma, ellipsis, dash) to show a pause or break",todo,8/L.8.2-1.json,,,,
-1124,L.8.2-2,8,Reading/ELA,Language,Punctuation and spelling,Use an ellipsis to show an omission,todo,8/L.8.2-2.json,,,,
-1125,L.8.2-3,8,Reading/ELA,Language,Punctuation and spelling,Spell correctly,todo,8/L.8.2-3.json,,,,
-1126,L.8.3-1,8,Reading/ELA,Language,Active/passive and mood for effect,Use active and passive voice and conditional and subjunctive mood for effect,todo,8/L.8.3-1.json,,,,
-1127,L.8.4-1,8,Reading/ELA,Language,Figure out word meanings,Use context as a clue,todo,8/L.8.4-1.json,,,,
-1128,L.8.4-2,8,Reading/ELA,Language,Figure out word meanings,"Use Greek or Latin affixes and roots (precede, recede, secede)",todo,8/L.8.4-2.json,,,,
-1129,L.8.4-3,8,Reading/ELA,Language,Figure out word meanings,Use references,todo,8/L.8.4-3.json,,,,
-1130,L.8.5-1,8,Reading/ELA,Language,Figurative language and connotation,"Interpret figures of speech (verbal irony, puns)",todo,8/L.8.5-1.json,,,,
-1131,L.8.5-2,8,Reading/ELA,Language,Figurative language and connotation,Use relationships between words,todo,8/L.8.5-2.json,,,,
-1132,L.8.5-3,8,Reading/ELA,Language,Figurative language and connotation,"Distinguish connotations (bullheaded, willful, firm, persistent, resolute)",todo,8/L.8.5-3.json,,,,
-1133,L.8.6-1,8,Reading/ELA,Language,Academic and domain words,Acquire and use grade-appropriate academic and domain-specific words,todo,8/L.8.6-1.json,,,,
+1119,L.8.1-1,8,Reading/ELA,Language,"Grammar: verbals, voice, mood","Explain gerunds, participles, infinitives",done,8/L.8.1-1.json,pass,pass,2026-12-15 18:02,Grade 8 language
+1120,L.8.1-2,8,Reading/ELA,Language,"Grammar: verbals, voice, mood",Form and use active and passive voice,done,8/L.8.1-2.json,pass,pass,2026-12-15 17:57,Grade 8 language
+1121,L.8.1-3,8,Reading/ELA,Language,"Grammar: verbals, voice, mood","Form and use indicative, imperative, interrogative, conditional, subjunctive mood",done,8/L.8.1-3.json,pass,pass,2026-12-15 18:03,Grade 8 language
+1122,L.8.1-4,8,Reading/ELA,Language,"Grammar: verbals, voice, mood",Fix inappropriate shifts in voice and mood,done,8/L.8.1-4.json,pass,pass,2026-12-15 17:58,Grade 8 language
+1123,L.8.2-1,8,Reading/ELA,Language,Punctuation and spelling,"Use punctuation (comma, ellipsis, dash) to show a pause or break",done,8/L.8.2-1.json,pass,pass,2026-12-15 17:58,Grade 8 language
+1124,L.8.2-2,8,Reading/ELA,Language,Punctuation and spelling,Use an ellipsis to show an omission,done,8/L.8.2-2.json,pass,pass,2026-12-15 17:59,Grade 8 language
+1125,L.8.2-3,8,Reading/ELA,Language,Punctuation and spelling,Spell correctly,done,8/L.8.2-3.json,pass,pass,2026-12-15 17:59,Grade 8 language
+1126,L.8.3-1,8,Reading/ELA,Language,Active/passive and mood for effect,Use active and passive voice and conditional and subjunctive mood for effect,done,8/L.8.3-1.json,pass,pass,2026-12-15 17:59,Grade 8 language
+1127,L.8.4-1,8,Reading/ELA,Language,Figure out word meanings,Use context as a clue,done,8/L.8.4-1.json,pass,pass,2026-12-15 18:00,Grade 8 language
+1128,L.8.4-2,8,Reading/ELA,Language,Figure out word meanings,"Use Greek or Latin affixes and roots (precede, recede, secede)",done,8/L.8.4-2.json,pass,pass,2026-12-15 18:00,Grade 8 language
+1129,L.8.4-3,8,Reading/ELA,Language,Figure out word meanings,Use references,done,8/L.8.4-3.json,pass,pass,2026-12-15 18:00,Grade 8 language
+1130,L.8.5-1,8,Reading/ELA,Language,Figurative language and connotation,"Interpret figures of speech (verbal irony, puns)",done,8/L.8.5-1.json,pass,pass,2026-12-15 18:00,Grade 8 language
+1131,L.8.5-2,8,Reading/ELA,Language,Figurative language and connotation,Use relationships between words,done,8/L.8.5-2.json,pass,pass,2026-12-15 18:01,Grade 8 language
+1132,L.8.5-3,8,Reading/ELA,Language,Figurative language and connotation,"Distinguish connotations (bullheaded, willful, firm, persistent, resolute)",done,8/L.8.5-3.json,pass,pass,2026-12-15 18:01,Grade 8 language
+1133,L.8.6-1,8,Reading/ELA,Language,Academic and domain words,Acquire and use grade-appropriate academic and domain-specific words,done,8/L.8.6-1.json,pass,pass,2026-12-15 18:01,Grade 8 language
 1134,RI.8.1-1,8,Reading/ELA,Reading: Informational Text,Cite the strongest evidence,Cite the evidence that most strongly supports analysis,todo,8/RI.8.1-1.json,,,,
 1135,RI.8.10-1,8,Reading/ELA,Reading: Informational Text,Read grades 6-8 informational texts independently,Read literary nonfiction at the high end of grades 6-8 band independently,todo,8/RI.8.10-1.json,,,,
 1136,RI.8.2-1,8,Reading/ELA,Reading: Informational Text,Central idea development,"Determine a central idea and analyze its development, including relationships to supporting ideas",todo,8/RI.8.2-1.json,,,,

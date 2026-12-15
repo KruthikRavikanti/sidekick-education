@@ -1,0 +1,382 @@
+{
+ "id": "g8-l5-1",
+ "tag": "WORDS · IRONY AND PUNS",
+ "title": "Says one thing, means another",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.5-1",
+  "name": "Interpret figures of speech (verbal irony, puns)",
+  "slip": "Misses the irony"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Lovely weather",
+  "problem": "It is pouring rain and someone says, \"Lovely weather!\" What is this called, and what do they mean? Is a pun a play on words?",
+  "kid_answer": "",
+  "answer": "Verbal irony; they mean the weather is bad; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Verbal irony says the opposite of what someone means. A pun plays with a word that has two meanings or sounds like another word.",
+ "end": "Says one thing, means another!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what someone said.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "saysmeans",
+         "at": "full",
+         "big": true,
+         "says": "\"Lovely weather!\" (in pouring rain)",
+         "means": "?",
+         "how": "?"
+        }
+       ]
+      },
+      "Someone says this in pouring rain."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this person really think the weather is lovely?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Really lovely?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What's it like outside?",
+      "reply": {
+       "yes": [
+        "Lots of kids take it at face value.",
+        "It's pouring rain. They mean the opposite."
+       ],
+       "no": "Right! They mean the opposite."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Jon drops his lunch and says, \"Great. Just what I needed.\"",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "saysmeans",
+         "at": "full",
+         "big": true,
+         "says": "\"Great. Just what I needed.\"",
+         "means": "?",
+         "how": "?"
+        }
+       ]
+      },
+      {
+       "t": "He just dropped his lunch, so he means the opposite.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "how",
+         "value": "he just dropped his lunch",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "He means this is bad. That's verbal irony.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "means",
+         "value": "this is bad",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A pun plays with two meanings: a baker who can't make enough dough.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "saysmeans",
+         "at": "full",
+         "big": true,
+         "says": "I can't make enough dough.",
+         "means": "money, and bread dough",
+         "how": "dough has two meanings"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "text",
+       "at": "full",
+       "text": "The bicycle couldn't stand up by itself. It was two tired.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The bicycle couldn't stand up by itself. It was two tired. Is that a pun or irony?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Two tired",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a pun",
+        "hear": "a pun"
+       },
+       {
+        "id": "no",
+        "t": "verbal irony",
+        "hear": "verbal irony"
+       }
+      ],
+      "right": "ok",
+      "hint": "Say two tired out loud.",
+      "not_yet": "Not quite yet. Two tired sounds like too tired, and a bike has two tires. Playing with a word like that is a pun.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "y",
+        "match": "two tired",
+        "style": "hl"
+       }
+      ],
+      "after": "A pun!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Verbal irony says the opposite of what someone means. A pun plays with a word that has two meanings or sounds like another word!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "saysmeans",
+       "at": "full",
+       "big": true,
+       "says": "\"Lovely weather!\" (in pouring rain)",
+       "means": "?",
+       "how": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What do they mean by \"Lovely weather!\"?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Lovely weather!",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "irony: it's awful",
+        "hear": "irony: it's awful"
+       },
+       {
+        "id": "no",
+        "t": "they love rain",
+        "hear": "they love rain"
+       }
+      ],
+      "right": "ok",
+      "hint": "What's the weather really like?",
+      "not_yet": "Not quite yet. It's pouring, so they mean the opposite. That's verbal irony.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "means",
+        "value": "the weather is awful"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "how",
+        "value": "it's pouring rain"
+       }
+      ],
+      "after": [
+       {
+        "t": "Says one thing, means another!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The weather is awful. Verbal irony."
+    }
+   ]
+  }
+ ]
+}

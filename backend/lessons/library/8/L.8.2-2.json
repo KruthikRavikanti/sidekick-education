@@ -1,0 +1,363 @@
+{
+ "id": "g8-l2-2",
+ "tag": "PUNCTUATION · ELLIPSIS",
+ "title": "Three dots show a cut",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.2-2",
+  "name": "Use an ellipsis to show an omission",
+  "slip": "Cuts words from a quote without showing it"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Shorten a quote",
+  "problem": "Shorten this quote with an ellipsis: \"We hold these truths, which are many, to be self-evident.\" What does an ellipsis show in a quote?",
+  "kid_answer": "",
+  "answer": "\"We hold these truths ... to be self-evident.\"; words were left out",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When you cut words from a quote, put three dots where they were. Only cut words that don't change the meaning.",
+ "end": "Three dots show a cut!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a quote.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "text",
+         "at": "full",
+         "text": "\"We hold these truths, which are many, to be self-evident.\"",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Here's a quote."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If you cut words out of a quote, should you show it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Show the cut?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "A quote should be the writer's exact words.",
+      "reply": {
+       "no": [
+        "Not quite.",
+        "A quote must show the writer's exact words. Three dots tell the reader something was cut."
+       ],
+       "yes": "Right! Three dots show the cut."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "This quote has a part we can skip: which are many.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "which are many,",
+         "style": "dim"
+        }
+       ]
+      },
+      {
+       "t": "Cut it, and put three dots where it was.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "\"We hold these truths ... to be self-evident.\""
+         ]
+        }
+       ]
+      },
+      "The three dots are an ellipsis. They tell the reader words were left out.",
+      "Only cut words that don't change the meaning."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y0",
+       "piece": "text",
+       "at": "full",
+       "text": "\"The trip, which took all day, was worth it.\"",
+       "size": "big",
+       "wide": 640
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "\"The trip ... was worth it.\""
+       },
+       "right": {
+        "title": "B",
+        "text": "\"The trip ... took all day.\""
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which shortening keeps the meaning, A or B?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Keeps meaning",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one still says the trip was worth it?",
+      "not_yet": "Not quite yet. B cuts the main point. A only cuts the extra part, so the meaning stays.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "y0",
+        "match": "which took all day,",
+        "style": "dim"
+       }
+      ],
+      "after": "A! The meaning stays."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When you cut words from a quote, put three dots where they were. Only cut words that don't change the meaning!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y0"
+      },
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"We hold these truths,",
+        "which are many,",
+        "to be self-evident.\""
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does an ellipsis show in a quote?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An ellipsis shows",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "words left out",
+        "hear": "words left out"
+       },
+       {
+        "id": "no",
+        "t": "a new speaker",
+        "hear": "a new speaker"
+       }
+      ],
+      "right": "ok",
+      "hint": "What happened to which are many?",
+      "not_yet": "Not quite yet. In a quote, the three dots show that words were left out.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "\"We hold these truths ... to be self-evident.\""
+       }
+      ],
+      "after": [
+       {
+        "t": "Three dots show a cut!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Words were left out."
+    }
+   ]
+  }
+ ]
+}

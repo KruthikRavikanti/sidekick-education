@@ -1,0 +1,368 @@
+{
+ "id": "g8-l4-3",
+ "tag": "WORDS · DICTIONARY",
+ "title": "Match the meaning to the job",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.4-3",
+  "name": "Use references",
+  "slip": "Picks the meaning that doesn't fit the sentence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Look it up",
+  "problem": "Look up \"refuse\" as a noun and a verb. Which fits \"collect the refuse\"?",
+  "kid_answer": "",
+  "answer": "Trash; to say no; the noun",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A dictionary lists meanings by job: noun, verb and more. Work out the word's job in your sentence, then pick that meaning.",
+ "end": "Match the meaning to the job!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "text",
+         "at": "full",
+         "text": "Every Monday, workers collect the refuse.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Every Monday, workers collect the refuse."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does refuse always mean to say no?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Some words have a noun and a verb that sound different.",
+      "reply": {
+       "yes": [
+        "Lots of kids only know that meaning.",
+        "As a noun, refuse means trash. It even sounds different."
+       ],
+       "no": "Right! Let's look it up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's present in a dictionary. It has three meanings.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "dictionary",
+         "at": "full",
+         "word": "present",
+         "say": "PREZ-ent / pri-ZENT",
+         "kind": "noun, adjective, verb",
+         "meanings": [
+          "(noun) a gift",
+          "(adjective) here, not away",
+          "(verb) to show or give"
+         ],
+         "guides": [
+          "prepare",
+          "press"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "In \"She will present her project,\" present is something she does, so it's a verb.",
+      {
+       "t": "The verb meaning fits: to show or give.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "meaning": 3,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "refuse",
+       "say": "REF-yoos / ri-FYOOZ",
+       "kind": "noun, verb",
+       "meanings": [
+        "(noun) trash",
+        "(verb) to say no"
+       ],
+       "guides": [
+        "refrain",
+        "regal"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Here's refuse. Which meaning is the noun?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The noun",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "trash",
+        "hear": "trash"
+       },
+       {
+        "id": "no",
+        "t": "to say no",
+        "hear": "to say no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look for the word noun.",
+      "not_yet": "Not quite yet. To say no is the verb. The noun means trash.",
+      "then": [
+       {
+        "op": "color",
+        "id": "y",
+        "meaning": 1
+       }
+      ],
+      "after": "Trash!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A dictionary lists meanings by job: noun, verb and more. Work out the word's job in your sentence, then pick that meaning!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "refuse",
+       "say": "REF-yoos / ri-FYOOZ",
+       "kind": "noun, verb",
+       "meanings": [
+        "(noun) trash",
+        "(verb) to say no"
+       ],
+       "guides": [
+        "refrain",
+        "regal"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which meaning fits \"collect the refuse\"?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits here",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the noun: trash",
+        "hear": "the noun: trash"
+       },
+       {
+        "id": "no",
+        "t": "the verb: say no",
+        "hear": "the verb: say no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is refuse a thing they collect, or something they do?",
+      "not_yet": "Not quite yet. Workers collect a thing, so refuse is a noun here: trash.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "meaning": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Match the meaning to the job!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The noun: trash."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "id": "g8-l3-1",
+ "tag": "GRAMMAR · VOICE FOR EFFECT",
+ "title": "Choose the voice on purpose",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.3-1",
+  "name": "Use active and passive voice and conditional and subjunctive mood for effect",
+  "slip": "Picks active or passive at random"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Why passive?",
+  "problem": "Why might a writer choose \"The window was broken\" over \"I broke the window\"? Rewrite to stress the doer: \"The law was passed by Congress.\"",
+  "kid_answer": "",
+  "answer": "To hide or play down who did it; Congress passed the law",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Use active to show clearly who did something. Writers use passive when the doer doesn't matter, or to play down who did it.",
+ "end": "Choose the voice on purpose!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "voice",
+         "at": "full",
+         "doer": "I",
+         "verb": "broke",
+         "participle": "broken",
+         "receiver": "the window"
+        },
+        {
+         "op": "flip",
+         "id": "p",
+         "to": "passive"
+        },
+        {
+         "op": "drop",
+         "id": "p"
+        }
+       ]
+      },
+      "The window was broken."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In \"The window was broken,\" can you tell who broke it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who did it?",
+      "options": [
+       {
+        "id": "ok",
+        "t": "can't tell",
+        "hear": "can't tell"
+       },
+       {
+        "id": "no",
+        "t": "yes, I can",
+        "hear": "yes, I can"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is there a doer in the sentence?",
+      "reply": {
+       "no": [
+        "Look again.",
+        "The doer is gone. We can't tell who broke it."
+       ],
+       "ok": "Right! The doer is hidden."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "I broke the window puts me first. I'm owning up.",
+       "do": [
+        {
+         "op": "flip",
+         "id": "p",
+         "to": "active"
+        },
+        {
+         "op": "roles",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The window was broken drops the doer. It plays down who did it.",
+       "do": [
+        {
+         "op": "flip",
+         "id": "p",
+         "to": "passive",
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "p",
+         "when": 0.6
+        }
+       ]
+      },
+      "Writers use passive to hide the doer, or when the doer doesn't matter.",
+      "Active is stronger and clearer, so use it when the doer matters."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "voice",
+       "at": "full",
+       "doer": "Congress",
+       "verb": "passed",
+       "participle": "passed",
+       "receiver": "the law"
+      },
+      {
+       "op": "flip",
+       "id": "y",
+       "to": "passive"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Rewrite \"The law was passed by Congress\" so it stresses the doer."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stress the doer",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Congress passed the law.",
+        "hear": "Congress passed the law."
+       },
+       {
+        "id": "no",
+        "t": "The law was passed.",
+        "hear": "The law was passed."
+       }
+      ],
+      "right": "ok",
+      "hint": "Put the doer first.",
+      "not_yet": "Not quite yet. The law was passed hides Congress completely. Put Congress first: Congress passed the law.",
+      "then": [
+       {
+        "op": "flip",
+        "id": "y",
+        "to": "active"
+       },
+       {
+        "op": "roles",
+        "id": "y"
+       }
+      ],
+      "after": "Congress passed the law!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Use active to show clearly who did something. Writers use passive when the doer doesn't matter, or to play down who did it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "voice",
+       "at": "full",
+       "doer": "I",
+       "verb": "broke",
+       "participle": "broken",
+       "receiver": "the window"
+      },
+      {
+       "op": "flip",
+       "id": "f",
+       "to": "passive"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why might a writer choose \"The window was broken\"?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why passive?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "to hide who did it",
+        "hear": "to hide who did it"
+       },
+       {
+        "id": "no",
+        "t": "to sound exciting",
+        "hear": "to sound exciting"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who's missing from the sentence?",
+      "not_yet": "Not quite yet. The window was broken leaves out who broke it. That plays down the doer.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Choose the voice on purpose!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "To hide who did it."
+    }
+   ]
+  }
+ ]
+}

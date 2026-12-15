@@ -1,0 +1,477 @@
+{
+ "id": "g8-l2-3",
+ "tag": "SPELLING · TRICKY WORDS",
+ "title": "Find the tricky spot",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.2-3",
+  "name": "Spell correctly",
+  "slip": "Misspells words with hidden traps"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Tricky words",
+  "problem": "Spell: conscience, definitely, privilege, necessary. Should you proofread after spell check?",
+  "kid_answer": "",
+  "answer": "All four as written; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Find the tricky spot in a hard word and give it a hook, like science inside conscience. Then proofread, because spell check misses real words.",
+ "end": "Find the tricky spot!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are four words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "conscience  definitely",
+          "privilege  necessary"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Four tricky words."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does definitely have an a in it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An a?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Think of the word finite.",
+      "reply": {
+       "yes": [
+        "Lots of kids write definately.",
+        "Definitely has finite inside it: no a at all."
+       ],
+       "no": "Right! No a. Let's find the traps."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Conscience hides the word science.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tiles",
+         "at": "full",
+         "tiles": [
+          "con",
+          "science"
+         ],
+         "kind": "word"
+        },
+        {
+         "op": "style",
+         "id": "w",
+         "tiles": [
+          1
+         ],
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Definitely has finite in the middle.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "tiles",
+         "at": "full",
+         "tiles": [
+          "de",
+          "finite",
+          "ly"
+         ],
+         "kind": "word"
+        },
+        {
+         "op": "style",
+         "id": "w2",
+         "tiles": [
+          1
+         ],
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Necessary has one c and two s's: one collar, two sleeves.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w2"
+        },
+        {
+         "op": "put",
+         "id": "w3",
+         "piece": "tiles",
+         "at": "full",
+         "tiles": [
+          "ne",
+          "c",
+          "e",
+          "ss",
+          "ary"
+         ],
+         "kind": "word"
+        },
+        {
+         "op": "style",
+         "id": "w3",
+         "tiles": [
+          1
+         ],
+         "style": "lime",
+         "when": 0.4
+        },
+        {
+         "op": "style",
+         "id": "w3",
+         "tiles": [
+          3
+         ],
+         "style": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Privilege has no d, and it ends in lege.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w3"
+        },
+        {
+         "op": "put",
+         "id": "w4",
+         "piece": "tiles",
+         "at": "full",
+         "tiles": [
+          "pri",
+          "vi",
+          "lege"
+         ],
+         "kind": "word"
+        },
+        {
+         "op": "style",
+         "id": "w4",
+         "tiles": [
+          2
+         ],
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w4"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "proofread",
+       "at": "full",
+       "text": "The judge gave her a fair sentience.",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Spell check might not flag this. Should you still proofread?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Proofread?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is sentience the word a judge gives?",
+      "not_yet": "Not quite yet. Sentience is a real word, so spell check can miss it. The judge gives a sentence.",
+      "then": [
+       {
+        "op": "fix",
+        "id": "y",
+        "i": 6,
+        "kind": "spell",
+        "with": "sentence."
+       },
+       {
+        "op": "clean",
+        "id": "y"
+       }
+      ],
+      "after": "Yes! Always proofread."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the tricky spot in a hard word and give it a hook, like science inside conscience. Then proofread, because spell check misses real words!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "ne _ e _ _ ary"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which spelling of necessary is right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Necessary",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "necessary",
+        "hear": "necessary"
+       },
+       {
+        "id": "no",
+        "t": "neccesary",
+        "hear": "neccesary"
+       }
+      ],
+      "right": "ok",
+      "hint": "One collar, two sleeves.",
+      "not_yet": "Not quite yet. Necessary has one c and two s's.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "tiles",
+        "at": "full",
+        "tiles": [
+         "ne",
+         "c",
+         "e",
+         "ss",
+         "ary"
+        ],
+        "kind": "word"
+       },
+       {
+        "op": "style",
+        "id": "f2",
+        "tiles": [
+         1
+        ],
+        "style": "lime"
+       },
+       {
+        "op": "style",
+        "id": "f2",
+        "tiles": [
+         3
+        ],
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Find the tricky spot!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the tricky spot."
+    }
+   ]
+  }
+ ]
+}

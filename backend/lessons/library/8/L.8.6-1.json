@@ -1,0 +1,374 @@
+{
+ "id": "g8-l6-1",
+ "tag": "WORDS · SCHOOL WORDS",
+ "title": "Use the school word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.6-1",
+  "name": "Acquire and use grade-appropriate academic and domain-specific words",
+  "slip": "Avoids school words like evaluate and perspective"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "School words",
+  "problem": "Use \"evaluate\" and \"perspective\" correctly. Which is academic: \"show\" or \"demonstrate\"?",
+  "kid_answer": "",
+  "answer": "Correct sentences; demonstrate",
+  "open": true
+ },
+ "facts": [],
+ "trick": "School subjects use exact words, like evaluate, perspective and demonstrate. Use them to say exactly what you mean.",
+ "end": "Use the school word!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "evaluate",
+          "perspective"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two school words."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does evaluate mean to guess quickly?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Guess quickly?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Evaluate has the word value inside it.",
+      "reply": {
+       "yes": [
+        "Lots of kids guess at school words.",
+        "Evaluate means to judge how good or useful something is."
+       ],
+       "no": "Right! Let's learn them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Evaluate means to judge how good or useful something is.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordcard",
+         "at": "full",
+         "word": "evaluate",
+         "beats": "e·val·u·ate",
+         "kind": "verb",
+         "meaning": "to judge how good or useful something is",
+         "sentence": "We evaluated three plans and picked the best."
+        }
+       ]
+      },
+      "We evaluated three plans and picked the best.",
+      {
+       "t": "Perspective is a point of view: how someone sees things.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "wordcard",
+         "at": "full",
+         "word": "perspective",
+         "beats": "per·spec·tive",
+         "kind": "noun",
+         "meaning": "a point of view",
+         "sentence": "From the coach's perspective, the game went well."
+        }
+       ]
+      },
+      "From the coach's perspective, the game went well."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "register",
+       "at": "full",
+       "cards": [
+        "show",
+        "demonstrate"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is the school word: show, or demonstrate?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "School word",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "demonstrate",
+        "hear": "demonstrate"
+       },
+       {
+        "id": "no",
+        "t": "show",
+        "hear": "show"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which sounds like a lab report?",
+      "not_yet": "Not quite yet. Show is everyday talk. Demonstrate is the school word.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "demonstrate",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "show",
+        "bin": 1
+       }
+      ],
+      "after": "Demonstrate!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "School subjects use exact words, like evaluate, perspective and demonstrate. Use them to say exactly what you mean!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "perspective:",
+        "a point of view"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence uses perspective well?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Uses perspective",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "From her perspective, it was fair.",
+        "hear": "From her perspective, it was fair."
+       },
+       {
+        "id": "no",
+        "t": "I ate a perspective.",
+        "hear": "I ate a perspective."
+       }
+      ],
+      "right": "ok",
+      "hint": "Perspective means a point of view.",
+      "not_yet": "Not quite yet. Perspective is a point of view, not something you eat. From her perspective, it was fair.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "wordcard",
+        "at": "full",
+        "word": "perspective",
+        "beats": "per·spec·tive",
+        "kind": "noun",
+        "meaning": "a point of view",
+        "sentence": "From her perspective, it was fair."
+       }
+      ],
+      "after": [
+       {
+        "t": "Use the school word!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the school word."
+    }
+   ]
+  }
+ ]
+}

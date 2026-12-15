@@ -666,3 +666,11 @@
 - A dot exactly on the top or right edge of a coordgrid is clipped. Give the grid one more unit (with `big`, a grid over 10 across labels every other line).
 - For lines of fit, count the dots above and below in a script before writing the numbers into speech.
 - A two-way table "your turn" with equal percents but different counts (15 of 20 and 30 of 40) shows why counts mislead.
+
+## Grade 8 language (L.8.1-1 to L.8.6-1)
+
+- New piece `verbals`: a sentence with a gerund, participle or infinitive. `find` lights it and names the verb it comes from, `test` swaps in a plain word (a noun for a gerund, a describing word for a participle) to prove the job, `name` names the kind. A participle needs the noun it describes.
+- New piece `moods`: a KINDS sorting piece with indicative, imperative, interrogative, conditional and subjunctive. All five boxes fit, but keep the cards to about 25 letters.
+- The `voice` piece (first used here) labels doer, action and receiver and flips between active and passive; `drop` removes the doer, which is the clearest picture of why a writer might choose passive.
+- Speech can never contain a dash character, but the board can. For the dash lesson, say "a dash" and show the mark on the board.
+- Long quotes on a `write` board must be split into short lines.

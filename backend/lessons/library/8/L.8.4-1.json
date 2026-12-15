@@ -1,0 +1,421 @@
+{
+ "id": "g8-l4-1",
+ "tag": "WORDS · CONTEXT CLUES",
+ "title": "Read around the word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.4-1",
+  "name": "Use context as a clue",
+  "slip": "Ignores the words around a hard word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Clues nearby",
+  "problem": "\"The treaty was ratified, or formally approved.\" What does ratified mean? \"His zeal for the project was obvious; he worked nonstop.\" Zeal means?",
+  "kid_answer": "",
+  "answer": "Formally approved; great energy or enthusiasm",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When a word is new, read the words around it. Look for a meaning after or, an example, or a hint about how someone acts.",
+ "end": "Read around the word!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "The treaty was ratified, or formally approved.",
+         "word": "ratified",
+         "clues": [
+          [
+           4,
+           6
+          ]
+         ],
+         "kind": "definition",
+         "meaning": "?",
+         "big": true
+        }
+       ]
+      },
+      "Here's a sentence with a hard word."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you skip a hard word you don't know?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Skip it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could the other words help?",
+      "reply": {
+       "yes": [
+        "Lots of kids skip it.",
+        "The words around it often give the meaning away."
+       ],
+       "no": "Right! Let's look for clues."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The room was cluttered, with junk piled on every chair.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "The room was cluttered, with junk piled on every chair.",
+         "word": "cluttered",
+         "clues": [
+          [
+           4,
+           9
+          ]
+         ],
+         "kind": "example",
+         "meaning": "?",
+         "big": true
+        },
+        {
+         "op": "word",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Read around it: junk piled on every chair.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "w",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "That's an example. So cluttered means messy and full of stuff.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "w",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "value": "messy and full of stuff",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "His zeal for the project was obvious; he worked nonstop.",
+       "word": "zeal",
+       "clues": [
+        [
+         7,
+         9
+        ]
+       ],
+       "kind": "hint",
+       "meaning": "?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! His zeal for the project was obvious; he worked nonstop. What does zeal mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Zeal",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "great energy",
+        "hear": "great energy"
+       },
+       {
+        "id": "no",
+        "t": "boredom",
+        "hear": "boredom"
+       },
+       {
+        "id": "no2",
+        "t": "fear",
+        "hear": "fear"
+       }
+      ],
+      "right": "ok",
+      "hint": "How hard did he work?",
+      "not_yet": "Not quite yet. He worked nonstop, so zeal means great energy for something.",
+      "then": [
+       {
+        "op": "word",
+        "id": "y"
+       },
+       {
+        "op": "clue",
+        "id": "y"
+       },
+       {
+        "op": "fill",
+        "id": "y",
+        "value": "great energy"
+       }
+      ],
+      "after": "Great energy!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a word is new, read the words around it. Look for a meaning after or, an example, or a hint about how someone acts!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "The treaty was ratified, or formally approved.",
+       "word": "ratified",
+       "clues": [
+        [
+         4,
+         6
+        ]
+       ],
+       "kind": "definition",
+       "meaning": "?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does ratified mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ratified",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "formally approved",
+        "hear": "formally approved"
+       },
+       {
+        "id": "no",
+        "t": "torn up",
+        "hear": "torn up"
+       },
+       {
+        "id": "no2",
+        "t": "argued about",
+        "hear": "argued about"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read the words after or.",
+      "not_yet": "Not quite yet. The words after or give the meaning: formally approved.",
+      "then": [
+       {
+        "op": "word",
+        "id": "f"
+       },
+       {
+        "op": "clue",
+        "id": "f"
+       },
+       {
+        "op": "kind",
+        "id": "f"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "value": "formally approved"
+       }
+      ],
+      "after": [
+       {
+        "t": "Read around the word!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Formally approved. Read around the word."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,351 @@
+{
+ "id": "g8-l2-1",
+ "tag": "PUNCTUATION · PAUSES AND BREAKS",
+ "title": "Mark the break",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.2-1",
+  "name": "Use punctuation (comma, ellipsis, dash) to show a pause or break",
+  "slip": "Uses a dash or ellipsis where it doesn't fit"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pause or break",
+  "problem": "Add a dash to show a break: \"I wanted to go but then the storm hit.\" What does a dash signal?",
+  "kid_answer": "",
+  "answer": "I wanted to go — then the storm hit; a pause or break",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A comma is a short pause. A dash is a sudden break. Three dots, an ellipsis, are a pause that trails off.",
+ "end": "Mark the break!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "text",
+         "at": "full",
+         "text": "I wanted to go but then the storm hit.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "I wanted to go but then the storm hit."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can punctuation show how long a reader should pause?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Show a pause?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Think of how a comma slows you down.",
+      "reply": {
+       "no": [
+        "It can!",
+        "A comma, a dash and three dots each make a different kind of pause."
+       ],
+       "yes": "Right! Let's hear the difference."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A comma is a short pause.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I wanted to go, but then the storm hit."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "A dash is a sudden break, like a jolt.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "I wanted to go — then the storm hit.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Three dots, an ellipsis, are a pause that trails off.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "I wanted to go... then the storm hit.",
+         "when": 0.4
+        }
+       ]
+      },
+      "Pick the mark that sounds like the pause you want."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "I opened the door — and froze."
+       },
+       "right": {
+        "title": "B",
+        "text": "I bought eggs — milk — and bread."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one uses a dash for a sudden break, A or B?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sudden break",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one has a surprise in it?",
+      "not_yet": "Not quite yet. B is just a list, which needs commas. In A, the dash shows a sudden stop: and froze.",
+      "then": [],
+      "after": "A! A sudden break."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A comma is a short pause. A dash is a sudden break. Three dots, an ellipsis, are a pause that trails off!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "I wanted to go but then the storm hit."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does a dash signal?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A dash signals",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a sudden break",
+        "hear": "a sudden break"
+       },
+       {
+        "id": "no",
+        "t": "a list",
+        "hear": "a list"
+       }
+      ],
+      "right": "ok",
+      "hint": "Think of how a dash sounds.",
+      "not_yet": "Not quite yet. A list uses commas. A dash signals a sudden pause or break.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "I wanted to go — then the storm hit."
+       }
+      ],
+      "after": [
+       {
+        "t": "Mark the break!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A sudden pause or break."
+    }
+   ]
+  }
+ ]
+}

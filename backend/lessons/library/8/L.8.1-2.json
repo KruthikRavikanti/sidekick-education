@@ -1,0 +1,376 @@
+{
+ "id": "g8-l1-2",
+ "tag": "GRAMMAR · ACTIVE AND PASSIVE",
+ "title": "Put the doer first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.1-2",
+  "name": "Form and use active and passive voice",
+  "slip": "Uses the passive voice too much"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Who did it?",
+  "problem": "Make active: \"The ball was thrown by Sam.\" Which is passive: \"Mistakes were made\" or \"I made mistakes\"?",
+  "kid_answer": "",
+  "answer": "Sam threw the ball; \"Mistakes were made\"",
+  "open": true
+ },
+ "facts": [],
+ "trick": "In the active voice, the doer comes first and does the action. In the passive voice, the action happens to something, and the doer comes last or disappears.",
+ "end": "Put the doer first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "voice",
+         "at": "full",
+         "doer": "Sam",
+         "verb": "threw",
+         "participle": "thrown",
+         "receiver": "the ball"
+        },
+        {
+         "op": "flip",
+         "id": "p",
+         "to": "passive"
+        }
+       ]
+      },
+      "The ball was thrown by Sam."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In \"The ball was thrown by Sam,\" who did the throwing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The doer",
+      "options": [
+       {
+        "id": "ok",
+        "t": "Sam",
+        "hear": "Sam"
+       },
+       {
+        "id": "no",
+        "t": "the ball",
+        "hear": "the ball"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who has the arm?",
+      "reply": {
+       "no": [
+        "Look again.",
+        "The ball didn't throw anything. Sam did, even though he comes last."
+       ],
+       "ok": "Right! Sam is the doer."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Label the parts. Sam is the doer. The ball gets thrown.",
+       "do": [
+        {
+         "op": "roles",
+         "id": "p"
+        }
+       ]
+      },
+      {
+       "t": "Flip it so the doer comes first: Sam threw the ball.",
+       "do": [
+        {
+         "op": "flip",
+         "id": "p",
+         "to": "active",
+         "when": 0.4
+        }
+       ]
+      },
+      "That's the active voice. It's shorter, and we know who did it right away."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Mistakes were made."
+       },
+       "right": {
+        "title": "B",
+        "text": "I made mistakes."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is passive, A or B?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Passive",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one hides who made them?",
+      "not_yet": "Not quite yet. In B, the doer comes first: active. Mistakes were made hides the doer, so A is passive.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "voice",
+        "at": "full",
+        "doer": "I",
+        "verb": "made",
+        "participle": "made",
+        "receiver": "mistakes",
+        "many": true
+       },
+       {
+        "op": "flip",
+        "id": "y2",
+        "to": "passive"
+       },
+       {
+        "op": "drop",
+        "id": "y2"
+       },
+       {
+        "op": "roles",
+        "id": "y2"
+       }
+      ],
+      "after": "A! The doer is gone."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In the active voice, the doer comes first and does the action. In the passive voice, the action happens to something, and the doer comes last or disappears!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "voice",
+       "at": "full",
+       "doer": "Sam",
+       "verb": "threw",
+       "participle": "thrown",
+       "receiver": "the ball"
+      },
+      {
+       "op": "flip",
+       "id": "f",
+       "to": "passive"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which makes \"The ball was thrown by Sam\" active?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Active",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Sam threw the ball.",
+        "hear": "Sam threw the ball."
+       },
+       {
+        "id": "no",
+        "t": "The ball was thrown.",
+        "hear": "The ball was thrown."
+       }
+      ],
+      "right": "ok",
+      "hint": "Put Sam first.",
+      "not_yet": "Not quite yet. The ball was thrown is still passive, and Sam is gone. Put Sam first: Sam threw the ball.",
+      "then": [
+       {
+        "op": "flip",
+        "id": "f",
+        "to": "active"
+       },
+       {
+        "op": "roles",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Put the doer first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Sam threw the ball. Put the doer first."
+    }
+   ]
+  }
+ ]
+}

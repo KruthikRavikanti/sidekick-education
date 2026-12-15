@@ -537,3 +537,9 @@ r = run('repeatfrac', { block: '3' }, [{ op: 'times' }]); ok('repeatfrac 3', r.t
 r = run('repeatfrac', { block: '05' }, [{ op: 'solve' }, { op: 'simplify' }]); ok('repeatfrac 05', r.text.includes('5/99') && !r.text.includes('= 5/99 ='));
 refuses('repeatfrac all nines', () => run('repeatfrac', { block: '9' }));
 refuses('repeatfrac too long', () => run('repeatfrac', { block: '12345' }));
+// verbals and moods
+r = run('verbals', { text: 'Swimming is fun.', verbal: 'Swimming', kind: 'gerund', verb: 'swim', swap: 'Soccer' }, [{ op: 'find' }, { op: 'test' }, { op: 'name' }]); ok('verbals gerund', r.text.includes('comes from the verb swim') && r.text.includes('Soccer is fun.') && r.text.includes('gerund') && r.text.includes('works as a noun'));
+r = run('verbals', { text: 'The barking dog woke the baby.', verbal: 'barking', kind: 'participle', verb: 'bark', noun: 'dog', swap: 'loud' }, [{ op: 'name' }]); ok('verbals participle', r.text.includes('it describes dog') && r.html.includes('vbn vbon'));
+refuses('verbals infinitive without to', () => run('verbals', { text: 'I love reading.', verbal: 'reading', kind: 'infinitive' }));
+refuses('verbals missing', () => run('verbals', { text: 'I love to read.', verbal: 'to swim', kind: 'infinitive' }));
+r = run('moods', { kinds: ['indicative', 'imperative', 'subjunctive'], cards: ['Close the door.'] }, [{ op: 'drop', card: 'Close the door.', bin: 1 }]); ok('moods sort', r.text.includes('gives a command') && r.text.includes('Close the door.'));

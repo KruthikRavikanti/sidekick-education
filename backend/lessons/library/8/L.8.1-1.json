@@ -1,0 +1,404 @@
+{
+ "id": "g8-l1-1",
+ "tag": "GRAMMAR · VERBALS",
+ "title": "Verbs doing other jobs",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.1-1",
+  "name": "Explain gerunds, participles, infinitives",
+  "slip": "Can't spot a verbal"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Verb or not?",
+  "problem": "In \"Swimming is fun,\" what is \"swimming\"? In \"I love to read,\" what is \"to read\"? In \"the barking dog,\" what is \"barking\"?",
+  "kid_answer": "",
+  "answer": "A gerund; an infinitive; a participle",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A verbal comes from a verb but does another job. An -ing word working as a noun is a gerund. One that describes is a participle. To plus a verb is an infinitive.",
+ "end": "Verbs doing other jobs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "verbals",
+         "at": "full",
+         "text": "Swimming is fun.",
+         "verbal": "Swimming",
+         "kind": "gerund",
+         "big": true,
+         "verb": "swim",
+         "swap": "Soccer"
+        }
+       ]
+      },
+      "Swimming is fun."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is swimming the main verb in \"Swimming is fun\"?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Main verb?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What's the action word that goes with fun?",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "The main verb is is. Swimming comes from a verb, but here it's the thing that is fun."
+       ],
+       "no": "Right! It's doing another job."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Swimming comes from the verb swim.",
+       "do": [
+        {
+         "op": "find",
+         "id": "p"
+        }
+       ]
+      },
+      {
+       "t": "Swap in a noun: Soccer is fun. It still works.",
+       "do": [
+        {
+         "op": "test",
+         "id": "p",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So swimming works as a noun. That's a gerund.",
+       "do": [
+        {
+         "op": "name",
+         "id": "p",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now: I love to read. To plus a verb is an infinitive.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "verbals",
+         "at": "full",
+         "text": "I love to read.",
+         "verbal": "to read",
+         "kind": "infinitive",
+         "big": true,
+         "verb": "read",
+         "swap": "books"
+        },
+        {
+         "op": "find",
+         "id": "w",
+         "when": 0.2
+        },
+        {
+         "op": "name",
+         "id": "w",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "verbals",
+       "at": "full",
+       "text": "The barking dog woke the baby.",
+       "verbal": "barking",
+       "kind": "participle",
+       "big": true,
+       "verb": "bark",
+       "noun": "dog",
+       "swap": "loud"
+      },
+      {
+       "op": "find",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In \"the barking dog,\" what is barking?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "barking",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "participle",
+        "hear": "participle"
+       },
+       {
+        "id": "no",
+        "t": "gerund",
+        "hear": "gerund"
+       },
+       {
+        "id": "no2",
+        "t": "infinitive",
+        "hear": "infinitive"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does barking name a thing, or describe the dog?",
+      "not_yet": "Not quite yet. Barking describes the dog, like a describing word. That makes it a participle.",
+      "then": [
+       {
+        "op": "test",
+        "id": "y"
+       },
+       {
+        "op": "name",
+        "id": "y"
+       }
+      ],
+      "after": "A participle!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A verbal comes from a verb but does another job. An -ing word working as a noun is a gerund. One that describes is a participle. To plus a verb is an infinitive!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "verbals",
+       "at": "full",
+       "text": "Swimming is fun.",
+       "verbal": "Swimming",
+       "kind": "gerund",
+       "big": true,
+       "verb": "swim",
+       "swap": "Soccer"
+      },
+      {
+       "op": "find",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "In \"Swimming is fun,\" what is swimming?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Swimming",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "gerund",
+        "hear": "gerund"
+       },
+       {
+        "id": "no",
+        "t": "participle",
+        "hear": "participle"
+       },
+       {
+        "id": "no2",
+        "t": "main verb",
+        "hear": "main verb"
+       }
+      ],
+      "right": "ok",
+      "hint": "Swap in a noun. Does it still work?",
+      "not_yet": "Not quite yet. Soccer is fun still works, so swimming works as a noun. That's a gerund.",
+      "then": [
+       {
+        "op": "test",
+        "id": "f"
+       },
+       {
+        "op": "name",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Verbs doing other jobs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A gerund. Verbs doing other jobs."
+    }
+   ]
+  }
+ ]
+}

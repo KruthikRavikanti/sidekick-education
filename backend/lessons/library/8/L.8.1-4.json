@@ -1,0 +1,382 @@
+{
+ "id": "g8-l1-4",
+ "tag": "GRAMMAR · SHIFTS",
+ "title": "Stay steady",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.1-4",
+  "name": "Fix inappropriate shifts in voice and mood",
+  "slip": "Shifts voice or mood in mid-sentence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Keep it steady",
+  "problem": "Fix the shift: \"Open the box, and then you should read the note.\" Is switching from a command to a statement mid-sentence a shift?",
+  "kid_answer": "",
+  "answer": "Open the box, and then read the note; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "If a sentence starts as a command, keep giving commands. If it starts active, keep it active.",
+ "end": "Stay steady!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "text",
+         "at": "full",
+         "text": "Open the box, and then you should read the note.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Open the box, and then you should read the note."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this sentence keep the same mood all the way through?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same mood?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How does it start, and how does it end?",
+      "reply": {
+       "yes": [
+        "Look again.",
+        "It starts as a command, Open the box, then turns into advice: you should read."
+       ],
+       "no": "Right! It shifts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Open the box is a command.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Open the box",
+         "style": "hl"
+        },
+        {
+         "op": "tag",
+         "id": "p",
+         "match": "Open",
+         "label": "command",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "But you should read the note is a statement, like advice. The mood shifts.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "you should read the note",
+         "style": "under"
+        },
+        {
+         "op": "tag",
+         "id": "p",
+         "match": "should",
+         "label": "statement",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Fix it: keep both as commands. Open the box, and then read the note.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "text",
+         "at": "full",
+         "text": "Open the box, and then read the note.",
+         "size": "big",
+         "wide": 640
+        },
+        {
+         "op": "highlight",
+         "id": "w",
+         "match": "read",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      "Voice can shift too. Keep a sentence active, or keep it passive."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Sam washed the dishes and swept the floor."
+       },
+       "right": {
+        "title": "B",
+        "text": "The dishes were washed by Sam, and he swept the floor."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Your turn! Sam washed the dishes, and the floor was swept by him.",
+      "Which fix stays active the whole way, A or B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stays active",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does Sam come first in both parts?",
+      "not_yet": "Not quite yet. B starts passive and then turns active. A keeps Sam as the doer the whole way.",
+      "then": [],
+      "after": "A! Active all the way."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "If a sentence starts as a command, keep giving commands. If it starts active, keep it active!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "text",
+       "at": "full",
+       "text": "Open the box, and then you should read the note.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does \"Open the box, and then you should read the note\" shift moods?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A shift?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, it shifts",
+        "hear": "yes, it shifts"
+       },
+       {
+        "id": "no",
+        "t": "no, it's steady",
+        "hear": "no, it's steady"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it start as a command?",
+      "not_yet": "Not quite yet. It starts with a command and switches to a statement. That's a shift.",
+      "then": [
+       {
+        "op": "tag",
+        "id": "f",
+        "match": "Open",
+        "label": "command"
+       },
+       {
+        "op": "tag",
+        "id": "f",
+        "match": "should",
+        "label": "statement"
+       }
+      ],
+      "after": [
+       {
+        "t": "Stay steady!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Yes. Stay steady."
+    }
+   ]
+  }
+ ]
+}

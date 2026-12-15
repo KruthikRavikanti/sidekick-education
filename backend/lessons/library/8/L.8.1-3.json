@@ -1,0 +1,401 @@
+{
+ "id": "g8-l1-3",
+ "tag": "GRAMMAR · VERB MOODS",
+ "title": "Wishes use were",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.1-3",
+  "name": "Form and use indicative, imperative, interrogative, conditional, subjunctive mood",
+  "slip": "Writes \"If I was\" for a wish"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Verb moods",
+  "problem": "Fix: \"If I was taller, I would play center.\" What mood is \"Close the door\"?",
+  "kid_answer": "",
+  "answer": "If I were taller, I would play center; imperative",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When you wish or imagine something that isn't true, use were, even with I. If I were taller.",
+ "end": "Wishes use were!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "text",
+         "at": "full",
+         "text": "If I was taller, I would play center.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "If I was taller, I would play center."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "For a wish that isn't true, do we say \"If I was taller\"?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "If I was?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Think of \"If I were you.\"",
+      "reply": {
+       "yes": [
+        "Lots of kids say it that way.",
+        "For a wish or an imagined idea, use were: If I were taller."
+       ],
+       "no": "Right! We say If I were."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Verbs have moods. Each mood does a different job.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "moods",
+         "at": "full",
+         "kinds": [
+          "indicative",
+          "imperative",
+          "interrogative",
+          "conditional",
+          "subjunctive"
+         ],
+         "cards": [
+          "The cat is asleep.",
+          "Feed the cat.",
+          "Is the cat hungry?",
+          "If it ate, it would nap.",
+          "I wish it were awake."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "The cat is asleep states a fact: indicative. Feed the cat is a command: imperative.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "The cat is asleep.",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Feed the cat.",
+         "bin": 1,
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "A question is interrogative. Would tells what would happen: conditional.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Is the cat hungry?",
+         "bin": 2,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "If it ate, it would nap.",
+         "bin": 3,
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "I wish it were awake imagines something untrue. That's subjunctive, and it uses were.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "I wish it were awake.",
+         "bin": 4,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "moods",
+       "at": "full",
+       "kinds": [
+        "indicative",
+        "imperative",
+        "subjunctive"
+       ],
+       "cards": [
+        "Close the door."
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What mood is \"Close the door\"?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Mood",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "imperative",
+        "hear": "imperative"
+       },
+       {
+        "id": "no",
+        "t": "indicative",
+        "hear": "indicative"
+       },
+       {
+        "id": "no2",
+        "t": "subjunctive",
+        "hear": "subjunctive"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it telling someone to do something?",
+      "not_yet": "Not quite yet. Close the door tells someone what to do. That's a command: imperative.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "Close the door.",
+        "bin": 1
+       }
+      ],
+      "after": "Imperative!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When you wish or imagine something that isn't true, use were, even with I. If I were taller!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "text",
+       "at": "full",
+       "text": "If I was taller, I would play center.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do we fix \"If I was taller\"?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The fix",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "If I were taller",
+        "hear": "If I were taller"
+       },
+       {
+        "id": "no",
+        "t": "If I am taller",
+        "hear": "If I am taller"
+       }
+      ],
+      "right": "ok",
+      "hint": "It's a wish, not a fact.",
+      "not_yet": "Not quite yet. I'm not really taller; I'm imagining it. That's subjunctive, so use were: If I were taller.",
+      "then": [
+       {
+        "op": "replace",
+        "id": "f",
+        "match": "was",
+        "with": "were"
+       }
+      ],
+      "after": [
+       {
+        "t": "Wishes use were!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "If I were taller. Wishes use were."
+    }
+   ]
+  }
+ ]
+}

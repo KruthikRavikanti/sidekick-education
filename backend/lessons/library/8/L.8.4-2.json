@@ -1,0 +1,426 @@
+{
+ "id": "g8-l4-2",
+ "tag": "WORDS · ROOTS",
+ "title": "One root, a whole family",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.4-2",
+  "name": "Use Greek or Latin affixes and roots (precede, recede, secede)",
+  "slip": "Ignores the root inside a word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Word roots",
+  "problem": "\"Cede\" means go. What do precede, recede and secede have in common? \"Ject\" means throw. What does \"eject\" mean?",
+  "kid_answer": "",
+  "answer": "Each is about going (before, back, apart); throw out",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Split a word into its prefix and root. The root gives the main meaning, and the prefix tells you which way.",
+ "end": "One root, a whole family!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a root.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "rootfamily",
+         "at": "full",
+         "root": "cede",
+         "means": "go",
+         "words": [
+          {
+           "w": "precede",
+           "means": "go before"
+          },
+          {
+           "w": "recede",
+           "means": "go back"
+          },
+          {
+           "w": "secede",
+           "means": "go apart"
+          }
+         ]
+        }
+       ]
+      },
+      "Three words with the root cede."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do precede, recede and secede share a meaning?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Share a meaning?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look at the end of each word.",
+      "reply": {
+       "no": [
+        "Look again.",
+        "All three end in cede, which means go."
+       ],
+       "yes": "Right! They share a root."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The root spect means look.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "rootfamily",
+         "at": "full",
+         "root": "spect",
+         "means": "look",
+         "words": [
+          {
+           "w": "inspect",
+           "means": "look into"
+          },
+          {
+           "w": "spectator",
+           "means": "someone who looks on"
+          },
+          {
+           "w": "retrospect",
+           "means": "looking back"
+          }
+         ]
+        },
+        {
+         "op": "root",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Inspect: look into something.",
+       "do": [
+        {
+         "op": "means",
+         "id": "w",
+         "i": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A spectator looks on. Retrospect is looking back.",
+       "do": [
+        {
+         "op": "means",
+         "id": "w",
+         "i": 1,
+         "when": 0.3
+        },
+        {
+         "op": "means",
+         "id": "w",
+         "i": 2,
+         "when": 0.7
+        }
+       ]
+      },
+      "The prefix tells you which way: in, back, before or apart."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "ject",
+       "means": "throw",
+       "words": [
+        {
+         "w": "eject",
+         "means": "throw out"
+        },
+        {
+         "w": "project",
+         "means": "throw forward"
+        },
+        {
+         "w": "reject",
+         "means": "throw back"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Ject means throw, and e means out. What does eject mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Eject",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "throw out",
+        "hear": "throw out"
+       },
+       {
+        "id": "no",
+        "t": "pull in",
+        "hear": "pull in"
+       },
+       {
+        "id": "no2",
+        "t": "stand still",
+        "hear": "stand still"
+       }
+      ],
+      "right": "ok",
+      "hint": "Put e and ject together.",
+      "not_yet": "Not quite yet. E means out and ject means throw, so eject means throw out.",
+      "then": [
+       {
+        "op": "root",
+        "id": "y"
+       },
+       {
+        "op": "means",
+        "id": "y",
+        "i": 0
+       }
+      ],
+      "after": "Throw out!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Split a word into its prefix and root. The root gives the main meaning, and the prefix tells you which way!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "cede",
+       "means": "go",
+       "words": [
+        {
+         "w": "precede",
+         "means": "go before"
+        },
+        {
+         "w": "recede",
+         "means": "go back"
+        },
+        {
+         "w": "secede",
+         "means": "go apart"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What do precede, recede and secede have in common?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Common meaning",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "each is about going",
+        "hear": "each is about going"
+       },
+       {
+        "id": "no",
+        "t": "each is about looking",
+        "hear": "each is about looking"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does cede mean?",
+      "not_yet": "Not quite yet. Cede means go: precede is go before, recede is go back, secede is go apart.",
+      "then": [
+       {
+        "op": "root",
+        "id": "f"
+       },
+       {
+        "op": "means",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "One root, a whole family!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Each is about going."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "id": "g8-l5-2",
+ "tag": "WORDS · ANALOGIES",
+ "title": "Same link, both pairs",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.5-2",
+  "name": "Use relationships between words",
+  "slip": "Picks a word that only goes with the third word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Word pairs",
+  "problem": "Finish: author is to book as composer is to ___. Part to whole: page is to book as ___ is to tree.",
+  "kid_answer": "",
+  "answer": "music; leaf",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Name the link in the first pair, like maker and what they make, or part and whole. Then use the same link for the second pair.",
+ "end": "Same link, both pairs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an analogy.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "analogy",
+         "at": "full",
+         "a": "author",
+         "b": "book",
+         "c": "composer",
+         "d": "?",
+         "link": "maker and what they make"
+        }
+       ]
+      },
+      "Author is to book as composer is to what?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the answer piano, since composers play piano?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Piano?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How are author and book linked?",
+      "reply": {
+       "yes": [
+        "Lots of kids pick a word that goes with composer.",
+        "An author makes a book. We need what a composer makes."
+       ],
+       "no": "Right! Let's find the link."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Painter is to painting as chef is to what?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "analogy",
+         "at": "full",
+         "a": "painter",
+         "b": "painting",
+         "c": "chef",
+         "d": "?",
+         "link": "maker and what they make"
+        }
+       ]
+      },
+      {
+       "t": "First the link: a painter makes a painting.",
+       "do": [
+        {
+         "op": "link",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So the chef needs what a chef makes: a meal.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "d",
+         "value": "meal",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "analogy",
+       "at": "full",
+       "a": "page",
+       "b": "book",
+       "c": "?",
+       "d": "tree",
+       "link": "part to whole"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Page is to book as what is to tree?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is to tree",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "leaf",
+        "hear": "leaf"
+       },
+       {
+        "id": "no",
+        "t": "forest",
+        "hear": "forest"
+       },
+       {
+        "id": "no2",
+        "t": "paper",
+        "hear": "paper"
+       }
+      ],
+      "right": "ok",
+      "hint": "A page is one part of a book.",
+      "not_yet": "Not quite yet. A page is part of a book, so we need a part of a tree: a leaf.",
+      "then": [
+       {
+        "op": "link",
+        "id": "y"
+       },
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "c",
+        "value": "leaf"
+       }
+      ],
+      "after": "Leaf!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Name the link in the first pair, like maker and what they make, or part and whole. Then use the same link for the second pair!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "analogy",
+       "at": "full",
+       "a": "author",
+       "b": "book",
+       "c": "composer",
+       "d": "?",
+       "link": "maker and what they make"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Author is to book as composer is to what?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Composer is to",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "music",
+        "hear": "music"
+       },
+       {
+        "id": "no",
+        "t": "piano",
+        "hear": "piano"
+       },
+       {
+        "id": "no2",
+        "t": "author",
+        "hear": "author"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does a composer make?",
+      "not_yet": "Not quite yet. An author makes a book, and a composer makes music.",
+      "then": [
+       {
+        "op": "link",
+        "id": "f"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "d",
+        "value": "music"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same link, both pairs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Music. Same link, both pairs."
+    }
+   ]
+  }
+ ]
+}

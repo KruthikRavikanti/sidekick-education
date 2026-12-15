@@ -1,0 +1,387 @@
+{
+ "id": "g8-l5-3",
+ "tag": "WORDS · CONNOTATION",
+ "title": "Same meaning, different feeling",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.8.5-3",
+  "name": "Distinguish connotations (bullheaded, willful, firm, persistent, resolute)",
+  "slip": "Swaps words with different feelings"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Strong-minded words",
+  "problem": "Order from most negative to most positive: bullheaded, firm, resolute. Are \"stubborn\" and \"persistent\" equally positive?",
+  "kid_answer": "",
+  "answer": "bullheaded, firm, resolute; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Words can mean nearly the same thing but carry different feelings. Pick the word whose feeling matches what you mean.",
+ "end": "Same meaning, different feeling!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "bullheaded  firm  resolute"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Three words for someone who won't give up."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do these three words give the same feeling?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same feeling?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would you like being called bullheaded?",
+      "reply": {
+       "yes": [
+        "Lots of kids swap them freely.",
+        "They mean nearly the same, but some sound like praise and some like a complaint."
+       ],
+       "no": "Right! Let's line them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here are words for careful with money, from negative to positive.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "shades",
+         "at": "full",
+         "words": [
+          "cheap",
+          "frugal",
+          "thrifty"
+         ],
+         "ends": [
+          "negative",
+          "positive"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Cheap sounds like a complaint. Thrifty sounds like praise.",
+      {
+       "t": "Now our words: bullheaded is a complaint, firm is plain, resolute is praise.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "shades",
+         "at": "full",
+         "words": [
+          "bullheaded",
+          "firm",
+          "resolute"
+         ],
+         "ends": [
+          "negative",
+          "positive"
+         ],
+         "big": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "stubborn",
+        "persistent"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Are stubborn and persistent equally positive?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equally positive?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which would you rather be called?",
+      "not_yet": "Not quite yet. Stubborn sounds like a complaint. Persistent sounds like praise for not giving up.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "persistent sounds like praise"
+       }
+      ],
+      "after": "No! Persistent is praise."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Words can mean nearly the same thing but carry different feelings. Pick the word whose feeling matches what you mean!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "shades",
+       "at": "full",
+       "words": [
+        "bullheaded",
+        "firm",
+        "resolute"
+       ],
+       "ends": [
+        "negative",
+        "positive"
+       ],
+       "big": true,
+       "open": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the most positive: bullheaded, firm or resolute?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Most positive",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "resolute",
+        "hear": "resolute"
+       },
+       {
+        "id": "no",
+        "t": "firm",
+        "hear": "firm"
+       },
+       {
+        "id": "no2",
+        "t": "bullheaded",
+        "hear": "bullheaded"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which sounds like praise?",
+      "not_yet": "Not quite yet. Bullheaded is a complaint and firm is plain. Resolute sounds like praise.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "tiles": [
+         "bullheaded",
+         "firm",
+         "resolute"
+        ]
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "i": 2,
+        "on": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Same meaning, different feeling!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Resolute. Same meaning, different feeling."
+    }
+   ]
+  }
+ ]
+}
