@@ -1,0 +1,80 @@
+{
+  "id": "ri-k-7-1",
+  "tag": "READING · PICTURES AND WORDS",
+  "title": "The picture shows what the words say",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RI.K.7-1", "name": "Describe how illustrations relate to the text", "slip": "Describes the picture without connecting it to the words"},
+  "source": {"label": "A problem like yours", "title": "Picture and words", "problem": "The words say: Owls see well at night. What does the picture show about that?", "kid_answer": "", "answer": "the owl's big eyes in the dark", "open": true},
+  "facts": [],
+  "trick": "Read the words, then find them in the picture.",
+  "end": "Its big eyes in the dark! The picture matches the words.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "The words say, owls see well at night.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pg", "piece": "storypage", "at": "full", "lines": ["Owls see well at night."], "icon": "owl", "bigpic": true}]},
+        "What does the picture show about that? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which answer connects the picture to the words?"},
+      {"turn": {"type": "choose", "ask": "The picture shows...",
+        "options": [{"id": "color", "t": "an orange bird", "hear": "an orange bird"}, {"id": "eyes", "t": "big eyes for the dark", "hear": "big eyes for seeing in the dark"}],
+        "right": "eyes",
+        "hint": "The words are about seeing. What helps an owl see?",
+        "reply": {
+          "color": ["That's true about the picture, and lots of kids just describe it.", "But the words are about seeing at night. Let's connect them."],
+          "eyes": "Yes! Let's see how they match."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "The words say owls see well at night.",
+        {"t": "Look at the picture. Look at those huge eyes!", "do": [{"op": "mark", "id": "pg", "part": "picture", "style": "glow", "when": 0.4}]},
+        "Big eyes help an owl see in the dark.",
+        "So the picture shows what the words tell us. It shows why owls see well."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "pg", "part": "picture", "style": "off"}, {"op": "putaway", "id": "pg"}, {"op": "put", "id": "pg2", "piece": "storypage", "at": "full", "lines": ["Turtles have hard shells."], "icon": "turtle", "bigpic": true}]},
+      {"say": "Your turn! The words say, turtles have hard shells. What does the picture show about that?"},
+      {"turn": {"type": "choose", "ask": "The picture shows...", "must": true,
+        "options": [{"id": "shell", "t": "the turtle's shell", "hear": "the turtle's shell on its back"}, {"id": "green", "t": "a green animal", "hear": "a green animal"}],
+        "right": "shell",
+        "hint": "The words are about the shell.",
+        "not_yet": "Not quite yet. Find the part of the picture the words talk about.",
+        "then": [{"op": "mark", "id": "pg2", "part": "picture", "style": "glow"}],
+        "after": "The shell! The picture shows what the words say."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Read the words, then find them in the picture!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "pg2", "part": "picture", "style": "off"}, {"op": "putaway", "id": "pg2"}, {"op": "put", "id": "pg3", "piece": "storypage", "at": "full", "lines": ["Owls see well at night."], "icon": "owl", "bigpic": true}]},
+      {"say": ["Now back to the problem.", "Owls see well at night. What does the picture show about that?"]},
+      {"turn": {"type": "choose", "ask": "The picture shows...", "must": true,
+        "options": [{"id": "color", "t": "an orange bird", "hear": "an orange bird"}, {"id": "eyes", "t": "big eyes for the dark", "hear": "big eyes for seeing in the dark"}],
+        "right": "eyes",
+        "hint": "Connect it to seeing at night.",
+        "not_yet": "Not quite yet. Which part of the picture helps the owl see?",
+        "then": [{"op": "mark", "id": "pg3", "part": "picture", "style": "glow"}],
+        "after": [{"t": "Its big eyes in the dark! The picture matches the words.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Pictures and words work together."}
+    ]}
+  ]
+}

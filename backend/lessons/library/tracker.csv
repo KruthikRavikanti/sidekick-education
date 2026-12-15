@@ -100,9 +100,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 99,RI.K.4-1,K,Reading/ELA,Reading: Informational Text,Unknown words in nonfiction,Ask and answer questions about unknown words,done,K/RI.K.4-1.json,pass,pass,2026-12-14 23:26,"stop at new words; clues habitat, burrow"
 100,RI.K.5-1,K,Reading/ELA,Reading: Informational Text,Parts of a book,"Identify the front cover, back cover, and title page",done,K/RI.K.5-1.json,pass,pass,2026-12-14 23:28,"new piece bookparts; cover outside, title page inside"
 101,RI.K.6-1,K,Reading/ELA,Reading: Informational Text,Author and illustrator in nonfiction,Name the author and illustrator and their roles,done,K/RI.K.6-1.json,pass,pass,2026-12-14 23:28,"author writes, illustrator draws; book name tags"
-102,RI.K.7-1,K,Reading/ELA,Reading: Informational Text,Pictures and the text,Describe how illustrations relate to the text,todo,K/RI.K.7-1.json,,,,
-103,RI.K.8-1,K,Reading/ELA,Reading: Informational Text,Author's reasons,Identify the reasons an author gives to support points,todo,K/RI.K.8-1.json,,,,
-104,RI.K.9-1,K,Reading/ELA,Reading: Informational Text,Similarities between two texts,Name basic similarities and differences between two texts on the same topic,todo,K/RI.K.9-1.json,,,,
+102,RI.K.7-1,K,Reading/ELA,Reading: Informational Text,Pictures and the text,Describe how illustrations relate to the text,done,K/RI.K.7-1.json,pass,pass,2026-12-14 23:31,picture shows what the words say; storypage bigpic
+103,RI.K.8-1,K,Reading/ELA,Reading: Informational Text,Author's reasons,Identify the reasons an author gives to support points,done,K/RI.K.8-1.json,pass,pass,2026-12-14 23:30,reason answers why; because test
+104,RI.K.9-1,K,Reading/ELA,Reading: Informational Text,Similarities between two texts,Name basic similarities and differences between two texts on the same topic,done,K/RI.K.9-1.json,pass,pass,2026-12-14 23:31,check both books; twotexts and venn
 105,RL.K.1-1,K,Reading/ELA,Reading: Literature,Ask and answer questions about a story,"Answer who, what, where questions about key details with prompting",todo,K/RL.K.1-1.json,,,,
 106,RL.K.1-2,K,Reading/ELA,Reading: Literature,Ask and answer questions about a story,Ask questions about a story,todo,K/RL.K.1-2.json,,,,
 107,RL.K.10-1,K,Reading/ELA,Reading: Literature,Group reading of stories,Engage in group reading activities with purpose and understanding,todo,K/RL.K.10-1.json,,,,

@@ -1,0 +1,75 @@
+{
+  "id": "ri-k-8-1",
+  "tag": "READING · REASONS",
+  "title": "Find the reason",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RI.K.8-1", "name": "Identify the reasons an author gives to support points", "slip": "Says the point again instead of the reason"},
+  "source": {"label": "A problem like yours", "title": "The reason", "problem": "The book says frogs are good jumpers. What reason does it give?", "kid_answer": "", "answer": "they have strong back legs", "open": true},
+  "facts": [],
+  "trick": "A reason answers why. Try putting because in front of it.",
+  "end": "Strong back legs! That's the reason.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Frogs are good jumpers. They have strong back legs. Their legs push them up high.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "Why are frogs good jumpers?", "sentences": ["Frogs are good jumpers.", "They have strong back legs.", "Their legs push them up high."]}]},
+        "What reason does the book give? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Why are frogs good jumpers? Which answer gives a reason?"},
+      {"turn": {"type": "choose", "ask": "Which is a reason?",
+        "options": [{"id": "point", "t": "they jump well", "hear": "frogs are good jumpers"}, {"id": "legs", "t": "strong back legs", "hear": "they have strong back legs"}],
+        "right": "legs",
+        "hint": "A reason tells why.",
+        "reply": {
+          "point": ["That says the same thing again. Lots of kids repeat the point.", "But a reason tells why. Let's find it."],
+          "legs": "Yes. Let's check it with because."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Frogs are good jumpers. That's the point.", "do": [{"op": "light", "id": "ev", "i": 0, "style": "sun", "when": 0.4}]},
+        {"t": "Why? Because they have strong back legs. That's a reason.", "do": [{"op": "light", "id": "ev", "i": 0, "style": "none", "when": 0.05}, {"op": "light", "id": "ev", "i": 1, "style": "sun", "when": 0.6}]},
+        "If you can put because in front of it, it's a reason."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev"}, {"op": "put", "id": "ev2", "piece": "evidence", "at": "full", "big": true, "question": "Why are owls good night hunters?", "sentences": ["Owls are good night hunters.", "They have big eyes for the dark.", "Owls live in trees."]}]},
+      {"say": "Your turn! Owls are good night hunters. Tap the sentence that gives a reason."},
+      {"turn": {"type": "tap", "ask": "Tap the reason", "on": "ev2", "right": [1],
+        "hint": "Try because in front of each one.",
+        "not_yet": "Not quite yet. Because owls live in trees doesn't explain hunting at night.",
+        "then": [{"op": "light", "id": "ev2", "i": 1, "style": "sun"}],
+        "after": "Big eyes for the dark! That's why."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "A reason answers why. Try putting because in front of it!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "ev2"}, {"op": "put", "id": "ev3", "piece": "evidence", "at": "full", "big": true, "question": "Why are frogs good jumpers?", "sentences": ["Frogs are good jumpers.", "They have strong back legs.", "Their legs push them up high."]}]},
+      {"say": ["Now back to the problem.", "What reason does the book give?"]},
+      {"turn": {"type": "tap", "ask": "Tap the reason", "on": "ev3", "right": [1],
+        "hint": "Because they have...",
+        "not_yet": "Not quite yet. The first sentence is the point. Find why.",
+        "then": [{"op": "light", "id": "ev3", "i": 1, "style": "sun"}],
+        "after": [{"t": "Strong back legs! That's the reason.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Point, then because, then the reason."}
+    ]}
+  ]
+}

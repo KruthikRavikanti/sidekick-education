@@ -1,0 +1,81 @@
+{
+  "id": "ri-k-9-1",
+  "tag": "READING · TWO BOOKS",
+  "title": "Same and different",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RI.K.9-1", "name": "Name basic similarities and differences between two texts on the same topic", "slip": "Talks about only one of the books"},
+  "source": {"label": "A problem like yours", "title": "Two frog books", "problem": "Two books about frogs. What do both books say?", "kid_answer": "", "answer": "frogs eat bugs", "open": true},
+  "facts": [],
+  "trick": "Look in both books. Same goes in the middle. Different goes on the sides.",
+  "end": "Frogs eat bugs! Both books say it.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here are two little books about frogs.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "tt", "piece": "twotexts", "at": "full", "left": {"title": "Book 1", "text": "Frogs live near ponds. Frogs eat bugs."}, "right": {"title": "Book 2", "text": "Frogs eat bugs. Some frogs are very small."}}]},
+        "Book one says, frogs live near ponds. Frogs eat bugs. Book two says, frogs eat bugs. Some frogs are very small.",
+        "What do both books say? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Someone said, both books say frogs live near ponds. Is that right?"},
+      {"turn": {"type": "choose", "ask": "Do both say it?",
+        "options": [{"id": "yes", "t": "yes", "hear": "yes"}, {"id": "no", "t": "only book 1", "hear": "no, only book one"}],
+        "right": "no",
+        "hint": "Check book two. Does it talk about ponds?",
+        "reply": {
+          "yes": ["Lots of kids look at just one book and stop.", "To find what's the same, we have to check both."],
+          "no": "Right! Let's check both books."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "To find what's the same, look in both books.",
+        {"t": "Book one says frogs eat bugs.", "do": [{"op": "highlight", "id": "tt", "side": 0, "match": "Frogs eat bugs", "style": "sun", "when": 0.4}]},
+        {"t": "Book two says frogs eat bugs too. That's the same!", "do": [{"op": "highlight", "id": "tt", "side": 1, "match": "Frogs eat bugs", "style": "sun", "when": 0.4}]},
+        "Ponds is only in book one. Very small is only in book two. Those are different."
+      ]},
+      {"wait": 300},
+      {"do": [{"op": "putaway", "id": "tt"}, {"op": "put", "id": "vn", "piece": "venn", "at": "full", "left": "Book 1", "right": "Book 2", "cards": ["eat bugs"]}, {"op": "drop", "id": "vn", "card": "eat bugs", "bin": 1}]},
+      {"say": "Same goes in the middle, where the circles meet."},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "vn"}, {"op": "put", "id": "vn2", "piece": "venn", "at": "full", "left": "Book 1", "right": "Book 2", "cards": ["eat bugs", "near ponds", "very small"]}, {"op": "drop", "id": "vn2", "card": "eat bugs", "bin": 1}]},
+      {"say": "Your turn! Sort the differences. Which book said each one?"},
+      {"turn": {"type": "sort", "ask": "Which book said it?", "on": "vn2", "right": {"near ponds": 0, "very small": 2},
+        "hint": "Ponds was in book one. Very small was in book two.",
+        "not_yet": "Not quite yet. Think about which book said it.",
+        "after": "Ponds in book one, very small in book two, bugs in both!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Look in both books. Same goes in the middle. Different goes on the sides!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "vn2"}, {"op": "put", "id": "tt2", "piece": "twotexts", "at": "full", "left": {"title": "Book 1", "text": "Frogs live near ponds. Frogs eat bugs."}, "right": {"title": "Book 2", "text": "Frogs eat bugs. Some frogs are very small."}}]},
+      {"say": ["Now back to the problem.", "What do both books say?"]},
+      {"turn": {"type": "choose", "ask": "Both books say...", "must": true,
+        "options": [{"id": "ponds", "t": "frogs live near ponds", "hear": "frogs live near ponds"}, {"id": "bugs", "t": "frogs eat bugs", "hear": "frogs eat bugs"}],
+        "right": "bugs",
+        "hint": "Find it in book one and in book two.",
+        "not_yet": "Not quite yet. Ponds is only in book one.",
+        "then": [{"op": "highlight", "id": "tt2", "side": 0, "match": "Frogs eat bugs", "style": "sun"}, {"op": "highlight", "id": "tt2", "side": 1, "match": "Frogs eat bugs", "style": "sun"}],
+        "after": [{"t": "Frogs eat bugs! Both books say it.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Two books, one topic. Check both to compare."}
+    ]}
+  ]
+}

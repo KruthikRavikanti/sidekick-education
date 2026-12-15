@@ -53,3 +53,4 @@
 - A step is one of say, do, wait, turn. Put board actions inside a say as {"t": ..., "do": [...]}.
 - `evidence` takes `big: true` (bigger print, narrower card). Use it in K to 2 so the sentences can be read on a phone.
 - Turn cards: keep the ask under about 20 characters when options are long, and option text under about 18. The robot fails a card whose question wraps past two lines.
+- `storypage` takes `bigpic: true` when the lesson is about the picture. `venn` has no write op: give it the card and drop it.
