@@ -24,7 +24,7 @@ Made by `python -m backend.lessons kit` from `kit/helpers.js`. Do not edit by ha
 - `esc(s)`
 - `need(ok, msg)`
 - `num(v)`
-- `frac(t)`
+- `frac(t)`  a mark after it, like 1/2, stays outside
 - `PLACES`: a list of 5 (ones, tens, hundreds, thousands, ten-thousands)
 - `BK`: holds ones, tens, hundreds
 - `TOK(line)`

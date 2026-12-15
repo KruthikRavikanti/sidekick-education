@@ -1,0 +1,371 @@
+{
+ "id": "3-md-b-3-3",
+ "tag": "MATH · HOW MANY MORE",
+ "title": "Use the scale to compare",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.B.3-3",
+  "name": "Answer how many more and how many less from a graph",
+  "slip": "Finds the difference in squares and forgets the scale"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sports votes",
+  "problem": "Each square is 5. Soccer has 6 squares, tennis has 2. How many more votes for soccer?",
+  "kid_answer": "",
+  "answer": "20",
+  "open": true
+ },
+ "facts": [
+  "6 × 5 = 30",
+  "2 × 5 = 10",
+  "30 - 10 = 20",
+  "4 × 5 = 20",
+  "40 - 10 = 30",
+  "10 + 10 + 10 = 30"
+ ],
+ "trick": "Turn squares into votes with the scale first. Then subtract.",
+ "end": "20 more votes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a bar graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "graph",
+         "at": "full",
+         "title": "Sports votes",
+         "bars": [
+          {
+           "label": "Soccer",
+           "v": 30
+          },
+          {
+           "label": "Tennis",
+           "v": 10
+          },
+          {
+           "label": "Swim",
+           "v": 20
+          }
+         ],
+         "max": 35,
+         "step": 5,
+         "big": true,
+         "blocks": true
+        }
+       ]
+      },
+      "How many more votes for soccer? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many more votes did soccer get than tennis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many more?",
+      "options": [
+       {
+        "id": "4",
+        "t": "4",
+        "hear": "4"
+       },
+       {
+        "id": "20",
+        "t": "20",
+        "hear": "20"
+       }
+      ],
+      "right": "20",
+      "hint": "Each square is 5 votes.",
+      "reply": {
+       "4": [
+        "Lots of kids count the extra squares and stop.",
+        "Soccer has 4 more squares. But each square is 5 votes."
+       ],
+       "20": "Yes! Let's check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Soccer has 6 squares. Count by 5s: 30 votes.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "label": "Soccer",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Tennis has 2 squares: 10 votes.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "label": "Tennis",
+         "when": 0.3
+        }
+       ]
+      },
+      "How many more: 30 - 10 = 20.",
+      "Or: 4 more squares, and 4 × 5 = 20. Same answer!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pictograph",
+       "at": "full",
+       "title": "Books read",
+       "icon": "book",
+       "each": 10,
+       "rows": [
+        {
+         "label": "Ann",
+         "v": 40
+        },
+        {
+         "label": "Bo",
+         "v": 10
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Each book is 10. How many fewer books did Bo read than Ann?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many fewer?",
+      "right": 30,
+      "proof": "40 - 10 = 30",
+      "tiles": [
+       3,
+       30,
+       50
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "point",
+        "id": "p",
+        "label": "Bo"
+       }
+      ],
+      "hint": "Ann read 40. Bo read 10.",
+      "not_yet": "Not quite yet. Use the key: Ann read 40, Bo read 10. Subtract.",
+      "after": "30 fewer! 40 - 10 = 30."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Turn squares into votes with the scale first. Then subtract!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "graph",
+       "at": "full",
+       "title": "Sports votes",
+       "bars": [
+        {
+         "label": "Soccer",
+         "v": 30
+        },
+        {
+         "label": "Tennis",
+         "v": 10
+        },
+        {
+         "label": "Swim",
+         "v": 20
+        }
+       ],
+       "max": 35,
+       "step": 5,
+       "big": true,
+       "blocks": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many more votes for soccer?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many more?",
+      "right": 20,
+      "proof": "30 - 10 = 20",
+      "tiles": [
+       4,
+       20,
+       40
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "point",
+        "id": "g3",
+        "label": "Soccer"
+       }
+      ],
+      "hint": "Each square is 5 votes.",
+      "not_yet": "Not quite yet. Soccer has 30 votes and tennis has 10.",
+      "after": [
+       {
+        "t": "20 more votes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the scale, then subtract."
+    }
+   ]
+  }
+ ]
+}

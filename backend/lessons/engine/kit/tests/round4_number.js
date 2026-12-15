@@ -85,3 +85,15 @@ r = run('swapword', { text: 'It was a good movie.', spot: 3, options: ['funny', 
 r = run('howto', { title: 'How to Plant a Seed', steps: ['Fill a pot.', 'Push the seed in.'], big: true }, [{ op: 'tick', i: 0 }]); ok('howto big', P.howto.width(r.s) === 500 && r.html.indexOf('hwtbig') > 0); ok('howto plain kept', P.howto.width(run('howto', {}).s) === 620);
 r = run('poem', { lines: ['Silly Sam sang songs.'], size: 'huge' }); ok('poem huge', r.html.indexOf('huge') > 0 && P.poem.width(r.s) > P.poem.width(run('poem', { lines: ['Silly Sam sang songs.'] }).s));
 r = run('keyboard', {}, [{ op: 'press', keys: 'delete' }]); ok('keyboard delete key', r.html.indexOf('data-part="delete"') > 0 && r.s.on['\u232b'] === true && P.keyboard.indexOf(r.s, 'delete') === 32 && P.keyboard.indexOf(r.s, 'shift') === 31);
+
+r = run('clock', { h: 4, m: 37 }); ok('clock: a mark for every minute', (r.html.match(/stroke-linecap="round"\/>/g) || []).length >= 62);
+
+r = run('dotplot', { min: 0, max: 1, step: '1/4', counts: { '1/2': 2, '1/4': 1 }, lowest: true }); ok('dotplot lowest terms', P.dotplot.lab(r.s, 2) === '1/2' && P.dotplot.lab(r.s, 3) === '3/4'); ok('dotplot quarters kept', P.dotplot.lab(run('dotplot', { min: 0, max: 1, step: '1/4' }).s, 2) === '2/4');
+r = run('cover', { w: 4, h: 2, tiles: [[0, 0], [0.5, 0], [2, 0], [3, 0], [0, 1]] }, [{ op: 'show', what: 'overlaps' }]); ok('cover overlaps', r.html.indexOf('data-part="overlaps"><rect') > 0 && !P.cover.perfect(r.s));
+r = run('cover', { w: 4, h: 2, tiles: [[0, 0], [2, 0]] }, [{ op: 'show', what: 'gaps' }]); ok('cover gaps', r.html.indexOf('data-part="gaps"><rect') > 0);
+r = run('cover', { w: 4, h: 2, tiles: [[0.5, 0]] }, [{ op: 'snap' }, { op: 'count' }]); ok('cover snap and count', r.s.tiles.length === 8 && P.cover.perfect(r.s) && r.text.indexOf('8 square units') >= 0);
+r = run('cover', { w: 3, h: 2, tiles: [[0, 0], [0.5, 1]] }, [{ op: 'count' }]); ok('cover count says tiles when not a cover', r.text.indexOf('2 tiles') >= 0);
+refuses('cover too wide', () => run('cover', { w: 9, h: 2 }));
+r = run('graph', { bars: [{ label: 'A', v: 20 }, { label: 'B', v: 5 }], max: 30, step: 5, blocks: true }); ok('graph blocks', (r.html.match(/stroke="#054a29" stroke-width="3"/g) || []).length === 3); ok('graph plain has no blocks', (run('graph', { bars: [{ label: 'A', v: 20 }], max: 30, step: 5 }).html.match(/stroke="#054a29"/g) || []).length === 0);
+r = run('write', { lines: ['1/2, 3/4, 1/4'] }); ok('write stacks a fraction before a comma', (r.html.match(/class="fr"/g) || []).length === 3 && r.text.indexOf(',') > 0);
+r = run('perimeter', { kind: 'rect', w: 6, h: 4, unit: 'cm', big: true }, [{ op: 'all' }]); ok('perimeter big', r.html.indexOf('font-size:28px') > 0 && r.text.indexOf('6 + 4 + 6 + 4 = 20 cm') >= 0); ok('perimeter plain kept', run('perimeter', { kind: 'rect', w: 6, h: 4 }).html.indexOf('font-size:28px') < 0);

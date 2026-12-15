@@ -386,31 +386,31 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 385,W.2.6-1,2,Reading/ELA,Writing,Digital tools with help,Use digital tools to produce and publish writing with peers,done,2/W.2.6-1.json,pass,pass,2026-12-15 04:07,keyboard delete key
 386,W.2.7-1,2,Reading/ELA,Writing,Shared research,Take part in shared research (read books on one topic to write a report),done,2/W.2.7-1.json,pass,pass,2026-12-15 04:07,paraphrase compare
 387,W.2.8-1,2,Reading/ELA,Writing,Gather information to answer a question,Recall or gather information from sources to answer a question,done,2/W.2.8-1.json,pass,pass,2026-12-15 04:07,"contents, on-topic answer"
-388,3.G.A.1-1,3,Math,Geometry,Quadrilateral categories,"Know rhombuses, rectangles, and squares are quadrilaterals",todo,3/3.G.A.1-1.json,,,,
-389,3.G.A.1-2,3,Math,Geometry,Quadrilateral categories,Draw quadrilaterals that are not in those categories,todo,3/3.G.A.1-2.json,,,,
-390,3.G.A.2-1,3,Math,Geometry,Split shapes into equal areas,Partition a shape into parts with equal area,todo,3/3.G.A.2-1.json,,,,
-391,3.G.A.2-2,3,Math,Geometry,Split shapes into equal areas,Name each part as a unit fraction of the whole,todo,3/3.G.A.2-2.json,,,,
-392,3.MD.A.1-1,3,Math,Measurement & Data,Time to the minute and elapsed time,Tell and write time to the nearest minute,todo,3/3.MD.A.1-1.json,,,,
-393,3.MD.A.1-2,3,Math,Measurement & Data,Time to the minute and elapsed time,Find elapsed time in minutes,todo,3/3.MD.A.1-2.json,,,,
-394,3.MD.A.1-3,3,Math,Measurement & Data,Time to the minute and elapsed time,Solve time problems with a number line,todo,3/3.MD.A.1-3.json,,,,
-395,3.MD.A.2-1,3,Math,Measurement & Data,Liquid volume and mass,"Estimate and measure in grams, kilograms, and liters",todo,3/3.MD.A.2-1.json,,,,
-396,3.MD.A.2-2,3,Math,Measurement & Data,Liquid volume and mass,Solve one-step problems with mass and volume,todo,3/3.MD.A.2-2.json,,,,
-397,3.MD.B.3-1,3,Math,Measurement & Data,Scaled picture and bar graphs,Draw a scaled bar graph (each square = 5),todo,3/3.MD.B.3-1.json,,,,
-398,3.MD.B.3-2,3,Math,Measurement & Data,Scaled picture and bar graphs,Read a scaled picture graph with half symbols,todo,3/3.MD.B.3-2.json,,,,
-399,3.MD.B.3-3,3,Math,Measurement & Data,Scaled picture and bar graphs,Answer how many more and how many less from a graph,todo,3/3.MD.B.3-3.json,,,,
-400,3.MD.B.4-1,3,Math,Measurement & Data,Measure to halves and fourths of an inch,Read a ruler to the nearest half and quarter inch,todo,3/3.MD.B.4-1.json,,,,
-401,3.MD.B.4-2,3,Math,Measurement & Data,Measure to halves and fourths of an inch,Show measurements on a line plot,todo,3/3.MD.B.4-2.json,,,,
-402,3.MD.C.5-1,3,Math,Measurement & Data,What area is,Know a unit square has one square unit of area,todo,3/3.MD.C.5-1.json,,,,
-403,3.MD.C.5-2,3,Math,Measurement & Data,What area is,Cover a figure with n unit squares with no gaps or overlaps,todo,3/3.MD.C.5-2.json,,,,
-404,3.MD.C.6-1,3,Math,Measurement & Data,Measure area by counting squares,Count unit squares to find area,todo,3/3.MD.C.6-1.json,,,,
-405,3.MD.C.6-2,3,Math,Measurement & Data,Measure area by counting squares,"Use square cm, m, in, ft",todo,3/3.MD.C.6-2.json,,,,
-406,3.MD.C.7-1,3,Math,Measurement & Data,Area with multiplication and addition,Tile a rectangle and show area = side x side,todo,3/3.MD.C.7-1.json,,,,
-407,3.MD.C.7-2,3,Math,Measurement & Data,Area with multiplication and addition,Multiply side lengths to find area in word problems,todo,3/3.MD.C.7-2.json,,,,
-408,3.MD.C.7-3,3,Math,Measurement & Data,Area with multiplication and addition,Use area to show the distributive property,todo,3/3.MD.C.7-3.json,,,,
-409,3.MD.C.7-4,3,Math,Measurement & Data,Area with multiplication and addition,Find area of L-shapes by splitting into rectangles,todo,3/3.MD.C.7-4.json,,,,
-410,3.MD.D.8-1,3,Math,Measurement & Data,Perimeter,Find perimeter by adding side lengths,todo,3/3.MD.D.8-1.json,,,,
-411,3.MD.D.8-2,3,Math,Measurement & Data,Perimeter,Find an unknown side from the perimeter,todo,3/3.MD.D.8-2.json,,,,
-412,3.MD.D.8-3,3,Math,Measurement & Data,Perimeter,Show rectangles with the same perimeter can have different areas,todo,3/3.MD.D.8-3.json,,,,
+388,3.G.A.1-1,3,Math,Geometry,Quadrilateral categories,"Know rhombuses, rectangles, and squares are quadrilaterals",done,3/3.G.A.1-1.json,pass,pass,2026-12-15 04:11,quadfamily square is rectangle
+389,3.G.A.1-2,3,Math,Geometry,Quadrilateral categories,Draw quadrilaterals that are not in those categories,done,3/3.G.A.1-2.json,pass,pass,2026-12-15 04:14,"geoboard trapezoid, turned shapes"
+390,3.G.A.2-1,3,Math,Geometry,Split shapes into equal areas,Partition a shape into parts with equal area,done,3/3.G.A.2-1.json,pass,pass,2026-12-15 04:11,geoboard equal areas
+391,3.G.A.2-2,3,Math,Geometry,Split shapes into equal areas,Name each part as a unit fraction of the whole,done,3/3.G.A.2-2.json,pass,pass,2026-12-15 04:12,"pie 1/8, pattern blocks 1/6"
+392,3.MD.A.1-1,3,Math,Measurement & Data,Time to the minute and elapsed time,Tell and write time to the nearest minute,done,3/3.MD.A.1-1.json,pass,pass,2026-12-15 04:16,clock with minute marks
+393,3.MD.A.1-2,3,Math,Measurement & Data,Time to the minute and elapsed time,Find elapsed time in minutes,done,3/3.MD.A.1-2.json,pass,pass,2026-12-15 04:13,elapsed hops
+394,3.MD.A.1-3,3,Math,Measurement & Data,Time to the minute and elapsed time,Solve time problems with a number line,done,3/3.MD.A.1-3.json,pass,pass,2026-12-15 04:15,"elapsed, clock sweep past the hour"
+395,3.MD.A.2-1,3,Math,Measurement & Data,Liquid volume and mass,"Estimate and measure in grams, kilograms, and liters",done,3/3.MD.A.2-1.json,pass,pass,2026-12-15 04:17,"benchmark gram, liter"
+396,3.MD.A.2-2,3,Math,Measurement & Data,Liquid volume and mass,Solve one-step problems with mass and volume,done,3/3.MD.A.2-2.json,pass,pass,2026-12-15 04:18,"scales, tape compare"
+397,3.MD.B.3-1,3,Math,Measurement & Data,Scaled picture and bar graphs,Draw a scaled bar graph (each square = 5),done,3/3.MD.B.3-1.json,pass,pass,2026-12-15 04:26,"graph blocks, set bar"
+398,3.MD.B.3-2,3,Math,Measurement & Data,Scaled picture and bar graphs,Read a scaled picture graph with half symbols,done,3/3.MD.B.3-2.json,pass,pass,2026-12-15 04:22,pictograph half stars
+399,3.MD.B.3-3,3,Math,Measurement & Data,Scaled picture and bar graphs,Answer how many more and how many less from a graph,done,3/3.MD.B.3-3.json,pass,pass,2026-12-15 04:27,graph difference with scale
+400,3.MD.B.4-1,3,Math,Measurement & Data,Measure to halves and fourths of an inch,Read a ruler to the nearest half and quarter inch,done,3/3.MD.B.4-1.json,pass,pass,2026-12-15 04:23,ruler adjust 3 1/4
+401,3.MD.B.4-2,3,Math,Measurement & Data,Measure to halves and fourths of an inch,Show measurements on a line plot,done,3/3.MD.B.4-2.json,pass,pass,2026-12-15 04:27,"bars, dotplot lowest terms"
+402,3.MD.C.5-1,3,Math,Measurement & Data,What area is,Know a unit square has one square unit of area,done,3/3.MD.C.5-1.json,pass,pass,2026-12-15 04:27,shape trace and count
+403,3.MD.C.5-2,3,Math,Measurement & Data,What area is,Cover a figure with n unit squares with no gaps or overlaps,done,3/3.MD.C.5-2.json,pass,pass,2026-12-15 04:23,"new cover piece, overlaps, gaps"
+404,3.MD.C.6-1,3,Math,Measurement & Data,Measure area by counting squares,Count unit squares to find area,done,3/3.MD.C.6-1.json,pass,pass,2026-12-15 04:24,shape count rows
+405,3.MD.C.6-2,3,Math,Measurement & Data,Measure area by counting squares,"Use square cm, m, in, ft",done,3/3.MD.C.6-2.json,pass,pass,2026-12-15 04:29,square feet vs feet
+406,3.MD.C.7-1,3,Math,Measurement & Data,Area with multiplication and addition,Tile a rectangle and show area = side x side,done,3/3.MD.C.7-1.json,pass,pass,2026-12-15 04:30,grid rows shade
+407,3.MD.C.7-2,3,Math,Measurement & Data,Area with multiplication and addition,Multiply side lengths to find area in word problems,done,3/3.MD.C.7-2.json,pass,pass,2026-12-15 04:30,area vs perimeter word problem
+408,3.MD.C.7-3,3,Math,Measurement & Data,Area with multiplication and addition,Use area to show the distributive property,done,3/3.MD.C.7-3.json,pass,pass,2026-12-15 04:32,grid split then area model
+409,3.MD.C.7-4,3,Math,Measurement & Data,Area with multiplication and addition,Find area of L-shapes by splitting into rectangles,done,3/3.MD.C.7-4.json,pass,pass,2026-12-15 04:30,rectparts L shapes
+410,3.MD.D.8-1,3,Math,Measurement & Data,Perimeter,Find perimeter by adding side lengths,done,3/3.MD.D.8-1.json,pass,pass,2026-12-15 04:33,perimeter walk big
+411,3.MD.D.8-2,3,Math,Measurement & Data,Perimeter,Find an unknown side from the perimeter,done,3/3.MD.D.8-2.json,pass,pass,2026-12-15 04:35,"tape share perimeter, hidden sides"
+412,3.MD.D.8-3,3,Math,Measurement & Data,Perimeter,Show rectangles with the same perimeter can have different areas,done,3/3.MD.D.8-3.json,pass,pass,2026-12-15 04:34,rectparts same perimeter
 413,3.NBT.A.1-1,3,Math,Number & Operations in Base Ten,Round to the nearest 10 or 100,Find the two tens or hundreds a number is between,todo,3/3.NBT.A.1-1.json,,,,
 414,3.NBT.A.1-2,3,Math,Number & Operations in Base Ten,Round to the nearest 10 or 100,Use the halfway point to decide which is closer,todo,3/3.NBT.A.1-2.json,,,,
 415,3.NBT.A.1-3,3,Math,Number & Operations in Base Ten,Round to the nearest 10 or 100,Use a number line to show rounding,todo,3/3.NBT.A.1-3.json,,,,

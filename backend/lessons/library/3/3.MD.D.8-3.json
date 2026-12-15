@@ -1,0 +1,368 @@
+{
+ "id": "3-md-d-8-3",
+ "tag": "MATH · AREA AND PERIMETER",
+ "title": "Same fence, different space",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.D.8-3",
+  "name": "Show rectangles with the same perimeter can have different areas",
+  "slip": "Thinks same perimeter means same area"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two rectangles",
+  "problem": "A 1 by 7 and a 4 by 4 rectangle both have perimeter 16. Same area?",
+  "kid_answer": "",
+  "answer": "No: 7 and 16 square units",
+  "open": true
+ },
+ "facts": [
+  "7 + 1 + 7 + 1 = 16",
+  "4 + 4 + 4 + 4 = 16",
+  "1 × 7 = 7",
+  "4 × 4 = 16",
+  "2 × 6 = 12",
+  "3 × 4 = 12",
+  "2 × 5 = 10"
+ ],
+ "trick": "Same perimeter doesn't mean same area. Count the squares inside to check.",
+ "end": "No! 7 and 16.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two rectangles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "rectparts",
+         "at": "full",
+         "rects": [
+          {
+           "x": 0,
+           "y": 0,
+           "w": 4,
+           "h": 4
+          },
+          {
+           "x": 5,
+           "y": 3,
+           "w": 7,
+           "h": 1
+          }
+         ],
+         "labels": true
+        },
+        {
+         "op": "cut",
+         "id": "a",
+         "show": true
+        }
+       ]
+      },
+      "Same perimeter. Same area too? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do they have the same area?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same area?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Count the squares inside each one.",
+      "reply": {
+       "yes": [
+        "Lots of kids think same perimeter means same area.",
+        "Let's count the squares inside and see."
+       ],
+       "no": "Yes! Let's count."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Walk around the long one: 7 + 1 + 7 + 1 = 16.",
+      "Walk around the square: 4 + 4 + 4 + 4 = 16. Same perimeter.",
+      {
+       "t": "Now count the squares inside. The square covers 16. The long one covers just 7.",
+       "do": [
+        {
+         "op": "areas",
+         "id": "a",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      },
+      "Same walk around, different space inside."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "c",
+       "piece": "shape",
+       "at": "full",
+       "kind": "rect",
+       "w": 4,
+       "h": 3,
+       "w_label": "4",
+       "h_label": "3"
+      },
+      {
+       "op": "count",
+       "id": "c",
+       "n": 12,
+       "when": 0.3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This rectangle has area 12. Which other rectangle has area 12 too?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area 12 too",
+      "must": true,
+      "options": [
+       {
+        "id": "26",
+        "t": "2 by 6",
+        "hear": "2 by 6"
+       },
+       {
+        "id": "25",
+        "t": "2 by 5",
+        "hear": "2 by 5"
+       }
+      ],
+      "right": "26",
+      "hint": "Multiply the sides.",
+      "not_yet": "Not quite yet. 2 × 5 = 10. Try 2 × 6.",
+      "then": [],
+      "after": "2 by 6! 2 × 6 = 12, but its shape is different."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Same perimeter doesn't mean same area. Count the squares inside to check!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "rectparts",
+       "at": "full",
+       "rects": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 4,
+         "h": 4
+        },
+        {
+         "x": 5,
+         "y": 3,
+         "w": 7,
+         "h": 1
+        }
+       ],
+       "labels": true
+      },
+      {
+       "op": "cut",
+       "id": "a3",
+       "show": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Do they have the same area?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same area?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Count the squares inside.",
+      "not_yet": "Not quite yet. The long one covers 7 squares. The square covers 16.",
+      "then": [
+       {
+        "op": "areas",
+        "id": "a3",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "No! 7 and 16.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same perimeter can mean different areas."
+    }
+   ]
+  }
+ ]
+}

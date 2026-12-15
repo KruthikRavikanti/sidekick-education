@@ -1,0 +1,406 @@
+{
+ "id": "3-g-a-1-2",
+ "tag": "MATH · SHAPE FAMILIES",
+ "title": "Four sides, new family",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.G.A.1-2",
+  "name": "Draw quadrilaterals that are not in those categories",
+  "slip": "Thinks every 4-sided shape is a square or rectangle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A different 4 sided shape",
+  "problem": "Draw a quadrilateral that is not a rectangle, square, or rhombus.",
+  "kid_answer": "",
+  "answer": "a trapezoid or a kite",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Turning a rectangle doesn't change it. Make the corners not square, or the sides not match.",
+ "end": "The kite! 4 sides, a new family.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two 4 sided shapes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "polygon",
+         "at": "full",
+         "shapes": [
+          {
+           "kind": "rectangle",
+           "turn": 30
+          },
+          {
+           "kind": "kite"
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Which one is a new kind of 4 sided shape? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one is not a rectangle, square or rhombus?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New family",
+      "options": [
+       {
+        "id": "rect",
+        "t": "the turned one",
+        "hear": "the turned one"
+       },
+       {
+        "id": "kite",
+        "t": "the kite",
+        "hear": "the kite"
+       }
+      ],
+      "right": "kite",
+      "hint": "Does turning change a shape?",
+      "reply": {
+       "rect": [
+        "Lots of kids turn a rectangle sideways and call it new.",
+        "A turned rectangle still has 4 square corners. It's still a rectangle."
+       ],
+       "kite": "Yes! Let's make another one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "geoboard",
+       "at": "full",
+       "size": 5,
+       "bands": [
+        {
+         "pts": [
+          [
+           0,
+           1
+          ],
+          [
+           4,
+           1
+          ],
+          [
+           4,
+           3
+          ],
+          [
+           0,
+           3
+          ]
+         ],
+         "color": "lime",
+         "name": "r"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "This rectangle has 4 square corners.",
+      {
+       "t": "Move the top corners in. Now the corners aren't square.",
+       "do": [
+        {
+         "op": "remove",
+         "id": "g",
+         "name": "r",
+         "when": 0.3
+        },
+        {
+         "op": "band",
+         "id": "g",
+         "pts": [
+          [
+           0,
+           1
+          ],
+          [
+           4,
+           1
+          ],
+          [
+           3,
+           3
+          ],
+          [
+           1,
+           3
+          ]
+         ],
+         "color": "orange",
+         "name": "t",
+         "when": 0.4
+        }
+       ]
+      },
+      "Still 4 sides, so it's a quadrilateral. But it's not a rectangle, square or rhombus.",
+      "It's a trapezoid!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "polygon",
+       "at": "full",
+       "shapes": [
+        {
+         "kind": "square",
+         "turn": 45
+        },
+        {
+         "kind": "trapezoid"
+        },
+        {
+         "kind": "rectangle",
+         "turn": 20
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the one that isn't a rectangle, square or rhombus."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the new family",
+      "on": "p2",
+      "right": [
+       1
+      ],
+      "hint": "Turned shapes keep their names.",
+      "not_yet": "Not quite yet. The turned ones are still a square and a rectangle.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p2",
+        "i": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "The trapezoid! Its corners aren't all square."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Turning a rectangle doesn't change it. Make the corners not square, or the sides not match!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "polygon",
+       "at": "full",
+       "shapes": [
+        {
+         "kind": "rectangle",
+         "turn": 30
+        },
+        {
+         "kind": "kite"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is a new kind of 4 sided shape?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "New family",
+      "must": true,
+      "options": [
+       {
+        "id": "rect",
+        "t": "the turned one",
+        "hear": "the turned one"
+       },
+       {
+        "id": "kite",
+        "t": "the kite",
+        "hear": "the kite"
+       }
+      ],
+      "right": "kite",
+      "hint": "Turning doesn't change a shape.",
+      "not_yet": "Not quite yet. The turned one is still a rectangle.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p3",
+        "i": 1,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "The kite! 4 sides, a new family.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Turning keeps the name. Change the corners or sides."
+    }
+   ]
+  }
+ ]
+}

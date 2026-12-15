@@ -1,0 +1,338 @@
+{
+ "id": "3-md-c-6-1",
+ "tag": "MATH · AREA",
+ "title": "Count the middle too",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.C.6-1",
+  "name": "Count unit squares to find area",
+  "slip": "Counts only the squares around the edge"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3 by 5",
+  "problem": "A rectangle is 3 squares by 5 squares. Count to find the area.",
+  "kid_answer": "",
+  "answer": "15 square units",
+  "open": true
+ },
+ "facts": [
+  "5 + 5 + 5 = 15",
+  "3 + 3 + 3 = 9",
+  "5 + 5 = 10",
+  "5 + 5 + 1 + 1 = 12",
+  "3 + 3 + 1 + 1 = 8"
+ ],
+ "trick": "Count row by row, so every square counts, the middle ones too.",
+ "end": "15 square units!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a rectangle on grid paper.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "shape",
+         "at": "full",
+         "kind": "rect",
+         "w": 5,
+         "h": 3
+        }
+       ]
+      },
+      "What's the area? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What's the area of this rectangle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area",
+      "options": [
+       {
+        "id": "12",
+        "t": "12 square units",
+        "hear": "12 square units"
+       },
+       {
+        "id": "15",
+        "t": "15 square units",
+        "hear": "15 square units"
+       }
+      ],
+      "right": "15",
+      "hint": "Count the middle too.",
+      "reply": {
+       "12": [
+        "Lots of kids count only the squares around the edge.",
+        "That's 12. But the middle squares cover space too."
+       ],
+       "15": "Yes! Let's count row by row."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Count row by row. Row 1: 5.",
+       "do": [
+        {
+         "op": "count",
+         "id": "s",
+         "n": 5,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Row 2: 5 more makes 10.",
+       "do": [
+        {
+         "op": "count",
+         "id": "s",
+         "n": 10,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Row 3: 5 more makes 15.",
+       "do": [
+        {
+         "op": "count",
+         "id": "s",
+         "n": 15,
+         "when": 0.4
+        }
+       ]
+      },
+      "The middle squares count too. The area is 15 square units."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "shape",
+       "at": "full",
+       "kind": "rect",
+       "w": 3,
+       "h": 3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What's the area of this square?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 9,
+      "proof": "3 + 3 + 3 = 9",
+      "tiles": [
+       8,
+       9,
+       12
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "count",
+        "id": "s2",
+        "n": 9
+       }
+      ],
+      "hint": "Count row by row.",
+      "not_yet": "Not quite yet. Don't skip the middle square. Count each row of 3.",
+      "after": "9 square units!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Count row by row, so every square counts, the middle ones too!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "shape",
+       "at": "full",
+       "kind": "rect",
+       "w": 5,
+       "h": 3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What's the area of this rectangle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 15,
+      "proof": "5 + 5 + 5 = 15",
+      "tiles": [
+       12,
+       15,
+       8
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "count",
+        "id": "s3",
+        "n": 15
+       }
+      ],
+      "hint": "Count each row of 5.",
+      "not_yet": "Not quite yet. Count every row, the middle too.",
+      "after": [
+       {
+        "t": "15 square units!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count row by row."
+    }
+   ]
+  }
+ ]
+}

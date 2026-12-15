@@ -1,0 +1,371 @@
+{
+ "id": "3-g-a-2-2",
+ "tag": "MATH · UNIT FRACTIONS",
+ "title": "One part of the whole",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.G.A.2-2",
+  "name": "Name each part as a unit fraction of the whole",
+  "slip": "Names parts by how many there are, not by size"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Eight equal parts",
+  "problem": "A shape is split into 8 parts with equal area. What fraction is each part?",
+  "kid_answer": "",
+  "answer": "1/8",
+  "open": true
+ },
+ "facts": [
+  "1/8 × 8 = 1"
+ ],
+ "trick": "One part out of 8 equal parts is 1/8. The parts go on the bottom.",
+ "end": "1/8!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a shape cut into 8 equal parts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pie",
+         "at": "full",
+         "pies": [
+          {
+           "parts": 8,
+           "shaded": 1
+          }
+         ]
+        }
+       ]
+      },
+      "What fraction is one part? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What fraction is one part?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One part is...",
+      "options": [
+       {
+        "id": "8",
+        "t": "8",
+        "hear": "eight"
+       },
+       {
+        "id": "18",
+        "t": "1/8",
+        "hear": "one eighth"
+       }
+      ],
+      "right": "18",
+      "hint": "One part out of how many?",
+      "reply": {
+       "8": [
+        "Lots of kids write how many parts there are.",
+        "8 is how many parts. We want the size of one part."
+       ],
+       "18": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Count the equal parts: 8. That's the bottom number.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "p0",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "One part is shaded. That's the top number.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "p",
+         "pie": 0,
+         "n": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "One out of 8 equal parts: one eighth, 1/8.",
+       "do": [
+        {
+         "op": "label",
+         "id": "p",
+         "pie": 0,
+         "text": "1/8",
+         "when": 0.5
+        }
+       ]
+      },
+      "8 of those parts make the whole."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "patternblocks",
+       "at": "full",
+       "block": "triangle"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Watch! 6 triangles cover this hexagon.",
+      {
+       "t": "Your turn! What fraction is one triangle?",
+       "do": [
+        {
+         "op": "fill",
+         "id": "b",
+         "block": "triangle",
+         "when": 0.1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One triangle is...",
+      "must": true,
+      "options": [
+       {
+        "id": "6",
+        "t": "6",
+        "hear": "six"
+       },
+       {
+        "id": "16",
+        "t": "1/6",
+        "hear": "one sixth"
+       }
+      ],
+      "right": "16",
+      "hint": "One part out of how many?",
+      "not_yet": "Not quite yet. 6 is how many parts. One part of 6 is 1/6.",
+      "then": [
+       {
+        "op": "label",
+        "id": "b",
+        "show": true
+       }
+      ],
+      "after": "1/6! One of the 6 equal parts."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "One part out of 8 equal parts is 1/8. The parts go on the bottom!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pie",
+       "at": "full",
+       "pies": [
+        {
+         "parts": 8,
+         "shaded": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What fraction is one part?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One part is...",
+      "must": true,
+      "options": [
+       {
+        "id": "8",
+        "t": "8",
+        "hear": "eight"
+       },
+       {
+        "id": "18",
+        "t": "1/8",
+        "hear": "one eighth"
+       },
+       {
+        "id": "81",
+        "t": "8/1",
+        "hear": "eight over one"
+       }
+      ],
+      "right": "18",
+      "hint": "One part out of 8.",
+      "not_yet": "Not quite yet. One part out of 8 equal parts is 1/8.",
+      "then": [
+       {
+        "op": "label",
+        "id": "p3",
+        "pie": 0,
+        "text": "1/8"
+       }
+      ],
+      "after": [
+       {
+        "t": "1/8!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One part out of 8 equal parts is 1/8."
+    }
+   ]
+  }
+ ]
+}

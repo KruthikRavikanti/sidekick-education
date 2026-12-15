@@ -153,3 +153,14 @@
 - Keyboard now has a delete key (index 32, press "delete", tap value "delete").
 - "Wrong" slipped into a trick line ("a wrong letter"); say "a letter by mistake".
 - Problem answers in the top bar stay short (2 to 5 words); long model answers overflow the phone bar.
+
+## Grade 3 measurement and geometry, Dec 15
+- New piece: cover (a rectangle with unit tiles; shows gaps or overlaps, snaps to a perfect cover, counts; knob adds tiles).
+- Clock now has a mark for every minute (needed for time to the minute); numbers moved in so they don't touch the marks. Earlier clock lessons get the marks too.
+- graph `blocks` draws bars as stacked squares, so "each square is 5" matches the picture.
+- dotplot `lowest` writes 2/4 as 1/2. write stacks a fraction that sits before a comma.
+- perimeter `big` for readable side numbers.
+- benchmark kilogram card now says liter (US spelling); lines must match the card (no "big book").
+- Don't show a regular polygon with every side labelled when the side is the answer; use polygon with "?" sides.
+- Two shapes compared by area must share one unit size: put both in one rectparts, not two shape pieces.
+- Spoken counting (5, 10, 15...) needs facts backing every number said.

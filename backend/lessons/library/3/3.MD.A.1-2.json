@@ -1,0 +1,341 @@
+{
+ "id": "3-md-a-1-2",
+ "tag": "MATH · HOW LONG",
+ "title": "Hop to the hour",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.A.1-2",
+  "name": "Find elapsed time in minutes",
+  "slip": "Subtracts times like regular numbers"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The show",
+  "problem": "A show starts at 1:50 and ends at 2:10. How many minutes long is it?",
+  "kid_answer": "",
+  "answer": "20 minutes",
+  "open": true
+ },
+ "facts": [
+  "10 + 10 = 20",
+  "20 + 15 = 35",
+  "60 - 40 = 20",
+  "210 - 150 = 60",
+  "60 < 100"
+ ],
+ "trick": "Hop to the next hour first. An hour has 60 minutes, not 100.",
+ "end": "20 minutes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's when the show starts and ends.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "elapsed",
+         "at": "full",
+         "from": "1:50",
+         "to": "2:10"
+        }
+       ]
+      },
+      "How long is the show? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many minutes long is the show?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How long?",
+      "options": [
+       {
+        "id": "60",
+        "t": "60 minutes",
+        "hear": "60 minutes"
+       },
+       {
+        "id": "20",
+        "t": "20 minutes",
+        "hear": "20 minutes"
+       }
+      ],
+      "right": "20",
+      "hint": "Hop to 2:00 first.",
+      "reply": {
+       "60": [
+        "Lots of kids take 150 from 210, like regular numbers.",
+        "But an hour has 60 minutes, not 100. Let's hop."
+       ],
+       "20": "Yes! Let's hop to check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Clock times don't work like regular numbers. An hour is 60 minutes.",
+      {
+       "t": "Hop to the next hour: 1:50 to 2:00 is 10 minutes.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "e",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Then 2:00 to 2:10 is 10 more.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "e",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "10 + 10 = 20 minutes.",
+       "do": [
+        {
+         "op": "total",
+         "id": "e",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "elapsed",
+       "at": "full",
+       "from": "3:40",
+       "to": "4:15"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! You read from 3:40 to 4:15. How many minutes?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many minutes?",
+      "right": 35,
+      "proof": "20 + 15 = 35",
+      "tiles": [
+       75,
+       35,
+       25
+      ],
+      "slip": 75,
+      "then": [
+       {
+        "op": "all",
+        "id": "e2"
+       },
+       {
+        "op": "total",
+        "id": "e2",
+        "show": true
+       }
+      ],
+      "hint": "Hop to 4:00 first: that's 20.",
+      "not_yet": "Not quite yet. 3:40 to 4:00 is 20. Then 15 more.",
+      "after": "35 minutes! 20 to the hour, then 15."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Hop to the next hour first. An hour has 60 minutes, not 100!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "elapsed",
+       "at": "full",
+       "from": "1:50",
+       "to": "2:10"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many minutes long is the show?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many minutes?",
+      "right": 20,
+      "proof": "10 + 10 = 20",
+      "tiles": [
+       60,
+       20,
+       40
+      ],
+      "slip": 60,
+      "then": [
+       {
+        "op": "all",
+        "id": "e3"
+       },
+       {
+        "op": "total",
+        "id": "e3",
+        "show": true
+       }
+      ],
+      "hint": "Hop to 2:00 first.",
+      "not_yet": "Not quite yet. 1:50 to 2:00 is 10. Then 10 more.",
+      "after": [
+       {
+        "t": "20 minutes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Hop to the hour first."
+    }
+   ]
+  }
+ ]
+}

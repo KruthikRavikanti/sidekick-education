@@ -1,0 +1,365 @@
+{
+ "id": "3-g-a-1-1",
+ "tag": "MATH · SHAPE FAMILIES",
+ "title": "A square is a rectangle too",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.G.A.1-1",
+  "name": "Know rhombuses, rectangles, and squares are quadrilaterals",
+  "slip": "Says a square is not a rectangle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Square or rectangle",
+  "problem": "Is a square also a rectangle?",
+  "kid_answer": "",
+  "answer": "Yes",
+  "open": true
+ },
+ "facts": [
+  "4 = 4"
+ ],
+ "trick": "A rectangle needs 4 sides and 4 square corners. A square has both, so it counts!",
+ "end": "Yes! A square is a rectangle.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a square.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "polygon",
+         "at": "full",
+         "shapes": [
+          {
+           "kind": "square",
+           "ticks": true,
+           "square": [
+            0,
+            1,
+            2,
+            3
+           ]
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Is this square a rectangle too? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a square also a rectangle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rectangle too?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "What does a rectangle need?",
+      "reply": {
+       "no": [
+        "Lots of kids think a square can't be a rectangle.",
+        "A rectangle just needs 4 sides and 4 square corners. Does a square have those?"
+       ],
+       "yes": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "q",
+       "piece": "quadfamily",
+       "at": "full"
+      }
+     ]
+    },
+    {
+     "say": [
+      "These are all quadrilaterals. Quad means 4: each one has 4 sides.",
+      {
+       "t": "A rectangle is any 4 sided shape with 4 square corners.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "q",
+         "part": "rectangle",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "A square has 4 sides and 4 square corners. So it's a rectangle too!",
+       "do": [
+        {
+         "op": "pick",
+         "id": "q",
+         "shape": "square",
+         "when": 0.5
+        }
+       ]
+      },
+      "It's a special rectangle, with all 4 sides the same. That makes it a rhombus too."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "polygon",
+       "at": "full",
+       "shapes": [
+        "triangle",
+        "rhombus",
+        "pentagon"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the quadrilateral."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the quadrilateral",
+      "on": "p",
+      "right": [
+       1
+      ],
+      "hint": "Count the sides. Quad means 4.",
+      "not_yet": "Not quite yet. Count the sides. Find the one with 4.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "i": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "The rhombus! 4 sides make it a quadrilateral."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A rectangle needs 4 sides and 4 square corners. A square has both, so it counts!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "polygon",
+       "at": "full",
+       "shapes": [
+        {
+         "kind": "square",
+         "ticks": true,
+         "square": [
+          0,
+          1,
+          2,
+          3
+         ]
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is a square also a rectangle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rectangle too?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Count its square corners.",
+      "not_yet": "Not quite yet. A square has 4 sides and 4 square corners, just like a rectangle.",
+      "then": [
+       {
+        "op": "color",
+        "id": "s3",
+        "i": 0,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Yes! A square is a rectangle.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "4 sides and 4 square corners make a rectangle."
+    }
+   ]
+  }
+ ]
+}

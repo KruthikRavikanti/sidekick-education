@@ -1,0 +1,354 @@
+{
+ "id": "3-md-d-8-1",
+ "tag": "MATH · PERIMETER",
+ "title": "Walk all the way around",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.D.8-1",
+  "name": "Find perimeter by adding side lengths",
+  "slip": "Multiplies, or adds only two sides"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "6 by 4",
+  "problem": "A rectangle is 6 cm by 4 cm. What is its perimeter?",
+  "kid_answer": "",
+  "answer": "20 cm",
+  "open": true
+ },
+ "facts": [
+  "6 + 4 + 6 + 4 = 20",
+  "6 + 4 = 10",
+  "10 + 6 = 16",
+  "16 + 4 = 20",
+  "6 × 4 = 24",
+  "5 + 7 + 9 = 21",
+  "5 + 7 = 12"
+ ],
+ "trick": "Perimeter is the walk around the edge. Add every side.",
+ "end": "20 cm!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a rectangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "perimeter",
+         "at": "full",
+         "big": true,
+         "kind": "rect",
+         "w": 6,
+         "h": 4,
+         "unit": "cm"
+        }
+       ]
+      },
+      "What's the perimeter? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What's the perimeter of this rectangle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Perimeter",
+      "options": [
+       {
+        "id": "24",
+        "t": "24 cm",
+        "hear": "24 cm"
+       },
+       {
+        "id": "20",
+        "t": "20 cm",
+        "hear": "20 cm"
+       }
+      ],
+      "right": "20",
+      "hint": "Walk all the way around.",
+      "reply": {
+       "24": [
+        "Lots of kids multiply the sides.",
+        "6 × 4 is the area inside. Perimeter is the walk around the edge."
+       ],
+       "20": "Yes! Let's walk it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Start at a corner. Walk the top: 6.",
+       "do": [
+        {
+         "op": "walk",
+         "id": "p",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Down the side: 4 more makes 10.",
+       "do": [
+        {
+         "op": "walk",
+         "id": "p",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Along the bottom: 6 more makes 16.",
+       "do": [
+        {
+         "op": "walk",
+         "id": "p",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Back up: 4 more makes 20 cm.",
+       "do": [
+        {
+         "op": "walk",
+         "id": "p",
+         "when": 0.4
+        }
+       ]
+      },
+      "A rectangle has 4 sides. Add all 4."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "perimeter",
+       "at": "full",
+       "big": true,
+       "kind": "triangle",
+       "sides": [
+        5,
+        7,
+        9
+       ],
+       "unit": "in"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What's the perimeter of this triangle?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Perimeter",
+      "right": 21,
+      "proof": "5 + 7 + 9 = 21",
+      "tiles": [
+       21,
+       12,
+       35
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "all",
+        "id": "p2"
+       }
+      ],
+      "hint": "Add all 3 sides.",
+      "not_yet": "Not quite yet. A triangle has 3 sides. Add every one.",
+      "after": "21 inches!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Perimeter is the walk around the edge. Add every side!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "perimeter",
+       "at": "full",
+       "big": true,
+       "kind": "rect",
+       "w": 6,
+       "h": 4,
+       "unit": "cm"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What's the perimeter?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Perimeter",
+      "right": 20,
+      "proof": "6 + 4 + 6 + 4 = 20",
+      "tiles": [
+       24,
+       20,
+       10
+      ],
+      "slip": 24,
+      "then": [
+       {
+        "op": "all",
+        "id": "p3"
+       }
+      ],
+      "hint": "Add all 4 sides.",
+      "not_yet": "Not quite yet. Walk around: 6, 4, 6, 4. Add them.",
+      "after": [
+       {
+        "t": "20 cm!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Add every side."
+    }
+   ]
+  }
+ ]
+}

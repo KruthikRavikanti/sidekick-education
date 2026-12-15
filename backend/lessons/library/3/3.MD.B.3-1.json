@@ -1,0 +1,363 @@
+{
+ "id": "3-md-b-3-1",
+ "tag": "MATH · BAR GRAPHS",
+ "title": "Read the scale",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.B.3-1",
+  "name": "Draw a scaled bar graph (each square = 5)",
+  "slip": "Counts each square as 1"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Lunch votes",
+  "problem": "Each square stands for 5 votes. The pizza bar is 4 squares tall. How many votes?",
+  "kid_answer": "",
+  "answer": "20",
+  "open": true
+ },
+ "facts": [
+  "4 × 5 = 20",
+  "5 + 5 + 5 + 5 = 20",
+  "14 ÷ 2 = 7",
+  "7 × 2 = 14",
+  "5 + 5 = 10",
+  "10 + 5 = 15"
+ ],
+ "trick": "Check the scale first. Count by the scale, not by 1s.",
+ "end": "20 votes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a bar graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "graph",
+         "at": "full",
+         "title": "Lunch votes",
+         "bars": [
+          {
+           "label": "Pizza",
+           "v": 20
+          },
+          {
+           "label": "Tacos",
+           "v": 10
+          },
+          {
+           "label": "Pasta",
+           "v": 15
+          }
+         ],
+         "max": 30,
+         "step": 5,
+         "big": true,
+         "blocks": true
+        }
+       ]
+      },
+      "How many votes did pizza get? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many votes did pizza get?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Pizza votes",
+      "options": [
+       {
+        "id": "4",
+        "t": "4",
+        "hear": "4"
+       },
+       {
+        "id": "20",
+        "t": "20",
+        "hear": "20"
+       }
+      ],
+      "right": "20",
+      "hint": "Look at the numbers up the side.",
+      "reply": {
+       "4": [
+        "Lots of kids count each square as 1.",
+        "But the scale counts by 5s. Each square is 5 votes."
+       ],
+       "20": "Yes! Let's count by 5s."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Look at the numbers up the side. They count by 5s, so each square is 5 votes.",
+      {
+       "t": "The pizza bar is 4 squares tall.",
+       "do": [
+        {
+         "op": "point",
+         "id": "g",
+         "label": "Pizza",
+         "when": 0.3
+        }
+       ]
+      },
+      "Count by 5s: 5, 10, 15, 20. Pizza got 20 votes."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "graph",
+       "at": "full",
+       "title": "Favorite pets",
+       "bars": [
+        {
+         "label": "Dogs",
+         "v": 0
+        },
+        {
+         "label": "Cats",
+         "v": 8
+        }
+       ],
+       "max": 16,
+       "step": 2,
+       "big": true,
+       "blocks": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Each square is 2 kids. 14 kids like dogs. How many squares tall is the dog bar?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many squares?",
+      "right": 7,
+      "proof": "14 ÷ 2 = 7",
+      "tiles": [
+       14,
+       7,
+       12
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "set",
+        "id": "g2",
+        "label": "Dogs",
+        "v": 14
+       }
+      ],
+      "hint": "Each square is 2. Count by 2s to 14.",
+      "not_yet": "Not quite yet. Each square is 2 kids. 2, 4, 6... how many 2s make 14?",
+      "after": "7 squares! 7 × 2 = 14."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Check the scale first. Count by the scale, not by 1s!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "graph",
+       "at": "full",
+       "title": "Lunch votes",
+       "bars": [
+        {
+         "label": "Pizza",
+         "v": 20
+        },
+        {
+         "label": "Tacos",
+         "v": 10
+        },
+        {
+         "label": "Pasta",
+         "v": 15
+        }
+       ],
+       "max": 30,
+       "step": 5,
+       "big": true,
+       "blocks": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many votes did pizza get?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Pizza votes",
+      "right": 20,
+      "proof": "4 × 5 = 20",
+      "tiles": [
+       4,
+       20,
+       9
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "point",
+        "id": "g3",
+        "label": "Pizza"
+       }
+      ],
+      "hint": "Count by 5s, one 5 for each square.",
+      "not_yet": "Not quite yet. Each square is 5 votes. Count 4 squares by 5s.",
+      "after": [
+       {
+        "t": "20 votes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check the scale. Count by it."
+    }
+   ]
+  }
+ ]
+}

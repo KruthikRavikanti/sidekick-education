@@ -1,0 +1,455 @@
+{
+ "id": "3-md-d-8-2",
+ "tag": "MATH · MISSING SIDE",
+ "title": "Share the perimeter",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.D.8-2",
+  "name": "Find an unknown side from the perimeter",
+  "slip": "Splits the perimeter into 2 sides, not 4"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The square",
+  "problem": "A square has a perimeter of 36 inches. How long is each side?",
+  "kid_answer": "",
+  "answer": "9 inches",
+  "open": true
+ },
+ "facts": [
+  "36 ÷ 4 = 9",
+  "9 + 9 + 9 + 9 = 36",
+  "36 ÷ 2 = 18",
+  "30 - 10 - 10 = 10",
+  "10 ÷ 2 = 5",
+  "(30 - 10 - 10) ÷ 2 = 5",
+  "10 + 10 + 5 + 5 = 30"
+ ],
+ "trick": "The perimeter is all the sides together. Share it out to every side.",
+ "end": "9 inches!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a square with a perimeter of 36.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "polygon",
+         "at": "full",
+         "shapes": [
+          {
+           "kind": "square",
+           "sides": [
+            "?",
+            "?",
+            "?",
+            "?"
+           ],
+           "ticks": true,
+           "square": [
+            0,
+            1,
+            2,
+            3
+           ],
+           "label": "perimeter 36 in"
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "How long is each side? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How long is each side of the square?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Each side",
+      "options": [
+       {
+        "id": "18",
+        "t": "18 inches",
+        "hear": "18 inches"
+       },
+       {
+        "id": "9",
+        "t": "9 inches",
+        "hear": "9 inches"
+       }
+      ],
+      "right": "9",
+      "hint": "How many sides does a square have?",
+      "reply": {
+       "18": [
+        "Lots of kids split the perimeter into just 2 sides.",
+        "But a square has 4 sides. Share 36 four ways."
+       ],
+       "9": "Yes! Let's check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 9,
+           "t": "?"
+          },
+          {
+           "w": 9,
+           "t": "?"
+          },
+          {
+           "w": 9,
+           "t": "?"
+          },
+          {
+           "w": 9,
+           "t": "?"
+          }
+         ],
+         "total": "36 in"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "The perimeter, 36, is all 4 sides together.",
+      {
+       "t": "A square's 4 sides are the same length. Share 36 into 4: 36 ÷ 4 = 9.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 0,
+         "t": "9",
+         "when": 0.3
+        },
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 1,
+         "t": "9",
+         "when": 0.45
+        },
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 2,
+         "t": "9",
+         "when": 0.6
+        },
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 3,
+         "t": "9",
+         "when": 0.75
+        }
+       ]
+      },
+      "Check: 9 + 9 + 9 + 9 = 36."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 10,
+           "t": "10"
+          },
+          {
+           "w": 10,
+           "t": "10"
+          },
+          {
+           "w": 5,
+           "t": "?"
+          },
+          {
+           "w": 5,
+           "t": "?"
+          }
+         ],
+         "total": "30 cm"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A rectangle's perimeter is 30 cm. Two sides are 10 cm. How long is each other side?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Each other side",
+      "right": 5,
+      "proof": "(30 - 10 - 10) ÷ 2 = 5",
+      "tiles": [
+       20,
+       10,
+       5
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 2,
+        "t": "5"
+       },
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 0,
+        "i": 3,
+        "t": "5"
+       }
+      ],
+      "hint": "Take away both 10s, then share what's left.",
+      "not_yet": "Not quite yet. 10 is left for two sides. Share it: 5 each.",
+      "after": "5 cm each!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The perimeter is all the sides together. Share it out to every side!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "polygon",
+       "at": "full",
+       "shapes": [
+        {
+         "kind": "square",
+         "sides": [
+          "?",
+          "?",
+          "?",
+          "?"
+         ],
+         "ticks": true,
+         "square": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "label": "perimeter 36 in"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How long is each side of the square?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Each side",
+      "right": 9,
+      "proof": "36 ÷ 4 = 9",
+      "tiles": [
+       18,
+       9,
+       32
+      ],
+      "slip": 18,
+      "then": [
+       {
+        "op": "sides",
+        "id": "p3",
+        "i": 0,
+        "labels": [
+         "9",
+         "9",
+         "9",
+         "9"
+        ]
+       }
+      ],
+      "hint": "A square has 4 sides.",
+      "not_yet": "Not quite yet. Share 36 into 4 equal sides.",
+      "after": [
+       {
+        "t": "9 inches!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Share the perimeter to every side."
+    }
+   ]
+  }
+ ]
+}

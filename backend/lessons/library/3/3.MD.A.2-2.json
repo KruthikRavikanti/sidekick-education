@@ -1,0 +1,445 @@
+{
+ "id": "3-md-a-2-2",
+ "tag": "MATH · MASS PROBLEMS",
+ "title": "How much heavier?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.A.2-2",
+  "name": "Solve one-step problems with mass and volume",
+  "slip": "Adds when the story compares"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cat and dog",
+  "problem": "A cat weighs 4 kg and a dog weighs 9 kg. How much heavier is the dog?",
+  "kid_answer": "",
+  "answer": "5 kilograms",
+  "open": true
+ },
+ "facts": [
+  "9 - 4 = 5",
+  "4 + 5 = 9",
+  "6 × 3 = 18",
+  "3 + 3 + 3 + 3 + 3 + 3 = 18"
+ ],
+ "trick": "How much heavier means find the difference. Then say the unit.",
+ "end": "5 kilograms!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the cat and the dog.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s1",
+         "piece": "scale",
+         "at": "left",
+         "max": 10,
+         "step": 1,
+         "value": 4,
+         "unit": "kg",
+         "item": "cat"
+        },
+        {
+         "op": "put",
+         "id": "s2",
+         "piece": "scale",
+         "at": "right",
+         "max": 10,
+         "step": 1,
+         "value": 9,
+         "unit": "kg",
+         "item": "dog"
+        }
+       ]
+      },
+      "How much heavier is the dog? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How much heavier is the dog?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Heavier by",
+      "options": [
+       {
+        "id": "13",
+        "t": "13 kg",
+        "hear": "13 kg"
+       },
+       {
+        "id": "5",
+        "t": "5 kg",
+        "hear": "5 kg"
+       }
+      ],
+      "right": "5",
+      "hint": "Heavier means compare.",
+      "reply": {
+       "13": [
+        "Lots of kids add the two numbers.",
+        "13 kg is both pets together. How much heavier means compare."
+       ],
+       "5": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s1"
+      },
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "dog",
+         "segs": [
+          {
+           "w": 9,
+           "t": "9 kg"
+          }
+         ],
+         "total": ""
+        },
+        {
+         "label": "cat",
+         "segs": [
+          {
+           "w": 4,
+           "t": "4 kg"
+          },
+          {
+           "w": 5,
+           "t": "?"
+          }
+         ],
+         "total": ""
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "The dog's bar is 9 kilograms.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 0,
+         "color": "lime",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The cat's bar is 4. The extra part is how much heavier.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 1,
+         "i": 1,
+         "color": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "9 - 4 = 5. The dog is 5 kilograms heavier.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 1,
+         "i": 1,
+         "t": "5 kg",
+         "when": 0.5
+        }
+       ]
+      },
+      "Always say the unit: kilograms."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "6 jugs",
+         "segs": [
+          {
+           "w": 3,
+           "t": "3 L"
+          },
+          {
+           "w": 3,
+           "t": "3 L"
+          },
+          {
+           "w": 3,
+           "t": "3 L"
+          },
+          {
+           "w": 3,
+           "t": "3 L"
+          },
+          {
+           "w": 3,
+           "t": "3 L"
+          },
+          {
+           "w": 3,
+           "t": "3 L"
+          }
+         ],
+         "total": "?"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A jug holds 3 liters. How much do 6 jugs hold?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many liters?",
+      "right": 18,
+      "proof": "6 × 3 = 18",
+      "tiles": [
+       9,
+       18,
+       63
+      ],
+      "slip": 9,
+      "then": [
+       {
+        "op": "total",
+        "id": "t2",
+        "bar": 0,
+        "text": "18 liters"
+       }
+      ],
+      "hint": "6 jugs of 3 each.",
+      "not_yet": "Not quite yet. That's 6 jugs of 3 liters: 3 six times.",
+      "after": "18 liters!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "How much heavier means find the difference. Then say the unit!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "s4",
+       "piece": "scale",
+       "at": "left",
+       "max": 10,
+       "step": 1,
+       "value": 4,
+       "unit": "kg",
+       "item": "cat"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "scale",
+       "at": "right",
+       "max": 10,
+       "step": 1,
+       "value": 9,
+       "unit": "kg",
+       "item": "dog"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How much heavier is the dog?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Heavier by",
+      "right": 5,
+      "proof": "9 - 4 = 5",
+      "tiles": [
+       13,
+       5,
+       4
+      ],
+      "slip": 13,
+      "then": [
+       {
+        "op": "mark",
+        "id": "s3",
+        "part": "needle"
+       }
+      ],
+      "hint": "Find the difference: 9 take away 4.",
+      "not_yet": "Not quite yet. Heavier means compare: 9 take away 4.",
+      "after": [
+       {
+        "t": "5 kilograms!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Compare: take away. Then say the unit."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,364 @@
+{
+ "id": "3-md-c-6-2",
+ "tag": "MATH · AREA UNITS",
+ "title": "Square feet, not feet",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.C.6-2",
+  "name": "Use square cm, m, in, ft",
+  "slip": "Labels area in plain units"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The rug",
+  "problem": "A rug covers 12 squares, each 1 foot by 1 foot. Write its area with units.",
+  "kid_answer": "",
+  "answer": "12 square feet",
+  "open": true
+ },
+ "facts": [
+  "4 × 3 = 12",
+  "5 × 4 = 20",
+  "4 + 3 = 7"
+ ],
+ "trick": "Area counts squares, so the unit is square: square feet, square inches, square centimeters.",
+ "end": "12 square feet!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the rug.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "shape",
+         "at": "full",
+         "kind": "rect",
+         "w": 4,
+         "h": 3,
+         "w_label": "4 ft",
+         "h_label": "3 ft"
+        }
+       ]
+      },
+      "How do we write this rug's area? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What's the area of the rug?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area",
+      "options": [
+       {
+        "id": "ft",
+        "t": "12 feet",
+        "hear": "12 feet"
+       },
+       {
+        "id": "sqft",
+        "t": "12 square feet",
+        "hear": "12 square feet"
+       }
+      ],
+      "right": "sqft",
+      "hint": "Area counts squares.",
+      "reply": {
+       "ft": [
+        "Lots of kids write plain feet.",
+        "Feet measure a length, like one side. Area counts squares."
+       ],
+       "sqft": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "One side is 4 feet long. Feet measure a length.",
+       "do": [
+        {
+         "op": "trace",
+         "id": "s",
+         "sides": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Each little square is 1 foot by 1 foot. That's 1 square foot.",
+       "do": [
+        {
+         "op": "trace",
+         "id": "s",
+         "sides": 0,
+         "when": 0.1
+        },
+        {
+         "op": "count",
+         "id": "s",
+         "n": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "12 squares cover the rug. So the area is 12 square feet.",
+       "do": [
+        {
+         "op": "count",
+         "id": "s",
+         "n": 12,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "shape",
+       "at": "full",
+       "kind": "rect",
+       "w": 5,
+       "h": 4,
+       "w_label": "5 cm",
+       "h_label": "4 cm"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 20 one centimeter squares cover a card. What's its area?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area",
+      "must": true,
+      "options": [
+       {
+        "id": "cm",
+        "t": "20 centimeters",
+        "hear": "20 centimeters"
+       },
+       {
+        "id": "sqcm",
+        "t": "20 square centimeters",
+        "hear": "20 square centimeters"
+       }
+      ],
+      "right": "sqcm",
+      "hint": "Area counts squares.",
+      "not_yet": "Not quite yet. Centimeters measure a side. Area is in square centimeters.",
+      "then": [
+       {
+        "op": "count",
+        "id": "s2",
+        "n": 20
+       }
+      ],
+      "after": "20 square centimeters!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Area counts squares, so the unit is square: square feet, square inches, square centimeters!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "shape",
+       "at": "full",
+       "kind": "rect",
+       "w": 4,
+       "h": 3,
+       "w_label": "4 ft",
+       "h_label": "3 ft"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What's the area of the rug?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area",
+      "must": true,
+      "options": [
+       {
+        "id": "ft",
+        "t": "12 feet",
+        "hear": "12 feet"
+       },
+       {
+        "id": "sqft",
+        "t": "12 square feet",
+        "hear": "12 square feet"
+       },
+       {
+        "id": "7",
+        "t": "7 square feet",
+        "hear": "7 square feet"
+       }
+      ],
+      "right": "sqft",
+      "hint": "Count the squares, then say square feet.",
+      "not_yet": "Not quite yet. 12 squares, each 1 square foot.",
+      "then": [
+       {
+        "op": "count",
+        "id": "s3",
+        "n": 12
+       }
+      ],
+      "after": [
+       {
+        "t": "12 square feet!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Area is in square units."
+    }
+   ]
+  }
+ ]
+}

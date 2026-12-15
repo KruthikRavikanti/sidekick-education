@@ -1,0 +1,352 @@
+{
+ "id": "3-md-a-2-1",
+ "tag": "MATH · GRAMS AND LITERS",
+ "title": "Light or heavy?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.A.2-1",
+  "name": "Estimate and measure in grams, kilograms, and liters",
+  "slip": "Has no sense of how heavy a kilogram is"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The paper clip",
+  "problem": "About how heavy is a paper clip: 1 gram or 1 kilogram?",
+  "kid_answer": "",
+  "answer": "1 gram",
+  "open": true
+ },
+ "facts": [
+  "1000 = 1000",
+  "100 > 1"
+ ],
+ "trick": "A gram is about a paper clip. A kilogram is about a big bottle of water.",
+ "end": "1 gram!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a paper clip.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "benchmark",
+         "at": "full",
+         "units": [
+          "gram",
+          "kilogram"
+         ],
+         "thing": "a paper clip"
+        }
+       ]
+      },
+      "How heavy is a paper clip? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "About how heavy is a paper clip?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About...",
+      "options": [
+       {
+        "id": "kg",
+        "t": "1 kilogram",
+        "hear": "1 kilogram"
+       },
+       {
+        "id": "g",
+        "t": "1 gram",
+        "hear": "1 gram"
+       }
+      ],
+      "right": "g",
+      "hint": "Is a paper clip light or heavy?",
+      "reply": {
+       "kg": [
+        "Lots of kids aren't sure how big a kilogram is.",
+        "A kilogram is heavy, like a big bottle of water. A paper clip is much lighter."
+       ],
+       "g": "Yes! Let's feel the difference."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A gram is tiny. It's about one paper clip.",
+       "do": [
+        {
+         "op": "show",
+         "id": "b",
+         "unit": "gram",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "A kilogram is 1000 grams. That's about as heavy as a liter of water.",
+       "do": [
+        {
+         "op": "show",
+         "id": "b",
+         "unit": "kilogram",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "A paper clip is light. It's about 1 gram.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "b",
+         "unit": "gram",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "benchmark",
+       "at": "full",
+       "units": [
+        "milliliter",
+        "liter"
+       ],
+       "thing": "a big water bottle"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! About how much does a big water bottle hold?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About...",
+      "must": true,
+      "options": [
+       {
+        "id": "1",
+        "t": "1 liter",
+        "hear": "1 liter"
+       },
+       {
+        "id": "100",
+        "t": "100 liters",
+        "hear": "100 liters"
+       }
+      ],
+      "right": "1",
+      "hint": "100 liters would fill a bathtub.",
+      "not_yet": "Not quite yet. 100 liters is about a bathtub. A big bottle holds about 1 liter.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "b2",
+        "unit": "liter"
+       }
+      ],
+      "after": "1 liter! About one big bottle."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A gram is about a paper clip. A kilogram is about a big bottle of water!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "benchmark",
+       "at": "full",
+       "units": [
+        "gram",
+        "kilogram"
+       ],
+       "thing": "a paper clip"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "About how heavy is a paper clip?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About...",
+      "must": true,
+      "options": [
+       {
+        "id": "kg",
+        "t": "1 kilogram",
+        "hear": "1 kilogram"
+       },
+       {
+        "id": "g",
+        "t": "1 gram",
+        "hear": "1 gram"
+       }
+      ],
+      "right": "g",
+      "hint": "Is a paper clip light?",
+      "not_yet": "Not quite yet. A kilogram is like a big bottle of water. A paper clip is about 1 gram.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "b3",
+        "unit": "gram"
+       }
+      ],
+      "after": [
+       {
+        "t": "1 gram!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Gram: paper clip. Kilogram: bottle of water."
+    }
+   ]
+  }
+ ]
+}

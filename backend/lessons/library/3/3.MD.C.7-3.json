@@ -1,0 +1,380 @@
+{
+ "id": "3-md-c-7-3",
+ "tag": "MATH · SPLIT THE AREA",
+ "title": "Break it into two",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.C.7-3",
+  "name": "Use area to show the distributive property",
+  "slip": "Can't split a rectangle into two parts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "4 by 7",
+  "problem": "A 4 by 7 rectangle is split into a 4 by 5 and a 4 by 2. Add their areas.",
+  "kid_answer": "",
+  "answer": "28",
+  "open": true
+ },
+ "facts": [
+  "4 × 5 = 20",
+  "4 × 2 = 8",
+  "20 + 8 = 28",
+  "4 × 7 = 28",
+  "20 + 2 = 22",
+  "8 - 5 = 3",
+  "6 × 5 = 30",
+  "6 × 3 = 18",
+  "30 + 18 = 48",
+  "6 × 8 = 48"
+ ],
+ "trick": "Split one side into two friendly parts. Find each area, then add.",
+ "end": "28!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a 4 by 7 rectangle, split in two.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "grid",
+         "at": "full",
+         "rows": 4,
+         "cols": 7,
+         "rows_label": "4",
+         "cols_label": "7"
+        },
+        {
+         "op": "split",
+         "id": "g",
+         "col": 5,
+         "when": 0.5
+        }
+       ]
+      },
+      "What's the total area? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What's the area of both parts together?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Total area",
+      "options": [
+       {
+        "id": "22",
+        "t": "22",
+        "hear": "22"
+       },
+       {
+        "id": "28",
+        "t": "28",
+        "hear": "28"
+       }
+      ],
+      "right": "28",
+      "hint": "Find each part's area.",
+      "reply": {
+       "22": [
+        "Lots of kids add 20 and the 2.",
+        "But 2 is a side, not an area. The small part is 4 by 2."
+       ],
+       "28": "Yes! Let's check each part."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The 7 is split into 5 and 2.",
+      {
+       "t": "The big part: 4 × 5 = 20.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "cols": 5,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The small part: 4 × 2 = 8.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "all": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Add them: 20 + 8 = 28. That's 4 × 7!",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "g"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "areamodel",
+         "at": "full",
+         "cols": [
+          5,
+          2
+         ],
+         "rows": [
+          4
+         ]
+        },
+        {
+         "op": "reveal",
+         "id": "a",
+         "when": 0.3
+        },
+        {
+         "op": "total",
+         "id": "a",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "6 × 8 = 6 × 5 + 6 × [a]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Split the 8 into 5 and what?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "The other part",
+      "right": 3,
+      "proof": "8 - 5 = 3",
+      "tiles": [
+       3,
+       8,
+       48
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "fill",
+        "id": "w",
+        "slot": "a",
+        "value": "3"
+       }
+      ],
+      "hint": "5 and what make 8?",
+      "not_yet": "Not quite yet. The 8 splits into 5 and 3.",
+      "after": "3! 5 and 3 make 8."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Split one side into two friendly parts. Find each area, then add!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "areamodel",
+       "at": "full",
+       "cols": [
+        5,
+        2
+       ],
+       "rows": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What's the area of both parts together?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Total area",
+      "right": 28,
+      "proof": "20 + 8 = 28",
+      "tiles": [
+       22,
+       28,
+       11
+      ],
+      "slip": 22,
+      "then": [
+       {
+        "op": "reveal",
+        "id": "a3"
+       },
+       {
+        "op": "total",
+        "id": "a3"
+       }
+      ],
+      "hint": "Find 4 × 5 and 4 × 2, then add.",
+      "not_yet": "Not quite yet. The small part is 4 × 2 = 8. Add it to 20.",
+      "after": [
+       {
+        "t": "28!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Split, find each area, add."
+    }
+   ]
+  }
+ ]
+}

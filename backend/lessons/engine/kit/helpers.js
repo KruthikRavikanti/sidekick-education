@@ -5,7 +5,7 @@ const rng = (n) => Array.from({ length: Math.max(0, n | 0) }, (_, i) => i);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const need = (ok, msg) => { if (!ok) throw new Error(msg); };
 const num = (v) => { if (typeof v === 'number') return v; const m = String(v).match(/^\s*(-?\d+)\s*\/\s*(\d+)\s*$/); return m ? (+m[1]) / (+m[2]) : parseFloat(v); };
-const frac = (t) => { const m = String(t).match(/^(\d+)\/(\d+)$/); return m ? `<span class="fr"><b>${m[1]}</b><b>${m[2]}</b></span>` : esc(t); };
+const frac = (t) => { const m = String(t).match(/^(\d+)\/(\d+)([,.;:!?)]*)$/); return m ? `<span class="fr"><b>${m[1]}</b><b>${m[2]}</b></span>${esc(m[3])}` : esc(t); };   // a mark after it, like 1/2, stays outside
 const PLACES = ['ones', 'tens', 'hundreds', 'thousands', 'ten-thousands'];
 const PIECES = {};
 const BK = { ones: 'O', tens: 'T', hundreds: 'H' };

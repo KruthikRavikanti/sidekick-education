@@ -1,0 +1,373 @@
+{
+ "id": "3-md-b-3-2",
+ "tag": "MATH · PICTURE GRAPHS",
+ "title": "Read the key",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.B.3-2",
+  "name": "Read a scaled picture graph with half symbols",
+  "slip": "Ignores the key"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Books read",
+  "problem": "Each star stands for 10 books. Ava has 3 and a half stars. How many books?",
+  "kid_answer": "",
+  "answer": "35",
+  "open": true
+ },
+ "facts": [
+  "10 + 10 + 10 = 30",
+  "30 + 5 = 35",
+  "10 ÷ 2 = 5",
+  "4 + 4 = 8",
+  "8 + 2 = 10",
+  "4 ÷ 2 = 2"
+ ],
+ "trick": "Read the key first. A half picture is half of the key.",
+ "end": "35 books!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a picture graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pictograph",
+         "at": "full",
+         "title": "Books read",
+         "icon": "star",
+         "each": 10,
+         "rows": [
+          {
+           "label": "Ava",
+           "v": 35
+          },
+          {
+           "label": "Ben",
+           "v": 20
+          },
+          {
+           "label": "Cy",
+           "v": 15
+          }
+         ]
+        }
+       ]
+      },
+      "How many books did Ava read? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many books did Ava read?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ava's books",
+      "options": [
+       {
+        "id": "3",
+        "t": "3",
+        "hear": "3"
+       },
+       {
+        "id": "35",
+        "t": "35",
+        "hear": "35"
+       }
+      ],
+      "right": "35",
+      "hint": "What does the key say one star is?",
+      "reply": {
+       "3": [
+        "Lots of kids just count the stars.",
+        "But the key says each star is 10 books. And there's a half star too."
+       ],
+       "35": "Yes! Let's check with the key."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The key says each star is 10 books.",
+       "do": [
+        {
+         "op": "key",
+         "id": "p",
+         "show": true,
+         "when": 0.3
+        },
+        {
+         "op": "mark",
+         "id": "p",
+         "part": "key",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Ava has 3 whole stars. Count by 10s: 10, 20, 30.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "label": "Ava",
+         "when": 0.3
+        }
+       ]
+      },
+      "The half star is half of 10. That's 5 more.",
+      "30 + 5 = 35 books."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pictograph",
+       "at": "full",
+       "title": "Goals",
+       "icon": "ball",
+       "each": 4,
+       "rows": [
+        {
+         "label": "Mia",
+         "v": 10
+        },
+        {
+         "label": "Leo",
+         "v": 8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Each ball is 4 goals. How many goals did Mia score?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Mia's goals",
+      "right": 10,
+      "proof": "4 + 4 + 2 = 10",
+      "tiles": [
+       3,
+       10,
+       12
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "point",
+        "id": "p2",
+        "label": "Mia"
+       }
+      ],
+      "hint": "Two whole balls, then half a ball.",
+      "not_yet": "Not quite yet. Each ball is 4. Half a ball is 2.",
+      "after": "10 goals! 4, 8, then 2 more."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read the key first. A half picture is half of the key!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pictograph",
+       "at": "full",
+       "title": "Books read",
+       "icon": "star",
+       "each": 10,
+       "rows": [
+        {
+         "label": "Ava",
+         "v": 35
+        },
+        {
+         "label": "Ben",
+         "v": 20
+        },
+        {
+         "label": "Cy",
+         "v": 15
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many books did Ava read?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Ava's books",
+      "right": 35,
+      "proof": "10 + 10 + 10 + 5 = 35",
+      "tiles": [
+       3,
+       35,
+       40
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "point",
+        "id": "p3",
+        "label": "Ava"
+       }
+      ],
+      "hint": "Each star is 10. Half a star is 5.",
+      "not_yet": "Not quite yet. Use the key: each star is 10 books.",
+      "after": [
+       {
+        "t": "35 books!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read the key. Half a picture is half the key."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,392 @@
+{
+ "id": "3-md-b-4-2",
+ "tag": "MATH · LINE PLOTS",
+ "title": "Smallest piece first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.B.4-2",
+  "name": "Show measurements on a line plot",
+  "slip": "Orders fractions by the bottom number"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bug lengths",
+  "problem": "Make a line plot for 1/2, 3/4, 1/2, 1, 1/4 inches.",
+  "kid_answer": "",
+  "answer": "1/4, 1/2, 3/4, 1 in order",
+  "open": true
+ },
+ "facts": [
+  "1/4 < 1/2",
+  "1/2 < 3/4",
+  "3/4 < 1",
+  "2/4 = 1/2"
+ ],
+ "trick": "A bigger bottom number means smaller pieces. So 1/4 comes before 1/2.",
+ "end": "1/4 comes first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the lengths.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "1/2, 3/4, 1/2, 1, 1/4"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's make a line plot of these lengths. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where does 1/4 go on the line?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1/4 goes...",
+      "options": [
+       {
+        "id": "after",
+        "t": "after 1/2",
+        "hear": "after 1/2"
+       },
+       {
+        "id": "before",
+        "t": "before 1/2",
+        "hear": "before 1/2"
+       }
+      ],
+      "right": "before",
+      "hint": "Which piece is smaller?",
+      "reply": {
+       "after": [
+        "Lots of kids think 4 is bigger than 2, so 1/4 goes later.",
+        "But fourths are smaller pieces. 1/4 is less than 1/2."
+       ],
+       "before": "Yes! Let's build the plot."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bars",
+       "at": "full",
+       "bars": [
+        {
+         "parts": 2,
+         "shaded": 1,
+         "label": "1/2"
+        },
+        {
+         "parts": 4,
+         "shaded": 1,
+         "label": "1/4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Cut a whole into 2 parts, then into 4 parts.",
+      "Fourths are smaller. So 1/4 is less than 1/2, and goes first.",
+      {
+       "t": "The line goes 1/4, 1/2, 3/4, 1.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "dotplot",
+         "at": "full",
+         "min": "1/4",
+         "max": 1,
+         "step": "1/4",
+         "counts": {},
+         "lowest": true,
+         "big": true,
+         "title": "Lengths in inches"
+        }
+       ]
+      },
+      {
+       "t": "Now one dot for each length: 1/2, 3/4, 1/2, 1, 1/4.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": "1/2",
+         "n": 2,
+         "when": 0.2
+        },
+        {
+         "op": "add",
+         "id": "d",
+         "v": "3/4",
+         "n": 1,
+         "when": 0.4
+        },
+        {
+         "op": "add",
+         "id": "d",
+         "v": "1",
+         "n": 1,
+         "when": 0.6
+        },
+        {
+         "op": "add",
+         "id": "d",
+         "v": "1/4",
+         "n": 1,
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Your turn! Which length shows up most?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Most often",
+      "must": true,
+      "options": [
+       {
+        "id": "half",
+        "t": "1/2 inch",
+        "hear": "1/2 inch"
+       },
+       {
+        "id": "one",
+        "t": "1 inch",
+        "hear": "1 inch"
+       }
+      ],
+      "right": "half",
+      "hint": "Find the tallest stack.",
+      "not_yet": "Not quite yet. Look for the tallest stack of dots.",
+      "then": [
+       {
+        "op": "color",
+        "id": "d",
+        "v": "1/2",
+        "style": "sun"
+       }
+      ],
+      "after": "1/2 inch! It has the most dots."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A bigger bottom number means smaller pieces. So 1/4 comes before 1/2!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "dotplot",
+       "at": "full",
+       "min": "1/4",
+       "max": 1,
+       "step": "1/4",
+       "counts": {
+        "1/2": 2,
+        "3/4": 1,
+        "1": 1
+       },
+       "lowest": true,
+       "big": true,
+       "title": "Lengths in inches"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does 1/4 go on the line?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1/4 goes...",
+      "must": true,
+      "options": [
+       {
+        "id": "after",
+        "t": "after 1/2",
+        "hear": "after 1/2"
+       },
+       {
+        "id": "before",
+        "t": "before 1/2",
+        "hear": "before 1/2"
+       }
+      ],
+      "right": "before",
+      "hint": "Fourths are smaller pieces.",
+      "not_yet": "Not quite yet. 1/4 is smaller than 1/2, so it comes first.",
+      "then": [
+       {
+        "op": "add",
+        "id": "d3",
+        "v": "1/4",
+        "n": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "1/4 comes first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Smaller pieces come first: 1/4, then 1/2."
+    }
+   ]
+  }
+ ]
+}

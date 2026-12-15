@@ -1,0 +1,341 @@
+{
+ "id": "3-md-b-4-1",
+ "tag": "MATH · MEASURE",
+ "title": "Halves and quarters on a ruler",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.B.4-1",
+  "name": "Read a ruler to the nearest half and quarter inch",
+  "slip": "Counts tick marks as whole inches"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The nail",
+  "problem": "A nail ends halfway between 2 and 3 inches. How long is it?",
+  "kid_answer": "",
+  "answer": "2 1/2 inches",
+  "open": true
+ },
+ "facts": [
+  "2 + 1/2 = 2 1/2",
+  "3 + 1/4 = 3 1/4",
+  "4 × 2 1/2 = 10"
+ ],
+ "trick": "The long marks are inches. The middle mark is a half. The small marks are quarters.",
+ "end": "2 1/2 inches!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a nail on a ruler.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "ruler",
+         "at": "full",
+         "unit": "in",
+         "length": 6,
+         "marks": 4,
+         "from": 0,
+         "to": 2.5
+        }
+       ]
+      },
+      "How long is the nail? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How long is the nail?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How long?",
+      "options": [
+       {
+        "id": "2",
+        "t": "2 inches",
+        "hear": "2 inches"
+       },
+       {
+        "id": "25",
+        "t": "2 1/2 inches",
+        "hear": "two and a half inches"
+       }
+      ],
+      "right": "25",
+      "hint": "Does it stop right at 2?",
+      "reply": {
+       "2": [
+        "Lots of kids just read the last whole inch.",
+        "But it goes past 2. Let's look at the marks."
+       ],
+       "25": "Yes! Let's read the marks."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The long marks with numbers are whole inches.",
+       "do": [
+        {
+         "op": "show",
+         "id": "r",
+         "v": 2,
+         "label": "2",
+         "when": 0.3
+        }
+       ]
+      },
+      "Each inch is cut into 4 equal parts: quarters.",
+      {
+       "t": "The bar stops at the middle mark between 2 and 3. That's a half.",
+       "do": [
+        {
+         "op": "show",
+         "id": "r",
+         "v": 2.5,
+         "label": "2 1/2",
+         "when": 0.4
+        }
+       ]
+      },
+      "So it's 2 and a half inches."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "r2",
+       "piece": "ruler",
+       "at": "full",
+       "unit": "in",
+       "length": 6,
+       "marks": 4,
+       "from": 0,
+       "to": 3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Make the bar 3 and 1/4 inches long."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "Make 3 1/4 inches",
+      "on": "r2",
+      "right": "3.25",
+      "hint": "1/4 is the first small mark after 3.",
+      "not_yet": "Not quite yet. Go to 3, then one small mark more.",
+      "then": [
+       {
+        "op": "show",
+        "id": "r2",
+        "v": 3.25,
+        "label": "3 1/4"
+       }
+      ],
+      "after": "3 1/4 inches! One quarter past 3."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The long marks are inches. The middle mark is a half. The small marks are quarters!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r2"
+      },
+      {
+       "op": "put",
+       "id": "r3",
+       "piece": "ruler",
+       "at": "full",
+       "unit": "in",
+       "length": 6,
+       "marks": 4,
+       "from": 0,
+       "to": 2.5
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How long is the nail?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How long?",
+      "must": true,
+      "options": [
+       {
+        "id": "10",
+        "t": "10 inches",
+        "hear": "10 inches"
+       },
+       {
+        "id": "25",
+        "t": "2 1/2 inches",
+        "hear": "two and a half inches"
+       },
+       {
+        "id": "2",
+        "t": "2 inches",
+        "hear": "2 inches"
+       }
+      ],
+      "right": "25",
+      "hint": "Halfway between 2 and 3.",
+      "not_yet": "Not quite yet. It stops halfway between 2 and 3.",
+      "then": [
+       {
+        "op": "show",
+        "id": "r3",
+        "v": 2.5,
+        "label": "2 1/2"
+       }
+      ],
+      "after": [
+       {
+        "t": "2 1/2 inches!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Inches, halves, quarters."
+    }
+   ]
+  }
+ ]
+}

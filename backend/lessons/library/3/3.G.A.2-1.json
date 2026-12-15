@@ -1,0 +1,642 @@
+{
+ "id": "3-g-a-2-1",
+ "tag": "MATH · EQUAL PARTS",
+ "title": "Same area, any shape",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.G.A.2-1",
+  "name": "Partition a shape into parts with equal area",
+  "slip": "Thinks equal parts must be the same shape"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Triangle fourths",
+  "problem": "A square is cut corner to corner into 4 triangles. Is each triangle 1/4 of the square?",
+  "kid_answer": "",
+  "answer": "Yes",
+  "open": true
+ },
+ "facts": [
+  "4 × 4 = 16",
+  "16 ÷ 4 = 4",
+  "2 × 2 = 4"
+ ],
+ "trick": "Equal parts need the same area, not the same shape. Count the squares inside.",
+ "end": "Yes! Each triangle is 1/4.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a square cut into 4 triangles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "geoboard",
+         "at": "full",
+         "size": 5,
+         "bands": [
+          {
+           "pts": [
+            [
+             0,
+             0
+            ],
+            [
+             4,
+             0
+            ],
+            [
+             2,
+             2
+            ]
+           ],
+           "color": "orange",
+           "name": "t0"
+          },
+          {
+           "pts": [
+            [
+             4,
+             0
+            ],
+            [
+             4,
+             4
+            ],
+            [
+             2,
+             2
+            ]
+           ],
+           "color": "lime",
+           "name": "t1"
+          },
+          {
+           "pts": [
+            [
+             4,
+             4
+            ],
+            [
+             0,
+             4
+            ],
+            [
+             2,
+             2
+            ]
+           ],
+           "color": "sun",
+           "name": "t2"
+          },
+          {
+           "pts": [
+            [
+             0,
+             4
+            ],
+            [
+             0,
+             0
+            ],
+            [
+             2,
+             2
+            ]
+           ],
+           "color": "lime",
+           "name": "t3"
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Is each triangle 1/4 of the square? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is each triangle 1/4 of the square?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A fourth?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no, not squares",
+        "hear": "no, not squares"
+       }
+      ],
+      "right": "yes",
+      "hint": "Fourths need the same area.",
+      "reply": {
+       "no": [
+        "Lots of kids think fourths have to be little squares.",
+        "Fourths need the same area. The shape can be different."
+       ],
+       "yes": "Yes! Let's check the areas."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g1",
+       "piece": "geoboard",
+       "at": "full",
+       "size": 5,
+       "bands": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           0
+          ],
+          [
+           4,
+           4
+          ],
+          [
+           0,
+           4
+          ]
+         ],
+         "color": "lime",
+         "name": "sq"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "The whole square covers 16 small squares.",
+       "do": [
+        {
+         "op": "area",
+         "id": "g1",
+         "name": "sq",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So each fourth must cover 16 ÷ 4 = 4 squares.",
+       "do": [
+        {
+         "op": "area",
+         "id": "g1",
+         "name": "sq",
+         "show": false,
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "A small square corner piece covers 4.",
+       "do": [
+        {
+         "op": "band",
+         "id": "g1",
+         "pts": [
+          [
+           0,
+           2
+          ],
+          [
+           2,
+           2
+          ],
+          [
+           2,
+           4
+          ],
+          [
+           0,
+           4
+          ]
+         ],
+         "color": "sun",
+         "name": "q",
+         "when": 0.2
+        },
+        {
+         "op": "area",
+         "id": "g1",
+         "name": "q",
+         "show": true,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "A triangle covers 4 too: whole squares plus half squares.",
+       "do": [
+        {
+         "op": "band",
+         "id": "g1",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           0
+          ],
+          [
+           2,
+           2
+          ]
+         ],
+         "color": "orange",
+         "name": "t",
+         "when": 0.2
+        },
+        {
+         "op": "area",
+         "id": "g1",
+         "name": "t",
+         "show": true,
+         "when": 0.6
+        }
+       ]
+      },
+      "Same area, different shapes. Both are fourths!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g1"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "geoboard",
+       "at": "full",
+       "size": 5,
+       "bands": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           0
+          ],
+          [
+           4,
+           4
+          ],
+          [
+           0,
+           4
+          ]
+         ],
+         "color": "lime",
+         "name": "sq"
+        },
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           4
+          ],
+          [
+           0,
+           4
+          ]
+         ],
+         "color": "orange",
+         "name": "s"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is this thin strip 1/4 of the square too?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A fourth?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes, area 4",
+        "hear": "yes, area 4"
+       },
+       {
+        "id": "no",
+        "t": "no, it's thin",
+        "hear": "no, it's thin"
+       }
+      ],
+      "right": "yes",
+      "hint": "Count the squares in the strip.",
+      "not_yet": "Not quite yet. Count its squares: 4 of the 16. That's a fourth.",
+      "then": [
+       {
+        "op": "area",
+        "id": "g2",
+        "name": "s",
+        "show": true
+       }
+      ],
+      "after": "Yes! 4 of the 16 squares. A fourth can be any shape."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Equal parts need the same area, not the same shape. Count the squares inside!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "geoboard",
+       "at": "full",
+       "size": 5,
+       "bands": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           4,
+           0
+          ],
+          [
+           2,
+           2
+          ]
+         ],
+         "color": "orange",
+         "name": "t0"
+        },
+        {
+         "pts": [
+          [
+           4,
+           0
+          ],
+          [
+           4,
+           4
+          ],
+          [
+           2,
+           2
+          ]
+         ],
+         "color": "lime",
+         "name": "t1"
+        },
+        {
+         "pts": [
+          [
+           4,
+           4
+          ],
+          [
+           0,
+           4
+          ],
+          [
+           2,
+           2
+          ]
+         ],
+         "color": "sun",
+         "name": "t2"
+        },
+        {
+         "pts": [
+          [
+           0,
+           4
+          ],
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           2
+          ]
+         ],
+         "color": "lime",
+         "name": "t3"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is each triangle 1/4 of the square?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A fourth?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no, not squares",
+        "hear": "no, not squares"
+       }
+      ],
+      "right": "yes",
+      "hint": "Count each triangle's squares.",
+      "not_yet": "Not quite yet. Each triangle covers 4 of the 16 squares.",
+      "then": [
+       {
+        "op": "area",
+        "id": "g3",
+        "name": "t0",
+        "show": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Yes! Each triangle is 1/4.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same area makes equal parts."
+    }
+   ]
+  }
+ ]
+}

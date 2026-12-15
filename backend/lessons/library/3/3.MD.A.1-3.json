@@ -1,0 +1,389 @@
+{
+ "id": "3-md-a-1-3",
+ "tag": "MATH · END TIME",
+ "title": "Past the hour, start over",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.A.1-3",
+  "name": "Solve time problems with a number line",
+  "slip": "Writes minutes past 59, like 4:65"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Soccer",
+  "problem": "Soccer starts at 4:15 and lasts 50 minutes. What time does it end?",
+  "kid_answer": "",
+  "answer": "5:05",
+  "open": true
+ },
+ "facts": [
+  "45 + 5 = 50",
+  "15 + 45 = 60",
+  "35 + 10 = 45",
+  "59 + 1 = 60",
+  "50 + 5 = 55"
+ ],
+ "trick": "Hop to the next hour, then hop the minutes that are left.",
+ "end": "5:05!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's when soccer starts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "clock",
+         "at": "full",
+         "h": 4,
+         "m": 15,
+         "digital": true
+        }
+       ]
+      },
+      "When does soccer end? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What time does soccer end?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ends at",
+      "options": [
+       {
+        "id": "465",
+        "t": "4:65",
+        "hear": "four sixty five"
+       },
+       {
+        "id": "505",
+        "t": "5:05",
+        "hear": "five oh five"
+       }
+      ],
+      "right": "505",
+      "hint": "Minutes stop at 59.",
+      "reply": {
+       "465": [
+        "Lots of kids add 50 to 15 and write 4:65.",
+        "But there's no 65 on a clock. After 59 comes the next hour."
+       ],
+       "505": "Yes! Let's hop to check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "e",
+       "piece": "elapsed",
+       "at": "full",
+       "from": "4:15",
+       "to": "5:05"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Start at 4:15. We need 50 minutes.",
+      {
+       "t": "Hop to the next hour: 4:15 to 5:00 is 45 minutes.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "e",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "50 take away 45 leaves 5 more minutes.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "e",
+         "part": "end",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Hop 5 more: 5:05.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "e",
+         "when": 0.3
+        },
+        {
+         "op": "total",
+         "id": "e",
+         "show": true,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "clock",
+       "at": "full",
+       "h": 2,
+       "m": 25,
+       "digital": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! It's 2:25. What time will it be in 45 minutes?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In 45 minutes",
+      "must": true,
+      "options": [
+       {
+        "id": "310",
+        "t": "3:10",
+        "hear": "three ten"
+       },
+       {
+        "id": "270",
+        "t": "2:70",
+        "hear": "two seventy"
+       }
+      ],
+      "right": "310",
+      "hint": "35 minutes gets to 3:00.",
+      "not_yet": "Not quite yet. 35 minutes gets to 3:00. Then 10 more.",
+      "then": [
+       {
+        "op": "sweep",
+        "id": "c2",
+        "from": 25,
+        "to": 70
+       },
+       {
+        "op": "set",
+        "id": "c2",
+        "h": 3,
+        "m": 10
+       }
+      ],
+      "after": "3:10! 35 to the hour, then 10 more."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Hop to the next hour, then hop the minutes that are left!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "clock",
+       "at": "full",
+       "h": 4,
+       "m": 15,
+       "digital": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What time does soccer end?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ends at",
+      "must": true,
+      "options": [
+       {
+        "id": "465",
+        "t": "4:65",
+        "hear": "four sixty five"
+       },
+       {
+        "id": "505",
+        "t": "5:05",
+        "hear": "five oh five"
+       },
+       {
+        "id": "455",
+        "t": "4:55",
+        "hear": "four fifty five"
+       }
+      ],
+      "right": "505",
+      "hint": "45 minutes gets to 5:00.",
+      "not_yet": "Not quite yet. 45 gets to 5:00. Then 5 more.",
+      "then": [
+       {
+        "op": "sweep",
+        "id": "c3",
+        "from": 15,
+        "to": 65
+       },
+       {
+        "op": "set",
+        "id": "c3",
+        "h": 5,
+        "m": 5
+       }
+      ],
+      "after": [
+       {
+        "t": "5:05!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Hop to the hour, then the rest."
+    }
+   ]
+  }
+ ]
+}

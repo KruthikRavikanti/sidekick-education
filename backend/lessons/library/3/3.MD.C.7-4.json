@@ -1,0 +1,396 @@
+{
+ "id": "3-md-c-7-4",
+ "tag": "MATH · L SHAPES",
+ "title": "Split the L",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.C.7-4",
+  "name": "Find area of L-shapes by splitting into rectangles",
+  "slip": "Multiplies the longest sides of the whole L"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The L",
+  "problem": "An L is made of a 3 by 4 rectangle and a 2 by 5 rectangle. What is its area?",
+  "kid_answer": "",
+  "answer": "22 square units",
+  "open": true
+ },
+ "facts": [
+  "3 × 4 = 12",
+  "2 × 5 = 10",
+  "12 + 10 = 22",
+  "8 × 4 = 32",
+  "6 × 2 = 12",
+  "3 × 3 = 9",
+  "12 + 9 = 21",
+  "6 × 5 = 30"
+ ],
+ "trick": "Split the L into rectangles. Find each area, then add.",
+ "end": "22 square units!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an L shape.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "rectparts",
+         "at": "full",
+         "rects": [
+          {
+           "x": 0,
+           "y": 0,
+           "w": 3,
+           "h": 4
+          },
+          {
+           "x": 3,
+           "y": 2,
+           "w": 5,
+           "h": 2
+          }
+         ],
+         "labels": true
+        }
+       ]
+      },
+      "What's the area of this L? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What's the area of the L?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area",
+      "options": [
+       {
+        "id": "32",
+        "t": "32",
+        "hear": "32"
+       },
+       {
+        "id": "22",
+        "t": "22",
+        "hear": "22"
+       }
+      ],
+      "right": "22",
+      "hint": "An L isn't a rectangle.",
+      "reply": {
+       "32": [
+        "Lots of kids multiply the longest sides, 8 by 4.",
+        "But that counts a corner that isn't there. Split the L into two rectangles."
+       ],
+       "22": "Yes! Let's split it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pull the L apart into two rectangles.",
+       "do": [
+        {
+         "op": "cut",
+         "id": "r",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The tall one: 3 × 4 = 12. The long one: 2 × 5 = 10.",
+       "do": [
+        {
+         "op": "areas",
+         "id": "r",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Add them: 12 + 10 = 22 square units.",
+       "do": [
+        {
+         "op": "total",
+         "id": "r",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "r2",
+       "piece": "rectparts",
+       "at": "full",
+       "rects": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 6,
+         "h": 2
+        },
+        {
+         "x": 0,
+         "y": 2,
+         "w": 3,
+         "h": 3
+        }
+       ],
+       "labels": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This shape is a 6 by 2 and a 3 by 3. What's its area?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 21,
+      "proof": "12 + 9 = 21",
+      "tiles": [
+       30,
+       21,
+       18
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "cut",
+        "id": "r2",
+        "show": true
+       },
+       {
+        "op": "areas",
+        "id": "r2",
+        "show": true
+       },
+       {
+        "op": "total",
+        "id": "r2",
+        "show": true
+       }
+      ],
+      "hint": "6 × 2, then 3 × 3. Add.",
+      "not_yet": "Not quite yet. Find each part: 6 × 2 = 12 and 3 × 3 = 9.",
+      "after": "21 square units!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Split the L into rectangles. Find each area, then add!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r2"
+      },
+      {
+       "op": "put",
+       "id": "r3",
+       "piece": "rectparts",
+       "at": "full",
+       "rects": [
+        {
+         "x": 0,
+         "y": 0,
+         "w": 3,
+         "h": 4
+        },
+        {
+         "x": 3,
+         "y": 2,
+         "w": 5,
+         "h": 2
+        }
+       ],
+       "labels": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What's the area of the L?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 22,
+      "proof": "12 + 10 = 22",
+      "tiles": [
+       32,
+       22,
+       17
+      ],
+      "slip": 32,
+      "then": [
+       {
+        "op": "cut",
+        "id": "r3",
+        "show": true
+       },
+       {
+        "op": "areas",
+        "id": "r3",
+        "show": true
+       },
+       {
+        "op": "total",
+        "id": "r3",
+        "show": true
+       }
+      ],
+      "hint": "Split it into two rectangles.",
+      "not_yet": "Not quite yet. 3 × 4 = 12 and 2 × 5 = 10. Add them.",
+      "after": [
+       {
+        "t": "22 square units!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Split, then add the parts."
+    }
+   ]
+  }
+ ]
+}

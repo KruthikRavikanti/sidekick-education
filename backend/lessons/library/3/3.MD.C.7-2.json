@@ -1,0 +1,364 @@
+{
+ "id": "3-md-c-7-2",
+ "tag": "MATH · AREA PROBLEMS",
+ "title": "Inside, not around",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.C.7-2",
+  "name": "Multiply side lengths to find area in word problems",
+  "slip": "Finds the distance around instead"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The garden",
+  "problem": "A garden is 8 meters long and 5 meters wide. What is its area?",
+  "kid_answer": "",
+  "answer": "40 square meters",
+  "open": true
+ },
+ "facts": [
+  "8 × 5 = 40",
+  "8 + 5 + 8 + 5 = 26",
+  "9 × 2 = 18",
+  "9 + 2 + 9 + 2 = 22"
+ ],
+ "trick": "Area is the space inside: multiply the sides. Around the edge is perimeter.",
+ "end": "40 square meters!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the garden problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordproblem",
+         "at": "full",
+         "text": "A garden is 8 meters long and 5 meters wide. What is its area?",
+         "big": true
+        },
+        {
+         "op": "numbers",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "What's the garden's area? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What's the area of the garden?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area",
+      "options": [
+       {
+        "id": "26",
+        "t": "26 square meters",
+        "hear": "26 square meters"
+       },
+       {
+        "id": "40",
+        "t": "40 square meters",
+        "hear": "40 square meters"
+       }
+      ],
+      "right": "40",
+      "hint": "Area is the space inside.",
+      "reply": {
+       "26": [
+        "Lots of kids add all the way around.",
+        "26 is the distance around: that's perimeter. Area is the space inside."
+       ],
+       "40": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "shape",
+       "at": "full",
+       "kind": "rect",
+       "w": 8,
+       "h": 5,
+       "w_label": "8 m",
+       "h_label": "5 m"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Area is the space inside the garden.",
+      {
+       "t": "One row along the long side: 8 squares.",
+       "do": [
+        {
+         "op": "count",
+         "id": "s",
+         "n": 8,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "5 rows of 8: 5 × 8 = 40 square meters.",
+       "do": [
+        {
+         "op": "count",
+         "id": "s",
+         "n": 40,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Walking around the edge gives 26. That's perimeter, not area.",
+       "do": [
+        {
+         "op": "trace",
+         "id": "s",
+         "sides": 4,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "shape",
+       "at": "full",
+       "kind": "rect",
+       "w": 9,
+       "h": 2,
+       "w_label": "9 ft",
+       "h_label": "2 ft"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A poster is 9 feet by 2 feet. What's its area?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 18,
+      "proof": "9 × 2 = 18",
+      "tiles": [
+       22,
+       18,
+       11
+      ],
+      "slip": 22,
+      "then": [
+       {
+        "op": "count",
+        "id": "s2",
+        "n": 18
+       }
+      ],
+      "hint": "Multiply the sides.",
+      "not_yet": "Not quite yet. 22 is the distance around. Multiply for the inside.",
+      "after": "18 square feet!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Area is the space inside: multiply the sides. Around the edge is perimeter!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "shape",
+       "at": "full",
+       "kind": "rect",
+       "w": 8,
+       "h": 5,
+       "w_label": "8 m",
+       "h_label": "5 m"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What's the area of the garden?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 40,
+      "proof": "8 × 5 = 40",
+      "tiles": [
+       26,
+       40,
+       13
+      ],
+      "slip": 26,
+      "then": [
+       {
+        "op": "count",
+        "id": "s3",
+        "n": 40
+       }
+      ],
+      "hint": "Multiply the two sides.",
+      "not_yet": "Not quite yet. Area is inside: multiply 8 by 5.",
+      "after": [
+       {
+        "t": "40 square meters!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Area: multiply the sides."
+    }
+   ]
+  }
+ ]
+}

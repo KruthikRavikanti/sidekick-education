@@ -1,0 +1,355 @@
+{
+ "id": "3-md-c-5-1",
+ "tag": "MATH · AREA",
+ "title": "Area counts squares",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "3.MD.C.5-1",
+  "name": "Know a unit square has one square unit of area",
+  "slip": "Mixes up area and length"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Square units",
+  "problem": "Is area measured in units or square units?",
+  "kid_answer": "",
+  "answer": "square units",
+  "open": true
+ },
+ "facts": [
+  "4 × 3 = 12",
+  "4 + 4 + 4 = 12"
+ ],
+ "trick": "Length counts along a side. Area counts the squares inside: square units.",
+ "end": "Square units!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a rectangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "shape",
+         "at": "full",
+         "kind": "rect",
+         "w": 4,
+         "h": 3
+        }
+       ]
+      },
+      "How do we measure area? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is area measured in units or square units?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area is in...",
+      "options": [
+       {
+        "id": "u",
+        "t": "units",
+        "hear": "units"
+       },
+       {
+        "id": "sq",
+        "t": "square units",
+        "hear": "square units"
+       }
+      ],
+      "right": "sq",
+      "hint": "Area fills the inside.",
+      "reply": {
+       "u": [
+        "Lots of kids mix up area and length.",
+        "Units measure along a side. Area fills the inside with squares."
+       ],
+       "sq": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Length goes along a side. This side is 4 units long.",
+       "do": [
+        {
+         "op": "trace",
+         "id": "s",
+         "sides": 1,
+         "when": 0.3
+        },
+        {
+         "op": "label",
+         "id": "s",
+         "when": 0.5,
+         "w": "4 units"
+        }
+       ]
+      },
+      {
+       "t": "Area is the space inside. We count squares.",
+       "do": [
+        {
+         "op": "trace",
+         "id": "s",
+         "sides": 0,
+         "when": 0.2
+        },
+        {
+         "op": "count",
+         "id": "s",
+         "n": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      "One little square is 1 square unit.",
+      {
+       "t": "This rectangle covers 12 square units.",
+       "do": [
+        {
+         "op": "count",
+         "id": "s",
+         "n": 12,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "pc",
+       "piece": "shape",
+       "at": "full",
+       "kind": "rect",
+       "w": 6,
+       "h": 3,
+       "grid": false,
+       "w_label": "a rug"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which tells how much space a rug covers?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Space inside",
+      "must": true,
+      "options": [
+       {
+        "id": "len",
+        "t": "its length",
+        "hear": "its length"
+       },
+       {
+        "id": "area",
+        "t": "its area",
+        "hear": "its area"
+       }
+      ],
+      "right": "area",
+      "hint": "Space inside means area.",
+      "not_yet": "Not quite yet. Length is one side. The space inside is area.",
+      "then": [],
+      "after": "Its area! Counted in square units."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Length counts along a side. Area counts the squares inside: square units!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pc"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "shape",
+       "at": "full",
+       "kind": "rect",
+       "w": 4,
+       "h": 3
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is area measured in units or square units?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area is in...",
+      "must": true,
+      "options": [
+       {
+        "id": "u",
+        "t": "units",
+        "hear": "units"
+       },
+       {
+        "id": "sq",
+        "t": "square units",
+        "hear": "square units"
+       }
+      ],
+      "right": "sq",
+      "hint": "Area fills the inside with squares.",
+      "not_yet": "Not quite yet. Area counts squares: square units.",
+      "then": [
+       {
+        "op": "count",
+        "id": "s3",
+        "n": 12
+       }
+      ],
+      "after": [
+       {
+        "t": "Square units!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Area counts squares inside."
+    }
+   ]
+  }
+ ]
+}
