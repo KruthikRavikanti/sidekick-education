@@ -623,3 +623,12 @@
 - radical's working lines are now 20px and shorter (two lines each) instead of long 15px lines. Tests updated.
 - Speech must not carry raised characters: say "10 to the 6th", "3 squared". Check after-lines and tricks too.
 - A proof must end in the answer: for x³ = 27 use 27 ÷ 3 ÷ 3 = 3, not 3 × 3 × 3 = 27.
+
+## Grade 8 math 2 and 3: slope, lines, equations and systems (8.EE.B, 8.EE.C)
+
+- coordgrid draws its cells square, so a tall y range (ystep 2 up to 16) makes a thin grid. Widen the x range to match (0 to 8) so the grid is closer to square. The grid is limited by height either way.
+- Put slope triangles away from point labels: a rise drawn right next to a labeled point covers the label. Pick a step further along the line.
+- system's lines are now 20px and split in two (They cross at (2, 3): / one answer), and the check lines are 20px too. The never-cross and same-line messages are split the same way.
+- equation keeps every step; ST(id, both, left, right) in the generator adds a both-sides note and the next line together.
+- Facts must be plain arithmetic: "5x − 2x = 3x" is refused; write "5 − 2 = 3".
+- A you-try question must match what is on the board at that moment (the page problem), not the second problem.

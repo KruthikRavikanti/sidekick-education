@@ -1,0 +1,364 @@
+{
+ "id": "g8-eec8-3",
+ "tag": "SYSTEMS · SUBSTITUTE OR ADD",
+ "title": "Use the other equation",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.C.8-3",
+  "name": "Solve systems by substitution and elimination",
+  "slip": "Substitutes into the same equation it came from"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two equations",
+  "problem": "Solve y = 2x and x + y = 12. Solve x + y = 10 and x − y = 4.",
+  "kid_answer": "",
+  "answer": "(4, 8); (7, 3)",
+  "open": true
+ },
+ "facts": [
+  "1 + 2 = 3",
+  "12 ÷ 3 = 4",
+  "2 × 4 = 8",
+  "4 + 8 = 12",
+  "10 + 4 = 14",
+  "14 ÷ 2 = 7",
+  "10 − 7 = 3",
+  "7 − 3 = 4",
+  "6 + 6 = 12"
+ ],
+ "trick": "Take what one equation tells you and put it into the other one. Or add the equations so one letter cancels. Then find the second letter.",
+ "end": "Use the other equation!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a system.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "y = 2x",
+          "x + y = 12"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two equations, one answer."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you put y = 2x back into y = 2x?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same one?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which equation still needs it?",
+      "reply": {
+       "yes": [
+        "Lots of kids do, and get 2x = 2x.",
+        "Put it into the other equation: x + 2x = 12."
+       ],
+       "no": "Right! Use the other one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "y is 2x, so put 2x in place of y in the other equation.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w",
+         "lines": [
+          "y = 2x",
+          "x + y = 12",
+          "x + 2x = 12"
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "3x = 12, so x = 4.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "3x = 12, so x = 4",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then y = 2 times 4, which is 8. The answer is (4, 8).",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "y = 8: (4, 8)",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "x + y = 10",
+        "x − y = 4",
+        "add: 2x = 14"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Adding the equations cancels y. 2x = 14. What is x?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 7,
+      "proof": "14 ÷ 2 = 7",
+      "tiles": [
+       7,
+       14,
+       5
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "x = 7, so y = 3"
+       }
+      ],
+      "hint": "Divide both sides by 2.",
+      "not_yet": "Not quite yet. 14 is 2x. Divide by 2: x = 7. Then y = 3.",
+      "after": "7! And y = 3."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Take what one equation tells you and put it into the other one. Or add the equations so one letter cancels. Then find the second letter!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "y = 2x",
+        "x + y = 12"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Solve y = 2x and x + y = 12."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solution",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(4, 8)",
+        "hear": "(4, 8)"
+       },
+       {
+        "id": "no",
+        "t": "(6, 6)",
+        "hear": "(6, 6)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it work in both equations?",
+      "not_yet": "Not quite yet. (6, 6) adds to 12, but 6 isn't 2 times 6. (4, 8) works in both.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "y = 2x",
+         "x + y = 12",
+         "x + 2x = 12",
+         "3x = 12, so x = 4",
+         "y = 8: (4, 8)"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Use the other equation!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the other equation."
+    }
+   ]
+  }
+ ]
+}

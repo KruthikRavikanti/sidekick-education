@@ -1,0 +1,422 @@
+{
+ "id": "g8-eec7-2",
+ "tag": "EQUATIONS · BOTH SIDES",
+ "title": "Do the same to both sides",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.C.7-2",
+  "name": "Solve equations with variables on both sides",
+  "slip": "Moves terms without changing signs"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "x on both sides",
+  "problem": "Solve 5x − 3 = 2x + 9. Solve 7 − x = 3x − 5.",
+  "kid_answer": "",
+  "answer": "4; 3",
+  "open": true
+ },
+ "facts": [
+  "5 − 2 = 3",
+  "9 + 3 = 12",
+  "12 ÷ 3 = 4",
+  "5 × 4 − 3 = 17",
+  "2 × 4 + 9 = 17",
+  "7 + 5 = 12",
+  "12 ÷ 4 = 3",
+  "6 ÷ 3 = 2",
+  "12 ÷ 2 = 6"
+ ],
+ "trick": "Gather the x terms on one side by doing the same thing to both sides. To remove + 2x, subtract 2x. To remove − 3, add 3.",
+ "end": "Do the same to both sides!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "equation",
+         "at": "full",
+         "left": "5x − 3",
+         "right": "2x + 9"
+        }
+       ]
+      },
+      "Here's an equation with x on both sides."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To get the 2x off the right side, do you just write plus 2x on the left?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just move it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What undoes + 2x?",
+      "reply": {
+       "yes": [
+        "Lots of kids move terms and keep the sign.",
+        "To remove plus 2x, subtract 2x from both sides."
+       ],
+       "no": "Right! Do the same to both sides."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Subtract 2x from both sides.",
+       "do": [
+        {
+         "op": "both",
+         "id": "e",
+         "text": "− 2x",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "3x − 3",
+         "right": "9",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Add 3 to both sides.",
+       "do": [
+        {
+         "op": "both",
+         "id": "e",
+         "text": "+ 3",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "3x",
+         "right": "12",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Divide both sides by 3: x = 4.",
+       "do": [
+        {
+         "op": "both",
+         "id": "e",
+         "text": "÷ 3",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "x",
+         "right": "4",
+         "when": 0.6
+        }
+       ]
+      },
+      "Check: 5 times 4 minus 3 is 17, and 2 times 4 plus 9 is 17."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "7 − x",
+       "right": "3x − 5"
+      },
+      {
+       "op": "both",
+       "id": "y",
+       "text": "+ x"
+      },
+      {
+       "op": "step",
+       "id": "y",
+       "left": "7",
+       "right": "4x − 5"
+      },
+      {
+       "op": "both",
+       "id": "y",
+       "text": "+ 5"
+      },
+      {
+       "op": "step",
+       "id": "y",
+       "left": "12",
+       "right": "4x"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 12 = 4x. What is x?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 3,
+      "proof": "12 ÷ 4 = 3",
+      "tiles": [
+       3,
+       6,
+       12
+      ],
+      "slip": 6,
+      "then": [
+       {
+        "op": "both",
+        "id": "y",
+        "text": "÷ 4"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "3",
+        "right": "x"
+       }
+      ],
+      "hint": "Divide both sides by 4.",
+      "not_yet": "Not quite yet. Adding x to both sides makes 4x on the right, not 2x. 12 ÷ 4 = 3.",
+      "after": "3!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Gather the x terms on one side by doing the same thing to both sides. To remove + 2x, subtract 2x. To remove − 3, add 3!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "equation",
+       "at": "full",
+       "left": "5x − 3",
+       "right": "2x + 9"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Solve 5x − 3 = 2x + 9."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "x",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4",
+        "hear": "4"
+       },
+       {
+        "id": "no",
+        "t": "2",
+        "hear": "2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Subtract 2x, then add 3 to both sides.",
+      "not_yet": "Not quite yet. To undo − 3, add 3 to both sides: 3x = 12, so x = 4.",
+      "then": [
+       {
+        "op": "both",
+        "id": "f",
+        "text": "− 2x"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "3x − 3",
+        "right": "9"
+       },
+       {
+        "op": "both",
+        "id": "f",
+        "text": "+ 3"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "3x",
+        "right": "12"
+       },
+       {
+        "op": "both",
+        "id": "f",
+        "text": "÷ 3"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "x",
+        "right": "4"
+       }
+      ],
+      "after": [
+       {
+        "t": "Do the same to both sides!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Do the same to both sides."
+    }
+   ]
+  }
+ ]
+}

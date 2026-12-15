@@ -1,0 +1,383 @@
+{
+ "id": "g8-eec8-4",
+ "tag": "SYSTEMS · FROM A STORY",
+ "title": "One equation per fact",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.C.8-4",
+  "name": "Write and solve systems from word problems",
+  "slip": "Writes equations that do not match the story"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Tickets",
+  "problem": "Adult tickets cost $8 and child tickets $5. 10 tickets cost $62. Write a system and solve. Two numbers add to 20 and differ by 6. Find them.",
+  "kid_answer": "",
+  "answer": "a + c = 10 and 8a + 5c = 62; 4 adult, 6 child; 13 and 7",
+  "open": true
+ },
+ "facts": [
+  "8 × 4 = 32",
+  "5 × 6 = 30",
+  "32 + 30 = 62",
+  "4 + 6 = 10",
+  "8 × 6 = 48",
+  "5 × 4 = 20",
+  "48 + 20 = 68",
+  "20 + 6 = 26",
+  "26 ÷ 2 = 13",
+  "20 − 13 = 7",
+  "13 − 7 = 6",
+  "8 − 5 = 3",
+  "62 − 50 = 12",
+  "12 ÷ 3 = 4",
+  "5 × 10 = 50"
+ ],
+ "trick": "Write one equation for each fact in the story. One counts things, and one adds up money. Keep counts with counts and dollars with dollars.",
+ "end": "One equation per fact!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Adult $8, child $5",
+          "10 tickets cost $62"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's a ticket story."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a + c = 62 the equation for how many tickets?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "a + c = 62?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is 62 a number of tickets?",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up counts and money.",
+        "62 is dollars. The tickets add to 10: a + c = 10."
+       ],
+       "no": "Right! Let's write both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Count the tickets: a + c = 10.",
+       "do": [
+        {
+         "op": "set",
+         "id": "w",
+         "lines": [
+          "tickets: a + c = 10"
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Add up the money: 8 dollars each adult, 5 each child, 62 in all.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "dollars: 8a + 5c = 62",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Solve: 4 adult tickets and 6 child tickets.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "a = 4, c = 6",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Check: 8 times 4 is 32, 5 times 6 is 30, and 32 plus 30 is 62.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "32 + 30 = 62 ✓",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "x + y = 20",
+        "x − y = 6",
+        "add: 2x = 26"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Two numbers add to 20 and differ by 6. Adding gives 2x = 26. What is x?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 13,
+      "proof": "26 ÷ 2 = 13",
+      "tiles": [
+       13,
+       7,
+       26
+      ],
+      "slip": 26,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "x = 13, so y = 7"
+       }
+      ],
+      "hint": "Divide both sides by 2.",
+      "not_yet": "Not quite yet. 26 is 2x. Divide by 2: x = 13. The other number is 7.",
+      "after": "13! And 7."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Write one equation for each fact in the story. One counts things, and one adds up money. Keep counts with counts and dollars with dollars!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Adult $8, child $5",
+        "10 tickets cost $62"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many of each ticket?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tickets",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4 adult, 6 child",
+        "hear": "4 adult, 6 child"
+       },
+       {
+        "id": "no",
+        "t": "6 adult, 4 child",
+        "hear": "6 adult, 4 child"
+       }
+      ],
+      "right": "ok",
+      "hint": "Check the money: does it make 62?",
+      "not_yet": "Not quite yet. 6 adults and 4 children cost 48 plus 20, which is 68. 4 adults and 6 children cost 62.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "tickets: a + c = 10"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "text": "dollars: 8a + 5c = 62"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "text": "a = 4, c = 6"
+       }
+      ],
+      "after": [
+       {
+        "t": "One equation per fact!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One equation per fact."
+    }
+   ]
+  }
+ ]
+}

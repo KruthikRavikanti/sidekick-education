@@ -1,0 +1,430 @@
+{
+ "id": "g8-eec7-3",
+ "tag": "EQUATIONS · DISTRIBUTE FIRST",
+ "title": "Multiply every term inside",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.C.7-3",
+  "name": "Solve equations needing distribution and combining like terms",
+  "slip": "Distributes to one term only"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Brackets",
+  "problem": "Solve 3(x − 2) + 4 = 2x + 5. Solve 2(3x + 1) = 4x − 6.",
+  "kid_answer": "",
+  "answer": "7; −4",
+  "open": true
+ },
+ "facts": [
+  "3 × 2 = 6",
+  "−6 + 4 = −2",
+  "5 + 2 = 7",
+  "2 × 3 = 6",
+  "2 × 1 = 2",
+  "−6 − 2 = −8",
+  "−8 ÷ 2 = −4",
+  "8 ÷ 2 = 4",
+  "3 × 7 − 6 + 4 = 19",
+  "2 × 7 + 5 = 19"
+ ],
+ "trick": "The number outside the brackets multiplies every term inside. Then combine like terms, and solve.",
+ "end": "Multiply every term inside!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "equation",
+         "at": "full",
+         "left": "3(x − 2) + 4",
+         "right": "2x + 5"
+        }
+       ]
+      },
+      "Here's an equation with brackets."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 3 times x minus 2 the same as 3x minus 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3x − 2?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does the 3 multiply the 2 as well?",
+      "reply": {
+       "yes": [
+        "Lots of kids multiply only the first term.",
+        "The 3 multiplies both: 3x minus 6."
+       ],
+       "no": "Right! Every term inside."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Multiply out: 3 times x, and 3 times 2. That's 3x − 6.",
+       "do": [
+        {
+         "op": "step",
+         "id": "e",
+         "left": "3x − 6 + 4",
+         "right": "2x + 5",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Combine: minus 6 plus 4 is minus 2.",
+       "do": [
+        {
+         "op": "step",
+         "id": "e",
+         "left": "3x − 2",
+         "right": "2x + 5",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Subtract 2x, then add 2: x = 7.",
+       "do": [
+        {
+         "op": "both",
+         "id": "e",
+         "text": "− 2x",
+         "when": 0.1
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "x − 2",
+         "right": "5",
+         "when": 0.4
+        },
+        {
+         "op": "both",
+         "id": "e",
+         "text": "+ 2",
+         "when": 0.55
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "x",
+         "right": "7",
+         "when": 0.85
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "2(3x + 1)",
+       "right": "4x − 6"
+      },
+      {
+       "op": "step",
+       "id": "y",
+       "left": "6x + 2",
+       "right": "4x − 6"
+      },
+      {
+       "op": "both",
+       "id": "y",
+       "text": "− 4x"
+      },
+      {
+       "op": "step",
+       "id": "y",
+       "left": "2x + 2",
+       "right": "−6"
+      },
+      {
+       "op": "both",
+       "id": "y",
+       "text": "− 2"
+      },
+      {
+       "op": "step",
+       "id": "y",
+       "left": "2x",
+       "right": "−8"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 2x = negative 8. What is x?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": -4,
+      "proof": "−8 ÷ 2 = −4",
+      "tiles": [
+       -4,
+       4,
+       -3
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "both",
+        "id": "y",
+        "text": "÷ 2"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "x",
+        "right": "−4"
+       }
+      ],
+      "hint": "Divide both sides by 2. Watch the sign.",
+      "not_yet": "Not quite yet. Negative 8 divided by 2 is negative 4.",
+      "after": "Negative 4!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The number outside the brackets multiplies every term inside. Then combine like terms, and solve!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "equation",
+       "at": "full",
+       "left": "3(x − 2) + 4",
+       "right": "2x + 5"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Solve 3(x − 2) + 4 = 2x + 5."
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "x",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "7",
+        "hear": "7"
+       },
+       {
+        "id": "no",
+        "t": "3",
+        "hear": "3"
+       }
+      ],
+      "right": "ok",
+      "hint": "Multiply the 3 by both terms inside.",
+      "not_yet": "Not quite yet. 3 is what you get if the 3 only multiplies x. It's 3x − 6, which leads to x = 7.",
+      "then": [
+       {
+        "op": "step",
+        "id": "f",
+        "left": "3x − 6 + 4",
+        "right": "2x + 5"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "3x − 2",
+        "right": "2x + 5"
+       },
+       {
+        "op": "both",
+        "id": "f",
+        "text": "− 2x"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "x − 2",
+        "right": "5"
+       },
+       {
+        "op": "both",
+        "id": "f",
+        "text": "+ 2"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "x",
+        "right": "7"
+       }
+      ],
+      "after": [
+       {
+        "t": "Multiply every term inside!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Multiply every term inside."
+    }
+   ]
+  }
+ ]
+}

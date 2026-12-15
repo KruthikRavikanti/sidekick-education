@@ -1063,14 +1063,14 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1062,8.EE.B.6-1,8,Math,Expressions & Equations,Why slope is constant; y = mx + b,Use similar triangles to show slope is constant,done,8/8.EE.B.6-1.json,pass,pass,2026-12-15 16:54,Grade 8 slope
 1063,8.EE.B.6-2,8,Math,Expressions & Equations,Why slope is constant; y = mx + b,Derive y = mx for lines through the origin,done,8/8.EE.B.6-2.json,pass,pass,2026-12-15 16:55,Grade 8 slope
 1064,8.EE.B.6-3,8,Math,Expressions & Equations,Why slope is constant; y = mx + b,Derive y = mx + b for lines with intercept b,done,8/8.EE.B.6-3.json,pass,pass,2026-12-15 16:55,Grade 8 slope
-1065,8.EE.C.7-1,8,Math,Expressions & Equations,Solve linear equations in one variable,"Know equations can have one, infinitely many, or no solutions",todo,8/8.EE.C.7-1.json,,,,
-1066,8.EE.C.7-2,8,Math,Expressions & Equations,Solve linear equations in one variable,Solve equations with variables on both sides,todo,8/8.EE.C.7-2.json,,,,
-1067,8.EE.C.7-3,8,Math,Expressions & Equations,Solve linear equations in one variable,Solve equations needing distribution and combining like terms,todo,8/8.EE.C.7-3.json,,,,
-1068,8.EE.C.7-4,8,Math,Expressions & Equations,Solve linear equations in one variable,Solve equations with fraction and decimal coefficients,todo,8/8.EE.C.7-4.json,,,,
-1069,8.EE.C.8-1,8,Math,Expressions & Equations,Systems of two linear equations,Know a solution is where two lines intersect,todo,8/8.EE.C.8-1.json,,,,
-1070,8.EE.C.8-2,8,Math,Expressions & Equations,Systems of two linear equations,Solve systems by graphing and estimation,todo,8/8.EE.C.8-2.json,,,,
-1071,8.EE.C.8-3,8,Math,Expressions & Equations,Systems of two linear equations,Solve systems by substitution and elimination,todo,8/8.EE.C.8-3.json,,,,
-1072,8.EE.C.8-4,8,Math,Expressions & Equations,Systems of two linear equations,Write and solve systems from word problems,todo,8/8.EE.C.8-4.json,,,,
+1065,8.EE.C.7-1,8,Math,Expressions & Equations,Solve linear equations in one variable,"Know equations can have one, infinitely many, or no solutions",done,8/8.EE.C.7-1.json,pass,pass,2026-12-15 16:58,Grade 8 equations and systems
+1066,8.EE.C.7-2,8,Math,Expressions & Equations,Solve linear equations in one variable,Solve equations with variables on both sides,done,8/8.EE.C.7-2.json,pass,pass,2026-12-15 17:00,Grade 8 equations and systems
+1067,8.EE.C.7-3,8,Math,Expressions & Equations,Solve linear equations in one variable,Solve equations needing distribution and combining like terms,done,8/8.EE.C.7-3.json,pass,pass,2026-12-15 16:58,Grade 8 equations and systems
+1068,8.EE.C.7-4,8,Math,Expressions & Equations,Solve linear equations in one variable,Solve equations with fraction and decimal coefficients,done,8/8.EE.C.7-4.json,pass,pass,2026-12-15 17:01,Grade 8 equations and systems
+1069,8.EE.C.8-1,8,Math,Expressions & Equations,Systems of two linear equations,Know a solution is where two lines intersect,done,8/8.EE.C.8-1.json,pass,pass,2026-12-15 17:02,Grade 8 equations and systems
+1070,8.EE.C.8-2,8,Math,Expressions & Equations,Systems of two linear equations,Solve systems by graphing and estimation,done,8/8.EE.C.8-2.json,pass,pass,2026-12-15 17:02,Grade 8 equations and systems
+1071,8.EE.C.8-3,8,Math,Expressions & Equations,Systems of two linear equations,Solve systems by substitution and elimination,done,8/8.EE.C.8-3.json,pass,pass,2026-12-15 16:59,Grade 8 equations and systems
+1072,8.EE.C.8-4,8,Math,Expressions & Equations,Systems of two linear equations,Write and solve systems from word problems,done,8/8.EE.C.8-4.json,pass,pass,2026-12-15 17:01,Grade 8 equations and systems
 1073,8.F.A.1-1,8,Math,Functions,What a function is,Know a function gives exactly one output per input,todo,8/8.F.A.1-1.json,,,,
 1074,8.F.A.1-2,8,Math,Functions,What a function is,Tell functions from non-functions in tables and graphs,todo,8/8.F.A.1-2.json,,,,
 1075,8.F.A.2-1,8,Math,Functions,Compare functions in different forms,"Compare rates of change across tables, graphs, equations, words",todo,8/8.F.A.2-1.json,,,,

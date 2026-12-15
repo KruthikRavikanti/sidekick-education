@@ -1,0 +1,372 @@
+{
+ "id": "g8-eec8-1",
+ "tag": "SYSTEMS · WHERE LINES CROSS",
+ "title": "The answer is a point",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.C.8-1",
+  "name": "Know a solution is where two lines intersect",
+  "slip": "Gives only an x-value"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two lines",
+  "problem": "Two lines cross at (2, 5). What is the solution of the system? Is (1, 3) a solution of y = 2x + 1 and y = x + 2?",
+  "kid_answer": "",
+  "answer": "x = 2 and y = 5; yes, it works in both",
+  "open": true
+ },
+ "facts": [
+  "2 + 3 = 5",
+  "2 × 2 + 1 = 5",
+  "2 × 1 + 1 = 3",
+  "1 + 2 = 3"
+ ],
+ "trick": "A system's solution is where the lines cross. It is a point, an x and a y, and it makes both equations true.",
+ "end": "The answer is a point!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a system.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "system",
+         "at": "full",
+         "a": {
+          "m": 1,
+          "b": 3
+         },
+         "b": {
+          "m": 2,
+          "b": 1
+         },
+         "range": 6
+        },
+        {
+         "op": "line",
+         "id": "s"
+        }
+       ]
+      },
+      "Two lines on one grid."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the solution just x = 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just x?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A point has two numbers.",
+      "reply": {
+       "yes": [
+        "Lots of kids give only x.",
+        "The solution is the whole point: x = 2 and y = 5."
+       ],
+       "no": "Right! Both numbers."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The lines cross at (2, 5).",
+       "do": [
+        {
+         "op": "meet",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Check it in both rules. 2 + 3 is 5, and 2 times 2 plus 1 is 5.",
+       "do": [
+        {
+         "op": "check",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      "So the solution is x = 2 and y = 5, together."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "system",
+       "at": "full",
+       "a": {
+        "m": 2,
+        "b": 1
+       },
+       "b": {
+        "m": 1,
+        "b": 2
+       },
+       "range": 6
+      },
+      {
+       "op": "line",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is (1, 3) a solution of both of these?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(1, 3)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, in both",
+        "hear": "yes, in both"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Put x = 1 into both rules. Do you get 3?",
+      "not_yet": "Not quite yet. 2 times 1 plus 1 is 3, and 1 plus 2 is 3. It works in both.",
+      "then": [
+       {
+        "op": "meet",
+        "id": "y"
+       },
+       {
+        "op": "check",
+        "id": "y"
+       }
+      ],
+      "after": "Yes! It works in both."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A system's solution is where the lines cross. It is a point, an x and a y, and it makes both equations true!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "system",
+       "at": "full",
+       "a": {
+        "m": 1,
+        "b": 3
+       },
+       "b": {
+        "m": 2,
+        "b": 1
+       },
+       "range": 6
+      },
+      {
+       "op": "line",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the solution?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solution",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "x = 2 and y = 5",
+        "hear": "x = 2 and y = 5"
+       },
+       {
+        "id": "no",
+        "t": "x = 2",
+        "hear": "x = 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many numbers name a point?",
+      "not_yet": "Not quite yet. x = 2 is only half. The solution is the point: x = 2 and y = 5.",
+      "then": [
+       {
+        "op": "meet",
+        "id": "f"
+       },
+       {
+        "op": "check",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "The answer is a point!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The answer is a point."
+    }
+   ]
+  }
+ ]
+}

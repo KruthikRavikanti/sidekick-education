@@ -1,0 +1,383 @@
+{
+ "id": "g8-eec8-2",
+ "tag": "SYSTEMS · SOLVE BY GRAPHING",
+ "title": "Across, then up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.C.8-2",
+  "name": "Solve systems by graphing and estimation",
+  "slip": "Reads the intersection inaccurately"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Graph it",
+  "problem": "Graph y = x + 1 and y = −x + 5. Where do they cross? Lines y = 2x + 1 and y = 2x − 4: how many solutions?",
+  "kid_answer": "",
+  "answer": "(2, 3); none, they are parallel",
+  "open": true
+ },
+ "facts": [
+  "2 + 1 = 3",
+  "−2 + 5 = 3"
+ ],
+ "trick": "Graph both lines and find where they cross. Read across for x, then up for y, and check the point in both rules. Lines with the same slope never cross.",
+ "end": "Across, then up!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a system.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "system",
+         "at": "full",
+         "a": {
+          "m": 1,
+          "b": 1
+         },
+         "b": {
+          "m": -1,
+          "b": 5
+         },
+         "range": 6
+        }
+       ]
+      },
+      "Two rules to graph."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is (3, 2) where these lines cross?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(3, 2)?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Read across for x first, then up for y.",
+      "reply": {
+       "yes": [
+        "Lots of kids flip the numbers.",
+        "Across 2, up 3. The point is (2, 3)."
+       ],
+       "no": "Right! Let's graph them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Graph y = x + 1.",
+       "do": [
+        {
+         "op": "line",
+         "id": "s",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Graph y = negative x plus 5.",
+       "do": [
+        {
+         "op": "line",
+         "id": "s",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "They cross across 2, up 3: (2, 3).",
+       "do": [
+        {
+         "op": "meet",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Check: 2 plus 1 is 3, and negative 2 plus 5 is 3.",
+       "do": [
+        {
+         "op": "check",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "system",
+       "at": "full",
+       "a": {
+        "m": 2,
+        "b": 1
+       },
+       "b": {
+        "m": 2,
+        "b": -4
+       },
+       "range": 6
+      },
+      {
+       "op": "line",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! y = 2x + 1 and y = 2x minus 4. How many solutions?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solutions",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "none",
+        "hear": "none"
+       },
+       {
+        "id": "no",
+        "t": "one",
+        "hear": "one"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do the lines ever meet?",
+      "not_yet": "Not quite yet. Both have slope 2, so they run side by side and never cross. No solutions.",
+      "then": [
+       {
+        "op": "meet",
+        "id": "y"
+       }
+      ],
+      "after": "None! They're parallel."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Graph both lines and find where they cross. Read across for x, then up for y, and check the point in both rules. Lines with the same slope never cross!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "system",
+       "at": "full",
+       "a": {
+        "m": 1,
+        "b": 1
+       },
+       "b": {
+        "m": -1,
+        "b": 5
+       },
+       "range": 6
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where do the lines cross?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "They cross at",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(2, 3)",
+        "hear": "(2, 3)"
+       },
+       {
+        "id": "no",
+        "t": "(3, 2)",
+        "hear": "(3, 2)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read across for x first.",
+      "not_yet": "Not quite yet. (3, 2) flips the numbers. Across 2, up 3: (2, 3).",
+      "then": [
+       {
+        "op": "line",
+        "id": "f"
+       },
+       {
+        "op": "meet",
+        "id": "f"
+       },
+       {
+        "op": "check",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Across, then up!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Across, then up."
+    }
+   ]
+  }
+ ]
+}

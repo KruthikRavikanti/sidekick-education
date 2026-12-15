@@ -1,0 +1,394 @@
+{
+ "id": "g8-eec7-1",
+ "tag": "EQUATIONS · HOW MANY SOLUTIONS",
+ "title": "Read the last line",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.EE.C.7-1",
+  "name": "Know equations can have one, infinitely many, or no solutions",
+  "slip": "Thinks 3 = 3 means x = 3"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How many?",
+  "problem": "How many solutions: 2x + 3 = 2x + 5? And 3(x + 1) = 3x + 3? How many solutions does 4x = 12 have?",
+  "kid_answer": "",
+  "answer": "None; infinitely many; one",
+  "open": true
+ },
+ "facts": [
+  "3 × 1 = 3",
+  "12 ÷ 4 = 3",
+  "4 × 3 = 12"
+ ],
+ "trick": "Solve until x is gone or alone. x = a number: one solution. A false line like 3 = 5: none. A true line like 3 = 3: every x works.",
+ "end": "Read the last line!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "equation",
+         "at": "full",
+         "left": "2x + 3",
+         "right": "2x + 5"
+        }
+       ]
+      },
+      "Here's an equation with x on both sides."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "When solving ends with 3 = 3, does that mean x = 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "x = 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is there any x left in 3 = 3?",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "3 = 3 has no x in it. It's always true, so every x works."
+       ],
+       "no": "Right! Let's see what it means."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Take 2x from both sides.",
+       "do": [
+        {
+         "op": "both",
+         "id": "e",
+         "text": "− 2x",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "e",
+         "left": "3",
+         "right": "5",
+         "when": 0.6
+        }
+       ]
+      },
+      "3 = 5 is never true. No x can fix it: no solutions.",
+      {
+       "t": "Now try 3 times x plus 1 equals 3x plus 3. Multiply out: 3x + 3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "e2",
+         "piece": "equation",
+         "at": "full",
+         "left": "3(x + 1)",
+         "right": "3x + 3"
+        },
+        {
+         "op": "step",
+         "id": "e2",
+         "left": "3x + 3",
+         "right": "3x + 3",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Take 3x from both sides: 3 = 3. Always true, so every x works.",
+       "do": [
+        {
+         "op": "both",
+         "id": "e2",
+         "text": "− 3x",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "e2",
+         "left": "3",
+         "right": "3",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "4x",
+       "right": "12"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many solutions does 4x = 12 have?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solutions",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "one",
+        "hear": "one"
+       },
+       {
+        "id": "no",
+        "t": "none",
+        "hear": "none"
+       },
+       {
+        "id": "no2",
+        "t": "infinitely many",
+        "hear": "infinitely many"
+       }
+      ],
+      "right": "ok",
+      "hint": "Divide both sides by 4. What's left?",
+      "not_yet": "Not quite yet. Dividing by 4 leaves x = 3, just one number.",
+      "then": [
+       {
+        "op": "both",
+        "id": "y",
+        "text": "÷ 4"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "x",
+        "right": "3"
+       }
+      ],
+      "after": "One! x = 3."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Solve until x is gone or alone. x = a number: one solution. A false line like 3 = 5: none. A true line like 3 = 3: every x works!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "equation",
+       "at": "full",
+       "left": "2x + 3",
+       "right": "2x + 5"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many solutions does 2x + 3 = 2x + 5 have?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solutions",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "none",
+        "hear": "none"
+       },
+       {
+        "id": "no",
+        "t": "one",
+        "hear": "one"
+       },
+       {
+        "id": "no2",
+        "t": "infinitely many",
+        "hear": "infinitely many"
+       }
+      ],
+      "right": "ok",
+      "hint": "Take 2x from both sides. Is the last line true?",
+      "not_yet": "Not quite yet. The x's cancel and leave 3 = 5, which is never true. No solutions.",
+      "then": [
+       {
+        "op": "both",
+        "id": "f",
+        "text": "− 2x"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "3",
+        "right": "5"
+       }
+      ],
+      "after": [
+       {
+        "t": "Read the last line!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read the last line."
+    }
+   ]
+  }
+ ]
+}
