@@ -187,10 +187,10 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 186,GA-1-PAR.3.1-1,1,Math,,Repeating patterns with a core of 3 (Georgia grade 1),Predict what comes later in a repeating pattern,done,1/GA-1-PAR.3.1-1.json,pass,pass,2026-12-15 00:54,repeat unit to predict 8th
 187,GA-1-PAR.3.2-1,1,Math,,"Growing and shrinking patterns by 1s, 2s, 5s, 10s (Georgia grade 1)",Describe how a pattern grows or shrinks,done,1/GA-1-PAR.3.2-1.json,pass,pass,2026-12-15 00:54,growing pattern rule
 188,GA-1-PAR.3.2-2,1,Math,,"Growing and shrinking patterns by 1s, 2s, 5s, 10s (Georgia grade 1)",Extend skip-counting patterns forward and backward,done,1/GA-1-PAR.3.2-2.json,pass,pass,2026-12-15 00:54,keep the same skip jump
-189,L.1.1-1,1,Reading/ELA,Language,Grammar and usage,Print all letters correctly,todo,1/L.1.1-1.json,,,,
-190,L.1.1-10,1,Reading/ELA,Language,Grammar and usage,"Write simple and compound sentences, statements, questions, commands, exclamations",todo,1/L.1.1-10.json,,,,
-191,L.1.1-2,1,Reading/ELA,Language,Grammar and usage,"Use common, proper, and possessive nouns",todo,1/L.1.1-2.json,,,,
-192,L.1.1-3,1,Reading/ELA,Language,Grammar and usage,"Match singular and plural nouns with verbs (he hops, we hop)",todo,1/L.1.1-3.json,,,,
+189,L.1.1-1,1,Reading/ELA,Language,Grammar and usage,Print all letters correctly,done,1/L.1.1-1.json,pass,pass,2026-12-15 00:58,b vs d stroke order; one letter at a time
+190,L.1.1-10,1,Reading/ELA,Language,Grammar and usage,"Write simple and compound sentences, statements, questions, commands, exclamations",done,1/L.1.1-10.json,pass,pass,2026-12-15 00:57,question by moving is; join with and
+191,L.1.1-2,1,Reading/ELA,Language,Grammar and usage,"Use common, proper, and possessive nouns",done,1/L.1.1-2.json,pass,pass,2026-12-15 00:57,possessive 's; proper nouns sort
+192,L.1.1-3,1,Reading/ELA,Language,Grammar and usage,"Match singular and plural nouns with verbs (he hops, we hop)",done,1/L.1.1-3.json,pass,pass,2026-12-15 00:57,"he runs, they run; agreement piece"
 193,L.1.1-4,1,Reading/ELA,Language,Grammar and usage,"Use personal, possessive, and indefinite pronouns",todo,1/L.1.1-4.json,,,,
 194,L.1.1-5,1,Reading/ELA,Language,Grammar and usage,"Use verbs for past, present, and future",todo,1/L.1.1-5.json,,,,
 195,L.1.1-6,1,Reading/ELA,Language,Grammar and usage,Use frequently occurring adjectives,todo,1/L.1.1-6.json,,,,

@@ -1,0 +1,336 @@
+{
+ "id": "l-1-1-2",
+ "tag": "WRITING · WHOSE IS IT",
+ "title": "The dog's bone",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.1-2",
+  "name": "Use common, proper, and possessive nouns",
+  "slip": "Leaves off the 's"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Whose bone",
+  "problem": "This bone belongs to the dog. It is the ___ bone.",
+  "kid_answer": "",
+  "answer": "dog's",
+  "open": true
+ },
+ "facts": [],
+ "trick": "To show who owns it, add 's.",
+ "end": "Dog's! The bone belongs to the dog.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a dog and a bone.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pictures",
+         "at": "full",
+         "groups": [
+          {
+           "n": 1,
+           "icon": "dog",
+           "label": "dog"
+          },
+          {
+           "n": 1,
+           "icon": "bone",
+           "label": "bone"
+          }
+         ],
+         "count": false,
+         "big": true
+        }
+       ]
+      },
+      "This bone belongs to the dog. It is the blank bone. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word fits? It is the blank bone."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It is the ___ bone.",
+      "options": [
+       {
+        "id": "dogs",
+        "t": "dogs",
+        "hear": "dogs, with no mark"
+       },
+       {
+        "id": "poss",
+        "t": "dog's",
+        "hear": "dog's, with the little mark and s"
+       }
+      ],
+      "right": "poss",
+      "hint": "Which one shows the bone belongs to the dog?",
+      "reply": {
+       "dogs": [
+        "Lots of kids leave off the little mark.",
+        "Dogs with no mark means more than one dog. The mark and s means it belongs to the dog."
+       ],
+       "poss": "Yes! Let's see the little mark."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The bone belongs to the dog.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "storypage",
+         "at": "full",
+         "lines": [
+          "the dog's bone"
+         ],
+         "icon": "dog",
+         "when": 0.1
+        }
+       ]
+      },
+      {
+       "t": "So we add a little mark and an s to dog.",
+       "do": [
+        {
+         "op": "light",
+         "id": "s",
+         "words": [
+          1
+         ],
+         "when": 0.4
+        }
+       ]
+      },
+      "That little mark is called an apostrophe. It shows who owns something.",
+      "Names are special too. Max is a name, so it gets a capital letter."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "n",
+       "piece": "nounkinds",
+       "at": "full",
+       "cards": [
+        "city",
+        "Atlanta",
+        "dog",
+        "Max"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort these. Names of one special person, pet, or place are proper nouns."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Common or proper?",
+      "on": "n",
+      "right": {
+       "city": 0,
+       "Atlanta": 1,
+       "dog": 0,
+       "Max": 1
+      },
+      "hint": "Proper nouns are names. They start with a capital letter.",
+      "not_yet": "Not quite yet. Is it a name, with a capital letter?",
+      "after": "Atlanta and Max are names: proper nouns!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To show who owns it, add 's!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "w",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "It is the [a] bone."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "This bone belongs to the dog. It is the blank bone."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "It is the ___ bone.",
+      "tiles": [
+       "dogs",
+       "dog's",
+       "dog"
+      ],
+      "right": "dog's",
+      "into": {
+       "id": "w",
+       "slot": "a"
+      },
+      "hint": "Add the little mark and s.",
+      "not_yet": "Not quite yet. Show the bone belongs to the dog.",
+      "after": [
+       {
+        "t": "Dog's! The bone belongs to the dog.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "When something belongs to someone, add 's."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "id": "l-1-1-10",
+ "tag": "WRITING · KINDS OF SENTENCES",
+ "title": "Ask it, join it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.1-10",
+  "name": "Write simple and compound sentences, statements, questions, commands, exclamations",
+  "slip": "Writes only telling sentences"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Make a question",
+  "problem": "Turn this into a question: \"The dog is big.\"",
+  "kid_answer": "",
+  "answer": "Is the dog big?",
+  "open": true
+ },
+ "facts": [],
+ "trick": "To ask, move the is to the front and end with a question mark.",
+ "end": "Is the dog big? That asks!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence about a dog.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "storypage",
+         "at": "full",
+         "lines": [
+          "The dog is big."
+         ],
+         "icon": "dog",
+         "bigpic": true
+        }
+       ]
+      },
+      "The dog is big. That tells something. Can we turn it into a question? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which one asks a question?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one asks?",
+      "options": [
+       {
+        "id": "tell",
+        "t": "The dog is big.",
+        "hear": "The dog is big."
+       },
+       {
+        "id": "ask",
+        "t": "Is the dog big?",
+        "hear": "Is the dog big?"
+       }
+      ],
+      "right": "ask",
+      "hint": "Which one could someone answer with yes or no?",
+      "reply": {
+       "tell": [
+        "That one tells. Lots of kids write only telling sentences.",
+        "A question asks, and it ends with a question mark."
+       ],
+       "ask": "Yes! Let's see how it changed."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The dog is big. A telling sentence.",
+       "do": [
+        {
+         "op": "light",
+         "id": "s",
+         "words": [
+          2
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Move is to the front. Is the dog big?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "s2",
+         "piece": "storypage",
+         "at": "full",
+         "lines": [
+          "Is the dog big?"
+         ],
+         "icon": "dog",
+         "bigpic": true,
+         "when": 0.1
+        },
+        {
+         "op": "light",
+         "id": "s2",
+         "words": [
+          0,
+          3
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      "Now it asks. It ends with a question mark.",
+      "We can join sentences too. I ran. I fell. Join them with and: I ran and I fell."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "c",
+       "piece": "combine",
+       "at": "full",
+       "a": "I ran.",
+       "b": "I fell.",
+       "joiners": [
+        "and",
+        "the",
+        "is"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Join I ran and I fell into one sentence. Which word joins them?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which word joins?",
+      "must": true,
+      "options": [
+       {
+        "id": "and",
+        "t": "and",
+        "hear": "and"
+       },
+       {
+        "id": "the",
+        "t": "the",
+        "hear": "the"
+       }
+      ],
+      "right": "and",
+      "hint": "Which word means plus?",
+      "not_yet": "Not quite yet. I ran the I fell doesn't make sense. Try another.",
+      "then": [
+       {
+        "op": "join",
+        "id": "c",
+        "with": "and"
+       }
+      ],
+      "after": "I ran and I fell. One sentence!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To ask, move the is to the front and end with a question mark!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "storypage",
+       "at": "full",
+       "lines": [
+        "The dog is big."
+       ],
+       "icon": "dog",
+       "bigpic": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Turn The dog is big into a question. Tap the words in order."
+     ]
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Make a question",
+      "items": [
+       "the",
+       "Is",
+       "big?",
+       "dog"
+      ],
+      "right": [
+       1,
+       0,
+       3,
+       2
+      ],
+      "then": [
+       {
+        "op": "putaway",
+        "id": "s3"
+       },
+       {
+        "op": "put",
+        "id": "s4",
+        "piece": "storypage",
+        "at": "full",
+        "lines": [
+         "Is the dog big?"
+        ],
+        "icon": "dog",
+        "bigpic": true
+       },
+       {
+        "op": "light",
+        "id": "s4",
+        "words": [
+         0,
+         3
+        ]
+       }
+      ],
+      "hint": "Start with Is.",
+      "not_yet": "Not quite yet. Is goes first, and big? goes last.",
+      "after": [
+       {
+        "t": "Is the dog big? That asks!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Telling, asking, joining: you can write all kinds of sentences."
+    }
+   ]
+  }
+ ]
+}

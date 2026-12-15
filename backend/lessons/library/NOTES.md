@@ -78,3 +78,4 @@
 - Every Finish turn should change the board in then (take, hop, answer, join) so the last frame shows the answer, not the starting picture.
 - Kindergarten recheck after all kit changes (Dec 15): 126 of 126 passed the checker and robot.
 - balance takes big: true (60px weights, 3 a row) and box: '?' for the mystery box label. Use both for K to 2.
+- Never ask about zone position (the left one, the right one): on a phone the left and right zones stack top and bottom. Label things A and B, or use one piece.

@@ -1,0 +1,354 @@
+{
+ "id": "l-1-1-3",
+ "tag": "WRITING · HE RUNS, THEY RUN",
+ "title": "Match the action word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.1.1-3",
+  "name": "Match singular and plural nouns with verbs (he hops, we hop)",
+  "slip": "Writes they runs"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Runs or run",
+  "problem": "He ___ fast. (run or runs)",
+  "kid_answer": "",
+  "answer": "runs",
+  "open": true
+ },
+ "facts": [],
+ "trick": "One person? Add s: he runs. More than one? No s: they run.",
+ "end": "Runs! He runs fast.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a blank.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "He [a] fast."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "He blank fast. Run or runs? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word fits? He blank fast."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "He ___ fast.",
+      "options": [
+       {
+        "id": "run",
+        "t": "run",
+        "hear": "run"
+       },
+       {
+        "id": "runs",
+        "t": "runs",
+        "hear": "runs"
+       }
+      ],
+      "right": "runs",
+      "hint": "He is just one person.",
+      "reply": {
+       "run": [
+        "Lots of kids pick run.",
+        "But he is one person. With one, the action word gets an s: he runs."
+       ],
+       "runs": "Yes! Let's see the rule."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "He is one person. One person gets an s: he runs.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "agreement",
+         "at": "full",
+         "text": "He runs fast",
+         "subject": 0,
+         "verb": 1,
+         "count": "one",
+         "when": 0.1
+        },
+        {
+         "op": "link",
+         "id": "a",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "They means more than one. They runs sounds off.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "a",
+         "when": 0.05
+        },
+        {
+         "op": "put",
+         "id": "a2",
+         "piece": "agreement",
+         "at": "full",
+         "text": "They runs fast",
+         "subject": 0,
+         "verb": 1,
+         "count": "many",
+         "fix": "run",
+         "when": 0.1
+        },
+        {
+         "op": "link",
+         "id": "a2",
+         "show": true,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "More than one: no s. They run fast.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "a2",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "They [a] fast."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! They blank fast. Pick the word that fits."
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "They ___ fast.",
+      "tiles": [
+       "run",
+       "runs"
+      ],
+      "right": "run",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "They is more than one.",
+      "not_yet": "Not quite yet. More than one gets no s.",
+      "after": "They run fast!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "One person? Add s: he runs. More than one? No s: they run!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "He [a] fast."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "He blank fast. Run or runs?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "He ___ fast.",
+      "tiles": [
+       "run",
+       "runs"
+      ],
+      "right": "runs",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "He is one person.",
+      "not_yet": "Not quite yet. One person gets an s.",
+      "after": [
+       {
+        "t": "Runs! He runs fast.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One gets an s. More than one doesn't."
+    }
+   ]
+  }
+ ]
+}
