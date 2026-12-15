@@ -1,0 +1,381 @@
+{
+ "id": "w-4-6-1",
+ "tag": "WRITING · TYPE IT UP",
+ "title": "Home row and helper tools",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.6-1",
+  "name": "Use technology to produce and publish; type one page in one sitting",
+  "slip": "Very slow typing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Typing a page",
+  "problem": "Type a full page in one sitting. Use tools to check spelling and format a title.",
+  "kid_answer": "",
+  "answer": "Fingers on the home row, both hands typing; check each word spell check marks; use shift for capitals in the title.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Rest your fingers on the home row and use both hands. Shift makes capitals. When spell check marks a word, check that spelling.",
+ "end": "Home row, both hands!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a keyboard.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "kb",
+         "piece": "keyboard",
+         "at": "full"
+        }
+       ]
+      },
+      "Typing a whole page is faster with a few tricks. Let's learn them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where should your fingers rest when you type?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fingers rest on",
+      "options": [
+       {
+        "id": "home",
+        "t": "the home row",
+        "hear": "the home row"
+       },
+       {
+        "id": "any",
+        "t": "any keys at all",
+        "hear": "any keys at all"
+       }
+      ],
+      "right": "home",
+      "hint": "There's a row in the middle.",
+      "reply": {
+       "any": [
+        "Lots of kids hunt and peck with one finger.",
+        "Resting on the home row lets every finger reach its keys fast."
+       ],
+       "home": "Yes! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The home row is the middle row of letters.",
+       "do": [
+        {
+         "op": "home",
+         "id": "kb",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Left hand types the left side, right hand the right side.",
+       "do": [
+        {
+         "op": "home",
+         "id": "kb",
+         "show": false,
+         "when": 0.2
+        },
+        {
+         "op": "hands",
+         "id": "kb",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "For a capital in your title, hold shift and press the letter.",
+       "do": [
+        {
+         "op": "hands",
+         "id": "kb",
+         "show": false,
+         "when": 0.2
+        },
+        {
+         "op": "press",
+         "id": "kb",
+         "keys": "shift",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "When spell check marks a word, check its spelling.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "kb"
+        },
+        {
+         "op": "put",
+         "id": "tx",
+         "piece": "text",
+         "at": "full",
+         "text": "My favrite season is fall.",
+         "size": "big",
+         "wide": 640
+        },
+        {
+         "op": "highlight",
+         "id": "tx",
+         "match": "favrite",
+         "style": "circle",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Fix it: favorite.",
+       "do": [
+        {
+         "op": "replace",
+         "id": "tx",
+         "match": "favrite",
+         "with": "favorite",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tx"
+      },
+      {
+       "op": "put",
+       "id": "kb2",
+       "piece": "keyboard",
+       "at": "full"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the key that makes a capital letter."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Capital letter key",
+      "on": "kb2",
+      "value": [
+       "shift"
+      ],
+      "hint": "You hold it down with another key.",
+      "not_yet": "Not quite yet. Hold shift, then press the letter to make a capital.",
+      "then": [
+       {
+        "op": "press",
+        "id": "kb2",
+        "keys": "shift"
+       }
+      ],
+      "after": "Shift! Hold it, then press the letter."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Rest your fingers on the home row and use both hands. Shift makes capitals. When spell check marks a word, check that spelling!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "kb2"
+      },
+      {
+       "op": "put",
+       "id": "tx3",
+       "piece": "text",
+       "at": "full",
+       "text": "My favrite season is fall.",
+       "size": "big",
+       "wide": 640
+      },
+      {
+       "op": "highlight",
+       "id": "tx3",
+       "match": "favrite",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Spell check marked this word. What should you do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Marked word",
+      "must": true,
+      "options": [
+       {
+        "id": "spell",
+        "t": "check the spelling",
+        "hear": "check the spelling"
+       },
+       {
+        "id": "great",
+        "t": "leave it as it is",
+        "hear": "leave it as it is"
+       }
+      ],
+      "right": "spell",
+      "hint": "What does the computer want you to look at?",
+      "not_yet": "Not quite yet. Spell check marks words that may be misspelled. Check it: favorite.",
+      "then": [
+       {
+        "op": "replace",
+        "id": "tx3",
+        "match": "favrite",
+        "with": "favorite"
+       }
+      ],
+      "after": [
+       {
+        "t": "Home row, both hands!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Home row, both hands, check marked words."
+    }
+   ]
+  }
+ ]
+}

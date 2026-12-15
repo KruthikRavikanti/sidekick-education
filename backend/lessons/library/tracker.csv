@@ -662,13 +662,13 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 661,W.4.3-2,4,Reading/ELA,Writing,Narratives,Use dialogue and description to develop events,done,4/W.4.3-2.json,pass,pass,2026-12-15 09:44,"r32: opinion, informative and narrative writing; checked frame by frame"
 662,W.4.3-3,4,Reading/ELA,Writing,Narratives,Use transitional words to manage sequence,done,4/W.4.3-3.json,pass,pass,2026-12-15 09:41,"r32: opinion, informative and narrative writing; checked frame by frame"
 663,W.4.3-4,4,Reading/ELA,Writing,Narratives,Use concrete words and sensory details,done,4/W.4.3-4.json,pass,pass,2026-12-15 09:32,"r32: opinion, informative and narrative writing; checked frame by frame"
-664,W.4.3-5,4,Reading/ELA,Writing,Narratives,Provide a conclusion that follows from events,todo,4/W.4.3-5.json,,,,
-665,W.4.4-1,4,Reading/ELA,Writing,"Clear, coherent writing","Produce clear and coherent writing appropriate to task, purpose, audience",todo,4/W.4.4-1.json,,,,
-666,W.4.5-1,4,Reading/ELA,Writing,"Plan, revise, edit","Develop and strengthen writing through planning, revising, and editing",todo,4/W.4.5-1.json,,,,
-667,W.4.6-1,4,Reading/ELA,Writing,Technology and keyboarding,Use technology to produce and publish; type one page in one sitting,todo,4/W.4.6-1.json,,,,
-668,W.4.7-1,4,Reading/ELA,Writing,Short research projects,Conduct short research projects investigating different aspects of a topic,todo,4/W.4.7-1.json,,,,
-669,W.4.8-1,4,Reading/ELA,Writing,Notes and sources,"Take notes, categorize information, and list sources",todo,4/W.4.8-1.json,,,,
-670,W.4.9-1,4,Reading/ELA,Writing,Use evidence from texts,Draw evidence from literary or informational texts to support analysis,todo,4/W.4.9-1.json,,,,
+664,W.4.3-5,4,Reading/ELA,Writing,Narratives,Provide a conclusion that follows from events,done,4/W.4.3-5.json,pass,pass,2026-12-15 09:46,r33: writing 3; checked frame by frame
+665,W.4.4-1,4,Reading/ELA,Writing,"Clear, coherent writing","Produce clear and coherent writing appropriate to task, purpose, audience",done,4/W.4.4-1.json,pass,pass,2026-12-15 09:50,r33: writing 3; checked frame by frame
+666,W.4.5-1,4,Reading/ELA,Writing,"Plan, revise, edit","Develop and strengthen writing through planning, revising, and editing",done,4/W.4.5-1.json,pass,pass,2026-12-15 09:47,r33: writing 3; checked frame by frame
+667,W.4.6-1,4,Reading/ELA,Writing,Technology and keyboarding,Use technology to produce and publish; type one page in one sitting,done,4/W.4.6-1.json,pass,pass,2026-12-15 09:50,r33: writing 3; checked frame by frame
+668,W.4.7-1,4,Reading/ELA,Writing,Short research projects,Conduct short research projects investigating different aspects of a topic,done,4/W.4.7-1.json,pass,pass,2026-12-15 09:48,r33: writing 3; checked frame by frame
+669,W.4.8-1,4,Reading/ELA,Writing,Notes and sources,"Take notes, categorize information, and list sources",done,4/W.4.8-1.json,pass,pass,2026-12-15 09:48,r33: writing 3; checked frame by frame
+670,W.4.9-1,4,Reading/ELA,Writing,Use evidence from texts,Draw evidence from literary or informational texts to support analysis,done,4/W.4.9-1.json,pass,pass,2026-12-15 09:48,r33: writing 3; checked frame by frame
 671,5.G.A.1-1,5,Math,Geometry,The coordinate plane,"Know axes, origin, and ordered pairs",todo,5/5.G.A.1-1.json,,,,
 672,5.G.A.1-2,5,Math,Geometry,The coordinate plane,Locate points from ordered pairs,todo,5/5.G.A.1-2.json,,,,
 673,5.G.A.2-1,5,Math,Geometry,Graph points to solve problems,Graph points in the first quadrant,todo,5/5.G.A.2-1.json,,,,

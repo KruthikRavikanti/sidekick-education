@@ -1,0 +1,388 @@
+{
+ "id": "w-4-8-1",
+ "tag": "WRITING · TAKE NOTES",
+ "title": "Your words, and where it came from",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.8-1",
+  "name": "Take notes, categorize information, and list sources",
+  "slip": "Does not record sources"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Beaver notes",
+  "problem": "Take notes from two sources, sort them into categories, and list the sources. Do you need to write where a fact came from?",
+  "kid_answer": "",
+  "answer": "Yes: every note gets its source, and the notes go in your own words.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "For every note, write where it came from. Put the fact in your own words. Then list your sources at the end.",
+ "end": "Source on every note!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fact from a book.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Beavers build dams from",
+          "sticks and mud."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's take a good note together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do you need to write where a fact came from?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Write the source?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "How would you find it again?",
+      "reply": {
+       "no": [
+        "Lots of kids skip writing the source.",
+        "Without the source, you can't check it or give credit."
+       ],
+       "yes": "Yes! Let's make a note card."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "nt",
+       "piece": "notes",
+       "at": "full",
+       "big": true,
+       "source": "?",
+       "says": "?",
+       "mine": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Where did it come from? A book called Animal Homes, by Ana Lee.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "nt",
+         "slot": "source",
+         "value": "Animal Homes, by Ana Lee",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What does it say? Beavers build dams from sticks and mud.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "nt",
+         "slot": "says",
+         "value": "build dams from sticks and mud",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now in my own words: they block streams with sticks and mud.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "nt",
+         "slot": "mine",
+         "value": "block streams with sticks, mud",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "At the end, list the source with its parts in order.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "nt"
+        },
+        {
+         "op": "put",
+         "id": "ci",
+         "piece": "citation",
+         "at": "full",
+         "kind": "book",
+         "author": "Lee, Ana",
+         "title": "Animal Homes",
+         "from": "Leaf Press",
+         "year": "2024"
+        },
+        {
+         "op": "all",
+         "id": "ci",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "ci"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The source says: Beavers",
+        "build dams from sticks and mud."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which note is in your own words?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Own words",
+      "must": true,
+      "options": [
+       {
+        "id": "mine",
+        "t": "They block streams with sticks.",
+        "hear": "They block streams with sticks."
+       },
+       {
+        "id": "copy",
+        "t": "Beavers build dams from sticks.",
+        "hear": "Beavers build dams from sticks."
+       }
+      ],
+      "right": "mine",
+      "hint": "Which one doesn't copy the source?",
+      "not_yet": "Not quite yet. That one copies the source's words. They block streams with sticks says it a new way.",
+      "then": [],
+      "after": "Yes! New words, same fact."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "For every note, write where it came from. Put the fact in your own words. Then list your sources at the end!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "ci3",
+       "piece": "citation",
+       "at": "full",
+       "kind": "book",
+       "author": "Lee, Ana",
+       "title": "Animal Homes",
+       "from": "Leaf Press",
+       "year": "2024"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which goes on a source list?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "On the source list",
+      "must": true,
+      "options": [
+       {
+        "id": "cite",
+        "t": "Lee, Ana. Animal Homes.",
+        "hear": "Lee, Ana. Animal Homes."
+       },
+       {
+        "id": "fact",
+        "t": "Beavers chew wood.",
+        "hear": "Beavers chew wood."
+       }
+      ],
+      "right": "cite",
+      "hint": "Which one tells where the facts came from?",
+      "not_yet": "Not quite yet. That's a fact, not a source. The list names the book and author.",
+      "then": [
+       {
+        "op": "all",
+        "id": "ci3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Source on every note!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Source on every note."
+    }
+   ]
+  }
+ ]
+}

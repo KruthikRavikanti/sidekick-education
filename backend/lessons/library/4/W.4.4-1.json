@@ -1,0 +1,380 @@
+{
+ "id": "w-4-4-1",
+ "tag": "WRITING · KNOW YOUR READER",
+ "title": "Write for who's reading",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.4-1",
+  "name": "Produce clear and coherent writing appropriate to task, purpose, audience",
+  "slip": "Ignores audience"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A note to the principal",
+  "problem": "You are writing to the principal. Formal or casual? Rewrite a note to a friend as a note to the principal.",
+  "kid_answer": "",
+  "answer": "Formal: Dear Principal Lee, could our class please have more recess? Thank you.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Before you write, ask: what am I writing, why, and who will read it? A friend gets casual words. A principal gets formal, polite ones.",
+ "end": "Formal for the principal!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a note to a friend.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Hey! Can we get more",
+          "recess? Thx!"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Who is this for? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "You're writing to the principal. Formal or casual?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "To the principal",
+      "options": [
+       {
+        "id": "f",
+        "t": "formal",
+        "hear": "formal"
+       },
+       {
+        "id": "c",
+        "t": "casual",
+        "hear": "casual"
+       }
+      ],
+      "right": "f",
+      "hint": "Would you say hey to the principal?",
+      "reply": {
+       "c": [
+        "Lots of kids write the same way for everyone.",
+        "A principal is a grown-up in charge, so use formal, polite words."
+       ],
+       "f": "Yes! Let's plan it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "tc",
+       "piece": "taskcard",
+       "at": "full",
+       "big": true,
+       "task": "?",
+       "purpose": "?",
+       "audience": "?",
+       "tone": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "What is it? A short letter.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "tc",
+         "slot": "task",
+         "value": "a short letter",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Why? To ask for longer recess.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "tc",
+         "slot": "purpose",
+         "value": "ask for longer recess",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Who will read it? The principal.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "tc",
+         "slot": "audience",
+         "value": "the principal",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "So the tone is formal and polite.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "tc",
+         "slot": "tone",
+         "value": "formal and polite",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Now rewrite it.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "tc"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Dear Principal Lee,",
+          "Could our class please",
+          "have more recess? Thank you."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "r",
+       "piece": "register",
+       "at": "full",
+       "cards": [
+        "Thank you for your time.",
+        "Thx!"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them: formal or informal?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "r",
+      "right": {
+       "Thank you for your time.": 0,
+       "Thx!": 1
+      },
+      "hint": "Which would you write to the principal?",
+      "not_yet": "Not quite yet. Thank you for your time is formal. Thx is for friends.",
+      "after": "Formal for the principal, Thx for friends!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Before you write, ask: what am I writing, why, and who will read it? A friend gets casual words. A principal gets formal, polite ones!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A note to the principal"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which fits a note to the principal?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "For the principal",
+      "must": true,
+      "options": [
+       {
+        "id": "f",
+        "t": "May we have more recess?",
+        "hear": "May we have more recess?"
+       },
+       {
+        "id": "c",
+        "t": "Hey, more recess pls!",
+        "hear": "Hey, more recess pls!"
+       }
+      ],
+      "right": "f",
+      "hint": "Which one is formal and polite?",
+      "not_yet": "Not quite yet. Hey and pls are for friends. The principal gets may we, polite and formal.",
+      "then": [],
+      "after": [
+       {
+        "t": "Formal for the principal!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Match your words to your reader."
+    }
+   ]
+  }
+ ]
+}

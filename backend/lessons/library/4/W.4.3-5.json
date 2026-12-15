@@ -1,0 +1,372 @@
+{
+ "id": "w-4-3-5",
+ "tag": "WRITING · STORY ENDING",
+ "title": "Solve it, don't skip it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.3-5",
+  "name": "Provide a conclusion that follows from events",
+  "slip": "Rushed ending"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The stuck kite",
+  "problem": "Write a conclusion that follows from the events. Does the ending solve the problem?",
+  "kid_answer": "",
+  "answer": "Dad brought a ladder, and we freed our kite. We flew it all afternoon, grinning.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A good ending grows out of the story. Show how the problem gets solved, then leave the reader with a feeling or a lesson.",
+ "end": "Solve it, then a feeling!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the story's problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Problem: our kite is stuck",
+          "in a tall oak tree."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "How should this story end? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this ending solve the problem: then we went home and had pizza?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solves it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is the kite still in the tree?",
+      "reply": {
+       "yes": [
+        "Lots of kids rush to a quick ending.",
+        "The kite is still stuck! The ending skips the problem."
+       ],
+       "no": "Right! Let's solve it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First, solve the problem in a way that fits the story.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Dad brought a ladder,",
+          "and we freed our kite."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Then leave a feeling, or a lesson.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w1"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "endings",
+         "at": "full",
+         "kinds": [
+          "feeling",
+          "lesson"
+         ],
+         "cards": [
+          "We flew it all day, grinning.",
+          "Next time, we'll fly it far from trees."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "A feeling: we flew it all day, grinning.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "We flew it all day, grinning.",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Or a lesson: fly it far from trees.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "e",
+         "card": "Next time, we'll fly it far from trees.",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Then I woke up. It was a dream.",
+        "B: Mr. Lee's long ladder reached",
+        "the branch, and we got it back."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which ending follows from the story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Follows",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one actually gets the kite back?",
+      "not_yet": "Not quite yet. A dream ending skips the problem. B solves it in a way that fits.",
+      "then": [],
+      "after": "B! It solves the problem."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A good ending grows out of the story. Show how the problem gets solved, then leave the reader with a feeling or a lesson!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "With Dad's ladder, we freed",
+        "the kite and flew it again."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does this ending solve the problem?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solves it?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Is the kite free?",
+      "not_yet": "Not quite yet. The ladder frees the kite, and they fly it again. That solves it.",
+      "then": [],
+      "after": [
+       {
+        "t": "Solve it, then a feeling!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Solve it, then a feeling."
+    }
+   ]
+  }
+ ]
+}

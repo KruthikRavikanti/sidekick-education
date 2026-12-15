@@ -1,0 +1,366 @@
+{
+ "id": "w-4-9-1",
+ "tag": "WRITING · PROVE YOUR POINT",
+ "title": "Two pieces of proof",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.9-1",
+  "name": "Draw evidence from literary or informational texts to support analysis",
+  "slip": "Writes opinions without textual evidence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Jamal",
+  "problem": "Write a paragraph about a character's trait using two pieces of evidence from the story. Is \"I just think so\" evidence?",
+  "kid_answer": "",
+  "answer": "Jamal is helpful: he helped the coach pick up cones, and he sat with a crying player and tied his shoe. No, \"I just think so\" is not evidence.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Say the trait, then prove it with two details from the text. I just think so isn't proof. Point to what the character did.",
+ "end": "Trait, then two proofs!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Jamal is helpful. Prove it.",
+         "sentences": [
+          "Jamal stayed after practice.",
+          "He helped the coach pick up the cones.",
+          "A younger player was crying.",
+          "Jamal sat with him and tied his shoe."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "How do we prove it? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is I just think so evidence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Evidence?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it point to the story?",
+      "reply": {
+       "yes": [
+        "Lots of kids give their opinion without proof.",
+        "I just think so doesn't point to the story. Evidence comes from the text."
+       ],
+       "no": "Right! Let's find real proof."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Proof one: he helped the coach pick up the cones.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Proof two: he sat with a crying player and tied his shoe.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now write it: trait, then two proofs.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "e"
+        },
+        {
+         "op": "put",
+         "id": "o",
+         "piece": "outline",
+         "at": "full",
+         "layers": [
+          {
+           "label": "Trait",
+           "t": "Jamal is helpful."
+          },
+          {
+           "label": "Proof 1",
+           "t": "He picked up the cones."
+          },
+          {
+           "label": "Proof 2",
+           "t": "He tied a crying kid's shoe."
+          }
+         ]
+        }
+       ]
+      },
+      "Two details from the story prove the trait."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "e2",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Rosa is hardworking. Which detail proves it?",
+       "sentences": [
+        "Rosa has a piano.",
+        "She practiced her song every night.",
+        "Her piano is black."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the detail that proves Rosa is hardworking."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the proof",
+      "on": "e2",
+      "right": [
+       1
+      ],
+      "hint": "Which one shows her working hard?",
+      "not_yet": "Not quite yet. Having a piano doesn't show hard work. Practicing every night does.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e2",
+        "i": 1
+       }
+      ],
+      "after": "Practicing every night! That's proof."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say the trait, then prove it with two details from the text. I just think so isn't proof. Point to what the character did!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e2"
+      },
+      {
+       "op": "put",
+       "id": "e3",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Jamal is helpful. Prove it.",
+       "sentences": [
+        "Jamal stayed after practice.",
+        "He helped the coach pick up the cones.",
+        "A younger player was crying.",
+        "Jamal sat with him and tied his shoe."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one is evidence that Jamal is helpful?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Evidence",
+      "must": true,
+      "options": [
+       {
+        "id": "cones",
+        "t": "He helped pick up cones.",
+        "hear": "He helped pick up cones."
+       },
+       {
+        "id": "think",
+        "t": "I just think so.",
+        "hear": "I just think so."
+       }
+      ],
+      "right": "cones",
+      "hint": "Which one points to the story?",
+      "not_yet": "Not quite yet. I just think so isn't proof. Picking up cones is something Jamal did.",
+      "then": [
+       {
+        "op": "light",
+        "id": "e3",
+        "i": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Trait, then two proofs!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Trait, then two proofs from the text."
+    }
+   ]
+  }
+ ]
+}

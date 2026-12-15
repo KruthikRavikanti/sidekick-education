@@ -1,0 +1,352 @@
+{
+ "id": "w-4-5-1",
+ "tag": "WRITING · REVISE IT",
+ "title": "Make it better, not just neater",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.5-1",
+  "name": "Develop and strengthen writing through planning, revising, and editing",
+  "slip": "Revises only spelling"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Max at the park",
+  "problem": "Revise a paragraph: add a detail, cut a sentence that does not fit, and fix errors. Is changing an idea revising or editing?",
+  "kid_answer": "",
+  "answer": "Cut \"My cousin likes pizza,\" add a detail like \"red rubber balls,\" then fix errors. Changing an idea is revising.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Revising changes the ideas: add a detail, cut what doesn't fit, use a stronger word. Editing fixes spelling, capitals and periods. Do both.",
+ "end": "Revise, then edit!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a paragraph to revise.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "My dog Max loves the park. He runs after balls. My cousin likes pizza. He swims in the pond.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "Let's make this paragraph better together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is changing an idea revising, or editing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Changing an idea",
+      "options": [
+       {
+        "id": "rev",
+        "t": "revising",
+        "hear": "revising"
+       },
+       {
+        "id": "ed",
+        "t": "editing",
+        "hear": "editing"
+       }
+      ],
+      "right": "rev",
+      "hint": "Editing fixes spelling and capitals.",
+      "reply": {
+       "ed": [
+        "Lots of kids only fix spelling and call it done.",
+        "Editing fixes spelling and capitals. Changing ideas is revising."
+       ],
+       "rev": "Yes! Let's revise."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Cut what doesn't fit. This paragraph is about Max, not my cousin.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "My cousin likes pizza.",
+         "style": "dim",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Add a detail, and a stronger verb.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "rv",
+         "piece": "revise",
+         "at": "full",
+         "before": "He runs after balls.",
+         "after": "He races after red rubber balls."
+        },
+        {
+         "op": "show",
+         "id": "rv",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      },
+      "Races is stronger, and red rubber shows exactly which balls.",
+      "Then edit: check spelling, capitals and periods."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "rv"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "text",
+       "at": "full",
+       "text": "Our soccer team practiced hard. We ran laps every day. My bike is blue. We won the big game.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence doesn't fit?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cut it",
+      "must": true,
+      "options": [
+       {
+        "id": "bike",
+        "t": "My bike is blue.",
+        "hear": "My bike is blue."
+       },
+       {
+        "id": "laps",
+        "t": "We ran laps every day.",
+        "hear": "We ran laps every day."
+       }
+      ],
+      "right": "bike",
+      "hint": "Which one isn't about the soccer team?",
+      "not_yet": "Not quite yet. Running laps is part of practice. The bike has nothing to do with soccer.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t2",
+        "match": "My bike is blue.",
+        "style": "dim"
+       }
+      ],
+      "after": "My bike is blue! Cut it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Revising changes the ideas: add a detail, cut what doesn't fit, use a stronger word. Editing fixes spelling, capitals and periods. Do both!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "rv3",
+       "piece": "revise",
+       "at": "full",
+       "before": "He runs.",
+       "after": "He sprints after the ball."
+      },
+      {
+       "op": "show",
+       "id": "rv3",
+       "what": "after"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "He runs became he sprints after the ball. What kind of change is that?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "This change is",
+      "must": true,
+      "options": [
+       {
+        "id": "rev",
+        "t": "revising: a stronger verb",
+        "hear": "revising: a stronger verb"
+       },
+       {
+        "id": "ed",
+        "t": "editing: spelling",
+        "hear": "editing: spelling"
+       }
+      ],
+      "right": "rev",
+      "hint": "Did it change the words and ideas, or the spelling?",
+      "not_yet": "Not quite yet. Runs to sprints is a stronger verb. That's revising.",
+      "then": [
+       {
+        "op": "show",
+        "id": "rv3",
+        "what": "marks"
+       }
+      ],
+      "after": [
+       {
+        "t": "Revise, then edit!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Revise the ideas, then edit."
+    }
+   ]
+  }
+ ]
+}

@@ -323,3 +323,10 @@
 - Even so, keep big write lines to about 30 letters. Break longer sentences across lines. `scan_write_lines.py [limit]` lists lessons with longer lines.
 - `swapword` spot counts words from 0. Check it lands on the word being swapped (A0 shark1 has2 a3 thing4).
 - To show a showing sentence replacing a telling one, put a fresh board; a `line` op keeps the telling line above it.
+
+## Grade 4 writing 3 (W.4.3-5 to W.4.9-1). Grade 4 complete.
+
+- Seven lessons: story ending that solves the problem, writing for an audience (principal), revising vs editing, typing and spell check, research from two sources, note cards and a source list, evidence for a character trait.
+- `register` with `tips: false` made the sort turn card fail the fit check, so the tips stay on for register. They describe the kinds, not the answers.
+- Speech must match the board: say "spell check marks a word", not "red squiggle", when the board circles the word.
+- Grade 4: 70 math + 67 reading and writing lessons, every frame checked.

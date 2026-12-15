@@ -1,0 +1,380 @@
+{
+ "id": "w-4-7-1",
+ "tag": "WRITING · RESEARCH",
+ "title": "Different sides, more than one source",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.7-1",
+  "name": "Conduct short research projects investigating different aspects of a topic",
+  "slip": "Uses a single source"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Researching Georgia",
+  "problem": "Research a state: write one fact each about its land, its history, and its people, from at least two sources. What were your sources?",
+  "kid_answer": "",
+  "answer": "Land: mountains in the north, beaches on the coast. History: one of the 13 original colonies. People: Atlanta is its capital and biggest city. Sources: an encyclopedia and a state almanac.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look at different sides of your topic, like land, history and people. Check facts in at least two sources, and write down where each came from.",
+ "end": "Two sources at least!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a research task.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Research a state:",
+          "land, history, people"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Let's plan the research together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is one source enough for a research project?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One source?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What if that one source has a mistake?",
+      "reply": {
+       "yes": [
+        "Lots of kids use just one book or site.",
+        "One source could have a mistake. Check facts in at least two."
+       ],
+       "no": "Right! Let's look at different sides."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "Land",
+        "History",
+        "People"
+       ],
+       "cards": [
+        "mountains and beaches",
+        "one of 13 colonies",
+        "capital: Atlanta"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Land: Georgia has mountains in the north and beaches on the coast.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "mountains and beaches",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "History: it was one of the 13 original colonies.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "one of 13 colonies",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "People: Atlanta is its capital and biggest city.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "capital: Atlanta",
+         "bin": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Check each fact in two sources, and list them.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "b"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Source 1: an encyclopedia",
+          "Source 2: a state almanac"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "Land",
+        "History",
+        "People"
+       ],
+       "cards": [
+        "it began as a colony",
+        "rivers run to the sea"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort the facts by side."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b2",
+      "right": {
+       "it began as a colony": 1,
+       "rivers run to the sea": 0
+      },
+      "hint": "Is it about the past, or about the ground and water?",
+      "not_yet": "Not quite yet. Beginning as a colony is history. Rivers running to the sea is about the land.",
+      "after": "History and land. Different sides!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look at different sides of your topic, like land, history and people. Check facts in at least two sources, and write down where each came from!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Research a state:",
+        "land, history, people"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many sources should you use?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sources",
+      "must": true,
+      "options": [
+       {
+        "id": "two",
+        "t": "at least two",
+        "hear": "at least two"
+       },
+       {
+        "id": "one",
+        "t": "just one",
+        "hear": "just one"
+       }
+      ],
+      "right": "two",
+      "hint": "What if one source has a mistake?",
+      "not_yet": "Not quite yet. Use at least two sources, so you can check the facts.",
+      "then": [],
+      "after": [
+       {
+        "t": "Two sources at least!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Different sides, at least two sources."
+    }
+   ]
+  }
+ ]
+}
