@@ -158,6 +158,8 @@
 .slip.big{top:50%;opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
 /* a lesson built on an answer the child got right: their answer is never shown in the miss colour */
 .got .slip .q b,.got #chipans{background:var(--lime)}
+/* a lesson that works out a problem the child has no answer for: a "?" to find, never shown in the miss colour */
+.from-start .slip .q b,.from-start #chip:not(.fixed) #chipans{background:var(--sun)}
 .sticker{position:absolute;z-index:9;left:50%;top:38%;width:380px;background:var(--lime);color:var(--forest);border-radius:24px;padding:20px 24px;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(.3);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s;pointer-events:none}
 .sticker small{font-weight:800;letter-spacing:.14em;font-size:13px}.sticker span{font-size:29px;line-height:1.12}
 .sticker.show{opacity:1;transform:translate(-50%,-50%) rotate(3deg) scale(1)}

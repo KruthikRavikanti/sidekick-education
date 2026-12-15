@@ -267,7 +267,7 @@ function resetBoard() {
   $('slip').className = 'slip fk'; $('chip').className = 'chip'; $('sticker').className = 'sticker fk'; tg($('scene'), 'dimmed', false);
   S.tricks = 0; $('bookn').textContent = 0; $('booktext').textContent = 'Your tricks will show up here.';
   document.querySelectorAll('.bit').forEach((n) => n.remove()); $('toast').hidden = true; cardHide();
-  if (S.L && S.L.source) { $('chipans').textContent = S.L.source.kid_answer || ''; }
+  if (S.L && S.L.source) { $('chipans').textContent = kidAnswer(S.L.source); }
 }
 
 /* ---------- voice, mouth and words ---------- */
@@ -548,10 +548,13 @@ window.addEventListener('resize', fit);
 ['board', 'box'].forEach((id) => $(id).addEventListener('scroll', (e) => { if (e.target.scrollLeft || e.target.scrollTop) { e.target.scrollLeft = 0; e.target.scrollTop = 0; } }));
 
 /* ---------- loading a lesson, the hub and the kit gallery ---------- */
+// What sits where the child's answer goes: their answer, or a "?" to work out when the page has none for this problem.
+function kidAnswer(source) { return source.kid_answer || (source.open ? '?' : ''); }
+
 function loadLesson(L, base) {
   S.L = L; S.base = base; S.started = S.ended = false; S.token++; S.beat = 0; URLS = {};
   $('board').classList.remove('started'); $('ptitle').textContent = L.title || 'Lesson'; $('psub').textContent = L.sub || '';
-  tg($('chip'), 'none', !L.source); tg(document.body, 'got', !!(L.source && L.source.right)); if (L.source) { $('chiplab').textContent = L.source.label || ''; $('chipq').textContent = L.source.problem || ''; $('chipans').textContent = L.source.kid_answer || ''; $('sliplab').textContent = (L.source.title || '').toUpperCase(); $('slipq').textContent = L.source.problem || ''; $('slipans').textContent = L.source.kid_answer || ''; }
+  tg($('chip'), 'none', !L.source); tg(document.body, 'got', !!(L.source && L.source.right)); tg(document.body, 'from-start', !!(L.source && L.source.open)); if (L.source) { $('chiplab').textContent = L.source.label || ''; $('chipq').textContent = L.source.problem || ''; $('chipans').textContent = kidAnswer(L.source); $('sliplab').textContent = (L.source.title || '').toUpperCase(); $('slipq').textContent = L.source.problem || ''; $('slipans').textContent = kidAnswer(L.source); }
   $('sticktext').textContent = L.trick || '';
   $('segs').innerHTML = ''; segs = L.parts.map((p, i) => { const b = document.createElement('button'); b.className = 'seg' + (p.kid ? ' kid' : ''); b.innerHTML = '<span class="bar"><i></i></span><span class="lb"></span>'; b.lastChild.textContent = p.name; b.setAttribute('aria-label', 'Go to part ' + (i + 1) + ': ' + p.name); b.addEventListener('click', () => { if (!S.started) start(i); else go(i); }); $('segs').appendChild(b); return b; });
   const dur = (id) => (L.clips[id] ? L.clips[id].d : 0);

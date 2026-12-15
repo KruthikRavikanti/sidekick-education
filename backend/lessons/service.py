@@ -87,10 +87,10 @@ def request_build(security, kid_id, upload_id, active):
         if upload['state'] != 'completed' or not _can_build(conn, security, active, settings):
             return dict(queued=False, state='none', kick=False)
         if job is None:
-            # A page with nothing to teach from (no clear miss, and no clear right answer to take further when that is on)
-            # is settled here, from what is already stored: no build, no model call, and the child's page never says a
+            # A page with nothing to teach from (no clear miss, no clear right answer to take further, and no clearly read
+            # problem without an answer to work out from the start, each when that is on) is settled here, from what is already stored: no build, no model call, and the child's page never says a
             # lesson is coming when none can be.
-            found = findings.page_findings(conn, kid_id, upload_id, settings.subjects, settings.when_all_right)
+            found = findings.page_findings(conn, kid_id, upload_id, settings.subjects, settings.when_all_right, settings.when_unanswered)
             if not found or not any(entry['ask'] for entry in found['items']):
                 library.record_none(conn, kid_id, upload_id, now, 'nothing_to_teach')
                 return dict(queued=False, state='none', kick=False)
@@ -161,7 +161,7 @@ def history(security, kid_id, active):
             turns = [turn for turn in (library.decode(last['turns_json'], []) or []) if isinstance(turn, dict)] if last else []
             script = library.decode(row['lesson_json'], {}) or {}
             out.append(dict(**_card(conn, row), createdAt=row['created_at'], uploadId=row['upload_id'],
-                            fromRightAnswer=bool((script.get('source') or {}).get('right')),
+                            fromRightAnswer=bool((script.get('source') or {}).get('right')), fromUnanswered=bool((script.get('source') or {}).get('open')),
                             watched=len(views), lastWatchedAt=last['created_at'] if last else None,
                             fromStart=bool(last['whole']) if last else False, minutesWatched=round(last['ms'] / 60000) if last else 0,
                             turns=len(turns), firstTry=sum(1 for turn in turns if int(turn.get('tries') or 0) == 0)))

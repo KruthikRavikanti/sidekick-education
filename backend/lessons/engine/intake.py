@@ -262,9 +262,21 @@ def skill_rows():
 def brief(F):
     """Pick what to teach from one page's findings and write the brief for the lesson writer."""
     rows = skill_rows()
-    notes, wrong, right, blank, unjudged, held = [], [], [], [], [], []
+    notes, wrong, right, blank, unjudged, held, fresh = [], [], [], [], [], [], []
     for it in F['items']:
         tag = f"item {it.get('n', '?')}"
+        if it.get('mode') == 'from_start' and not it.get('hold'):
+            # No answer of the child's to compare: the lesson works this one out from the start, so only its own answer key
+            # has to hold when code re-works it (a key that cannot be re-worked is not enough).
+            blank.append(it)
+            if it.get('check'):
+                r = check_fact(it['check'])
+                if r is not True: notes.append(f'{tag}: the answer key "{it["check"]}" does not hold ({r}); left out'); continue
+                if num(it['answer']) is not None and check_fact(f"({re.split('[=≈]', it['check'])[-1]}) = {it['answer']}") is not True: notes.append(f'{tag}: the answer "{it["answer"]}" does not match its own working "{it["check"]}"; left out'); continue
+                it['key'] = 'worked again by code'
+            elif it.get('worked') and it.get('answer'): it['key'] = 'worked again by code, from the problem itself'
+            else: notes.append(f'{tag}: no answer key that code can re-work; left out'); continue
+            fresh.append(it); continue
         if not str(it.get('kid_answer', '')).strip() and not it.get('unsure'): blank.append(it); continue   # not attempted is not a miss
         if it.get('unsure'): notes.append(f'{tag}: the reader was not sure what is written ({it["unsure"]}); left out'); continue
         if it.get('check'):
@@ -287,6 +299,7 @@ def brief(F):
     if held: notes.append(f"{len(held)} item(s) held back because their marking was not sure: {', '.join(str(i.get('n')) for i in held)}")
     parent = lambda sid: sid.rsplit('-', 1)[0]   # 5.NF.B.3-1 and 5.NF.B.3-2 are two steps of one skill, so a miss on each counts as two misses on that skill
     got_it = not wrong and F.get('mode') == 'got_it'
+    from_start = not wrong and F.get('mode') == 'from_start'
     if got_it:
         # Nothing on the page was missed: take one of the problems the child got right one step further. Only a right answer
         # the page marked right and code re-worked to the same answer (findings.apply_key) is started from.
@@ -297,6 +310,17 @@ def brief(F):
         for it in right: same_parent[parent(it.get('subskill_id') or '')] = same_parent.get(parent(it.get('subskill_id') or ''), 0) + 1
         steps = lambda it: len(re.findall(r'[+\-×x*÷/]', re.split('[=≈]', it.get('check') or '')[0]))   # more steps is more to take further
         def score(it): return min(steps(it), 3) + same_parent.get(parent(it['subskill_id']), 0) + (1 if it.get('confidence') == 'clear' else 0) + (2 if it['key'] == 'worked again by code' else 0)
+        ok.sort(key=score, reverse=True); t = ok[0]; row = t['row']; wrong = []
+        by_skill, by_parent = {t['subskill_id']: []}, {parent(t['subskill_id']): [t]}
+    elif from_start:
+        # Nothing on the page has an answer to start from: work one of its problems out with the child from the start.
+        # The page's most common skill comes first, then a key code re-worked itself, then a clearly read one, then page order.
+        ok = [it for it in fresh if rows.get(it.get('subskill_id') or '')]
+        if not ok: return {'target': None, 'notes': notes + ['nothing to teach: no miss, no right answer, and no problem whose answer key code re-worked'], 'kit_md': None}
+        for it in ok: it['row'], it['slips'] = rows[it['subskill_id']], []
+        same_parent = {}
+        for it in F['items']: same_parent[parent(it.get('subskill_id') or '')] = same_parent.get(parent(it.get('subskill_id') or ''), 0) + 1
+        def score(it): return same_parent.get(parent(it['subskill_id']), 0) + (1 if it.get('confidence') == 'clear' else 0) + (1 if it['key'] == 'worked again by code' else 0)
         ok.sort(key=score, reverse=True); t = ok[0]; row = t['row']; wrong = []
         by_skill, by_parent = {t['subskill_id']: []}, {parent(t['subskill_id']): [t]}
     else:
@@ -316,7 +340,7 @@ def brief(F):
         'builds_on': {'subskill_id': prev['subskill_id'], 'subskill': prev['subskill']} if prev else None,
         'same_skill_misses': len(by_skill[t['subskill_id']]),
         'related_misses': [{'n': it.get('n'), 'problem': it['problem'], 'kid_answer': it['kid_answer'], 'subskill_id': it['subskill_id'], 'subskill': it['row'].get('subskill'), 'what_the_page_shows': it.get('slip', '')} for it in by_parent[parent(t['subskill_id'])] if it is not t],
-        'not_attempted': [{'n': it.get('n'), 'problem': it['problem']} for it in blank],
+        'not_attempted': [{'n': it.get('n'), 'problem': it['problem']} for it in blank if it is not t],
         'set_aside': [{'n': it.get('n'), 'problem': it['problem'], 'kid_answer': it['kid_answer'], 'answer': it['answer']} for it in unjudged],
         'got_right': [{'n': it.get('n'), 'problem': it['problem'], 'subskill_id': it.get('subskill_id')} for it in right if it is not t],   # what the child can already do: the lesson can lean on it
         'pieces': {'suggested': {p: PIECES[p]['what'] for p in ready}, 'would_help_but_not_built': planned},
@@ -329,6 +353,13 @@ def brief(F):
         out['mode'] = 'got_it'
         out['slip'] = {'confirmed_by_code': [], 'reader_says': '', 'typical_for_skill': row.get('common_misconception', '')}
         out['same_skill_misses'] = 0
+    if from_start:
+        # The page shows no answer of the child's for this one: nothing of theirs is shown or judged. What other children
+        # often get wrong here is kept so the lesson can show it as a trap to watch for, never as something this child did.
+        out['mode'] = 'from_start'
+        out['slip'] = {'confirmed_by_code': [], 'reader_says': '', 'typical_for_skill': row.get('common_misconception', '')}
+        out['same_skill_misses'] = 0
+        out['item']['kid_answer'], out['item']['kid_work'] = '', ''
     return {'target': out, 'notes': notes, 'kit_md': catalog.kit_md(['write'] + list(ready))}   # the kit slice: these pieces in full, the rest one line each
 
 def skill_list(grades, subject='Math'):

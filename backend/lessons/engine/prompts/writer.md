@@ -30,6 +30,14 @@ The child got this problem right on their page, and nothing on the page was miss
 - The last part gives the child a new problem of the same kind, one step harder (bigger numbers or one more step), and the child finishes it. Its number sentences go in "facts" like every other, and its turns have a "proof".
 - The title says what the child gets to do ("Number 3, one step further"), never that something went wrong.
 
+When the brief has "mode": "from_start"
+Nothing on the page has an answer Sidekick could read: the child may have left it, or the writing could not be read. There is no answer of theirs to show and no slip of theirs to fix. The lesson works their problem out with them from the start, and everything above still holds except where this says otherwise:
+- It opens on their problem as it is on the page, with a "?" where the answer goes, and says in one short line that you will work it out together. Never say or suggest that they skipped it, left it blank, forgot it or got it wrong. Show the page with slip "fixed" only in the last part, once the child has found the answer.
+- The first kid turn has the child try the first step before anything is explained, and either answer moves on.
+- "slip.typical_for_skill" is what children often get wrong here: the lesson may show it as a trap to watch for, never as something this child did.
+- The last part returns to their problem, and the child gives its final answer, which is "item.answer".
+- The title says what the child gets to do ("Number 3, let's work it out"), never that something was missing.
+
 Shape of the script
 
     {"id": "", "tag": "MATH · TOPIC", "title": "Number 3, together", "sub": "About 2 minutes. Turn your sound on.",
