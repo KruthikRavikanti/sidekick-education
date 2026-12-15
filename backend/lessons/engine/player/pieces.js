@@ -759,6 +759,49 @@ KIT.piece('bookparts', {
       sample: { params: { title: 'Dragon Summer', author: 'Mei Tanaka', stars: 4 }, ops: [{ op: 'fill', slot: 'about', value: 'a girl who trains a dragon' }, { op: 'fill', slot: 'best', value: 'when the dragon learns to fly' }, { op: 'fill', slot: 'for', value: 'anyone who likes adventures' }, { op: 'join' }] }, group: 'Reading and writing organizers' }
   }, FORM(F, 3, review))); })();
 
+KIT.piece('boxdiagonal', {
+  spec: { what: 'A see-through box with its length, width and height marked (a thin box is drawn fuller than to scale, so every part stays easy to see). The piece finds the long diagonal from one corner to the opposite corner in two right triangles: first across the floor (length and width make the floor diagonal), then standing up (the floor diagonal and the height make the long diagonal). It shades each triangle and writes the working beside the box.', use: 'The Pythagorean theorem in three dimensions, the longest stick that fits in a box, finding the right triangle inside a solid.', params: { l: 'length along the front, 1 to 20', w: 'width going back, 1 to 20', h: 'height, 1 to 20', unit: 'like cm (optional)', labels: '{l, w, h, d, D}: texts for the edges, the floor diagonal d and the long diagonal D (default: the numbers for l, w and h)' }, ops: { floor: 'show: draw the floor diagonal and shade the floor triangle', space: 'show: draw the long diagonal and shade the standing triangle', label: 'l, w, h, d, D: texts ("?" draws a blank)', work: 'what: floor | space | none: write the working for that triangle (space also keeps the floor working)' }, slots: 'd, D', parts: 'box, floor, space, work', sample: { params: { l: 4, w: 3, h: 12, unit: 'in' }, ops: [{ op: 'floor' }, { op: 'work', what: 'floor' }, { op: 'label', d: '5' }, { op: 'space' }, { op: 'work', what: 'space' }, { op: 'label', D: '13' }] }, group: 'Geometry', version: 1 },
+  init(p) {
+    const L = +p.l, W = +p.w, H = +p.h; need([L, W, H].every((v) => v >= 1 && v <= 20), 'boxdiagonal: l, w and h from 1 to 20');
+    const lab = { l: fnum(L), w: fnum(W), h: fnum(H), d: '', D: '' }; Object.keys(p.labels || {}).forEach((k) => { need(k in lab, 'boxdiagonal: labels are l, w, h, d and D'); lab[k] = String(p.labels[k]); });
+    return { L, W, H, u: p.unit ? String(p.unit) : '', lab, fl: false, sp: false, wk: 'none' };
+  },
+  width() { return 620; },
+  root(v) { const r = Math.sqrt(v); return Math.abs(r - Math.round(r)) < 1e-9 ? fnum(Math.round(r)) : '≈ ' + fnum(r); },
+  draw(s) {
+    const M = Math.max(s.L, s.W, s.H), L = Math.max(s.L, 0.6 * M), W = Math.max(s.W, 0.6 * M), H = Math.max(s.H, 0.6 * M), kx = 0.6 * Math.cos(Math.PI / 6), ky = 0.6 * Math.sin(Math.PI / 6), u = Math.min(270 / (L + W * kx), 240 / (H + W * ky)), ox = 30 + (270 - (L + W * kx) * u) / 2, oy = 266;
+    const pt = (x, y, z) => [+(ox + (x + y * kx) * u).toFixed(1), +(oy - (z + y * ky) * u).toFixed(1)], P = (q) => q.join(','), E = (a, b, col, w, more) => { const A = pt(...a), B = pt(...b); return LN(A[0], A[1], B[0], B[1], col, w, more); };
+    const T = (k, q, cls) => { const v = s.lab[k]; if (!v) return ''; if (v === '?') return `<rect x="${q[0] - 19}" y="${q[1] - 23}" width="38" height="32" rx="8" fill="${C.forest}" stroke="${C.sun}" stroke-width="3" stroke-dasharray="6 5"/>` + TX(q[0], q[1], '?', 'sun'); return TX(q[0], q[1], v, cls); };
+    let h = '<g data-part="box">';
+    h += `<polygon points="${[pt(0, 0, 0), pt(L, 0, 0), pt(L, W, 0), pt(L, W, H), pt(0, W, H), pt(0, 0, H)].map(P).join(' ')}" fill="${C.soft}"/>`;
+    [[[0, W, 0], [L, W, 0]], [[0, W, 0], [0, W, H]], [[0, W, 0], [0, 0, 0]]].forEach((e) => { h += E(e[0], e[1], C.sand, 2, 'stroke-dasharray="6 6" opacity="0.7"'); });
+    if (s.fl) h += `<polygon data-part="floor" points="${[pt(0, 0, 0), pt(L, 0, 0), pt(L, W, 0)].map(P).join(' ')}" fill="${C.lime}" fill-opacity="0.5"/>`;
+    if (s.sp) h += `<polygon data-part="space" points="${[pt(0, 0, 0), pt(L, W, 0), pt(L, W, H)].map(P).join(' ')}" fill="${C.sun}" fill-opacity="0.35"/>`;
+    [[[0, 0, 0], [L, 0, 0]], [[L, 0, 0], [L, W, 0]], [[L, W, 0], [L, W, H]], [[0, 0, 0], [0, 0, H]], [[L, 0, 0], [L, 0, H]], [[0, 0, H], [L, 0, H]], [[L, 0, H], [L, W, H]], [[0, 0, H], [0, W, H]], [[0, W, H], [L, W, H]]].forEach((e) => { h += E(e[0], e[1], C.sand, 3); });
+    if (s.fl) h += E([0, 0, 0], [L, W, 0], C.lime, 5);
+    if (s.sp) h += E([0, 0, 0], [L, W, H], C.sun, 5);
+    h += E([L, W, 0], [L, W, H], s.sp ? C.sun : C.sand, s.sp ? 5 : 3);
+    const fb = pt(L / 2, 0, 0), rb = pt(L, W / 2, 0), rv = pt(L, W, H / 2), fd = pt(L * 0.62, W * 0.62, 0), sd = pt(L * 0.38, W * 0.38, H * 0.38);
+    h += T('l', [fb[0], fb[1] + 26], 's') + T('w', [rb[0] + 18, rb[1] + 16], 's l') + T('h', [rv[0] + 14, rv[1] + 6], 's l');
+    if (s.fl) h += T('d', [fd[0] - 12, fd[1] - 8], 's r lm');
+    if (s.sp) h += T('D', [sd[0] - 14, sd[1]], 's r sun');
+    h += '</g>';
+    if (s.wk !== 'none') {
+      const d2 = s.L * s.L + s.W * s.W, D2 = d2 + s.H * s.H, dt = this.root(d2), rows = [['floor', `${fnum(s.L)}² + ${fnum(s.W)}² = ${fnum(d2)}`, `floor diagonal = √${fnum(d2)} ${dt.indexOf('≈') === 0 ? dt : '= ' + dt}`, 'lm']];
+      if (s.wk === 'space') { const Dt = this.root(D2), ds = dt.indexOf('≈') === 0 ? '(√' + fnum(d2) + ')' : dt; rows.push(['space', `${ds}² + ${fnum(s.H)}² = ${fnum(D2)}`, `long diagonal = √${fnum(D2)} ${Dt.indexOf('≈') === 0 ? Dt : '= ' + Dt}`, 'sun']); }
+      h += '<g data-part="work">'; rows.forEach((r, i) => { const y = 80 + i * 100; h += `<text x="330" y="${y}" class="kt l ${r[3]}">${esc(r[1])}</text><text x="330" y="${y + 34}" class="kt l ${r[3]}">${esc(r[2])}${s.u ? ' ' + esc(s.u) : ''}</text>`; }); h += '</g>';
+    }
+    return SVG(620, 290, h);
+  },
+  ops: {
+    floor(s, a) { s.fl = a.show !== false; },
+    space(s, a) { s.sp = a.show !== false; if (s.sp) s.fl = true; },
+    label(s, a) { ['l', 'w', 'h', 'd', 'D'].forEach((k) => { if (a[k] !== undefined) s.lab[k] = String(a[k]); }); },
+    work(s, a) { need(['floor', 'space', 'none'].indexOf(a.what) >= 0, 'boxdiagonal.work: what is floor, space or none'); s.wk = a.what; }
+  },
+  fill(s, slot, v) { need(slot === 'd' || slot === 'D', 'boxdiagonal.fill: slot is d or D'); s.lab[slot] = String(v); }
+});
+
 KIT.piece('boxplot', {
   spec: { what: 'A box plot on a number line: smallest, lower quartile, median, upper quartile, biggest.', use: 'Five-number summary, median, range and interquartile range, comparing sets of data.', params: { min: 'start of the number line', max: 'end', step: 'gap between marks', five: 'the five numbers [smallest, Q1, median, Q3, biggest]', show: 'how many of the five are drawn at the start (default 5)' }, ops: { reveal: 'n: draw the first n of the five numbers', label: 'show: write each value above its line', iqr: 'show: bracket the box' }, parts: 'box, median', sample: { params: { min: 0, max: 20, step: 2, five: [3, 6, 9, 13, 18], show: 2 }, ops: [{ op: 'reveal', n: 3 }, { op: 'reveal', n: 5 }, { op: 'label' }, { op: 'iqr' }] }, group: 'Data and chance', version: 1 },
   init(p) { const f = (p.five || [1, 2, 3, 4, 5]).slice(), min = p.min === undefined ? 0 : p.min, max = p.max === undefined ? 10 : p.max, step = p.step || 1; need(f.length === 5 && f.every((v, i) => !i || v >= f[i - 1]), 'boxplot: five numbers in order'); need(f[0] >= min && f[4] <= max && (max - min) / step <= 20, 'boxplot: the five numbers must sit on the line; at most 20 marks'); return { min, max, step, f, n: p.show === undefined ? 5 : lim(p.show, 0, 5), lab: false, iqr: false }; },
@@ -1623,7 +1666,8 @@ KIT.piece('distance', {
   calc(s) { const dx = Math.abs(s.b[0] - s.a[0]), dy = Math.abs(s.b[1] - s.a[1]), d2 = dx * dx + dy * dy, r = ROOT(d2); return { dx, dy, d2, text: r[1] === 1 ? String(r[0]) : (r[0] > 1 ? r[0] : '') + '√' + r[1], approx: r[1] === 1 ? null : Math.sqrt(d2).toFixed(2), mid: [(s.a[0] + s.b[0]) / 2, (s.a[1] + s.b[1]) / 2] }; },
   init(p) { const a = (p.a || [-3, -1]).map(Number), b = (p.b || [1, 2]).map(Number); need([a, b].every((q) => q.length === 2 && q.every((v) => Number.isInteger(v) && Math.abs(v) <= 7)) && (a[0] !== b[0] || a[1] !== b[1]), 'distance: two different points with whole numbers from −7 to 7'); return { a, b, lg: false, ds: false, md: false, ask: false, got: null }; },
   width() { return 640; },
-  draw(s) { const u = 17, G = AXES(8, 8, u, -8, 8, -8, 8, 4), c = this.calc(s), X = G.X, Y = G.Y, slant = c.dx && c.dy; let h = G.h + LN(X(s.a[0]), Y(s.a[1]), X(s.b[0]), Y(s.b[1]), C.orange, 4);
+  win(s) { const xs = [s.a[0], s.b[0], 0], ys = [s.a[1], s.b[1], 0]; let x0 = Math.min(...xs) - 1, x1 = Math.max(...xs) + 1, y0 = Math.min(...ys) - 1, y1 = Math.max(...ys) + 1; const n = Math.max(x1 - x0, y1 - y0, 6); x1 = x0 + n; y1 = y0 + n; return { x0, x1, y0, y1, u: 272 / n, every: n > 10 ? 4 : 2 }; },
+  draw(s) { const W = this.win(s), u = W.u, G = AXES(8, 8, u, W.x0, W.x1, W.y0, W.y1, W.every), c = this.calc(s), X = G.X, Y = G.Y, slant = c.dx && c.dy; let h = G.h + LN(X(s.a[0]), Y(s.a[1]), X(s.b[0]), Y(s.b[1]), C.orange, 4);
     if (s.lg && slant) h += `<g data-part="legs" data-k="legs"><path d="M${X(s.a[0])} ${Y(s.a[1])}H${X(s.b[0])}V${Y(s.b[1])}" fill="none" stroke="${C.sun}" stroke-width="3" stroke-dasharray="6 5"/>${TX((X(s.a[0]) + X(s.b[0])) / 2, Y(s.a[1]) + (s.b[1] > s.a[1] ? 18 : -8), c.dx, 's sun')}<text x="${X(s.b[0]) + (s.b[0] > s.a[0] ? 8 : -8)}" y="${(Y(s.a[1]) + Y(s.b[1])) / 2 + 5}" class="kt s sun ${s.b[0] > s.a[0] ? 'l' : 'r'}">${c.dy}</text></g>`;
     [s.a, s.b].forEach((q, i) => { h += `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="7" fill="${C.orange}" stroke="${C.forest}" stroke-width="2"/><text x="${X(q[0]) + 9}" y="${Y(q[1]) - 9}" class="kt s l">${'AB'[i]}</text>`; });
     if (s.md) h += `<g data-part="midpoint" data-k="mid"><circle cx="${X(c.mid[0])}" cy="${Y(c.mid[1])}" r="6" fill="${C.lime}" stroke="${C.forest}" stroke-width="2"/></g>`;
@@ -3813,6 +3857,50 @@ KIT.piece('pvshift', {
   shift(s, by, dir) { const k = { 10: 1, 100: 2, 1000: 3 }[by]; need(k, 'pvshift: by is 10, 100 or 1000'); const P = PIECES.pvshift, hi = P.place(s, 0), lo = P.place(s, s.m.length - 1); need(dir > 0 ? hi + k <= 4 : lo - k >= -3, 'pvshift: the number would slide off the chart'); s.e -= dir * k; },
   ops: { times(s, a) { PIECES.pvshift.shift(s, a.by, 1); }, divide(s, a) { PIECES.pvshift.shift(s, a.by, -1); }, set(s, a) { Object.assign(s, PIECES.pvshift.parse(a.n)); } },
   knobs(s) { const P = this; return [{ t: '× 10', f() { if (P.place(s, 0) + 1 <= 4) s.e--; } }, { t: '÷ 10', f() { if (P.place(s, s.m.length - 1) - 1 >= -3) s.e++; } }]; }
+});
+
+KIT.piece('pythproof', {
+  spec: { what: 'The picture proof of the Pythagorean theorem. Two big squares, each a + b on a side, hold the same four copies of a right triangle. On the left the triangles sit in the corners and leave a tilted square on the long side c. On the right they pair up into two rectangles and leave a square on a and a square on b. Same big square, same triangles, so the space left over is the same: a² + b² = c².', use: 'Why the Pythagorean theorem is true, the squares on the sides of a right triangle, why it only works for right triangles.', params: { a: 'the short leg, 1 to 12 (default 3)', b: 'the long leg, 1 to 12 (default 4)', letters: 'true writes a², b² and c² instead of the areas', show: 'tilt | split | both: which big squares show at the start (default tilt)', tris: 'false starts with empty big squares' }, ops: { show: 'which: tilt | split | both', tris: 'show: put the four triangles in', light: 'which: c | a | b | all, style sun | lime | orange | none: shade a leftover square and write its area', ask: 'which: c | a | b: write ? in that leftover square', same: 'show: write that both big squares and their four triangles match', equal: 'show: write the leftover areas as an equation' }, slots: 'a, b, c', parts: 'tilt, split, sq<a | b | c>, same, equal', sample: { params: { a: 3, b: 4 }, ops: [{ op: 'light', which: 'c' }, { op: 'show', which: 'both' }, { op: 'light', which: 'a', style: 'lime' }, { op: 'light', which: 'b', style: 'lime' }, { op: 'same' }, { op: 'equal' }] }, group: 'Geometry', version: 1 },
+  init(p) {
+    const a = p.a === undefined ? 3 : +p.a, b = p.b === undefined ? 4 : +p.b, sh = p.show || 'tilt';
+    need(a > 0 && b > 0 && a <= 12 && b <= 12, 'pythproof: a and b from 1 to 12'); need(a / b <= 3 && b / a <= 3, 'pythproof: legs too lopsided');
+    need(['tilt', 'split', 'both'].indexOf(sh) >= 0, 'pythproof: show is tilt, split or both');
+    return { a, b, let: !!p.letters, sh, tris: p.tris !== false, st: {}, q: {}, got: {}, same: false, eq: false };
+  },
+  width() { return 560; },
+  area(s, k) { return s.let ? k + '²' : fnum(k === 'a' ? s.a * s.a : k === 'b' ? s.b * s.b : s.a * s.a + s.b * s.b); },
+  frame(s, kind, ox) {
+    const a = s.a, b = s.b, S = a + b, u = 200 / S, X = (x) => +(ox + x * u).toFixed(1), Y = (y) => +(40 + y * u).toFixed(1), pts = (L) => L.map((q) => X(q[0]) + ',' + Y(q[1])).join(' ');
+    const reg = (k, L, cx, cy) => { const st = s.st[k], q = s.q[k], t = s.got[k] !== undefined ? s.got[k] : q ? '?' : st ? this.area(s, k) : ''; return `<g data-part="sq${k}"><polygon points="${pts(L)}" fill="${st ? COL(st) : 'none'}"/>` + (t ? TX(X(cx), Y(cy) + 9, t, (q && s.got[k] === undefined ? 'b sun' : st ? 'b dk' : 'b')) : '') + '</g>'; };
+    let h = `<g data-part="${kind}"><rect x="${X(0)}" y="${Y(0)}" width="200" height="200" fill="${C.soft}"/>`;
+    if (kind === 'tilt') {
+      h += reg('c', [[a, 0], [S, a], [b, S], [0, b]], S / 2, S / 2);
+      if (s.tris) [[[0, 0], [a, 0], [0, b]], [[S, 0], [S, a], [a, 0]], [[S, S], [b, S], [S, a]], [[0, S], [0, b], [b, S]]].forEach((T) => { h += `<polygon points="${pts(T)}" fill="${C.orange}" stroke="${C.forest}" stroke-width="3" stroke-linejoin="round"/>`; });
+    } else {
+      h += reg('a', [[0, 0], [a, 0], [a, a], [0, a]], a / 2, a / 2) + reg('b', [[a, a], [S, a], [S, S], [a, S]], a + b / 2, a + b / 2);
+      if (s.tris) [[[a, 0], [S, 0], [a, a]], [[S, 0], [S, a], [a, a]], [[0, a], [a, a], [0, S]], [[a, a], [a, S], [0, S]]].forEach((T) => { h += `<polygon points="${pts(T)}" fill="${C.orange}" stroke="${C.forest}" stroke-width="3" stroke-linejoin="round"/>`; });
+    }
+    h += `<rect x="${X(0)}" y="${Y(0)}" width="200" height="200" fill="none" stroke="${C.sand}" stroke-width="4"/>` + LN(X(a), Y(0) - 8, X(a), Y(0) + 8, C.sun, 3);
+    h += TX((X(0) + X(a)) / 2, Y(0) - 12, s.let ? 'a' : fnum(a), 's sun') + TX((X(a) + X(S)) / 2, Y(0) - 12, s.let ? 'b' : fnum(b), 's sun');
+    return h + '</g>';
+  },
+  draw(s) {
+    let h = '';
+    if (s.sh === 'both') h += this.frame(s, 'tilt', 50) + this.frame(s, 'split', 310);
+    else h += this.frame(s, s.sh, 180);
+    if (s.same && s.sh === 'both') h += `<g data-part="same">${TX(280, 272, 'same big square, same 4 triangles', 's')}</g>`;
+    if (s.eq) { const A = this.area.bind(this, s); h += `<g data-part="equal">${TX(280, 310, A('a') + ' + ' + A('b') + ' = ' + A('c'), 'b sun')}</g>`; }
+    return SVG(560, s.eq ? 322 : s.same ? 284 : 254, h);
+  },
+  ops: {
+    show(s, a) { need(['tilt', 'split', 'both'].indexOf(a.which) >= 0, 'pythproof.show: which is tilt, split or both'); s.sh = a.which; },
+    tris(s, a) { s.tris = a.show !== false; },
+    light(s, a) { const W = a.which === 'all' ? ['a', 'b', 'c'] : [a.which]; W.forEach((k) => { need(['a', 'b', 'c'].indexOf(k) >= 0, 'pythproof.light: which is a, b, c or all'); delete s.q[k]; if (a.style === 'none') delete s.st[k]; else s.st[k] = a.style || 'sun'; }); },
+    ask(s, a) { need(['a', 'b', 'c'].indexOf(a.which) >= 0, 'pythproof.ask: which is a, b or c'); s.q[a.which] = true; delete s.got[a.which]; },
+    same(s, a) { s.same = a.show !== false; },
+    equal(s, a) { s.eq = a.show !== false; }
+  },
+  fill(s, slot, v) { need(['a', 'b', 'c'].indexOf(slot) >= 0, 'pythproof.fill: slot is a, b or c'); s.got[slot] = String(v); }
 });
 
 KIT.piece('quadbox', {

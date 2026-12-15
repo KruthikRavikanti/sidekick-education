@@ -522,3 +522,12 @@ r = run('transversal', { deg: 70, known: 3 }, [{ op: 'pair', kind: 'alternate', 
 r = run('transversal', { deg: 70 }, [{ op: 'pair', kind: 'sameside', n: 4 }]); ok('transversal same side', r.text.includes('same-side interior angles add to 180°') && P.transversal.size(r.s, 4) + P.transversal.size(r.s, 6) === 180);
 r = run('transversal', { deg: 65 }, [{ op: 'pair', kind: 'corresponding', n: 2 }]); ok('transversal corresponding', r.s.pair.ns.join() === '2,6' && P.transversal.size(r.s, 2) === 115);
 refuses('transversal no partner', () => run('transversal', { deg: 70 }, [{ op: 'pair', kind: 'alternate', n: 1 }]));
+// pythproof: the picture proof
+r = run('pythproof', { a: 3, b: 4 }, [{ op: 'light', which: 'c' }, { op: 'show', which: 'both' }, { op: 'light', which: 'a', style: 'lime' }, { op: 'light', which: 'b', style: 'lime' }, { op: 'same' }, { op: 'equal' }]); ok('pythproof numbers', r.text.includes('9 + 16 = 25') && r.text.includes('same big square') && (r.html.match(/<polygon/g) || []).length === 11);
+r = run('pythproof', { a: 5, b: 12, letters: true, show: 'split' }, [{ op: 'light', which: 'all' }, { op: 'equal' }]); ok('pythproof letters', r.text.includes('a² + b² = c²') && !r.html.includes('data-part="tilt"'));
+r = run('pythproof', { a: 6, b: 8 }, [{ op: 'ask', which: 'c' }]); ok('pythproof ask', r.text.includes('?') && !r.text.includes('100'));
+refuses('pythproof lopsided', () => run('pythproof', { a: 1, b: 12 }));
+// boxdiagonal: two right triangles inside a box
+r = run('boxdiagonal', { l: 4, w: 3, h: 12, unit: 'in' }, [{ op: 'floor' }, { op: 'work', what: 'space' }, { op: 'space' }]); ok('boxdiagonal 3 4 12', r.text.includes('4² + 3² = 25') && r.text.includes('floor diagonal = √25 = 5') && r.text.includes('5² + 12² = 169') && r.text.includes('long diagonal = √169 = 13 in'));
+r = run('boxdiagonal', { l: 2, w: 2, h: 1 }, [{ op: 'work', what: 'space' }]); ok('boxdiagonal not whole', r.text.includes('√8 ≈ 2.83') && r.text.includes('(√8)² + 1² = 9') && r.text.includes('√9 = 3'));
+refuses('boxdiagonal size', () => run('boxdiagonal', { l: 0, w: 3, h: 4 }));

@@ -1,0 +1,370 @@
+{
+ "id": "g8-gb7-1",
+ "tag": "PYTHAGOREAN THEOREM · MISSING SIDE",
+ "title": "Add or subtract",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.B.7-1",
+  "name": "Find a missing side of a right triangle",
+  "slip": "Adds the squares when finding a leg"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find the side",
+  "problem": "A right triangle has legs 6 and 8. Find the hypotenuse. A right triangle has hypotenuse 13 and one leg 5. Find the other leg.",
+  "kid_answer": "",
+  "answer": "10; 12",
+  "open": true
+ },
+ "facts": [
+  "6 × 6 = 36",
+  "8 × 8 = 64",
+  "36 + 64 = 100",
+  "10 × 10 = 100",
+  "100 − 36 = 64",
+  "13 × 13 = 169",
+  "5 × 5 = 25",
+  "169 − 25 = 144",
+  "12 × 12 = 144",
+  "6 + 8 = 14"
+ ],
+ "trick": "The hypotenuse is the longest side. To find it, add the squares. To find a leg, subtract.",
+ "end": "Add or subtract!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "righttriangle",
+         "at": "full",
+         "a": "6",
+         "b": "8",
+         "c": "?",
+         "legs": [
+          6,
+          8
+         ]
+        }
+       ]
+      },
+      "A right triangle with legs 6 and 8."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the missing side shorter than 8?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shorter than 8?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which side is across from the square corner?",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "The side across from the square corner is always the longest. It's more than 8."
+       ],
+       "no": "Right! It's the longest side."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Build squares on the legs: 36 and 64.",
+       "do": [
+        {
+         "op": "squares",
+         "id": "t"
+        }
+       ]
+      },
+      "36 plus 64 is 100: the square on the long side.",
+      {
+       "t": "10 times 10 is 100, so the long side is 10.",
+       "do": [
+        {
+         "op": "squares",
+         "id": "t",
+         "show": false,
+         "when": 0.2
+        },
+        {
+         "op": "label",
+         "id": "t",
+         "c": "10",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Going the other way? If you know 10 and 6, subtract.",
+       "do": [
+        {
+         "op": "label",
+         "id": "t",
+         "b": "?",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "100 minus 36 is 64, so the missing leg is 8.",
+       "do": [
+        {
+         "op": "label",
+         "id": "t",
+         "b": "8",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "righttriangle",
+       "at": "full",
+       "a": "5",
+       "b": "?",
+       "c": "13",
+       "legs": [
+        5,
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The hypotenuse is 13 and one leg is 5. Find the other leg."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Other leg",
+      "right": 12,
+      "proof": "144 ÷ 12 = 12",
+      "tiles": [
+       12,
+       14,
+       8
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "label",
+        "id": "y",
+        "b": "12"
+       }
+      ],
+      "hint": "13 is the longest side, so subtract.",
+      "not_yet": "Not quite yet. 13 is the long side, so subtract. 169 − 25 = 144, and 12 × 12 = 144.",
+      "after": "12! 169 minus 25 is 144."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The hypotenuse is the longest side. To find it, add the squares. To find a leg, subtract!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "righttriangle",
+       "at": "full",
+       "a": "6",
+       "b": "8",
+       "c": "?",
+       "legs": [
+        6,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the hypotenuse?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Hypotenuse",
+      "right": 10,
+      "proof": "100 ÷ 10 = 10",
+      "tiles": [
+       10,
+       14,
+       7
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "label",
+        "id": "f",
+        "c": "10"
+       }
+      ],
+      "hint": "Add the squares, then find the side.",
+      "not_yet": "Not quite yet. 14 is 6 + 8. Add the squares: 36 + 64 = 100, and 10 × 10 = 100.",
+      "after": [
+       {
+        "t": "Add or subtract!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "10. Add for the long side."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,401 @@
+{
+ "id": "g8-gb6-1",
+ "tag": "PYTHAGOREAN THEOREM · WHY",
+ "title": "The squares add up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.B.6-1",
+  "name": "Explain a proof of the Pythagorean Theorem",
+  "slip": "Says it works for all triangles"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Squares on the sides",
+  "problem": "Squares are drawn on the sides of a 3-4-5 right triangle. What are their areas and how are they related? Does a² + b² = c² work for every triangle?",
+  "kid_answer": "",
+  "answer": "9, 16 and 25; 9 + 16 = 25; no, only right triangles",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "4 × 4 = 16",
+  "5 × 5 = 25",
+  "9 + 16 = 25",
+  "4 × 4 = 16",
+  "5 × 5 = 25",
+  "6 × 6 = 36",
+  "16 + 25 = 41"
+ ],
+ "trick": "In a right triangle, the two small squares fill the big square exactly. Without a square corner, they don't.",
+ "end": "The squares add up!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "righttriangle",
+         "at": "full",
+         "a": "3",
+         "b": "4",
+         "c": "5",
+         "legs": [
+          3,
+          4
+         ]
+        }
+       ]
+      },
+      "A right triangle with sides 3, 4 and 5."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a squared plus b squared equal c squared for every triangle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every triangle?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look for the square corner.",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "It only works for right triangles, the ones with a square corner. Let's see why."
+       ],
+       "no": "Right! Only right triangles. Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Build a square on each side: 9, 16 and 25.",
+       "do": [
+        {
+         "op": "squares",
+         "id": "t"
+        }
+       ]
+      },
+      "9 plus 16 is 25. The two small squares fill the big one exactly.",
+      {
+       "t": "Why? Put 4 copies of the triangle in a big square.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "pythproof",
+         "at": "full"
+        }
+       ]
+      },
+      {
+       "t": "The space left in the middle is the square on the long side.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "which": "c",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Move the same 4 triangles. Now the space left is the 3 square and the 4 square.",
+       "do": [
+        {
+         "op": "show",
+         "id": "w",
+         "which": "both",
+         "when": 0.3
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "which": "a",
+         "style": "lime",
+         "when": 0.6
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "which": "b",
+         "style": "lime",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Same big square, same triangles, so the spaces match: 9 plus 16 is 25.",
+       "do": [
+        {
+         "op": "same",
+         "id": "w",
+         "when": 0.3
+        },
+        {
+         "op": "equal",
+         "id": "w",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "trisides",
+       "at": "full",
+       "a": 4,
+       "b": 5,
+       "c": 6
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sides 4, 5 and 6 have no square corner. Is 16 plus 25 equal to 36?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "16 + 25 = 36?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Add 16 and 25.",
+      "not_yet": "Not quite yet. 16 + 25 = 41, not 36. No square corner, so the squares don't add up.",
+      "then": [
+       {
+        "op": "angles",
+        "id": "y"
+       }
+      ],
+      "after": "No! 41 is not 36."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In a right triangle, the two small squares fill the big square exactly. Without a square corner, they don't!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "righttriangle",
+       "at": "full",
+       "a": "3",
+       "b": "4",
+       "c": "5",
+       "legs": [
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which triangles do the squares add up for?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It works for",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "right triangles only",
+        "hear": "right triangles only"
+       },
+       {
+        "id": "no",
+        "t": "every triangle",
+        "hear": "every triangle"
+       }
+      ],
+      "right": "ok",
+      "hint": "Think of the 4, 5, 6 triangle.",
+      "not_yet": "Not quite yet. For 4, 5 and 6, the squares made 41, not 36. It only works with a square corner.",
+      "then": [
+       {
+        "op": "squares",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "The squares add up!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Only right triangles."
+    }
+   ]
+  }
+ ]
+}

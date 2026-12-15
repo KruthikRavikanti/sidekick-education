@@ -1,0 +1,394 @@
+{
+ "id": "g8-gc9-2",
+ "tag": "VOLUME · CONE",
+ "title": "A cone is one third",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.C.9-2",
+  "name": "Use V = ⅓πr²h for cones",
+  "slip": "Forgets the one third"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cones",
+  "problem": "A cone has radius 3 and height 10. Volume in terms of π? A cone has radius 6 and height 4. Volume?",
+  "kid_answer": "",
+  "answer": "30π; 48π",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "9 × 10 = 90",
+  "90 ÷ 3 = 30",
+  "6 × 6 = 36",
+  "36 × 4 = 144",
+  "144 ÷ 3 = 48"
+ ],
+ "trick": "A cone holds one third of the cylinder around it. Find the cylinder's volume, then divide by 3.",
+ "end": "One third!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the cone.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "roundsolid",
+         "at": "full",
+         "shape": "cone",
+         "r": 3,
+         "h": 10
+        }
+       ]
+      },
+      "A cone with radius 3 and height 10."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the cone hold as much as a cylinder just as wide and tall?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same amount?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The cone gets narrow at the top.",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "The cone gets narrow at the top, so it holds less: one third as much."
+       ],
+       "no": "Right! It holds less. Let's see how much."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Picture a cylinder just as wide and tall.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "k",
+         "piece": "roundsolid",
+         "at": "full",
+         "shape": "cylinder",
+         "r": 3,
+         "h": 10
+        },
+        {
+         "op": "formula",
+         "id": "k"
+        }
+       ]
+      },
+      {
+       "t": "It holds pi times 3 times 3 times 10: 90 pi.",
+       "do": [
+        {
+         "op": "plug",
+         "id": "k",
+         "when": 0.3
+        },
+        {
+         "op": "answer",
+         "id": "k",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "The cone holds one third of that. 90 divided by 3 is 30: 30 pi.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "k"
+        },
+        {
+         "op": "put",
+         "id": "t2",
+         "piece": "roundsolid",
+         "at": "full",
+         "shape": "cone",
+         "r": 3,
+         "h": 10
+        },
+        {
+         "op": "formula",
+         "id": "t2"
+        },
+        {
+         "op": "plug",
+         "id": "t2",
+         "when": 0.3
+        },
+        {
+         "op": "answer",
+         "id": "t2",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "roundsolid",
+       "at": "full",
+       "shape": "cone",
+       "r": 6,
+       "h": 4
+      },
+      {
+       "op": "formula",
+       "id": "y"
+      },
+      {
+       "op": "plug",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A cone has radius 6 and height 4. Find its volume."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Volume = ? × π",
+      "right": 48,
+      "proof": "6 × 6 × 4 ÷ 3 = 48",
+      "tiles": [
+       48,
+       144,
+       16
+      ],
+      "slip": 144,
+      "then": [
+       {
+        "op": "answer",
+        "id": "y"
+       }
+      ],
+      "hint": "Find the cylinder, then take one third.",
+      "not_yet": "Not quite yet. 144 forgets the one third. 6 × 6 × 4 = 144, and 144 ÷ 3 = 48.",
+      "after": "48 pi!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A cone holds one third of the cylinder around it. Find the cylinder's volume, then divide by 3!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "roundsolid",
+       "at": "full",
+       "shape": "cone",
+       "r": 3,
+       "h": 10
+      },
+      {
+       "op": "formula",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the volume of the cone?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Volume",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "30π",
+        "hear": "30π"
+       },
+       {
+        "id": "no",
+        "t": "90π",
+        "hear": "90π"
+       }
+      ],
+      "right": "ok",
+      "hint": "A cone is one third of the cylinder.",
+      "not_yet": "Not quite yet. 90π is the whole cylinder. The cone is one third: 90 ÷ 3 = 30, so 30π.",
+      "then": [
+       {
+        "op": "plug",
+        "id": "f"
+       },
+       {
+        "op": "answer",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "One third!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "30 pi. One third of the cylinder."
+    }
+   ]
+  }
+ ]
+}

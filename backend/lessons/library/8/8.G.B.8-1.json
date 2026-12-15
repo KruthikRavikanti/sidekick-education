@@ -1,0 +1,367 @@
+{
+ "id": "g8-gb8-1",
+ "tag": "DISTANCE · THE LEGS",
+ "title": "Count the spaces",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.B.8-1",
+  "name": "Draw a right triangle between two points",
+  "slip": "Counts grid points instead of spaces"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two points",
+  "problem": "To find the distance from (1, 2) to (4, 6), how long are the legs of the right triangle? Legs for (−2, 1) to (3, 13)?",
+  "kid_answer": "",
+  "answer": "3 and 4; 5 and 12",
+  "open": true
+ },
+ "facts": [
+  "4 − 1 = 3",
+  "6 − 2 = 4",
+  "3 + 2 = 5",
+  "13 − 1 = 12",
+  "3 − 2 = 1"
+ ],
+ "trick": "Draw a right triangle under the slant. Find each leg by subtracting the coordinates, or count the spaces, not the dots.",
+ "end": "Count the spaces!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the points.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "distance",
+         "at": "full",
+         "a": [
+          1,
+          2
+         ],
+         "b": [
+          4,
+          6
+         ]
+        }
+       ]
+      },
+      "Two points: (1, 2) and (4, 6)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "From x = 1 to x = 4, you pass 4 grid lines. Is the across leg 4 long?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Leg is 4?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Count the jumps between the lines.",
+      "reply": {
+       "yes": [
+        "Lots of kids count the lines.",
+        "Count the spaces between them: 1 to 2, 2 to 3, 3 to 4. That's 3."
+       ],
+       "no": "Right! Count the spaces."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Draw the right triangle under the slant: across, then up.",
+       "do": [
+        {
+         "op": "legs",
+         "id": "t"
+        }
+       ]
+      },
+      "Across: 1 to 4 is 3 spaces. 4 minus 1 is 3.",
+      "Up: 2 to 6 is 4 spaces. 6 minus 2 is 4.",
+      "So the legs are 3 and 4."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": -3,
+       "xmax": 4,
+       "ymin": 0,
+       "ymax": 14,
+       "ystep": 2,
+       "big": true
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": -2,
+       "y": 1,
+       "label": "(−2, 1)"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 3,
+       "y": 13,
+       "label": "(3, 13)"
+      },
+      {
+       "op": "segment",
+       "id": "y",
+       "from": [
+        -2,
+        1
+       ],
+       "to": [
+        3,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The points are (−2, 1) and (3, 13). How long is the across leg?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Across leg",
+      "right": 5,
+      "proof": "3 + 2 = 5",
+      "tiles": [
+       5,
+       1,
+       6
+      ],
+      "slip": 1,
+      "then": [
+       {
+        "op": "rise",
+        "id": "y",
+        "from": [
+         -2,
+         1
+        ],
+        "to": [
+         3,
+         13
+        ]
+       }
+      ],
+      "hint": "Count from −2 up to 3.",
+      "not_yet": "Not quite yet. From −2 to 0 is 2 spaces, and 0 to 3 is 3 more. That's 5.",
+      "after": "5 across! And up is 13 − 1 = 12."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Draw a right triangle under the slant. Find each leg by subtracting the coordinates, or count the spaces, not the dots!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "distance",
+       "at": "full",
+       "a": [
+        1,
+        2
+       ],
+       "b": [
+        4,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How long are the legs?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The legs",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3 and 4",
+        "hear": "3 and 4"
+       },
+       {
+        "id": "no",
+        "t": "4 and 5",
+        "hear": "4 and 5"
+       }
+      ],
+      "right": "ok",
+      "hint": "Count spaces, not lines.",
+      "not_yet": "Not quite yet. 4 and 5 counts the lines. Count the spaces: 4 − 1 = 3 across and 6 − 2 = 4 up.",
+      "then": [
+       {
+        "op": "legs",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Count the spaces!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "3 and 4. Count the spaces."
+    }
+   ]
+  }
+ ]
+}

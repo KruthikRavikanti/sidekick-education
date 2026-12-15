@@ -1,0 +1,353 @@
+{
+ "id": "g8-gc9-1",
+ "tag": "VOLUME · CYLINDER",
+ "title": "Radius, not diameter",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.C.9-1",
+  "name": "Use V = πr²h for cylinders",
+  "slip": "Uses the diameter as the radius"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cylinders",
+  "problem": "A cylinder has radius 3 and height 10. Volume in terms of π? A cylinder has diameter 8 and height 5. Volume?",
+  "kid_answer": "",
+  "answer": "90π; 80π",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "9 × 10 = 90",
+  "3 + 3 = 6",
+  "8 ÷ 2 = 4",
+  "4 × 4 = 16",
+  "16 × 5 = 80",
+  "8 × 8 = 64",
+  "64 × 5 = 320",
+  "6 × 6 = 36",
+  "36 × 10 = 360"
+ ],
+ "trick": "A cylinder is a stack of circles. Find the circle's area with the radius, then multiply by the height.",
+ "end": "Radius, not diameter!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the cylinder.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "roundsolid",
+         "at": "full",
+         "shape": "cylinder",
+         "r": 3,
+         "h": 10
+        }
+       ]
+      },
+      "A cylinder with radius 3 and height 10."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The radius is 3. Is the circle on top 3 across?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 across?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The radius goes from the center to the edge.",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up radius and diameter.",
+        "The radius only goes from the center to the edge. All the way across is 3 plus 3: 6."
+       ],
+       "no": "Right! It's 6 across."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A cylinder is a stack of circles. Volume is the circle's area times the height.",
+       "do": [
+        {
+         "op": "formula",
+         "id": "t"
+        }
+       ]
+      },
+      {
+       "t": "The circle's area is pi times 3 times 3: 9 pi.",
+       "do": [
+        {
+         "op": "plug",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Times the height 10: 90 pi.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A cylinder is 8 across and 5 tall.",
+        "V = π × r² × h"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A cylinder is 8 across and 5 tall. Find its volume."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Volume = ? × π",
+      "right": 80,
+      "proof": "4 × 4 × 5 = 80",
+      "tiles": [
+       80,
+       320,
+       40
+      ],
+      "slip": 320,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "r = 4, so V = 80π"
+       }
+      ],
+      "hint": "Half of 8 is the radius.",
+      "not_yet": "Not quite yet. 320 uses 8 as the radius. The radius is half of 8: 4. Then 4 × 4 × 5 = 80, so 80π.",
+      "after": "80 pi!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A cylinder is a stack of circles. Find the circle's area with the radius, then multiply by the height!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "roundsolid",
+       "at": "full",
+       "shape": "cylinder",
+       "r": 3,
+       "h": 10
+      },
+      {
+       "op": "formula",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the volume of the cylinder?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Volume",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "90π",
+        "hear": "90π"
+       },
+       {
+        "id": "no",
+        "t": "360π",
+        "hear": "360π"
+       }
+      ],
+      "right": "ok",
+      "hint": "Use the radius, 3.",
+      "not_yet": "Not quite yet. 360π uses 6, the whole way across. The radius is 3: 3 × 3 × 10 = 90, so 90π.",
+      "then": [
+       {
+        "op": "plug",
+        "id": "f"
+       },
+       {
+        "op": "answer",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Radius, not diameter!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "90 pi. Radius, not diameter."
+    }
+   ]
+  }
+ ]
+}

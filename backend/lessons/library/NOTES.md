@@ -647,3 +647,12 @@
 - coordgrid axis numbers now use a true minus, and a big grid with more than 10 squares across labels every other line so the numbers never touch.
 - Keep "wrong" out of skill slips as well as kid text: "changes the other coordinate", "turns clockwise instead", "mixes up the angle pairs".
 - Say "about the origin" for a turn around (0, 0); "about the center" leaves the kid asking which center.
+
+## Grade 8 math 6: Pythagorean theorem and volume (8.G.B.6-1 to 8.G.C.9-3)
+
+- New piece `pythproof`: the picture proof. Two big squares, a + b on a side, each holding four copies of the triangle. Left (tilt): the space left over is the square on c. Right (split): the space left over is the squares on a and b. `light` shades a leftover square and writes its area; `same` and `equal` write the conclusion. Start with `show: tilt` and switch to `both`, so the kid sees one arrangement before comparing.
+- New piece `boxdiagonal`: a see-through box with the floor triangle and the standing triangle inside, plus the working. A thin box is drawn fuller than to scale (no side under 0.6 of the longest) so the floor diagonal stays visible; the labels and working always use the true sizes.
+- `distance` now fits its grid to the two points (with the origin in view) instead of always showing −8 to 8, so a small triangle is big enough to read.
+- `righttriangle` with `squares` writes the area on the hypotenuse square too, so don't turn squares on before a question about that area.
+- For a missing leg, say "subtract" plainly, and keep the not_yet under 19 words by splitting "so subtract." from the working.
+- roundsolid with no unit writes "units³"; that's fine for "in terms of π" problems.

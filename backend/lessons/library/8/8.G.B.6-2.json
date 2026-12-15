@@ -1,0 +1,379 @@
+{
+ "id": "g8-gb6-2",
+ "tag": "PYTHAGOREAN THEOREM · CONVERSE",
+ "title": "Do the squares add up?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.B.6-2",
+  "name": "Explain the converse",
+  "slip": "Says yes to 4, 5, 6 because they're in order"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Right triangle or not",
+  "problem": "A triangle has sides 5, 12, 13. Is it a right triangle? Sides 4, 5, 6: right triangle?",
+  "kid_answer": "",
+  "answer": "Yes, 25 + 144 = 169; no, 16 + 25 is not 36",
+  "open": true
+ },
+ "facts": [
+  "5 × 5 = 25",
+  "12 × 12 = 144",
+  "13 × 13 = 169",
+  "25 + 144 = 169",
+  "4 × 4 = 16",
+  "6 × 6 = 36",
+  "16 + 25 = 41",
+  "2 × 2 = 4",
+  "3 × 3 = 9",
+  "4 + 9 = 13"
+ ],
+ "trick": "Square the two short sides and add. If you get the long side squared, it's a right triangle. If not, it isn't.",
+ "end": "Check the squares!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "trisides",
+         "at": "full",
+         "a": 5,
+         "b": 12,
+         "c": 13
+        }
+       ]
+      },
+      "A triangle with sides 5, 12 and 13."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Sides 2, 3 and 4 go up in order. Does that make a right triangle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Right triangle?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Being in order isn't the test.",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "Being in order isn't enough. The squares have to add up: 4 plus 9 is 13, not 16."
+       ],
+       "no": "Right! The squares have to add up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Test 5, 12 and 13. Square the two short sides: 25 and 144.",
+       "do": [
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "5² + 12² = 25 + 144"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "25 plus 144 is 169. And 13 squared is also 169.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= 169 = 13²",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "They match, so there's a square corner. It's a right triangle.",
+       "do": [
+        {
+         "op": "angles",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "trisides",
+       "at": "full",
+       "a": 4,
+       "b": 5,
+       "c": 6
+      },
+      {
+       "op": "put",
+       "id": "z",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "4² + 5² = 16 + 25",
+        "6² = 36"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sides 4, 5 and 6. Do the squares add up?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Right triangle?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Add 16 and 25. Is it 36?",
+      "not_yet": "Not quite yet. 16 + 25 = 41, and 6 squared is 36. They don't match, so it's not a right triangle.",
+      "then": [
+       {
+        "op": "line",
+        "id": "z",
+        "text": "41 is not 36"
+       },
+       {
+        "op": "angles",
+        "id": "y"
+       }
+      ],
+      "after": "No! 41 is not 36."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Square the two short sides and add. If you get the long side squared, it's a right triangle. If not, it isn't!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "putaway",
+       "id": "z"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "trisides",
+       "at": "full",
+       "a": 5,
+       "b": 12,
+       "c": 13
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the 5, 12, 13 triangle a right triangle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5, 12, 13",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "right triangle",
+        "hear": "right triangle"
+       },
+       {
+        "id": "no",
+        "t": "not a right triangle",
+        "hear": "not a right triangle"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does 25 + 144 make 169?",
+      "not_yet": "Not quite yet. 25 + 144 = 169, and 13 squared is 169. They match, so it's a right triangle.",
+      "then": [
+       {
+        "op": "angles",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Check the squares!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Yes. The squares add up."
+    }
+   ]
+  }
+ ]
+}

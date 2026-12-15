@@ -1,0 +1,355 @@
+{
+ "id": "g8-gc9-3",
+ "tag": "VOLUME · SPHERE",
+ "title": "Cube the radius",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.C.9-3",
+  "name": "Use V = 4/3πr³ for spheres",
+  "slip": "Squares the radius instead of cubing it"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Spheres",
+  "problem": "A sphere has radius 3. Volume in terms of π? A sphere has radius 6. Volume?",
+  "kid_answer": "",
+  "answer": "36π; 288π",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 × 3 = 27",
+  "27 × 4 = 108",
+  "108 ÷ 3 = 36",
+  "27 × 4 ÷ 3 = 36",
+  "3 × 3 = 9",
+  "9 × 4 ÷ 3 = 12",
+  "6 × 6 × 6 = 216",
+  "216 × 4 ÷ 3 = 288",
+  "6 × 6 = 36",
+  "36 × 4 ÷ 3 = 48"
+ ],
+ "trick": "Volume fills space in three directions, so the radius is cubed: r times r times r. Then times 4 thirds pi.",
+ "end": "Cube it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the sphere.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "roundsolid",
+         "at": "full",
+         "shape": "sphere",
+         "r": 3
+        }
+       ]
+      },
+      "A ball with radius 3."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In the sphere formula, is the radius squared?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Squared?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Volume fills space in three directions.",
+      "reply": {
+       "yes": [
+        "Lots of kids square it.",
+        "Volume fills space, so the radius is cubed: r times r times r."
+       ],
+       "no": "Right! It's cubed."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The sphere formula is 4 thirds times pi times r cubed.",
+       "do": [
+        {
+         "op": "formula",
+         "id": "t"
+        }
+       ]
+      },
+      {
+       "t": "r cubed is 3 times 3 times 3: 27.",
+       "do": [
+        {
+         "op": "plug",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "27 times 4 is 108, and 108 divided by 3 is 36. So 36 pi.",
+       "do": [
+        {
+         "op": "answer",
+         "id": "t",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "roundsolid",
+       "at": "full",
+       "shape": "sphere",
+       "r": 6
+      },
+      {
+       "op": "formula",
+       "id": "y"
+      },
+      {
+       "op": "plug",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A sphere has radius 6. Find its volume."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Volume = ? × π",
+      "right": 288,
+      "proof": "6 × 6 × 6 × 4 ÷ 3 = 288",
+      "tiles": [
+       288,
+       48,
+       72
+      ],
+      "slip": 48,
+      "then": [
+       {
+        "op": "answer",
+        "id": "y"
+       }
+      ],
+      "hint": "Cube the 6 first.",
+      "not_yet": "Not quite yet. 48 squares the 6. Cube it: 6 × 6 × 6 = 216, then 216 × 4 ÷ 3 = 288.",
+      "after": "288 pi!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Volume fills space in three directions, so the radius is cubed: r times r times r. Then times 4 thirds pi!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "roundsolid",
+       "at": "full",
+       "shape": "sphere",
+       "r": 3
+      },
+      {
+       "op": "formula",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the volume of the sphere?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Volume",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "36π",
+        "hear": "36π"
+       },
+       {
+        "id": "no",
+        "t": "12π",
+        "hear": "12π"
+       }
+      ],
+      "right": "ok",
+      "hint": "Cube the radius: 3 × 3 × 3.",
+      "not_yet": "Not quite yet. 12π squares the 3. Cube it: 3 × 3 × 3 = 27, and 27 × 4 ÷ 3 = 36.",
+      "then": [
+       {
+        "op": "plug",
+        "id": "f"
+       },
+       {
+        "op": "answer",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Cube it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "36 pi. Cube the radius."
+    }
+   ]
+  }
+ ]
+}

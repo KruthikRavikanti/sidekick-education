@@ -1,0 +1,385 @@
+{
+ "id": "g8-gb7-2",
+ "tag": "PYTHAGOREAN THEOREM · IN 3D",
+ "title": "Two triangles inside a box",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "8.G.B.7-2",
+  "name": "Use it in 3D problems",
+  "slip": "Adds the three edges, or can't find the right triangle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Corner to corner",
+  "problem": "A box is 3 by 4 by 12. How long is the diagonal from one corner to the opposite corner? A 10-foot ladder reaches 8 feet up a wall. How far is its base from the wall?",
+  "kid_answer": "",
+  "answer": "13; 6 feet",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "4 × 4 = 16",
+  "16 + 9 = 25",
+  "5 × 5 = 25",
+  "12 × 12 = 144",
+  "25 + 144 = 169",
+  "13 × 13 = 169",
+  "3 + 4 + 12 = 19",
+  "10 × 10 = 100",
+  "8 × 8 = 64",
+  "100 − 64 = 36",
+  "6 × 6 = 36",
+  "10 − 8 = 2"
+ ],
+ "trick": "Inside a box, find a right triangle on the floor first. Its long side stands up in a second right triangle.",
+ "end": "Two triangles!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the box.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "boxdiagonal",
+         "at": "full",
+         "l": 4,
+         "w": 3,
+         "h": 12
+        }
+       ]
+      },
+      "A box 3 by 4 by 12."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the corner to corner line as long as 3 plus 4 plus 12?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add the edges?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Walking along the edges takes the long way.",
+      "reply": {
+       "yes": [
+        "Lots of kids add the edges.",
+        "The diagonal cuts straight through the box, so it's shorter than going along the edges."
+       ],
+       "no": "Right! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First the floor. Its diagonal makes a right triangle with 4 and 3.",
+       "do": [
+        {
+         "op": "floor",
+         "id": "t"
+        }
+       ]
+      },
+      {
+       "t": "16 plus 9 is 25, so the floor diagonal is 5.",
+       "do": [
+        {
+         "op": "work",
+         "id": "t",
+         "what": "floor",
+         "when": 0.4
+        },
+        {
+         "op": "label",
+         "id": "t",
+         "d": "5",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Now stand up a second right triangle: the floor diagonal 5 and the height 12.",
+       "do": [
+        {
+         "op": "space",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "25 plus 144 is 169, and 13 times 13 is 169. The diagonal is 13.",
+       "do": [
+        {
+         "op": "work",
+         "id": "t",
+         "what": "space",
+         "when": 0.4
+        },
+        {
+         "op": "label",
+         "id": "t",
+         "D": "13",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "righttriangle",
+       "at": "full",
+       "a": "8",
+       "b": "?",
+       "c": "10",
+       "legs": [
+        8,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A 10 foot ladder reaches 8 feet up a wall. How far out is its base?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Base (feet)",
+      "right": 6,
+      "proof": "36 ÷ 6 = 6",
+      "tiles": [
+       6,
+       2,
+       18
+      ],
+      "slip": 2,
+      "then": [
+       {
+        "op": "label",
+        "id": "y",
+        "b": "6"
+       }
+      ],
+      "hint": "The ladder is the longest side, so subtract.",
+      "not_yet": "Not quite yet. The ladder is the long side, so subtract. 100 − 64 = 36, and 6 × 6 = 36.",
+      "after": "6 feet!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Inside a box, find a right triangle on the floor first. Its long side stands up in a second right triangle!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "boxdiagonal",
+       "at": "full",
+       "l": 4,
+       "w": 3,
+       "h": 12
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How long is the diagonal from corner to corner?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Corner to corner",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "13",
+        "hear": "13"
+       },
+       {
+        "id": "no",
+        "t": "19",
+        "hear": "19"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find the floor diagonal first.",
+      "not_yet": "Not quite yet. 19 is 3 + 4 + 12, along the edges. Straight through: 25 + 144 = 169, and 13 × 13 = 169.",
+      "then": [
+       {
+        "op": "space",
+        "id": "f"
+       },
+       {
+        "op": "work",
+        "id": "f",
+        "what": "space"
+       },
+       {
+        "op": "label",
+        "id": "f",
+        "d": "5",
+        "D": "13"
+       }
+      ],
+      "after": [
+       {
+        "t": "Two triangles!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "13. Two right triangles."
+    }
+   ]
+  }
+ ]
+}
