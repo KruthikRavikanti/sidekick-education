@@ -1,0 +1,368 @@
+{
+ "id": "l-2-4-5",
+ "tag": "READING · LOOK IT UP",
+ "title": "The glossary knows",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.4-5",
+  "name": "Use glossaries and dictionaries",
+  "slip": "Skips words instead of looking them up"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Habitat",
+  "problem": "Use the glossary to find what \"habitat\" means.",
+  "kid_answer": "",
+  "answer": "the place where an animal lives",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A hard word in a book? Check the glossary at the back. Words are in ABC order.",
+ "end": "The place where an animal lives!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word from a book.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "habitat"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What does habitat mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where can you find what habitat means?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Look in...",
+      "options": [
+       {
+        "id": "cover",
+        "t": "the cover",
+        "hear": "the cover"
+       },
+       {
+        "id": "gloss",
+        "t": "the glossary",
+        "hear": "the glossary"
+       }
+      ],
+      "right": "gloss",
+      "hint": "It's at the back of the book.",
+      "reply": {
+       "cover": [
+        "Lots of kids skip words they don't know.",
+        "The glossary at the back tells what hard words mean."
+       ],
+       "gloss": "Yes! Let's look."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "g",
+       "piece": "contents",
+       "at": "full",
+       "kind": "glossary",
+       "title": "Words to Know",
+       "rows": [
+        [
+         "den",
+         "an animal home under the ground"
+        ],
+        [
+         "habitat",
+         "the place where an animal lives"
+        ],
+        [
+         "prey",
+         "an animal that is hunted"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "A glossary is at the back of a book. It tells what the hard words mean.",
+      {
+       "t": "The words are in ABC order. Den, then habitat, then prey.",
+       "do": [
+        {
+         "op": "color",
+         "id": "g",
+         "row": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      "Habitat: the place where an animal lives."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "contents",
+       "at": "full",
+       "kind": "glossary",
+       "title": "Words to Know",
+       "rows": [
+        [
+         "den",
+         "an animal home under the ground"
+        ],
+        [
+         "habitat",
+         "the place where an animal lives"
+        ],
+        [
+         "prey",
+         "an animal that is hunted"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the word prey and tap it."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap prey",
+      "on": "g2",
+      "value": "prey",
+      "hint": "p comes near the end of the ABCs.",
+      "not_yet": "Not quite yet. Look for the word prey.",
+      "then": [
+       {
+        "op": "color",
+        "id": "g2",
+        "row": 2
+       }
+      ],
+      "after": "Prey: an animal that is hunted."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A hard word in a book? Check the glossary at the back. Words are in ABC order!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "contents",
+       "at": "full",
+       "kind": "glossary",
+       "title": "Words to Know",
+       "rows": [
+        [
+         "den",
+         "an animal home under the ground"
+        ],
+        [
+         "habitat",
+         "the place where an animal lives"
+        ],
+        [
+         "prey",
+         "an animal that is hunted"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does habitat mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Habitat means...",
+      "must": true,
+      "options": [
+       {
+        "id": "live",
+        "t": "where it lives",
+        "hear": "where it lives"
+       },
+       {
+        "id": "eat",
+        "t": "what it eats",
+        "hear": "what it eats"
+       }
+      ],
+      "right": "live",
+      "hint": "Read the glossary.",
+      "not_yet": "Not quite yet. Find habitat in the glossary and read it.",
+      "then": [
+       {
+        "op": "color",
+        "id": "g3",
+        "row": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "The place where an animal lives!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check the glossary."
+    }
+   ]
+  }
+ ]
+}

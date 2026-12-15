@@ -1,0 +1,325 @@
+{
+ "id": "l-2-5-1",
+ "tag": "READING · WORDS AND REAL LIFE",
+ "title": "Spicy or juicy?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.5-1",
+  "name": "Connect words to real-life use (foods that are spicy)",
+  "slip": "Can't think of real examples"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Spicy and juicy",
+  "problem": "Salsa and an orange: spicy or juicy?",
+  "kid_answer": "",
+  "answer": "salsa spicy, orange juicy",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Think of a time you saw, ate, or felt it. Real examples help you know a word.",
+ "end": "Salsa is spicy. An orange is juicy!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two describing words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "spicy",
+          "juicy"
+         ],
+         "cards": [
+          "salsa",
+          "orange"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Spicy and juicy. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which food is spicy?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spicy food",
+      "options": [
+       {
+        "id": "hot",
+        "t": "hot sauce",
+        "hear": "hot sauce"
+       },
+       {
+        "id": "ice",
+        "t": "ice cream",
+        "hear": "ice cream"
+       }
+      ],
+      "right": "hot",
+      "hint": "Spicy feels hot in your mouth.",
+      "reply": {
+       "ice": [
+        "Lots of kids aren't sure what spicy means.",
+        "Spicy food feels hot in your mouth. Ice cream is cold and sweet."
+       ],
+       "hot": "Yes! Let's sort some foods."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Spicy food feels hot in your mouth. Salsa is spicy.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "salsa",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Juicy food drips with juice. An orange is juicy.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "b",
+         "card": "orange",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      "When you know real things a word fits, you really know the word."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "b2",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "spicy",
+        "juicy"
+       ],
+       "cards": [
+        "chili",
+        "peach",
+        "hot sauce",
+        "grapes"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort the foods. Spicy or juicy?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Spicy or juicy?",
+      "on": "b2",
+      "right": {
+       "chili": 0,
+       "peach": 1,
+       "hot sauce": 0,
+       "grapes": 1
+      },
+      "hint": "Does it burn or drip?",
+      "not_yet": "Not quite yet. Spicy feels hot. Juicy drips.",
+      "after": "Great sorting!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Think of a time you saw, ate, or felt it. Real examples help you know a word!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b2"
+      },
+      {
+       "op": "put",
+       "id": "b3",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "spicy",
+        "juicy"
+       ],
+       "cards": [
+        "salsa",
+        "orange"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Sort salsa and the orange. Spicy or juicy?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Spicy or juicy?",
+      "on": "b3",
+      "right": {
+       "salsa": 0,
+       "orange": 1
+      },
+      "hint": "Does it burn or drip?",
+      "not_yet": "Not quite yet. Salsa feels hot. An orange drips with juice.",
+      "after": [
+       {
+        "t": "Salsa is spicy. An orange is juicy!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Think of real things the word fits."
+    }
+   ]
+  }
+ ]
+}

@@ -335,15 +335,15 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 334,L.2.2-3,2,Reading/ELA,Language,"Capitals, punctuation, spelling",Use apostrophes for contractions and possessives,done,2/L.2.2-3.json,pass,pass,2026-12-15 03:19,"checked: checker, robot 7, contact sheet with Watch frames"
 335,L.2.2-4,2,Reading/ELA,Language,"Capitals, punctuation, spelling","Generalize spelling patterns (cage to badge, boy to boil)",done,2/L.2.2-4.json,pass,pass,2026-12-15 03:22,"checked: checker, robot 7, contact sheet with Watch frames"
 336,L.2.2-5,2,Reading/ELA,Language,"Capitals, punctuation, spelling",Check spellings with beginning dictionaries,done,2/L.2.2-5.json,pass,pass,2026-12-15 03:22,"checked: checker, robot 7, contact sheet with Watch frames"
-337,L.2.3-1,2,Reading/ELA,Language,Formal vs informal English,Compare formal and informal uses of English,todo,2/L.2.3-1.json,,,,
-338,L.2.4-1,2,Reading/ELA,Language,Figure out word meanings,Use sentence context as a clue,todo,2/L.2.4-1.json,,,,
-339,L.2.4-2,2,Reading/ELA,Language,Figure out word meanings,Use prefixes to find meaning (happy/unhappy),todo,2/L.2.4-2.json,,,,
-340,L.2.4-3,2,Reading/ELA,Language,Figure out word meanings,Use a known root to find meaning of an unknown word (addition/additional),todo,2/L.2.4-3.json,,,,
-341,L.2.4-4,2,Reading/ELA,Language,Figure out word meanings,Use parts of compound words (birdhouse),todo,2/L.2.4-4.json,,,,
-342,L.2.4-5,2,Reading/ELA,Language,Figure out word meanings,Use glossaries and dictionaries,todo,2/L.2.4-5.json,,,,
-343,L.2.5-1,2,Reading/ELA,Language,Word relationships,Connect words to real-life use (foods that are spicy),todo,2/L.2.5-1.json,,,,
-344,L.2.5-2,2,Reading/ELA,Language,Word relationships,"Tell shades of meaning (toss, throw, hurl; thin, slender, skinny)",todo,2/L.2.5-2.json,,,,
-345,L.2.6-1,2,Reading/ELA,Language,Use new words and adjectives/adverbs,"Use words learned from reading, including adjectives and adverbs to describe",todo,2/L.2.6-1.json,,,,
+337,L.2.3-1,2,Reading/ELA,Language,Formal vs informal English,Compare formal and informal uses of English,done,2/L.2.3-1.json,pass,pass,2026-12-15 03:28,"checked: checker, robot 7, contact sheet with Watch frames"
+338,L.2.4-1,2,Reading/ELA,Language,Figure out word meanings,Use sentence context as a clue,done,2/L.2.4-1.json,pass,pass,2026-12-15 03:27,"checked: checker, robot 7, contact sheet with Watch frames"
+339,L.2.4-2,2,Reading/ELA,Language,Figure out word meanings,Use prefixes to find meaning (happy/unhappy),done,2/L.2.4-2.json,pass,pass,2026-12-15 03:25,"checked: checker, robot 7, contact sheet with Watch frames"
+340,L.2.4-3,2,Reading/ELA,Language,Figure out word meanings,Use a known root to find meaning of an unknown word (addition/additional),done,2/L.2.4-3.json,pass,pass,2026-12-15 03:25,"checked: checker, robot 7, contact sheet with Watch frames"
+341,L.2.4-4,2,Reading/ELA,Language,Figure out word meanings,Use parts of compound words (birdhouse),done,2/L.2.4-4.json,pass,pass,2026-12-15 03:26,"checked: checker, robot 7, contact sheet with Watch frames"
+342,L.2.4-5,2,Reading/ELA,Language,Figure out word meanings,Use glossaries and dictionaries,done,2/L.2.4-5.json,pass,pass,2026-12-15 03:29,"checked: checker, robot 7, contact sheet with Watch frames"
+343,L.2.5-1,2,Reading/ELA,Language,Word relationships,Connect words to real-life use (foods that are spicy),done,2/L.2.5-1.json,pass,pass,2026-12-15 03:30,"checked: checker, robot 7, contact sheet with Watch frames"
+344,L.2.5-2,2,Reading/ELA,Language,Word relationships,"Tell shades of meaning (toss, throw, hurl; thin, slender, skinny)",done,2/L.2.5-2.json,pass,pass,2026-12-15 03:29,"checked: checker, robot 7, contact sheet with Watch frames"
+345,L.2.6-1,2,Reading/ELA,Language,Use new words and adjectives/adverbs,"Use words learned from reading, including adjectives and adverbs to describe",done,2/L.2.6-1.json,pass,pass,2026-12-15 03:30,"checked: checker, robot 7, contact sheet with Watch frames"
 346,RF.2.3-1,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Tell long and short vowels in regularly spelled one-syllable words,todo,2/RF.2.3-1.json,,,,
 347,RF.2.3-2,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Know spelling-sound patterns for common vowel teams,todo,2/RF.2.3-2.json,,,,
 348,RF.2.3-3,2,Reading/ELA,Reading: Foundational Skills,Phonics: decode words,Decode regularly spelled two-syllable words with long vowels,todo,2/RF.2.3-3.json,,,,

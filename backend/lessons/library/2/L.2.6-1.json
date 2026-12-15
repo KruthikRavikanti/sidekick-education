@@ -1,0 +1,381 @@
+{
+ "id": "l-2-6-1",
+ "tag": "WRITING · STRONG WORDS",
+ "title": "Better than good",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.6-1",
+  "name": "Use words learned from reading, including adjectives and adverbs to describe",
+  "slip": "Uses good, nice, and fun for everything"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A good movie",
+  "problem": "Make \"good\" stronger: It was a good movie.",
+  "kid_answer": "",
+  "answer": "a word like thrilling",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Good and nice don't say much. Pick a word that paints a picture.",
+ "end": "Thrilling! That tells us more.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "swapword",
+         "at": "full",
+         "text": "It was a good movie.",
+         "spot": 3,
+         "options": [
+          "funny",
+          "exciting",
+          "scary"
+         ],
+         "big": true,
+         "notes": [
+          "it was fine",
+          "it made you laugh",
+          "it kept you on the edge of your seat",
+          "it made you jump"
+         ]
+        }
+       ]
+      },
+      "Good doesn't tell us much. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which word tells more about the movie?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tells more",
+      "options": [
+       {
+        "id": "good",
+        "t": "good",
+        "hear": "good"
+       },
+       {
+        "id": "exciting",
+        "t": "exciting",
+        "hear": "exciting"
+       }
+      ],
+      "right": "exciting",
+      "hint": "Which one paints a picture?",
+      "reply": {
+       "good": [
+        "Lots of kids use good for everything.",
+        "But good doesn't tell us much. Was it funny? Scary? Exciting?"
+       ],
+       "exciting": "Yes! Let's try some words."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A funny movie made you laugh.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 1,
+         "when": 0.3
+        },
+        {
+         "op": "note",
+         "id": "s",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "An exciting movie kept you on the edge of your seat.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 2,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "A scary movie made you jump!",
+       "do": [
+        {
+         "op": "pick",
+         "id": "s",
+         "i": 3,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Strong words work for how things happen too. She sang beautifully.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "She sang beautifully."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "swapword",
+       "at": "full",
+       "text": "We had a nice day.",
+       "spot": 3,
+       "options": [
+        "sunny",
+        "busy"
+       ],
+       "big": true,
+       "notes": [
+        "it was fine",
+        "the sun was out",
+        "lots happened"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which word tells more about the day?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tells more",
+      "must": true,
+      "options": [
+       {
+        "id": "nice",
+        "t": "nice",
+        "hear": "nice"
+       },
+       {
+        "id": "sunny",
+        "t": "sunny",
+        "hear": "sunny"
+       }
+      ],
+      "right": "sunny",
+      "hint": "Which one paints a picture?",
+      "not_yet": "Not quite yet. Nice doesn't tell us much. Which word shows what the day was like?",
+      "then": [
+       {
+        "op": "pick",
+        "id": "s2",
+        "i": 1
+       },
+       {
+        "op": "note",
+        "id": "s2"
+       }
+      ],
+      "after": "Sunny! Now we can picture it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Good and nice don't say much. Pick a word that paints a picture!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "It was a [a] movie."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "It was a blank movie. Pick the strongest word."
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "It was a ___ movie.",
+      "tiles": [
+       "good",
+       "nice",
+       "thrilling"
+      ],
+      "right": "thrilling",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "Pick the word that paints a picture.",
+      "not_yet": "Not quite yet. Good and nice don't say much. Pick the strong word.",
+      "after": [
+       {
+        "t": "Thrilling! That tells us more.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Pick a word that paints a picture."
+    }
+   ]
+  }
+ ]
+}

@@ -122,3 +122,9 @@
 - write blanks can now sit inside a word or next to a mark (b[a]l, [a].). The width counts filled blanks, so a long answer no longer runs off a phone screen.
 - New big options: pronouns (2 or 3 cols), combine, proofread. collective has a stacked big layout, but don't use it (smaller on laptops).
 - End a "Your turn!" line with the instruction, not with the example sentence. The bubble shows only the last sentence while the kid answers.
+
+## Grade 2 vocabulary (L.2.3 to L.2.6)
+- Don't say "Mrs." or "Mr." in spoken lines. The sentence splitter cuts after the dot, like it does for a.m. Say "your teacher" instead.
+- HTML pieces don't grow to fill the board the way drawn (SVG) pieces do, so their font size is what the kid sees. New big options: shades, swapword.
+- contextclue clues: a phrase is a [from, to] pair inside the list, like [[6, 10]]. A bare [5, 10] is read as two words named "5" and "10" and the piece refuses it.
+- The end line must match what the kid actually picked in Finish it (not a word from the Watch part).

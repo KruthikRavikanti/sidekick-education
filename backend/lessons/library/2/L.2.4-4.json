@@ -1,0 +1,352 @@
+{
+ "id": "l-2-4-4",
+ "tag": "READING · TWO WORDS IN ONE",
+ "title": "Two small words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.4-4",
+  "name": "Use parts of compound words (birdhouse)",
+  "slip": "Treats a compound word as a brand new word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Birdhouse",
+  "problem": "What two words make \"birdhouse\"? What does it mean?",
+  "kid_answer": "",
+  "answer": "bird and house: a house for birds",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Long word? Look for two small words. Put their meanings together.",
+ "end": "A house for birds!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a long word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "cp",
+         "piece": "compound",
+         "at": "full",
+         "a": "bird",
+         "b": "house",
+         "joined": true,
+         "ia": "bird",
+         "ib": "house"
+        }
+       ]
+      },
+      "What is a birdhouse? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is a birdhouse?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A birdhouse is...",
+      "options": [
+       {
+        "id": "house",
+        "t": "a house for birds",
+        "hear": "a house for birds"
+       },
+       {
+        "id": "big",
+        "t": "a big bird",
+        "hear": "a big bird"
+       }
+      ],
+      "right": "house",
+      "hint": "Look for two small words.",
+      "reply": {
+       "big": [
+        "Lots of kids skip long words they don't know.",
+        "But look inside. Bird and house!"
+       ],
+       "house": "Yes! Let's split it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Birdhouse is two small words: bird and house.",
+       "do": [
+        {
+         "op": "split",
+         "id": "cp",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Put them back together. A house for birds.",
+       "do": [
+        {
+         "op": "join",
+         "id": "cp",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Notebook works the same way: a book for notes.",
+       "do": [
+        {
+         "op": "set",
+         "id": "cp",
+         "a": "note",
+         "b": "book",
+         "ia": null,
+         "ib": "book",
+         "when": 0.1
+        },
+        {
+         "op": "join",
+         "id": "cp",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cp"
+      },
+      {
+       "op": "put",
+       "id": "cp2",
+       "piece": "compound",
+       "at": "full",
+       "a": "rain",
+       "b": "coat",
+       "joined": true,
+       "ia": "rain"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is a raincoat?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A raincoat is...",
+      "must": true,
+      "options": [
+       {
+        "id": "coat",
+        "t": "a coat for rain",
+        "hear": "a coat for rain"
+       },
+       {
+        "id": "day",
+        "t": "a rainy day",
+        "hear": "a rainy day"
+       }
+      ],
+      "right": "coat",
+      "hint": "Look for two small words.",
+      "not_yet": "Not quite yet. Split it: rain and coat.",
+      "then": [
+       {
+        "op": "split",
+        "id": "cp2"
+       }
+      ],
+      "after": "A coat for rain!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Long word? Look for two small words. Put their meanings together!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cp2"
+      },
+      {
+       "op": "put",
+       "id": "cp3",
+       "piece": "compound",
+       "at": "full",
+       "a": "bird",
+       "b": "house",
+       "joined": true,
+       "ia": "bird",
+       "ib": "house"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is a birdhouse?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A birdhouse is...",
+      "must": true,
+      "options": [
+       {
+        "id": "big",
+        "t": "a big bird",
+        "hear": "a big bird"
+       },
+       {
+        "id": "house",
+        "t": "a house for birds",
+        "hear": "a house for birds"
+       }
+      ],
+      "right": "house",
+      "hint": "Bird and house.",
+      "not_yet": "Not quite yet. Split it into bird and house.",
+      "then": [
+       {
+        "op": "split",
+        "id": "cp3"
+       }
+      ],
+      "after": [
+       {
+        "t": "A house for birds!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Two small words make one big word."
+    }
+   ]
+  }
+ ]
+}

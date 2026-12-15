@@ -1,0 +1,355 @@
+{
+ "id": "l-2-4-1",
+ "tag": "READING · WORD CLUES",
+ "title": "The sentence helps",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.4-1",
+  "name": "Use sentence context as a clue",
+  "slip": "Guesses a word without reading the rest of the sentence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A narrow path",
+  "problem": "\"The path was so narrow that only one person could fit.\" What does narrow mean?",
+  "kid_answer": "",
+  "answer": "not wide",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't know a word? Read the whole sentence. The other words give clues.",
+ "end": "Narrow means not wide!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a new word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "cc",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "The path was so narrow that only one person could fit.",
+         "word": "narrow",
+         "clues": [
+          [
+           6,
+           10
+          ]
+         ],
+         "kind": "hint",
+         "meaning": "?"
+        }
+       ]
+      },
+      "What does narrow mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does narrow mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Narrow means...",
+      "options": [
+       {
+        "id": "long",
+        "t": "very long",
+        "hear": "very long"
+       },
+       {
+        "id": "wide",
+        "t": "not wide",
+        "hear": "not wide"
+       }
+      ],
+      "right": "wide",
+      "hint": "How many people could fit?",
+      "reply": {
+       "long": [
+        "Lots of kids guess without reading the rest.",
+        "But the sentence says only one person could fit."
+       ],
+       "wide": "Yes! Let's find the clue."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the word we don't know: narrow.",
+       "do": [
+        {
+         "op": "word",
+         "id": "cc",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Read on. Only one person could fit. That's our clue.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "cc",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "If only one person fits, the path isn't wide. Narrow means not wide.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "cc",
+         "value": "not wide",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cc"
+      },
+      {
+       "op": "put",
+       "id": "cc2",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "He was exhausted after the long race.",
+       "word": "exhausted",
+       "clues": [
+        [
+         3,
+         6
+        ]
+       ],
+       "kind": "hint",
+       "meaning": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! He was exhausted after the long race. What does exhausted mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exhausted means...",
+      "must": true,
+      "options": [
+       {
+        "id": "happy",
+        "t": "very happy",
+        "hear": "very happy"
+       },
+       {
+        "id": "tired",
+        "t": "very tired",
+        "hear": "very tired"
+       }
+      ],
+      "right": "tired",
+      "hint": "How do you feel after a long race?",
+      "not_yet": "Not quite yet. Read the clue: after the long race.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "cc2"
+       },
+       {
+        "op": "fill",
+        "id": "cc2",
+        "value": "very tired"
+       }
+      ],
+      "after": "Very tired!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't know a word? Read the whole sentence. The other words give clues!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cc2"
+      },
+      {
+       "op": "put",
+       "id": "cc3",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "The path was so narrow that only one person could fit.",
+       "word": "narrow",
+       "clues": [
+        [
+         6,
+         10
+        ]
+       ],
+       "kind": "hint",
+       "meaning": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does narrow mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "Narrow means...",
+      "tiles": [
+       "very long",
+       "not wide",
+       "very old"
+      ],
+      "right": "not wide",
+      "into": {
+       "id": "cc3",
+       "slot": "meaning"
+      },
+      "hint": "Only one person could fit.",
+      "not_yet": "Not quite yet. Read the clue: only one person could fit.",
+      "after": [
+       {
+        "t": "Narrow means not wide!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Read the whole sentence for clues."
+    }
+   ]
+  }
+ ]
+}

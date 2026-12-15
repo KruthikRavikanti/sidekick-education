@@ -1,0 +1,360 @@
+{
+ "id": "l-2-3-1",
+ "tag": "WRITING · FORMAL OR NOT",
+ "title": "Who are you talking to?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.3-1",
+  "name": "Compare formal and informal uses of English",
+  "slip": "Uses texting talk in school writing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Good morning",
+  "problem": "Which is formal: \"Hey, what's up?\" or \"Good morning, Mrs. Lee.\"?",
+  "kid_answer": "",
+  "answer": "Good morning, Mrs. Lee.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Friends get informal words. Teachers and school writing get formal words.",
+ "end": "Good morning, Mrs. Lee!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two ways to say hi.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "register",
+         "at": "full",
+         "cards": [
+          "Hey, what's up?",
+          "Good morning, Mrs. Lee."
+         ]
+        }
+       ]
+      },
+      "Two ways to say hi. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which would you say to your teacher?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "To your teacher",
+      "options": [
+       {
+        "id": "hey",
+        "t": "Hey, what's up?",
+        "hear": "Hey, what's up"
+       },
+       {
+        "id": "gm",
+        "t": "Good morning!",
+        "hear": "Good morning!"
+       }
+      ],
+      "right": "gm",
+      "hint": "Think about who you're talking to.",
+      "reply": {
+       "hey": [
+        "Lots of kids talk to everyone the same way.",
+        "Hey, what's up is great for friends. For a teacher, use formal words."
+       ],
+       "gm": "Yes! Let's sort them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Saying good morning to your teacher is formal. It's for teachers, grown-ups, and school writing.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "r",
+         "card": "Good morning, Mrs. Lee.",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Hey, what's up is informal. It's for friends and family.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "r",
+         "card": "Hey, what's up?",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Gimme that book is informal too. For a teacher, say: May I please have that book?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "r"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "gimme that book",
+          "May I please have that book?"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "r2",
+       "piece": "register",
+       "at": "full",
+       "cards": [
+        "Thank you for your help.",
+        "See ya!",
+        "May I have a turn?",
+        "Gimme it!"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them. Formal or informal?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Formal or informal?",
+      "on": "r2",
+      "right": {
+       "Thank you for your help.": 0,
+       "See ya!": 1,
+       "May I have a turn?": 0,
+       "Gimme it!": 1
+      },
+      "hint": "Would you say it to your principal?",
+      "not_yet": "Not quite yet. Formal is how you'd talk to your principal.",
+      "after": "Nice sorting!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Friends get informal words. Teachers and school writing get formal words!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r2"
+      },
+      {
+       "op": "put",
+       "id": "r3",
+       "piece": "register",
+       "at": "full",
+       "cards": [
+        "Hey, what's up?",
+        "Good morning, Mrs. Lee."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which would you say to your teacher?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "To your teacher",
+      "must": true,
+      "options": [
+       {
+        "id": "hey",
+        "t": "Hey, what's up?",
+        "hear": "Hey, what's up"
+       },
+       {
+        "id": "gm",
+        "t": "Good morning!",
+        "hear": "Good morning!"
+       }
+      ],
+      "right": "gm",
+      "hint": "She's your teacher.",
+      "not_yet": "Not quite yet. For a teacher, pick the formal one.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "r3"
+       },
+       {
+        "op": "put",
+        "id": "r4",
+        "piece": "register",
+        "at": "full",
+        "cards": [
+         "Hey, what's up?",
+         "Good morning, Mrs. Lee."
+        ]
+       },
+       {
+        "op": "drop",
+        "id": "r4",
+        "card": "Good morning, Mrs. Lee.",
+        "bin": 0
+       }
+      ],
+      "after": [
+       {
+        "t": "Good morning, Mrs. Lee!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Match your words to who you're talking to."
+    }
+   ]
+  }
+ ]
+}

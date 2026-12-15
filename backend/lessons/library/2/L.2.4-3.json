@@ -1,0 +1,426 @@
+{
+ "id": "l-2-4-3",
+ "tag": "READING · WORD INSIDE",
+ "title": "Find the word you know",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.4-3",
+  "name": "Use a known root to find meaning of an unknown word (addition/additional)",
+  "slip": "Doesn't look for the word inside the word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Actor",
+  "problem": "If \"act\" means to do, what is an \"actor\"?",
+  "kid_answer": "",
+  "answer": "someone who acts",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A long word? Look for a word you know inside it.",
+ "end": "Someone who acts!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "act",
+          "actor"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Act means to do. What is an actor? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is an actor?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An actor is...",
+      "options": [
+       {
+        "id": "play",
+        "t": "a play",
+        "hear": "a play"
+       },
+       {
+        "id": "who",
+        "t": "someone who acts",
+        "hear": "someone who acts"
+       }
+      ],
+      "right": "who",
+      "hint": "Look inside: act.",
+      "reply": {
+       "play": [
+        "Lots of kids treat a long word as all new.",
+        "But look inside actor. There's act, a word you know!"
+       ],
+       "who": "Yes! Let's see how."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "act",
+         "kind": "base",
+         "means": "do"
+        },
+        {
+         "t": "or",
+         "kind": "suffix"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Find the word you know inside: act.",
+       "do": [
+        {
+         "op": "split",
+         "id": "p",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "or at the end means a person who.",
+       "do": [
+        {
+         "op": "means",
+         "id": "p",
+         "i": 1,
+         "text": "a person who",
+         "when": 0.3
+        }
+       ]
+      },
+      "So an actor is someone who acts.",
+      {
+       "t": "Same with teach. A teacher is someone who teaches.",
+       "do": [
+        {
+         "op": "swap",
+         "id": "p",
+         "i": 0,
+         "t": "teach",
+         "means": "help learn",
+         "when": 0.2
+        },
+        {
+         "op": "swap",
+         "id": "p",
+         "i": 1,
+         "t": "er",
+         "means": "a person who",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "paint",
+        "painter"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the word inside. What is a painter?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A painter is...",
+      "must": true,
+      "options": [
+       {
+        "id": "who",
+        "t": "someone who paints",
+        "hear": "someone who paints"
+       },
+       {
+        "id": "can",
+        "t": "a paint can",
+        "hear": "a paint can"
+       }
+      ],
+      "right": "who",
+      "hint": "Look inside: paint.",
+      "not_yet": "Not quite yet. er at the end means a person who.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "p2",
+        "piece": "wordparts",
+        "at": "full",
+        "parts": [
+         {
+          "t": "paint",
+          "kind": "base"
+         },
+         {
+          "t": "er",
+          "kind": "suffix",
+          "means": "a person who"
+         }
+        ]
+       },
+       {
+        "op": "split",
+        "id": "p2"
+       }
+      ],
+      "after": "Someone who paints!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A long word? Look for a word you know inside it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "act",
+        "actor"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is an actor?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An actor is...",
+      "must": true,
+      "options": [
+       {
+        "id": "play",
+        "t": "a play",
+        "hear": "a play"
+       },
+       {
+        "id": "who",
+        "t": "someone who acts",
+        "hear": "someone who acts"
+       }
+      ],
+      "right": "who",
+      "hint": "Find act inside.",
+      "not_yet": "Not quite yet. Look inside actor for a word you know.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "p3",
+        "piece": "wordparts",
+        "at": "full",
+        "parts": [
+         {
+          "t": "act",
+          "kind": "base",
+          "means": "do"
+         },
+         {
+          "t": "or",
+          "kind": "suffix",
+          "means": "a person who"
+         }
+        ]
+       },
+       {
+        "op": "split",
+        "id": "p3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Someone who acts!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look for the word you know inside."
+    }
+   ]
+  }
+ ]
+}

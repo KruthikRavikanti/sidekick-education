@@ -1,0 +1,404 @@
+{
+ "id": "l-2-4-2",
+ "tag": "READING · WORD STARTS",
+ "title": "Un means not",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.4-2",
+  "name": "Use prefixes to find meaning (happy/unhappy)",
+  "slip": "Ignores the beginning of the word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Unhappy",
+  "problem": "What does \"unhappy\" mean?",
+  "kid_answer": "",
+  "answer": "not happy",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look at the start of a word. un means not. re means again. pre means before.",
+ "end": "Not happy!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "unhappy"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What does unhappy mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What does unhappy mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Unhappy means...",
+      "options": [
+       {
+        "id": "very",
+        "t": "very happy",
+        "hear": "very happy"
+       },
+       {
+        "id": "not",
+        "t": "not happy",
+        "hear": "not happy"
+       }
+      ],
+      "right": "not",
+      "hint": "Look at the start: un.",
+      "reply": {
+       "very": [
+        "Lots of kids see happy and stop there.",
+        "But the start, un, changes the meaning."
+       ],
+       "not": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "un",
+         "kind": "prefix"
+        },
+        {
+         "t": "happy",
+         "kind": "base"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Unhappy has two parts: un and happy.",
+       "do": [
+        {
+         "op": "split",
+         "id": "p",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "un means not.",
+       "do": [
+        {
+         "op": "means",
+         "id": "p",
+         "i": 0,
+         "text": "not",
+         "when": 0.3
+        }
+       ]
+      },
+      "So unhappy means not happy.",
+      {
+       "t": "re means again. Retell means tell again.",
+       "do": [
+        {
+         "op": "swap",
+         "id": "p",
+         "i": 0,
+         "t": "re",
+         "means": "again",
+         "when": 0.2
+        },
+        {
+         "op": "swap",
+         "id": "p",
+         "i": 1,
+         "t": "tell",
+         "means": "",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "pre",
+         "kind": "prefix",
+         "means": "before"
+        },
+        {
+         "t": "heat",
+         "kind": "base"
+        }
+       ]
+      },
+      {
+       "op": "split",
+       "id": "p2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! pre means before. What does preheat mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Preheat means...",
+      "must": true,
+      "options": [
+       {
+        "id": "before",
+        "t": "heat before",
+        "hear": "heat before"
+       },
+       {
+        "id": "again",
+        "t": "heat again",
+        "hear": "heat again"
+       }
+      ],
+      "right": "before",
+      "hint": "pre means before.",
+      "not_yet": "Not quite yet. pre means before, not again.",
+      "then": [
+       {
+        "op": "means",
+        "id": "p2",
+        "i": 0,
+        "text": "before"
+       }
+      ],
+      "after": "Heat before! Like heating the oven before you bake."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look at the start of a word. un means not. re means again. pre means before!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "un",
+         "kind": "prefix"
+        },
+        {
+         "t": "happy",
+         "kind": "base"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does unhappy mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Unhappy means...",
+      "must": true,
+      "options": [
+       {
+        "id": "very",
+        "t": "very happy",
+        "hear": "very happy"
+       },
+       {
+        "id": "not",
+        "t": "not happy",
+        "hear": "not happy"
+       }
+      ],
+      "right": "not",
+      "hint": "un means not.",
+      "not_yet": "Not quite yet. un at the start means not.",
+      "then": [
+       {
+        "op": "split",
+        "id": "p3"
+       },
+       {
+        "op": "means",
+        "id": "p3",
+        "i": 0,
+        "text": "not"
+       }
+      ],
+      "after": [
+       {
+        "t": "Not happy!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check the start of the word."
+    }
+   ]
+  }
+ ]
+}

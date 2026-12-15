@@ -1,0 +1,370 @@
+{
+ "id": "l-2-5-2",
+ "tag": "READING · SHADES OF MEANING",
+ "title": "Soft to strong",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.2.5-2",
+  "name": "Tell shades of meaning (toss, throw, hurl; thin, slender, skinny)",
+  "slip": "Thinks words that are alike mean exactly the same"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Toss, throw, hurl",
+  "problem": "Order from weakest to strongest: toss, hurl, throw.",
+  "kid_answer": "",
+  "answer": "toss, throw, hurl",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Words that are alike can be soft or strong. Picture each one.",
+ "end": "Toss, throw, hurl!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "toss",
+          "hurl",
+          "throw"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Toss, hurl, throw. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do toss, hurl, and throw mean exactly the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exactly the same?",
+      "options": [
+       {
+        "id": "same",
+        "t": "all the same",
+        "hear": "all the same"
+       },
+       {
+        "id": "diff",
+        "t": "a bit different",
+        "hear": "a bit different"
+       }
+      ],
+      "right": "diff",
+      "hint": "Picture each one.",
+      "reply": {
+       "same": [
+        "Lots of kids think they're exactly the same.",
+        "They're alike, but some are softer and some are stronger."
+       ],
+       "diff": "Yes! Let's line them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "shades",
+       "at": "full",
+       "words": [
+        "toss",
+        "throw",
+        "hurl"
+       ],
+       "ends": [
+        "a little",
+        "a lot"
+       ],
+       "big": true,
+       "open": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Toss is gentle, like tossing a ball to a friend.",
+      {
+       "t": "Throw is harder.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "s1",
+         "value": "throw",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Hurl is as hard as you can!",
+       "do": [
+        {
+         "op": "fill",
+         "id": "s",
+         "slot": "s2",
+         "value": "hurl",
+         "when": 0.3
+        },
+        {
+         "op": "ends",
+         "id": "s",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "shades",
+       "at": "full",
+       "words": [
+        "warm",
+        "hot",
+        "boiling"
+       ],
+       "ends": [
+        "a little",
+        "a lot"
+       ],
+       "big": true,
+       "open": []
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Put them in order, from a little hot to a lot."
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "A little to a lot",
+      "items": [
+       "hot",
+       "boiling",
+       "warm"
+      ],
+      "right": [
+       2,
+       0,
+       1
+      ],
+      "into": {
+       "id": "s2"
+      },
+      "hint": "Which is the least hot?",
+      "not_yet": "Not quite yet. Start with the least hot.",
+      "after": "Warm, hot, boiling!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Words that are alike can be soft or strong. Picture each one!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "shades",
+       "at": "full",
+       "words": [
+        "toss",
+        "throw",
+        "hurl"
+       ],
+       "ends": [
+        "a little",
+        "a lot"
+       ],
+       "big": true,
+       "open": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Put them in order, softest to strongest."
+     ]
+    },
+    {
+     "turn": {
+      "type": "order",
+      "ask": "Softest to strongest",
+      "items": [
+       "hurl",
+       "toss",
+       "throw"
+      ],
+      "right": [
+       1,
+       2,
+       0
+      ],
+      "into": {
+       "id": "s3"
+      },
+      "hint": "Start with the gentlest.",
+      "not_yet": "Not quite yet. Start with the gentlest one.",
+      "after": [
+       {
+        "t": "Toss, throw, hurl!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Alike words can be soft or strong."
+    }
+   ]
+  }
+ ]
+}
