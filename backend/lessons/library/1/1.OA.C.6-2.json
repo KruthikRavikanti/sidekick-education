@@ -1,0 +1,415 @@
+{
+ "id": "1-oa-c-6-2",
+ "tag": "MATH · MAKE A TEN",
+ "title": "Fill up to 10, then add the rest",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.C.6-2",
+  "name": "Make ten to add (8 + 6 = 8 + 2 + 4)",
+  "slip": "Breaks apart the wrong number when making ten"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Make a ten",
+  "problem": "8 + 6 = ?",
+  "kid_answer": "",
+  "answer": "14",
+  "open": true
+ },
+ "facts": [
+  "8 + 2 = 10",
+  "10 + 4 = 14",
+  "8 + 6 = 14",
+  "2 + 4 = 6",
+  "9 + 1 = 10",
+  "1 + 4 = 5",
+  "9 + 5 = 14",
+  "10 + 3 = 13",
+  "10 + 5 = 15"
+ ],
+ "trick": "Fill the bigger number up to 10. Break the other number to do it.",
+ "end": "14! 10 and 4.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 8 and 6 on ten frames.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "counters",
+         "at": "full",
+         "groups": [
+          {
+           "n": 8,
+           "label": "8"
+          },
+          {
+           "n": 6,
+           "label": "6",
+           "color": "sun"
+          }
+         ],
+         "layout": "tenframe"
+        }
+       ]
+      },
+      "8 plus 6. Let's make a ten. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To make a ten, which number do we break apart?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Break apart which?",
+      "options": [
+       {
+        "id": "eight",
+        "t": "the 8",
+        "hear": "the 8"
+       },
+       {
+        "id": "six",
+        "t": "the 6",
+        "hear": "the 6"
+       }
+      ],
+      "right": "six",
+      "hint": "The 8 needs 2 more to be 10. Where do the 2 come from?",
+      "reply": {
+       "eight": [
+        "Lots of kids break apart the 8.",
+        "We fill the 8 up to 10. So we borrow 2 from the 6."
+       ],
+       "six": "Yes! Let's fill up the 8."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "8 needs 2 more to make 10.",
+      {
+       "t": "Take 2 from the 6 and fill the frame.",
+       "do": [
+        {
+         "op": "move",
+         "id": "c",
+         "from": 1,
+         "to": 0,
+         "n": 2,
+         "when": 0.4
+        },
+        {
+         "op": "label",
+         "id": "c",
+         "group": 0,
+         "text": "10",
+         "when": 0.6
+        },
+        {
+         "op": "label",
+         "id": "c",
+         "group": 1,
+         "text": "4",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Now it's a full 10, and 4 left over.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "c",
+         "part": "g0",
+         "style": "glow",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "10 and 4 make 14.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "c",
+         "part": "g0",
+         "style": "off",
+         "when": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "counters",
+       "at": "full",
+       "groups": [
+        {
+         "n": 9,
+         "label": "9"
+        },
+        {
+         "n": 5,
+         "label": "5",
+         "color": "sun"
+        }
+       ],
+       "layout": "tenframe"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 9 plus 5. Fill the 9 up to 10 first."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "9 + 5 = ?",
+      "right": 14,
+      "proof": "9 + 5 = 14",
+      "tiles": [
+       13,
+       14,
+       15
+      ],
+      "slip": 13,
+      "hint": "9 needs 1 more. The 5 becomes 1 and 4.",
+      "not_yet": "Not quite yet. Make 10 with the 9, then add what's left.",
+      "then": [
+       {
+        "op": "move",
+        "id": "c2",
+        "from": 1,
+        "to": 0,
+        "n": 1
+       },
+       {
+        "op": "label",
+        "id": "c2",
+        "group": 0,
+        "text": "10"
+       },
+       {
+        "op": "label",
+        "id": "c2",
+        "group": 1,
+        "text": "4"
+       }
+      ],
+      "after": "14! 10 and 4."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Fill the bigger number up to 10. Break the other number to do it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "counters",
+       "at": "full",
+       "groups": [
+        {
+         "n": 8,
+         "label": "8"
+        },
+        {
+         "n": 6,
+         "label": "6",
+         "color": "sun"
+        }
+       ],
+       "layout": "tenframe"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "8 plus 6. Make a ten."
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "8 + 6 = ?",
+      "right": 14,
+      "proof": "8 + 6 = 14",
+      "tiles": [
+       13,
+       14,
+       15
+      ],
+      "slip": 15,
+      "then": [
+       {
+        "op": "move",
+        "id": "c3",
+        "from": 1,
+        "to": 0,
+        "n": 2
+       },
+       {
+        "op": "label",
+        "id": "c3",
+        "group": 0,
+        "text": "10"
+       },
+       {
+        "op": "label",
+        "id": "c3",
+        "group": 1,
+        "text": "4"
+       }
+      ],
+      "hint": "8 and 2 make 10. 4 are left.",
+      "not_yet": "Not quite yet. Fill the 8 up to 10, then add the rest.",
+      "after": [
+       {
+        "t": "14! 10 and 4.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Making a ten turns hard facts into 10 plus something."
+    }
+   ]
+  }
+ ]
+}

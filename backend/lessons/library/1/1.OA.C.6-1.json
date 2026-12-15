@@ -1,0 +1,395 @@
+{
+ "id": "1-oa-c-6-1",
+ "tag": "MATH · FAST FACTS TO 10",
+ "title": "See it on a ten frame",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.C.6-1",
+  "name": "Add and subtract within 10 fluently",
+  "slip": "Counts every finger from 1 for each fact"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Quick facts",
+  "problem": "6 + 3 = ?",
+  "kid_answer": "",
+  "answer": "9",
+  "open": true
+ },
+ "facts": [
+  "6 + 3 = 9",
+  "10 - 1 = 9",
+  "10 - 4 = 6",
+  "5 + 1 = 6"
+ ],
+ "trick": "Use the ten frame in your head: a full row is 5, a full frame is 10.",
+ "end": "9! One empty box.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 6 and 3 on ten frames.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "counters",
+         "at": "full",
+         "groups": [
+          {
+           "n": 6,
+           "label": "6"
+          },
+          {
+           "n": 3,
+           "label": "3",
+           "color": "sun"
+          }
+         ],
+         "layout": "tenframe"
+        }
+       ]
+      },
+      "6 plus 3. Let's find it fast. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do we have to count every dot from 1?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Count from 1?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "Yes, from 1",
+        "hear": "Yes, count from 1"
+       },
+       {
+        "id": "no",
+        "t": "No, I can see it",
+        "hear": "No, I can see it"
+       }
+      ],
+      "right": "no",
+      "hint": "A full row on a ten frame is 5.",
+      "reply": {
+       "yes": [
+        "Lots of kids count every one from 1.",
+        "A ten frame helps you see numbers fast, no counting needed."
+       ],
+       "no": "Yes! Let's see it fast."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "A ten frame has 10 boxes, two rows of 5.",
+      {
+       "t": "6 is a full row of 5, and 1 more.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "c",
+         "part": "g0",
+         "style": "glow",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Put the 3 in the frame too.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "c",
+         "part": "g0",
+         "style": "off",
+         "when": 0.05
+        },
+        {
+         "op": "move",
+         "id": "c",
+         "from": 1,
+         "to": 0,
+         "n": 3,
+         "when": 0.4
+        },
+        {
+         "op": "label",
+         "id": "c",
+         "group": 0,
+         "text": "6 + 3",
+         "when": 0.6
+        },
+        {
+         "op": "label",
+         "id": "c",
+         "group": 1,
+         "text": "",
+         "when": 0.6
+        }
+       ]
+      },
+      "Now just one box is empty. One less than 10 is 9.",
+      "6 plus 3 is 9. No counting from 1!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "counters",
+       "at": "full",
+       "groups": [
+        {
+         "n": 10,
+         "label": "10"
+        }
+       ],
+       "layout": "tenframe"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A full frame is 10. Take away 4. How many are left?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "10 - 4 = ?",
+      "right": 6,
+      "proof": "10 - 4 = 6",
+      "tiles": [
+       4,
+       6,
+       14
+      ],
+      "slip": 4,
+      "hint": "After taking 4, there's one full row and 1 more.",
+      "not_yet": "Not quite yet. That's how many we took. How many stay in the frame?",
+      "then": [
+       {
+        "op": "take",
+        "id": "c2",
+        "group": 0,
+        "n": 4
+       },
+       {
+        "op": "label",
+        "id": "c2",
+        "group": 0,
+        "text": "10 - 4"
+       }
+      ],
+      "after": "6! A full row of 5, and 1 more."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Use the ten frame in your head: a full row is 5, a full frame is 10!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "counters",
+       "at": "full",
+       "groups": [
+        {
+         "n": 6,
+         "label": "6"
+        },
+        {
+         "n": 3,
+         "label": "3",
+         "color": "sun"
+        }
+       ],
+       "layout": "tenframe"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "6 plus 3. What is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "6 + 3 = ?",
+      "right": 9,
+      "proof": "6 + 3 = 9",
+      "tiles": [
+       8,
+       9,
+       10
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "move",
+        "id": "c3",
+        "from": 1,
+        "to": 0,
+        "n": 3
+       },
+       {
+        "op": "label",
+        "id": "c3",
+        "group": 0,
+        "text": "6 + 3"
+       },
+       {
+        "op": "label",
+        "id": "c3",
+        "group": 1,
+        "text": ""
+       }
+      ],
+      "hint": "Put them together in one frame. How many empty boxes?",
+      "not_yet": "Not quite yet. One box is still empty. One less than 10?",
+      "after": [
+       {
+        "t": "9! One empty box.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Picture the ten frame. You can see facts without counting."
+    }
+   ]
+  }
+ ]
+}

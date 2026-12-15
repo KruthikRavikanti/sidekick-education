@@ -1,0 +1,323 @@
+{
+ "id": "1-oa-c-6-4",
+ "tag": "MATH · SUBTRACT THROUGH TEN",
+ "title": "Back to 10, then a little more",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.C.6-4",
+  "name": "Use known facts to subtract (13 - 4 = 13 - 3 - 1)",
+  "slip": "Takes part away, then adds the rest back"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Through ten",
+  "problem": "13 - 4 = ?",
+  "kid_answer": "",
+  "answer": "9",
+  "open": true
+ },
+ "facts": [
+  "13 - 3 = 10",
+  "10 - 1 = 9",
+  "13 - 4 = 9",
+  "3 + 1 = 4",
+  "15 - 5 = 10",
+  "10 - 2 = 8",
+  "15 - 7 = 8",
+  "10 + 1 = 11",
+  "5 + 2 = 7",
+  "9 - 1 = 8",
+  "10 - 1 = 9",
+  "11 - 1 = 10",
+  "12 - 1 = 11",
+  "13 - 1 = 12",
+  "14 - 1 = 13",
+  "15 - 1 = 14"
+ ],
+ "trick": "Take away to get to 10 first. Then take away the rest. Keep taking!",
+ "end": "9! 13, back to 10, then 1 more back.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 13 on a number path.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "np",
+         "piece": "numberpath",
+         "at": "full",
+         "to": 15,
+         "on": 13
+        }
+       ]
+      },
+      "13 minus 4. Let's go back to 10 first. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "13 minus 3 is 10. We still need to take away 1 more. What do we do with it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The last 1?",
+      "options": [
+       {
+        "id": "add",
+        "t": "add it: 11",
+        "hear": "add it, 11"
+       },
+       {
+        "id": "take",
+        "t": "take it: 9",
+        "hear": "take it away, 9"
+       }
+      ],
+      "right": "take",
+      "hint": "We're taking away 4. Is the last 1 taken or added?",
+      "reply": {
+       "add": [
+        "Lots of kids add the leftover back on.",
+        "But we're taking away 4 in all. The last 1 gets taken away too."
+       ],
+       "take": "Yes! Keep taking away."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "4 is 3 and 1.",
+      {
+       "t": "Take away 3 to get to 10.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "np",
+         "n": -3,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Then take away 1 more: 9.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "np",
+         "n": -1,
+         "when": 0.4
+        }
+       ]
+      },
+      "13 minus 4 is 9. Both parts of the 4 get taken away."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "np"
+      },
+      {
+       "op": "put",
+       "id": "np2",
+       "piece": "numberpath",
+       "at": "full",
+       "to": 16,
+       "on": 15
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 15 minus 7. Take away 5 to get to 10, then 2 more. Hop back."
+    },
+    {
+     "turn": {
+      "type": "adjust",
+      "ask": "15 - 7",
+      "on": "np2",
+      "right": 8,
+      "hint": "Back 5 to 10, then back 2 more.",
+      "not_yet": "Not quite yet. Hop back 7 in all from 15.",
+      "after": "8! 15, back to 10, then back 2."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Take away to get to 10 first. Then take away the rest. Keep taking!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "np2"
+      },
+      {
+       "op": "put",
+       "id": "np3",
+       "piece": "numberpath",
+       "at": "full",
+       "to": 15,
+       "on": 13
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "13 minus 4. What is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "13 - 4 = ?",
+      "right": 9,
+      "proof": "13 - 4 = 9",
+      "tiles": [
+       11,
+       9,
+       10
+      ],
+      "slip": 11,
+      "then": [
+       {
+        "op": "hop",
+        "id": "np3",
+        "n": -4
+       }
+      ],
+      "hint": "13 minus 3 is 10. Then take away 1 more.",
+      "not_yet": "Not quite yet. After 10, take the last 1 away, don't add it.",
+      "after": [
+       {
+        "t": "9! 13, back to 10, then 1 more back.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Get to 10 first, then keep taking away."
+    }
+   ]
+  }
+ ]
+}

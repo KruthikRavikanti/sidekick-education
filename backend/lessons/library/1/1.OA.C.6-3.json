@@ -1,0 +1,377 @@
+{
+ "id": "1-oa-c-6-3",
+ "tag": "MATH · NEAR DOUBLES",
+ "title": "Use a double, then one more",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "1.OA.C.6-3",
+  "name": "Use doubles and near doubles (6 + 7 = 6 + 6 + 1)",
+  "slip": "Fixes the double the wrong way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Near doubles",
+  "problem": "6 + 7 = ?",
+  "kid_answer": "",
+  "answer": "13",
+  "open": true
+ },
+ "facts": [
+  "6 + 6 = 12",
+  "12 + 1 = 13",
+  "6 + 7 = 13",
+  "8 + 8 = 16",
+  "16 + 1 = 17",
+  "8 + 9 = 17",
+  "7 + 7 = 14"
+ ],
+ "trick": "Find the double. Then add the one extra.",
+ "end": "13! Double 6, plus 1.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 6 dots and 7 dots.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "matchrows",
+         "at": "full",
+         "rows": [
+          {
+           "n": 6,
+           "icon": "dot",
+           "label": "6"
+          },
+          {
+           "n": 7,
+           "icon": "dot",
+           "label": "7"
+          }
+         ]
+        }
+       ]
+      },
+      "6 plus 7. They're almost a double! Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What do you think 6 plus 7 is?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "6 + 7 = ?",
+      "options": [
+       {
+        "id": "twelve",
+        "t": "12",
+        "hear": "12"
+       },
+       {
+        "id": "right",
+        "t": "13",
+        "hear": "13"
+       }
+      ],
+      "right": "right",
+      "hint": "7 is one more than 6.",
+      "reply": {
+       "twelve": [
+        "6 plus 6 is 12, so lots of kids stop there.",
+        "But 7 is one more than 6. So add 1 more."
+       ],
+       "right": "Yes! Let's see the double inside."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Match the 6 with 6 from the 7.",
+       "do": [
+        {
+         "op": "line",
+         "id": "m",
+         "when": 0.1
+        },
+        {
+         "op": "pair",
+         "id": "m",
+         "when": 0.4
+        }
+       ]
+      },
+      "6 and 6 is a double: 12.",
+      {
+       "t": "One dot has no partner. That's the extra 1.",
+       "do": [
+        {
+         "op": "extra",
+         "id": "m",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      },
+      "12 and 1 more is 13."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m"
+      },
+      {
+       "op": "put",
+       "id": "m2",
+       "piece": "matchrows",
+       "at": "full",
+       "rows": [
+        {
+         "n": 8,
+         "icon": "dot",
+         "label": "8"
+        },
+        {
+         "n": 9,
+         "icon": "dot",
+         "label": "9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 8 plus 9. Use double 8, then add one more."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "8 + 9 = ?",
+      "right": 17,
+      "proof": "8 + 9 = 17",
+      "tiles": [
+       16,
+       17,
+       18
+      ],
+      "slip": 16,
+      "hint": "8 plus 8 is 16. Then 1 more.",
+      "not_yet": "Not quite yet. Don't forget the extra 1.",
+      "then": [
+       {
+        "op": "line",
+        "id": "m2"
+       },
+       {
+        "op": "pair",
+        "id": "m2"
+       },
+       {
+        "op": "extra",
+        "id": "m2",
+        "show": true
+       }
+      ],
+      "after": "17! Double 8 is 16, and 1 more."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the double. Then add the one extra!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m2"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "matchrows",
+       "at": "full",
+       "rows": [
+        {
+         "n": 6,
+         "icon": "dot",
+         "label": "6"
+        },
+        {
+         "n": 7,
+         "icon": "dot",
+         "label": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "6 plus 7. What is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "6 + 7 = ?",
+      "right": 13,
+      "proof": "6 + 7 = 13",
+      "tiles": [
+       12,
+       13,
+       14
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "line",
+        "id": "m3"
+       },
+       {
+        "op": "pair",
+        "id": "m3"
+       },
+       {
+        "op": "extra",
+        "id": "m3",
+        "show": true
+       }
+      ],
+      "hint": "Double 6 is 12. Add the extra 1.",
+      "not_yet": "Not quite yet. 7 is one more than 6. Add 1 to the double.",
+      "after": [
+       {
+        "t": "13! Double 6, plus 1.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Doubles you know help with near doubles."
+    }
+   ]
+  }
+ ]
+}

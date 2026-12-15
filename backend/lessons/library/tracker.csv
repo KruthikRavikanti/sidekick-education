@@ -173,10 +173,10 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 172,1.OA.B.4-2,1,Math,Operations & Algebraic Thinking,Subtraction as finding a missing addend,Use fact families to check answers,done,1/1.OA.B.4-2.json,pass,pass,2026-12-15 00:44,fact family: whole first when taking away
 173,1.OA.C.5-1,1,Math,Operations & Algebraic Thinking,Count on and count back,Count on from the larger addend,done,1/1.OA.C.5-1.json,pass,pass,2026-12-15 00:43,"count on: start on 8, count hops"
 174,1.OA.C.5-2,1,Math,Operations & Algebraic Thinking,Count on and count back,Count back to subtract small numbers,done,1/1.OA.C.5-2.json,pass,pass,2026-12-15 00:44,"count back: hops, not the start"
-175,1.OA.C.6-1,1,Math,Operations & Algebraic Thinking,Add and subtract within 20,Add and subtract within 10 fluently,todo,1/1.OA.C.6-1.json,,,,
-176,1.OA.C.6-2,1,Math,Operations & Algebraic Thinking,Add and subtract within 20,Make ten to add (8 + 6 = 8 + 2 + 4),todo,1/1.OA.C.6-2.json,,,,
-177,1.OA.C.6-3,1,Math,Operations & Algebraic Thinking,Add and subtract within 20,Use doubles and near doubles (6 + 7 = 6 + 6 + 1),todo,1/1.OA.C.6-3.json,,,,
-178,1.OA.C.6-4,1,Math,Operations & Algebraic Thinking,Add and subtract within 20,Use known facts to subtract (13 - 4 = 13 - 3 - 1),todo,1/1.OA.C.6-4.json,,,,
+175,1.OA.C.6-1,1,Math,Operations & Algebraic Thinking,Add and subtract within 20,Add and subtract within 10 fluently,done,1/1.OA.C.6-1.json,pass,pass,2026-12-15 00:48,ten frame: see facts without counting
+176,1.OA.C.6-2,1,Math,Operations & Algebraic Thinking,Add and subtract within 20,Make ten to add (8 + 6 = 8 + 2 + 4),done,1/1.OA.C.6-2.json,pass,pass,2026-12-15 00:48,make ten: break apart the 6
+177,1.OA.C.6-3,1,Math,Operations & Algebraic Thinking,Add and subtract within 20,Use doubles and near doubles (6 + 7 = 6 + 6 + 1),done,1/1.OA.C.6-3.json,pass,pass,2026-12-15 00:46,near doubles with matchrows
+178,1.OA.C.6-4,1,Math,Operations & Algebraic Thinking,Add and subtract within 20,Use known facts to subtract (13 - 4 = 13 - 3 - 1),done,1/1.OA.C.6-4.json,pass,pass,2026-12-15 00:47,subtract back through ten
 179,1.OA.D.7-1,1,Math,Operations & Algebraic Thinking,Meaning of the equal sign,Know = means 'the same amount as',todo,1/1.OA.D.7-1.json,,,,
 180,1.OA.D.7-2,1,Math,Operations & Algebraic Thinking,Meaning of the equal sign,"Judge equations true or false (6 = 6, 5 + 2 = 2 + 5)",todo,1/1.OA.D.7-2.json,,,,
 181,1.OA.D.7-3,1,Math,Operations & Algebraic Thinking,Meaning of the equal sign,Read equations written in different formats,todo,1/1.OA.D.7-3.json,,,,
