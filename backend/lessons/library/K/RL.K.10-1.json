@@ -1,0 +1,78 @@
+{
+  "id": "rl-k-10-1",
+  "tag": "READING · READ ALONG",
+  "title": "Join in on the line that comes back",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RL.K.10-1", "name": "Engage in group reading activities with purpose and understanding", "slip": "Listens without following along"},
+  "source": {"label": "A problem like yours", "title": "Read along", "problem": "Which line keeps coming back in the story?", "kid_answer": "", "answer": "Knock, knock! Who is at the door?", "open": true},
+  "facts": [],
+  "trick": "Listen for the line that comes back. Then say it with the reader.",
+  "end": "Knock, knock! Who is at the door? You joined in!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Listen to this story.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "pm", "piece": "poem", "at": "full", "lines": ["Knock, knock! Who is at the door?", "It is a cat.", "Knock, knock! Who is at the door?", "It is a dog.", "Knock, knock! Who is at the door?", "It is Grandma!"], "size": "small"}]},
+        "Knock, knock! Who is at the door? It is a cat. Knock, knock! Who is at the door? It is a dog. Knock, knock! Who is at the door? It is Grandma!",
+        "Which line keeps coming back? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which line did you hear again and again?"},
+      {"turn": {"type": "choose", "ask": "Which line comes back?",
+        "options": [{"id": "cat", "t": "It is a cat.", "hear": "It is a cat."}, {"id": "knock", "t": "Knock, knock!", "hear": "Knock, knock! Who is at the door?"}],
+        "right": "knock",
+        "hint": "How many times did you hear it is a cat?",
+        "reply": {
+          "cat": ["The cat came first, so lots of kids remember it.", "But it was only said once. Listen for the line that keeps coming back."],
+          "knock": "Yes! Let's find every time."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Knock, knock! Who is at the door? Here it is.", "do": [{"op": "highlight", "id": "pm", "line": 0, "style": "hl", "when": 0.4}]},
+        {"t": "And here again.", "do": [{"op": "highlight", "id": "pm", "line": 2, "style": "hl", "when": 0.3}]},
+        {"t": "And again!", "do": [{"op": "highlight", "id": "pm", "line": 4, "style": "hl", "when": 0.3}]},
+        "When a line keeps coming back, you can say it with the reader. That's joining in!"
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "pm"}]},
+      {"say": "Your turn! Tap every line where you'd join in."},
+      {"turn": {"type": "tap", "ask": "Tap where to join in", "on": "pm", "right": [0, 2, 4],
+        "hint": "Find every knock, knock.",
+        "not_yet": "Not quite yet. Tap all three knock, knock lines.",
+        "after": "Three times! Knock, knock! Who is at the door?"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Listen for the line that comes back. Then say it with the reader!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "clear", "id": "pm"}]},
+      {"say": ["Now back to the problem.", "It is a dog. What line comes next? Get ready to join in."]},
+      {"turn": {"type": "choose", "ask": "What comes next?", "must": true,
+        "options": [{"id": "grandma", "t": "It is Grandma!", "hear": "It is Grandma!"}, {"id": "knock", "t": "Knock, knock!", "hear": "Knock, knock! Who is at the door?"}],
+        "right": "knock",
+        "hint": "The line that keeps coming back.",
+        "not_yet": "Not quite yet. Before each new visitor, someone knocks.",
+        "then": [{"op": "highlight", "id": "pm", "line": 4, "style": "hl"}],
+        "after": [{"t": "Knock, knock! Who is at the door? You joined in!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Following along means you know what's coming."}
+    ]}
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "rl-k-1-2",
+  "tag": "READING · ASK ABOUT THE STORY",
+  "title": "A question about the story",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RL.K.1-2", "name": "Ask questions about a story", "slip": "Asks a question that isn't about the story"},
+  "source": {"label": "A problem like yours", "title": "Ask it", "problem": "Which is a question about the story of Pip's hat?", "kid_answer": "", "answer": "Where did Pip look?", "open": true},
+  "facts": [],
+  "trick": "Start with who, what or where, and ask about someone or something in the story.",
+  "end": "Where did Pip look? That's about the story!",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Remember Pip's hat?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "Pip's Hat", "sentences": ["Pip the duck lost her hat at the park.", "She looked under a tree.", "Max the dog found it on a bench.", "Pip was so happy!"]}]},
+        "Which is a question about this story? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Which question is about the story?"},
+      {"turn": {"type": "choose", "ask": "About the story?",
+        "options": [{"id": "color", "t": "Your favorite color?", "hear": "What's your favorite color?"}, {"id": "look", "t": "Where did Pip look?", "hear": "Where did Pip look?"}],
+        "right": "look",
+        "hint": "Which one talks about Pip?",
+        "reply": {
+          "color": ["That's a fun question, and lots of kids ask what pops into their head.", "But it's not about the story. Let's find one that is."],
+          "look": "Yes! Let's see what makes it a story question."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "A story question asks about someone or something in the story.",
+        "Where did Pip look? Pip is in the story. So that's a story question.",
+        {"t": "And the story can answer it. She looked under a tree.", "do": [{"op": "light", "id": "ev", "i": 1, "style": "sun", "when": 0.6}]},
+        "Your favorite color isn't in the story. The story can't answer it."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "light", "id": "ev", "i": 1, "style": "none"}]},
+      {"say": "Your turn! Tap every question that's about the story."},
+      {"turn": {"type": "pick", "ask": "Tap story questions",
+        "options": [{"id": "who", "t": "Who found the hat?"}, {"id": "lunch", "t": "What's for lunch?"}, {"id": "feel", "t": "How did Pip feel?"}],
+        "right": ["who", "feel"],
+        "hint": "Does it talk about someone in the story?",
+        "not_yet": "Not quite yet. Lunch isn't in the story.",
+        "after": "Who found the hat, and how did Pip feel. Both are about the story!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Start with who, what or where, and ask about someone or something in the story!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"say": ["Now back to the problem.", "Which is a question about the story of Pip's hat?"]},
+      {"turn": {"type": "choose", "ask": "About the story?", "must": true,
+        "options": [{"id": "color", "t": "Your favorite color?", "hear": "What's your favorite color?"}, {"id": "look", "t": "Where did Pip look?", "hear": "Where did Pip look?"}],
+        "right": "look",
+        "hint": "Which one talks about Pip?",
+        "not_yet": "Not quite yet. Your favorite color isn't in the story.",
+        "after": [{"t": "Where did Pip look? That's about the story!", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Good questions help you understand the story."}
+    ]}
+  ]
+}

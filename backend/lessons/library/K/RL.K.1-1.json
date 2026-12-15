@@ -1,0 +1,78 @@
+{
+  "id": "rl-k-1-1",
+  "tag": "READING · STORY DETAILS",
+  "title": "The story tells where",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "RL.K.1-1", "name": "Answer who, what, where questions about key details", "slip": "Answers from their own life instead of the story"},
+  "source": {"label": "A problem like yours", "title": "Pip's hat", "problem": "Where did Pip lose her hat?", "kid_answer": "", "answer": "at the park", "open": true},
+  "facts": [],
+  "trick": "Who, what, where? Listen back to the story for the answer.",
+  "end": "At the park! The story told us where.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here's a short story.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "ev", "piece": "evidence", "at": "full", "big": true, "question": "Pip's Hat", "sentences": ["Pip the duck lost her hat at the park.", "She looked under a tree.", "Max the dog found it on a bench.", "Pip was so happy!"]}]},
+        "Pip the duck lost her hat at the park. She looked under a tree. Max the dog found it on a bench. Pip was so happy!",
+        "Where did Pip lose her hat? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Where do you think Pip lost her hat?"},
+      {"turn": {"type": "choose", "ask": "Where did Pip lose it?",
+        "options": [{"id": "home", "t": "at home", "hear": "at home"}, {"id": "park", "t": "at the park", "hear": "at the park"}],
+        "right": "park",
+        "hint": "Listen to the first sentence again.",
+        "reply": {
+          "home": ["Lots of kids lose things at home, so that makes sense.", "But the question is about the story. Let's listen back."],
+          "park": "Yes. Let's find where the story says it."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        "Where asks about a place. Let's listen back for a place.",
+        {"t": "Pip the duck lost her hat at the park. There it is!", "do": [{"op": "light", "id": "ev", "i": 0, "style": "sun", "when": 0.5}]},
+        "The answer comes from the story, not from what happens at our house."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "light", "id": "ev", "i": 0, "style": "none"}]},
+      {"say": "Your turn! Who found the hat? Tap the sentence that tells you."},
+      {"turn": {"type": "tap", "ask": "Who found it?", "on": "ev", "right": [2],
+        "hint": "Listen for the word found.",
+        "not_yet": "Not quite yet. Find the sentence with found in it.",
+        "then": [{"op": "light", "id": "ev", "i": 2, "style": "sun"}],
+        "after": "Max the dog found it!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Who, what, where? Listen back to the story for the answer!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "light", "id": "ev", "i": 2, "style": "none"}]},
+      {"say": ["Now back to the problem.", "Where did Pip lose her hat?"]},
+      {"turn": {"type": "choose", "ask": "Where did Pip lose it?", "must": true,
+        "options": [{"id": "home", "t": "at home", "hear": "at home"}, {"id": "park", "t": "at the park", "hear": "at the park"}, {"id": "school", "t": "at school", "hear": "at school"}],
+        "right": "park",
+        "hint": "The first sentence tells where.",
+        "not_yet": "Not quite yet. Listen back: Pip lost her hat at the...",
+        "then": [{"op": "light", "id": "ev", "i": 0, "style": "sun"}],
+        "after": [{"t": "At the park! The story told us where.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "The story holds the answers."}
+    ]}
+  ]
+}

@@ -103,9 +103,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 102,RI.K.7-1,K,Reading/ELA,Reading: Informational Text,Pictures and the text,Describe how illustrations relate to the text,done,K/RI.K.7-1.json,pass,pass,2026-12-14 23:31,picture shows what the words say; storypage bigpic
 103,RI.K.8-1,K,Reading/ELA,Reading: Informational Text,Author's reasons,Identify the reasons an author gives to support points,done,K/RI.K.8-1.json,pass,pass,2026-12-14 23:30,reason answers why; because test
 104,RI.K.9-1,K,Reading/ELA,Reading: Informational Text,Similarities between two texts,Name basic similarities and differences between two texts on the same topic,done,K/RI.K.9-1.json,pass,pass,2026-12-14 23:31,check both books; twotexts and venn
-105,RL.K.1-1,K,Reading/ELA,Reading: Literature,Ask and answer questions about a story,"Answer who, what, where questions about key details with prompting",todo,K/RL.K.1-1.json,,,,
-106,RL.K.1-2,K,Reading/ELA,Reading: Literature,Ask and answer questions about a story,Ask questions about a story,todo,K/RL.K.1-2.json,,,,
-107,RL.K.10-1,K,Reading/ELA,Reading: Literature,Group reading of stories,Engage in group reading activities with purpose and understanding,todo,K/RL.K.10-1.json,,,,
+105,RL.K.1-1,K,Reading/ELA,Reading: Literature,Ask and answer questions about a story,"Answer who, what, where questions about key details with prompting",done,K/RL.K.1-1.json,pass,pass,2026-12-14 23:33,"where from the story, not home; Pip's Hat"
+106,RL.K.1-2,K,Reading/ELA,Reading: Literature,Ask and answer questions about a story,Ask questions about a story,done,K/RL.K.1-2.json,pass,pass,2026-12-14 23:33,story questions name someone in the story
+107,RL.K.10-1,K,Reading/ELA,Reading: Literature,Group reading of stories,Engage in group reading activities with purpose and understanding,done,K/RL.K.10-1.json,pass,pass,2026-12-14 23:34,join in on the repeated line; poem highlight
 108,RL.K.2-1,K,Reading/ELA,Reading: Literature,Retell familiar stories,Retell a story with key details in order,todo,K/RL.K.2-1.json,,,,
 109,RL.K.2-2,K,Reading/ELA,Reading: Literature,Retell familiar stories,"Tell beginning, middle, and end",todo,K/RL.K.2-2.json,,,,
 110,RL.K.3-1,K,Reading/ELA,Reading: Literature,"Characters, setting, major events",Name the characters and setting,todo,K/RL.K.3-1.json,,,,
