@@ -1,0 +1,364 @@
+{
+ "id": "g6-spb5-4",
+ "tag": "DATA · WHICH MEASURE",
+ "title": "Outlier? Use the median",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.SP.B.5-4",
+  "name": "Choose measures that fit the shape of the data",
+  "slip": "Uses the mean when one value is far off"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Five incomes",
+  "problem": "Incomes: 30, 32, 35, 36, 400 (thousands). Which describes a typical value better: mean or median? Symmetric data with no outliers: is the mean a good choice?",
+  "kid_answer": "",
+  "answer": "The median; yes",
+  "open": true
+ },
+ "facts": [
+  "30 + 32 + 35 + 36 + 400 = 533",
+  "533 ÷ 5 = 106.6"
+ ],
+ "trick": "An outlier drags the mean toward it, but the median stays put. With an outlier, use the median. With balanced data and no outliers, the mean works well.",
+ "end": "Outlier? Median!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are five incomes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "datacards",
+         "at": "full",
+         "data": [
+          30,
+          32,
+          35,
+          36,
+          400
+         ]
+        }
+       ]
+      },
+      "Five incomes, in thousands of dollars."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the mean show a typical income here?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is the mean typical?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at the 400.",
+      "reply": {
+       "yes": [
+        "Lots of kids pick the mean.",
+        "But one huge income, 400, drags the mean way up."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The mean is the total shared out: 533 ÷ 5 = 106.6.",
+       "do": [
+        {
+         "op": "mean",
+         "id": "c"
+        }
+       ]
+      },
+      {
+       "t": "But four of the five incomes are from 30 to 36. 106.6 isn't typical at all.",
+       "do": []
+      },
+      {
+       "t": "The median is 35. The outlier can't pull it, so it fits better.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "c"
+        },
+        {
+         "op": "sort",
+         "id": "c",
+         "when": 0.3
+        },
+        {
+         "op": "median",
+         "id": "c",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "d",
+       "piece": "dotplot",
+       "at": "full",
+       "big": true,
+       "min": 1,
+       "max": 9,
+       "step": 1,
+       "counts": {
+        "3": 1,
+        "4": 2,
+        "5": 3,
+        "6": 2,
+        "7": 1
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This data is balanced, with no outliers. Is the mean a good choice?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Use the mean?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is anything pulling the mean to one side?",
+      "not_yet": "Not quite yet. Nothing pulls the mean to one side here. The mean and the median are both 5, so the mean is a good choice.",
+      "then": [
+       {
+        "op": "color",
+        "id": "d",
+        "v": 5
+       }
+      ],
+      "after": "Yes! The mean and median are both 5."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An outlier drags the mean toward it, but the median stays put. With an outlier, use the median. With balanced data and no outliers, the mean works well!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "datacards",
+       "at": "full",
+       "data": [
+        30,
+        32,
+        35,
+        36,
+        400
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which shows a typical income better?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Typical income",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the median",
+        "hear": "the median"
+       },
+       {
+        "id": "no",
+        "t": "the mean",
+        "hear": "the mean"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one can the 400 pull?",
+      "not_yet": "Not quite yet. The 400 drags the mean up to 106.6. The median, 35, stays with the rest.",
+      "then": [
+       {
+        "op": "sort",
+        "id": "c2"
+       },
+       {
+        "op": "median",
+        "id": "c2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Outlier? Median!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Outlier? Median."
+    }
+   ]
+  }
+ ]
+}

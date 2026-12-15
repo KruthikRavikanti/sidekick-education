@@ -489,3 +489,11 @@
 - A ratioplot starts with one row already, so three `row` ops give four pairs.
 - The fact checker reads "$1.60" as 1 and 60. Back it with a fact written the same way ("8 ÷ 5 = 1.60").
 - The groups piece draws cups and books too small to count past a few. A tape bar split into labelled batches or days carries "per" better.
+
+## Grade 6 math 10: statistics (6.SP.A.1-1 to 6.SP.B.5-4). Grade 6 math is complete.
+
+- "gap" is on the banned word list, and the checker rejects it even as the dot plot word (clusters, peaks and gaps). 6.SP.A.2-2 teaches "two clusters, with empty space between them" instead. If you want the real word for this one skill, the checker needs a narrow allowance; that is your call, so I left the rule as it is.
+- datacards needs `sort` before `median`, even when the cards are already in order.
+- towers: the count under each tower is now 28px and the dashed mean line's value is 28px and kept inside the drawing. The nine lessons that use towers (K to 6) were rechecked and still pass.
+- histogram: bigger title, scale and edge numbers, and `point` with also: true lights a second bar, so "20 to 29 and 30 to 39" can show both new bins.
+- The 6.SP.A.2-1 brief suggested coins and price tags; those don't fit, so it uses number cards with the middle and range.

@@ -1,0 +1,355 @@
+{
+ "id": "g6-spa1-1",
+ "tag": "DATA · STATISTICAL QUESTIONS",
+ "title": "Many answers means data",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.SP.A.1-1",
+  "name": "Tell statistical questions from non-statistical ones",
+  "slip": "Picks a question with just one answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two questions",
+  "problem": "Which is a statistical question: \"How old am I?\" or \"How old are the students in my school?\" Is \"How tall is this door?\" statistical or not?",
+  "kid_answer": "",
+  "answer": "The second; not statistical",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A statistical question has many answers that differ, so you collect data to answer it. A question with just one answer is not statistical.",
+ "end": "Many answers? Statistical!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two questions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "q",
+         "piece": "statquestion",
+         "at": "full",
+         "cards": [
+          "How old am I?",
+          "How old are the students in my school?"
+         ]
+        }
+       ]
+      },
+      "Two questions. Which one needs data?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is \"How old am I?\" a statistical question?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Statistical?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many answers can it have?",
+      "reply": {
+       "yes": [
+        "Lots of kids pick that one.",
+        "But it has just one answer: your age. A statistical question gets many answers that differ."
+       ],
+       "no": "Right! Let's sort them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "\"How old am I?\" has one answer. It goes in one answer.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "q",
+         "card": "How old am I?",
+         "bin": 1,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Ask every student in the school, and you get lots of different ages.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "q",
+         "card": "How old are the students in my school?",
+         "bin": 0,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Answers that differ need data. That makes it a statistical question.",
+       "do": [
+        {
+         "op": "color",
+         "id": "q",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q"
+      },
+      {
+       "op": "put",
+       "id": "q2",
+       "piece": "statquestion",
+       "at": "full",
+       "cards": [
+        "How tall is this door?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! \"How tall is this door?\" Is that statistical or not?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The door",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "not statistical",
+        "hear": "not statistical"
+       },
+       {
+        "id": "no",
+        "t": "statistical",
+        "hear": "statistical"
+       }
+      ],
+      "right": "ok",
+      "hint": "Measure the door. How many answers do you get?",
+      "not_yet": "Not quite yet. The door has one height, so there is one answer. It is not statistical.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "q2",
+        "card": "How tall is this door?",
+        "bin": 1
+       }
+      ],
+      "after": "Not statistical! The door has just one height."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A statistical question has many answers that differ, so you collect data to answer it. A question with just one answer is not statistical!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q2"
+      },
+      {
+       "op": "put",
+       "id": "q3",
+       "piece": "statquestion",
+       "at": "full",
+       "cards": [
+        "How old am I?",
+        "How old are the students in my school?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which question is statistical?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is statistical?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the school one",
+        "hear": "the school one"
+       },
+       {
+        "id": "no",
+        "t": "How old am I?",
+        "hear": "How old am I?"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which question gets many different answers?",
+      "not_yet": "Not quite yet. \"How old am I?\" has one answer. The students in a school have many ages, so that one is statistical.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "q3",
+        "card": "How old are the students in my school?",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "q3",
+        "card": "How old am I?",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Many answers? Statistical!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Many answers? Statistical."
+    }
+   ]
+  }
+ ]
+}

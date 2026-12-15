@@ -1,0 +1,381 @@
+{
+ "id": "g6-spb4-3",
+ "tag": "DATA · BOX PLOTS",
+ "title": "The box holds the middle half",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.SP.B.4-3",
+  "name": "Make a box plot from the five-number summary",
+  "slip": "Draws the box from the smallest to the biggest"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Seven values",
+  "problem": "Find the five-number summary of 2, 4, 5, 7, 8, 10, 12. In a box plot, what does the box go between?",
+  "kid_answer": "",
+  "answer": "Smallest 2, Q1 4, median 7, Q3 10, biggest 12; Q1 and Q3",
+  "open": true
+ },
+ "facts": [
+  "10 - 4 = 6",
+  "12 - 2 = 10"
+ ],
+ "trick": "A box plot uses five numbers: smallest, Q1, median, Q3 and biggest. The box covers the middle half, from Q1 to Q3. Whiskers reach out to the ends.",
+ "end": "Box from Q1 to Q3!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the values.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "datacards",
+         "at": "full",
+         "data": [
+          2,
+          4,
+          5,
+          7,
+          8,
+          10,
+          12
+         ]
+        }
+       ]
+      },
+      "Seven values. Let's find their five numbers."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the box in a box plot stretch from the smallest to the biggest?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "End to end?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The box holds just the middle half.",
+      "reply": {
+       "yes": [
+        "Lots of kids draw the box end to end.",
+        "The box covers only the middle half. Thin whiskers reach out to the ends."
+       ],
+       "no": "Right! Let's find where it goes."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Smallest is 2, biggest is 12. The middle value, the median, is 7.",
+       "do": [
+        {
+         "op": "sort",
+         "id": "c"
+        },
+        {
+         "op": "median",
+         "id": "c",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "The lower half is 2, 4 and 5. Its middle, Q1, is 4.",
+       "do": []
+      },
+      {
+       "t": "The upper half is 8, 10 and 12. Its middle, Q3, is 10.",
+       "do": []
+      },
+      {
+       "t": "The box goes from 4 to 10, with a line at 7. Whiskers reach to 2 and 12.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c"
+        },
+        {
+         "op": "put",
+         "id": "b",
+         "piece": "boxplot",
+         "at": "full",
+         "min": 0,
+         "max": 14,
+         "step": 1,
+         "five": [
+          2,
+          4,
+          7,
+          10,
+          12
+         ]
+        },
+        {
+         "op": "label",
+         "id": "b",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! In a box plot, what does the box go between?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The box",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Q1 and Q3",
+        "hear": "Q1 and Q3"
+       },
+       {
+        "id": "no",
+        "t": "smallest, biggest",
+        "hear": "smallest, biggest"
+       }
+      ],
+      "right": "ok",
+      "hint": "The whiskers reach the ends.",
+      "not_yet": "Not quite yet. The whiskers reach the smallest and biggest. The box goes from Q1 to Q3.",
+      "then": [
+       {
+        "op": "iqr",
+        "id": "b"
+       }
+      ],
+      "after": "Q1 and Q3! The middle half."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A box plot uses five numbers: smallest, Q1, median, Q3 and biggest. The box covers the middle half, from Q1 to Q3. Whiskers reach out to the ends!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "datacards",
+       "at": "full",
+       "data": [
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are Q1 and Q3?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Q1 and Q3",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4 and 10",
+        "hear": "4 and 10"
+       },
+       {
+        "id": "no",
+        "t": "2 and 12",
+        "hear": "2 and 12"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find the middle of each half.",
+      "not_yet": "Not quite yet. 2 and 12 are the ends. The lower half is 2, 4, 5, so Q1 is 4. The upper half is 8, 10, 12, so Q3 is 10.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "c2"
+       },
+       {
+        "op": "put",
+        "id": "b2",
+        "piece": "boxplot",
+        "at": "full",
+        "min": 0,
+        "max": 14,
+        "step": 1,
+        "five": [
+         2,
+         4,
+         7,
+         10,
+         12
+        ]
+       },
+       {
+        "op": "label",
+        "id": "b2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Box from Q1 to Q3!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Box from Q1 to Q3."
+    }
+   ]
+  }
+ ]
+}

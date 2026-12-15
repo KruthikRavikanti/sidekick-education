@@ -1,0 +1,386 @@
+{
+ "id": "g6-spa1-2",
+ "tag": "DATA · ANSWERS VARY",
+ "title": "Expect different answers",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.SP.A.1-2",
+  "name": "Know statistical questions expect variability",
+  "slip": "Expects everyone to give the same answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pets in class",
+  "problem": "If you ask 20 classmates how many pets they have, will all the answers be the same? Does a statistical question expect one answer or many different answers?",
+  "kid_answer": "",
+  "answer": "No, they will vary; many different answers",
+  "open": true
+ },
+ "facts": [
+  "5 + 7 + 4 + 3 + 1 = 20"
+ ],
+ "trick": "A statistical question expects answers to vary. Different people give different answers, and that spread is what the data shows.",
+ "end": "Answers vary!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a question.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Ask 20 classmates:",
+          "How many pets do you have?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Imagine asking your class this question."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Will all 20 answers be the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "All the same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does every family have the same number of pets?",
+      "reply": {
+       "yes": [
+        "Lots of kids expect one answer.",
+        "But some kids have no pets, and some have 3 or 4."
+       ],
+       "no": "Right! Let's see the answers."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here are the 20 answers, one dot each.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "dotplot",
+         "at": "full",
+         "big": true,
+         "min": 0,
+         "max": 4,
+         "step": 1,
+         "counts": {
+          "0": 5,
+          "1": 7,
+          "2": 4,
+          "3": 3,
+          "4": 1
+         },
+         "title": "Pets each kid has"
+        }
+       ]
+      },
+      {
+       "t": "5 kids have no pets. 7 have one. One kid has 4.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "v": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The answers spread from 0 to 4. They vary, just as a statistical question expects.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "v": 1,
+         "style": "none",
+         "when": 0.1
+        },
+        {
+         "op": "range",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "q",
+       "piece": "statquestion",
+       "at": "full",
+       "cards": [],
+       "tips": false
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does a statistical question expect one answer, or many different answers?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Expects",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "many answers",
+        "hear": "many answers"
+       },
+       {
+        "id": "no",
+        "t": "one answer",
+        "hear": "one answer"
+       }
+      ],
+      "right": "ok",
+      "hint": "Think of the pets. How many answers did we get?",
+      "not_yet": "Not quite yet. A statistical question gets many different answers, like the pets from 0 to 4.",
+      "then": [
+       {
+        "op": "tips",
+        "id": "q"
+       }
+      ],
+      "after": "Many answers! They vary."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A statistical question expects answers to vary. Different people give different answers, and that spread is what the data shows!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Ask 20 classmates:",
+        "How many pets do you have?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Will all 20 answers be the same?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "All the same?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, they vary",
+        "hear": "no, they vary"
+       },
+       {
+        "id": "no",
+        "t": "yes, the same",
+        "hear": "yes, the same"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does every family have the same number of pets?",
+      "not_yet": "Not quite yet. Families have different numbers of pets, so the 20 answers vary.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "d2",
+        "piece": "dotplot",
+        "at": "full",
+        "big": true,
+        "min": 0,
+        "max": 4,
+        "step": 1,
+        "counts": {
+         "0": 5,
+         "1": 7,
+         "2": 4,
+         "3": 3,
+         "4": 1
+        },
+        "title": "Pets each kid has"
+       }
+      ],
+      "after": [
+       {
+        "t": "Answers vary!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Answers vary."
+    }
+   ]
+  }
+ ]
+}

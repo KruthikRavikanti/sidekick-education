@@ -1,0 +1,396 @@
+{
+ "id": "g6-spb4-2",
+ "tag": "DATA · HISTOGRAMS",
+ "title": "Every bin the same width",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.SP.B.4-2",
+  "name": "Make a histogram with equal intervals",
+  "slip": "Does not notice bins of different widths"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Three bins",
+  "problem": "A histogram uses the bins 0 to 9, 10 to 19, 20 to 39. What is off? Should histogram bars touch?",
+  "kid_answer": "",
+  "answer": "The bins are not the same width; yes",
+  "open": true
+ },
+ "facts": [
+  "9 - 0 + 1 = 10",
+  "19 - 10 + 1 = 10",
+  "39 - 20 + 1 = 20",
+  "5 + 3 = 8",
+  "4 + 6 + 8 = 18",
+  "20 + 9 = 29",
+  "29 + 1 = 30"
+ ],
+ "trick": "Every bin in a histogram must be the same width. A wider bin catches more values and makes its bar look too big. The bars touch, because the bins run on with no space.",
+ "end": "Same width, bars touch!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some bins.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "bin",
+          "count"
+         ],
+         "rows": [
+          [
+           "0 to 9",
+           4
+          ],
+          [
+           "10 to 19",
+           6
+          ],
+          [
+           "20 to 39",
+           8
+          ]
+         ]
+        }
+       ]
+      },
+      "Here are the bins for a histogram."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is anything off with these bins?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Anything off?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Count how many numbers fit in each bin.",
+      "reply": {
+       "no": [
+        "Lots of kids miss it.",
+        "0 to 9 holds 10 numbers, but 20 to 39 holds 20."
+       ],
+       "yes": "Yes! Let's measure each bin."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "0 to 9 holds 10 numbers. So does 10 to 19.",
+       "do": []
+      },
+      {
+       "t": "But 20 to 39 holds 20 numbers, twice as wide. Its bar would look too big.",
+       "do": []
+      },
+      {
+       "t": "Fix it with equal bins: 20 to 29 and 30 to 39.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "h",
+         "piece": "histogram",
+         "at": "full",
+         "title": "Equal bins of 10",
+         "start": 0,
+         "size": 10,
+         "counts": [
+          4,
+          6,
+          5,
+          3
+         ],
+         "max": 8,
+         "step": 2
+        },
+        {
+         "op": "point",
+         "id": "h",
+         "i": 2,
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "h",
+         "i": 3,
+         "also": true,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "clear",
+       "id": "h"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Should the bars of a histogram touch?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bars",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, they touch",
+        "hear": "yes, they touch"
+       },
+       {
+        "id": "no",
+        "t": "no, leave space",
+        "hear": "no, leave space"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do the bins have any space between them?",
+      "not_yet": "Not quite yet. The bins run on with no space: 9 is right next to 10. So the bars touch.",
+      "then": [],
+      "after": "Yes! The bins run on, so the bars touch."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every bin in a histogram must be the same width. A wider bin catches more values and makes its bar look too big. The bars touch, because the bins run on with no space!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "h"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "bin",
+        "count"
+       ],
+       "rows": [
+        [
+         "0 to 9",
+         4
+        ],
+        [
+         "10 to 19",
+         6
+        ],
+        [
+         "20 to 39",
+         8
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is off with these bins?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What's off?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "bins not equal",
+        "hear": "bins not equal"
+       },
+       {
+        "id": "no",
+        "t": "nothing",
+        "hear": "nothing"
+       }
+      ],
+      "right": "ok",
+      "hint": "Count how many numbers fit in each bin.",
+      "not_yet": "Not quite yet. 20 to 39 holds 20 numbers, but the others hold 10. The bins must be the same width.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "t2"
+       },
+       {
+        "op": "put",
+        "id": "h2",
+        "piece": "histogram",
+        "at": "full",
+        "title": "Equal bins of 10",
+        "start": 0,
+        "size": 10,
+        "counts": [
+         4,
+         6,
+         5,
+         3
+        ],
+        "max": 8,
+        "step": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Same width, bars touch!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same width, bars touch."
+    }
+   ]
+  }
+ ]
+}

@@ -2168,15 +2168,15 @@ KIT.piece('hands', {
 });
 
 KIT.piece('histogram', {
-  spec: { what: 'A histogram: touching bars that count how many values fall in each interval.', use: 'Grouped data, the shape of a distribution, where most values fall.', params: { title: '', start: 'left edge of the first bar', size: 'how wide each interval is', counts: 'list: how tall each bar is', max: 'top of the scale', step: 'gap between scale lines' }, ops: { point: 'i: highlight one bar', set: 'i, v', clear: '' }, taps: 'bars', parts: 'bar<index>', sample: { params: { title: 'Minutes to get to school', start: 0, size: 10, counts: [3, 7, 9, 4, 1], max: 10, step: 2 }, ops: [{ op: 'point', i: 2 }, { op: 'set', i: 4, v: 5 }, { op: 'clear' }] }, group: 'Data and chance', version: 1 },
-  init(p) { const c = (p.counts || [1, 2]).slice(); need(c.length >= 2 && c.length <= 12, 'histogram: 2 to 12 bars'); const max = p.max || Math.max.apply(null, c); return { title: p.title || '', start: p.start || 0, size: p.size || 10, c, max, step: p.step || Math.max(1, Math.ceil(max / 5)), hl: -1, x: {} }; },
+  spec: { what: 'A histogram: touching bars that count how many values fall in each interval.', use: 'Grouped data, the shape of a distribution, where most values fall.', params: { title: '', start: 'left edge of the first bar', size: 'how wide each interval is', counts: 'list: how tall each bar is', max: 'top of the scale', step: 'gap between scale lines' }, ops: { point: 'i: highlight one bar (also: true keeps the bars already lit)', set: 'i, v', clear: '' }, taps: 'bars', parts: 'bar<index>', sample: { params: { title: 'Minutes to get to school', start: 0, size: 10, counts: [3, 7, 9, 4, 1], max: 10, step: 2 }, ops: [{ op: 'point', i: 2 }, { op: 'set', i: 4, v: 5 }, { op: 'clear' }] }, group: 'Data and chance', version: 1 },
+  init(p) { const c = (p.counts || [1, 2]).slice(); need(c.length >= 2 && c.length <= 12, 'histogram: 2 to 12 bars'); const max = p.max || Math.max.apply(null, c); return { title: p.title || '', start: p.start || 0, size: p.size || 10, c, max, step: p.step || Math.max(1, Math.ceil(max / 5)), hl: [], x: {} }; },
   width() { return 560; },
-  draw(s) { const n = s.c.length, bw = 450 / n, x = (i) => +(70 + i * bw).toFixed(1), y = (v) => +(226 - v / s.max * 180).toFixed(1); let h = s.title ? TX(300, 20, s.title, 's sun') : '';
-    for (let v = 0; v <= s.max + 1e-9; v += s.step) h += LN(60, y(v), 530, y(v), v ? '#1b7044' : C.sand, v ? 2 : 4) + TX(50, y(v) + 5, fnum(v), 'xs r');
-    s.c.forEach((v, i) => { h += `<rect data-k="b${i}" data-part="bar${i}" data-tap="bars:${i}" x="${x(i) + 1}" y="${y(v)}" width="${(bw - 2).toFixed(1)}" height="${(226 - y(v)).toFixed(1)}" fill="${s.hl === i ? C.sun : C.orange}" ${s.x[i] ? `stroke="${C.cream}" stroke-width="4"` : ''}/>`; });
-    rng(n + 1).forEach((i) => { h += TX(x(i), 248, fnum(s.start + i * s.size), 'xs'); });
-    return SVG(560, 256, h); },
-  ops: { point(s, a) { need(s.c[a.i] !== undefined, 'histogram.point: no such bar'); s.hl = a.i; }, set(s, a) { need(s.c[a.i] !== undefined && a.v >= 0 && a.v <= s.max, 'histogram.set: no such bar, or off the scale'); s.c[a.i] = a.v; }, clear(s) { s.hl = -1; s.x = {}; } },
+  draw(s) { const n = s.c.length, bw = 450 / n, x = (i) => +(70 + i * bw).toFixed(1), y = (v) => +(250 - v / s.max * 180).toFixed(1); let h = s.title ? TX(300, 32, s.title, 'b sun') : '';
+    for (let v = 0; v <= s.max + 1e-9; v += s.step) h += LN(60, y(v), 530, y(v), v ? '#1b7044' : C.sand, v ? 2 : 4) + TX(52, y(v) + 6, fnum(v), 's r');
+    s.c.forEach((v, i) => { h += `<rect data-k="b${i}" data-part="bar${i}" data-tap="bars:${i}" x="${x(i) + 1}" y="${y(v)}" width="${(bw - 2).toFixed(1)}" height="${(250 - y(v)).toFixed(1)}" fill="${s.hl.includes(i) ? C.sun : C.orange}" ${s.x[i] ? `stroke="${C.cream}" stroke-width="4"` : ''}/>`; });
+    rng(n + 1).forEach((i) => { h += TX(x(i), 276, fnum(s.start + i * s.size), 's'); });
+    return SVG(560, 284, h); },
+  ops: { point(s, a) { need(s.c[a.i] !== undefined, 'histogram.point: no such bar'); s.hl = a.also ? s.hl.concat([a.i]) : [a.i]; }, set(s, a) { need(s.c[a.i] !== undefined && a.v >= 0 && a.v <= s.max, 'histogram.set: no such bar, or off the scale'); s.c[a.i] = a.v; }, clear(s) { s.hl = []; s.x = {}; } },
   tap(s, g, i) { s.x[i] = !s.x[i]; },
   picked(s) { return Object.keys(s.x).filter((k) => s.x[k]).map(Number); }
 });
@@ -5006,9 +5006,9 @@ KIT.piece('towers', {
   init(p) { const seq = { n: 0 }, T = (p.towers || [{ n: 5 }]).map((t) => this.mk(t, seq)); need(T.length >= 1 && T.length <= 8, 'towers: 1 to 8 towers'); return { T, seq, numbers: p.numbers !== false, level: false }; },
   width(s) { return s.T.length * 70 + 20 + (s.level ? 44 : 0); },
   draw(s) { const max = Math.max(5, Math.max.apply(null, s.T.map((t) => t.cubes.length))), u = Math.min(26, 250 / max), base = max * u + 8; let h = '', n = 0;
-    s.T.forEach((t, ti) => { const x = 22 + ti * 70; h += `<g data-part="t${ti}">` + t.cubes.map((c, j) => `<rect data-k="c${c.k}" data-tap="cubes:${n++}" x="${x}" y="${(base - (j + 1) * u).toFixed(1)}" width="46" height="${(u - 2).toFixed(1)}" rx="5" fill="${c.x ? 'none' : COL(c.c)}" ${c.x ? `stroke="#2e7d57" stroke-width="2" stroke-dasharray="5 4"` : ''}/>`).join('') + '</g>' + LN(x - 6, base + 2, x + 52, base + 2, C.sand, 3) + (s.numbers ? TX(x + 23, base + 28, t.cubes.filter((c) => !c.x).length, 'sun', `data-part="count.t${ti}"`) : '') + TX(x + 23, base + (s.numbers ? 48 : 24), t.label, 'xs'); });
-    if (s.level) { const W = s.T.length * 70 + 20, m = s.T.reduce((a, t) => a + t.cubes.length, 0) / s.T.length, y = +(base - m * u).toFixed(1); h += `<g data-part="level" data-k="level">${LN(8, y, W, y, C.cream, 3, 'stroke-dasharray="8 7"')}${TX(W + 22, y + 6, fnum(m), 's')}</g>`; }
-    return SVG(this.width(s), base + 56, h); },
+    s.T.forEach((t, ti) => { const x = 22 + ti * 70; h += `<g data-part="t${ti}">` + t.cubes.map((c, j) => `<rect data-k="c${c.k}" data-tap="cubes:${n++}" x="${x}" y="${(base - (j + 1) * u).toFixed(1)}" width="46" height="${(u - 2).toFixed(1)}" rx="5" fill="${c.x ? 'none' : COL(c.c)}" ${c.x ? `stroke="#2e7d57" stroke-width="2" stroke-dasharray="5 4"` : ''}/>`).join('') + '</g>' + LN(x - 6, base + 2, x + 52, base + 2, C.sand, 3) + (s.numbers ? TX(x + 23, base + 36, t.cubes.filter((c) => !c.x).length, 'b sun', `data-part="count.t${ti}"`) : '') + TX(x + 23, base + (s.numbers ? 64 : 26), t.label, 's'); });
+    if (s.level) { const W = s.T.length * 70 + 20, m = s.T.reduce((a, t) => a + t.cubes.length, 0) / s.T.length, y = +(base - m * u).toFixed(1); h += `<g data-part="level" data-k="level">${LN(8, y, W, y, C.cream, 3, 'stroke-dasharray="8 7"')}${TX(W + 24, Math.max(y + 10, 26), fnum(m), 'b')}</g>`; }
+    return SVG(this.width(s), base + (s.T.some((t) => t.label) ? 76 : s.numbers ? 50 : 36), h); },
   ops: {
     add(s, a) { const t = s.T[a.tower || 0]; need(t, 'towers.add: no such tower'); rng(a.n || 1).forEach(() => t.cubes.push({ k: s.seq.n++, c: a.color || t.color, x: false })); need(t.cubes.length <= 20, 'towers: at most 20 cubes in a tower'); },
     take(s, a) { const t = s.T[a.tower || 0]; need(t && t.cubes.length >= (a.n || 1), 'towers.take: not that many cubes'); t.cubes.splice(t.cubes.length - (a.n || 1), a.n || 1); },

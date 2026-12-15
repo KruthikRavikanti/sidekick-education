@@ -1,0 +1,331 @@
+{
+ "id": "g6-spb5-1",
+ "tag": "DATA · HOW MANY VALUES",
+ "title": "Count them, don't add them",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.SP.B.5-1",
+  "name": "Report the number of observations",
+  "slip": "Adds the values instead of counting them"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Six scores",
+  "problem": "Scores: 5, 7, 7, 8, 9, 10. How many observations are there? Heights of 12 plants were measured. How many observations?",
+  "kid_answer": "",
+  "answer": "6; 12",
+  "open": true
+ },
+ "facts": [
+  "5 + 7 + 7 + 8 + 9 + 10 = 46",
+  "1 + 1 + 1 + 1 + 1 + 1 = 6",
+  "1 × 12 = 12"
+ ],
+ "trick": "An observation is one value you wrote down. The number of observations is how many values there are. Count them; don't add them.",
+ "end": "Count, don't add!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the scores.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "datacards",
+         "at": "full",
+         "data": [
+          5,
+          7,
+          7,
+          8,
+          9,
+          10
+         ]
+        }
+       ]
+      },
+      "Here are six quiz scores."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the number of observations the total of the scores?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The total?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "An observation is one value.",
+      "reply": {
+       "yes": [
+        "Lots of kids add the scores.",
+        "But each observation is one value you wrote down. Count the values."
+       ],
+       "no": "Right! Let's count."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each card is one observation.",
+       "do": []
+      },
+      {
+       "t": "Count them: 1, 2, 3, 4, 5, 6.",
+       "do": []
+      },
+      {
+       "t": "6 observations. Adding them gives 46, the total, not the count.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "6 observations",
+          "total: 46"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "pictures",
+       "at": "full",
+       "groups": [
+        {
+         "n": 12,
+         "icon": "flower",
+         "label": "plants"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Heights of 12 plants were measured. How many observations?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Observations",
+      "right": 12,
+      "proof": "1 × 12 = 12",
+      "tiles": [
+       12,
+       1,
+       24
+      ],
+      "slip": 1,
+      "then": [],
+      "hint": "Each plant gives one height.",
+      "not_yet": "Not quite yet. Each plant gives one height, so 12 plants give 12 observations."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An observation is one value you wrote down. The number of observations is how many values there are. Count them; don't add them!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "datacards",
+       "at": "full",
+       "data": [
+        5,
+        7,
+        7,
+        8,
+        9,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many observations are there?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Observations",
+      "right": 6,
+      "proof": "1 + 1 + 1 + 1 + 1 + 1 = 6",
+      "tiles": [
+       6,
+       46,
+       10
+      ],
+      "slip": 46,
+      "then": [],
+      "hint": "Count the cards.",
+      "not_yet": "Not quite yet. 46 is the total of the scores. Count the cards: there are 6.",
+      "after": [
+       {
+        "t": "Count, don't add!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count, don't add."
+    }
+   ]
+  }
+ ]
+}

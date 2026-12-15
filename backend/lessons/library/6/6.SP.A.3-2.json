@@ -1,0 +1,337 @@
+{
+ "id": "g6-spa3-2",
+ "tag": "DATA · HOW SPREAD OUT",
+ "title": "Range means spread",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.SP.A.3-2",
+  "name": "Know a measure of variability describes spread",
+  "slip": "Finds the middle instead of the range"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Four numbers",
+  "problem": "What is the range of 3, 7, 8, 12? Does the range tell you about the center or the spread?",
+  "kid_answer": "",
+  "answer": "9; the spread",
+  "open": true
+ },
+ "facts": [
+  "12 - 3 = 9",
+  "3 + 9 = 12",
+  "7 + 8 = 15",
+  "15 ÷ 2 = 7.5"
+ ],
+ "trick": "The range is the biggest value minus the smallest. It tells how spread out the data is, not where the middle is.",
+ "end": "Biggest minus smallest!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are four numbers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "datacards",
+         "at": "full",
+         "data": [
+          3,
+          7,
+          8,
+          12
+         ]
+        }
+       ]
+      },
+      "What is the range of these numbers?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the range the middle of the numbers?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The middle?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Range is about how far the numbers stretch.",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up range and middle.",
+        "The range tells how far the numbers stretch: biggest minus smallest."
+       ],
+       "no": "Right! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The smallest is 3. The biggest is 12.",
+       "do": []
+      },
+      {
+       "t": "Range is biggest minus smallest: 12 - 3 = 9.",
+       "do": [
+        {
+         "op": "range",
+         "id": "c"
+        }
+       ]
+      },
+      {
+       "t": "On a line, the range is how far the data stretches.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "dotplot",
+         "at": "full",
+         "big": true,
+         "min": 0,
+         "max": 14,
+         "step": 1,
+         "counts": {
+          "3": 1,
+          "7": 1,
+          "8": 1,
+          "12": 1
+         }
+        },
+        {
+         "op": "range",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Does the range tell you about the center or the spread?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Range tells",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the spread",
+        "hear": "the spread"
+       },
+       {
+        "id": "no",
+        "t": "the center",
+        "hear": "the center"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at the bracket on the line.",
+      "not_yet": "Not quite yet. The range is how far the data stretches, from 3 to 12. That's the spread.",
+      "then": [],
+      "after": "The spread! How far the data stretches."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The range is the biggest value minus the smallest. It tells how spread out the data is, not where the middle is!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "datacards",
+       "at": "full",
+       "data": [
+        3,
+        7,
+        8,
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the range?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Range",
+      "right": 9,
+      "proof": "12 - 3 = 9",
+      "tiles": [
+       9,
+       7.5,
+       15
+      ],
+      "slip": 7.5,
+      "then": [
+       {
+        "op": "range",
+        "id": "c2"
+       }
+      ],
+      "hint": "Biggest minus smallest.",
+      "not_yet": "Not quite yet. 7.5 is the middle of 7 and 8. The range is biggest minus smallest: 12 - 3 = 9.",
+      "after": [
+       {
+        "t": "Biggest minus smallest!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Biggest minus smallest."
+    }
+   ]
+  }
+ ]
+}

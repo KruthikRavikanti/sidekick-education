@@ -341,3 +341,11 @@ refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{
   refuses('doubleline: refuses values that go down', () => run('doubleline', { top: { label: 'a', values: [0, 5, 3] }, bottom: { label: 'b', values: [0, 1, 2] } }, []));
   refuses('doubleline: refuses marks too close to read', () => run('doubleline', { top: { label: 'a', values: [0, 1, 2, 100] }, bottom: { label: 'b', values: [0, '?', '?', '?'] } }, []));
 }
+
+// histogram: point with also keeps both bars lit
+{
+  const r = run('histogram', { start: 0, size: 10, counts: [4, 6, 5, 3], max: 8, step: 2 }, [{ op: 'point', i: 2 }, { op: 'point', i: 3, also: true }]);
+  ok('histogram: two bars lit', (r.html.match(/fill="#ffd45c"/g) || []).length === 2);
+  const q = run('histogram', { start: 0, size: 10, counts: [4, 6, 5, 3], max: 8, step: 2 }, [{ op: 'point', i: 2 }, { op: 'point', i: 3 }]);
+  ok('histogram: point alone moves the light', (q.html.match(/fill="#ffd45c"/g) || []).length === 1);
+}

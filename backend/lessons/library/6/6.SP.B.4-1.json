@@ -1,0 +1,383 @@
+{
+ "id": "g6-spb4-1",
+ "tag": "DATA · DOT PLOTS",
+ "title": "Every number gets a place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.SP.B.4-1",
+  "name": "Make a dot plot",
+  "slip": "Leaves a number off the line when no one had it"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Seven values",
+  "problem": "Make a dot plot for 2, 3, 3, 4, 4, 4, 6. On that plot, which value has the most dots?",
+  "kid_answer": "",
+  "answer": "A number line from 2 to 6, evenly spaced, with 1, 2, 3, 0 and 1 dots; 4",
+  "open": true
+ },
+ "facts": [
+  "1 + 2 + 3 + 0 + 1 = 7"
+ ],
+ "trick": "A dot plot sits on a number line. Every number gets an evenly spaced place, even with no dots. Then put one dot for each value.",
+ "end": "Every number, even empty ones!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the values.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "datacards",
+         "at": "full",
+         "data": [
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          6
+         ]
+        }
+       ]
+      },
+      "Let's make a dot plot of these seven values."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Nobody had 5. Should 5 still go on the number line?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Keep 5?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "A number line counts every step.",
+      "reply": {
+       "no": [
+        "Lots of kids skip it.",
+        "But a number line counts every step evenly. 5 stays, with no dots above it."
+       ],
+       "yes": "Yes! Let's build it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Draw a line from 2 to 6, every number evenly spaced, 5 too.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "dotplot",
+         "at": "full",
+         "big": true,
+         "min": 2,
+         "max": 6,
+         "step": 1,
+         "counts": {}
+        }
+       ]
+      },
+      {
+       "t": "One dot for each value: one 2, two 3s, three 4s.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": 2,
+         "n": 1,
+         "when": 0.3
+        },
+        {
+         "op": "add",
+         "id": "d",
+         "v": 3,
+         "n": 2,
+         "when": 0.5
+        },
+        {
+         "op": "add",
+         "id": "d",
+         "v": 4,
+         "n": 3,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "No dots at 5. One dot at 6.",
+       "do": [
+        {
+         "op": "add",
+         "id": "d",
+         "v": 6,
+         "n": 1,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which value has the most dots?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Most dots",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4",
+        "hear": "4"
+       },
+       {
+        "id": "no",
+        "t": "3",
+        "hear": "3"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find the tallest stack.",
+      "not_yet": "Not quite yet. 3 has two dots. The tallest stack, three dots, is at 4.",
+      "then": [
+       {
+        "op": "color",
+        "id": "d",
+        "v": 4
+       }
+      ],
+      "after": "4! It has the tallest stack."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A dot plot sits on a number line. Every number gets an evenly spaced place, even with no dots. Then put one dot for each value!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "datacards",
+       "at": "full",
+       "data": [
+        2,
+        3,
+        3,
+        4,
+        4,
+        4,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which number line should the dot plot use?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The line",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2 to 6, with 5",
+        "hear": "2 to 6, with 5"
+       },
+       {
+        "id": "no",
+        "t": "2, 3, 4, 6",
+        "hear": "2, 3, 4, 6"
+       }
+      ],
+      "right": "ok",
+      "hint": "A number line counts every step.",
+      "not_yet": "Not quite yet. Skipping 5 squeezes the line. Every number from 2 to 6 gets a place, 5 too.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "c2"
+       },
+       {
+        "op": "put",
+        "id": "d2",
+        "piece": "dotplot",
+        "at": "full",
+        "big": true,
+        "min": 2,
+        "max": 6,
+        "step": 1,
+        "counts": {
+         "2": 1,
+         "3": 2,
+         "4": 3,
+         "6": 1
+        }
+       }
+      ],
+      "after": [
+       {
+        "t": "Every number, even empty ones!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Every number, even empty ones."
+    }
+   ]
+  }
+ ]
+}

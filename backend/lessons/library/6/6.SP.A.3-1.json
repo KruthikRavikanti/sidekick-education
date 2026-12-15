@@ -1,0 +1,385 @@
+{
+ "id": "g6-spa3-1",
+ "tag": "DATA · ONE NUMBER",
+ "title": "The mean is a fair share",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.SP.A.3-1",
+  "name": "Know a measure of center summarizes with one number",
+  "slip": "Thinks the mean is the most common score"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Quiz scores",
+  "problem": "The mean of five quiz scores is 8. Does that mean most scores were exactly 8? Mean or mode: which is the most common value?",
+  "kid_answer": "",
+  "answer": "No, it is the fair-share value; the mode",
+  "open": true
+ },
+ "facts": [
+  "6 + 10 + 10 + 9 + 5 = 40",
+  "40 ÷ 5 = 8"
+ ],
+ "trick": "A measure of center sums up all the data with one number. The mean is the fair share if everything were evened out. The mode is the most common value.",
+ "end": "Mean is fair, mode is most!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the scores.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "towers",
+         "at": "full",
+         "towers": [
+          {
+           "n": 6,
+           "color": "orange"
+          },
+          {
+           "n": 10,
+           "color": "orange"
+          },
+          {
+           "n": 10,
+           "color": "orange"
+          },
+          {
+           "n": 9,
+           "color": "orange"
+          },
+          {
+           "n": 5,
+           "color": "orange"
+          }
+         ]
+        }
+       ]
+      },
+      "Five quiz scores, shown as towers. The mean is 8."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The mean is 8. Were most of the scores exactly 8?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Mostly 8?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at the towers. How many are 8 tall?",
+      "reply": {
+       "yes": [
+        "Lots of kids think the mean is the most common score.",
+        "Look: not one of these scores is 8."
+       ],
+       "no": "Right! Let's see where 8 comes from."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The scores are 6, 10, 10, 9 and 5. None of them is 8.",
+       "do": []
+      },
+      {
+       "t": "The mean is a fair share. Even out the towers.",
+       "do": [
+        {
+         "op": "even",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now every tower is 8. That's the mean, even though nobody scored 8.",
+       "do": [
+        {
+         "op": "level",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "c",
+       "piece": "datacards",
+       "at": "full",
+       "data": [
+        6,
+        10,
+        10,
+        9,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one is the most common value: the mean or the mode?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Most common",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the mode",
+        "hear": "the mode"
+       },
+       {
+        "id": "no",
+        "t": "the mean",
+        "hear": "the mean"
+       }
+      ],
+      "right": "ok",
+      "hint": "The mean is the fair share.",
+      "not_yet": "Not quite yet. The mean is the fair share. The mode is the most common value, here 10.",
+      "then": [
+       {
+        "op": "sort",
+        "id": "c"
+       },
+       {
+        "op": "mode",
+        "id": "c"
+       }
+      ],
+      "after": "The mode! Here it's 10."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A measure of center sums up all the data with one number. The mean is the fair share if everything were evened out. The mode is the most common value!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "towers",
+       "at": "full",
+       "towers": [
+        {
+         "n": 6,
+         "color": "orange"
+        },
+        {
+         "n": 10,
+         "color": "orange"
+        },
+        {
+         "n": 10,
+         "color": "orange"
+        },
+        {
+         "n": 9,
+         "color": "orange"
+        },
+        {
+         "n": 5,
+         "color": "orange"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Were most of the scores 8?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Mostly 8?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, a fair share",
+        "hear": "no, a fair share"
+       },
+       {
+        "id": "no",
+        "t": "yes, mostly 8",
+        "hear": "yes, mostly 8"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many of these scores are 8?",
+      "not_yet": "Not quite yet. None of these scores is 8. The mean is the fair share when you even them out.",
+      "then": [
+       {
+        "op": "even",
+        "id": "t2"
+       },
+       {
+        "op": "level",
+        "id": "t2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Mean is fair, mode is most!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Mean is fair, mode is most."
+    }
+   ]
+  }
+ ]
+}

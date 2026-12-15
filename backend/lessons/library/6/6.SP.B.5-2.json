@@ -1,0 +1,361 @@
+{
+ "id": "g6-spb5-2",
+ "tag": "DATA · WHAT AND HOW",
+ "title": "Name it and give units",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.SP.B.5-2",
+  "name": "Describe what was measured and how",
+  "slip": "Leaves off the units"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Three numbers",
+  "problem": "A data set lists 150, 152, 160. What else must you report to make sense of it? \"The mean is 8.\" Is that enough?",
+  "kid_answer": "",
+  "answer": "What was measured and the units, like height in cm; no, it needs units and what was measured",
+  "open": true
+ },
+ "facts": [
+  "150 + 152 + 160 = 462"
+ ],
+ "trick": "Numbers alone don't tell the story. Say what was measured and give the units, like heights in cm or hours of sleep.",
+ "end": "Name it, add units!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's some data.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "datacards",
+         "at": "full",
+         "data": [
+          150,
+          152,
+          160
+         ]
+        }
+       ]
+      },
+      "Someone hands you this data."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do these numbers tell you what was measured?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can you tell?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "150 what?",
+      "reply": {
+       "yes": [
+        "Lots of kids report just the numbers.",
+        "But 150 what? It could be pounds, cm or points."
+       ],
+       "no": "Right! Let's fix it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "150, 152, 160. Of what?",
+       "do": []
+      },
+      {
+       "t": "Say what was measured: the heights of 3 kids.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "c"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Heights of 3 kids"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Add the units: 150 cm, 152 cm, 160 cm. Now anyone can read it.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "150 cm, 152 cm, 160 cm",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"The mean is 8.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Someone says, the mean is 8. Is that enough?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, add units",
+        "hear": "no, add units"
+       },
+       {
+        "id": "no",
+        "t": "yes, enough",
+        "hear": "yes, enough"
+       }
+      ],
+      "right": "ok",
+      "hint": "8 what?",
+      "not_yet": "Not quite yet. 8 what? Say what was measured and the units, like 8 hours of sleep.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "The mean is 8 hours of sleep."
+       }
+      ],
+      "after": "No! It needs what was measured and the units."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Numbers alone don't tell the story. Say what was measured and give the units, like heights in cm or hours of sleep!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "datacards",
+       "at": "full",
+       "data": [
+        150,
+        152,
+        160
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What else must you report?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What else?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "what and units",
+        "hear": "what and units"
+       },
+       {
+        "id": "no",
+        "t": "nothing else",
+        "hear": "nothing else"
+       }
+      ],
+      "right": "ok",
+      "hint": "150 what?",
+      "not_yet": "Not quite yet. The numbers need a name and units, like heights in cm.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "c2"
+       },
+       {
+        "op": "put",
+        "id": "w3",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Heights of 3 kids",
+         "150 cm, 152 cm, 160 cm"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Name it, add units!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Name it, add units."
+    }
+   ]
+  }
+ ]
+}

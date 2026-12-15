@@ -15,8 +15,8 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 14,K.CC.B.5-2,K,Math,Counting & Cardinality,Count to answer 'how many?' up to 20,Count up to 10 scattered objects by keeping track of what is counted,done,K/K.CC.B.5-2.json,pass,pass,2026-12-14 21:55,countboard scatter marked in reading order; tap 10 stars
 15,K.CC.B.5-3,K,Math,Counting & Cardinality,Count to answer 'how many?' up to 20,Count out a requested number of objects from a larger group,done,K/K.CC.B.5-3.json,pass,pass,2026-12-14 21:54,"countboard rows; count out 8 of 15, tap 12 of 15"
 16,K.CC.C.6-1,K,Math,Counting & Cardinality,"Compare two groups: more, fewer, same",Compare groups by matching objects one to one,done,K/K.CC.C.6-1.json,pass,pass,2026-12-14 23:42,"matchrows big wide balls vs small; pair, extras, line up; ducks extras; cats hats same"
-17,K.CC.C.6-2,K,Math,Counting & Cardinality,"Compare two groups: more, fewer, same",Compare groups by counting each,done,K/K.CC.C.6-2.json,pass,pass,2026-12-14 23:42,"matchrows count each, towers 6 vs 9; tap-count bottom row, fewer"
-18,K.CC.C.6-3,K,Math,Counting & Cardinality,"Compare two groups: more, fewer, same","Use the words more, fewer, and the same",done,K/K.CC.C.6-3.json,pass,pass,2026-12-14 23:43,towers more fewer same; dogs and bones extras
+17,K.CC.C.6-2,K,Math,Counting & Cardinality,"Compare two groups: more, fewer, same",Compare groups by counting each,done,K/K.CC.C.6-2.json,pass,pass,2026-12-15 13:15,"matchrows count each, towers 6 vs 9; tap-count bottom row, fewer"
+18,K.CC.C.6-3,K,Math,Counting & Cardinality,"Compare two groups: more, fewer, same","Use the words more, fewer, and the same",done,K/K.CC.C.6-3.json,pass,pass,2026-12-15 13:16,towers more fewer same; dogs and bones extras
 19,K.CC.C.7-1,K,Math,Counting & Cardinality,Compare two written numbers 1 to 10,Use counting order to tell which number is greater,done,K/K.CC.C.7-1.json,pass,pass,2026-12-14 22:01,big 4 vs small 7; numberpath counting order; taps greater and lesser
 20,K.CC.C.7-2,K,Math,Counting & Cardinality,Compare two written numbers 1 to 10,Compare numerals by picturing the amounts,done,K/K.CC.C.7-2.json,pass,pass,2026-12-14 22:02,ten frames 8 vs 5; beads show 3; 3 vs 10 less
 21,K.G.A.1-1,K,Math,Geometry,Name shapes and positions in the world,Name shapes seen in everyday objects,done,K/K.G.A.1-1.json,pass,pass,2026-12-14 22:11,"door (tall rectangle), coin, pizza matched to flat shapes; bus cookie cheese"
@@ -31,14 +31,14 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 30,K.G.B.5-2,K,Math,Geometry,Build and draw shapes,Draw shapes with the right number of sides,done,K/K.G.B.5-2.json,pass,pass,2026-12-14 22:16,sticks with a bent side; straighten; build a triangle
 31,K.G.B.6-1,K,Math,Geometry,Put shapes together to make bigger shapes,Combine two shapes to make a new shape,done,K/K.G.B.6-1.json,pass,pass,2026-12-14 22:16,geoboard two triangles make a square; two squares make a rectangle
 32,K.G.B.6-2,K,Math,Geometry,Put shapes together to make bigger shapes,Fill an outline with smaller shapes,done,K/K.G.B.6-2.json,pass,pass,2026-12-14 22:17,patternblocks fill with 6 triangles; 3 rhombuses with knobs
-33,K.MD.A.1-1,K,Math,Measurement & Data,Describe measurable attributes,"Name attributes like length, height, and weight",done,K/K.MD.A.1-1.json,pass,pass,2026-12-14 22:23,"length, height, weight words; weighpans leaf and rock; tower tree"
-34,K.MD.A.1-2,K,Math,Measurement & Data,Describe measurable attributes,Describe several attributes of one object,done,K/K.MD.A.1-2.json,pass,pass,2026-12-14 22:21,three ways to measure a jar; pick for backpack and jar
+33,K.MD.A.1-1,K,Math,Measurement & Data,Describe measurable attributes,"Name attributes like length, height, and weight",done,K/K.MD.A.1-1.json,pass,pass,2026-12-15 13:16,"length, height, weight words; weighpans leaf and rock; tower tree"
+34,K.MD.A.1-2,K,Math,Measurement & Data,Describe measurable attributes,Describe several attributes of one object,done,K/K.MD.A.1-2.json,pass,pass,2026-12-15 13:17,three ways to measure a jar; pick for backpack and jar
 35,K.MD.A.2-1,K,Math,Measurement & Data,Compare two objects directly,Line up ends to compare which is longer or taller,done,K/K.MD.A.2-1.json,pass,pass,2026-12-14 22:24,crayon starts farther over; line up ends; cubes
 36,K.MD.A.2-2,K,Math,Measurement & Data,Compare two objects directly,Compare weights by holding or using a balance,done,K/K.MD.A.2-2.json,pass,pass,2026-12-14 22:23,new piece weighpans; big balloon vs small rock
 37,K.MD.A.2-3,K,Math,Measurement & Data,Compare two objects directly,"Use comparison words: longer, shorter, heavier, lighter",done,K/K.MD.A.2-3.json,pass,pass,2026-12-14 22:22,opposite words; write blank with word tiles
 38,K.MD.B.3-1,K,Math,Measurement & Data,Sort objects into categories and count them,Sort objects into given categories,done,K/K.MD.B.3-1.json,pass,pass,2026-12-15 01:23,food and toys bins; orange car keeps the rule; sort turn animals and food
 39,K.MD.B.3-2,K,Math,Measurement & Data,Sort objects into categories and count them,Count how many are in each category,done,K/K.MD.B.3-2.json,pass,pass,2026-12-15 01:24,"count one box; countboards circles dimmed, squares counted"
-40,K.MD.B.3-3,K,Math,Measurement & Data,Sort objects into categories and count them,Order categories by count (most to fewest),done,K/K.MD.B.3-3.json,pass,pass,2026-12-14 22:28,big cats vs more dogs; towers; order turn whales ants bees
+40,K.MD.B.3-3,K,Math,Measurement & Data,Sort objects into categories and count them,Order categories by count (most to fewest),done,K/K.MD.B.3-3.json,pass,pass,2026-12-15 13:17,big cats vs more dogs; towers; order turn whales ants bees
 41,K.NBT.A.1-1,K,Math,Number & Operations in Base Ten,Teen numbers are ten and some ones,Show a teen number as a full ten frame plus extra ones,done,K/K.NBT.A.1-1.json,pass,pass,2026-12-14 22:30,the 1 in 14 is a full ten; tenframes; fill 17 = 10 + 7
 42,K.NBT.A.1-2,K,Math,Number & Operations in Base Ten,Teen numbers are ten and some ones,Write a teen number as 10 + ones (16 = 10 + 6),done,K/K.NBT.A.1-2.json,pass,pass,2026-12-14 22:30,1 + 6 is only 7; 16 = 10 + 6; fill 13
 43,K.NBT.A.1-3,K,Math,Number & Operations in Base Ten,Teen numbers are ten and some ones,Build a teen number from a ten and ones,done,K/K.NBT.A.1-3.json,pass,pass,2026-12-14 22:31,"full frame is ten, count on; blocks 19"
@@ -165,9 +165,9 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 164,1.OA.A.1-3,1,Math,Operations & Algebraic Thinking,Word problems within 20,"Solve compare problems (how many more, how many fewer)",done,1/1.OA.A.1-3.json,pass,pass,2026-12-15 00:38,"compare: matchrows extras, tape"
 165,1.OA.A.1-4,1,Math,Operations & Algebraic Thinking,Word problems within 20,Write an equation with a symbol for the unknown,done,1/1.OA.A.1-4.json,pass,pass,2026-12-15 10:40,box where story is missing
 166,1.OA.A.2-1,1,Math,Operations & Algebraic Thinking,Add three numbers in word problems,Add three numbers with a sum up to 20,done,1/1.OA.A.2-1.json,pass,pass,2026-12-15 00:40,three groups: count every group
-167,1.OA.A.2-2,1,Math,Operations & Algebraic Thinking,Add three numbers in word problems,Look for a pair that makes 10 first,done,1/1.OA.A.2-2.json,pass,pass,2026-12-15 00:41,make ten first with towers move
+167,1.OA.A.2-2,1,Math,Operations & Algebraic Thinking,Add three numbers in word problems,Look for a pair that makes 10 first,done,1/1.OA.A.2-2.json,pass,pass,2026-12-15 13:14,make ten first with towers move
 168,1.OA.B.3-1,1,Math,Operations & Algebraic Thinking,Use properties to add and subtract,Switch the order of addends (3 + 8 = 8 + 3),done,1/1.OA.B.3-1.json,pass,pass,2026-12-15 00:41,switch order: tape bars same length
-169,1.OA.B.3-2,1,Math,Operations & Algebraic Thinking,Use properties to add and subtract,Group addends to make tens (2 + 6 + 4 = 2 + 10),done,1/1.OA.B.3-2.json,pass,pass,2026-12-15 00:41,group to make ten in any order
+169,1.OA.B.3-2,1,Math,Operations & Algebraic Thinking,Use properties to add and subtract,Group addends to make tens (2 + 6 + 4 = 2 + 10),done,1/1.OA.B.3-2.json,pass,pass,2026-12-15 13:14,group to make ten in any order
 170,1.OA.B.3-3,1,Math,Operations & Algebraic Thinking,Use properties to add and subtract,Know subtraction is not commutative,done,1/1.OA.B.3-3.json,pass,pass,2026-12-15 00:41,subtraction order matters; cookies
 171,1.OA.B.4-1,1,Math,Operations & Algebraic Thinking,Subtraction as finding a missing addend,Solve 10 - 8 by thinking 8 + ? = 10,done,1/1.OA.B.4-1.json,pass,pass,2026-12-15 00:45,think addition; hop up
 172,1.OA.B.4-2,1,Math,Operations & Algebraic Thinking,Subtraction as finding a missing addend,Use fact families to check answers,done,1/1.OA.B.4-2.json,pass,pass,2026-12-15 00:44,fact family: whole first when taking away
@@ -860,20 +860,20 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 859,6.RP.A.3-4,6,Math,Ratios & Proportional Relationships,Solve ratio and rate problems,Find a percent of a quantity as a rate per 100,done,6/6.RP.A.3-4.json,pass,pass,2026-12-15 13:04,"ratio and percent lesson, checked frame by frame"
 860,6.RP.A.3-5,6,Math,Ratios & Proportional Relationships,Solve ratio and rate problems,Find the whole given a part and the percent,done,6/6.RP.A.3-5.json,pass,pass,2026-12-15 13:07,"ratio and percent lesson, checked frame by frame"
 861,6.RP.A.3-6,6,Math,Ratios & Proportional Relationships,Solve ratio and rate problems,Convert measurement units with ratios,done,6/6.RP.A.3-6.json,pass,pass,2026-12-15 13:07,"ratio and percent lesson, checked frame by frame"
-862,6.SP.A.1-1,6,Math,Statistics & Probability,Statistical questions,Tell statistical questions from non-statistical ones,todo,6/6.SP.A.1-1.json,,,,
-863,6.SP.A.1-2,6,Math,Statistics & Probability,Statistical questions,Know statistical questions expect variability,todo,6/6.SP.A.1-2.json,,,,
-864,6.SP.A.2-1,6,Math,Statistics & Probability,Distributions,"Describe a distribution by center, spread, and shape",todo,6/6.SP.A.2-1.json,,,,
-865,6.SP.A.2-2,6,Math,Statistics & Probability,Distributions,"Recognize clusters, gaps, and outliers",todo,6/6.SP.A.2-2.json,,,,
-866,6.SP.A.3-1,6,Math,Statistics & Probability,Center vs variability,Know a measure of center summarizes with one number,todo,6/6.SP.A.3-1.json,,,,
-867,6.SP.A.3-2,6,Math,Statistics & Probability,Center vs variability,Know a measure of variability describes spread,todo,6/6.SP.A.3-2.json,,,,
-868,6.SP.A.3-3,6,Math,Statistics & Probability,Center vs variability,Find the mean as a fair share,todo,6/6.SP.A.3-3.json,,,,
-869,6.SP.B.4-1,6,Math,Statistics & Probability,"Dot plots, histograms, box plots",Make a dot plot,todo,6/6.SP.B.4-1.json,,,,
-870,6.SP.B.4-2,6,Math,Statistics & Probability,"Dot plots, histograms, box plots",Make a histogram with equal intervals,todo,6/6.SP.B.4-2.json,,,,
-871,6.SP.B.4-3,6,Math,Statistics & Probability,"Dot plots, histograms, box plots",Make a box plot from the five-number summary,todo,6/6.SP.B.4-3.json,,,,
-872,6.SP.B.5-1,6,Math,Statistics & Probability,Summarize data sets,Report the number of observations,todo,6/6.SP.B.5-1.json,,,,
-873,6.SP.B.5-2,6,Math,Statistics & Probability,Summarize data sets,Describe what was measured and how,todo,6/6.SP.B.5-2.json,,,,
-874,6.SP.B.5-3,6,Math,Statistics & Probability,Summarize data sets,"Find median, mean, IQR, and mean absolute deviation",todo,6/6.SP.B.5-3.json,,,,
-875,6.SP.B.5-4,6,Math,Statistics & Probability,Summarize data sets,Choose measures that fit the shape of the data,todo,6/6.SP.B.5-4.json,,,,
+862,6.SP.A.1-1,6,Math,Statistics & Probability,Statistical questions,Tell statistical questions from non-statistical ones,done,6/6.SP.A.1-1.json,pass,pass,2026-12-15 13:10,"statistics lesson, checked frame by frame"
+863,6.SP.A.1-2,6,Math,Statistics & Probability,Statistical questions,Know statistical questions expect variability,done,6/6.SP.A.1-2.json,pass,pass,2026-12-15 13:11,"statistics lesson, checked frame by frame"
+864,6.SP.A.2-1,6,Math,Statistics & Probability,Distributions,"Describe a distribution by center, spread, and shape",done,6/6.SP.A.2-1.json,pass,pass,2026-12-15 13:13,"statistics lesson, checked frame by frame"
+865,6.SP.A.2-2,6,Math,Statistics & Probability,Distributions,"Recognize clusters, gaps, and outliers",done,6/6.SP.A.2-2.json,pass,pass,2026-12-15 13:13,"statistics lesson, checked frame by frame"
+866,6.SP.A.3-1,6,Math,Statistics & Probability,Center vs variability,Know a measure of center summarizes with one number,done,6/6.SP.A.3-1.json,pass,pass,2026-12-15 13:17,"statistics lesson, checked frame by frame"
+867,6.SP.A.3-2,6,Math,Statistics & Probability,Center vs variability,Know a measure of variability describes spread,done,6/6.SP.A.3-2.json,pass,pass,2026-12-15 13:12,"statistics lesson, checked frame by frame"
+868,6.SP.A.3-3,6,Math,Statistics & Probability,Center vs variability,Find the mean as a fair share,done,6/6.SP.A.3-3.json,pass,pass,2026-12-15 13:18,"statistics lesson, checked frame by frame"
+869,6.SP.B.4-1,6,Math,Statistics & Probability,"Dot plots, histograms, box plots",Make a dot plot,done,6/6.SP.B.4-1.json,pass,pass,2026-12-15 13:21,"statistics lesson, checked frame by frame"
+870,6.SP.B.4-2,6,Math,Statistics & Probability,"Dot plots, histograms, box plots",Make a histogram with equal intervals,done,6/6.SP.B.4-2.json,pass,pass,2026-12-15 13:23,"statistics lesson, checked frame by frame"
+871,6.SP.B.4-3,6,Math,Statistics & Probability,"Dot plots, histograms, box plots",Make a box plot from the five-number summary,done,6/6.SP.B.4-3.json,pass,pass,2026-12-15 13:22,"statistics lesson, checked frame by frame"
+872,6.SP.B.5-1,6,Math,Statistics & Probability,Summarize data sets,Report the number of observations,done,6/6.SP.B.5-1.json,pass,pass,2026-12-15 13:20,"statistics lesson, checked frame by frame"
+873,6.SP.B.5-2,6,Math,Statistics & Probability,Summarize data sets,Describe what was measured and how,done,6/6.SP.B.5-2.json,pass,pass,2026-12-15 13:20,"statistics lesson, checked frame by frame"
+874,6.SP.B.5-3,6,Math,Statistics & Probability,Summarize data sets,"Find median, mean, IQR, and mean absolute deviation",done,6/6.SP.B.5-3.json,pass,pass,2026-12-15 13:21,"statistics lesson, checked frame by frame"
+875,6.SP.B.5-4,6,Math,Statistics & Probability,Summarize data sets,Choose measures that fit the shape of the data,done,6/6.SP.B.5-4.json,pass,pass,2026-12-15 13:21,"statistics lesson, checked frame by frame"
 876,L.6.1-1,6,Reading/ELA,Language,Grammar: pronouns,"Use subjective, objective, possessive pronoun case",todo,6/L.6.1-1.json,,,,
 877,L.6.1-2,6,Reading/ELA,Language,Grammar: pronouns,"Use intensive pronouns (myself, ourselves)",todo,6/L.6.1-2.json,,,,
 878,L.6.1-3,6,Reading/ELA,Language,Grammar: pronouns,Fix shifts in pronoun number and person,todo,6/L.6.1-3.json,,,,

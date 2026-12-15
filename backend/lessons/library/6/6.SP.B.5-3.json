@@ -1,0 +1,345 @@
+{
+ "id": "g6-spb5-3",
+ "tag": "DATA · THE MEDIAN",
+ "title": "Sort first, then the middle",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.SP.B.5-3",
+  "name": "Find median, mean, IQR, and mean absolute deviation",
+  "slip": "Takes the middle number without sorting"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Five numbers",
+  "problem": "Find the median of 9, 3, 12, 5, 7. Find the median of 4, 10, 6, 8.",
+  "kid_answer": "",
+  "answer": "7; 7",
+  "open": true
+ },
+ "facts": [
+  "6 + 8 = 14",
+  "14 ÷ 2 = 7",
+  "10 + 6 = 16",
+  "16 ÷ 2 = 8"
+ ],
+ "trick": "The median is the middle value once the data is in order. Sort first. With an even count, take halfway between the two middle values.",
+ "end": "Sort first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are five numbers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "datacards",
+         "at": "full",
+         "data": [
+          9,
+          3,
+          12,
+          5,
+          7
+         ]
+        }
+       ]
+      },
+      "What's the median of these five numbers?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the median 12, the middle card right now?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is it 12?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The cards aren't in order yet.",
+      "reply": {
+       "yes": [
+        "Lots of kids take the middle card as it is.",
+        "The median is the middle in order. Sort the cards first."
+       ],
+       "no": "Right! Let's sort."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sort first: 3, 5, 7, 9, 12.",
+       "do": [
+        {
+         "op": "sort",
+         "id": "c"
+        }
+       ]
+      },
+      {
+       "t": "Now the middle card is 7.",
+       "do": [
+        {
+         "op": "median",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      },
+      "So the median is 7."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "datacards",
+       "at": "full",
+       "data": [
+        4,
+        10,
+        6,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the median of 4, 10, 6 and 8."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Median",
+      "right": 7,
+      "proof": "14 ÷ 2 = 7",
+      "tiles": [
+       7,
+       8,
+       6
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "sort",
+        "id": "c2"
+       },
+       {
+        "op": "median",
+        "id": "c2"
+       }
+      ],
+      "hint": "Sort first. With 4 cards, two are in the middle.",
+      "not_yet": "Not quite yet. Sort first: 4, 6, 8, 10. The middle two are 6 and 8. Halfway between is 7."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The median is the middle value once the data is in order. Sort first. With an even count, take halfway between the two middle values!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "datacards",
+       "at": "full",
+       "data": [
+        9,
+        3,
+        12,
+        5,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the median?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Median",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "7",
+        "hear": "7"
+       },
+       {
+        "id": "no",
+        "t": "12",
+        "hear": "12"
+       }
+      ],
+      "right": "ok",
+      "hint": "Put the cards in order first.",
+      "not_yet": "Not quite yet. 12 is the middle only before sorting. In order, 3, 5, 7, 9, 12, the middle is 7.",
+      "then": [
+       {
+        "op": "sort",
+        "id": "c3"
+       },
+       {
+        "op": "median",
+        "id": "c3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Sort first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Sort first."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,373 @@
+{
+ "id": "g6-spa2-1",
+ "tag": "DATA · DESCRIBE IT",
+ "title": "Tell the middle and the spread",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.SP.A.2-1",
+  "name": "Describe a distribution by center, spread, and shape",
+  "slip": "Describes only the highest value"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Test scores",
+  "problem": "Test scores: 70, 72, 75, 75, 78, 80, 98. Describe the center and spread. Ages at a party: 6, 6, 7, 7, 7, 8, 40. Describe.",
+  "kid_answer": "",
+  "answer": "Most are in the 70s, centered near 75, spread from 70 to 98; centered near 7, with one far value",
+  "open": true
+ },
+ "facts": [
+  "98 - 70 = 28",
+  "98 - 80 = 18",
+  "40 - 6 = 34"
+ ],
+ "trick": "To describe data, tell where the middle is and how far it spreads. Name any value that sits far away. One number alone is not the whole story.",
+ "end": "Middle, spread, far ones!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the scores.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "datacards",
+         "at": "full",
+         "data": [
+          70,
+          72,
+          75,
+          75,
+          78,
+          80,
+          98
+         ]
+        }
+       ]
+      },
+      "Seven test scores. How would you describe them?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is \"the highest is 98\" a good way to describe all the scores?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is that enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does 98 tell you about the other six scores?",
+      "reply": {
+       "yes": [
+        "Lots of kids name just the top score.",
+        "But 98 says nothing about the other six. Tell the middle and the spread."
+       ],
+       "no": "Right! Let's describe them all."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Most scores are in the 70s.",
+       "do": []
+      },
+      {
+       "t": "The middle score is 75. That's the center.",
+       "do": [
+        {
+         "op": "sort",
+         "id": "c"
+        },
+        {
+         "op": "median",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "They spread from 70 to 98, and 98 sits far above the rest.",
+       "do": [
+        {
+         "op": "range",
+         "id": "c"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "datacards",
+       "at": "full",
+       "data": [
+        6,
+        6,
+        7,
+        7,
+        7,
+        8,
+        40
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Ages at a party: 6, 6, 7, 7, 7, 8 and 40. Which describes them better?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Describe it",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "middle 7, one far value",
+        "hear": "middle 7, one far value"
+       },
+       {
+        "id": "no",
+        "t": "the oldest is 40",
+        "hear": "the oldest is 40"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where are most of the ages?",
+      "not_yet": "Not quite yet. 40 is just one person. Most ages are near 7, and 40 is one far value.",
+      "then": [
+       {
+        "op": "sort",
+        "id": "c2"
+       },
+       {
+        "op": "median",
+        "id": "c2"
+       },
+       {
+        "op": "range",
+        "id": "c2"
+       }
+      ],
+      "after": "Middle near 7, with one far value!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To describe data, tell where the middle is and how far it spreads. Name any value that sits far away. One number alone is not the whole story!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "datacards",
+       "at": "full",
+       "data": [
+        70,
+        72,
+        75,
+        75,
+        78,
+        80,
+        98
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How would you describe the scores?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Describe them",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "middle 75, 70 to 98",
+        "hear": "middle 75, 70 to 98"
+       },
+       {
+        "id": "no",
+        "t": "the highest is 98",
+        "hear": "the highest is 98"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find the middle, then the spread.",
+      "not_yet": "Not quite yet. One score isn't enough. The middle is 75, and they spread from 70 to 98.",
+      "then": [
+       {
+        "op": "sort",
+        "id": "c3"
+       },
+       {
+        "op": "median",
+        "id": "c3"
+       },
+       {
+        "op": "range",
+        "id": "c3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Middle, spread, far ones!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Middle, spread, far ones."
+    }
+   ]
+  }
+ ]
+}

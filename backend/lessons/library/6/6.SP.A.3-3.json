@@ -1,0 +1,381 @@
+{
+ "id": "g6-spa3-3",
+ "tag": "DATA · THE MEAN",
+ "title": "Add, then share",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "6.SP.A.3-3",
+  "name": "Find the mean as a fair share",
+  "slip": "Adds the values but does not divide"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Five towers",
+  "problem": "Find the mean of 4, 6, 8, 10, 12. Find the mean of 5, 5, 8.",
+  "kid_answer": "",
+  "answer": "8; 6",
+  "open": true
+ },
+ "facts": [
+  "4 + 6 + 8 + 10 + 12 = 40",
+  "40 ÷ 5 = 8",
+  "5 + 5 + 8 = 18",
+  "18 ÷ 3 = 6"
+ ],
+ "trick": "The mean shares the total out fairly. Add all the values, then divide by how many values there are.",
+ "end": "Add, then share!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are five towers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "towers",
+         "at": "full",
+         "towers": [
+          {
+           "n": 4,
+           "color": "orange"
+          },
+          {
+           "n": 6,
+           "color": "orange"
+          },
+          {
+           "n": 8,
+           "color": "orange"
+          },
+          {
+           "n": 10,
+           "color": "orange"
+          },
+          {
+           "n": 12,
+           "color": "orange"
+          }
+         ]
+        }
+       ]
+      },
+      "Five numbers as towers. What's the mean?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the mean the total, 40?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is it 40?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The mean is one fair share.",
+      "reply": {
+       "yes": [
+        "Lots of kids add and stop.",
+        "40 is the total. The mean shares it out: one equal share for each of the 5 numbers."
+       ],
+       "no": "Right! Let's share it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Add them all: 4 + 6 + 8 + 10 + 12 = 40.",
+       "do": []
+      },
+      {
+       "t": "Share the 40 cubes into 5 equal towers.",
+       "do": [
+        {
+         "op": "even",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "40 ÷ 5 = 8. Every tower is 8, so the mean is 8.",
+       "do": [
+        {
+         "op": "level",
+         "id": "t",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "towers",
+       "at": "full",
+       "towers": [
+        {
+         "n": 5,
+         "color": "orange"
+        },
+        {
+         "n": 5,
+         "color": "orange"
+        },
+        {
+         "n": 8,
+         "color": "orange"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the mean of 5, 5 and 8."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Mean",
+      "right": 6,
+      "proof": "18 ÷ 3 = 6",
+      "tiles": [
+       6,
+       18,
+       5
+      ],
+      "slip": 18,
+      "then": [
+       {
+        "op": "even",
+        "id": "t2"
+       },
+       {
+        "op": "level",
+        "id": "t2"
+       }
+      ],
+      "hint": "Add them, then share into 3 towers.",
+      "not_yet": "Not quite yet. 18 is the total. Share it into 3 equal towers: 18 ÷ 3 = 6."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The mean shares the total out fairly. Add all the values, then divide by how many values there are!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "towers",
+       "at": "full",
+       "towers": [
+        {
+         "n": 4,
+         "color": "orange"
+        },
+        {
+         "n": 6,
+         "color": "orange"
+        },
+        {
+         "n": 8,
+         "color": "orange"
+        },
+        {
+         "n": 10,
+         "color": "orange"
+        },
+        {
+         "n": 12,
+         "color": "orange"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Mean",
+      "right": 8,
+      "proof": "40 ÷ 5 = 8",
+      "tiles": [
+       8,
+       40,
+       10
+      ],
+      "slip": 40,
+      "then": [
+       {
+        "op": "even",
+        "id": "t3"
+       },
+       {
+        "op": "level",
+        "id": "t3"
+       }
+      ],
+      "hint": "Add them, then share into 5 towers.",
+      "not_yet": "Not quite yet. 40 is the total. Share it into 5 towers: 40 ÷ 5 = 8.",
+      "after": [
+       {
+        "t": "Add, then share!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Add, then share."
+    }
+   ]
+  }
+ ]
+}
