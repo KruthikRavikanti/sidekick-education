@@ -1,0 +1,79 @@
+{
+  "id": "k-g-a-3-1",
+  "tag": "MATH · FLAT AND SOLID",
+  "title": "Flat or solid?",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.G.A.3-1", "name": "Tell flat shapes from solid shapes", "slip": "Calls a ball a circle, or a box a square"},
+  "source": {"label": "A problem like yours", "title": "Flat or solid", "problem": "Is a ball flat or solid?", "kid_answer": "", "answer": "solid", "open": true},
+  "facts": [],
+  "trick": "Can you hold it? Then it's solid.",
+  "end": "Solid! You can hold a ball.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a circle, and here is a ball.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "flatcircle", "label": "circle"}, {"n": 1, "icon": "sphere", "label": "ball"}], "count": false, "big": true}]},
+        "Is a ball flat or solid? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "A ball looks round, like a circle. Is it flat or solid?"},
+      {"turn": {"type": "choose", "ask": "Is a ball flat or solid?",
+        "options": [{"id": "flat", "t": "Flat", "hear": "flat"}, {"id": "solid", "t": "Solid", "hear": "solid"}],
+        "right": "solid",
+        "hint": "Could you hold a ball in your hands?",
+        "reply": {
+          "flat": ["A ball does look round like a circle. Lots of kids say flat.", "Let's see what flat and solid mean."],
+          "solid": "Let's see what makes it solid."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "f", "piece": "flatsolid", "at": "full", "cards": ["icon:flatcircle", "icon:sphere", "icon:flatsquare", "icon:cube"]}]},
+      {"wait": 300},
+      {"say": [
+        {"t": "A circle lies flat, like a drawing on paper.", "do": [{"op": "drop", "id": "f", "card": "icon:flatcircle", "bin": 0, "when": 0.4}]},
+        {"t": "A ball takes up space. You can hold it, so it's solid.", "do": [{"op": "drop", "id": "f", "card": "icon:sphere", "bin": 1, "when": 0.5}]},
+        {"t": "A square is flat too.", "do": [{"op": "drop", "id": "f", "card": "icon:flatsquare", "bin": 0, "when": 0.4}]},
+        {"t": "A box you can pick up is solid.", "do": [{"op": "drop", "id": "f", "card": "icon:cube", "bin": 1, "when": 0.5}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "f"}, {"op": "put", "id": "f2", "piece": "flatsolid", "at": "full", "cards": ["icon:cone", "icon:flattriangle", "icon:cylinder", "icon:flatrectangle"]}]},
+      {"say": "Your turn! Send each shape to flat or solid."},
+      {"turn": {"type": "sort", "ask": "Flat or solid?", "on": "f2", "right": {"icon:cone": 1, "icon:flattriangle": 0, "icon:cylinder": 1, "icon:flatrectangle": 0},
+        "hint": "Could you pick it up and hold it? Then it's solid.",
+        "not_yet": "Not quite yet. A drawing on paper is flat. Something you can hold is solid.",
+        "after": "The triangle and the rectangle are flat. The cone and the can are solid."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Can you hold it in your hands? Then it's solid!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "f2"}, {"op": "put", "id": "p2", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "sphere", "label": "ball"}], "count": false, "big": true}]},
+      {"say": ["Now back to the problem.", "Is a ball flat or solid?"]},
+      {"turn": {"type": "choose", "ask": "Is a ball flat or solid?", "must": true,
+        "options": [{"id": "flat", "t": "Flat"}, {"id": "solid", "t": "Solid"}],
+        "right": "solid",
+        "hint": "You can hold a ball and throw it.",
+        "not_yet": "Not quite yet. A ball takes up space. You can hold it.",
+        "then": [{"op": "label", "id": "p2", "group": 0, "text": "solid"}],
+        "after": [{"t": "Solid! You can hold a ball.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Flat shapes lie on paper. Solid shapes take up space."}
+    ]}
+  ]
+}

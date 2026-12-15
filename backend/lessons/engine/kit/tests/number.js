@@ -87,3 +87,4 @@ r = run('matchrows', { rows: [{ n: 4 }, { n: 4 }] }, [{ op: 'pair', n: 2 }, { op
 r = run('matchrows', { rows: [{ n: 3, wide: true }, { n: 6 }] }, [{ op: 'line' }]); ok('matchrows lined up stack', P.matchrows.left(r.s, 0, 2) === P.matchrows.left(r.s, 1, 2));
 r = run('matchrows', { rows: [{ n: 3 }, { n: 6 }] }); P.matchrows.tap(r.s, 'r1', 4); P.matchrows.tap(r.s, 'r1', 3); ok('matchrows taps per row', P.matchrows.picked(r.s, 'r1').join() === '3,4' && P.matchrows.picked(r.s, 'r0').length === 0);
 refuses('matchrows 13 in a row', () => run('matchrows', { rows: [{ n: 13 }, { n: 2 }] }));
+r = run('pictures', { groups: [{ n: 1, icon: 'door' }], big: true }); ok('pictures big draws 84 px', r.html.indexOf('width="84"') >= 0 && P.pictures.width(r.s) > P.pictures.width(P.pictures.init({ groups: [{ n: 1, icon: 'door' }] })));

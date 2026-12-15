@@ -1,0 +1,79 @@
+{
+  "id": "k-g-a-3-2",
+  "tag": "MATH · SOLID SHAPES",
+  "title": "Cube, sphere, cone, cylinder",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.G.A.3-2", "name": "Name common solids: cube, cone, cylinder, sphere", "slip": "Uses a flat shape name for a solid, like circle for a can"},
+  "source": {"label": "A problem like yours", "title": "Solid shapes", "problem": "What solid shape is a soup can?", "kid_answer": "", "answer": "cylinder", "open": true},
+  "facts": [],
+  "trick": "Solids have their own names: cube, sphere, cone, cylinder.",
+  "end": "A cylinder! Like a can.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a soup can. What solid shape is it?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "cylinder", "label": "soup can"}], "count": false, "big": true}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "The top of the can is round. What would you call the whole can?"},
+      {"turn": {"type": "choose", "ask": "What shape is a soup can?",
+        "options": [{"id": "circle", "t": "A circle", "hear": "a circle"}, {"id": "cylinder", "t": "A cylinder", "hear": "a cylinder"}],
+        "right": "cylinder",
+        "hint": "A circle is flat. Is a can flat?",
+        "reply": {
+          "circle": ["The top of a can is a circle, so lots of kids say circle.", "But the whole can is solid. Solids have their own names."],
+          "cylinder": "Let's meet all the solid shapes."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "s", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "cylinder", "label": "cylinder"}, {"n": 1, "icon": "cube", "label": "cube"}, {"n": 1, "icon": "sphere", "label": "sphere"}, {"n": 1, "icon": "cone", "label": "cone"}], "count": false, "big": true}]},
+      {"wait": 300},
+      {"say": [
+        {"t": "A cylinder has flat circles on the top and bottom, and a curved side. Like a can.", "do": [{"op": "mark", "id": "s", "part": "g0", "style": "glow", "when": 0.3}]},
+        {"t": "A cube has six flat square faces. Like a block.", "do": [{"op": "mark", "id": "s", "part": "g0", "style": "off", "when": 0.05}, {"op": "mark", "id": "s", "part": "g1", "style": "glow", "when": 0.3}]},
+        {"t": "A sphere is round all over. Like a ball.", "do": [{"op": "mark", "id": "s", "part": "g1", "style": "off", "when": 0.05}, {"op": "mark", "id": "s", "part": "g2", "style": "glow", "when": 0.3}]},
+        {"t": "A cone has a circle at the bottom and a point on top. Like an ice cream cone.", "do": [{"op": "mark", "id": "s", "part": "g2", "style": "off", "when": 0.05}, {"op": "mark", "id": "s", "part": "g3", "style": "glow", "when": 0.3}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "mark", "id": "s", "part": "g3", "style": "off"}, {"op": "putaway", "id": "s"}, {"op": "put", "id": "m", "piece": "pairs", "at": "full", "left": ["icon:gift", "icon:ball", "icon:icecream"], "right": ["icon:sphere", "icon:cone", "icon:cube"]}]},
+      {"say": "Your turn! Match each thing to its solid shape. Tap a thing, then tap its shape."},
+      {"turn": {"type": "match", "ask": "Match each thing to its solid.", "on": "m", "right": {"0": 2, "1": 0, "2": 1},
+        "hint": "A gift box is like a block. A ball is round all over. An ice cream cone has a point.",
+        "not_yet": "Not quite yet. Look at each thing's faces and points.",
+        "after": "The gift is a cube, the ball is a sphere, and the ice cream cone is a cone."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Solid shapes have their own names. Cube, sphere, cone, cylinder!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "m"}, {"op": "put", "id": "p2", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "cylinder", "label": "soup can"}], "count": false, "big": true}]},
+      {"say": ["Now back to the problem.", "Circles on the top and bottom, and a curved side. What solid shape is a soup can?"]},
+      {"turn": {"type": "choose", "ask": "What shape is a soup can?", "must": true,
+        "options": [{"id": "circle", "t": "A circle", "hear": "a circle"}, {"id": "cylinder", "t": "A cylinder", "hear": "a cylinder"}, {"id": "cube", "t": "A cube", "hear": "a cube"}],
+        "right": "cylinder",
+        "hint": "It has circles on the top and bottom, and a curved side.",
+        "not_yet": "Not quite yet. A can is solid, so it gets a solid name.",
+        "then": [{"op": "label", "id": "p2", "group": 0, "text": "cylinder"}],
+        "after": [{"t": "A cylinder! Like a can.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Cube, sphere, cone, cylinder. Now you can name solid shapes."}
+    ]}
+  ]
+}

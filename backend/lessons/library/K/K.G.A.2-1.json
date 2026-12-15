@@ -1,0 +1,77 @@
+{
+  "id": "k-g-a-2-1",
+  "tag": "MATH · NAMING SHAPES",
+  "title": "Big or tiny, still a triangle",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.G.A.2-1", "name": "Name a shape regardless of size", "slip": "Thinks a tiny triangle isn't a triangle"},
+  "source": {"label": "A problem like yours", "title": "Name the shape", "problem": "Is the tiny one a triangle too?", "kid_answer": "", "answer": "yes", "open": true},
+  "facts": [],
+  "trick": "Big or tiny, a shape keeps its name.",
+  "end": "Yes! A tiny triangle is still a triangle.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a big triangle, and a tiny shape.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "polygon", "at": "full", "shapes": [{"kind": "triangle", "size": 1}, {"kind": "triangle", "size": 0.4, "color": "sun"}]}]},
+        "Is the tiny one a triangle too? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "The little one is so small. What do you think?"},
+      {"turn": {"type": "choose", "ask": "Is the tiny one a triangle?",
+        "options": [{"id": "no", "t": "No, too small", "hear": "No, it's too small"}, {"id": "yes", "t": "Yes, a triangle", "hear": "Yes, it's a triangle"}],
+        "right": "yes",
+        "hint": "Count its sides and corners.",
+        "reply": {
+          "no": ["Lots of kids think a shape has to be big.", "Let's count its sides and corners."],
+          "yes": "Let's count the sides and corners to check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "The big one has three sides and three corners.", "do": [{"op": "corners", "id": "p", "i": 0, "show": true, "when": 0.5}]},
+        {"t": "The tiny one has three sides and three corners too.", "do": [{"op": "corners", "id": "p", "i": 1, "show": true, "when": 0.5}]},
+        {"t": "Three sides and three corners make a triangle.", "do": [{"op": "label", "id": "p", "i": 0, "text": "triangle", "when": 0.6}, {"op": "label", "id": "p", "i": 1, "text": "triangle", "when": 0.7}]},
+        "Size doesn't change its name."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "q", "piece": "polygon", "at": "full", "shapes": [{"kind": "triangle", "size": 1}, {"kind": "circle", "size": 0.6, "color": "lime"}, {"kind": "triangle", "size": 0.4, "color": "sun"}, {"kind": "square", "size": 0.7, "color": "lime"}, {"kind": "triangle", "size": 0.65, "color": "sun"}]}]},
+      {"say": "Your turn! Tap every triangle, big or small."},
+      {"turn": {"type": "tap", "ask": "Tap every triangle.", "on": "q", "right": [0, 2, 4],
+        "hint": "Look for three sides and three corners, at any size.",
+        "not_yet": "Not quite yet. Find every shape with three sides, even the tiny one.",
+        "after": "Three triangles! Big, middle, and tiny."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Big or tiny, a shape keeps its name!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "q"}, {"op": "put", "id": "p2", "piece": "polygon", "at": "full", "shapes": [{"kind": "triangle", "size": 1}, {"kind": "triangle", "size": 0.4, "color": "sun"}]}]},
+      {"say": ["Now back to the problem.", "Is the tiny one a triangle too?"]},
+      {"turn": {"type": "choose", "ask": "Is the tiny one a triangle?", "must": true,
+        "options": [{"id": "no", "t": "No"}, {"id": "yes", "t": "Yes"}],
+        "right": "yes",
+        "hint": "It has three sides and three corners.",
+        "not_yet": "Not quite yet. Count its sides. Size doesn't matter.",
+        "then": [{"op": "corners", "id": "p2", "i": 1, "show": true}, {"op": "label", "id": "p2", "i": 1, "text": "triangle"}],
+        "after": [{"t": "Yes! A tiny triangle is still a triangle.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "A shape's name comes from its sides and corners, not its size."}
+    ]}
+  ]
+}

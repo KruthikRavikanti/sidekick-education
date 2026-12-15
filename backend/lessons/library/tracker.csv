@@ -19,12 +19,12 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 18,K.CC.C.6-3,K,Math,Counting & Cardinality,"Compare two groups: more, fewer, same","Use the words more, fewer, and the same",done,K/K.CC.C.6-3.json,pass,pass,2026-12-14 22:01,towers more fewer same; dogs and bones extras
 19,K.CC.C.7-1,K,Math,Counting & Cardinality,Compare two written numbers 1 to 10,Use counting order to tell which number is greater,done,K/K.CC.C.7-1.json,pass,pass,2026-12-14 22:01,big 4 vs small 7; numberpath counting order; taps greater and lesser
 20,K.CC.C.7-2,K,Math,Counting & Cardinality,Compare two written numbers 1 to 10,Compare numerals by picturing the amounts,done,K/K.CC.C.7-2.json,pass,pass,2026-12-14 22:02,ten frames 8 vs 5; beads show 3; 3 vs 10 less
-21,K.G.A.1-1,K,Math,Geometry,Name shapes and positions in the world,Name shapes seen in everyday objects,todo,K/K.G.A.1-1.json,,,,
-22,K.G.A.1-2,K,Math,Geometry,Name shapes and positions in the world,"Use position words: above, below, beside, in front of, behind, next to",todo,K/K.G.A.1-2.json,,,,
-23,K.G.A.2-1,K,Math,Geometry,Name shapes in any size or turn,Name a shape regardless of size,todo,K/K.G.A.2-1.json,,,,
-24,K.G.A.2-2,K,Math,Geometry,Name shapes in any size or turn,Name a shape regardless of orientation,todo,K/K.G.A.2-2.json,,,,
-25,K.G.A.3-1,K,Math,Geometry,Flat (2D) vs solid (3D) shapes,Tell flat shapes from solid shapes,todo,K/K.G.A.3-1.json,,,,
-26,K.G.A.3-2,K,Math,Geometry,Flat (2D) vs solid (3D) shapes,"Name common solids: cube, cone, cylinder, sphere",todo,K/K.G.A.3-2.json,,,,
+21,K.G.A.1-1,K,Math,Geometry,Name shapes and positions in the world,Name shapes seen in everyday objects,done,K/K.G.A.1-1.json,pass,pass,2026-12-14 22:11,"door (tall rectangle), coin, pizza matched to flat shapes; bus cookie cheese"
+22,K.G.A.1-2,K,Math,Geometry,Name shapes and positions in the world,"Use position words: above, below, beside, in front of, behind, next to",done,K/K.G.A.1-2.json,pass,pass,2026-12-14 22:09,"scene piece moves the cat; adjust behind, in"
+23,K.G.A.2-1,K,Math,Geometry,Name shapes in any size or turn,Name a shape regardless of size,done,K/K.G.A.2-1.json,pass,pass,2026-12-14 22:06,polygon sizes; corners on big and tiny; tap triangles
+24,K.G.A.2-2,K,Math,Geometry,Name shapes in any size or turn,Name a shape regardless of orientation,done,K/K.G.A.2-2.json,pass,pass,2026-12-14 22:06,"polygon turn 45 square; ticks, square corners, turn back; tap turned triangles"
+25,K.G.A.3-1,K,Math,Geometry,Flat (2D) vs solid (3D) shapes,Tell flat shapes from solid shapes,done,K/K.G.A.3-1.json,pass,pass,2026-12-14 22:11,flat and solid icons; flatsolid sort
+26,K.G.A.3-2,K,Math,Geometry,Flat (2D) vs solid (3D) shapes,"Name common solids: cube, cone, cylinder, sphere",done,K/K.G.A.3-2.json,pass,pass,2026-12-14 22:11,solid icons; match gift ball ice cream to cube sphere cone
 27,K.G.B.4-1,K,Math,Geometry,Compare and describe shapes,Count sides and corners of shapes,todo,K/K.G.B.4-1.json,,,,
 28,K.G.B.4-2,K,Math,Geometry,Compare and describe shapes,Describe how two shapes are alike and different,todo,K/K.G.B.4-2.json,,,,
 29,K.G.B.5-1,K,Math,Geometry,Build and draw shapes,Build shapes from sticks and clay,todo,K/K.G.B.5-1.json,,,,

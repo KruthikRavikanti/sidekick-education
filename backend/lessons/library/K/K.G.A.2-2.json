@@ -1,0 +1,77 @@
+{
+  "id": "k-g-a-2-2",
+  "tag": "MATH · NAMING SHAPES",
+  "title": "A tipped square is still a square",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.G.A.2-2", "name": "Name a shape regardless of orientation", "slip": "Calls a turned square a diamond, not a square"},
+  "source": {"label": "A problem like yours", "title": "Name the shape", "problem": "What shape is this?", "kid_answer": "", "answer": "square", "open": true},
+  "facts": [],
+  "trick": "Turning a shape doesn't change its name.",
+  "end": "A square! Just tipped over.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "What shape is this?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "polygon", "at": "full", "shapes": [{"kind": "square", "turn": 45}]}]},
+        "It has a corner pointing up. Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "What would you call this shape?"},
+      {"turn": {"type": "choose", "ask": "What shape is this?",
+        "options": [{"id": "diamond", "t": "A diamond", "hear": "a diamond"}, {"id": "square", "t": "A square", "hear": "a square"}],
+        "right": "square",
+        "hint": "Count its sides. Are they all the same length?",
+        "reply": {
+          "diamond": ["Lots of kids call it a diamond when it's tipped like this.", "Let's look closely at its sides and corners."],
+          "square": "Let's look closely and check."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "It has four sides, and they're all the same length.", "do": [{"op": "ticks", "id": "p", "i": 0, "show": true, "when": 0.6}]},
+        {"t": "All four corners are square corners.", "do": [{"op": "square", "id": "p", "i": 0, "corner": [0, 1, 2, 3], "when": 0.5}]},
+        {"t": "Now watch. Turn it back.", "do": [{"op": "turn", "id": "p", "i": 0, "by": -45, "when": 0.6}]},
+        {"t": "It's a square! It was just tipped over.", "do": [{"op": "label", "id": "p", "i": 0, "text": "square", "when": 0.4}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "p"}, {"op": "put", "id": "q", "piece": "polygon", "at": "full", "shapes": [{"kind": "triangle", "turn": 180}, {"kind": "circle", "size": 0.7, "color": "lime"}, {"kind": "triangle", "turn": 90, "color": "sun"}, {"kind": "square", "turn": 30, "color": "lime"}, {"kind": "triangle", "color": "sun"}]}]},
+      {"say": "Your turn! Some of these triangles are tipped or upside down. Tap every triangle."},
+      {"turn": {"type": "tap", "ask": "Tap every triangle.", "on": "q", "right": [0, 2, 4],
+        "hint": "Look for three sides and three corners, any way up.",
+        "not_yet": "Not quite yet. A triangle can point any way. Count three sides.",
+        "after": "Three triangles, all turned different ways."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Turning a shape doesn't change its name!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "q"}, {"op": "put", "id": "p2", "piece": "polygon", "at": "full", "shapes": [{"kind": "square", "turn": 45}]}]},
+      {"say": ["Now back to the problem.", "Four same sides, four square corners. What shape is this?"]},
+      {"turn": {"type": "choose", "ask": "What shape is this?", "must": true,
+        "options": [{"id": "diamond", "t": "A diamond"}, {"id": "square", "t": "A square"}],
+        "right": "square",
+        "hint": "Turn it in your head. What does it look like then?",
+        "not_yet": "Not quite yet. Four same sides and four square corners make a square, even tipped over.",
+        "then": [{"op": "ticks", "id": "p2", "i": 0, "show": true}, {"op": "label", "id": "p2", "i": 0, "text": "square"}],
+        "after": [{"t": "A square! Just tipped over.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Any way up, a shape is still the same shape."}
+    ]}
+  ]
+}

@@ -65,3 +65,7 @@ r = run('deviation', { data: [1, 2, 4] }, [{ op: 'mean' }, { op: 'mad' }]); has(
 r = run('trials', { results: ['H', 'T', 'T', 'H', 'H', 'T', 'H', 'H'], target: 'H', expect: '1/2' }, [{ op: 'next', n: 4 }]); has('trials 2 of 4', r, 'H: 2 out of 4 = 50%'); r = run('trials', { results: ['H', 'T', 'T', 'H', 'H', 'T', 'H', 'H'], target: 'H' }, [{ op: 'all' }]); has('trials 5 of 8', r, 'H: 5 out of 8 = 63%');
 // sample
 r = run('sample', { rows: 5, cols: 10, marked: [1, 4, 7, 12, 13, 19, 22, 26, 28, 31, 35, 38, 40, 44, 47] }, [{ op: 'pick', every: 5, from: 2 }, { op: 'estimate' }, { op: 'truth' }]); has('sample count', r, 'In the sample: 4 of 10'); has('sample estimate', r, 'So about 20 of 50'); has('sample truth', r, 'Really: 15 of 50');
+
+// polygon turn
+r = run('polygon', { shapes: [{ kind: 'square', turn: 45 }] }); ok('polygon turned square has a corner on top', (() => { const q = P.polygon.pts('square', 45); return Math.min(...q.map((p) => p[1])) < 6 && q.every((p) => p[0] >= 3 && p[0] <= 97 && p[1] >= 3 && p[1] <= 97); })());
+r = run('polygon', { shapes: ['triangle'] }, [{ op: 'turn', i: 0, by: 180 }]); ok('polygon turn op', r.s.sh[0].turn === 180 && P.polygon.pts('triangle', 180)[0][1] > 80, P.polygon.pts('triangle', 180)[0]);

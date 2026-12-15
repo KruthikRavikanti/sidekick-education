@@ -1,0 +1,84 @@
+{
+  "id": "k-g-a-1-2",
+  "tag": "MATH · POSITION WORDS",
+  "title": "Above, below, and more",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.G.A.1-2", "name": "Use position words: above, below, beside, in front of, behind, next to", "slip": "Mixes up the position words, like above and below"},
+  "source": {"label": "A problem like yours", "title": "Where is it?", "problem": "Is the cat above or below the box?", "kid_answer": "", "answer": "below", "open": true},
+  "facts": [],
+  "trick": "Above is up high. Below is down low.",
+  "end": "Below! The cat is under the box.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a cat and a box.", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "s", "piece": "scene", "at": "full", "icon": "cat", "where": "below", "word": false}]},
+        "Is the cat above the box, or below it? Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "Look where the cat is. Is it above or below?"},
+      {"turn": {"type": "choose", "ask": "Above or below the box?",
+        "options": [{"id": "above", "t": "Above", "hear": "above"}, {"id": "below", "t": "Below", "hear": "below"}],
+        "right": "below",
+        "hint": "Is the cat up higher than the box, or down lower?",
+        "reply": {
+          "above": ["Lots of kids mix up above and below.", "Let's move the cat and see what each word means."],
+          "below": "Let's move the cat and learn some more words."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Now the cat is above the box. Above means up higher.", "do": [{"op": "move", "id": "s", "to": "above", "when": 0.2}, {"op": "word", "id": "s", "show": true, "when": 0.3}]},
+        {"t": "Now it's below the box. Below means down lower, under it.", "do": [{"op": "move", "id": "s", "to": "below", "when": 0.2}]},
+        {"t": "Now it's beside the box, right next to it.", "do": [{"op": "move", "id": "s", "to": "right", "when": 0.2}]},
+        {"t": "In front means closer to you.", "do": [{"op": "move", "id": "s", "to": "front", "when": 0.1}]},
+        {"t": "Now the cat is behind the box. It's at the back, partly hidden.", "do": [{"op": "move", "id": "s", "to": "behind", "when": 0.1}]}
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "move", "id": "s", "to": "above"}]},
+      {"say": "Your turn! Move the cat so it's behind the box."},
+      {"turn": {"type": "adjust", "ask": "Move the cat behind the box.", "on": "s", "right": "behind",
+        "hint": "Behind the box is at the back of it.",
+        "not_yet": "Not quite yet. Keep moving the cat until it's at the back of the box.",
+        "after": "Now the cat is behind the box! The box is in front of the cat."}},
+      {"wait": 300},
+      {"say": "Now put the cat in the box."},
+      {"turn": {"type": "adjust", "ask": "Put the cat in the box.", "on": "s", "right": "in",
+        "hint": "In means inside it.",
+        "not_yet": "Not quite yet. Keep moving the cat until it's inside the box.",
+        "after": "In the box. Cats love boxes!"}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Above is up high, like the sky. Below is down low, like the ground!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "word", "id": "s", "show": false}, {"op": "move", "id": "s", "to": "below"}]},
+      {"say": ["Now back to the problem.", "Is the cat above the box, or below it?"]},
+      {"turn": {"type": "choose", "ask": "Above or below the box?", "must": true,
+        "options": [{"id": "above", "t": "Above"}, {"id": "below", "t": "Below"}],
+        "right": "below",
+        "hint": "Below is down low, under the box.",
+        "not_yet": "Not quite yet. The cat is down lower than the box.",
+        "then": [{"op": "word", "id": "s", "show": true}],
+        "after": [{"t": "Below! The cat is under the box.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Above, below, beside, in front of the box, behind the box. You know where things are."}
+    ]}
+  ]
+}

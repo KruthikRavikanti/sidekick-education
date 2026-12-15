@@ -22,6 +22,10 @@ ONES = 'zero one two three four five six seven eight nine ten eleven twelve thir
 TENS = {w: (i + 2) * 10 for i, w in enumerate('twenty thirty forty fifty sixty seventy eighty ninety'.split())}
 WORDNUM = {w: i for i, w in enumerate(ONES)}
 
+# A banned word that is also a position word ("behind the box") may be said in that sense only: followed by the thing
+# it is behind. "You are behind" and every other use stay banned.
+PLACE_WORD = {'behind': r'(?!\s+(?:the|a|an|it|him|her|them|that|this|me|you|us)\b)'}
+
 def spoken_numbers(text):
     """Whole numbers named in a sentence, from digits or words ('forty-seven', 'one hundred six').
     'one ten' is two numbers, not eleven."""
@@ -146,7 +150,7 @@ def validate(L):
                 cap = str(a.get('text') or '')
                 if len(cap) > 30: errs.append(f'{where}: caption is {len(cap)} characters; keep it to 30')
                 for bad in RULES['never_say']:
-                    if re.search(r'\b' + re.escape(bad) + r'\b', cap.lower()): errs.append(f'{where}: caption says "{bad}"')
+                    if re.search(r'\b' + re.escape(bad) + r'\b' + PLACE_WORD.get(bad, ''), cap.lower()): errs.append(f'{where}: caption says "{bad}"')
             elif op != 'mark' and op not in PIECES[ids[a['id']]]['ops']: errs.append(f'{where}: the {ids[a["id"]]} piece has no action "{op}"')
     def speech(cid, where):
         c = L['clips'][cid]
@@ -157,7 +161,7 @@ def validate(L):
             if not t.strip(): errs.append(f'{where}: empty sentence')
             if '—' in t or '–' in t: errs.append(f'{where}: dash in "{t}"')
             for bad in RULES['never_say']:
-                if re.search(r'\b' + re.escape(bad) + r'\b', low): errs.append(f'{where}: says "{bad}" in "{t}"')
+                if re.search(r'\b' + re.escape(bad) + r'\b' + PLACE_WORD.get(bad, ''), low): errs.append(f'{where}: says "{bad}" in "{t}"')
             words = len(t.split())
             if words > 22: errs.append(f'{where}: sentence of {words} words: "{t}"')
             elif words > 18: warns.append(f'{where}: long sentence ({words} words): "{t}"')

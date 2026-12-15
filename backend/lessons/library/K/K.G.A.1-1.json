@@ -1,0 +1,80 @@
+{
+  "id": "k-g-a-1-1",
+  "tag": "MATH · SHAPES AROUND US",
+  "title": "Finding shapes in things",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.G.A.1-1", "name": "Name shapes seen in everyday objects", "slip": "Only names a shape when it looks like the one in a book"},
+  "source": {"label": "A problem like yours", "title": "Shapes around us", "problem": "What shape is a door?", "kid_answer": "", "answer": "rectangle", "open": true},
+  "facts": [],
+  "trick": "Look at the edges. They show the shape.",
+  "end": "A rectangle! Shapes are everywhere.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "Here is a door. What shape is it?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "b", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "door", "label": "door"}], "count": false, "big": true}]},
+        "Let's work it out together."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": "A door is a thing, but it has a shape too. Which shape is it?"},
+      {"turn": {"type": "choose", "ask": "What shape is a door?",
+        "options": [{"id": "rect", "t": "icon:flatrectangle", "hear": "a rectangle"}, {"id": "circle", "t": "icon:flatcircle", "hear": "a circle"}, {"id": "none", "t": "No shape", "hear": "It isn't a shape. It's a book."}],
+        "right": "rect",
+        "hint": "Look at its edges. Are they straight or round?",
+        "reply": {
+          "none": ["Lots of kids think a shape only lives on a shape page.", "But things have shapes too. Let's look."],
+          "circle": ["A circle is round all the way around.", "Let's look at the door's edges."],
+          "rect": "Let's look at the edges and see why."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"do": [{"op": "putaway", "id": "b"}, {"op": "put", "id": "m", "piece": "pairs", "at": "full", "left": ["icon:door", "icon:coin", "icon:pizza"], "right": ["icon:flattriangle", "icon:flatrectangle", "icon:flatcircle"]}]},
+      {"wait": 300},
+      {"say": [
+        {"t": "A door has four straight edges and square corners. It's a tall rectangle.", "do": [{"op": "link", "id": "m", "l": 0, "r": 1, "when": 0.7}]},
+        {"t": "A coin is round all the way around. That's a circle.", "do": [{"op": "link", "id": "m", "l": 1, "r": 2, "when": 0.7}]},
+        {"t": "A slice of pizza has three edges. That's a triangle.", "do": [{"op": "link", "id": "m", "l": 2, "r": 0, "when": 0.7}]},
+        "Shapes hide in all kinds of things."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "m"}, {"op": "put", "id": "m2", "piece": "pairs", "at": "full", "left": ["icon:bus", "icon:cookie", "icon:cheese"], "right": ["icon:flatcircle", "icon:flatrectangle", "icon:flattriangle"]}]},
+      {"say": "Your turn! Match each thing to its shape. Tap a thing, then tap its shape."},
+      {"turn": {"type": "match", "ask": "Match each thing to its shape.", "on": "m2", "right": {"0": 1, "1": 0, "2": 2},
+        "hint": "Look at the edges. Straight with square corners, round, or three edges?",
+        "not_yet": "Not quite yet. Look again at each one's edges.",
+        "after": "The bus is a rectangle, the cookie is a circle, and the cheese is a triangle."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "Look at the edges of a thing. They show its shape!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "putaway", "id": "m2"}, {"op": "put", "id": "b2", "piece": "pictures", "at": "full", "groups": [{"n": 1, "icon": "door", "label": "door"}], "count": false, "big": true}]},
+      {"say": ["Now back to the problem.", "What shape is a door?"]},
+      {"turn": {"type": "choose", "ask": "What shape is a door?", "must": true,
+        "options": [{"id": "rect", "t": "icon:flatrectangle", "hear": "a rectangle"}, {"id": "circle", "t": "icon:flatcircle", "hear": "a circle"}, {"id": "tri", "t": "icon:flattriangle", "hear": "a triangle"}],
+        "right": "rect",
+        "hint": "Four straight edges and square corners.",
+        "not_yet": "Not quite yet. Look at the door's four straight edges.",
+        "then": [{"op": "label", "id": "b2", "group": 0, "text": "a rectangle"}],
+        "after": [{"t": "A rectangle! Shapes are everywhere.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Rectangles can be tall or wide. Look for them in windows and books too."}
+    ]}
+  ]
+}

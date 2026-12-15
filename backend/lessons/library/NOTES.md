@@ -17,3 +17,8 @@
 - New piece `matchrows`: two rows (n up to 12, icon, label, wide, big); pair, extra, line, count; tap groups r0 and r1.
 - towers colors: sun, lime, orange. Taps on towers count across all towers, so a tap turn can't target one tower.
 - No fork or spoon icons: pick objects that have icons (dogs and bones, cats and hats, fish and ducks).
+- polygon shapes take `turn` (degrees) and there is a `turn` op; size 0.4 to 1.
+- pictures `big: true` draws things twice the size: use it for one or two things up close.
+- New icons: flatcircle, flatsquare, flattriangle, flatrectangle, cube, sphere, cylinder, cone, door.
+- Icons on cream cards (pairs, choose buttons) must not be cream or white.
+- The checker allows "behind" only as a position word ("behind the box", "behind it").

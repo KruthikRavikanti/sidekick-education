@@ -1592,3 +1592,13 @@ def test_a_lesson_taken_one_step_further_is_marked_so_for_the_parent(family, sec
     picker(client); unlock(client)
     entry = client.get(f"/api/lessons/parent/{child['id']}/history").json()['lessons'][0]
     assert entry['fromRightAnswer'] is True
+
+
+def test_behind_is_allowed_only_as_a_position_word():
+    lesson = checks.normalise(copy.deepcopy(SHIPPED['area-inside']))
+    def says(line):
+        L = copy.deepcopy(lesson)
+        L['parts'][0]['steps'].append({'say': line})
+        return [e for e in checks.validate(checks.normalise(L))[0] if 'behind' in e]
+    assert says('The cat hides behind the box.') == [] and says('Now it is behind it.') == []
+    assert says('You are behind.') and says('Behind means at the back.') and says('Nobody is behind on this.')
