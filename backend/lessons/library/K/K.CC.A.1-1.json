@@ -1,0 +1,77 @@
+{
+  "id": "k-cc-a-1-1",
+  "tag": "MATH · COUNTING TO 20",
+  "title": "Counting the teens, one by one",
+  "sub": "About 2 minutes. Turn your sound on.",
+  "skill": {"id": "K.CC.A.1-1", "name": "Say the counting sequence 1 to 20 without skipping", "slip": "Jumps over a teen number, like 14 then 16"},
+  "source": {"label": "A problem like yours", "title": "Counting", "problem": "What comes after 14?", "kid_answer": "", "answer": "15", "open": true},
+  "facts": ["10 + 1 = 11", "11 + 1 = 12", "12 + 1 = 13", "13 + 1 = 14", "14 + 1 = 15", "15 + 1 = 16", "16 + 1 = 17"],
+  "trick": "One hop, one number. Never skip one.",
+  "end": "15! You counted every number.",
+  "parts": [
+    {"name": "Your page", "kid": false, "steps": [
+      {"do": [{"op": "slip", "show": "big"}]},
+      {"wait": 700},
+      {"say": "Here is a problem like the ones on your page."},
+      {"wait": 400},
+      {"say": [
+        {"t": "What number comes after fourteen?", "do": [{"op": "slip", "show": "pin"}, {"op": "put", "id": "p", "piece": "numberpath", "at": "full", "to": 20, "on": 0}]},
+        "Let's work it out together on this path."
+      ]},
+      {"wait": 400}
+    ]},
+    {"name": "You try", "kid": true, "steps": [
+      {"say": ["Count in your head. Twelve, thirteen, fourteen.", "What comes next?"]},
+      {"turn": {"type": "choose", "ask": "What comes after 14?",
+        "options": [{"id": "16", "t": "16", "hear": "Sixteen"}, {"id": "15", "t": "15", "hear": "Fifteen"}],
+        "right": "15",
+        "hint": "Say fourteen out loud. Then say the very next number.",
+        "reply": {
+          "16": ["Sixteen is close by. Lots of kids jump right to it.", "Let's hop along and check."],
+          "15": "Let's hop along and check that it's fifteen."
+        }}},
+      {"wait": 400}
+    ]},
+    {"name": "Watch", "kid": false, "steps": [
+      {"say": [
+        {"t": "Watch the counter. It starts on ten.", "do": [{"op": "go", "id": "p", "to": 10, "when": 0.3}]},
+        {"t": "Each hop is one more. Eleven, twelve, thirteen.", "do": [{"op": "hop", "id": "p", "n": 1, "when": 0.4}, {"op": "hop", "id": "p", "n": 1, "when": 0.65}, {"op": "hop", "id": "p", "n": 1, "when": 0.9}]},
+        {"t": "Fourteen.", "do": [{"op": "hop", "id": "p", "n": 1, "when": 0.2}, {"op": "color", "id": "p", "n": 14, "style": "sun", "when": 0.3}]},
+        {"t": "The next hop lands on fifteen.", "do": [{"op": "hop", "id": "p", "n": 1, "when": 0.6}, {"op": "color", "id": "p", "n": 15, "style": "lime", "when": 0.7}]},
+        "Every square gets its own number."
+      ]},
+      {"wait": 500}
+    ]},
+    {"name": "Your turn", "kid": true, "steps": [
+      {"do": [{"op": "color", "id": "p", "n": [14, 15], "style": "none"}, {"op": "go", "id": "p", "to": 13}]},
+      {"say": "Your turn! The counter is on thirteen. Hop it one square at a time to seventeen."},
+      {"turn": {"type": "adjust", "ask": "Hop to 17.", "on": "p", "right": 17,
+        "hint": "Press hop forward and say each number. Fourteen, fifteen, sixteen, seventeen.",
+        "not_yet": "Not quite yet. Hop one square at a time until the counter is on seventeen.",
+        "then": [{"op": "color", "id": "p", "n": [14, 15, 16, 17], "style": "sun"}],
+        "after": "Fourteen, fifteen, sixteen, seventeen. You hopped on every one."}},
+      {"wait": 400}
+    ]},
+    {"name": "A trick", "kid": false, "steps": [
+      {"say": "Oh! My friend has a trick for you."},
+      {"wait": 300},
+      {"do": [{"op": "trick", "show": true}]},
+      {"wait": 400},
+      {"say": {"who": "l", "s": ["Hey! Here's a trick you can keep.", "One hop, one number. Never skip one!"]}},
+      {"wait": 600},
+      {"do": [{"op": "trick", "show": "keep"}]},
+      {"wait": 800}
+    ]},
+    {"name": "Finish it", "kid": true, "steps": [
+      {"do": [{"op": "color", "id": "p", "n": [14, 15, 16, 17], "style": "none"}, {"op": "go", "id": "p", "to": 14}, {"op": "color", "id": "p", "n": 14, "style": "sun"}]},
+      {"say": ["Now back to the problem.", "The counter is on fourteen. What number comes next?"]},
+      {"turn": {"type": "number", "ask": "What comes after 14?", "right": 15, "proof": "14 + 1 = 15", "tiles": [13, 15, 16], "slip": 16,
+        "hint": "Hop one square from fourteen. Which number is there?",
+        "not_yet": "Not quite yet. Say fourteen, then the very next number.",
+        "then": [{"op": "hop", "id": "p", "n": 1}, {"op": "color", "id": "p", "n": 15, "style": "lime"}],
+        "after": [{"t": "Fifteen! You counted every number.", "do": [{"op": "slip", "show": "fixed", "when": 0.05}, {"op": "celebrate", "when": 0.05}]}]}},
+      {"wait": 400},
+      {"say": "Fourteen, fifteen, sixteen. No number left out."}
+    ]}
+  ]
+}
